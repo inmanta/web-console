@@ -81,6 +81,8 @@ export const orchestrationEngineMessages = {
   "desiredState.compare.statusLetter.unmodified": "=",
   "desiredState.compare.resource.typeAndAgent": (type: string, agent: string) =>
     `${type} · ${agent}`,
+  "desiredState.compare.filters.status.hint":
+    "Shows resources with any of these statuses. Unmodified resources are hidden by default.",
   "desiredState.compare.filters.resourceCount": (shown: number, hiddenByStatus: number) => {
     const shownText = shown === 1 ? `${shown} resource shown` : `${shown} resources shown`;
 

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { Table, Tbody, Td, Th, Thead, Tr } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
 import {
@@ -9,7 +9,7 @@ import { AttributeCells } from "./AttributeCells";
 import { AttributeName } from "./AttributeName";
 import { FileContentDiff } from "./FileContentDiff";
 import { LongValueDiff } from "./LongValueDiff";
-import { isFileHash, isLongValue } from "./helpers";
+import { getAttributeGroups, isFileHash, isLongValue } from "./helpers";
 import {
   ATTRIBUTE_TABLE_COLUMN_COUNT,
   DIFF_SIDES,
@@ -26,8 +26,10 @@ interface Props extends DiffSideLabels {
 
 /**
  * The attributes of one resource in a compact table with a column per side of the diff, its header
- * sticking to the top of the scrolling diff. It stays a table on small screens. Short values sit
- * in the columns with the changed part marked, and a side without values says so. Long values and
+ * sticking to the top of the scrolling diff. It stays a table on small screens. The model's
+ * attributes with short values come first, then those with long values, then the orchestrator
+ * attributes under their own subheader, each sorted by name. Short values sit in the columns with
+ * the changed part marked, and a side without values is striped. Long values and
  * file content get a line diff in a row under their name, which names its own sides, so without
  * short values the table has no column headers. A file resource gets an actions column, with the
  * kebab that loads its file content in the hash row.
@@ -56,6 +58,8 @@ export const AttributeTable: React.FC<Props> = ({
   const columnCount = hasFileContent
     ? FILE_ATTRIBUTE_TABLE_COLUMN_COUNT
     : ATTRIBUTE_TABLE_COLUMN_COUNT;
+  const { modelAttributesWithShortValue, modelAttributesWithLongValue, orchestratorAttributes } =
+    useMemo(() => getAttributeGroups(entries), [entries]);
 
   const renderAttributeRows = (attributeName: string, fromValue: string, toValue: string) => {
     if (isLongValue(fromValue, toValue)) {
@@ -107,6 +111,10 @@ export const AttributeTable: React.FC<Props> = ({
     );
   };
 
+  const renderAttribute = ({ title: attributeName, fromValue, toValue }: EntryInfo) => (
+    <Tbody key={attributeName}>{renderAttributeRows(attributeName, fromValue, toValue)}</Tbody>
+  );
+
   return (
     <Table
       variant="compact"
@@ -131,9 +139,18 @@ export const AttributeTable: React.FC<Props> = ({
           </Tr>
         </Thead>
       )}
-      {entries.map(({ title: attributeName, fromValue, toValue }) => (
-        <Tbody key={attributeName}>{renderAttributeRows(attributeName, fromValue, toValue)}</Tbody>
-      ))}
+      {modelAttributesWithShortValue.map(renderAttribute)}
+      {modelAttributesWithLongValue.map(renderAttribute)}
+      {orchestratorAttributes.length > 0 && (
+        <Tbody>
+          <Tr>
+            <Th scope="rowgroup" colSpan={columnCount} isSubheader>
+              {words("resources.attributes.orchestratorGroup")}
+            </Th>
+          </Tr>
+        </Tbody>
+      )}
+      {orchestratorAttributes.map(renderAttribute)}
     </Table>
   );
 };
