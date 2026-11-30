@@ -63,6 +63,50 @@ export interface ResourceListGroup {
   items: Item[];
 }
 
+/**
+ * A row of the resource list table: the header of a status group, or a resource.
+ */
+export type ResourceListTableRow =
+  | {
+      kind: "statusGroupHeader";
+      status: Diff.Status;
+      resourceCount: number;
+    }
+  | {
+      kind: "resource";
+      item: Item;
+
+      /** The index of the resource among all resources of the list, group after group. */
+      itemIndex: number;
+    };
+
+/**
+ * A row of a drawn table body of the resource list: a drawn row of the table, or a spacer that
+ * takes the height of the rows between two drawn rows that aren't drawn.
+ */
+export type ResourceListTbodyRow =
+  { kind: "drawn"; rowIndex: number } | { kind: "spacer"; height: number; key: string };
+
+/**
+ * The drawn rows of one status group of the resource list, which go in one table body.
+ */
+export interface ResourceListTbody {
+  status: Diff.Status;
+  rows: ResourceListTbodyRow[];
+}
+
+/**
+ * The height in px of a resource row of the resource list, as measured at the default font size.
+ * The list uses it for rows it hasn't drawn yet, and measures each row once it is drawn.
+ */
+export const RESOURCE_ROW_ESTIMATED_HEIGHT = 56;
+
+/**
+ * The height in px of a status group header row, as measured at the default font size. The list
+ * uses it for rows it hasn't drawn yet, and measures each row once it is drawn.
+ */
+export const STATUS_GROUP_HEADER_ROW_ESTIMATED_HEIGHT = 37.5;
+
 /** The URL state key that holds the id of the resource whose diff is shown. */
 export const SELECTED_RESOURCE_URL_STATE_KEY = "resource";
 

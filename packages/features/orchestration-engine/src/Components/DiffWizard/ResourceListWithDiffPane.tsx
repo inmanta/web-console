@@ -101,14 +101,14 @@ export const ResourceListWithDiffPane: React.FC<Props> = ({
             </DrawerPanelContent>
           }
         >
-          <DrawerContentBody>
+          <ResourceListDrawerContentBody>
             <ResourceList
               groups={groups}
               listedItems={listedItems}
               selectedIndex={selectedIndex}
               onSelect={onSelect}
             />
-          </DrawerContentBody>
+          </ResourceListDrawerContentBody>
         </DrawerContent>
       </Drawer>
     </OutlinedPanel>
@@ -130,4 +130,12 @@ const OutlinedPanel = styled(Panel)`
   &::before {
     z-index: var(--pf-t--global--z-index--md);
   }
+`;
+
+/**
+ * The drawer body at the height of the drawer, not the height of the resource list, so the list
+ * scrolls in its own container and draws only the rows in view.
+ */
+const ResourceListDrawerContentBody = styled(DrawerContentBody)`
+  min-height: 0;
 `;
