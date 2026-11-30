@@ -26,7 +26,7 @@
     "@patternfly/react-tokens": "^6.7.0",
     "copy-to-clipboard": "^4.0.2",
     "highlight.js": "^11.12.0",
-    "monaco-editor": "^0.57.0",
+    "monaco-editor": "^0.58.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
@@ -36,7 +36,7 @@
   },
   "devDependencies": {
     "@inmanta/web-console-test-utils": "workspace:^",
-    "@tanstack/react-query": "^5.108.3",
+    "@tanstack/react-query": "^5.108.4",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",

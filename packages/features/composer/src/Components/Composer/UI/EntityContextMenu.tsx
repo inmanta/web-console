@@ -30,7 +30,7 @@ interface Props {
  * relations require the shape, the menu says it can't be removed (getRemoveActions).
  */
 export const EntityContextMenu: React.FC<Props> = ({ shape, x, y, onClose }) => {
-  const { canvasState, canvasActions, relationsDictionary, serviceCatalog, serviceInstanceId } =
+  const { canvasState, canvasActions, relationsDictionary, serviceCatalog, serviceInstance } =
     useContext(ComposerContext);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -39,7 +39,7 @@ export const EntityContextMenu: React.FC<Props> = ({ shape, x, y, onClose }) => 
     canvasState,
     relationsDictionary,
     serviceCatalog,
-    serviceInstanceId
+    serviceInstance?.id ?? null
   );
   const canUndo =
     shape.isMarkedForDeletion &&
@@ -81,7 +81,7 @@ export const EntityContextMenu: React.FC<Props> = ({ shape, x, y, onClose }) => 
   return (
     <Menu
       ref={menuRef}
-      aria-label={words("instanceComposer.halo.actions")(getShapeName(shape))}
+      aria-label={words("instanceComposer.card.actions")(getShapeName(shape))}
       className="entity-context-menu"
       style={{ position: "absolute", left: x, top: y, zIndex: 1000, minWidth: 220 }}
       data-testid="entity-context-menu"
