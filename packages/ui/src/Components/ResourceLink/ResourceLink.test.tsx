@@ -21,6 +21,21 @@ describe("ResourceLink", () => {
     );
   });
 
+  test("GIVEN opensInNewTab THEN the link opens the details page in a new browser tab", () => {
+    render(
+      <TestMemoryRouter>
+        <MockedDependencyProvider routes={[stubRoute("ResourceDetails")]}>
+          <ResourceLink resourceId={resourceId} isInline opensInNewTab />
+        </MockedDependencyProvider>
+      </TestMemoryRouter>
+    );
+
+    const link = screen.getByRole("link", { name: resourceId });
+
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
   test("GIVEN the resource details route is not registered THEN renders the id as plain text", () => {
     render(
       <TestMemoryRouter>

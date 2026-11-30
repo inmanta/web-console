@@ -15,6 +15,7 @@ interface Props {
   variant?: ButtonVariant;
   isInline?: boolean;
   tab?: ResourceDetailsTab;
+  opensInNewTab?: boolean;
 }
 
 /**
@@ -31,6 +32,7 @@ interface Props {
  * @prop {ButtonVariant} [variant] - Button variant of the block link.
  * @prop {boolean} [isInline] - Whether the link sizes to its content instead of filling the container.
  * @prop {ResourceDetailsTab} [tab] - The details page tab to open.
+ * @prop {boolean} [opensInNewTab] - Whether the details page opens in a new browser tab.
  */
 export const ResourceLink: React.FC<Props> = ({
   resourceId,
@@ -38,6 +40,7 @@ export const ResourceLink: React.FC<Props> = ({
   variant = ButtonVariant.link,
   isInline = false,
   tab,
+  opensInNewTab = false,
 }) => {
   const { routeManager } = useContext(DependencyContext);
   const { search: currentSearch } = useLocation();
@@ -59,14 +62,14 @@ export const ResourceLink: React.FC<Props> = ({
 
   if (isInline) {
     return (
-      <Link pathname={pathname} search={search} envOnly fitContent>
+      <Link pathname={pathname} search={search} envOnly fitContent opensInNewTab={opensInNewTab}>
         {text}
       </Link>
     );
   }
 
   return (
-    <Link pathname={pathname} search={search} envOnly>
+    <Link pathname={pathname} search={search} envOnly opensInNewTab={opensInNewTab}>
       <Button variant={variant} component="span">
         <Truncate content={text} />
       </Button>

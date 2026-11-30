@@ -86,6 +86,7 @@ const DiffPaneView: React.FC<Props> = ({
                 resourceId={item.id}
                 linkText={words("desiredState.resourceDetails.title")}
                 isInline
+                opensInNewTab
               />
             </FlexItem>
           </Flex>

@@ -12,6 +12,7 @@ interface Props {
   children?: React.ReactNode;
   variant?: "plain" | "default";
   fitContent?: boolean;
+  opensInNewTab?: boolean;
 }
 
 export const Link: React.FC<Props> = forwardRef<HTMLAnchorElement, Props>(
@@ -25,6 +26,7 @@ export const Link: React.FC<Props> = forwardRef<HTMLAnchorElement, Props>(
       className,
       variant = "default",
       fitContent = false,
+      opensInNewTab = false,
     },
     ref
   ) => {
@@ -42,6 +44,8 @@ export const Link: React.FC<Props> = forwardRef<HTMLAnchorElement, Props>(
         to={{ pathname, search }}
         className={className}
         ref={ref}
+        target={opensInNewTab ? "_blank" : undefined}
+        rel={opensInNewTab ? "noopener noreferrer" : undefined}
         $variant={variant}
         $fitContent={fitContent}
       >
