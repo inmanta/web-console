@@ -2,7 +2,7 @@ import React from "react";
 import { LoginPage, ListVariant } from "@patternfly/react-core";
 import logo from "@images/cut-wings.svg";
 import { words } from "@inmanta/web-console-core";
-import { LoginPageComponent } from "./UI/LoginForm";
+import { LoginPageComponent } from "./LoginForm";
 
 /**
  * PF-MIGRATION TODO : UPDATE based on new guidelines

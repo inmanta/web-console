@@ -87,11 +87,13 @@ A slice is a folder in a package's `Slices/`. It has two layers:
 - `Core/`: its route (`Route.ts`), and the types and React contexts only this slice uses.
 - `UI/`: its components, and the presenters and helpers that turn data into what they show.
 
-There is no `Data/` layer, and no other folder next to `Core/` and `UI/`. Test fixtures follow the fixture rule (#8057).
+There is no `Data/` layer. Next to `Core/` and `UI/`, a slice only has a `Test/` folder for its test fixtures and setup (the fixture rule, #8057); tests sit next to the code they test.
+
+A slice doesn't import another slice's `Core/` or `UI/` (only its route). Code that several slices of one feature share lives at the feature level: components in the feature's `Components/`, other code (contexts, helpers) in its `Common/`. A few lsm slices still share code directly; #8058 moves it.
 
 ## Queries
 
-Every server query and mutation lives in the web-console core layer (`packages/core/src/Queries`), however many slices use it. A slice imports it from there; it never defines its own.
+Every React Query hook for a server call (query or mutation) lives in the web-console core layer (`packages/core/src/Queries`), however many slices use it. A slice imports it from there; it never defines its own. The one exception is the shell's `DatabaseAuthProvider`, which renews its token (`/api/v2/login/renew`) with a plain `fetch`.
 
 ## Shared components
 
