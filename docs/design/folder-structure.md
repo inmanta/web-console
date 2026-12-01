@@ -22,7 +22,7 @@ packages/
     Language/ - Language extensions & isolated implementations
     Auth/ - The auth context and types
     Common/ - Shared data helpers (url state, attribute converters, ...)
-    Queries/ - React Query hooks and their helpers: every React Query hook for a server call
+    Queries/ - The React Query hooks for every server call, and their helpers
     Dependency/ - The dependency context and its default implementations
     Routing/ - Code related to routing and urls
     FormState/ - Helpers that turn service attributes into form fields
