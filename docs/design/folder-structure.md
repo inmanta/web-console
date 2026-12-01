@@ -22,7 +22,7 @@ packages/
     Language/ - Language extensions & isolated implementations
     Auth/ - The auth context and types
     Common/ - Shared data helpers (url state, attribute converters, ...)
-    Queries/ - React Query hooks and their helpers: every server query and mutation
+    Queries/ - React Query hooks and their helpers: every React Query hook for a server call
     Dependency/ - The dependency context and its default implementations
     Routing/ - Code related to routing and urls
     FormState/ - Helpers that turn service attributes into form fields
@@ -87,9 +87,9 @@ A slice is a folder in a package's `Slices/`. It has two layers:
 - `Core/`: its route (`Route.ts`), and the types and React contexts only this slice uses.
 - `UI/`: its components, and the presenters and helpers that turn data into what they show.
 
-There is no `Data/` layer. Next to `Core/` and `UI/`, a slice only has a `Test/` folder for its test fixtures and setup (the fixture rule, #8057); tests sit next to the code they test.
+There is no `Data/` layer. Next to `Core/` and `UI/`, a slice only has a `Test/` folder for its test fixtures and setup (the fixture rule, #8057); tests sit next to the code they test. The `Data/` folders that still hold fixtures move in #8057.
 
-A slice doesn't import another slice's `Core/` or `UI/` (only its route). Code that several slices of one feature share lives at the feature level: components in the feature's `Components/`, other code (contexts, helpers) in its `Common/`. A few lsm slices still share code directly; #8058 moves it.
+A slice doesn't import another slice's `Core/` or `UI/` (only its route). Code that several slices of one feature share lives at the feature level: components in the feature's `Components/`, other code (contexts, helpers) in its `Common/`.
 
 ## Queries
 
