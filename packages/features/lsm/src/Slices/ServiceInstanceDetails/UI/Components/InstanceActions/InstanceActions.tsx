@@ -19,7 +19,7 @@ import {
   getTransferForType,
   isTransferDisabled,
   StateTarget,
-} from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Utils";
+} from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI/Utils";
 import { Link } from "@inmanta/web-console-ui/Components/Link";
 import { DeleteAction, DestroyAction, ExpertStateTransfer, StateAction } from "./Actions";
 

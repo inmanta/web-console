@@ -5,9 +5,9 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { DryRunContext, Resource, ResourceActionFilter, words } from "@inmanta/web-console-core";
+import { StartedDryRun } from "@inmanta/web-console-core/Domain/DryRun";
 import { NonEmptyArray } from "@inmanta/web-console-core/Language";
 import { getDesiredStateVersionKey } from "@inmanta/web-console-core/Queries/Slices/DesiredState";
-import { StartedDryRun } from "@inmanta/web-console-core/Queries/Slices/Resource";
 import { SearchHelper } from "@inmanta/web-console-core/Routing";
 import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
 import {

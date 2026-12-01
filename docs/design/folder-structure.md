@@ -6,9 +6,9 @@ The goal is to have the general guidelines about what should go where, but still
 (for example adding subfolders for a group of components should still be allowed, if it helps understanding the structure)
 
 The agreement is to roughly follow the building blocks in the folder structure, but to also put the related files together into slices.
-If a domain type or query is used by multiple slices, it should either be moved to the common folders, or alternatively the slices can also be merged.
+If a domain type is used by multiple slices, it should either be moved to the web-console core layer's `Domain/`, or alternatively the slices can also be merged.
 So a slice is not necessarily a single page (it might be a smaller or larger unit as well).
-A slice also doesn't necessarily has to have all of the { Core, Data, UI} folders.
+A slice only has the layers it needs (see [Slices](#slices)).
 
 The code lives in packages (composition architecture, #7451). A package is imported by its package name, e.g. `@inmanta/web-console-core/Queries/Slices/Resource`.
 
@@ -22,11 +22,11 @@ packages/
     Language/ - Language extensions & isolated implementations
     Auth/ - The auth context and types
     Common/ - Shared data helpers (url state, attribute converters, ...)
-    Queries/ - React Query hooks and their helpers
+    Queries/ - React Query hooks and their helpers: every server query and mutation
     Dependency/ - The dependency context and its default implementations
     Routing/ - Code related to routing and urls
     FormState/ - Helpers that turn service attributes into form fields
-  ui/src/ - @inmanta/web-console-ui, components used by more than one feature (or a feature and the shell)
+  ui/src/ - @inmanta/web-console-ui, domain-agnostic components used by more than one feature (or a feature and the shell), see [Shared components](#shared-components)
     Components/ - Including the modal and alert providers (ModalProvider, AppAlertProvider): the shell renders them, the test helpers re-export them for tests
     Presenters/, Styles/, Utils/
   shell/src/ - @inmanta/web-console-shell, the app frame: header, sidebar, breadcrumbs, global providers, auth, startup
@@ -80,7 +80,24 @@ Every package and app is a Yarn workspace with its own `package.json`. Another p
 
 Each package also lists the third-party packages it imports in its own `package.json`: `dependencies` for the code that ships, `devDependencies` for tests and test helpers. Two cases are easy to miss: a package also lists the required peer dependencies of what it uses (e.g. `oidc-client-ts` for `react-oidc-context`, `victory` for `@patternfly/react-charts`), and `test-utils` lists what its helpers import as `dependencies`, because other packages' tests run them. `yarn lint` checks this (`import/no-extraneous-dependencies`) and runs the Yarn constraints (`yarn.config.cjs`): every package uses the same version of a dependency, the GraphiQL packages are only allowed in the graphiql feature, and an OSS package never depends on an ISO one, directly or through other packages. The root `package.json` keeps the build, lint and test tools.
 
-Each slice (a folder in a package's `Slices/`) uses the same layers: `Core/` for its types and contracts, `Data/` for transformations and implementations, `UI/` for its components.
+## Slices
+
+A slice is a folder in a package's `Slices/`. It has two layers:
+
+- `Core/`: its route (`Route.ts`), and the types and React contexts only this slice uses.
+- `UI/`: its components, and the presenters and helpers that turn data into what they show.
+
+There is no `Data/` layer, and no other folder next to `Core/` and `UI/`. Test fixtures follow the fixture rule (#8057).
+
+## Queries
+
+Every server query and mutation lives in the web-console core layer (`packages/core/src/Queries`), however many slices use it. A slice imports it from there; it never defines its own.
+
+## Shared components
+
+`ui` holds components that more than one feature (or a feature and the shell) uses, and they stay domain-agnostic: a `ui` component never imports a query or mutation from the web-console core layer. It gets its data and its actions through props. Domain types (`@inmanta/web-console-core/Domain`) are fine.
+
+Three components don't follow this yet: `AttributeList` (`FileBlock` fetches the file), `FieldInputs` (suggestions, related services and their instances) and `ResourceActions` (deploy, repair, dry run and their version selects). Their extraction is still open (#8050).
 
 ## Builds and tests
 

@@ -1,5 +1,5 @@
 import { ServiceInstanceModel, ServiceModel } from "@inmanta/web-console-core";
-import { getAvailableStateTargets, getExpertStateTargets, isTransferDisabled } from "../Utils";
+import { getAvailableStateTargets, getExpertStateTargets, isTransferDisabled } from "../UI/Utils";
 import { instanceData, instanceDataDeleted, serviceModel } from "./mockData";
 
 describe("isTransferDisabled", () => {

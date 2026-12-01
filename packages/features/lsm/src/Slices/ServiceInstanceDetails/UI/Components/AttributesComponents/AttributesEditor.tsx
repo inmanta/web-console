@@ -19,7 +19,7 @@ import {
 } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
 import { JSONEditor } from "@inmanta/web-console-feature-lsm/Components/JSONEditor";
 import { InstanceDetailsContext } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Core/Context";
-import { AttributeSets } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Utils";
+import { AttributeSets } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI/Utils";
 import { Spinner } from "@inmanta/web-console-ui/Components/Spinner";
 interface Props {
   dropdownOptions: string[];

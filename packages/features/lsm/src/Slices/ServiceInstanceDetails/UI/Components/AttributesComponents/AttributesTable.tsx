@@ -35,7 +35,7 @@ import {
   formatTreeRowData,
   sortTreeRows,
   TreeRowData,
-} from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Utils";
+} from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI/Utils";
 
 interface Props {
   dropdownOptions: string[];

@@ -17,7 +17,7 @@ import { SetStateButtonDefaults } from "@inmanta/web-console-feature-lsm/Compone
 import {
   getAvailableStateTargets,
   StateTarget,
-} from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Utils";
+} from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI/Utils";
 import { MarkdownCard } from "@inmanta/web-console-feature-lsm/Slices/ServiceInventory/UI/Tabs/MarkdownCard";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { DynamicFAIcon } from "@inmanta/web-console-ui/Components/FaIcon";

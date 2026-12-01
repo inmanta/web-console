@@ -4,7 +4,7 @@ import { words } from "@inmanta/web-console-core";
 import { useUrlStateWithString } from "@inmanta/web-console-core/Common";
 import { ResourceActions } from "@inmanta/web-console-ui/Components/ResourceActions";
 import { InstanceDetailsContext } from "../../../Core/Context";
-import { buildInstanceResourceActionScopes } from "../../../Core/resourceActionScopes";
+import { buildInstanceResourceActionScopes } from "../../Utils/resourceActionScopes";
 import { InstanceActions } from "../InstanceActions";
 import { StateLabel } from "./HistorySection";
 

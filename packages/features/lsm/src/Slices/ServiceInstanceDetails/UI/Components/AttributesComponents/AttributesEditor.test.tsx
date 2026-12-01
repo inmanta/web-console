@@ -4,7 +4,7 @@ import { userEvent } from "@testing-library/user-event";
 import { InstanceAttributeModel, ServiceModel } from "@inmanta/web-console-core";
 import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
 import { InstanceDetailsContext } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Core/Context";
-import { AttributeSets } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Utils";
+import { AttributeSets } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI/Utils";
 import { instanceData } from "../../../Test/mockData";
 import { SetupWrapper } from "../../../Test/mockSetup";
 import { AttributesEditor } from "./AttributesEditor";
