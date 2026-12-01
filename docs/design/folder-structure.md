@@ -97,7 +97,7 @@ Every server query and mutation lives in the web-console core layer (`packages/c
 
 `ui` holds components that more than one feature (or a feature and the shell) uses, and they stay domain-agnostic: a `ui` component never imports a query or mutation from the web-console core layer. It gets its data and its actions through props. Domain types (`@inmanta/web-console-core/Domain`) are fine.
 
-Three components don't follow this yet: `AttributeList` (`FileBlock` fetches the file), `FieldInputs` (suggestions, related services and their instances) and `ResourceActions` (deploy, repair, dry run and their version selects). Their extraction is still open (#8050).
+Three components don't follow this yet: `AttributeList` (`FileBlock` fetches the file), `FieldInputs` (suggestions, related services and their instances) and `ResourceActions` (deploy, repair, dry run and their version selects). Their data access gets injected in #8121.
 
 ## Builds and tests
 
