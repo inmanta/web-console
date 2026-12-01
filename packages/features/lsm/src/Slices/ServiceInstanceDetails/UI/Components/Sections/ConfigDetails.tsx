@@ -11,8 +11,8 @@ import {
 import { Config, VersionedServiceInstanceIdentifier, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { usePostInstanceConfig } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
-import { DefaultSwitch } from "@inmanta/web-console-feature-lsm/Components/DefaultSwitch";
 import { SettingsList } from "@inmanta/web-console-feature-lsm/Components/SettingsList";
+import { DefaultSwitch } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI/Components/DefaultSwitch";
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
 
 interface Props {

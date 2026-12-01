@@ -4,11 +4,8 @@ import { userEvent } from "@testing-library/user-event";
 import { ServiceModel } from "@inmanta/web-console-core";
 import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
 import { historyData } from "@inmanta/web-console-test-utils/Data/InstanceHistory";
-import * as Service from "@inmanta/web-console-test-utils/Data/Service";
-import * as State from "@inmanta/web-console-test-utils/Data/Service/State";
 import { InstanceDetailsContext } from "../Core/Context";
 import { HistorySection } from "../UI/Components/Sections";
-import { StateLabel } from "../UI/Components/Sections/HistorySection";
 import { instanceData } from "./mockData";
 import { SetupWrapper } from "./mockSetup";
 
@@ -89,30 +86,5 @@ describe("HistorySection infinite query", () => {
 
     await userEvent.click(button);
     expect(fetchNextPage).toHaveBeenCalled();
-  });
-});
-
-describe("StateLabel", () => {
-  it("renders the matching lifecycle state's web_label, web_icon and web_description (issue #7094)", async () => {
-    const service: ServiceModel = {
-      ...Service.a,
-      lifecycle: {
-        ...Service.a.lifecycle,
-        states: Service.a.lifecycle.states.map((state) =>
-          state.name === State.withAnnotations.name ? State.withAnnotations : state
-        ),
-      },
-    };
-
-    render(<StateLabel service={service} state="creating" />);
-
-    expect(screen.getByText("Creating")).toBeVisible();
-    expect(screen.getByTestId("FaCogs")).toBeVisible();
-
-    await userEvent.hover(screen.getByText("Creating"));
-
-    expect(await screen.findByRole("tooltip")).toHaveTextContent(
-      "The service is being deployed for the first time."
-    );
   });
 });

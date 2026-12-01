@@ -42,22 +42,23 @@ packages/
       Slices/ - The composer pages: creator, editor, viewer
     environment/src/ - The environment pages: dashboard, settings, create environment
       index.ts - environmentFeature, its FeatureModule
-      Components/ - The components only the environment pages use: DictEditor, ImageUpload, InlineEditable
+      Components/ - The components several environment pages use: ImageUpload, InlineEditable
       Slices/ - The environment pages
     graphiql/src/ - The GraphiQL page, to explore the orchestrator GraphQL API
       index.ts - graphiqlFeature, its FeatureModule
       Slices/ - The GraphiQL page
     lsm/src/ - The Lifecycle Service Manager: catalog and service details, inventory and instance details, create/edit/duplicate, orders, events and diagnose
       index.ts - lsmFeature, its FeatureModule
-      Components/ - The components only lsm uses, e.g. ServiceInstanceForm, TreeTable, EventsTable
+      Components/ - The components several lsm pages use, e.g. ServiceInstanceForm, TreeTable, StateLabel
+      Common/ - The non-component code several lsm pages use, e.g. StateUtils
       Slices/ - The lsm pages
     orchestration-engine/src/ - The Orchestration Engine: compile reports, desired state, compliance check, parameters
       index.ts - orchestrationEngineFeature, its FeatureModule
-      Components/ - The components only the orchestration engine uses, e.g. DiffWizard, Timeline
+      Components/ - The components several orchestration engine pages use, e.g. DiffWizard, CompileWidget
       Slices/ - The orchestration engine pages
     resource-manager/src/ - The Resource Manager: resources and their details, discovered resources, agents, facts
       index.ts - resourceManagerFeature, its FeatureModule
-      Components/ - The components only the resource manager uses: AddableSelectInput, CodeText, RequiresTable
+      Components/ - The components several resource manager pages use: DiscoveredResourceLink
       Slices/ - The resource manager pages
     user-management/src/ - The user management page: users, their passwords and roles
       index.ts - userManagementFeature, its FeatureModule
