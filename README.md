@@ -105,7 +105,7 @@ The base url of the backend services can also be specified here, e.g.:
 
 ### Testing the Web-console with Cypress
 
-Cypress is configured per suite in the `cypress.config*.cjs` files (or command line arguments). It is always best to run the install commands from the web-console repository.
+Cypress is configured per suite in the `cypress.config*.cjs` files, on top of the settings they share in `cypress.config.shared.cjs` (or command line arguments). It is always best to run the install commands from the web-console repository.
 
 #### ISO
 

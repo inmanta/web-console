@@ -7,7 +7,7 @@ import { Messages, registerMessages } from "@inmanta/web-console-core/I18n/Words
 
 // Register the English messages of every layer and feature, as the shell does when the app starts.
 const messageModules = import.meta.glob<Record<string, Messages>>(
-  ["/src/**/messages.{ts,tsx}", "/packages/**/messages.{ts,tsx}"],
+  "/packages/**/messages.{ts,tsx}",
   { eager: true }
 );
 Object.values(messageModules).forEach((module) => Object.values(module).forEach(registerMessages));

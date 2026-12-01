@@ -5,7 +5,7 @@ import { registerAppMessages } from "@inmanta/web-console-shell/registerAppMessa
 import { app } from "./app";
 
 const messageModules = import.meta.glob<Record<string, WordsModule.Messages>>(
-  ["/src/**/messages.{ts,tsx}", "/packages/**/messages.{ts,tsx}"],
+  "/packages/**/messages.{ts,tsx}",
   { eager: true }
 );
 
