@@ -3,7 +3,7 @@ import { ButtonVariant, Flex, FlexItem } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
 import { useGetDiscoveredResourceDetails } from "@inmanta/web-console-core/Queries/Slices/DiscoveredResources/useGetDiscoveredResourceDetails";
 import { useRouteParams } from "@inmanta/web-console-core/Routing";
-import { DiscoveredResourceLink } from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDiscovery/UI/Components";
+import { DiscoveredResourceLink } from "@inmanta/web-console-feature-resource-manager/Components/DiscoveredResourceLink";
 import { Description } from "@inmanta/web-console-ui/Components/Description";
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";

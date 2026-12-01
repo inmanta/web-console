@@ -2,11 +2,11 @@ import React, { useContext } from "react";
 import { Flex, FlexItem } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
 import { useUrlStateWithString } from "@inmanta/web-console-core/Common";
+import { StateLabel } from "@inmanta/web-console-feature-lsm/Components/StateLabel";
 import { ResourceActions } from "@inmanta/web-console-ui/Components/ResourceActions";
 import { InstanceDetailsContext } from "../../../Core/Context";
 import { buildInstanceResourceActionScopes } from "../../../Core/resourceActionScopes";
 import { InstanceActions } from "../InstanceActions";
-import { StateLabel } from "./HistorySection";
 
 /**
  * The Service Instance Details header actions: the Deploy/Repair/Dry run split button (scoped to this
