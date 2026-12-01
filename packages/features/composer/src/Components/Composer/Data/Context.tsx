@@ -1,5 +1,9 @@
 import { createContext, Dispatch, MutableRefObject, SetStateAction } from "react";
-import { ServiceModel, ServiceOrderItemRequest } from "@inmanta/web-console-core";
+import {
+  ServiceInstanceModel,
+  ServiceModel,
+  ServiceOrderItemRequest,
+} from "@inmanta/web-console-core";
 import { Inventories } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
 import { RelationsDictionary } from "./Helpers/createRelationsDictionary";
 import { ServiceEntityShape } from "./ServiceEntityShape";
@@ -75,8 +79,8 @@ interface ComposerContextInterface {
   canvasState: Map<string, ServiceEntityShape>;
   setCanvasState: Dispatch<SetStateAction<Map<string, ServiceEntityShape>>>;
   canvasActions: CanvasActions;
-  activeCell: ServiceEntityShape | null;
-  setActiveCell: (cell: ServiceEntityShape | null) => void;
+  activeShape: ServiceEntityShape | null;
+  setActiveShape: (shape: ServiceEntityShape | null) => void;
 
   /** The palette item being dragged onto the canvas, if any. */
   draggedItemRef: MutableRefObject<PaletteItem | null>;
@@ -95,7 +99,9 @@ interface ComposerContextInterface {
    * palette's Inventory tab uses it, so the tab calls this when it opens; it isn't polled.
    */
   refetchInventories: () => void;
-  serviceInstanceId: string | null;
+
+  /** The instance being edited or viewed; none for a new instance. */
+  serviceInstance: ServiceInstanceModel | null;
   editable: boolean;
   serviceOrderItems: Map<string, ServiceOrderItemRequest>;
   hasValidationErrors: boolean;
@@ -118,8 +124,8 @@ export const composerContext: ComposerContextInterface = {
     disconnectShapes: noop,
     refresh: noop,
   },
-  activeCell: null,
-  setActiveCell: noop,
+  activeShape: null,
+  setActiveShape: noop,
   draggedItemRef: { current: null },
   mainService: null,
   serviceCatalog: [],
@@ -127,7 +133,7 @@ export const composerContext: ComposerContextInterface = {
   inventoriesError: null,
   isFetchingInventories: false,
   refetchInventories: noop,
-  serviceInstanceId: null,
+  serviceInstance: null,
   editable: false,
   serviceOrderItems: new Map(),
   hasValidationErrors: false,
