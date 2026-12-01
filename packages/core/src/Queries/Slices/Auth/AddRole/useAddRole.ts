@@ -20,7 +20,6 @@ export const useAddRole = (
 
   return useMutation<void, Error, { role: string; environment: string }>({
     mutationFn: (body) => post(`/api/v2/role_assignment/${username}`, body),
-    mutationKey: ["update-roles"],
     ...options,
   });
 };

@@ -44,7 +44,6 @@ export const usePatchAttributesExpert = (
   return useMutation({
     mutationFn: (data) =>
       patch(`/lsm/v2/service_inventory/${service_entity}/${instance_id}/expert`, data),
-    mutationKey: ["patch_expert_edit", instance_id, service_entity, env],
     ...options,
   });
 };

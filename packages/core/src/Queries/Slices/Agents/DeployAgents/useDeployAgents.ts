@@ -47,7 +47,6 @@ export const useDeployAgents = (
         agent_trigger_method: method,
         agents: agents,
       }),
-    mutationKey: ["deploy_agents", env],
     ...options,
   });
 };

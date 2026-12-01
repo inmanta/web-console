@@ -32,7 +32,6 @@ export const usePutAttributes = (
   return useMutation({
     mutationFn: ({ fields, updatedAttributes }) =>
       put(url, getBodyPut(fields, updatedAttributes, version)),
-    mutationKey: ["put_instance_attributes", service_entity, id, version, env],
     ...options,
   });
 };

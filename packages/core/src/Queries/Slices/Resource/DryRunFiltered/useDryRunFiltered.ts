@@ -58,7 +58,6 @@ export const useDryRunFiltered = (
 
       return { id: data.id, modelVersion: data.model };
     },
-    mutationKey: ["dryrun_filtered", env],
     ...options,
     onSuccess: async (...args) => {
       // Waits for the open lists to include the new dry run, so the caller can select it right away.
