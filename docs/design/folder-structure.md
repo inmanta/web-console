@@ -107,4 +107,4 @@ TypeScript 7's incremental build can keep a stale error after a declaration in a
 - Fixtures that several packages use live in `packages/test-utils/src/Data`, test helpers in `packages/test-utils/src/Utils`. `test-utils` can't depend on a feature, so a feature's fixtures stay in the feature, and another package's tests import them from there (the ISO app's tests use `ServiceInstanceDetails/Test`).
 - No fixtures in source folders (`Core/`, `UI/`, `Common/`, `Domain/`).
 - Fixture exports are camelCase and say what they hold: `agentsResponse`, `pendingDryRun`, `unreadNotification`, not `a`, `data` or `response`.
-- ESLint treats every file in a `Test/` folder as test code (`testFiles` in `eslint.config.js`).
+- ESLint treats every file in a `Test/` folder as test code (`testFiles` in `eslint.config.js`), and code that ships can't import from one (`importBoundaryZones` in `eslint.layers.js`).

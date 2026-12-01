@@ -119,7 +119,7 @@ function setup(search = "", env = EnvironmentDetails.env, page = <View version="
 describe("ComplianceCheck page", () => {
   const server = setupTestServer(
     http.get("/api/v2/dryrun/123", () => {
-      return HttpResponse.json(Mock.listResponse);
+      return HttpResponse.json(Mock.dryRunsResponse);
     }),
     http.get("/api/v2/desiredstate", () =>
       HttpResponse.json(modelVersionResponse(DesiredStateVersionStatus.active))
@@ -145,7 +145,7 @@ describe("ComplianceCheck page", () => {
   test("GIVEN ComplianceCheck page THEN user sees latest dry run report", async () => {
     server.use(
       http.get("/api/v2/dryrun/123", () => {
-        return HttpResponse.json(Mock.listResponse);
+        return HttpResponse.json(Mock.dryRunsResponse);
       }),
       http.get(`/api/v2/dryrun/123/${Mock.filteredDryRun.id}`, () => {
         return HttpResponse.json(Mock.reportResponse);
@@ -158,7 +158,7 @@ describe("ComplianceCheck page", () => {
     const select = await screen.findByRole("button", { name: "ReportListSelect" });
 
     expect(select).toBeInTheDocument();
-    expect(select).toHaveTextContent(datePresenter.getFull(Mock.listResponse.data[0].date));
+    expect(select).toHaveTextContent(datePresenter.getFull(Mock.dryRunsResponse.data[0].date));
 
     await userEvent.click(select);
 
@@ -247,13 +247,13 @@ describe("ComplianceCheck page", () => {
   });
 
   test("GIVEN ComplianceCheck page WHEN user clicks on 'Dry run' THEN a full model dry run starts and gets selected", async () => {
-    let data = Mock.listResponse;
+    let data = Mock.dryRunsResponse;
     server.use(
       http.get("/api/v2/dryrun/123", () => {
         return HttpResponse.json(data);
       }),
       http.post("/api/v2/dryrun/123", () => {
-        data = { data: [Mock.pendingDryRun, ...Mock.listOfReports] };
+        data = { data: [Mock.pendingDryRun, ...Mock.dryRuns] };
 
         return HttpResponse.json({ data: Mock.pendingDryRun.id });
       })
@@ -407,7 +407,7 @@ describe("ComplianceCheck page", () => {
 
       // Instances show by the labels stored with each report. createReportScopeParts is tested in
       // helpers.test.ts; this checks that each option shows its own scope label.
-      const scopeLabels = Mock.listOfReports.map((report) => createReportScopeParts(report).label);
+      const scopeLabels = Mock.dryRuns.map((report) => createReportScopeParts(report).label);
       const options = screen.getAllByRole("option");
 
       expect(

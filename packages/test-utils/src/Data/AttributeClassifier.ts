@@ -1,4 +1,4 @@
-import { ClassifiedAttribute } from "@inmanta/web-console-core/Common/AttributeClassifier/ClassifiedAttribute";
+import type { ClassifiedAttribute } from "@inmanta/web-console-core/Common/AttributeClassifier/ClassifiedAttribute";
 import { JsonFormatter } from "@inmanta/web-console-core/Common/JsonFormatter";
 import { XmlFormatter } from "@inmanta/web-console-core/Common/XmlFormatter";
 

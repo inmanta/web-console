@@ -7,7 +7,7 @@ import {
   getAvailableAttributesSets,
   sortTreeRows,
   TreeRowData,
-} from ".";
+} from "./AttributeUtils";
 
 const mockServiceModel = {
   name: "TestService",

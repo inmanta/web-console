@@ -1,6 +1,6 @@
 import { ServiceInstanceModel, ServiceModel } from "@inmanta/web-console-core";
 import { instanceData, instanceDataDeleted, serviceModel } from "../Test/mockData";
-import { getAvailableStateTargets, getExpertStateTargets, isTransferDisabled } from ".";
+import { getAvailableStateTargets, getExpertStateTargets, isTransferDisabled } from "./StateUtils";
 
 describe("isTransferDisabled", () => {
   it("should return true when serviceEntity is undefined", () => {

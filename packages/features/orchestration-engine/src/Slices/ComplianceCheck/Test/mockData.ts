@@ -56,10 +56,10 @@ const pendingFilteredDryRun: DryRun = {
   context: { web_instance_labels: { [ServiceInstance.a.id]: filteredInstanceLabel } },
 };
 
-export const listOfReports = [filteredDryRun, finishedDryRun, pendingFilteredDryRun];
+export const dryRuns = [filteredDryRun, finishedDryRun, pendingFilteredDryRun];
 
-export const listResponse: { data: DryRun[] } = {
-  data: listOfReports,
+export const dryRunsResponse: { data: DryRun[] } = {
+  data: dryRuns,
 };
 
 export const reportResponse: { data: DryRunReport } = {
