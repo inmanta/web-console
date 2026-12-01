@@ -10,7 +10,7 @@ import {
   PageInfo,
   mapStatusToGraphQLFilter,
 } from "@inmanta/web-console-core/Queries/Slices/Resource";
-import { response } from "@inmanta/web-console-feature-resource-manager/Slices/Agents";
+import { response } from "@inmanta/web-console-feature-resource-manager/Slices/Agents/Core/Mock";
 import {
   EnvironmentDetails,
   MockedDependencyProvider,
