@@ -6,7 +6,7 @@ import {
   getAvailableAttributesSets,
   sortTreeRows,
   TreeRowData,
-} from "../Utils";
+} from "../UI/Utils";
 import { instanceData } from "./mockData";
 
 const mockServiceModel = {

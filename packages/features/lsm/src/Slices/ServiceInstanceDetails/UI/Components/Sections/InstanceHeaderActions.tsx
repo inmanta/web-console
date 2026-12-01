@@ -5,7 +5,7 @@ import { useUrlStateWithString } from "@inmanta/web-console-core/Common";
 import { StateLabel } from "@inmanta/web-console-feature-lsm/Components/StateLabel";
 import { ResourceActions } from "@inmanta/web-console-ui/Components/ResourceActions";
 import { InstanceDetailsContext } from "../../../Core/Context";
-import { buildInstanceResourceActionScopes } from "../../../Core/resourceActionScopes";
+import { buildInstanceResourceActionScopes } from "../../Utils/resourceActionScopes";
 import { InstanceActions } from "../InstanceActions";
 
 /**

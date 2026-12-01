@@ -14,7 +14,7 @@ import { SearchSelect } from "@inmanta/web-console-feature-lsm/Slices/ServiceIns
 import {
   AttributeSets,
   getAvailableAttributesSets,
-} from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Utils";
+} from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI/Utils";
 import { DiffEditor } from "@inmanta/web-console-ui/Components/DiffEditor";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
 
