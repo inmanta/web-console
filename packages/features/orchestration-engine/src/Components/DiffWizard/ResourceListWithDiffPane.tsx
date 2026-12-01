@@ -133,8 +133,8 @@ const OutlinedPanel = styled(Panel)`
 `;
 
 /**
- * The drawer body at the height of the drawer, not the height of the resource list, so the list
- * scrolls in its own container and draws only the rows in view.
+ * `min-height: 0` overrides the flex item's `min-height: auto`, so the body shrinks to the drawer
+ * instead of growing with the resource list.
  */
 const ResourceListDrawerContentBody = styled(DrawerContentBody)`
   min-height: 0;

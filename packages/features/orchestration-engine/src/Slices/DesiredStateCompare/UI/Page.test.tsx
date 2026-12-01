@@ -13,8 +13,8 @@ import {
   getResourceListRow,
   getResourceListRows,
   selectResource,
-} from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/Spec/resourceListQueries";
-import { mockResourceListViewport } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/Spec/resourceListViewport";
+} from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/Test/resourceListQueries";
+import { mockResourceListViewport } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/Test/resourceListViewport";
 import { getAttributeValueOrId } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/helpers";
 import {
   MockedDependencyProvider,

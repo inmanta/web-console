@@ -84,15 +84,22 @@ describe("getDrawnRowIndexes", () => {
 });
 
 describe("getDrawnResourceListTbodies", () => {
-  // Every row is 10 px high, so the table is 50 px high.
+  const ROW_HEIGHT = 10;
   const rows = getResourceListTableRows([
     { status: "modified", startIndex: 0, items: [modifiedC] },
     { status: "added", startIndex: 1, items: [addedA, addedB] },
   ]);
-  const getDrawnRow = (index: number) => ({ index, start: index * 10, end: index * 10 + 10 });
+  const totalHeight = rows.length * ROW_HEIGHT;
+  const getDrawnRow = (index: number) => ({
+    index,
+    start: index * ROW_HEIGHT,
+    end: (index + 1) * ROW_HEIGHT,
+  });
 
   it("splits the drawn rows into one table body per status group", () => {
-    expect(getDrawnResourceListTbodies(rows, [0, 1, 2, 3, 4].map(getDrawnRow), 50)).toEqual([
+    expect(
+      getDrawnResourceListTbodies(rows, [0, 1, 2, 3, 4].map(getDrawnRow), totalHeight)
+    ).toEqual([
       {
         status: "modified",
         rows: [
@@ -112,21 +119,21 @@ describe("getDrawnResourceListTbodies", () => {
   });
 
   it("puts a spacer in place of the rows that aren't drawn, between and after the drawn rows", () => {
-    expect(getDrawnResourceListTbodies(rows, [0, 3].map(getDrawnRow), 50)).toEqual([
+    expect(getDrawnResourceListTbodies(rows, [0, 3].map(getDrawnRow), totalHeight)).toEqual([
       { status: "modified", rows: [{ kind: "drawn", rowIndex: 0 }] },
       {
         status: "added",
         rows: [
-          { kind: "spacer", height: 20, key: "spacer-before-3" },
+          { kind: "spacer", height: 2 * ROW_HEIGHT, key: "spacer-before-3" },
           { kind: "drawn", rowIndex: 3 },
-          { kind: "spacer", height: 10, key: "spacer-end" },
+          { kind: "spacer", height: ROW_HEIGHT, key: "spacer-end" },
         ],
       },
     ]);
   });
 
   it("returns no table bodies without drawn rows", () => {
-    expect(getDrawnResourceListTbodies(rows, [], 50)).toEqual([]);
+    expect(getDrawnResourceListTbodies(rows, [], totalHeight)).toEqual([]);
   });
 });
 

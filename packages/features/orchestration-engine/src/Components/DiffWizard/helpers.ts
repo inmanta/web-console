@@ -92,12 +92,6 @@ export const getDrawnRowIndexes = (range: Range, selectedRowIndex: number): numb
  * Gets the table bodies of the drawn rows of the resource list, one per status group. Before each
  * drawn row that doesn't follow the previous one, and after the last, a spacer takes the height of
  * the rows that aren't drawn, so the table keeps the height of all its rows.
- *
- * @example
- * // rows: modified header, resource, added header, resource; each 10 px high, the last two drawn
- * getDrawnResourceListTbodies(rows, [{ index: 2, start: 20, end: 30 }, { index: 3, start: 30, end: 40 }], 40)
- * // [{ status: "added", rows: [{ kind: "spacer", height: 20, key: "spacer-before-2" },
- * //   { kind: "drawn", rowIndex: 2 }, { kind: "drawn", rowIndex: 3 }] }]
  */
 export const getDrawnResourceListTbodies = (
   rows: ResourceListTableRow[],
