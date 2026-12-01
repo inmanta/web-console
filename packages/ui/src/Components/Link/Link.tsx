@@ -1,5 +1,6 @@
 import React, { forwardRef } from "react";
 import { Link as RRLink, useLocation } from "react-router";
+import { Flex } from "@patternfly/react-core";
 import { ExternalLinkAltIcon } from "@patternfly/react-icons";
 import styled from "styled-components";
 import { words } from "@inmanta/web-console-core";
@@ -67,12 +68,18 @@ export const Link: React.FC<Props> = forwardRef<HTMLAnchorElement, Props>(
         $variant={variant}
         $fitContent={fitContent}
       >
-        {children}
-        {opensInNewTab && (
-          <>
-            {" "}
+        {opensInNewTab ? (
+          <Flex
+            component="span"
+            display={{ default: "inlineFlex" }}
+            gap={{ default: "gapXs" }}
+            alignItems={{ default: "alignItemsCenter" }}
+          >
+            {children}
             <ExternalLinkAltIcon title={words("link.opensInNewTab")} />
-          </>
+          </Flex>
+        ) : (
+          children
         )}
       </StyledRRLink>
     );
