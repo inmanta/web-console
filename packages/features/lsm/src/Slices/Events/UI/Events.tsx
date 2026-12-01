@@ -2,12 +2,12 @@ import React, { useCallback, useMemo, useState } from "react";
 import { ServiceModel, hasAnySetValue, words } from "@inmanta/web-console-core";
 import { usePaginatedTable } from "@inmanta/web-console-core/Common";
 import { useGetInstanceEvents } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
+import { Filter } from "@inmanta/web-console-feature-lsm/Slices/Events/Core/Types";
 import {
   createEventsTablePresenter,
   EventsTableWrapper,
   EventsTableBody,
-} from "@inmanta/web-console-feature-lsm/Components/EventsTable";
-import { Filter } from "@inmanta/web-console-feature-lsm/Slices/Events/Core/Types";
+} from "@inmanta/web-console-feature-lsm/Slices/Events/UI/Components/EventsTable";
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { FilterDrawer, countActiveFilters } from "@inmanta/web-console-ui/Components/FilterDrawer";

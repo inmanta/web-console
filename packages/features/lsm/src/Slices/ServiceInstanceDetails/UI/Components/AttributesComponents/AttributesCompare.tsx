@@ -10,11 +10,11 @@ import {
 } from "@patternfly/react-core";
 import { InstanceAttributeModel, words } from "@inmanta/web-console-core";
 import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
-import { SearchSelect } from "@inmanta/web-console-feature-lsm/Components/SearchSelect";
+import { SearchSelect } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI/Components/SearchSelect";
 import {
   AttributeSets,
   getAvailableAttributesSets,
-} from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Utils";
+} from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI/Utils";
 import { DiffEditor } from "@inmanta/web-console-ui/Components/DiffEditor";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
 

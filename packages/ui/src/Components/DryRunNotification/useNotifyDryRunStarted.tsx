@@ -5,7 +5,7 @@ import { EyeIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
-import { StartedDryRun } from "@inmanta/web-console-core/Queries/Slices/Resource";
+import { StartedDryRun } from "@inmanta/web-console-core/Domain/DryRun";
 import { useNavigateTo } from "@inmanta/web-console-core/Routing";
 import { createReportSearch } from "@inmanta/web-console-core/Routing/ReportSearch";
 

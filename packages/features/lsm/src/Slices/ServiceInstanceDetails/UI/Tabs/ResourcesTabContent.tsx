@@ -2,7 +2,7 @@ import React, { useContext } from "react";
 import { Content, TabContent, TabContentBody } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
 import { useGetInstanceResources } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
-import { ResourceTable } from "@inmanta/web-console-feature-lsm/Components/ResourceTable";
+import { ResourceTable } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI/Components/ResourceTable";
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";

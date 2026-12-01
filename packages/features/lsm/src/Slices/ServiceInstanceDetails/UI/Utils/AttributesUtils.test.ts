@@ -1,6 +1,6 @@
 import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
 import { historyData } from "@inmanta/web-console-test-utils/Data/InstanceHistory";
-import { instanceData } from "../Test/mockData";
+import { instanceData } from "../../Test/mockData";
 import {
   formatTreeRowData,
   getAttributeSetsFromInstance,

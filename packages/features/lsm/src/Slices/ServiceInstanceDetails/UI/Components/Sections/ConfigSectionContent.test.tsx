@@ -10,7 +10,6 @@ import { userEvent } from "@testing-library/user-event";
 import { HttpResponse, http } from "msw";
 import { ServiceModel, VersionedServiceInstanceIdentifier, words } from "@inmanta/web-console-core";
 import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
-import { InstanceDetailsContext } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Core/Context";
 import {
   Service,
   ServiceInstance,
@@ -19,6 +18,7 @@ import {
 } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
+import { InstanceDetailsContext } from "../../../Core/Context";
 import { ConfigSectionContent } from "./ConfigSectionContent";
 
 // Mock the instance config hooks from @inmanta/web-console-core/Queries/Slices/ServiceInstance

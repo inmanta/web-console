@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Dropdown, DropdownList, MenuToggle, MenuToggleElement } from "@patternfly/react-core";
 import { EllipsisVIcon } from "@patternfly/react-icons";
-import { DiscoveredResourceLink } from "./DiscoveredResourceLink";
+import { DiscoveredResourceLink } from "@inmanta/web-console-feature-resource-manager/Components/DiscoveredResourceLink";
 
 interface Props {
   managedResourceId: string | null;

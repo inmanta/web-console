@@ -1,9 +1,9 @@
 import React, { useContext } from "react";
 import { VersionedServiceInstanceIdentifier } from "@inmanta/web-console-core";
 import { useGetInstanceConfig } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
-import { InstanceDetailsContext } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Core/Context";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
+import { InstanceDetailsContext } from "../../../Core/Context";
 import { ConfigDetails } from "./ConfigDetails";
 
 interface Props {
