@@ -42,18 +42,6 @@ export const FilterWidgetComponent: React.FC<FilterWidgetComponentProps> = ({
     setFilter
   );
 
-  const handleAddType = (type: string) => addString("type", type);
-  const handleAddValue = (value: string) => addString("value", value);
-  const handleAddAgent = (agent: string) => addString("agent", agent);
-
-  const removeTypeChip = (id: string) => removeStringChip("type", id);
-  const removeAgentChip = (id: string) => removeStringChip("agent", id);
-  const removeValueChip = (id: string) => removeStringChip("value", id);
-
-  const clearTypeFilters = () => clearStringGroup("type");
-  const clearAgentFilters = () => clearStringGroup("agent");
-  const clearValueFilters = () => clearStringGroup("value");
-
   // Status changes must also set disregardDefault (it suppresses the default !orphaned view),
   // passed as the actions' patch argument.
   const handleStatusChange = (statuses: string[]) => {
@@ -87,9 +75,7 @@ export const FilterWidgetComponent: React.FC<FilterWidgetComponentProps> = ({
                 title={<TabTitleText>{words("resources.filters.tabs.resource")}</TabTitleText>}
               >
                 <ResourceFilterForm
-                  onAddType={handleAddType}
-                  onAddValue={handleAddValue}
-                  onAddAgent={handleAddAgent}
+                  onAddResourceIdFilter={addString}
                   onChangeStatus={handleStatusChange}
                   filter={filter}
                 />
@@ -119,13 +105,9 @@ export const FilterWidgetComponent: React.FC<FilterWidgetComponentProps> = ({
           <ActiveFiltersSection
             filter={filter}
             onResetFilters={() => setFilter({})}
-            removeTypeChip={removeTypeChip}
-            removeAgentChip={removeAgentChip}
-            removeValueChip={removeValueChip}
+            removeResourceIdChip={removeStringChip}
+            clearResourceIdFilters={clearStringGroup}
             removeStatusChip={removeStatusChip}
-            clearTypeFilters={clearTypeFilters}
-            clearAgentFilters={clearAgentFilters}
-            clearValueFilters={clearValueFilters}
             clearStatusFilters={clearStatusFilters}
             removeServiceEntityChip={removeServiceEntityChip}
             clearServiceEntities={clearServiceEntities}

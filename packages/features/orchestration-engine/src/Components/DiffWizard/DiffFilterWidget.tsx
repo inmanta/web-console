@@ -16,10 +16,11 @@ import {
   ActiveFilters,
   FilterDrawerPanelContent,
   getFilterActions,
+  getResourceIdFilterFields,
 } from "@inmanta/web-console-ui/Components/FilterDrawer";
 import { MultiTextSelect } from "@inmanta/web-console-ui/Components/MultiTextSelect";
 import { DiffStatusLetterLabel } from "./DiffStatusLetterLabel";
-import { DiffFilter, DiffFilterIdKey, RESOURCE_LIST_STATUS_ORDER } from "./types";
+import { DiffFilter, RESOURCE_LIST_STATUS_ORDER } from "./types";
 
 interface Props {
   filter: DiffFilter;
@@ -27,36 +28,6 @@ interface Props {
   statusCounts: Map<Diff.Status, number> | undefined;
   onClose: () => void;
 }
-
-/**
- * Gets the resource id filter fields of the drawer, in the order it shows them, with the texts of
- * each field.
- */
-const getIdFields = (): {
-  key: DiffFilterIdKey;
-  label: string;
-  placeholder: string;
-  hint: string;
-}[] => [
-  {
-    key: "type",
-    label: words("type"),
-    placeholder: words("resources.filters.resource.type.placeholder"),
-    hint: words("resources.filters.resource.type.hint"),
-  },
-  {
-    key: "agent",
-    label: words("resources.filters.resource.agent.label"),
-    placeholder: words("resources.filters.resource.agent.textPlaceholder"),
-    hint: words("resources.filters.resource.agent.hint"),
-  },
-  {
-    key: "value",
-    label: words("value"),
-    placeholder: words("resources.filters.resource.value.placeholder"),
-    hint: words("resources.filters.resource.value.hint"),
-  },
-];
 
 /**
  * Gets the display text of a status chip in the active filters, like the status option.
@@ -87,7 +58,7 @@ export const DiffFilterWidget: React.FC<Props> = ({ filter, setFilter, statusCou
     setFilter
   );
   const selectedStatuses = filter.status ?? [];
-  const idFields = getIdFields();
+  const idFields = getResourceIdFilterFields();
 
   return (
     <FilterDrawerPanelContent title={words("filters")} onClose={onClose}>

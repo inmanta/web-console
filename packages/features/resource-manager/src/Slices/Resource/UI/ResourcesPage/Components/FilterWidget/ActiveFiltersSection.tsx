@@ -1,18 +1,19 @@
 import React from "react";
 import { StackItem } from "@patternfly/react-core";
 import { hasAnySetValue, Resource, words } from "@inmanta/web-console-core";
-import { ActiveFilterGroup, ActiveFilters } from "@inmanta/web-console-ui/Components/FilterDrawer";
+import {
+  ActiveFilterGroup,
+  ActiveFilters,
+  getResourceIdFilterFields,
+  ResourceIdFilterKey,
+} from "@inmanta/web-console-ui/Components/FilterDrawer";
 
 export interface ActiveFiltersSectionProps {
   filter: Resource.FilterWithDefaultHandling;
   onResetFilters: () => void;
-  removeTypeChip: (id: string) => void;
-  removeAgentChip: (id: string) => void;
-  removeValueChip: (id: string) => void;
+  removeResourceIdChip: (key: ResourceIdFilterKey, value: string) => void;
+  clearResourceIdFilters: (key: ResourceIdFilterKey) => void;
   removeStatusChip: (id: string) => void;
-  clearTypeFilters: () => void;
-  clearAgentFilters: () => void;
-  clearValueFilters: () => void;
   clearStatusFilters: () => void;
   removeServiceEntityChip: (entity: string) => void;
   clearServiceEntities: () => void;
@@ -30,13 +31,9 @@ export interface ActiveFiltersSectionProps {
  * @Props {ActiveFiltersSectionProps} - Component props.
  *  @prop {Resource.Filter} filter - Current filter state used to determine the active chips.
  *  @prop {() => void} onResetFilters - Resets all filters back to the default !orphaned state.
- *  @prop {(id: string) => void} removeTypeChip - Removes a single type chip.
- *  @prop {(id: string) => void} removeAgentChip - Removes a single agent chip.
- *  @prop {(id: string) => void} removeValueChip - Removes a single value chip.
+ *  @prop {(key: ResourceIdFilterKey, value: string) => void} removeResourceIdChip - Removes a single type, value or agent chip.
+ *  @prop {(key: ResourceIdFilterKey) => void} clearResourceIdFilters - Clears the entire set of type, value or agent filters.
  *  @prop {(id: string) => void} removeStatusChip - Removes a single status chip.
- *  @prop {() => void} clearTypeFilters - Clears the entire set of type filters.
- *  @prop {() => void} clearAgentFilters - Clears the entire set of agent filters.
- *  @prop {() => void} clearValueFilters - Clears the entire set of value filters.
  *  @prop {() => void} clearStatusFilters - Clears the entire set of status filters.
  *  @prop {(entity: string) => void} removeServiceEntityChip - Removes a single service entity chip.
  *  @prop {() => void} clearServiceEntities - Clears the entire set of service entity filters.
@@ -49,13 +46,9 @@ export interface ActiveFiltersSectionProps {
 export const ActiveFiltersSection: React.FC<ActiveFiltersSectionProps> = ({
   filter,
   onResetFilters,
-  removeTypeChip,
-  removeAgentChip,
-  removeValueChip,
+  removeResourceIdChip,
+  clearResourceIdFilters,
   removeStatusChip,
-  clearTypeFilters,
-  clearAgentFilters,
-  clearValueFilters,
   clearStatusFilters,
   removeServiceEntityChip,
   clearServiceEntities,
@@ -72,35 +65,17 @@ export const ActiveFiltersSection: React.FC<ActiveFiltersSectionProps> = ({
       onClear={onResetFilters}
       emptyStateBody={words("resources.filters.active.empty.body")}
     >
-      {filter.type && filter.type.length > 0 && (
-        <StackItem>
-          <ActiveFilterGroup
-            title={words("type")}
-            values={filter.type}
-            onRemove={removeTypeChip}
-            onRemoveGroup={clearTypeFilters}
-          />
-        </StackItem>
-      )}
-      {filter.agent && filter.agent.length > 0 && (
-        <StackItem>
-          <ActiveFilterGroup
-            title={words("resources.filters.resource.agent.label")}
-            values={filter.agent}
-            onRemove={removeAgentChip}
-            onRemoveGroup={clearAgentFilters}
-          />
-        </StackItem>
-      )}
-      {filter.value && filter.value.length > 0 && (
-        <StackItem>
-          <ActiveFilterGroup
-            title={words("value")}
-            values={filter.value}
-            onRemove={removeValueChip}
-            onRemoveGroup={clearValueFilters}
-          />
-        </StackItem>
+      {getResourceIdFilterFields().map(({ key, label }) =>
+        (filter[key]?.length ?? 0) > 0 ? (
+          <StackItem key={key}>
+            <ActiveFilterGroup
+              title={label}
+              values={filter[key]}
+              onRemove={(value) => removeResourceIdChip(key, value)}
+              onRemoveGroup={() => clearResourceIdFilters(key)}
+            />
+          </StackItem>
+        ) : null
       )}
       {filter.status && filter.status.length > 0 && (
         <StackItem>
