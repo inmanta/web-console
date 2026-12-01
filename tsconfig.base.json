@@ -2,7 +2,10 @@
   "compilerOptions": {
     "module": "ESNext",
     "target": "ES2020",
-    "lib": ["ES2022", "dom"],
+    "lib": [
+      "ES2022",
+      "dom"
+    ],
     "jsx": "react-jsx",
     "moduleResolution": "bundler",
     "forceConsistentCasingInFileNames": true,
@@ -15,11 +18,23 @@
     "strict": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "types": ["vitest/globals", "@testing-library/jest-dom", "node"],
-    "typeRoots": ["./node_modules/@types", "./node_modules", "./src"],
+    "types": [
+      "vitest/globals",
+      "@testing-library/jest-dom",
+      "node"
+    ],
+    "typeRoots": [
+      "./node_modules/@types",
+      "./node_modules",
+      "./src"
+    ],
     "paths": {
-      "@assets/*": ["./node_modules/@patternfly/react-core/dist/styles/assets/*"],
-      "@images/*": ["./public/images/*"]
+      "@assets/*": [
+        "./node_modules/@patternfly/react-core/dist/styles/assets/*"
+      ],
+      "@images/*": [
+        "./public/images/*"
+      ]
     },
     "composite": true,
     "declaration": true,

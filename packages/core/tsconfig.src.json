@@ -3,7 +3,10 @@
   "compilerOptions": {
     "outDir": "../../.tsbuild/core"
   },
-  "include": ["src", "../../src/*.d.ts"],
+  "include": [
+    "src",
+    "../../src/*.d.ts"
+  ],
   "exclude": [
     "src/**/*.test.ts",
     "src/**/*.test.tsx",

@@ -7,6 +7,7 @@ import {
 
 /**
  * The FormFieldData the app provides: it loads the data of the form fields from the server.
+ * It isn't exported from the Dependency index: it imports queries, which import DependencyContext.
  */
 export const FormFieldDataImpl: FormFieldData = {
   useServiceModel: (serviceName) => useGetServiceModel(serviceName).useContinuous(),

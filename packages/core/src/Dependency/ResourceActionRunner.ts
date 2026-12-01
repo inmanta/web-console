@@ -15,6 +15,7 @@ import {
 
 /**
  * The ResourceActionRunner the app provides: it runs the resource actions on the server and loads
+ * It isn't exported from the Dependency index: it imports queries, which import DependencyContext.
  * the versions from it.
  */
 export const ResourceActionRunnerImpl: ResourceActionRunner = {

@@ -4,7 +4,13 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { DryRunContext, Resource, ResourceActionFilter, words } from "@inmanta/web-console-core";
+import {
+  DryRunContext,
+  Resource,
+  ResourceActionFilter,
+  ResourceActionRunner,
+  words,
+} from "@inmanta/web-console-core";
 import { ResourceActionRunnerImpl } from "@inmanta/web-console-core/Dependency/ResourceActionRunner";
 import { StartedDryRun } from "@inmanta/web-console-core/Domain/DryRun";
 import { NonEmptyArray } from "@inmanta/web-console-core/Language";
@@ -119,7 +125,8 @@ const complianceCheckRoute = stubRoute("ComplianceCheck");
 
 function setup(
   props: React.ComponentProps<typeof ResourceActions> = { filter, tooltips },
-  registeredRoutes = [complianceCheckRoute]
+  registeredRoutes = [complianceCheckRoute],
+  resourceActionRunner: ResourceActionRunner = ResourceActionRunnerImpl
 ) {
   return (
     <QueryClientProvider client={testClient}>
@@ -127,7 +134,11 @@ function setup(
       <TestMemoryRouter
         initialEntries={[`/?env=${EnvironmentDetails.env.id}&state.Resources.pageSize=50`]}
       >
-        <MockedDependencyProvider env={EnvironmentDetails.env} routes={registeredRoutes}>
+        <MockedDependencyProvider
+          env={EnvironmentDetails.env}
+          routes={registeredRoutes}
+          resourceActionRunner={resourceActionRunner}
+        >
           <ModalProvider>
             <Page>
               <LocationDisplay />
@@ -735,9 +746,14 @@ describe("ResourceActions", () => {
     });
 
     test("WHEN digits of a loaded version are searched THEN the list narrows to it without a lookup", async () => {
-      const useModelVersion = vi.spyOn(ResourceActionRunnerImpl, "useModelVersion");
+      const useModelVersion = vi.fn(ResourceActionRunnerImpl.useModelVersion);
 
-      render(setup({ scopes: filteredScopes, tooltips }));
+      render(
+        setup({ scopes: filteredScopes, tooltips }, undefined, {
+          ...ResourceActionRunnerImpl,
+          useModelVersion,
+        })
+      );
 
       const dialog = await openDryRun();
 
@@ -768,7 +784,6 @@ describe("ResourceActions", () => {
       // A lookup would have asked for the searched version.
       expect(useModelVersion).toHaveBeenCalled();
       expect(useModelVersion).not.toHaveBeenCalledWith(activeModelVersion);
-      useModelVersion.mockRestore();
     });
 
     test("WHEN looking up a version fails THEN the list says so instead of finding nothing", async () => {
