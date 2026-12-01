@@ -1755,7 +1755,7 @@ __metadata:
     msw: "npm:^3.0.6"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
-    react-router: "npm:^8.5.2"
+    react-router: "npm:^8.5.3"
     vite: "npm:^8.3.8"
     vite-plugin-mkcert: "npm:^2.1.0"
   languageName: unknown
@@ -1783,7 +1783,7 @@ __metadata:
     qs: "npm:^6.17.0"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
-    react-router: "npm:^8.5.2"
+    react-router: "npm:^8.5.3"
     uuid: "npm:^14.0.3"
     vite: "npm:^8.3.8"
     vitest: "npm:^5.1.2"
@@ -1809,7 +1809,7 @@ __metadata:
     msw: "npm:^3.0.6"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
-    react-router: "npm:^8.5.2"
+    react-router: "npm:^8.5.3"
     styled-components: "npm:^6.7.0"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     uuid: "npm:^14.0.3"
@@ -1839,7 +1839,7 @@ __metadata:
     msw: "npm:^3.0.6"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
-    react-router: "npm:^8.5.2"
+    react-router: "npm:^8.5.3"
     styled-components: "npm:^6.7.0"
     victory: "npm:^38.1.1"
     vite: "npm:^8.3.8"
@@ -1868,7 +1868,7 @@ __metadata:
     prettier: "npm:^3.10.1"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
-    react-router: "npm:^8.5.2"
+    react-router: "npm:^8.5.3"
     styled-components: "npm:^6.7.0"
     vite: "npm:^8.3.8"
     vitest: "npm:^5.1.2"
@@ -1906,7 +1906,7 @@ __metadata:
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-icons: "npm:^5.7.0"
-    react-router: "npm:^8.5.2"
+    react-router: "npm:^8.5.3"
     styled-components: "npm:^6.7.0"
     uuid: "npm:^14.0.3"
     vite: "npm:^8.3.8"
@@ -1937,7 +1937,7 @@ __metadata:
     msw: "npm:^3.0.6"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
-    react-router: "npm:^8.5.2"
+    react-router: "npm:^8.5.3"
     styled-components: "npm:^6.7.0"
   languageName: unknown
   linkType: soft
@@ -1963,7 +1963,7 @@ __metadata:
     msw: "npm:^3.0.6"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
-    react-router: "npm:^8.5.2"
+    react-router: "npm:^8.5.3"
     styled-components: "npm:^6.7.0"
   languageName: unknown
   linkType: soft
@@ -2040,7 +2040,7 @@ __metadata:
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-oidc-context: "npm:^3.3.1"
-    react-router: "npm:^8.5.2"
+    react-router: "npm:^8.5.3"
     styled-components: "npm:^6.7.0"
     uuid: "npm:^14.0.3"
     vite: "npm:^8.3.8"
@@ -2071,7 +2071,7 @@ __metadata:
     msw: "npm:^3.0.6"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
-    react-router: "npm:^8.5.2"
+    react-router: "npm:^8.5.3"
     vite: "npm:^8.3.8"
     vitest: "npm:^5.1.2"
   languageName: unknown
@@ -2102,7 +2102,7 @@ __metadata:
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-icons: "npm:^5.7.0"
-    react-router: "npm:^8.5.2"
+    react-router: "npm:^8.5.3"
     styled-components: "npm:^6.7.0"
     uuid: "npm:^14.0.3"
     vite: "npm:^8.3.8"
@@ -11667,9 +11667,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-router@npm:^8.5.2":
-  version: 8.5.2
-  resolution: "react-router@npm:8.5.2"
+"react-router@npm:^8.5.3":
+  version: 8.5.3
+  resolution: "react-router@npm:8.5.3"
   dependencies:
     "@remix-run/route-pattern": "npm:^0.22.1"
     cookie-es: "npm:^3.1.1"
@@ -11685,7 +11685,7 @@ __metadata:
       optional: true
     react-dom:
       optional: true
-  checksum: 10/b3fb514b2690ed03458cec39735f3afae1f3a5d8ef3ce0b05d61d79a5da653e352b265cbad596b201810105b865a1cdfa8841e5bb9fd9a34f8560c635269210e
+  checksum: 10/324e3ff2ded5e88f688517a688069850452df1535dce01b4bf3d1461cdbd7553cbde31d642878f73a5c4c7f5284d3023eabff9f82c65e33ffb2fdbb6adf348ed
   languageName: node
   linkType: hard
 
