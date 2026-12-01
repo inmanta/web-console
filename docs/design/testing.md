@@ -17,8 +17,7 @@ Also keep in mind that:
 - Unit tests: Small scope (component, function, hook). Not absolutely necessary for presentational components. Strongly recommended for any component used by multiple pages.
 - Component-Integration tests: Integration of multiple components, data passed in via props.
 - Page tests: Test a whole page, with its requests answered by MSW handlers.
-- Application (Cypress) tests: Test the whole application loaded in a browser. For navigation / changing urls.
-- E2E tests (Cypress): Test the integration with the backend, including the auth setups (Keycloak, OIDC, local auth).
+- E2E tests (Cypress): Test the whole application in a browser against a running orchestrator: navigation, the integration with the backend, and the auth setups (Keycloak, OIDC, local auth).
 
 ## Tooling
 

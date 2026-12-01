@@ -2,7 +2,7 @@
 
 # Data
 
-The web console talks to the orchestrator through [React Query](https://tanstack.com/query/latest) (see the [ADR](../adr/0000-query-managment-v2.md)). Every server call is a React Query hook in the web-console core layer, `packages/core/src/Queries`; the features and the shell import those hooks and never fetch on their own. The one exception is the token renewal of the shell's `DatabaseAuthProvider`, which uses a plain `fetch`.
+The web console talks to the orchestrator through [React Query](https://tanstack.com/query/latest) (see the [ADR](../adr/0000-query-managment-v2.md)). Every server call is a React Query hook in the web-console core layer, `packages/core/src/Queries`; the features and the shell import those hooks and never call the API on their own. The one exception is the shell's `DatabaseAuthProvider`, which renews its token (`/api/v2/login/renew`) with a plain `fetch`. (The shell's `loadManifestEntry` also uses `fetch`, but for the composer's static `composer-manifest.json`, an asset rather than an API call.)
 
 ## Domain types
 
@@ -15,6 +15,8 @@ The types of the data the API returns live in `packages/core/src/Domain`, as pla
 - `useOneTime`: fetches once.
 - `useContinuous`: refetches every `REFETCH_INTERVAL` (5 seconds, `Queries/Helpers/globals.ts`). This replaces the polling scheduler of the old design.
 - `useInfiniteScroll`, `useOneTimeNoRefetch`, `useContinuousNoRefetch` where a page needs them.
+
+Five hooks return the query result directly instead: `useGetDesiredStateVersion`, `useGetDesiredStateVersions` (an infinite query), `useGetGraphQLSchema`, `useGetModelVersionForInstanceVersion` and `useGetInstanceLog`.
 
 ```ts
 const { data, isError, isSuccess } = useGetAgents().useContinuous({ pageSize, currentPage });
@@ -36,12 +38,16 @@ queryKey: getAgentKey.list([...params]);
 
 ## Mutations
 
-A mutation is a hook in the same `Slices/` folders that wraps `useMutation`. On success it invalidates or refetches the queries whose data it changed, through their `KeyFactory`:
+A mutation is a hook in the same `Slices/` folders that wraps `useMutation`; most also take `UseMutationOptions`. Two patterns exist, about half each:
 
-```ts
-onSuccess: () => {
-  client.refetchQueries({ queryKey: getAgentKey.root(), type: "active" });
-},
-```
+- The hook invalidates or refetches the queries whose data it changed in its own `onSuccess`, through their `KeyFactory`:
+
+  ```ts
+  onSuccess: () => {
+    client.refetchQueries({ queryKey: getAgentKey.root(), type: "active" });
+  },
+  ```
+
+- The hook has no `onSuccess` and the caller passes one. For example, `HaltButton` passes `onSuccess` to `useHaltEnvironment` and calls `client.refetchQueries()` there.
 
 A component calls `mutate` and reads `isPending`, `isError` and `error` from the result.
