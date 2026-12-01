@@ -6,9 +6,10 @@ import styled from "styled-components";
 import { Row, ServiceModel, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { CopyMultiOptions } from "@inmanta/web-console-feature-lsm/Components/CopyMultiOptions";
-import { StateLabel } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI/Components/Sections";
+import { DeploymentProgressBar } from "@inmanta/web-console-feature-lsm/Components/DeploymentProgressBar";
+import { StateLabel } from "@inmanta/web-console-feature-lsm/Components/StateLabel";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
-import { DeploymentProgressBar, IdWithCopy } from "./Components";
+import { IdWithCopy } from "./Components";
 import { RowActions } from "./Components/RowActionsMenu/RowActions";
 
 interface Props {

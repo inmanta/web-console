@@ -11,13 +11,13 @@ import {
   Title,
 } from "@patternfly/react-core";
 import { Table, Tbody, Td, Tr } from "@patternfly/react-table";
-import { findLifecycleState, ServiceModel, words } from "@inmanta/web-console-core";
+import { words } from "@inmanta/web-console-core";
 import { useUrlStateWithString } from "@inmanta/web-console-core/Common";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
+import { StateLabel } from "@inmanta/web-console-feature-lsm/Components/StateLabel";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
-import { InstanceStateLabel } from "@inmanta/web-console-ui/Components/InstanceState";
 import { Link } from "@inmanta/web-console-ui/Components/Link";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { InstanceDetailsContext } from "../../../Core/Context";
@@ -157,36 +157,4 @@ const HistoryRowContent: React.FC<HistoryRowProps> = ({ log }) => {
       </Td>
     </>
   );
-};
-
-interface StateLabelProps {
-  service: ServiceModel | undefined;
-  state: string;
-}
-
-/**
- * The StateLabel Component
- *
- * @Props {Props} - The props of the component.
- *  @prop {ServiceModel | undefined} service - the service model containing the different available states
- *  @prop {string} state - the state that needs to be be matched against the available states in the model
- * @returns {React.FC<StateLabelProps>} A React Component displaying a label tag for the state with the right color
- */
-export const StateLabel: React.FC<StateLabelProps> = ({ service, state }) => {
-  if (!service) {
-    return state;
-  }
-
-  // The service entity lifecycle contains all of the states an instance of that entity can reach
-  const lifecycleState = findLifecycleState(service.lifecycle.states, state);
-
-  if (!lifecycleState) {
-    return null;
-  }
-
-  return InstanceStateLabel({
-    name: lifecycleState.name,
-    label: lifecycleState.label,
-    annotations: lifecycleState.annotations,
-  });
 };

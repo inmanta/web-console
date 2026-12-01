@@ -12,7 +12,7 @@ import {
 } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
 import { CompileDetails } from "@inmanta/web-console-core/Domain/CompileDetails";
-import { Timeline } from "@inmanta/web-console-feature-orchestration-engine/Components/Timeline";
+import { Timeline } from "@inmanta/web-console-feature-orchestration-engine/Slices/CompileDetails/UI/Components/Timeline";
 
 interface Props {
   compileDetails: Pick<

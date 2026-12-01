@@ -15,7 +15,7 @@ import {
   Content,
 } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
-import { DeploymentProgressBar } from "@inmanta/web-console-feature-lsm/Slices/ServiceInventory/UI/Components";
+import { DeploymentProgressBar } from "@inmanta/web-console-feature-lsm/Components/DeploymentProgressBar";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
 import { HoverRowGroup } from "@inmanta/web-console-ui/Components/RowHoverReveal";
 import { TextWithCopy } from "@inmanta/web-console-ui/Components/TextWithCopy";

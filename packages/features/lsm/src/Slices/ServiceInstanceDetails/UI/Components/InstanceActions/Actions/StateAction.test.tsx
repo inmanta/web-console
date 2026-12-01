@@ -1,7 +1,7 @@
 import { t_global_text_color_status_warning_default } from "@patternfly/react-tokens";
 import { render, screen } from "@testing-library/react";
 import { TransferModel } from "@inmanta/web-console-core";
-import { StateTarget } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI/Utils";
+import { StateTarget } from "@inmanta/web-console-feature-lsm/Common/StateUtils";
 import { ModalProvider } from "@inmanta/web-console-test-utils";
 import { definePatternFlyToken } from "@inmanta/web-console-test-utils/Utils/definePatternFlyToken";
 import { StateAction } from "./StateAction";

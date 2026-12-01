@@ -5,7 +5,7 @@ import {
   DictEditor,
   Entry,
   Dict,
-} from "@inmanta/web-console-feature-environment/Components/DictEditor";
+} from "@inmanta/web-console-feature-environment/Slices/Settings/UI/Components/DictEditor";
 import { Row } from "./Row";
 import { Warning } from "./Warning";
 

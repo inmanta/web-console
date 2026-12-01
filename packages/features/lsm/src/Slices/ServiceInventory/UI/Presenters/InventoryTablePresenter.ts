@@ -6,7 +6,7 @@ import {
   getUuidFromRaw,
   words,
 } from "@inmanta/web-console-core";
-import { isTransferDisabled } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI/Utils";
+import { isTransferDisabled } from "@inmanta/web-console-feature-lsm/Common/StateUtils";
 import { ColumnHead, createTablePresenter } from "@inmanta/web-console-ui/Presenters";
 
 const instanceToRow = (instance: ServiceInstanceModel, service: ServiceModel): Row => {

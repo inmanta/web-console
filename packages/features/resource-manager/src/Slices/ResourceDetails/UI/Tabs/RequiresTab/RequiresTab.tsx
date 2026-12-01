@@ -1,7 +1,7 @@
 import React from "react";
 import { words } from "@inmanta/web-console-core";
 import { Details } from "@inmanta/web-console-core/Domain/Resource/Resource";
-import { RequiresTable } from "@inmanta/web-console-feature-resource-manager/Components/RequiresTable";
+import { RequiresTable } from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/UI/Components/RequiresTable";
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
 
 interface Props {

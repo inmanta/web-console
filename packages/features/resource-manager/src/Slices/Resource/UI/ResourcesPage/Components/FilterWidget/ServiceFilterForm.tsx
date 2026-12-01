@@ -7,7 +7,7 @@ import { useGetInstances } from "@inmanta/web-console-core/Queries/Slices/Servic
 import {
   AddableSelectInput,
   AddableSelectOption,
-} from "@inmanta/web-console-feature-resource-manager/Components/AddableSelectInput";
+} from "@inmanta/web-console-feature-resource-manager/Slices/Resource/UI/ResourcesPage/Components/AddableSelectInput";
 import { AddableTextInput } from "@inmanta/web-console-ui/Components/AddableTextInput";
 
 export interface ServiceFilterFormProps {
