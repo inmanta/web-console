@@ -1,5 +1,4 @@
-import { FeatureModule } from "@inmanta/web-console-core/Contracts/FeatureModule";
-import { RouteFactory } from "@inmanta/web-console-core/Domain/Route";
+import type { FeatureModule, RouteFactory } from "@inmanta/web-console-core";
 import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
 
 /**
