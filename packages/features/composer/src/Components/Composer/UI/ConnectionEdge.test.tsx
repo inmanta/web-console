@@ -3,9 +3,9 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { words } from "@inmanta/web-console-core";
 import { ServiceEntityShape } from "../Data/ServiceEntityShape";
-import { ComposerTestProvider } from "../Test/ComposerTestProvider";
 import { childService, optionalChildService, parentService } from "../Test/serviceModels";
 import { newServiceShapes, toCanvasState } from "../Test/shapes";
+import { ComposerTestProvider } from "../Test/testSetup";
 import { defineReactFlowTestObjects } from "../Test/testSetup";
 import { Canvas } from "./Canvas";
 

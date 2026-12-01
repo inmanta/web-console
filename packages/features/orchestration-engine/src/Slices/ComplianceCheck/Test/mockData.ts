@@ -31,7 +31,7 @@ export const filteredDryRun: DryRun = {
   context: { web_instance_labels: {} },
 };
 // A report from a server that doesn't store dry run contexts, which leaves context out.
-export const finishedDryRun: DryRun = {
+export const dryRunWithoutContext: DryRun = {
   id: "0d88ed3a-e2ee-4590-a127-1d587f5824a3",
   environment: "040687c1-9ad6-4ebc-b146-513760ee4517",
   model: 32,
@@ -56,7 +56,7 @@ const pendingFilteredDryRun: DryRun = {
   context: { web_instance_labels: { [ServiceInstance.a.id]: filteredInstanceLabel } },
 };
 
-export const dryRuns = [filteredDryRun, finishedDryRun, pendingFilteredDryRun];
+export const dryRuns = [filteredDryRun, dryRunWithoutContext, pendingFilteredDryRun];
 
 export const dryRunsResponse: { data: DryRun[] } = {
   data: dryRuns,

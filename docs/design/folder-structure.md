@@ -103,7 +103,11 @@ TypeScript 7's incremental build can keep a stale error after a declaration in a
 
 - A slice keeps its fixtures and test setup (mock data, MSW servers, setup wrappers, test queries) in a `Test/` folder, next to `Core/` and `UI/`. Code outside a slice does the same: a `Test/` folder next to that code, e.g. `Components/Composer/Test/` or `Queries/Slices/ServiceInstance/GetInstanceWithRelations/Test/` in the web-console core layer.
 - `Test/` holds no tests: a test sits next to the code it tests.
-- A slice with one fixture file calls it `Test/mockData.ts`. When there are several, each is named after what it holds (`resourceDetails.ts`, `serviceModels.ts`).
+- File names in a `Test/` folder:
+  - fixtures go in `mockData.ts`, or, when there are several fixture files, each is named after what it holds (`resourceDetails.ts`, `serviceModels.ts`);
+  - setup wrappers and providers go in `testSetup.ts(x)`;
+  - MSW handlers go in `mockServer.ts`;
+  - any other test helper is named after what it holds (`resourceListQueries.ts`).
 - Fixtures that several packages use live in `packages/test-utils/src/Data`, test helpers in `packages/test-utils/src/Utils`. `test-utils` can't depend on a feature, so a feature's fixtures stay in the feature, and another package's tests import them from there (the ISO app's tests use `ServiceInstanceDetails/Test`).
 - No fixtures in source folders (`Core/`, `UI/`, `Common/`, `Domain/`).
 - Fixture exports are camelCase and say what they hold: `agentsResponse`, `pendingDryRun`, `unreadNotification`, not `data` or `response`. In a shared set of entities in test-utils (`Service`, `ServiceInstance`, `Environment`), `a` is the generic one a test uses when any will do (`Service.a`); a variant that differs in a way a test depends on is named after that trait (`Environment.halted`). The existing `b`–`e` variants get a name when someone works on the tests that use them.

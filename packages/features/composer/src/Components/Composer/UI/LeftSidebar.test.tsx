@@ -4,7 +4,6 @@ import { userEvent } from "@testing-library/user-event";
 import { ServiceModel, words } from "@inmanta/web-console-core";
 import { Inventories } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
 import { ServiceEntityShape } from "../Data/ServiceEntityShape";
-import { ComposerTestProvider } from "../Test/ComposerTestProvider";
 import {
   childService,
   inventoryInstance,
@@ -12,6 +11,7 @@ import {
   standaloneService,
 } from "../Test/serviceModels";
 import { instanceShapes, toCanvasState } from "../Test/shapes";
+import { ComposerTestProvider } from "../Test/testSetup";
 import { defineReactFlowTestObjects } from "../Test/testSetup";
 import { Canvas } from "./Canvas";
 import { LeftSidebar } from "./LeftSidebar";

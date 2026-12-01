@@ -2,7 +2,7 @@ import { Details, Status } from "@inmanta/web-console-core/Domain/Resource/Resou
 import { referenceAttributes } from "@inmanta/web-console-test-utils/Data/References";
 import { id } from "@inmanta/web-console-test-utils/Data/Resource";
 
-export const details: Details = {
+export const resourceDetails: Details = {
   resource_id: id,
   resource_type: "std::File",
   agent: "internal",
@@ -27,8 +27,8 @@ export const details: Details = {
   },
 };
 
-export const detailsResponse = {
-  data: details,
+export const resourceDetailsResponse = {
+  data: resourceDetails,
 };
 
 /**
@@ -38,4 +38,7 @@ export const detailsResponse = {
  * (`send_event`), and the machinery keys that the structured view hides but the
  * JSON view keeps.
  */
-export const withReferences: Details = { ...details, attributes: referenceAttributes };
+export const resourceDetailsWithReferences: Details = {
+  ...resourceDetails,
+  attributes: referenceAttributes,
+};

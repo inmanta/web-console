@@ -7,9 +7,9 @@ import { stubRoute } from "@inmanta/web-console-test-utils/Inject/stubRoute";
 import { baseSetup } from "@inmanta/web-console-test-utils/Utils/base-setup";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { ComposerTestProvider } from "../Test/ComposerTestProvider";
 import { inventoryInstance, parentService } from "../Test/serviceModels";
 import { instanceShapes, toCanvasState } from "../Test/shapes";
+import { ComposerTestProvider } from "../Test/testSetup";
 import { defineReactFlowTestObjects } from "../Test/testSetup";
 import { ComposerActions } from "./ComposerActions";
 

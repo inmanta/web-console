@@ -17,7 +17,7 @@ import {
   serverWithDocumentation,
   serverWithMultipleDocumentation,
 } from "../Test/mockServer";
-import { instanceName, setupServiceInstanceDetails } from "../Test/mockSetup";
+import { instanceName, setupServiceInstanceDetails } from "../Test/testSetup";
 import {
   DocAttributeDescriptors,
   resolveFirstStateTargetByTarget,

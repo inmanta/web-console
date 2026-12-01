@@ -40,7 +40,7 @@ describe("ResourceDetailsView", () => {
   test("GIVEN The Resource details view THEN details data is fetched immediately", async () => {
     server.use(
       http.get("/api/v2/resource/abc", () => {
-        return HttpResponse.json({ data: ResourceDetails.details });
+        return HttpResponse.json({ data: ResourceDetails.resourceDetails });
       })
     );
     const { component } = setup();
@@ -61,7 +61,7 @@ describe("ResourceDetailsView", () => {
     server.use(
       http.get("/api/v2/resource/abc", () => {
         return HttpResponse.json({
-          data: { ...ResourceDetails.details, requires_status: {} },
+          data: { ...ResourceDetails.resourceDetails, requires_status: {} },
         });
       })
     );
@@ -88,7 +88,7 @@ describe("ResourceDetailsView", () => {
   test("GIVEN The Resource details view WHEN the user clicks on the requires tab THEN the requires table is shown", async () => {
     server.use(
       http.get("/api/v2/resource/abc", () => {
-        return HttpResponse.json({ data: ResourceDetails.details });
+        return HttpResponse.json({ data: ResourceDetails.resourceDetails });
       })
     );
     const { component } = setup();
@@ -113,7 +113,7 @@ describe("ResourceDetailsView", () => {
   test("GIVEN The Resource details view THEN shows status label", async () => {
     server.use(
       http.get("/api/v2/resource/abc", () => {
-        return HttpResponse.json({ data: ResourceDetails.details });
+        return HttpResponse.json({ data: ResourceDetails.resourceDetails });
       })
     );
     const { component } = setup();
@@ -136,7 +136,7 @@ describe("ResourceDetailsView", () => {
 
     server.use(
       http.get("/api/v2/resource/abc", () => {
-        return HttpResponse.json({ data: ResourceDetails.details });
+        return HttpResponse.json({ data: ResourceDetails.resourceDetails });
       }),
       http.get(`/api/v1/file/${fileId}`, () => {
         return HttpResponse.json({ content: base64Content });
@@ -165,14 +165,16 @@ describe("ResourceDetailsView", () => {
     // A single resource is a filter of one, pinned to its identity on the latest released intent.
     const expectedFilter = {
       isOrphan: false,
-      resourceType: { eq: [ResourceDetails.details.resource_type] },
-      agent: { eq: [ResourceDetails.details.agent] },
-      resourceIdValue: { eq: [ResourceDetails.details.id_attribute_value] },
+      resourceType: { eq: [ResourceDetails.resourceDetails.resource_type] },
+      agent: { eq: [ResourceDetails.resourceDetails.agent] },
+      resourceIdValue: { eq: [ResourceDetails.resourceDetails.id_attribute_value] },
     };
 
     test("WHEN opening the menu THEN it lists Deploy and Repair with their hints", async () => {
       server.use(
-        http.get("/api/v2/resource/abc", () => HttpResponse.json({ data: ResourceDetails.details }))
+        http.get("/api/v2/resource/abc", () =>
+          HttpResponse.json({ data: ResourceDetails.resourceDetails })
+        )
       );
 
       const { component } = setup();
@@ -206,7 +208,7 @@ describe("ResourceDetailsView", () => {
 
       server.use(
         http.get("/api/v2/resource/abc", () =>
-          HttpResponse.json({ data: ResourceDetails.details })
+          HttpResponse.json({ data: ResourceDetails.resourceDetails })
         ),
         http.post("/api/v2/deploy_filtered", async ({ request }) => {
           body = await request.json();
@@ -239,7 +241,7 @@ describe("ResourceDetailsView", () => {
 
       server.use(
         http.get("/api/v2/resource/abc", () =>
-          HttpResponse.json({ data: ResourceDetails.details })
+          HttpResponse.json({ data: ResourceDetails.resourceDetails })
         ),
         http.post("/api/v2/deploy_filtered", async ({ request }) => {
           body = await request.json();
@@ -269,7 +271,9 @@ describe("ResourceDetailsView", () => {
 
     test("WHEN the environment is halted THEN the split button is disabled", async () => {
       server.use(
-        http.get("/api/v2/resource/abc", () => HttpResponse.json({ data: ResourceDetails.details }))
+        http.get("/api/v2/resource/abc", () =>
+          HttpResponse.json({ data: ResourceDetails.resourceDetails })
+        )
       );
 
       const { component } = setup(true);
@@ -283,7 +287,7 @@ describe("ResourceDetailsView", () => {
       server.use(
         http.get("/api/v2/resource/abc", () =>
           HttpResponse.json({
-            data: { ...ResourceDetails.details, status: Resource.Status.orphaned },
+            data: { ...ResourceDetails.resourceDetails, status: Resource.Status.orphaned },
           })
         )
       );

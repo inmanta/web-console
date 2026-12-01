@@ -5,7 +5,7 @@ import { http, HttpResponse } from "msw";
 import * as InstanceEvent from "@inmanta/web-console-feature-lsm/Slices/Events/Test/mockData";
 import { Service, Pagination } from "@inmanta/web-console-test-utils";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { EventsPageComposer } from "../Test/EventsPageComposer";
+import { EventsPageComposer } from "../Test/testSetup";
 
 /** Test with the whole events page rendered */
 describe("Given the Events Page", () => {

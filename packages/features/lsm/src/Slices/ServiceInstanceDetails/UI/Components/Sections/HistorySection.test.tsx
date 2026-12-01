@@ -8,7 +8,7 @@ import * as Service from "@inmanta/web-console-test-utils/Data/Service";
 import * as State from "@inmanta/web-console-test-utils/Data/Service/State";
 import { InstanceDetailsContext } from "../../../Core/Context";
 import { instanceData } from "../../../Test/mockData";
-import { SetupWrapper } from "../../../Test/mockSetup";
+import { SetupWrapper } from "../../../Test/testSetup";
 import { HistorySection, StateLabel } from "./HistorySection";
 
 const setup = (hasNextPage: boolean, hasPreviousPage: boolean) => {

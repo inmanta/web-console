@@ -5,7 +5,7 @@ import { words } from "@inmanta/web-console-core";
 import { Service } from "@inmanta/web-console-test-utils";
 import { instanceData, serviceModel } from "../../../Test/mockData";
 import { defaultServer, serverFailedActions } from "../../../Test/mockServer";
-import { instanceName, setupServiceInstanceDetails } from "../../../Test/mockSetup";
+import { instanceName, setupServiceInstanceDetails } from "../../../Test/testSetup";
 
 const mockedUsedNavigate = vi.hoisted(() => vi.fn());
 

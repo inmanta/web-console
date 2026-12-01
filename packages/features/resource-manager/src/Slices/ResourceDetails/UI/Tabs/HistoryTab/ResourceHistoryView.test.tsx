@@ -20,7 +20,10 @@ function setup() {
     <QueryClientProvider client={testClient}>
       <TestMemoryRouter>
         <MockedDependencyProvider>
-          <ResourceHistoryView resourceId="abc" details={ResourceDetails.detailsResponse.data} />
+          <ResourceHistoryView
+            resourceId="abc"
+            details={ResourceDetails.resourceDetailsResponse.data}
+          />
         </MockedDependencyProvider>
       </TestMemoryRouter>
     </QueryClientProvider>

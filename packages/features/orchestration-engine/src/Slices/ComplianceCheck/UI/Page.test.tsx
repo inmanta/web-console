@@ -130,8 +130,8 @@ describe("ComplianceCheck page", () => {
     http.get(`/api/v2/dryrun/123/${Mock.filteredDryRun.id}`, () => {
       return HttpResponse.json({ summary: Mock.filteredDryRun, ...Mock.reportResponse });
     }),
-    http.get(`/api/v2/dryrun/123/${Mock.finishedDryRun.id}`, () => {
-      return HttpResponse.json({ summary: Mock.finishedDryRun, ...Mock.reportResponse });
+    http.get(`/api/v2/dryrun/123/${Mock.dryRunWithoutContext.id}`, () => {
+      return HttpResponse.json({ summary: Mock.dryRunWithoutContext, ...Mock.reportResponse });
     })
   );
 
@@ -260,7 +260,7 @@ describe("ComplianceCheck page", () => {
     );
     // Starts on an older report, to check that the new one replaces it.
     const { component, datePresenter } = setup(
-      `&state.ComplianceCheck.report=${Mock.finishedDryRun.id}`
+      `&state.ComplianceCheck.report=${Mock.dryRunWithoutContext.id}`
     );
 
     render(component);
@@ -268,7 +268,7 @@ describe("ComplianceCheck page", () => {
     const select = await screen.findByRole("button", { name: "ReportListSelect" });
 
     await waitFor(() =>
-      expect(select).toHaveTextContent(datePresenter.getFull(Mock.finishedDryRun.date))
+      expect(select).toHaveTextContent(datePresenter.getFull(Mock.dryRunWithoutContext.date))
     );
 
     await userEvent.click(
@@ -493,14 +493,14 @@ describe("ComplianceCheck page", () => {
     });
 
     test("GIVEN a report on the whole model version THEN it shows no applied filter and its scope can't run", async () => {
-      const { component } = setup(`&state.ComplianceCheck.report=${Mock.finishedDryRun.id}`);
+      const { component } = setup(`&state.ComplianceCheck.report=${Mock.dryRunWithoutContext.id}`);
 
       render(component);
 
       const scope = await findScope();
 
       expect(scope).toHaveTextContent(
-        `${Number(Mock.finishedDryRun.total)} ${words("desiredState.complianceCheck.scope.resources")(Number(Mock.finishedDryRun.total))}`
+        `${Number(Mock.dryRunWithoutContext.total)} ${words("desiredState.complianceCheck.scope.resources")(Number(Mock.dryRunWithoutContext.total))}`
       );
       expect(
         within(scope).queryByRole("button", {
