@@ -28,6 +28,5 @@ export const useLogin = () => {
 
   return useMutation<LoginResponse, Error, LoginBody>({
     mutationFn: (body) => post("/api/v2/login", body),
-    mutationKey: ["login"],
   });
 };

@@ -34,7 +34,6 @@ export const usePauseAgent = (
   return useMutation({
     mutationFn: ({ name, action }) =>
       post(`/api/v2/agent/${encodeURIComponent(name)}/${action}`, null),
-    mutationKey: ["pause_agent", env],
     onSuccess: () => {
       client.refetchQueries({ queryKey: getAgentKey.root(), type: "active" });
     },

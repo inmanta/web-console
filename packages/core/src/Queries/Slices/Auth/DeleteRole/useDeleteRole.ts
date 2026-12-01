@@ -18,7 +18,6 @@ export const useDeleteRole = (
       deleteFn(
         `/api/v2/role_assignment/${encodeURIComponent(username)}?role=${encodeURIComponent(role)}&environment=${encodeURIComponent(environment)}`
       ),
-    mutationKey: ["delete-role"],
     ...options,
   });
 };

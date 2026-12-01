@@ -36,7 +36,6 @@ export const usePostStateTransfer = (
   return useMutation({
     mutationFn: (body) =>
       post(`/lsm/v1/service_inventory/${service_entity}/${instance_id}/state`, body),
-    mutationKey: ["post_state_transfer", env],
     onSuccess: () => {
       client.refetchQueries({ queryKey: getInstanceKey.single(instance_id) });
       client.invalidateQueries({ queryKey: getInstanceKey.root() });

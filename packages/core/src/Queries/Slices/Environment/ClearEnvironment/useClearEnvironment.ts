@@ -14,7 +14,6 @@ export const useClearEnvironment = (
 
   return useMutation({
     mutationFn: () => deleteFn(`/api/v2/decommission/${environmentId}`),
-    mutationKey: ["clear_environment"],
     ...options,
   });
 };

@@ -23,7 +23,6 @@ export const useGetFile = (fileId: string) => {
   const get = useGet(env)<RawResponse>;
 
   return useMutation({
-    mutationKey: ["get_file", fileId, env],
     mutationFn: async () => {
       const data = await get(`/api/v1/file/${sanitizeFileId(fileId)}`);
 

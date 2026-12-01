@@ -33,7 +33,6 @@ export const useCreateEnvironment = (
 
   return useMutation({
     mutationFn: (params) => put("/api/v2/environment", params),
-    mutationKey: ["create_environment"],
     ...options,
   });
 };

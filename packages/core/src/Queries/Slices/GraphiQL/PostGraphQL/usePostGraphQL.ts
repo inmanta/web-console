@@ -46,7 +46,6 @@ export const usePostGraphQL = (
   );
 
   return useMutation({
-    mutationKey: ["post_graphql", env],
     mutationFn: async ({ query, variables }: PostGraphQLParams) => {
       const headers = createHeaders({ env });
       headers.set("Content-Type", "application/json");

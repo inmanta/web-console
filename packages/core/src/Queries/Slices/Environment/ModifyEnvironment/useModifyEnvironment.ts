@@ -29,7 +29,6 @@ export const useModifyEnvironment = (
 
   return useMutation({
     mutationFn: (params) => post(`/api/v2/environment/${environmentId}`, params),
-    mutationKey: ["modify_environment", environmentId, env],
     ...options,
     onSuccess: (...args) => {
       client.refetchQueries({ queryKey: getEnvironmentDetailsKey.root() });

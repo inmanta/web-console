@@ -34,7 +34,6 @@ export const useUpdateEnvironmentSetting = (
 
   return useMutation({
     mutationFn: ({ id, value }) => post(`/api/v2/environment_settings/${id}`, { value }),
-    mutationKey: ["update_environment_setting", env],
     onSuccess: () => {
       queryClient.refetchQueries({ queryKey: getEnvironmentSettingsKey.root() });
       queryClient.refetchQueries({ queryKey: GetEnvironmentPreviewKey.root() });
