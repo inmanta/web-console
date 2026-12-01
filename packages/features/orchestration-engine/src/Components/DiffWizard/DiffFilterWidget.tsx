@@ -9,7 +9,7 @@ import {
   Stack,
   StackItem,
 } from "@patternfly/react-core";
-import { hasAnySetValue, words } from "@inmanta/web-console-core";
+import { Diff, hasAnySetValue, words } from "@inmanta/web-console-core";
 import { AddableTextInput } from "@inmanta/web-console-ui/Components/AddableTextInput";
 import {
   ActiveFilterGroup,
@@ -18,11 +18,13 @@ import {
   getFilterActions,
 } from "@inmanta/web-console-ui/Components/FilterDrawer";
 import { MultiTextSelect } from "@inmanta/web-console-ui/Components/MultiTextSelect";
+import { DiffStatusLetterLabel } from "./DiffStatusLetterLabel";
 import { DiffFilter, DiffFilterIdKey, RESOURCE_LIST_STATUS_ORDER } from "./types";
 
 interface Props {
   filter: DiffFilter;
   setFilter: (filter: DiffFilter) => void;
+  statusCounts: Map<Diff.Status, number>;
   onClose: () => void;
 }
 
@@ -66,18 +68,20 @@ const getStatusChipText = (value: string): string => {
 };
 
 /**
- * The filter drawer panel of a diff: a multi select of the statuses, the resource id filters, and
- * the active filters. A changed status sets disregardDefault, so the default statuses don't come
- * back once they were deselected; Reset to default brings them back.
+ * The filter drawer panel of a diff: a multi select of the statuses with their letter labels and
+ * number of resources, the resource id filters, and the active filters. A changed status sets
+ * disregardDefault, so the default statuses don't come back once they were deselected; Reset to
+ * default brings them back.
  *
  * @props {Props} props - The component props
  *  @prop {DiffFilter} filter - The filter, with the default statuses filled in
  *  @prop {(filter: DiffFilter) => void} setFilter - Stores the new filter
+ *  @prop {Map<Diff.Status, number>} statusCounts - The number of resources of the diff per status
  *  @prop {() => void} onClose - Closes the drawer
  *
  * @returns {React.FC<Props>} The filter drawer panel
  */
-export const DiffFilterWidget: React.FC<Props> = ({ filter, setFilter, onClose }) => {
+export const DiffFilterWidget: React.FC<Props> = ({ filter, setFilter, statusCounts, onClose }) => {
   const { toggleString, addString, removeStringChip, clearStringGroup } = getFilterActions(
     filter,
     setFilter
@@ -108,7 +112,11 @@ export const DiffFilterWidget: React.FC<Props> = ({ filter, setFilter, onClose }
               toggleAriaLabel={words("status")}
               options={RESOURCE_LIST_STATUS_ORDER.map((status) => ({
                 value: status,
+                icon: <DiffStatusLetterLabel status={status} />,
                 children: words(`desiredState.compare.status.${status}`),
+                description: words("desiredState.compare.filters.status.resourceCount")(
+                  statusCounts.get(status) ?? 0
+                ),
                 isSelected: selectedStatuses.includes(status),
               }))}
               setSelected={(selection) => {

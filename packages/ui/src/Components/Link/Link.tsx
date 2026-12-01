@@ -1,6 +1,8 @@
 import React, { forwardRef } from "react";
 import { Link as RRLink, useLocation } from "react-router";
+import { ExternalLinkAltIcon } from "@patternfly/react-icons";
 import styled from "styled-components";
+import { words } from "@inmanta/web-console-core";
 import { SearchHelper } from "@inmanta/web-console-core/Routing";
 
 interface Props {
@@ -15,6 +17,22 @@ interface Props {
   opensInNewTab?: boolean;
 }
 
+/**
+ * A router link that keeps the current search, or only the environment with `envOnly`. A link that
+ * opens in a new tab ends with an external link icon, which screen readers read as
+ * "(opens in new tab)".
+ *
+ * @props {Props} props - The component props
+ *  @prop {boolean} [isDisabled] - Shows the children without a link
+ *  @prop {string} pathname - The path the link goes to
+ *  @prop {boolean} [envOnly] - Keeps only the environment of the current search
+ *  @prop {string} [search] - The search to use instead of the current one
+ *  @prop {string} [className] - The class name of the link
+ *  @prop {React.ReactNode} [children] - The content of the link
+ *  @prop {"plain" | "default"} [variant] - Plain keeps the text color and drops the underline
+ *  @prop {boolean} [fitContent] - Sizes the link to its content instead of the full width
+ *  @prop {boolean} [opensInNewTab] - Opens the link in a new browser tab
+ */
 export const Link: React.FC<Props> = forwardRef<HTMLAnchorElement, Props>(
   (
     {
@@ -50,6 +68,12 @@ export const Link: React.FC<Props> = forwardRef<HTMLAnchorElement, Props>(
         $fitContent={fitContent}
       >
         {children}
+        {opensInNewTab && (
+          <>
+            {" "}
+            <ExternalLinkAltIcon title={words("link.opensInNewTab")} />
+          </>
+        )}
       </StyledRRLink>
     );
   }

@@ -26,11 +26,9 @@ interface Props extends DiffSideLabels {
 
 /**
  * The attributes of one resource in a compact table with a column per side of the diff, its header
- * sticking to the top of the scrolling diff. It stays a table on small screens. The model's
- * attributes with short values come first, then those with long values, then the orchestrator
- * attributes under their own subheader, each sorted by name. Short values sit in the columns with
- * the changed part marked, and a side without values is striped. Long values and
- * file content get a line diff in a row under their name, which names its own sides, so without
+ * sticking to the top of the scrolling diff. It stays a table on small screens. The orchestrator
+ * attributes sit under their own subheader. Short values sit in the columns with the changed part
+ * marked, and a side without values is striped. Long values and file content get a line diff in a row under their name, which names its own sides, so without
  * short values the table has no column headers. A file resource gets an actions column, with the
  * kebab that loads its file content in the hash row.
  *

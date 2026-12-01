@@ -1,18 +1,18 @@
 import React, { useMemo } from "react";
 import { DiffEditor as ReactMonacoDiffEditor, DiffEditorProps } from "@monaco-editor/react";
 import styled from "styled-components";
+import { MISSING_VALUE_STRIPES_COLOR } from "../../Utils/missingValueStripes";
 import {
   MONACO_FONT_OPTIONS,
   MONACO_THEME_NAMES,
   defineMonacoThemes,
 } from "../../Utils/monacoTheme";
 import { useTheme } from "../DarkmodeOption";
-import { MISSING_VALUE_STRIPES } from "./missingValueStripes";
 
 /**
  * Monaco's diff editor with the console's Monaco theme and font, the ones CodeEditor uses.
  * PatternFly has no diff editor, so this sits next to CodeEditor. The lines one side lacks get
- * the stripes of a missing value, like a missing value in the attribute table of a resource diff.
+ * the stripes of `MISSING_VALUE_STRIPES`.
  *
  * @prop {DiffEditorProps} props - Monaco's DiffEditor props, except the theme. Options are added
  *   on top of the font options.
@@ -39,12 +39,11 @@ export const DiffEditor: React.FC<Omit<DiffEditorProps, "theme">> = ({
 };
 
 /**
- * Monaco's diff editor, with the stripes of a missing value on the lines one side lacks.
- *
- * @note This restyles Monaco's internal `.diagonal-fill` class, so check it when Monaco is upgraded.
+ * Monaco's diff editor, with the color of a missing value in its `diffEditor.diagonalFill` theme
+ * color. It is set through the CSS variable, since Monaco themes only take static colors.
  */
 const StripedDiffEditor = styled(ReactMonacoDiffEditor)`
-  .monaco-editor .diagonal-fill {
-    ${MISSING_VALUE_STRIPES}
+  .monaco-editor {
+    --vscode-diffEditor-diagonalFill: ${MISSING_VALUE_STRIPES_COLOR.var};
   }
 `;

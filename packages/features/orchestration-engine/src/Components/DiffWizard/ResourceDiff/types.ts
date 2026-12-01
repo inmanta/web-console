@@ -73,10 +73,10 @@ export interface ValueParts {
  * group is sorted by attribute name.
  */
 export interface AttributeGroups {
-  /** The model's own attributes whose values fit on one line, shown in the side columns. */
+  /** The model's own attributes whose values fit on one line. */
   modelAttributesWithShortValue: EntryInfo[];
 
-  /** The model's own attributes with a value of more than one line, each shown as a line diff. */
+  /** The model's own attributes with a value of more than one line on either side. */
   modelAttributesWithLongValue: EntryInfo[];
 
   /** The attributes the orchestrator adds to every resource, like `send_event` and `purged`. */

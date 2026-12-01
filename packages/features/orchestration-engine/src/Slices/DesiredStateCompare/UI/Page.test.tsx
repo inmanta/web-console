@@ -440,7 +440,9 @@ describe("DesiredStateCompare", () => {
 
     const href =
       screen
-        .getByRole("link", { name: words("desiredState.resourceDetails.title") })
+        .getByRole("link", {
+          name: `${words("desiredState.resourceDetails.title")} ${words("link.opensInNewTab")}`,
+        })
         .getAttribute("href") ?? "";
 
     // The link points at the resource details page for this resource, keeping the environment.
@@ -717,7 +719,7 @@ describe("DesiredStateCompare", () => {
     });
   });
 
-  test("GIVEN DesiredStateCompare WHEN a deleted resource is selected THEN it shows the deleted note and the new version as a striped cell named not present", async () => {
+  test("GIVEN DesiredStateCompare WHEN a deleted resource is selected THEN it shows the deleted note and the new version as a striped cell named no value", async () => {
     const { component } = setup();
 
     render(component);
@@ -745,7 +747,7 @@ describe("DesiredStateCompare", () => {
 
     expect(fromCell).toHaveTextContent(resource.attributes.next_version.from_value_compare);
     expect(toCell).toBeEmptyDOMElement();
-    expect(toCell).toHaveAccessibleName(words("desiredState.compare.notPresent"));
+    expect(toCell).toHaveAccessibleName(words("desiredState.compare.noValue"));
   });
 
   test("GIVEN DesiredStateCompare WHEN a resource with only a long value is selected THEN the value shows as a line diff without column headers", async () => {

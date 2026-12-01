@@ -2,7 +2,7 @@ import React from "react";
 import { Td } from "@patternfly/react-table";
 import styled from "styled-components";
 import { words } from "@inmanta/web-console-core";
-import { MISSING_VALUE_STRIPES } from "@inmanta/web-console-ui/Components/DiffEditor";
+import { MISSING_VALUE_STRIPES } from "@inmanta/web-console-ui/Utils";
 import { AttributeName } from "./AttributeName";
 import { ShortValue } from "./ShortValue";
 import { getChangedParts, getUnmarkedParts } from "./helpers";
@@ -17,8 +17,8 @@ interface Props {
 
 /**
  * The cells of an attribute with a short value: its name, then a cell per side of the diff with
- * the changed part marked. A side without values is filled with diagonal stripes, like the diff
- * editor fills the lines one side lacks, and is named "not present" for screen readers.
+ * the changed part marked. A side without values is filled with diagonal stripes and is named
+ * "No value" for screen readers.
  *
  * @props {Props} props - The component props
  *  @prop {string} attributeName - The name of the attribute
@@ -53,14 +53,13 @@ export const AttributeCells: React.FC<Props> = ({
             />
           </Td>
         ) : (
-          <MissingValueCell key={side} aria-label={words("desiredState.compare.notPresent")} />
+          <MissingValueCell key={side} aria-label={words("desiredState.compare.noValue")} />
         )
       )}
     </>
   );
 };
 
-/** A cell filled with the stripes of a missing value, like the lines the diff editor lacks. */
 const MissingValueCell = styled(Td)`
   ${MISSING_VALUE_STRIPES}
 `;

@@ -108,6 +108,7 @@ export const FilteredResourceListWithDiffPane: React.FC<Props> = ({
             <DiffFilterWidget
               filter={filterWithDefaults}
               setFilter={setFilter}
+              statusCounts={statusCounts}
               onClose={onCloseDrawer}
             />
           }
