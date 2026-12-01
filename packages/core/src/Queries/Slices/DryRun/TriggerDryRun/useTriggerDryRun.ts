@@ -30,7 +30,6 @@ export const useTriggerDryRun = (
 
       return data;
     },
-    mutationKey: ["trigger_dry_run", env],
     ...options,
     onSuccess: async (...args) => {
       // Waits for the open lists to include the new dry run, so the caller can select it right away.

@@ -1,6 +1,10 @@
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import { ReactFlowProvider } from "@xyflow/react";
-import { ServiceModel } from "@inmanta/web-console-core";
+import {
+  ServiceInstanceModel,
+  ServiceModel,
+  ServiceOrderItemRequest,
+} from "@inmanta/web-console-core";
 import { Inventories } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
 import { ComposerContext, composerContext, PaletteItem } from "../Data/Context";
 import { createRelationsDictionary } from "../Data/Helpers";
@@ -13,13 +17,21 @@ interface Props {
   shapes?: Map<string, ServiceEntityShape>;
   serviceCatalog?: ServiceModel[];
   serviceInventories?: Inventories | null;
+
+  /** Why the inventory couldn't be fetched, as the Composer gets it from its query. */
+  inventoriesError?: string | null;
+  isFetchingInventories?: boolean;
+  refetchInventories?: () => void;
   editable?: boolean;
 
   /** The selected shape when the canvas opens. */
-  activeCellId?: string;
+  activeShapeId?: string;
 
-  /** The instance the composer edits, like the editor provides it. */
-  serviceInstanceId?: string | null;
+  /** The instance the composer edits or shows, like the composer page provides it. */
+  serviceInstance?: ServiceInstanceModel | null;
+
+  /** The order the canvas would deploy; by default none, as the composer derives it. */
+  serviceOrderItems?: Map<string, ServiceOrderItemRequest>;
   children: React.ReactNode;
 }
 
@@ -31,9 +43,13 @@ export const ComposerTestProvider: React.FC<Props> = ({
   shapes = new Map(),
   serviceCatalog = defaultCatalog,
   serviceInventories = null,
+  inventoriesError = null,
+  isFetchingInventories = false,
+  refetchInventories = composerContext.refetchInventories,
   editable = true,
-  activeCellId: initialActiveCellId,
-  serviceInstanceId = null,
+  activeShapeId: initialActiveShapeId,
+  serviceInstance = null,
+  serviceOrderItems = composerContext.serviceOrderItems,
   children,
 }) => {
   const relationsDictionary = useMemo(
@@ -41,7 +57,7 @@ export const ComposerTestProvider: React.FC<Props> = ({
     [serviceCatalog]
   );
   const [canvasState, setCanvasState] = useState(shapes);
-  const [activeCellId, setActiveCellId] = useState(initialActiveCellId ?? null);
+  const [activeShapeId, setActiveShapeId] = useState(initialActiveShapeId ?? null);
   const draggedItemRef = useRef<PaletteItem | null>(null);
   const canvasActions = useCanvasActions({
     canvasState,
@@ -49,9 +65,9 @@ export const ComposerTestProvider: React.FC<Props> = ({
     relationsDictionary,
     serviceCatalog,
   });
-  const activeCell = (activeCellId && canvasState.get(activeCellId)) || null;
-  const setActiveCell = useCallback(
-    (cell: ServiceEntityShape | null) => setActiveCellId(cell ? cell.id : null),
+  const activeShape = (activeShapeId && canvasState.get(activeShapeId)) || null;
+  const setActiveShape = useCallback(
+    (shape: ServiceEntityShape | null) => setActiveShapeId(shape ? shape.id : null),
     []
   );
 
@@ -60,15 +76,19 @@ export const ComposerTestProvider: React.FC<Props> = ({
     relationsDictionary,
     serviceCatalog,
     serviceInventories,
+    inventoriesError,
+    isFetchingInventories,
+    refetchInventories,
     editable,
     canvasState,
     setCanvasState,
     canvasActions,
-    activeCell,
-    setActiveCell,
+    activeShape,
+    setActiveShape,
     draggedItemRef,
     mainService: serviceCatalog[0] ?? null,
-    serviceInstanceId,
+    serviceInstance,
+    serviceOrderItems,
   };
 
   return (

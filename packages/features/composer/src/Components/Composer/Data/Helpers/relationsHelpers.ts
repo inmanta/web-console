@@ -4,29 +4,6 @@ import { RelationsDictionary, Rules } from "./createRelationsDictionary";
 import { getEmbeddedEntityKey } from "./shapeUtils";
 
 /**
- * Finds the inter-service relations entity types for the given service model or embedded entity.
- *
- * TODO: This recursive function should be adjusted to work with levels, and also cover x-level of nested inter-service relations.
- * https://github.com/inmanta/web-console/issues/6546
- *
- * @param {ServiceModel | EmbeddedEntity} serviceModel - The service model or embedded entity to find inter-service relations for.
- *
- * @returns {string[]} An array of entity types that have inter-service relations with the given service model or embedded entity
- */
-export const findInterServiceRelations = (
-  serviceModel: ServiceModel | EmbeddedEntity
-): string[] => {
-  const result =
-    serviceModel.inter_service_relations?.map((relation) => relation.entity_type) || [];
-
-  const embeddedEntitiesResult = (serviceModel.embedded_entities || []).flatMap((embedded_entity) =>
-    findInterServiceRelations(embedded_entity)
-  );
-
-  return result.concat(embeddedEntitiesResult);
-};
-
-/**
  * Finds the inter-service relations objects for the given service model or embedded entity.
  *
  * @param {ServiceModel | EmbeddedEntity} serviceModel - The service model or embedded entity to find inter-service relations for.
@@ -424,7 +401,7 @@ export const canUndoDelete = (
   });
 
 /**
- * Checks if a link can be removed between two shapes without violating relation requirements.
+ * Checks if a connection can be removed between two shapes without violating relation requirements.
  * Prevents removal if:
  * 1. Removing would cause the shape to fall below the required lower_limit
  * 2. The relation has modifier "rw" and the shape is not new
@@ -434,9 +411,9 @@ export const canUndoDelete = (
  * @param {Map<string, ServiceEntityShape>} canvasState - The shapes on the canvas
  * @param {RelationsDictionary} relationsDictionary - The relations dictionary
  * @param {ServiceModel[]} serviceCatalog - The service catalog (for finding modifiers)
- * @returns {boolean} True if the link can be removed, false otherwise
+ * @returns {boolean} True if the connection can be removed, false otherwise
  */
-export const canRemoveLink = (
+export const canRemoveConnection = (
   sourceShape: ServiceEntityShape,
   targetShape: ServiceEntityShape,
   canvasState: Map<string, ServiceEntityShape>,

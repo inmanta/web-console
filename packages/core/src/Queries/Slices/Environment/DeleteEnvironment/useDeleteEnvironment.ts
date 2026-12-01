@@ -14,7 +14,6 @@ export const useDeleteEnvironment = (
 
   return useMutation({
     mutationFn: () => deleteFn(`/api/v2/environment/${environmentId}`),
-    mutationKey: ["delete_environment", environmentId],
     ...options,
   });
 };

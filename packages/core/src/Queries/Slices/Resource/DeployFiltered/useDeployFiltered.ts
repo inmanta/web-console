@@ -49,7 +49,6 @@ export const useDeployFiltered = (
         filter,
         agent_trigger_method: method,
       }),
-    mutationKey: ["deploy_filtered", env],
     ...options,
   });
 };

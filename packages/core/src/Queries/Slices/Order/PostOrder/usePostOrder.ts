@@ -37,7 +37,6 @@ export const usePostOrder = (
         service_order_items,
         description: ORDER_DESCRIPTION,
       }),
-    mutationKey: ["post_order", env],
     ...options,
   });
 };

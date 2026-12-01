@@ -39,7 +39,6 @@ export const usePostInstance = (
 
       return post(`/lsm/v1/service_inventory/${service_entity}`, body);
     },
-    mutationKey: ["post_instance", env],
     ...options,
   });
 };

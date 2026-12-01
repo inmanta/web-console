@@ -25,7 +25,6 @@ export const useChangeUserPassword = (
 
   return useMutation<void, Error, ChangeUserPasswordBody>({
     mutationFn: (body) => patch(`/api/v2/user/${user}/password`, body),
-    mutationKey: ["change-user-password"],
     ...options,
   });
 };

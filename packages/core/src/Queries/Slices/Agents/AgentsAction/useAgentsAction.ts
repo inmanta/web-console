@@ -38,7 +38,6 @@ export const useAgentsAction = (
 
   return useMutation({
     mutationFn: ({ action }) => post(`/api/v2/agents/${action}`, null),
-    mutationKey: ["agents_bulk_action", env],
     onSuccess: () => {
       client.refetchQueries({ queryKey: getAgentKey.root(), type: "active" });
     },

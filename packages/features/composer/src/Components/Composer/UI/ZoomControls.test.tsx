@@ -13,9 +13,9 @@ import { ZoomControls } from "./ZoomControls";
 
 defineReactFlowTestObjects();
 
-const setup = (shapes: ServiceEntityShape[], activeCellId?: string) =>
+const setup = (shapes: ServiceEntityShape[], activeShapeId?: string) =>
   render(
-    <ComposerTestProvider shapes={toCanvasState(...shapes)} activeCellId={activeCellId}>
+    <ComposerTestProvider shapes={toCanvasState(...shapes)} activeShapeId={activeShapeId}>
       <Canvas />
       <ZoomControls />
     </ComposerTestProvider>
@@ -98,6 +98,20 @@ describe("ZoomControls", () => {
       words("instanceComposer.zoomHandler.zoomToFit")
     );
     expect(document.querySelector("[title]")).not.toBeInTheDocument();
+  });
+
+  it("keeps the Arrange toggle's name when a narrow canvas hides its label", () => {
+    setup([]);
+
+    const label = document.querySelector<HTMLElement>(".arrange-label");
+
+    expect(label).toBeInTheDocument();
+    // What the toolbar's container query does on a narrow canvas
+    label?.style.setProperty("display", "none");
+
+    expect(
+      screen.getByRole("button", { name: words("instanceComposer.arrange") })
+    ).toBeInTheDocument();
   });
 
   it("arranges the canvas, and undoes it from the toast", async () => {

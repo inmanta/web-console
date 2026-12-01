@@ -3,7 +3,7 @@ import { ServiceModel } from "@inmanta/web-console-core";
 import { CanvasActions } from "../Context";
 import {
   addConnectionsBetweenShapes,
-  canRemoveLink,
+  canRemoveConnection,
   canUndoDelete,
   checkIfConnectionIsAllowed,
   findParentShapeForEmbedded,
@@ -33,6 +33,13 @@ export const useCanvasActions = ({
 }: UseCanvasActionsParams): CanvasActions =>
   useMemo(() => {
     const refresh = () => setCanvasState((prev) => new Map(prev));
+
+    /**
+     * Makes the embedded entity cards show the attribute they fill. A link, or an undone delete,
+     * can fill an attribute, which moves the next entity of its type to another attribute.
+     */
+    const syncEmbeddedEntityModels = () =>
+      canvasState.forEach((shape) => shape.syncEmbeddedEntityModels(canvasState));
 
     const addShapes: CanvasActions["addShapes"] = (shapes) => {
       setCanvasState((prev) => new Map([...prev, ...shapes]));
@@ -113,6 +120,7 @@ export const useCanvasActions = ({
       withEmbeddedEntities(shape).forEach((markedShape) => {
         markedShape.isMarkedForDeletion = marked;
       });
+      syncEmbeddedEntityModels();
       refresh();
     };
 
@@ -121,11 +129,12 @@ export const useCanvasActions = ({
         return;
       }
       addConnectionsBetweenShapes(source, target);
+      syncEmbeddedEntityModels();
       refresh();
     };
 
     const disconnectShapes: CanvasActions["disconnectShapes"] = (source, target) => {
-      if (!canRemoveLink(source, target, canvasState, relationsDictionary, serviceCatalog)) {
+      if (!canRemoveConnection(source, target, canvasState, relationsDictionary, serviceCatalog)) {
         return;
       }
       removeConnectionsBetweenShapes(source, target);

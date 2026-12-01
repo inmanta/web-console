@@ -1,0 +1,5 @@
+description: Delete the unused slice root index files and import the Agents mock from its own path.
+issue-nr: 8053
+change-type: patch
+destination-branches: [master, iso9]
+sections: {}

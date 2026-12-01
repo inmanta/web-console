@@ -32,42 +32,57 @@ const serviceInventories: Inventories = {
   "child-service": [childInstance],
 };
 
-const setup = (
-  options: {
-    shapes?: ServiceEntityShape[];
-    editable?: boolean;
-    serviceCatalog?: ServiceModel[];
-  } = {}
-) =>
-  render(
-    <ComposerTestProvider
-      shapes={toCanvasState(...(options.shapes ?? []))}
-      serviceCatalog={options.serviceCatalog}
-      serviceInventories={serviceInventories}
-      editable={options.editable}
-    >
-      <LeftSidebar />
-      <Canvas />
-    </ComposerTestProvider>
-  );
+interface SetupOptions {
+  shapes?: ServiceEntityShape[];
+  editable?: boolean;
+  serviceCatalog?: ServiceModel[];
+
+  /** The test inventory by default; null for none yet. */
+  serviceInventories?: Inventories | null;
+  inventoriesError?: string;
+  isFetchingInventories?: boolean;
+  refetchInventories?: () => void;
+}
+
+const palette = ({ shapes = [], serviceInventories: inventories, ...options }: SetupOptions) => (
+  <ComposerTestProvider
+    shapes={toCanvasState(...shapes)}
+    serviceInventories={inventories === undefined ? serviceInventories : inventories}
+    {...options}
+  >
+    <LeftSidebar />
+    <Canvas />
+  </ComposerTestProvider>
+);
+
+/**
+ * Renders the palette with the canvas; `rerender` renders it again with other options.
+ */
+const setup = (options: SetupOptions = {}) => {
+  const result = render(palette(options));
+
+  return { ...result, rerender: (next: SetupOptions) => result.rerender(palette(next)) };
+};
 
 const openInventory = () =>
-  userEvent.click(screen.getByRole("tab", { name: words("instanceComposer.stencil.inventory") }));
+  userEvent.click(
+    screen.getByRole("tab", { name: words("instanceComposer.palette.tab.inventory") })
+  );
 
 describe("LeftSidebar", () => {
   it("shows the selected tab in a tab panel the tabs control", async () => {
     setup();
 
-    const newTab = screen.getByRole("tab", { name: words("instanceComposer.stencil.new") });
+    const newTab = screen.getByRole("tab", { name: words("instanceComposer.palette.tab.new") });
     const panel = screen.getByRole("tabpanel");
 
     expect(newTab).toHaveAttribute("aria-controls", panel.id);
-    expect(panel).toHaveAccessibleName(words("instanceComposer.stencil.new"));
+    expect(panel).toHaveAccessibleName(words("instanceComposer.palette.tab.new"));
 
     await openInventory();
 
     expect(screen.getByRole("tabpanel")).toHaveAccessibleName(
-      words("instanceComposer.stencil.inventory")
+      words("instanceComposer.palette.tab.inventory")
     );
   });
 
@@ -75,7 +90,7 @@ describe("LeftSidebar", () => {
     setup();
 
     expect(
-      screen.getByRole("tab", { name: words("instanceComposer.stencil.new") })
+      screen.getByRole("tab", { name: words("instanceComposer.palette.tab.new") })
     ).toHaveAttribute("aria-selected", "true");
 
     const parentGroup = screen.getByTestId("palette-group-parent-service");
@@ -129,6 +144,50 @@ describe("LeftSidebar", () => {
     expect(admin.compareDocumentPosition(other)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
+  it("names and sorts the services by their web_title like the catalog, and finds them by their technical name too", async () => {
+    // By title, the parent service comes first; by technical name and in the inventory, the child
+    setup({
+      serviceCatalog: [
+        { ...childService, entity_annotations: { web_title: "Zone link" } },
+        { ...parentService, entity_annotations: { web_title: "Access router" } },
+      ],
+      serviceInventories: {
+        "child-service": [childInstance],
+        "parent-service": [parentInstance],
+      },
+    });
+
+    const parentGroup = screen.getByTestId("palette-group-parent-service");
+    const childGroup = screen.getByTestId("palette-group-child-service");
+
+    expect(within(parentGroup).getByRole("button", { expanded: true })).toHaveTextContent(
+      "Access router"
+    );
+    expect(parentGroup.compareDocumentPosition(childGroup)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(within(parentGroup).getByTestId("palette-item-parent-service")).toHaveTextContent(
+      `Access router${words("instanceComposer.label.withName")(
+        words("instanceComposer.label.core"),
+        "parent-service"
+      )}`
+    );
+
+    await userEvent.type(
+      screen.getByRole("textbox", { name: words("instanceComposer.palette.searchEntities") }),
+      "parent-serv"
+    );
+
+    expect(screen.getByTestId("palette-item-parent-service")).toBeVisible();
+    expect(screen.queryByTestId("palette-item-child-service")).not.toBeInTheDocument();
+
+    await openInventory();
+
+    const inventoryGroups = screen
+      .getAllByTestId(/^palette-group-/)
+      .map((group) => within(group).getByRole("button", { expanded: true }).textContent);
+
+    expect(inventoryGroups).toEqual(["Access router1", "Zone link1"]);
+  });
+
   it("shows the lifecycle state of an inventory instance", async () => {
     setup();
     await openInventory();
@@ -137,6 +196,32 @@ describe("LeftSidebar", () => {
 
     expect(within(row).getByText("up")).toBeVisible();
     expect(row.querySelector(".pf-m-success")).toBeInTheDocument();
+  });
+
+  it("groups the inventory by web_group like the catalog, with each instance's service", async () => {
+    setup({
+      serviceCatalog: [
+        { ...childService, entity_annotations: { web_group: "Network", web_title: "Leaf" } },
+        { ...parentService, entity_annotations: { web_group: "Network", web_title: "Edge" } },
+        standaloneService,
+      ],
+    });
+    await openInventory();
+
+    const network = screen.getByTestId("palette-group-Network");
+
+    // Both services' instances in one group, each naming its service; no group per service
+    expect(within(network).getByTestId("palette-item-edge-1")).toHaveTextContent("edge-1Edge");
+    expect(within(network).getByTestId("palette-item-leaf-1")).toHaveTextContent("leaf-1Leaf");
+    expect(screen.queryByTestId("palette-group-parent-service")).not.toBeInTheDocument();
+
+    await userEvent.type(
+      screen.getByRole("textbox", { name: words("instanceComposer.palette.searchInstances") }),
+      "child-serv"
+    );
+
+    expect(screen.getByTestId("palette-item-leaf-1")).toBeVisible();
+    expect(screen.queryByTestId("palette-item-edge-1")).not.toBeInTheDocument();
   });
 
   it("filters the rows with the search, and says when nothing matches", async () => {
@@ -272,5 +357,72 @@ describe("LeftSidebar", () => {
     setup({ editable: false });
 
     expect(screen.getByTestId("left_sidebar")).toHaveClass("view_mode");
+  });
+
+  describe("inventory fetching", () => {
+    it("says the inventory is loading until it first arrives, and keeps the last one after", async () => {
+      const { rerender } = setup({
+        serviceInventories: null,
+        isFetchingInventories: true,
+        refetchInventories: vi.fn(),
+      });
+
+      await openInventory();
+
+      expect(
+        screen.getByRole("heading", { name: words("instanceComposer.palette.inventoryLoading") })
+      ).toBeVisible();
+      expect(
+        screen.queryByText(words("instanceComposer.palette.noInstances"))
+      ).not.toBeInTheDocument();
+
+      // Fetching it again keeps the inventory it has
+      rerender({ isFetchingInventories: true });
+
+      expect(screen.getByTestId("palette-item-edge-1")).toBeVisible();
+    });
+
+    it("fetches the inventory again each time the Inventory tab opens", async () => {
+      const refetchInventories = vi.fn();
+
+      setup({ refetchInventories });
+
+      await openInventory();
+      // Selecting the open tab again doesn't fetch it again
+      await openInventory();
+
+      expect(refetchInventories).toHaveBeenCalledTimes(1);
+
+      await userEvent.click(
+        screen.getByRole("tab", { name: words("instanceComposer.palette.tab.new") })
+      );
+      await openInventory();
+
+      expect(refetchInventories).toHaveBeenCalledTimes(2);
+    });
+
+    it("shows why the inventory couldn't be fetched instead of the last one, with a retry", async () => {
+      const refetchInventories = vi.fn();
+
+      setup({ inventoriesError: "Request failed", refetchInventories });
+      await openInventory();
+
+      expect(
+        screen.getByRole("heading", { name: words("instanceComposer.palette.inventoryError") })
+      ).toBeVisible();
+      expect(screen.getByText("Request failed")).toBeVisible();
+      expect(screen.queryByTestId("palette-item-edge-1")).not.toBeInTheDocument();
+
+      await userEvent.click(screen.getByRole("button", { name: words("retry") }));
+
+      // Once when the tab opened, once for the retry
+      expect(refetchInventories).toHaveBeenCalledTimes(2);
+    });
+
+    it("keeps the New tab when the inventory couldn't be fetched", () => {
+      setup({ inventoriesError: "Request failed", refetchInventories: vi.fn() });
+
+      expect(screen.getByTestId("palette-group-parent-service")).toBeVisible();
+    });
   });
 });

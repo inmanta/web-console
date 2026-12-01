@@ -26,7 +26,6 @@ export const useExportCatalog = (
 
   return useMutation({
     mutationFn: () => post("/lsm/v1/exporter/export_service_definition"),
-    mutationKey: ["update_catalog", env],
     onSuccess: (data, ...restArgs) => {
       client.refetchQueries({ queryKey: getServiceModelKey.root() });
       onSuccess?.(data, ...restArgs);

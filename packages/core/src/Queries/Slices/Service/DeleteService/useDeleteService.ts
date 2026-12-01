@@ -25,7 +25,6 @@ export const useDeleteService = (
 
   return useMutation({
     mutationFn: () => deleteFn(`/lsm/v1/service_catalog/${service_entity}`),
-    mutationKey: ["delete_service", env],
     onSuccess: () => {
       client.refetchQueries({ queryKey: getServiceModelKey.root() });
     },

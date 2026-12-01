@@ -1,4 +1,4 @@
-import React, { useCallback, useLayoutEffect, useMemo, useRef } from "react";
+import React, { useMemo } from "react";
 import {
   Drawer,
   DrawerContent,
@@ -54,20 +54,6 @@ export const ResourceListWithDiffPane: React.FC<Props> = ({
     route,
   });
 
-  // The setter is a new function on every render; a stable callback keeps the memoized list and
-  // pane from redrawing on each render of the page.
-  // TODO(#7977): pass the setter straight on once useUrlState returns a stable one.
-  const setSelectedResourceIdRef = useRef(setSelectedResourceId);
-
-  useLayoutEffect(() => {
-    setSelectedResourceIdRef.current = setSelectedResourceId;
-  });
-
-  const onSelect = useCallback(
-    (resourceId: string) => setSelectedResourceIdRef.current(resourceId),
-    []
-  );
-
   const groups = useMemo(() => (items ? getResourceListGroups(items) : undefined), [items]);
   const listedItems = useMemo(() => (groups ? getResourceListItems(groups) : undefined), [groups]);
 
@@ -98,7 +84,7 @@ export const ResourceListWithDiffPane: React.FC<Props> = ({
                   item={listedItems[selectedIndex]}
                   previousResourceId={listedItems[selectedIndex - 1]?.id ?? null}
                   nextResourceId={listedItems[selectedIndex + 1]?.id ?? null}
-                  onSelect={onSelect}
+                  onSelect={setSelectedResourceId}
                   fromLabel={fromLabel}
                   toLabel={toLabel}
                 />
@@ -114,7 +100,7 @@ export const ResourceListWithDiffPane: React.FC<Props> = ({
                 groups={groups}
                 listedItems={listedItems}
                 selectedIndex={selectedIndex}
-                onSelect={onSelect}
+                onSelect={setSelectedResourceId}
               />
             ) : (
               <ResourceListSkeleton />

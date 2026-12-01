@@ -33,7 +33,6 @@ export const usePatchAttributes = (
   return useMutation({
     mutationFn: ({ fields, currentAttributes, updatedAttributes }) =>
       patch(url, getBodyV1(fields, currentAttributes, updatedAttributes)),
-    mutationKey: ["post_instance_config", service_entity, id, version, env],
     ...options,
   });
 };

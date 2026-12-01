@@ -23,7 +23,6 @@ export const useDeleteProject = (
 
   return useMutation({
     mutationFn: () => deleteFn(`/api/v1/project/${projectId}`),
-    mutationKey: ["delete_project", projectId],
     ...options,
     onSuccess: (...args) => {
       queryClient.refetchQueries({ queryKey: getProjectsKey.root() });
