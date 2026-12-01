@@ -1,12 +1,39 @@
 type Query {
-  """Fetches a paginated list of environments"""
-  environments(first: Int, after: String, last: Int, before: String, filter: EnvironmentFilter, orderBy: [EnvironmentOrder!]): EnvironmentConnection!
+  """
+  Fetches a paginated list of environments
+  """
+  environments(
+    first: Int
+    after: String
+    last: Int
+    before: String
+    filter: EnvironmentFilter
+    orderBy: [EnvironmentOrder!]
+  ): EnvironmentConnection!
 
-  """Fetches a paginated list of notifications"""
-  notifications(filter: NotificationFilter!, first: Int, after: String, last: Int, before: String, orderBy: [StrawberryOrder!]): NotificationConnection!
+  """
+  Fetches a paginated list of notifications
+  """
+  notifications(
+    filter: NotificationFilter!
+    first: Int
+    after: String
+    last: Int
+    before: String
+    orderBy: [StrawberryOrder!]
+  ): NotificationConnection!
 
-  """Fetches a paginated list of resources"""
-  resources(filter: ResourceFilter!, first: Int, after: String, last: Int, before: String, orderBy: [StrawberryOrder!]): ResourceConnection!
+  """
+  Fetches a paginated list of resources
+  """
+  resources(
+    filter: ResourceFilter!
+    first: Int
+    after: String
+    last: Int
+    before: String
+    orderBy: [StrawberryOrder!]
+  ): ResourceConnection!
 
   """
   Fetches the ids of all resources that match the filter, grouped by the model version they are returned in. Unlike `resources`, it does not page its results.
@@ -19,53 +46,85 @@ type Query {
   resourceSummary(environment: String!): ComposedResourceSummary!
 }
 
-"""My connection to a list of items."""
+"""
+My connection to a list of items.
+"""
 type EnvironmentConnection {
-  """Pagination data for this connection"""
+  """
+  Pagination data for this connection
+  """
   pageInfo: PageInfo!
 
-  """Contains the nodes in this connection"""
+  """
+  Contains the nodes in this connection
+  """
   edges: [EnvironmentEdge!]!
 
-  """Total number of results for this connection"""
+  """
+  Total number of results for this connection
+  """
   totalCount: Int
 }
 
-"""Information to aid in pagination."""
+"""
+Information to aid in pagination.
+"""
 type PageInfo {
-  """When paginating forwards, are there more items?"""
+  """
+  When paginating forwards, are there more items?
+  """
   hasNextPage: Boolean!
 
-  """When paginating backwards, are there more items?"""
+  """
+  When paginating backwards, are there more items?
+  """
   hasPreviousPage: Boolean!
 
-  """When paginating backwards, the cursor to continue."""
+  """
+  When paginating backwards, the cursor to continue.
+  """
   startCursor: String
 
-  """When paginating forwards, the cursor to continue."""
+  """
+  When paginating forwards, the cursor to continue.
+  """
   endCursor: String
 }
 
-"""An edge in a connection."""
+"""
+An edge in a connection.
+"""
 type EnvironmentEdge {
-  """A cursor for use in pagination"""
+  """
+  A cursor for use in pagination
+  """
   cursor: String!
 
-  """The item at the end of the edge"""
+  """
+  The item at the end of the edge
+  """
   node: Environment!
 }
 
 type Environment {
-  """A unique, machine generated id"""
+  """
+  A unique, machine generated id
+  """
   id: UUID!
 
-  """The name of the deployment environment."""
+  """
+  The name of the deployment environment.
+  """
   name: String!
 
-  """The project this environment belongs to."""
+  """
+  The project this environment belongs to.
+  """
   project: UUID!
 
-  """Whether the environment is halted"""
+  """
+  Whether the environment is halted
+  """
   halted: Boolean!
 
   """
@@ -78,25 +137,39 @@ type Environment {
   """
   repoBranch: String
 
-  """The last version number that was reserved for this environment"""
+  """
+  The last version number that was reserved for this environment
+  """
   lastVersion: Int
 
-  """The description of the environment"""
+  """
+  The description of the environment
+  """
   description: String
 
-  """An icon for the environment"""
+  """
+  An icon for the environment
+  """
   icon: String
 
-  """Whether this environment is marked for deletion"""
+  """
+  Whether this environment is marked for deletion
+  """
   isMarkedForDeletion: Boolean
 
-  """Is the expert mode enabled on this environment?"""
+  """
+  Is the expert mode enabled on this environment?
+  """
   isExpertMode: Boolean!
 
-  """Is there a compile running on this environment?"""
+  """
+  Is there a compile running on this environment?
+  """
   isCompiling: Boolean!
 
-  """The settings for this environment."""
+  """
+  The settings for this environment.
+  """
   settings: JSON!
 }
 
@@ -116,50 +189,80 @@ input EnvironmentOrder {
   order: String! = "asc"
 }
 
-"""My connection to a list of items."""
+"""
+My connection to a list of items.
+"""
 type NotificationConnection {
-  """Pagination data for this connection"""
+  """
+  Pagination data for this connection
+  """
   pageInfo: PageInfo!
 
-  """Contains the nodes in this connection"""
+  """
+  Contains the nodes in this connection
+  """
   edges: [NotificationEdge!]!
 
-  """Total number of results for this connection"""
+  """
+  Total number of results for this connection
+  """
   totalCount: Int
 }
 
-"""An edge in a connection."""
+"""
+An edge in a connection.
+"""
 type NotificationEdge {
-  """A cursor for use in pagination"""
+  """
+  A cursor for use in pagination
+  """
   cursor: String!
 
-  """The item at the end of the edge"""
+  """
+  The item at the end of the edge
+  """
   node: Notification!
 }
 
 type Notification {
-  """The id of this notification"""
+  """
+  The id of this notification
+  """
   id: UUID!
 
-  """The environment this notification belongs to"""
+  """
+  The environment this notification belongs to
+  """
   environment: UUID!
 
-  """The date the notification was created at"""
+  """
+  The date the notification was created at
+  """
   created: DateTime!
 
-  """The title of the notification"""
+  """
+  The title of the notification
+  """
   title: String!
 
-  """The actual text of the notification"""
+  """
+  The actual text of the notification
+  """
   message: String!
 
-  """Whether the notification was read or not"""
+  """
+  Whether the notification was read or not
+  """
   read: Boolean!
 
-  """Whether the notification was cleared or not"""
+  """
+  Whether the notification was cleared or not
+  """
   cleared: Boolean!
 
-  """The severity of the notification"""
+  """
+  The severity of the notification
+  """
   severity: String
 
   """
@@ -169,11 +272,15 @@ type Notification {
   """
   uri: String
 
-  """The id of the compile related to this notification, if any"""
+  """
+  The id of the compile related to this notification, if any
+  """
   compileId: UUID
 }
 
-"""Date with time (isoformat)"""
+"""
+Date with time (isoformat)
+"""
 scalar DateTime
 
 input NotificationFilter {
@@ -186,44 +293,70 @@ input StrawberryOrder {
   order: String! = "asc"
 }
 
-"""My connection to a list of items."""
+"""
+My connection to a list of items.
+"""
 type ResourceConnection {
-  """Pagination data for this connection"""
+  """
+  Pagination data for this connection
+  """
   pageInfo: PageInfo!
 
-  """Contains the nodes in this connection"""
+  """
+  Contains the nodes in this connection
+  """
   edges: [ResourceEdge!]!
 
-  """Total number of results for this connection"""
+  """
+  Total number of results for this connection
+  """
   totalCount: Int
 }
 
-"""An edge in a connection."""
+"""
+An edge in a connection.
+"""
 type ResourceEdge {
-  """A cursor for use in pagination"""
+  """
+  A cursor for use in pagination
+  """
   cursor: String!
 
-  """The item at the end of the edge"""
+  """
+  The item at the end of the edge
+  """
   node: Resource!
 }
 
 type Resource {
-  """The environment this resource version is defined in"""
+  """
+  The environment this resource version is defined in
+  """
   environment: UUID!
 
-  """The id of the resource (without the version)"""
+  """
+  The id of the resource (without the version)
+  """
   resourceId: String!
 
-  """The name of the agent responsible for running this resource"""
+  """
+  The name of the agent responsible for running this resource
+  """
   agent: String!
 
-  """The type of the resource"""
+  """
+  The type of the resource
+  """
   resourceType: String!
 
-  """The attribute value from the resource id"""
+  """
+  The attribute value from the resource id
+  """
   resourceIdValue: String!
 
-  """The id of the resource set this resource belongs to."""
+  """
+  The id of the resource set this resource belongs to.
+  """
   resourceSet: UUID!
 
   """
@@ -237,19 +370,29 @@ type Resource {
   """
   attributeHash: String
 
-  """If the desired state for resource is undefined"""
+  """
+  If the desired state for resource is undefined
+  """
   isUndefined: Boolean
 
-  """The persistent state of this resource"""
+  """
+  The persistent state of this resource
+  """
   state: ResourcePersistentState
 
-  """The length of the requires of this resource."""
+  """
+  The length of the requires of this resource.
+  """
   requiresLength: Int!
 
-  """Checks the state of the purged attribute on this resource"""
+  """
+  Checks the state of the purged attribute on this resource
+  """
   purged: Boolean!
 
-  """The model version this resource is returned in."""
+  """
+  The model version this resource is returned in.
+  """
   modelVersion: Int!
 
   """
@@ -259,43 +402,69 @@ type Resource {
 }
 
 type ResourcePersistentState {
-  """The environment this resource belongs to"""
+  """
+  The environment this resource belongs to
+  """
   environment: UUID!
 
-  """The id of the resource"""
+  """
+  The id of the resource
+  """
   resourceId: String!
 
-  """The last status of the resource that is not a deploying status"""
+  """
+  The last status of the resource that is not a deploying status
+  """
   lastNonDeployingStatus: String!
 
-  """The type of the resource"""
+  """
+  The type of the resource
+  """
   resourceType: String!
 
-  """The name of the agent responsible for running this resource"""
+  """
+  The name of the agent responsible for running this resource
+  """
   agent: String!
 
-  """The attribute value from the resource id"""
+  """
+  The attribute value from the resource id
+  """
   resourceIdValue: String!
 
-  """Whether the desired state for this resource is undefined"""
+  """
+  Whether the desired state for this resource is undefined
+  """
   isUndefined: Boolean!
 
-  """The last version where this resource was seen before being orphaned"""
+  """
+  The last version where this resource was seen before being orphaned
+  """
   orphanedAfter: Int
 
-  """The result of the last handler run for this resource"""
+  """
+  The result of the last handler run for this resource
+  """
   lastHandlerRun: String!
 
-  """The blocked state of this resource"""
+  """
+  The blocked state of this resource
+  """
   blocked: String!
 
-  """When this resource was first created"""
+  """
+  When this resource was first created
+  """
   created: DateTime!
 
-  """The timestamp of the last handler run for this resource"""
+  """
+  The timestamp of the last handler run for this resource
+  """
   lastHandlerRunAt: DateTime
 
-  """The start time of the last handler run that completed without failure"""
+  """
+  The start time of the last handler run that completed without failure
+  """
   lastSuccess: DateTime
 
   """
@@ -303,19 +472,29 @@ type ResourcePersistentState {
   """
   lastProducedEvents: DateTime
 
-  """The attribute hash of the last completed handler run"""
+  """
+  The attribute hash of the last completed handler run
+  """
   lastDeployedAttributeHash: String
 
-  """The model version of the last completed handler run"""
+  """
+  The model version of the last completed handler run
+  """
   lastDeployedVersion: Int
 
-  """The attribute hash of the latest released version"""
+  """
+  The attribute hash of the latest released version
+  """
   currentIntentAttributeHash: String
 
-  """Whether this resource is currently being run by the handler"""
+  """
+  Whether this resource is currently being run by the handler
+  """
   isDeploying: Boolean
 
-  """Whether the last handler run reported the resource as compliant"""
+  """
+  Whether the last handler run reported the resource as compliant
+  """
   lastHandlerRunCompliant: Boolean
 
   """
@@ -330,10 +509,14 @@ type ResourcePersistentState {
   """
   IsOrphanExpression: Boolean!
 
-  """Compliance status of this resource"""
+  """
+  Compliance status of this resource
+  """
   compliance: Compliance
 
-  """Compliance status of this resource"""
+  """
+  Compliance status of this resource
+  """
   ComplianceExpression: Compliance
 }
 
@@ -348,16 +531,24 @@ enum Compliance {
 An LSM service instance a resource belongs to, together with its service entity, lifecycle state and version.
 """
 type LsmResourceServiceInstance {
-  """The LSM service entity of this service instance."""
+  """
+  The LSM service entity of this service instance.
+  """
   serviceEntity: String!
 
-  """The id of this LSM service instance."""
+  """
+  The id of this LSM service instance.
+  """
   serviceInstance: UUID!
 
-  """The lifecycle state of this LSM service instance."""
+  """
+  The lifecycle state of this LSM service instance.
+  """
   lifecycleState: String!
 
-  """The version of this LSM service instance."""
+  """
+  The version of this LSM service instance.
+  """
   instanceVersion: Int!
 }
 
@@ -416,26 +607,40 @@ enum HandlerResult {
 }
 
 type ModelVersionResourceIds {
-  """The model version the resources are returned in."""
+  """
+  The model version the resources are returned in.
+  """
   modelVersion: Int!
 
-  """The ids of the resources."""
+  """
+  The ids of the resources.
+  """
   resourceIds: [String!]!
 }
 
 type ComposedResourceSummary {
-  """The total number of resources in the environment."""
+  """
+  The total number of resources in the environment.
+  """
   totalCount: Int!
 
-  """Summary of the last handler run for all resources in the environment."""
+  """
+  Summary of the last handler run for all resources in the environment.
+  """
   lastHandlerRun: JSON!
 
-  """Summary of the blocked status of all resources in the environment."""
+  """
+  Summary of the blocked status of all resources in the environment.
+  """
   blocked: JSON!
 
-  """Summary of the compliance status of all resources in the environment."""
+  """
+  Summary of the compliance status of all resources in the environment.
+  """
   compliance: JSON!
 
-  """Summary of the execution status of all resources in the environment."""
+  """
+  Summary of the execution status of all resources in the environment.
+  """
   isDeploying: JSON!
 }

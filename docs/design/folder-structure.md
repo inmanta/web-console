@@ -100,7 +100,7 @@ Every React Query hook for a server call (query or mutation) lives in the web-co
 
 `ui` holds components that more than one feature (or a feature and the shell) uses, and they stay domain-agnostic: a `ui` component never imports a query or mutation from the web-console core layer. It gets its data and its actions through props. Domain types (`@inmanta/web-console-core/Domain`) are fine.
 
-Three components don't follow this yet: `AttributeList` (`FileBlock` fetches the file), `FieldInputs` (suggestions, related services and their instances) and `ResourceActions` (deploy, repair, dry run and their version selects). Their data access gets injected in #8121.
+A shared component that loads its own data, because its callers can't (it renders itself recursively, or several features render it), gets that data access from the `DependencyContext` instead: a small contract in the web-console core layer's `Contracts/`, whose implementation in `Dependency/` calls the queries and is provided by the shell's `Injector` (and by `MockedDependencyProvider` in tests). `FileBlock` uses `fileFetcher`, `FieldInputs` uses `formFieldData`, and `ResourceActions` uses `resourceActionRunner`. `yarn lint` fails when `ui` imports from `@inmanta/web-console-core/Queries`.
 
 ## Builds and tests
 

@@ -1,13 +1,19 @@
 import React from "react";
 import {
   FeatureModule,
+  FileFetcher,
   FlatEnvironment,
+  FormFieldData,
+  ResourceActionRunner,
   getFeatureRoutes,
   RouteFactory,
 } from "@inmanta/web-console-core";
 import { AuthContextInterface, defaultAuthContext } from "@inmanta/web-console-core/Auth";
 import { PrimaryArchiveHelper } from "@inmanta/web-console-core/Common";
 import { DependencyProvider } from "@inmanta/web-console-core/Dependency";
+import { FileFetcherImpl } from "@inmanta/web-console-core/Dependency/FileFetcher";
+import { FormFieldDataImpl } from "@inmanta/web-console-core/Dependency/FormFieldData";
+import { ResourceActionRunnerImpl } from "@inmanta/web-console-core/Dependency/ResourceActionRunner";
 import { EnvironmentPreview } from "@inmanta/web-console-core/Queries/Slices/Environment";
 import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
 import { EnvironmentDetails } from "@inmanta/web-console-test-utils/Data";
@@ -35,6 +41,14 @@ interface Props {
    * The registered routes. Defaults to the routes of `features`.
    */
   routes?: RouteFactory[];
+
+  /**
+   * The data access of the `ui` components. Defaults to the app's, which calls the server, so a
+   * test mocks the requests (msw) or passes its own.
+   */
+  fileFetcher?: FileFetcher;
+  formFieldData?: FormFieldData;
+  resourceActionRunner?: ResourceActionRunner;
 }
 
 /**
@@ -49,6 +63,9 @@ export const MockedDependencyProvider: React.FC<React.PropsWithChildren<Props>> 
   allEnvironments = [],
   features = [],
   routes = getFeatureRoutes(features),
+  fileFetcher = FileFetcherImpl,
+  formFieldData = FormFieldDataImpl,
+  resourceActionRunner = ResourceActionRunnerImpl,
   children,
 }) => {
   const baseUrl = "";
@@ -68,6 +85,9 @@ export const MockedDependencyProvider: React.FC<React.PropsWithChildren<Props>> 
         environmentHandler,
         archiveHelper,
         authHelper,
+        fileFetcher,
+        formFieldData,
+        resourceActionRunner,
         features,
       }}
     >

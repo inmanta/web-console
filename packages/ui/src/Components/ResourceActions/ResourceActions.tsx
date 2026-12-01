@@ -11,16 +11,12 @@ import {
 } from "@patternfly/react-core";
 import { EyeIcon, WrenchIcon, PlayIcon } from "@patternfly/react-icons";
 import { ResourceActionFilter, words } from "@inmanta/web-console-core";
+import { createDryRunContext } from "@inmanta/web-console-core/Common/DryRunVersion";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
+import { DeployAgentsAction } from "@inmanta/web-console-core/Domain/Agent";
 import { NonEmptyArray } from "@inmanta/web-console-core/Language";
-import { DeployAgentsAction } from "@inmanta/web-console-core/Queries/Slices/Agents";
-import {
-  createDryRunContext,
-  useDeployFiltered,
-  useDryRunFiltered,
-} from "@inmanta/web-console-core/Queries/Slices/Resource";
 import { ActionDisabledTooltip } from "@inmanta/web-console-ui/Components/ActionDisabledTooltip";
 import { ActionMenuItem } from "@inmanta/web-console-ui/Components/ActionMenuItem";
 import { useNotifyDryRunStarted } from "@inmanta/web-console-ui/Components/DryRunNotification";
@@ -83,14 +79,14 @@ type Props =
 export const ResourceActions: React.FC<Props> = (props) => {
   const { disabledReason, tooltips, instance, instanceLabels } = props;
   const [isOpen, setIsOpen] = useState(false);
-  const { environmentHandler } = useContext(DependencyContext);
+  const { environmentHandler, resourceActionRunner } = useContext(DependencyContext);
   const { triggerModal, closeModal } = useContext(ModalContext);
   const isHalted = environmentHandler.useIsHalted();
   const { notifySuccess, notifyError } = useAppAlert();
   const notifyDryRunStarted = useNotifyDryRunStarted({ hasReportLink: true });
 
-  const deploy = useDeployFiltered();
-  const dryRun = useDryRunFiltered();
+  const deploy = resourceActionRunner.useDeploy();
+  const dryRun = resourceActionRunner.useDryRun();
 
   const tooltip = isHalted ? words("environment.halt.tooltip") : disabledReason;
   const isDisabled = deploy.isPending || dryRun.isPending || Boolean(tooltip);

@@ -1,7 +1,7 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Button } from "@patternfly/react-core";
 import { resolveEntityAnnotations, words } from "@inmanta/web-console-core";
-import { useGetServiceModel } from "@inmanta/web-console-core/Queries/Slices/Service";
+import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { AppAlert } from "../AppAlert";
 import { AutoCompleteInputProvider } from "./AutoCompleteInputProvider";
 
@@ -46,8 +46,8 @@ export const RelatedServiceProvider: React.FC<Props> = ({
   multi,
   validationError,
 }) => {
-  const { data, isError, error, isSuccess, refetch } =
-    useGetServiceModel(serviceName).useContinuous();
+  const { formFieldData } = useContext(DependencyContext);
+  const { data, isError, error, isSuccess, refetch } = formFieldData.useServiceModel(serviceName);
 
   if (isError) {
     return (

@@ -9,6 +9,9 @@ import {
 } from "@inmanta/web-console-core/Common";
 import { DependencyProvider } from "@inmanta/web-console-core/Dependency";
 import { EnvironmentHandlerImpl } from "@inmanta/web-console-core/Dependency/EnvironmentHandler";
+import { FileFetcherImpl } from "@inmanta/web-console-core/Dependency/FileFetcher";
+import { FormFieldDataImpl } from "@inmanta/web-console-core/Dependency/FormFieldData";
+import { ResourceActionRunnerImpl } from "@inmanta/web-console-core/Dependency/ResourceActionRunner";
 import { PrimaryBaseUrlManager } from "@inmanta/web-console-core/Routing";
 import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
 import { AppAlertProvider } from "@inmanta/web-console-ui/Components/AppAlertProvider";
@@ -52,6 +55,9 @@ export const Injector: React.FC<React.PropsWithChildren<Props>> = ({ features, c
         environmentHandler,
         archiveHelper,
         authHelper,
+        fileFetcher: FileFetcherImpl,
+        formFieldData: FormFieldDataImpl,
+        resourceActionRunner: ResourceActionRunnerImpl,
         features,
       }}
     >

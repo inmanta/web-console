@@ -6,6 +6,9 @@ import {
   OrchestratorProvider,
   ArchiveHelper,
   FeatureModule,
+  FileFetcher,
+  FormFieldData,
+  ResourceActionRunner,
 } from "@inmanta/web-console-core";
 import {
   AuthContextInterface,
@@ -17,6 +20,9 @@ import {
   DummyRouteManager,
   DummyEnvironmentHandler,
   DummyArchiveHelper,
+  DummyFileFetcher,
+  DummyFormFieldData,
+  DummyResourceActionRunner,
 } from "./Dummy";
 
 export interface Dependencies {
@@ -26,6 +32,13 @@ export interface Dependencies {
   environmentHandler: EnvironmentHandler;
   archiveHelper: ArchiveHelper;
   authHelper: AuthContextInterface;
+
+  /**
+   * The data access of the `ui` components that load data, so they don't call the server themselves.
+   */
+  fileFetcher: FileFetcher;
+  formFieldData: FormFieldData;
+  resourceActionRunner: ResourceActionRunner;
 
   /**
    * The features the app ships. The pages and the sidebar are built from these.
@@ -40,6 +53,9 @@ export const DependencyContext = createContext<Dependencies>({
   environmentHandler: DummyEnvironmentHandler(),
   archiveHelper: new DummyArchiveHelper(),
   authHelper: defaultAuthContext,
+  fileFetcher: DummyFileFetcher,
+  formFieldData: DummyFormFieldData,
+  resourceActionRunner: DummyResourceActionRunner,
   features: [],
 });
 
@@ -54,6 +70,9 @@ export const DependencyProvider: React.FC<{
     environmentHandler,
     archiveHelper,
     authHelper,
+    fileFetcher,
+    formFieldData,
+    resourceActionRunner,
     features,
   },
   children,
@@ -66,6 +85,9 @@ export const DependencyProvider: React.FC<{
       environmentHandler: environmentHandler || DummyEnvironmentHandler(),
       archiveHelper: archiveHelper || new DummyArchiveHelper(),
       authHelper: authHelper || defaultAuthContext,
+      fileFetcher: fileFetcher || DummyFileFetcher,
+      formFieldData: formFieldData || DummyFormFieldData,
+      resourceActionRunner: resourceActionRunner || DummyResourceActionRunner,
       features: features || [],
     }}
   >

@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useCallback, useContext, useMemo, useState } from "react";
 import {
   Button,
   FormFieldGroupExpandable,
@@ -20,14 +20,14 @@ import {
   words,
 } from "@inmanta/web-console-core";
 import { toOptionalBoolean } from "@inmanta/web-console-core/Common";
+import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { createFormState, getItemTitle } from "@inmanta/web-console-core/FormState";
-import { get } from "@inmanta/web-console-core/Language/collection";
 import {
   FieldScopes,
   SuggestionVariables,
   getFieldDependencyNames,
-  useSuggestedValues,
-} from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
+} from "@inmanta/web-console-core/FormState/Suggestions";
+import { get } from "@inmanta/web-console-core/Language/collection";
 import { OptionalToggleGroup } from "@inmanta/web-console-ui/Components/OptionalToggleGroup";
 import { UnitFormInput } from "@inmanta/web-console-ui/Components/UnitInput";
 import { BooleanToggleInput } from "./BooleanToggleInput";
@@ -102,8 +102,9 @@ export const FieldInput: React.FC<Props> = ({
     form: formState,
     self: path === null ? formState : get(formState, path),
   };
+  const { formFieldData } = useContext(DependencyContext);
   const { data, isLoading, error, isFetching, modelError, hasUnresolvedDependency, isRefreshing } =
-    useSuggestedValues(suggestions, suggestionVariables, fieldScopes).useOneTime();
+    formFieldData.useSuggestedValues(suggestions, suggestionVariables, fieldScopes);
 
   // --- Dependency and loading state ---
   const dependencyNames = useMemo(() => getFieldDependencyNames(suggestions), [suggestions]);

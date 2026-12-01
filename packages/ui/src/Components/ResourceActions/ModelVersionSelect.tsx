@@ -1,13 +1,10 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { words } from "@inmanta/web-console-core";
+import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import {
   DesiredStateVersion,
   DesiredStateVersionStatus,
 } from "@inmanta/web-console-core/Domain/DesiredStateVersion";
-import {
-  useGetDesiredStateVersion,
-  useGetDesiredStateVersions,
-} from "@inmanta/web-console-core/Queries/Slices/DesiredState";
 import { DesiredStateStatusLabel } from "@inmanta/web-console-ui/Components/DesiredStateStatusLabel";
 import { VersionSelectNotice, VersionSelectOption, VersionSelect } from "./VersionSelect";
 import { useVersionSearch } from "./useVersionSearch";
@@ -44,10 +41,11 @@ interface Props {
 export const ModelVersionSelect: React.FC<Props> = ({ id, onSelect, blockedMessage }) => {
   const [selectedOption, setSelectedOption] = useState<VersionSelectOption>();
 
-  const modelVersionsQuery = useGetDesiredStateVersions();
+  const { resourceActionRunner } = useContext(DependencyContext);
+  const modelVersionsQuery = resourceActionRunner.useModelVersions();
   const loadedOptions = modelVersionsQuery.data?.map(toModelVersionOption) ?? [];
   const versionSearch = useVersionSearch(loadedOptions, modelVersionsQuery);
-  const searchedVersionLookup = useGetDesiredStateVersion(versionSearch.versionToLookUp);
+  const searchedVersionLookup = resourceActionRunner.useModelVersion(versionSearch.versionToLookUp);
   const { options, isLoadingMore, listError } = versionSearch.getListState(
     searchedVersionLookup,
     searchedVersionLookup.data ? toModelVersionOption(searchedVersionLookup.data) : undefined

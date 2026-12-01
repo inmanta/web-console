@@ -5,9 +5,9 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { DryRunContext, Resource, ResourceActionFilter, words } from "@inmanta/web-console-core";
+import { ResourceActionRunnerImpl } from "@inmanta/web-console-core/Dependency/ResourceActionRunner";
 import { StartedDryRun } from "@inmanta/web-console-core/Domain/DryRun";
 import { NonEmptyArray } from "@inmanta/web-console-core/Language";
-import { getDesiredStateVersionKey } from "@inmanta/web-console-core/Queries/Slices/DesiredState";
 import { SearchHelper } from "@inmanta/web-console-core/Routing";
 import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
 import {
@@ -735,6 +735,8 @@ describe("ResourceActions", () => {
     });
 
     test("WHEN digits of a loaded version are searched THEN the list narrows to it without a lookup", async () => {
+      const useModelVersion = vi.spyOn(ResourceActionRunnerImpl, "useModelVersion");
+
       render(setup({ scopes: filteredScopes, tooltips }));
 
       const dialog = await openDryRun();
@@ -763,12 +765,10 @@ describe("ResourceActions", () => {
       expect(
         screen.getByRole("option", { name: new RegExp(modelVersionLabel(activeModelVersion)) })
       ).toBeVisible();
-      // A lookup would have added a query for the searched version.
-      expect(
-        testClient
-          .getQueryCache()
-          .findAll({ queryKey: getDesiredStateVersionKey.single(String(activeModelVersion)) })
-      ).toEqual([]);
+      // A lookup would have asked for the searched version.
+      expect(useModelVersion).toHaveBeenCalled();
+      expect(useModelVersion).not.toHaveBeenCalledWith(activeModelVersion);
+      useModelVersion.mockRestore();
     });
 
     test("WHEN looking up a version fails THEN the list says so instead of finding nothing", async () => {

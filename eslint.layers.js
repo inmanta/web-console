@@ -114,6 +114,12 @@ const layerZones = (forTests) => {
         "Shared components only import the web-console core layer and other shared components.",
     },
     {
+      target: ui,
+      from: ["./packages/core/src/Queries"],
+      message:
+        "Shared components stay domain-agnostic: they get their data through the DependencyContext (fileFetcher, formFieldData, resourceActionRunner) or their props, never from a query. See Shared components in docs/design/folder-structure.md.",
+    },
+    {
       target: shell,
       from: [...allFeatures, ...app, ...notShipped],
       message:

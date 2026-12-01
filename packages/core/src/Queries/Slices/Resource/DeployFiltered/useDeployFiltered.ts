@@ -2,8 +2,8 @@ import { useContext } from "react";
 import { UseMutationOptions, UseMutationResult, useMutation } from "@tanstack/react-query";
 import { ResourceActionFilter } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
+import { DeployAgentsAction } from "@inmanta/web-console-core/Domain/Agent";
 import { usePost } from "@inmanta/web-console-core/Queries/Helpers";
-import { DeployAgentsAction } from "@inmanta/web-console-core/Queries/Slices/Agents";
 
 /**
  * Request body for the deploy_filtered endpoint.

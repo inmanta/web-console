@@ -15,7 +15,7 @@ import {
   CreateModifierHandler,
   FieldCreator,
 } from "@inmanta/web-console-core/FormState";
-import { SuggestionVariables } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
+import { SuggestionVariables } from "@inmanta/web-console-core/FormState/Suggestions";
 import { SHAPE_HEADER_HEIGHT, SHAPE_ROW_HEIGHT, SHAPE_WIDTH } from "../config/shapeConfig";
 import {
   getEmbeddedEntityMissingConnections,

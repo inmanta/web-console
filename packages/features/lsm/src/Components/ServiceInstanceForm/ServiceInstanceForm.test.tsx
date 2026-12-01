@@ -17,8 +17,8 @@ import {
   UnitField,
   words,
 } from "@inmanta/web-console-core";
+import { SUGGESTION_NAMESPACES } from "@inmanta/web-console-core/FormState/Suggestions";
 import { CustomError } from "@inmanta/web-console-core/Queries/Helpers";
-import { SUGGESTION_NAMESPACES } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
 import * as Test from "@inmanta/web-console-test-utils";
 import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";

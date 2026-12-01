@@ -4,15 +4,23 @@ import { FormSuggestion, words } from "@inmanta/web-console-core";
 import { useDebounce } from "@inmanta/web-console-core/Common/useDebounce";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { TypedDocumentString } from "@inmanta/web-console-core/Domain/GraphQL/generated/graphql";
-import { useGet, useGraphQLRequest } from "@inmanta/web-console-core/Queries/Helpers";
-import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
-import { getParametersKey } from "@inmanta/web-console-core/Queries/Slices/Parameters";
 import {
   FieldScopes,
   collectSuggestionReferences,
   getUnsupportedFieldPaths,
   resolveFieldReference,
-} from "./fieldReferences";
+} from "@inmanta/web-console-core/FormState/Suggestions/fieldReferences";
+import { normalizeSuggestions } from "@inmanta/web-console-core/FormState/Suggestions/helpers";
+import {
+  ParsedReference,
+  SUGGESTION_NAMESPACES,
+  SubstitutionValues,
+  SuggestionVariables,
+  substituteVariables,
+} from "@inmanta/web-console-core/FormState/Suggestions/suggestionVariables";
+import { useGet, useGraphQLRequest } from "@inmanta/web-console-core/Queries/Helpers";
+import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
+import { getParametersKey } from "@inmanta/web-console-core/Queries/Slices/Parameters";
 import {
   buildSuggestionQuery,
   extractNodes,
@@ -20,14 +28,6 @@ import {
   getUnsupportedPaths,
   projectNodes,
 } from "./graphqlSuggestions";
-import { normalizeSuggestions } from "./helpers";
-import {
-  ParsedReference,
-  SUGGESTION_NAMESPACES,
-  SubstitutionValues,
-  SuggestionVariables,
-  substituteVariables,
-} from "./suggestionVariables";
 
 /**
  * The suggestions hook: one entry point (`useSuggestedValues`) that turns a field's suggestion
