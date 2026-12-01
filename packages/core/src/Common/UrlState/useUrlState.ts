@@ -1,10 +1,14 @@
-import { useRef } from "react";
+import { useCallback, useLayoutEffect, useRef } from "react";
 import { isObject } from "@inmanta/web-console-core";
 import { SearchHelper } from "@inmanta/web-console-core/Routing/SearchHelper";
 import { Location, Replace, Update, StateConfig } from "./helpers";
 
 const searchHelper = new SearchHelper();
 
+/**
+ * Reads the value of the config's key from the URL state of its route, or the default when it is
+ * not set. Returns it with a setter that replaces the URL and stays the same function across renders.
+ */
 export function useUrlStateHandler<Data>(
   config: StateConfig<Data>,
   location: Location,
@@ -28,33 +32,54 @@ export function useUrlStateHandler<Data>(
   }
   const stableValue = stableRef.current;
 
-  const areEqual = (a: Data, b: Data): boolean => config.equals(a, b);
+  // The setter reads the latest render's arguments from this ref, so it stays one function.
+  const latestRef = useRef({ config, location, replace, value: stableValue });
 
-  const getSerializedValue = (value: Data) =>
-    areEqual(value, config.default) ? undefined : config.serialize(value);
+  useLayoutEffect(() => {
+    latestRef.current = { config, location, replace, value: stableValue };
+  });
 
-  const setValue = (newValue: Data) => {
-    if (areEqual(newValue, stableValue)) {
+  const setValue = useCallback((newValue: Data) => {
+    const latest = latestRef.current;
+
+    if (latest.config.equals(newValue, latest.value)) {
       return;
     }
 
-    const serialized = getSerializedValue(newValue);
-    const newSearch = searchHelper.stringify({
-      ...parsedSearch,
-      state: {
-        ...state,
-        [config.route]: {
-          ...routeState,
-          [config.key]: serialized,
-        },
-      },
-    });
-
-    replace(`${location.pathname}${newSearch}${location.hash}`);
-  };
+    latest.replace(createPathWithValue(latest.location, latest.config, newValue));
+  }, []);
 
   return [stableValue, setValue];
 }
+
+/**
+ * Creates the path of the location with the config's key set to the new value in the URL state.
+ * A value equal to the default is left out of the URL.
+ */
+const createPathWithValue = <Data>(
+  location: Location,
+  config: StateConfig<Data>,
+  newValue: Data
+): string => {
+  const parsedSearch = searchHelper.parse(location.search);
+  const state = getKeyOrEmpty(parsedSearch, "state");
+  const routeState = getKeyOrEmpty(state, config.route);
+  const serialized = config.equals(newValue, config.default)
+    ? undefined
+    : config.serialize(newValue);
+  const newSearch = searchHelper.stringify({
+    ...parsedSearch,
+    state: {
+      ...state,
+      [config.route]: {
+        ...routeState,
+        [config.key]: serialized,
+      },
+    },
+  });
+
+  return `${location.pathname}${newSearch}${location.hash}`;
+};
 
 const getKeyOrEmpty = (obj: Record<string, unknown>, key: string) => {
   const candidate = obj[key];
