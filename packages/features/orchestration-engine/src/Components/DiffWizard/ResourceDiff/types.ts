@@ -1,5 +1,6 @@
 import { DiffEditorProps, DiffOnMount } from "@monaco-editor/react";
 import { AlertProps } from "@patternfly/react-core";
+import { DiffChange } from "@inmanta/web-console-ui/Utils";
 
 /** Monaco's diff editor, as the DiffEditor hands it to its onMount callback. */
 export type MonacoDiffEditor = Parameters<DiffOnMount>[0];
@@ -36,6 +37,12 @@ export const INITIAL_DIFF_EDITOR_HEIGHT = 100;
  * model version), `to` the model version it goes to.
  */
 export type DiffSide = "from" | "to";
+
+/** The change each diff side shows. */
+export const DIFF_SIDE_CHANGES: Record<DiffSide, DiffChange> = {
+  from: "removed",
+  to: "added",
+};
 
 /** Both sides of a diff, in the order of their columns. */
 export const DIFF_SIDES: DiffSide[] = ["from", "to"];
