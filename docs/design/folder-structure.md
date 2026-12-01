@@ -98,3 +98,13 @@ The words and routes registries (`WordsRegistry`, `RouteRegistry`) are filled th
 - A package that names a route of another feature, for a link or as a parent page, declares that route in `src/linkedRoutes.ts` with the same params as the feature that owns it (in `src/testTypes.ts` when only the tests of `core` or `ui` name it). `yarn tsc` checks those declarations against the owners (`scripts/check-linked-routes.js`).
 
 TypeScript 7's incremental build can keep a stale error after a declaration in another file changes. It happened once while setting this up: after routes were added to core's `testTypes.ts`, the core tests that use them kept reporting them as unknown until the build info was removed. If `yarn tsc` reports an error that doesn't match the code, run `yarn clean` (which removes `.tsbuild/`) and try again.
+
+## Test fixtures
+
+- A slice keeps its fixtures and test setup (mock data, MSW servers, setup wrappers, test queries) in a `Test/` folder, next to `Core/` and `UI/`. Code outside a slice does the same: a `Test/` folder next to that code, e.g. `Components/Composer/Test/` or `Queries/Slices/ServiceInstance/GetInstanceWithRelations/Test/` in the web-console core layer.
+- `Test/` holds no tests: a test sits next to the code it tests.
+- A slice with one fixture file calls it `Test/mockData.ts`. When there are several, each is named after what it holds (`resourceDetails.ts`, `serviceModels.ts`).
+- Fixtures that several packages use live in `packages/test-utils/src/Data`, test helpers in `packages/test-utils/src/Utils`. `test-utils` can't depend on a feature, so a feature's fixtures stay in the feature, and another package's tests import them from there (the ISO app's tests use `ServiceInstanceDetails/Test`).
+- No fixtures in source folders (`Core/`, `UI/`, `Common/`, `Domain/`).
+- Fixture exports are camelCase and say what they hold: `agentsResponse`, `pendingDryRun`, `unreadNotification`, not `a`, `data` or `response`.
+- ESLint treats every file in a `Test/` folder as test code (`testFiles` in `eslint.config.js`).

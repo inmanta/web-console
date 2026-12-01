@@ -7,7 +7,7 @@ import { axe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { resourceManagerFeature } from "@inmanta/web-console-feature-resource-manager";
-import { Mock } from "@inmanta/web-console-feature-resource-manager/Slices/Facts/Test";
+import * as Mock from "@inmanta/web-console-feature-resource-manager/Slices/Facts/Test/mockData";
 import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
@@ -16,7 +16,7 @@ import { FactsPage } from ".";
 
 // The code editor is mocked globally in the test setup; no local mock needed.
 
-const valueOf = (name: string) => Mock.list.find((f) => f.name === name)?.value ?? "";
+const valueOf = (name: string) => Mock.facts.find((f) => f.name === name)?.value ?? "";
 
 // The mocked editor renders its content into a <pre data-testid="code-editor-content">.
 // Scope to it (there is one per expandable row) so we match the formatted value in
@@ -47,7 +47,7 @@ describe("FactsPage", () => {
   const xmlFactValue = valueOf("xmlValueFact");
 
   const response = {
-    data: Mock.list,
+    data: Mock.facts,
     metadata: {
       total: 10,
       before: 0,
@@ -167,7 +167,7 @@ describe("FactsPage", () => {
         }
 
         return HttpResponse.json({
-          data: Mock.list,
+          data: Mock.facts,
           metadata: {
             total: 103,
             before: 0,
@@ -215,7 +215,7 @@ describe("FactsPage", () => {
     expect(await screen.findByRole("button", { name: jsonFactValue })).toBeVisible();
     expect(screen.getAllByRole("button", { name: jsonFactValue })).toHaveLength(1);
 
-    expect(screen.getByText(Mock.list[0].value)).toBeVisible();
+    expect(screen.getByText(Mock.facts[0].value)).toBeVisible();
   });
 
   test("GIVEN Facts page WHEN clicking the value preview THEN the formatted JSON is shown", async () => {

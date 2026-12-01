@@ -14,7 +14,6 @@ import { getLabelName } from "@inmanta/web-console-feature-lsm/Components/Instan
 import { MockedDependencyProvider, Service } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
-import { CatalogSections } from "./CatalogSections";
 import {
   aviLoadBalancerCluster,
   aviVirtualIp,
@@ -26,7 +25,8 @@ import {
   loadBalancer,
   router,
   vpn,
-} from "./Mock";
+} from "../Test/mockData";
+import { CatalogSections } from "./CatalogSections";
 import { createCatalogSections } from "./helpers";
 
 const axe = configureAxe({

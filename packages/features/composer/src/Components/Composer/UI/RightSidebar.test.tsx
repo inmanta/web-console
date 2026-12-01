@@ -4,15 +4,15 @@ import { userEvent } from "@testing-library/user-event";
 import { words } from "@inmanta/web-console-core";
 import { baseSetup } from "@inmanta/web-console-test-utils/Utils/base-setup";
 import { ServiceEntityShape } from "../Data/ServiceEntityShape";
-import { ComposerTestProvider } from "../Mock/ComposerTestProvider";
-import { inventoryInstance, parentService } from "../Mock/serviceModels";
+import { ComposerTestProvider } from "../Test/ComposerTestProvider";
+import { inventoryInstance, parentService } from "../Test/serviceModels";
 import {
   editedInstanceShapes,
   instanceShapes,
   newServiceShapes,
   toCanvasState,
-} from "../Mock/shapes";
-import { defineReactFlowTestObjects } from "../testSetup";
+} from "../Test/shapes";
+import { defineReactFlowTestObjects } from "../Test/testSetup";
 import { RightSidebar } from "./RightSidebar";
 
 defineReactFlowTestObjects();

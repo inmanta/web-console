@@ -14,8 +14,8 @@ import {
   inventoryInstance,
   parentService,
   serviceCatalog,
-} from "./Mock/serviceModels";
-import { defineReactFlowTestObjects } from "./testSetup";
+} from "./Test/serviceModels";
+import { defineReactFlowTestObjects } from "./Test/testSetup";
 
 defineReactFlowTestObjects();
 

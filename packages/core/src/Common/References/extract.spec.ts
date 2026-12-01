@@ -1,4 +1,8 @@
-import { complianceAttributes, complianceMutators, complianceReferences } from "./Mock";
+import {
+  complianceAttributes,
+  complianceMutators,
+  complianceReferences,
+} from "@inmanta/web-console-test-utils/Data/References";
 import { extractMutators, extractReferences } from "./extract";
 
 describe("extractReferences / extractMutators", () => {

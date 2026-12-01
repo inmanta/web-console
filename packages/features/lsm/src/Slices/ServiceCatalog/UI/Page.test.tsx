@@ -25,7 +25,7 @@ import {
   linuxVm,
   router,
   vpn,
-} from "./Mock";
+} from "../Test/mockData";
 import { ServiceCatalogPage } from ".";
 
 const [env1] = Environment.filterable.map((env) => env.id);

@@ -4,7 +4,7 @@ import { HttpResponse } from "msw";
 import { graphql } from "msw/graphql";
 import type { GetPartialNotificationsQuery } from "@inmanta/web-console-core/Domain/GraphQL/generated/graphql";
 import { GraphQLResponseBody } from "@inmanta/web-console-core/Queries/Helpers";
-import * as Mock from "@inmanta/web-console-shell/Slices/Notification/Core/Mock";
+import * as Mock from "@inmanta/web-console-shell/Slices/Notification/Test/mockData";
 import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Badge } from "./Badge";
@@ -38,13 +38,13 @@ describe("Badge", () => {
   afterAll(() => server.close());
 
   test.each`
-    data                                                                  | condition                  | variant
-    ${[]}                                                                 | ${"no notifications"}      | ${"read"}
-    ${[{ node: Mock.read }]}                                              | ${"only read"}             | ${"read"}
-    ${[{ node: Mock.unread }]}                                            | ${"an unread"}             | ${"unread"}
-    ${[{ node: Mock.unread }, { node: Mock.read }]}                       | ${"unread + read"}         | ${"unread"}
-    ${[{ node: Mock.error }]}                                             | ${"an unread error"}       | ${"attention"}
-    ${[{ node: Mock.error }, { node: Mock.unread }, { node: Mock.read }]} | ${"error + unread + read"} | ${"attention"}
+    data                                                                                                      | condition                  | variant
+    ${[]}                                                                                                     | ${"no notifications"}      | ${"read"}
+    ${[{ node: Mock.readNotification }]}                                                                      | ${"only read"}             | ${"read"}
+    ${[{ node: Mock.unreadNotification }]}                                                                    | ${"an unread"}             | ${"unread"}
+    ${[{ node: Mock.unreadNotification }, { node: Mock.readNotification }]}                                   | ${"unread + read"}         | ${"unread"}
+    ${[{ node: Mock.errorNotification }]}                                                                     | ${"an unread error"}       | ${"attention"}
+    ${[{ node: Mock.errorNotification }, { node: Mock.unreadNotification }, { node: Mock.readNotification }]} | ${"error + unread + read"} | ${"attention"}
   `(
     "Given Badge WHEN notifications contain $condition THEN $variant variant is shown",
     async ({ data, variant }) => {

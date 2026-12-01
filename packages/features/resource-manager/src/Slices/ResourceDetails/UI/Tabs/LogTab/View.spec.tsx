@@ -4,7 +4,7 @@ import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { delay, HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
-import { ResourceLogs } from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/Data/Mock";
+import * as ResourceLogs from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/Test/resourceLogs";
 import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
@@ -38,7 +38,7 @@ describe("ResourceLogsView", () => {
       http.get("/api/v2/resource/abc/logs", () => {
         delay(100);
 
-        return HttpResponse.json(ResourceLogs.response);
+        return HttpResponse.json(ResourceLogs.logsResponse);
       })
     );
     const { component } = setup();
@@ -61,12 +61,12 @@ describe("ResourceLogsView", () => {
       http.get("/api/v2/resource/abc/logs", ({ request }) => {
         if (request.url.includes("filter.message=failed")) {
           return HttpResponse.json({
-            ...ResourceLogs.response,
-            data: [ResourceLogs.response.data[0]],
+            ...ResourceLogs.logsResponse,
+            data: [ResourceLogs.logsResponse.data[0]],
           });
         }
 
-        return HttpResponse.json(ResourceLogs.response);
+        return HttpResponse.json(ResourceLogs.logsResponse);
       })
     );
     const { component } = setup();
@@ -95,13 +95,13 @@ describe("ResourceLogsView", () => {
       http.get("/api/v2/resource/abc/logs", ({ request }) => {
         if (request.url.includes("&end=")) {
           return HttpResponse.json({
-            ...ResourceLogs.response,
-            data: ResourceLogs.response.data.slice(0, 1),
+            ...ResourceLogs.logsResponse,
+            data: ResourceLogs.logsResponse.data.slice(0, 1),
           });
         }
 
         return HttpResponse.json({
-          ...ResourceLogs.response,
+          ...ResourceLogs.logsResponse,
           metadata: {
             total: 103,
             before: 0,

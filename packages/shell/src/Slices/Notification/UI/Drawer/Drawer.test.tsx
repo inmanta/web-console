@@ -8,7 +8,7 @@ import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import { getFeatureRoutes } from "@inmanta/web-console-core";
-import * as Mock from "@inmanta/web-console-shell/Slices/Notification/Core/Mock";
+import * as Mock from "@inmanta/web-console-shell/Slices/Notification/Test/mockData";
 import { shellFeature } from "@inmanta/web-console-shell/shellFeature";
 import { MockedDependencyProvider, stubRoute } from "@inmanta/web-console-test-utils";
 import { links, metadata } from "@inmanta/web-console-test-utils/Data/Pagination";
@@ -65,7 +65,12 @@ function setup() {
   };
 }
 
-let response = [Mock.unread, Mock.error, Mock.read, Mock.withoutUri];
+let response = [
+  Mock.unreadNotification,
+  Mock.errorNotification,
+  Mock.readNotification,
+  Mock.notificationWithoutUri,
+];
 const server = setupTestServer(
   http.get("/api/v2/notification", () => {
     return HttpResponse.json({ data: response, links, metadata });
@@ -96,7 +101,12 @@ describe("Drawer", () => {
     server.listen();
   });
   beforeEach(() => {
-    response = [Mock.unread, Mock.error, Mock.read, Mock.withoutUri];
+    response = [
+      Mock.unreadNotification,
+      Mock.errorNotification,
+      Mock.readNotification,
+      Mock.notificationWithoutUri,
+    ];
     server.resetHandlers();
   });
   afterAll(() => {

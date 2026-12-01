@@ -10,7 +10,7 @@ import {
   PageInfo,
   mapStatusToGraphQLFilter,
 } from "@inmanta/web-console-core/Queries/Slices/Resource";
-import { response } from "@inmanta/web-console-feature-resource-manager/Slices/Agents/Core/Mock";
+import { agentsResponse } from "@inmanta/web-console-feature-resource-manager/Slices/Agents/Test/mockData";
 import {
   EnvironmentDetails,
   MockedDependencyProvider,
@@ -106,7 +106,7 @@ function gqlFirstPage(endCursor = "fake-cursor") {
   );
 }
 
-const agentsMock = http.get("/api/v2/agents", () => HttpResponse.json(response));
+const agentsMock = http.get("/api/v2/agents", () => HttpResponse.json(agentsResponse));
 
 // The service filter tab lists the services of the catalog.
 const serviceCatalogMock = http.get("/lsm/v1/service_catalog", () =>

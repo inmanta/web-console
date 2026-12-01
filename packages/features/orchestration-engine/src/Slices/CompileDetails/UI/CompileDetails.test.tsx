@@ -3,7 +3,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { configureAxe } from "jest-axe";
 import { http, HttpResponse } from "msw";
-import * as Mock from "@inmanta/web-console-feature-orchestration-engine/Slices/CompileDetails/Core/Mock";
+import * as Mock from "@inmanta/web-console-feature-orchestration-engine/Slices/CompileDetails/Test/mockData";
 import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
@@ -65,7 +65,7 @@ describe("CompileDetails", () => {
   test("CompileDetailsView shows completed table with success: true", async () => {
     server.use(
       http.get("api/v2/compilereport/123", () => {
-        return HttpResponse.json({ data: Mock.data });
+        return HttpResponse.json({ data: Mock.compileDetails });
       })
     );
     const { component } = setup();
@@ -93,7 +93,7 @@ describe("CompileDetails", () => {
   test("CompileDetailsView shows completed table with success: false, error indication should appear", async () => {
     server.use(
       http.get("api/v2/compilereport/123", () => {
-        return HttpResponse.json({ data: Mock.DataFailed });
+        return HttpResponse.json({ data: Mock.failedCompileDetails });
       })
     );
     const { component } = setup();

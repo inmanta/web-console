@@ -1,4 +1,5 @@
 import BigNumber from "bignumber.js";
+import { configFor } from "@inmanta/web-console-test-utils/Utils/unitConfig";
 import {
   conversionFactor,
   parseDecimal,
@@ -6,7 +7,6 @@ import {
   toDisplayValue,
   toSubmittableNumber,
 } from "./convert";
-import { configFor } from "./testUtils";
 
 describe("conversionFactor", () => {
   test("GIVEN web_unit MB WHEN asked for GB's factor THEN returns the exact integer 1000", () => {

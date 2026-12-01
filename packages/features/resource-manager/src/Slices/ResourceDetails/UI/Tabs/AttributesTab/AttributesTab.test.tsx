@@ -3,12 +3,9 @@ import { useLocation } from "react-router";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { environmentReferences } from "@inmanta/web-console-core/Common/References/Mock";
-import {
-  a,
-  withReferences,
-} from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/Data/Mock/ResourceDetails";
+import { withReferences } from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/Test/resourceDetails";
 import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
+import { environmentReferences } from "@inmanta/web-console-test-utils/Data/References";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { AttributesTab } from "./AttributesTab";
@@ -20,7 +17,7 @@ const LocationDisplay: React.FC = () => {
   return <div data-testid="location">{`${location.pathname}${location.search}`}</div>;
 };
 
-const renderTab = (details: typeof a, url = "/") =>
+const renderTab = (details: typeof withReferences, url = "/") =>
   render(
     <QueryClientProvider client={testClient}>
       <TestMemoryRouter initialEntries={[url]}>
