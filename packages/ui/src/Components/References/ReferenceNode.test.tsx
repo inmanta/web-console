@@ -4,15 +4,15 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { words } from "@inmanta/web-console-core";
 import { indexReferences } from "@inmanta/web-console-core/Common/References";
+import { useExpansion } from "@inmanta/web-console-core/Common/useExpansion";
+import { Reference, ResourceDetailsTab } from "@inmanta/web-console-core/Domain";
+import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import {
   complianceReferences,
   environmentReferences,
   factReferences,
   factSourceResourceId,
-} from "@inmanta/web-console-core/Common/References/Mock";
-import { useExpansion } from "@inmanta/web-console-core/Common/useExpansion";
-import { Reference, ResourceDetailsTab } from "@inmanta/web-console-core/Domain";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
+} from "@inmanta/web-console-test-utils/Data/References";
 import { stubRoute } from "@inmanta/web-console-test-utils/Inject/stubRoute";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";

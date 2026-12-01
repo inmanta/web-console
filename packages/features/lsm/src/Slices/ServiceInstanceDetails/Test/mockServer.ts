@@ -5,7 +5,7 @@ import {
   instanceData,
   instanceDataWithDocumentation,
   instanceDataWithMultipleDocumentation,
-  JSONSchema,
+  jsonSchema,
   serviceModel,
   serviceModelWithConfig,
   serviceModelWithDocumentation,
@@ -93,7 +93,7 @@ const getInstanceDataWithDocumentation = http.get(
 
 const getJSONSchema = http.get("/lsm/v1/service_catalog/mobileCore/schema", () => {
   return HttpResponse.json({
-    data: JSONSchema,
+    data: jsonSchema,
   });
 });
 

@@ -133,9 +133,18 @@ const layerZones = (forTests) => {
 };
 
 /**
- * The zones for the code that ships.
+ * The zones for the code that ships. It never imports the fixtures and test setup that `Test/`
+ * folders hold.
  */
-export const importBoundaryZones = layerZones(false);
+export const importBoundaryZones = [
+  ...layerZones(false),
+  {
+    target: ["./packages", "./apps"],
+    from: ["./packages/**/Test/**", "./apps/**/Test/**"],
+    message:
+      "Code that ships doesn't import from a Test/ folder: those hold fixtures and test setup.",
+  },
+];
 
 /**
  * The zones for tests and test helpers. The test helpers import no feature, not the shell and not

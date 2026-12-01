@@ -6,7 +6,7 @@ import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
 import { InstanceDetailsContext } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Core/Context";
 import { AttributeSets } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI/Utils";
 import { instanceData } from "../../../Test/mockData";
-import { SetupWrapper } from "../../../Test/mockSetup";
+import { SetupWrapper } from "../../../Test/testSetup";
 import { AttributesEditor } from "./AttributesEditor";
 
 // Monaco can't run in happy-dom, so the editor is stubbed to capture the data it receives.

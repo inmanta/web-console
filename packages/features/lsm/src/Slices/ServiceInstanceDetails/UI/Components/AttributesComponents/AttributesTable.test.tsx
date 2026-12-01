@@ -3,7 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import { InstanceAttributeModel, ServiceModel } from "@inmanta/web-console-core";
 import { AttributeSets } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI/Utils";
 import { instanceData, serviceModel } from "../../../Test/mockData";
-import { SetupWrapper } from "../../../Test/mockSetup";
+import { SetupWrapper } from "../../../Test/testSetup";
 import { AttributesTable } from "./AttributesTable";
 
 const setup = (

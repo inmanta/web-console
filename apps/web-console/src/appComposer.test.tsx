@@ -7,7 +7,7 @@ import { ServiceModel } from "@inmanta/web-console-core";
 import { composerFeature } from "@inmanta/web-console-feature-composer";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
 import { defaultServer } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Test/mockServer";
-import { setupServiceInstanceDetails } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Test/mockSetup";
+import { setupServiceInstanceDetails } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Test/testSetup";
 import { ServiceInventory } from "@inmanta/web-console-feature-lsm/Slices/ServiceInventory/UI/ServiceInventory";
 import {
   MockedDependencyProvider,
