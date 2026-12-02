@@ -13,7 +13,7 @@ The types of the data the API returns live in `packages/core/src/Domain`, as pla
 `packages/core/src/Queries/Slices/<Slice>/<Query>/` holds one hook, e.g. `Slices/Agents/GetAgents/useGetAgents.ts`. A query hook returns an object with one hook per way to fetch:
 
 - `useOneTime`: fetches once.
-- `useContinuous`: refetches every `REFETCH_INTERVAL` (5 seconds, `Queries/Helpers/globals.ts`). This replaces the polling scheduler of the old design.
+- `useContinuous`: refetches every `REFETCH_INTERVAL` (5 seconds, `Queries/Helpers/globals.ts`).
 - `useInfiniteScroll`, `useOneTimeNoRefetch`, `useContinuousNoRefetch` where a page needs them.
 
 Five hooks return the query result directly instead: `useGetDesiredStateVersion`, `useGetDesiredStateVersions` (an infinite query), `useGetGraphQLSchema`, `useGetModelVersionForInstanceVersion` and `useGetInstanceLog`.
