@@ -3,7 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { Service } from "@inmanta/web-console-test-utils";
-import { instanceData, serviceModel } from "../../../Test/mockData";
+import { instanceData, logsResponse, serviceModel } from "../../../Test/mockData";
 import { defaultServer, serverFailedActions } from "../../../Test/mockServer";
 import { instanceName, setupServiceInstanceDetails } from "../../../Test/testSetup";
 
@@ -329,7 +329,8 @@ describe("Page Actions - Success", () => {
     expect(screen.queryByTestId("error-toast-expert-state-message")).toBeNull();
     await waitFor(() =>
       expect(mockedUsedNavigate).toHaveBeenCalledWith(
-        "/lsm/catalog/mobileCore/inventory?env=c85c0a64-ed45-4cba-bdc5-703f65a225f7"
+        "/lsm/catalog/mobileCore/inventory?env=c85c0a64-ed45-4cba-bdc5-703f65a225f7",
+        undefined
       )
     );
   });
@@ -654,6 +655,42 @@ describe("Page Actions - Success", () => {
     });
   });
 
+  it("Normal Instance Actions - refetches the instance and its history right after a state transfer", async () => {
+    let instanceRequests = 0;
+    let logRequests = 0;
+
+    server.use(
+      http.get("/lsm/v1/service_inventory/mobileCore/1d96a1ab", () => {
+        instanceRequests++;
+
+        return HttpResponse.json({ data: instanceData });
+      }),
+      http.get("/lsm/v1/service_inventory/mobileCore/1d96a1ab/log", () => {
+        logRequests++;
+
+        return HttpResponse.json(logsResponse);
+      })
+    );
+
+    render(setupServiceInstanceDetails());
+
+    expect(
+      await screen.findByRole("region", { name: "Instance-Details-Success" })
+    ).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Actions-Toggle" }));
+    await userEvent.click(screen.getByRole("menuitem", { name: /update_start/i }));
+
+    const instanceRequestsBefore = instanceRequests;
+    const logRequestsBefore = logRequests;
+
+    await userEvent.click(screen.getByRole("button", { name: /yes/i }));
+
+    // well within the polling interval, so the new requests come from the invalidation
+    await waitFor(() => expect(instanceRequests).toBeGreaterThan(instanceRequestsBefore));
+    await waitFor(() => expect(logRequests).toBeGreaterThan(logRequestsBefore));
+  });
+
   it("Expert actions - sends the user provided message on force state", async () => {
     let capturedBody: Record<string, unknown> | null = null;
 
@@ -853,8 +890,9 @@ describe("Page Actions - Failed", () => {
 
     await userEvent.click(confirmButton);
 
-    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-    const errorToast = screen.getByTestId("error-toast-actions-error-message");
+    const errorToast = await screen.findByTestId("error-toast-actions-error-message");
+
+    expect(screen.getByRole("dialog")).toBeVisible();
 
     expect(errorToast).toBeVisible();
   });

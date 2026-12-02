@@ -154,6 +154,19 @@ describe("Actions", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("Moves the focus back to the row's toggle when an action's modal closes", async () => {
+    render(setup());
+
+    const toggle = await screen.findByRole("button", { name: "row actions toggle" });
+
+    await userEvent.click(toggle);
+    await userEvent.click(await screen.findByRole("menuitem", { name: words("delete") }));
+    await userEvent.click(await screen.findByRole("button", { name: words("no") }));
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(toggle).toHaveFocus();
+  });
+
   it("Offers Destroy in expert mode", async () => {
     render(setup({ expertMode: true }));
 
@@ -164,7 +177,7 @@ describe("Actions", () => {
     ).toBeEnabled();
   });
 
-  it("Delete asks for confirmation, then deletes the instance of the row", async () => {
+  describe("Delete", () => {
     let deletedUrl: string | undefined;
     const server = setupTestServer(
       http.delete("/lsm/v1/service_inventory/:service/:id", ({ request }) => {
@@ -174,31 +187,32 @@ describe("Actions", () => {
       })
     );
 
-    server.listen();
+    beforeAll(() => server.listen());
+    afterAll(() => server.close());
 
-    render(setup());
+    it("asks for confirmation, then deletes the instance of the row", async () => {
+      render(setup());
 
-    await userEvent.click(await screen.findByRole("button", { name: "row actions toggle" }));
-    await userEvent.click(await screen.findByRole("menuitem", { name: words("delete") }));
+      await userEvent.click(await screen.findByRole("button", { name: "row actions toggle" }));
+      await userEvent.click(await screen.findByRole("menuitem", { name: words("delete") }));
 
-    const dialog = await screen.findByRole("dialog");
+      const dialog = await screen.findByRole("dialog");
 
-    expect(
-      within(dialog).getByText(
-        words("inventory.deleteInstance.header")(
-          Row.a.serviceIdentityValue as string,
-          Service.withIdentity.name
+      expect(
+        within(dialog).getByText(
+          words("inventory.deleteInstance.header")(
+            Row.a.serviceIdentityValue as string,
+            Service.withIdentity.name
+          )
         )
-      )
-    ).toBeVisible();
+      ).toBeVisible();
 
-    await userEvent.click(within(dialog).getByRole("button", { name: words("yes") }));
+      await userEvent.click(within(dialog).getByRole("button", { name: words("yes") }));
 
-    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-    expect(deletedUrl).toContain(
-      `/lsm/v1/service_inventory/${Service.withIdentity.name}/${Row.a.id.full}?current_version=${Row.a.version}`
-    );
-
-    server.close();
+      await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+      expect(deletedUrl).toContain(
+        `/lsm/v1/service_inventory/${Service.withIdentity.name}/${Row.a.id.full}?current_version=${Row.a.version}`
+      );
+    });
   });
 });

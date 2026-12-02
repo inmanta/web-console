@@ -24,9 +24,9 @@ test("GIVEN DeleteForm WHEN user clicks 'Yes' THEN submit is executed", async ()
   expect(submit).toHaveBeenCalledTimes(1);
 });
 
-test("GIVEN DeleteForm WHEN the action is pending THEN 'Yes' is disabled", () => {
+test("GIVEN DeleteForm WHEN the action is pending THEN both buttons are disabled", () => {
   render(<ConfirmUserActionForm onSubmit={vi.fn()} onCancel={vi.fn()} isPending />);
 
   expect(screen.getByRole("button", { name: /Yes/ })).toBeDisabled();
-  expect(screen.getByRole("button", { name: "No" })).toBeEnabled();
+  expect(screen.getByRole("button", { name: "No" })).toBeDisabled();
 });

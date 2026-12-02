@@ -5,8 +5,8 @@ import { VersionedServiceInstanceIdentifier, words } from "@inmanta/web-console-
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
 import { StateTarget } from "@inmanta/web-console-feature-lsm/Common/StateUtils";
 import { DynamicFAIcon } from "@inmanta/web-console-ui/Components/FaIcon";
-import { iconColorFor } from "@inmanta/web-console-ui/Utils";
 import { StateTransferModalContent } from "./StateTransferModalContent";
+import { iconColorFor } from "./iconColorFor";
 
 interface Props extends VersionedServiceInstanceIdentifier {
   targets: StateTarget[];

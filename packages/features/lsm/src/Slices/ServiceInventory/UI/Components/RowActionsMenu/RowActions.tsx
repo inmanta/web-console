@@ -68,6 +68,7 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
       toggle={toggle}
       onOpenChange={(isOpen: boolean) => setIsOpen(isOpen)}
       onSelect={() => setIsOpen(false)}
+      shouldFocusToggleOnSelect
       isOpen={isOpen}
       popperProps={{ position: "right" }}
     >

@@ -1,5 +1,4 @@
 import React, { useContext, useState } from "react";
-import { useNavigate } from "react-router";
 import {
   Divider,
   Dropdown,
@@ -13,6 +12,7 @@ import { CopyIcon, ToolsIcon } from "@patternfly/react-icons";
 import styled from "styled-components";
 import { getServiceTitle, words } from "@inmanta/web-console-core";
 import { DependencyContext, useVisibleLinkActions } from "@inmanta/web-console-core/Dependency";
+import { useNavigateTo } from "@inmanta/web-console-core/Routing";
 import {
   getAvailableStateTargets,
   getExpertStateTargets,
@@ -52,7 +52,7 @@ export const InstanceActions: React.FC = () => {
   const deleteDisabled = instance.deleted || deleteTransfer === undefined;
   const serviceTitle = getServiceTitle(instance.service_entity, serviceModelQuery.data);
   const displayIdentity = instance.service_identity_attribute_value ?? instance.id;
-  const navigate = useNavigate();
+  const navigateTo = useNavigateTo();
   const environment = environmentHandler.useId();
 
   const actions = useVisibleLinkActions("instance.actions");
@@ -100,6 +100,7 @@ export const InstanceActions: React.FC = () => {
           isOpen={isExpertDropdownOpen}
           onOpenChange={(isOpen: boolean) => setIsExpertDropdownOpen(isOpen)}
           toggle={expertToggle}
+          shouldFocusToggleOnSelect
           isScrollable
         >
           <DropdownList>
@@ -111,9 +112,7 @@ export const InstanceActions: React.FC = () => {
               serviceTitle={serviceTitle}
               onModalOpen={() => setIsExpertDropdownOpen(false)}
               onDestroyed={() =>
-                navigate(
-                  `${routeManager.getUrl("Inventory", { service: instance.service_entity })}?env=${environment}`
-                )
+                navigateTo("Inventory", { service: instance.service_entity }, `?env=${environment}`)
               }
             />
             {!instance.deleted && expertStateTargets.length > 0 && (
@@ -136,6 +135,7 @@ export const InstanceActions: React.FC = () => {
         isOpen={isDropdownOpen}
         onOpenChange={(isOpen: boolean) => setIsDropdownOpen(isOpen)}
         toggle={toggle}
+        shouldFocusToggleOnSelect
         popperProps={{ position: "right" }}
         containsFlyout
       >

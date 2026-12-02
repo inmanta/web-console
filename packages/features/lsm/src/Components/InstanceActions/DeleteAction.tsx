@@ -6,7 +6,6 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
 import { useDeleteInstance } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
-import { ActionDisabledTooltip } from "@inmanta/web-console-ui/Components/ActionDisabledTooltip";
 import { ConfirmUserActionForm } from "@inmanta/web-console-ui/Components/ConfirmUserActionForm";
 
 interface Props extends VersionedServiceInstanceIdentifier {
@@ -75,23 +74,24 @@ export const DeleteAction: React.FC<Props> = ({
   };
 
   return (
-    <ActionDisabledTooltip
-      isDisabled={disabled}
-      testingId={words("delete")}
-      tooltipContent={
-        isHalted ? words("environment.halt.tooltip") : words("inventory.statustab.actionDisabled")
+    <DropdownItem
+      itemId="delete"
+      onClick={openModal}
+      isAriaDisabled={disabled}
+      tooltipProps={
+        disabled
+          ? {
+              content: isHalted
+                ? words("environment.halt.tooltip")
+                : words("inventory.statustab.actionDisabled"),
+            }
+          : undefined
       }
+      isDanger={!disabled}
+      icon={<TrashAltIcon />}
     >
-      <DropdownItem
-        itemId="delete"
-        onClick={openModal}
-        isDisabled={disabled}
-        isDanger={!disabled}
-        icon={<TrashAltIcon />}
-      >
-        {words("delete")}
-      </DropdownItem>
-    </ActionDisabledTooltip>
+      {words("delete")}
+    </DropdownItem>
   );
 };
 
@@ -119,7 +119,6 @@ const DeleteModalContent: React.FC<DeleteModalContentProps> = ({
         message: error.message,
         testId: "error-toast-actions-error-message",
       });
-      closeModal();
     },
   });
 

@@ -6,7 +6,7 @@ interface Props {
   onSubmit: () => void;
   onCancel: () => void;
 
-  /** Shows a spinner on the Yes button and disables it, while the confirmed action runs. */
+  /** Shows a spinner on the Yes button and disables both buttons, while the confirmed action runs. */
   isPending?: boolean;
 }
 
@@ -37,7 +37,13 @@ export const ConfirmUserActionForm: React.FC<Props> = ({ onSubmit, onCancel, isP
         >
           {words("yes")}
         </Button>
-        <Button variant="secondary" id="cancel" data-testid="dialog-cancel" onClick={onCancel}>
+        <Button
+          variant="secondary"
+          id="cancel"
+          data-testid="dialog-cancel"
+          onClick={onCancel}
+          isDisabled={isPending}
+        >
           {words("no")}
         </Button>
       </ActionGroup>
