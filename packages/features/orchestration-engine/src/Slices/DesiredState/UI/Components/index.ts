@@ -1,4 +1,4 @@
 export * from "./Actions";
-export * from "./TableControls";
+export * from "./DesiredStatesTableControls";
 export * from "./ResourcesLink";
 export * from "./FilterWidget";

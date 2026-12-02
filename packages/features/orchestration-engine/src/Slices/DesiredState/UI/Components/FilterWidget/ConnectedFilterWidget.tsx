@@ -1,6 +1,6 @@
 import React, { memo, useMemo } from "react";
 import { useUrlStateWithFilter } from "@inmanta/web-console-core/Common";
-import { Filter } from "@inmanta/web-console-feature-orchestration-engine/Slices/DesiredState/Core/Types";
+import { FilterWithDefaultHandling } from "@inmanta/web-console-core/Domain/DesiredStateFilter";
 import { applyFilterDefaults } from "@inmanta/web-console-feature-orchestration-engine/Slices/DesiredState/UI/Utils";
 import { FilterWidgetComponent } from "./FilterWidgetComponent";
 
@@ -19,7 +19,7 @@ interface Props {
  * signals that the user has explicitly cleared the default status filters.
  */
 export const ConnectedFilterWidget: React.FC<Props> = memo(({ onClose }) => {
-  const [filter, setFilter] = useUrlStateWithFilter<Filter>({
+  const [filter, setFilter] = useUrlStateWithFilter<FilterWithDefaultHandling>({
     route: "DesiredState",
     keys: { date: "DateRange", version: "IntRange", disregardDefault: "Boolean" },
   });

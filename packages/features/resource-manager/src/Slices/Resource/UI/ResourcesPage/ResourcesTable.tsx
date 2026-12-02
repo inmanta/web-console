@@ -1,79 +1,81 @@
-import React, { memo, useCallback, useMemo } from "react";
+import React, { memo, useCallback } from "react";
 import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-table";
 import { Resource, words } from "@inmanta/web-console-core";
 import { MultiSort } from "@inmanta/web-console-core/Common";
 import { StatusSortMenu } from "./Components";
-import { ResourceTableRow, ResourceRow } from "./ResourceTableRow";
-import { createResourcesTablePresenter } from "./ResourcesTablePresenter";
+import { ResourcesTablePresenter } from "./ResourcesTablePresenter";
+import { ResourcesTableRow, ResourceRow } from "./ResourcesTableRow";
 
 interface Props {
+  tablePresenter: ResourcesTablePresenter;
   rows: ResourceRow[];
   sort: MultiSort<Resource.SortKey>;
   setSort: (sort: MultiSort<Resource.SortKey>) => void;
 }
 
-export const ResourcesTable: React.FC<Props> = memo(({ rows, sort, setSort, ...props }) => {
-  const tablePresenter = useMemo(createResourcesTablePresenter, []);
-  const sortableColumns = tablePresenter.getSortableColumnNames();
+export const ResourcesTable: React.FC<Props> = memo(
+  ({ tablePresenter, rows, sort, setSort, ...props }) => {
+    const sortableColumns = tablePresenter.getSortableColumnNames();
 
-  const onSort: OnSort = useCallback(
-    (_event, index, order) => {
-      const name = tablePresenter.getColumnNameForIndex(index) as Resource.SortKey;
-      setSort([{ name, order }]);
-    },
-    [setSort, tablePresenter]
-  );
+    const onSort: OnSort = useCallback(
+      (_event, index, order) => {
+        const name = tablePresenter.getColumnNameForIndex(index) as Resource.SortKey;
+        setSort([{ name, order }]);
+      },
+      [setSort, tablePresenter]
+    );
 
-  const activeRegularSort = sort.find((sortEntry) => !Resource.isStatusSortKey(sortEntry.name));
+    const activeRegularSort = sort.find((sortEntry) => !Resource.isStatusSortKey(sortEntry.name));
 
-  const heads = tablePresenter.getColumnHeads().map(({ apiName, displayName }, columnIndex) => {
-    if (apiName === "status") {
+    const heads = tablePresenter.getColumnHeads().map(({ apiName, displayName }, columnIndex) => {
+      if (apiName === "status") {
+        return (
+          <Th style={{ textAlign: "end", overflow: "visible" }} key={displayName}>
+            <StatusSortMenu sort={sort} setSort={setSort} />
+          </Th>
+        );
+      }
+
+      const hasSort = sortableColumns.includes(apiName);
+      const sortParams = hasSort
+        ? {
+            sort: {
+              sortBy: {
+                index: activeRegularSort
+                  ? tablePresenter.getIndexForColumnName(activeRegularSort.name)
+                  : undefined,
+                direction: activeRegularSort?.order ?? "asc",
+              },
+              onSort,
+              columnIndex,
+            },
+            "data-testid": `sort-${displayName}`,
+          }
+        : {};
+
       return (
-        <Th style={{ textAlign: "end", overflow: "visible" }} key={displayName}>
-          <StatusSortMenu sort={sort} setSort={setSort} />
+        <Th key={displayName} {...sortParams} modifier="nowrap">
+          {displayName}
         </Th>
       );
-    }
-
-    const hasSort = sortableColumns.includes(apiName);
-    const sortParams = hasSort
-      ? {
-          sort: {
-            sortBy: {
-              index: activeRegularSort
-                ? tablePresenter.getIndexForColumnName(activeRegularSort.name)
-                : undefined,
-              direction: activeRegularSort?.order ?? "asc",
-            },
-            onSort,
-            columnIndex,
-          },
-          "data-testid": `sort-${displayName}`,
-        }
-      : {};
+    });
 
     return (
-      <Th key={displayName} {...sortParams} modifier="nowrap">
-        {displayName}
-      </Th>
+      <Table {...props} isStickyHeader variant={TableVariant.compact}>
+        <Thead>
+          <Tr>
+            {heads}
+            <Th
+              modifier="fitContent"
+              screenReaderText={words("common.emptyColumnHeader")}
+              aria-label="Details"
+            />
+          </Tr>
+        </Thead>
+        {rows.map((row) => (
+          <ResourcesTableRow row={row} key={row.id} />
+        ))}
+      </Table>
     );
-  });
-
-  return (
-    <Table {...props} isStickyHeader variant={TableVariant.compact}>
-      <Thead>
-        <Tr>
-          {heads}
-          <Th
-            modifier="fitContent"
-            screenReaderText={words("common.emptyColumnHeader")}
-            aria-label="Details"
-          />
-        </Tr>
-      </Thead>
-      {rows.map((row) => (
-        <ResourceTableRow row={row} key={row.id} />
-      ))}
-    </Table>
-  );
-});
+  }
+);

@@ -1,15 +1,5 @@
 import React, { useCallback, useMemo, useState } from "react";
-import {
-  Flex,
-  FlexItem,
-  Content,
-  PageSection,
-  Stack,
-  StackItem,
-  ToolbarItem,
-  Label,
-  Tooltip,
-} from "@patternfly/react-core";
+import { Flex, FlexItem, Stack, StackItem, Label, Tooltip } from "@patternfly/react-core";
 import { CubesIcon } from "@patternfly/react-icons";
 import { Resource, hasAnySetValue, words } from "@inmanta/web-console-core";
 import { usePaginatedTableWithMultiSort } from "@inmanta/web-console-core/Common";
@@ -22,15 +12,21 @@ import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { FilterDrawer, countActiveFilters } from "@inmanta/web-console-ui/Components/FilterDrawer";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
+import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer";
 import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
 import { ResourceActions } from "@inmanta/web-console-ui/Components/ResourceActions";
 import { Spinner } from "@inmanta/web-console-ui/Components/Spinner";
-import { ResourceTableControls, ConnectedFilterWidget } from "./Components";
+import { ResourcesTableControls, ConnectedFilterWidget } from "./Components";
 import { ResourcesTable } from "./ResourcesTable";
 import { createResourcesTablePresenter } from "./ResourcesTablePresenter";
 
+/**
+ * The resources page: a filterable, paginated list of the resources, with their deploy summary and the resource actions.
+ *
+ * @returns {React.FC} The resources page.
+ */
 export const Page: React.FC = () => {
-  const tablePresenter = useMemo(createResourcesTablePresenter, []);
+  const tablePresenter = useMemo(() => createResourcesTablePresenter(), []);
   const [isDrawerExpanded, setIsDrawerExpanded] = useState(false);
   const { currentPage, setCurrentPage, pageSize, setPageSize, sort, setSort, filter, setFilter } =
     usePaginatedTableWithMultiSort<Resource.FilterWithDefaultHandling, Resource.SortKey>({
@@ -92,10 +88,18 @@ export const Page: React.FC = () => {
   );
 
   if (isError) {
-    return <ErrorView message={error.message} ariaLabel="ResourcesPage-Error" retry={refetch} />;
+    return (
+      <PageContainer pageTitle={words("resources")}>
+        <ErrorView message={error.message} ariaLabel="ResourcesPage-Error" retry={refetch} />
+      </PageContainer>
+    );
   }
   if (!isSuccess) {
-    return <LoadingView ariaLabel="ResourcesPage-Loading" />;
+    return (
+      <PageContainer pageTitle={words("resources")}>
+        <LoadingView ariaLabel="ResourcesPage-Loading" />
+      </PageContainer>
+    );
   }
 
   const resources = data.resources;
@@ -103,79 +107,65 @@ export const Page: React.FC = () => {
   const deployingCount = resourceSummary.isDeploying["true"];
 
   return (
-    <>
-      <PageSection
-        hasBodyWrapper={false}
-        style={{
-          paddingBlockEnd: 0,
-        }}
-      >
-        <Flex
-          style={{ width: "100%" }}
-          alignItems={{ default: "alignItemsCenter" }}
-          justifyContent={{ default: "justifyContentSpaceBetween" }}
-        >
-          <Flex alignItems={{ default: "alignItemsCenter" }} gap={{ default: "gapSm" }}>
-            <Content component="h1" style={{ marginBottom: 0 }}>
-              {words("resources")}
-            </Content>
-            <Tooltip
-              content={words("resources.deploying.popover")(deployingCount)}
-              aria-label={words("resources.deploying.popover")(deployingCount)}
-              isVisible={deployingCount > 0 ? undefined : false}
+    <PageContainer
+      pageTitle={
+        <Flex alignItems={{ default: "alignItemsCenter" }} gap={{ default: "gapSm" }}>
+          {words("resources")}
+          <Tooltip
+            content={words("resources.deploying.popover")(deployingCount)}
+            aria-label={words("resources.deploying.popover")(deployingCount)}
+            isVisible={deployingCount > 0 ? undefined : false}
+          >
+            <Label
+              icon={<CubesIcon />}
+              variant="outline"
+              color="blue"
+              data-testid="deploying-label"
+              onClick={deployingCount > 0 ? onDeployingClick : undefined}
             >
-              <Label
-                icon={<CubesIcon />}
-                variant="outline"
-                color="blue"
-                data-testid="deploying-label"
-                onClick={deployingCount > 0 ? onDeployingClick : undefined}
-              >
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "2px" }}>
-                  {deployingCount > 0 && (
-                    <>
-                      {deployingCount}
-                      <Spinner aria-label={words("resources.deploying.spinner")} />
-                      <span>/</span>
-                    </>
-                  )}
-                  {resourceSummary.totalCount}
-                </span>
-              </Label>
-            </Tooltip>
-          </Flex>
-          <Flex>
-            <ToolbarItem>
-              <ResourceActions
-                tooltips={{
-                  deploy: words("resources.resourceActions.deploy.tooltip.resources"),
-                  repair: words("resources.resourceActions.repair.tooltip.resources"),
-                  dryRun: words("resources.resourceActions.dryRun.tooltip.resources"),
-                }}
-                instanceLabels={filterInstanceLabels}
-                scopes={[
-                  {
-                    id: "filtered",
-                    title: words("resources.resourceActions.confirm.filtered.title"),
-                    filter: resourceActionFilter,
-                    count: Number(data.metadata.total),
-                  },
-                  {
-                    id: "environment",
-                    title: words("resources.resourceActions.confirm.environment.title"),
-                    // The whole environment minus orphans. resourceSummary.totalCount already
-                    // excludes orphans, so the count matches this filter exactly.
-                    filter: { isOrphan: false },
-                    detail: words("resources.resourceActions.confirm.environment.note"),
-                    count: resourceSummary.totalCount,
-                  },
-                ]}
-              />
-            </ToolbarItem>
-          </Flex>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "2px" }}>
+                {deployingCount > 0 && (
+                  <>
+                    {deployingCount}
+                    <Spinner aria-label={words("resources.deploying.spinner")} />
+                    <span>/</span>
+                  </>
+                )}
+                {resourceSummary.totalCount}
+              </span>
+            </Label>
+          </Tooltip>
         </Flex>
-
-        <ResourceTableControls
+      }
+      actions={
+        <ResourceActions
+          tooltips={{
+            deploy: words("resources.resourceActions.deploy.tooltip.resources"),
+            repair: words("resources.resourceActions.repair.tooltip.resources"),
+            dryRun: words("resources.resourceActions.dryRun.tooltip.resources"),
+          }}
+          instanceLabels={filterInstanceLabels}
+          scopes={[
+            {
+              id: "filtered",
+              title: words("resources.resourceActions.confirm.filtered.title"),
+              filter: resourceActionFilter,
+              count: Number(data.metadata.total),
+            },
+            {
+              id: "environment",
+              title: words("resources.resourceActions.confirm.environment.title"),
+              // The whole environment minus orphans. resourceSummary.totalCount already
+              // excludes orphans, so the count matches this filter exactly.
+              filter: { isOrphan: false },
+              detail: words("resources.resourceActions.confirm.environment.note"),
+              count: resourceSummary.totalCount,
+            },
+          ]}
+        />
+      }
+      stickyHeader={
+        <ResourcesTableControls
           summaryWidget={
             <CompoundResourceStatus
               updateFilter={updateFilter}
@@ -197,51 +187,47 @@ export const Page: React.FC = () => {
           activeFilterCount={activeFilterCount}
           noResourcesFound={resources.length === 0}
         />
-      </PageSection>
-      <PageSection
-        hasBodyWrapper={false}
-        isFilled
-        padding={{ default: "padding" }}
-        style={{ display: "flex", flexDirection: "column", flex: "1 1 auto", minHeight: 0 }}
+      }
+      style={{ display: "flex", flexDirection: "column" }}
+    >
+      <FilterDrawer
+        isExpanded={isDrawerExpanded}
+        panelContent={<ConnectedFilterWidget onClose={onCloseFilterWidget} />}
       >
-        <FilterDrawer
-          isExpanded={isDrawerExpanded}
-          panelContent={<ConnectedFilterWidget onClose={onCloseFilterWidget} />}
-        >
-          {resources.length <= 0 ? (
-            <EmptyView
-              message={words("resources.empty.filterMessage")}
-              aria-label="ResourcesPage-Empty"
-              onResetFilters={onResetFilters}
-            />
-          ) : (
-            <Stack hasGutter style={{ flex: "1 1 auto", minHeight: 0, height: "100%" }}>
-              <StackItem isFilled style={{ minHeight: 0, height: "100%", overflow: "auto" }}>
-                <ResourcesTable
-                  aria-label="ResourcesPage-Success"
-                  rows={rows}
-                  sort={sort}
-                  setSort={setSort}
-                />
-              </StackItem>
-              <StackItem>
-                <Flex justifyContent={{ default: "justifyContentFlexEnd" }}>
-                  <FlexItem>
-                    <PaginationWidget
-                      data={data}
-                      pageSize={pageSize}
-                      setPageSize={setPageSize}
-                      setCurrentPage={setCurrentPage}
-                      isDisabled={isFetching}
-                      variant="bottom"
-                    />
-                  </FlexItem>
-                </Flex>
-              </StackItem>
-            </Stack>
-          )}
-        </FilterDrawer>
-      </PageSection>
-    </>
+        {resources.length <= 0 ? (
+          <EmptyView
+            message={words("resources.empty.filterMessage")}
+            aria-label="ResourcesPage-Empty"
+            onResetFilters={onResetFilters}
+          />
+        ) : (
+          <Stack hasGutter style={{ flex: "1 1 auto", minHeight: 0, height: "100%" }}>
+            <StackItem isFilled style={{ minHeight: 0, height: "100%", overflow: "auto" }}>
+              <ResourcesTable
+                aria-label="ResourcesPage-Success"
+                rows={rows}
+                tablePresenter={tablePresenter}
+                sort={sort}
+                setSort={setSort}
+              />
+            </StackItem>
+            <StackItem>
+              <Flex justifyContent={{ default: "justifyContentFlexEnd" }}>
+                <FlexItem>
+                  <PaginationWidget
+                    data={data}
+                    pageSize={pageSize}
+                    setPageSize={setPageSize}
+                    setCurrentPage={setCurrentPage}
+                    isDisabled={isFetching}
+                    variant="bottom"
+                  />
+                </FlexItem>
+              </Flex>
+            </StackItem>
+          </Stack>
+        )}
+      </FilterDrawer>
+    </PageContainer>
   );
 };

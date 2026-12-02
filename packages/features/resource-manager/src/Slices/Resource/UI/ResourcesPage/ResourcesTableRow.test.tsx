@@ -6,7 +6,7 @@ import * as wordsModule from "@inmanta/web-console-core/I18n/Words";
 import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
 import { resourceManagerFeature } from "@inmanta/web-console-feature-resource-manager";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { ResourceRow, ResourceTableRow } from "./ResourceTableRow";
+import { ResourceRow, ResourcesTableRow } from "./ResourcesTableRow";
 
 const routeManager = PrimaryRouteManager("", getFeatureRoutes([resourceManagerFeature]));
 
@@ -36,7 +36,7 @@ function Wrapper({ children }: { children: React.ReactNode }) {
   );
 }
 
-describe("ResourceTableRow — re-render prevention", () => {
+describe("ResourcesTableRow — re-render prevention", () => {
   let wordsSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
@@ -53,7 +53,7 @@ describe("ResourceTableRow — re-render prevention", () => {
     function Parent({ version: _version }: { version: number }) {
       return (
         <Wrapper>
-          <ResourceTableRow row={row} />
+          <ResourcesTableRow row={row} />
         </Wrapper>
       );
     }
@@ -70,7 +70,7 @@ describe("ResourceTableRow — re-render prevention", () => {
     function Parent({ row }: { row: ResourceRow }) {
       return (
         <Wrapper>
-          <ResourceTableRow row={row} />
+          <ResourcesTableRow row={row} />
         </Wrapper>
       );
     }

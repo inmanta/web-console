@@ -11,7 +11,7 @@ interface Props {
 }
 
 /**
- * The TableControls component for the Parameters page.
+ * The ParametersTableControls component for the Parameters page.
  *
  * Renders the toolbar with the pagination widget and the filter toggle button
  * that opens the side-panel filter drawer.
@@ -24,7 +24,7 @@ interface Props {
  *
  * @returns {React.ReactElement} The rendered table controls.
  */
-export const TableControls: React.FC<Props> = ({
+export const ParametersTableControls: React.FC<Props> = ({
   paginationWidget,
   onToggleFilters,
   isDrawerExpanded,

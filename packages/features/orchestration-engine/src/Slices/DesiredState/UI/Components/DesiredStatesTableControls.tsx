@@ -12,7 +12,18 @@ interface Props {
   activeFilterCount: number;
 }
 
-export const TableControls: React.FC<Props> = ({
+/**
+ * The toolbar above the desired states table: the compile widget, the compare selection, the pagination and the filter toggle.
+ *
+ * @props {Props} props - The props of the component.
+ *  @prop {React.ReactNode} paginationWidget - The pagination widget.
+ *  @prop {() => void} onToggleFilters - Opens or closes the filter drawer.
+ *  @prop {boolean} isDrawerExpanded - Whether the filter drawer is open.
+ *  @prop {number} activeFilterCount - The number of active filters.
+ *
+ * @returns {React.FC<Props>} The desired states table toolbar.
+ */
+export const DesiredStatesTableControls: React.FC<Props> = ({
   paginationWidget,
   onToggleFilters,
   isDrawerExpanded,

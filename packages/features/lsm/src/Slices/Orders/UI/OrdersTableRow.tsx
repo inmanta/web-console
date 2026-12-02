@@ -14,7 +14,7 @@ interface Props {
 }
 
 /**
- * OrderRow Component
+ * OrdersTableRow Component
  *
  * Displays the high-level information of the order.
  * A link forwards to the OrderDetailsPage
@@ -22,7 +22,7 @@ interface Props {
  * @param row ServiceOrder
  * @returns ReactNode
  */
-export const OrdersRow: React.FC<Props> = ({ row }) => {
+export const OrdersTableRow: React.FC<Props> = ({ row }) => {
   const { routeManager } = useContext(DependencyContext);
 
   return (

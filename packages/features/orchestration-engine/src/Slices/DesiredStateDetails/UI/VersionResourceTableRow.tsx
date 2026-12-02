@@ -18,7 +18,16 @@ interface Props {
   version: string;
 }
 
-export const Row: React.FC<Props> = ({ row, version }) => {
+/**
+ * A row of the resources table of a desired state version, with a link to the resource's details.
+ *
+ * @props {Props} props - The props of the component.
+ *  @prop {RowFromVersion} row - The resource.
+ *  @prop {string} version - The desired state version.
+ *
+ * @returns {React.FC<Props>} The table row.
+ */
+export const VersionResourceTableRow: React.FC<Props> = ({ row, version }) => {
   const { routeManager } = useContext(DependencyContext);
 
   return (

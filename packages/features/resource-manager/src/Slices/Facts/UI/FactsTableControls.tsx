@@ -11,7 +11,7 @@ interface Props {
 }
 
 /**
- * The TableControls component for the Facts page.
+ * The FactsTableControls component for the Facts page.
  *
  * Renders the toolbar with the pagination widget and the filter toggle button
  * that opens the side-panel filter drawer.
@@ -24,7 +24,7 @@ interface Props {
  *
  * @returns {React.ReactElement} The rendered table controls.
  */
-export const TableControls: React.FC<Props> = ({
+export const FactsTableControls: React.FC<Props> = ({
   paginationWidget,
   onToggleFilters,
   isDrawerExpanded,

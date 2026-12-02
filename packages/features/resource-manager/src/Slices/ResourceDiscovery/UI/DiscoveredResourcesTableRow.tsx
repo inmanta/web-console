@@ -11,7 +11,15 @@ interface Props {
   row: DiscoveredResource;
 }
 
-export const DiscoveredResourceRow: React.FC<Props> = ({ row }) => {
+/**
+ * A row of the discovered resources table, with a link to the resource's details and its actions.
+ *
+ * @props {Props} props - The props of the component.
+ *  @prop {DiscoveredResource} row - The discovered resource.
+ *
+ * @returns {React.FC<Props>} The table row.
+ */
+export const DiscoveredResourcesTableRow: React.FC<Props> = ({ row }) => {
   const { routeManager } = useContext(DependencyContext);
 
   const agent = row.agent;

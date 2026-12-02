@@ -19,7 +19,7 @@ interface Props {
 }
 
 /**
- * The TableControls component.
+ * The DiscoveredResourcesTableControls component.
  *
  * This component is responsible of displaying the table controls.
  *
@@ -29,9 +29,9 @@ interface Props {
  *  @prop {boolean} isDrawerExpanded - Whether the filter drawer is expanded
  *  @prop {number} activeFilterCount - The number of active filters
  *
- * @returns {React.FC} TableControls component
+ * @returns {React.FC} DiscoveredResourcesTableControls component
  */
-export const TableControls: React.FC<Props> = ({
+export const DiscoveredResourcesTableControls: React.FC<Props> = ({
   paginationWidget,
   onToggleFilters,
   isDrawerExpanded,

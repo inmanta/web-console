@@ -5,7 +5,15 @@ interface Props {
   paginationWidget: React.ReactNode;
 }
 
-export const TableControls: React.FC<Props> = ({ paginationWidget }) => {
+/**
+ * The toolbar above the orders table.
+ *
+ * @props {Props} props - The props of the component.
+ *  @prop {React.ReactNode} paginationWidget - The pagination widget.
+ *
+ * @returns {React.FC<Props>} The orders table toolbar.
+ */
+export const OrdersTableControls: React.FC<Props> = ({ paginationWidget }) => {
   return (
     <Toolbar>
       <ToolbarContent>

@@ -45,3 +45,20 @@ test("Given a PageContainer with actions and a description, then the description
     title.parentElement
   );
 });
+
+test("Given a PageContainer with a sticky header, then it renders in the title section, outside the scrolling content", () => {
+  render(
+    <PageContainer pageTitle="My Page" stickyHeader={<div>toolbar</div>}>
+      <div>content</div>
+    </PageContainer>
+  );
+
+  const titleSection = screen
+    .getByRole("heading", { level: 1, name: "My Page" })
+    .closest("section");
+  const toolbar = screen.getByText("toolbar");
+
+  expect(titleSection).toContainElement(toolbar);
+  expect(titleSection).toHaveStyle({ position: "sticky" });
+  expect(titleSection).not.toContainElement(screen.getByText("content"));
+});

@@ -18,7 +18,18 @@ interface Props {
   activeFilterCount: number;
 }
 
-export const Controls: React.FC<Props> = ({
+/**
+ * The toolbar above the resources of a desired state version: the pagination and the filter toggle.
+ *
+ * @props {Props} props - The props of the component.
+ *  @prop {React.ReactNode} paginationWidget - The pagination widget.
+ *  @prop {() => void} onToggleFilters - Opens or closes the filter drawer.
+ *  @prop {boolean} isDrawerExpanded - Whether the filter drawer is open.
+ *  @prop {number} activeFilterCount - The number of active filters.
+ *
+ * @returns {React.FC<Props>} The version resources table toolbar.
+ */
+export const VersionResourceTableControls: React.FC<Props> = ({
   paginationWidget,
   onToggleFilters,
   isDrawerExpanded,

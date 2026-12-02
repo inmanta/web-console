@@ -1,8 +1,8 @@
 import React from "react";
 import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-table";
 import { Resource, Sort, words } from "@inmanta/web-console-core";
-import { Row, RowFromVersion } from "./Row";
 import { VersionResourceTablePresenter } from "./VersionResourceTablePresenter";
+import { RowFromVersion, VersionResourceTableRow } from "./VersionResourceTableRow";
 
 interface Props {
   version: string;
@@ -60,7 +60,7 @@ export const VersionResourceTable: React.FC<Props> = ({
         </Tr>
       </Thead>
       {rows.map((row) => (
-        <Row row={row} key={row.id} version={version} />
+        <VersionResourceTableRow row={row} key={row.id} version={version} />
       ))}
     </Table>
   );
