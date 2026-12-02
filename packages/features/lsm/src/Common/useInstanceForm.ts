@@ -1,8 +1,6 @@
-import React, { useContext, useState } from "react";
+import React, { useCallback, useContext, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import {
-  EntityAnnotations,
-  Field,
   InstanceAttributeModel,
   ServiceInstanceModel,
   ServiceModel,
@@ -11,15 +9,9 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { FieldCreator, isAttributeValidationFailure } from "@inmanta/web-console-core/FormState";
 import { CustomError } from "@inmanta/web-console-core/Queries/Helpers";
+import { ServiceInstanceForm } from "@inmanta/web-console-feature-lsm/Components/ServiceInstanceForm";
 
-/**
- * The `onSubmit` of `ServiceInstanceForm`.
- */
-type FormSubmit = (
-  attributes: InstanceAttributeModel,
-  setIsDirty: (value: boolean) => void,
-  initialState?: string
-) => void;
+type FormProps = React.ComponentProps<typeof ServiceInstanceForm>;
 
 interface Params {
   serviceEntity: ServiceModel;
@@ -29,21 +21,22 @@ interface Params {
 }
 
 interface InstanceForm {
-  formProps: {
-    service_entity: string;
-    fields: Field[];
-    onCancel: () => void;
-    isSubmitDisabled: boolean;
-    isDirty: boolean;
-    setIsDirty: React.Dispatch<React.SetStateAction<boolean>>;
-    identifyingAttributeName?: string;
-    entityAnnotations?: EntityAnnotations;
-  };
+  formProps: Pick<
+    FormProps,
+    | "service_entity"
+    | "fields"
+    | "onCancel"
+    | "isSubmitDisabled"
+    | "isDirty"
+    | "setIsDirty"
+    | "identifyingAttributeName"
+    | "entityAnnotations"
+  >;
   onError: (error: CustomError) => void;
   redirectToInstance: (instance: ServiceInstanceModel) => void;
   handleSubmit: (
     submit: (attributes: InstanceAttributeModel, initialState?: string) => void
-  ) => FormSubmit;
+  ) => FormProps["onSubmit"];
 }
 
 /**
@@ -88,6 +81,8 @@ export const useInstanceForm = ({
     ? getInstanceUrl(instance)
     : `${routeManager.getUrl("Inventory", { service: serviceEntity.name })}${search}`;
 
+  const onCancel = useCallback(() => navigate(cancelUrl), [navigate, cancelUrl]);
+
   const onError = (error: CustomError) => {
     setIsDirty(true);
 
@@ -97,7 +92,9 @@ export const useInstanceForm = ({
   };
 
   const handleSubmit =
-    (submit: (attributes: InstanceAttributeModel, initialState?: string) => void): FormSubmit =>
+    (
+      submit: (attributes: InstanceAttributeModel, initialState?: string) => void
+    ): FormProps["onSubmit"] =>
     (attributes, setFormDirty, initialState) => {
       // Clear the dirty state before the redirect on success: setState doesn't apply immediately,
       // so clearing it on redirect would still trigger the leave prompt of ServiceInstanceForm.
@@ -109,7 +106,7 @@ export const useInstanceForm = ({
     formProps: {
       service_entity: serviceEntity.name,
       fields: fieldCreator.create(serviceEntity),
-      onCancel: () => navigate(cancelUrl),
+      onCancel,
       isSubmitDisabled: isHalted,
       isDirty,
       setIsDirty,

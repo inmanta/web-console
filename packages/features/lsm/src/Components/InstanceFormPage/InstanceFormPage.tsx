@@ -26,7 +26,7 @@ interface FrameProps {
  * @prop {string} props.ariaLabel - The prefix of the aria labels of the loading, failed and success states.
  * @prop {string} [props.header] - The description shown above the state.
  * @prop {UseQueryResult[]} props.queries - The queries the form needs.
- * @prop {React.ReactNode} [props.children] - The form, only given once every query succeeded.
+ * @prop {React.ReactNode} [props.children] - The form, shown once every query succeeded.
  * @returns {React.FC<FrameProps>} The page with the state of the queries.
  */
 const FormPageFrame: React.FC<FrameProps> = ({
@@ -43,13 +43,11 @@ const FormPageFrame: React.FC<FrameProps> = ({
       {header && <Description withSpace>{header}</Description>}
       {failedQuery ? (
         <ErrorView
-          message={
-            queries.map((query) => query.error?.message).find(Boolean) || words("error.unknown")
-          }
+          message={failedQuery.error?.message || words("error.unknown")}
           ariaLabel={`${ariaLabel}-Failed`}
           retry={failedQuery.refetch}
         />
-      ) : children ? (
+      ) : queries.every((query) => query.isSuccess) ? (
         <div aria-label={`${ariaLabel}-Success`}>{children}</div>
       ) : (
         <LoadingView ariaLabel={`${ariaLabel}-Loading`} />

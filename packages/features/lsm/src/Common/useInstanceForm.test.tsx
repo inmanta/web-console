@@ -84,6 +84,15 @@ describe("useInstanceForm", () => {
     expect(mockNavigate).toHaveBeenCalledWith(instanceUrl);
   });
 
+  test("WHEN the form re-renders THEN onCancel keeps the same reference", () => {
+    const { result, rerender } = setup();
+    const { onCancel } = result.current.formProps;
+
+    rerender();
+
+    expect(result.current.formProps.onCancel).toBe(onCancel);
+  });
+
   test("WHEN redirecting to an instance THEN it opens the details of that instance", () => {
     const { result } = setup();
 
