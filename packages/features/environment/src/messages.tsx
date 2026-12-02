@@ -123,6 +123,7 @@ export const environmentMessages = {
    * Create environment
    */
   "createEnv.title": "Create environment",
+  "createEnv.route.label": "Create Environment",
   "createEnv.projectName": "Project Name",
   "createEnv.repository": "Repository",
   "createEnv.repository.tooltip":

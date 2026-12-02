@@ -48,10 +48,13 @@ export const lsmMessages = {
     `Create a new instance of ${serviceTitle} with the following parameters`,
   "inventory.addInstance.button": "Add instance",
   "inventory.createInstance.title": "Create instance",
+  "inventory.createInstance.route.label": "Create Instance",
   "inventory.editInstance.button": "Edit",
   "inventory.editInstance.title": "Edit instance",
+  "inventory.editInstance.route.label": "Edit Instance",
   "inventory.duplicateInstance.button": "Duplicate",
   "inventory.duplicateInstance.title": "Duplicate instance",
+  "inventory.duplicateInstance.route.label": "Duplicate Instance",
   "inventory.editInstance.failed": "Editing instance failed",
   "inventory.editInstance.header": (instanceId: string) =>
     `Edit the attributes of instance ${instanceId}`,

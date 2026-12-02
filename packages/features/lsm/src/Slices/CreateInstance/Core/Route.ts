@@ -12,6 +12,6 @@ export const route = (base: string): Route<"CreateInstance"> => ({
   kind: "CreateInstance",
   parent: "Inventory",
   path: `${base}${path}`,
-  generateLabel: () => words("inventory.createInstance.title"),
+  generateLabel: () => words("inventory.createInstance.route.label"),
   environmentRole: "Required",
 });
