@@ -1,7 +1,7 @@
 import React from "react";
 import { words } from "@inmanta/web-console-core";
 import { useRouteParams } from "@inmanta/web-console-core/Routing";
-import { InstanceFormPage } from "@inmanta/web-console-feature-lsm/Components/InstanceFormPage";
+import { InstanceFormPage } from "@inmanta/web-console-feature-lsm/Components/FormPage";
 import { EditForm } from "./EditForm";
 
 /**
@@ -15,7 +15,7 @@ export const Page: React.FC = () => {
   return (
     <InstanceFormPage
       pageTitle={words("inventory.editInstance.title")}
-      header={words("inventory.editInstance.header")}
+      getHeader={words("inventory.editInstance.header")}
       ariaLabel="EditInstance"
       serviceName={service}
       instanceId={instance}

@@ -1,7 +1,7 @@
 import React from "react";
 import { words } from "@inmanta/web-console-core";
 import { useRouteParams } from "@inmanta/web-console-core/Routing";
-import { ServiceFormPage } from "@inmanta/web-console-feature-lsm/Components/InstanceFormPage";
+import { ServiceFormPage } from "@inmanta/web-console-feature-lsm/Components/FormPage";
 import { CreateInstance } from "./CreateInstance";
 
 /**

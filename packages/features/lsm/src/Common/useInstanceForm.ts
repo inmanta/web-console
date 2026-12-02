@@ -14,13 +14,24 @@ import { ServiceInstanceForm } from "@inmanta/web-console-feature-lsm/Components
 type FormProps = React.ComponentProps<typeof ServiceInstanceForm>;
 
 interface Params {
+  /** The service the form is for. */
   serviceEntity: ServiceModel;
+
+  /** Creates the fields of the form from the service. */
   fieldCreator: FieldCreator;
+
+  /** The title of the toast when the submit fails. */
   failedTitle: string;
+
+  /**
+   * The instance that is edited or duplicated. Cancel goes back to its details page; without it,
+   * cancel goes to the service inventory.
+   */
   instance?: ServiceInstanceModel;
 }
 
 interface InstanceForm {
+  /** The props every instance form passes to `ServiceInstanceForm`. */
   formProps: Pick<
     FormProps,
     | "service_entity"
@@ -32,8 +43,17 @@ interface InstanceForm {
     | "identifyingAttributeName"
     | "entityAnnotations"
   >;
+
+  /**
+   * Marks the form dirty again and shows a toast, unless the error is an attribute validation
+   * failure (the form shows those).
+   */
   onError: (error: CustomError) => void;
+
+  /** Opens the details page of an instance. */
   redirectToInstance: (instance: ServiceInstanceModel) => void;
+
+  /** Turns a submit into the form's `onSubmit`, which clears the dirty state first. */
   handleSubmit: (
     submit: (attributes: InstanceAttributeModel, initialState?: string) => void
   ) => FormProps["onSubmit"];
@@ -43,19 +63,6 @@ interface InstanceForm {
  * The state and handlers the create, edit and duplicate instance forms share. A form only adds
  * its mutation: it passes `onError` and `redirectToInstance` to the mutation, and its submit
  * to `handleSubmit`.
- *
- * @param {Params} params - The parameters of the form.
- * @param {ServiceModel} params.serviceEntity - The service the form is for.
- * @param {FieldCreator} params.fieldCreator - Creates the fields of the form from the service.
- * @param {string} params.failedTitle - The title of the toast when the submit fails.
- * @param {ServiceInstanceModel} [params.instance] - The instance that is edited or duplicated.
- * Cancel goes back to its details page; without it, cancel goes to the service inventory.
- *
- * @returns {InstanceForm} The shared form state and handlers.
- * @returns {object} returns.formProps - The props every instance form passes to `ServiceInstanceForm`.
- * @returns {function} returns.onError - Marks the form dirty again and shows a toast, unless the error is an attribute validation failure (the form shows those).
- * @returns {function} returns.redirectToInstance - Opens the details page of an instance.
- * @returns {function} returns.handleSubmit - Turns a submit into the form's `onSubmit`, which clears the dirty state first.
  */
 export const useInstanceForm = ({
   serviceEntity,

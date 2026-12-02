@@ -10,7 +10,7 @@ import {
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { InstanceFormPage, ServiceFormPage } from "./InstanceFormPage";
+import { InstanceFormPage } from "./InstanceFormPage";
 
 const instanceId = ServiceInstance.a.id;
 const serviceUrl = `/lsm/v1/service_catalog/${Service.a.name}`;
@@ -24,17 +24,11 @@ const setup = (page: React.ReactNode) => (
   </QueryClientProvider>
 );
 
-const serviceFormPage = (
-  <ServiceFormPage pageTitle="Form page" ariaLabel="FormPage" serviceName={Service.a.name}>
-    {(serviceEntity) => <p>Form of {serviceEntity.name}</p>}
-  </ServiceFormPage>
-);
-
 const instanceFormPage = (
   <InstanceFormPage
     pageTitle="Form page"
     ariaLabel="FormPage"
-    header={(identifier) => `Header of ${identifier}`}
+    getHeader={(identifier) => `Header of ${identifier}`}
     serviceName={Service.a.name}
     instanceId={instanceId}
   >
@@ -54,34 +48,12 @@ describe("InstanceFormPage", () => {
 
   beforeAll(() => server.listen());
 
-  beforeEach(() => testClient.clear());
-
-  afterEach(() => server.resetHandlers());
+  afterEach(() => {
+    server.resetHandlers();
+    testClient.clear();
+  });
 
   afterAll(() => server.close());
-
-  test("GIVEN ServiceFormPage WHEN the service loads THEN it renders the form for the service", async () => {
-    render(setup(serviceFormPage));
-
-    expect(screen.getByRole("region", { name: "FormPage-Loading" })).toBeInTheDocument();
-    expect(await screen.findByRole("generic", { name: "FormPage-Success" })).toHaveTextContent(
-      `Form of ${Service.a.name}`
-    );
-  });
-
-  test("GIVEN ServiceFormPage WHEN the service fails to load THEN it shows the error", async () => {
-    server.use(
-      http.get(serviceUrl, () =>
-        HttpResponse.json({ message: "Service went wrong" }, { status: 500 })
-      )
-    );
-
-    render(setup(serviceFormPage));
-
-    expect(await screen.findByRole("region", { name: "FormPage-Failed" })).toHaveTextContent(
-      "Service went wrong"
-    );
-  });
 
   test("GIVEN InstanceFormPage WHEN the service and instance load THEN the header names the instance by its identity", async () => {
     render(setup(instanceFormPage));
