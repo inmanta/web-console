@@ -33,6 +33,7 @@ export const uiMessages = {
   resize: (name: string) => `Resize ${name}`,
   "info.title": "Info",
   noResults: "No results found",
+  "link.opensInNewTab": "(opens in new tab)",
 
   /**
    * Generic labels reused across views (column headers, tabs, field labels)

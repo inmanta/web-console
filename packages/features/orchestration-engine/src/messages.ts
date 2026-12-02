@@ -64,7 +64,7 @@ export const orchestrationEngineMessages = {
   "desiredState.compare.selectionLabel": "Selected for compare: ",
   "desiredState.compare.empty": "No changes found",
   "desiredState.compare.attributes": (resourceId: string) => `Attributes of ${resourceId}`,
-  "desiredState.compare.notPresent": "not present",
+  "desiredState.compare.noValue": "No value",
   "desiredState.compare.status.modified": "Modified",
   "desiredState.compare.status.added": "Added",
   "desiredState.compare.status.deleted": "Deleted",
@@ -81,6 +81,10 @@ export const orchestrationEngineMessages = {
   "desiredState.compare.statusLetter.unmodified": "=",
   "desiredState.compare.resource.typeAndAgent": (type: string, agent: string) =>
     `${type} · ${agent}`,
+  "desiredState.compare.filters.status.hint":
+    "Shows resources with any of these statuses. Unmodified resources are hidden by default.",
+  "desiredState.compare.filters.status.resourceCount": (count: number) =>
+    count === 1 ? `${count} resource` : `${count} resources`,
   "desiredState.compare.filters.resourceCount": (shown: number, hiddenByStatus: number) => {
     const shownText = shown === 1 ? `${shown} resource shown` : `${shown} resources shown`;
 

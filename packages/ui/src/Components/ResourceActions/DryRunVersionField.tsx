@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import {
   Content,
   Flex,
@@ -10,11 +10,8 @@ import {
   ToggleGroupItem,
 } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
-import { useGetDesiredStateVersions } from "@inmanta/web-console-core/Queries/Slices/DesiredState";
-import {
-  DryRunVersion,
-  DryRunVersionType,
-} from "@inmanta/web-console-core/Queries/Slices/Resource";
+import { DryRunVersion, DryRunVersionType } from "@inmanta/web-console-core/Common/DryRunVersion";
+import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { InstanceVersionSelect } from "./InstanceVersionSelect";
 import { ModelVersionSelect } from "./ModelVersionSelect";
 import { ResourceActionInstance } from "./types";
@@ -48,8 +45,10 @@ export const DryRunVersionField: React.FC<Props> = ({ instance, onSelect, blocke
   );
   const showsInstanceVersions = instance !== undefined && versionType === "instanceVersion";
 
+  const { modelVersionSource } = useContext(DependencyContext);
+
   // Loads the model versions while the instance versions are shown, so switching doesn't wait.
-  useGetDesiredStateVersions();
+  modelVersionSource.useModelVersions();
 
   // Switching starts over from the new type's default, since the select remounts.
   const switchVersionType = (next: DryRunVersionType) => {

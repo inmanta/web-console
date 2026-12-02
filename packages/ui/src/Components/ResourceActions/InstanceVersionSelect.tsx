@@ -1,11 +1,7 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { words } from "@inmanta/web-console-core";
+import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
-import { useGetModelVersionForInstanceVersion } from "@inmanta/web-console-core/Queries/Slices/Resource";
-import {
-  useGetInstanceLog,
-  useGetInstanceLogs,
-} from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
 import {
   VersionSelect,
   VersionSelectNotice,
@@ -62,10 +58,14 @@ export const InstanceVersionSelect: React.FC<Props> = ({
   const [selectedOption, setSelectedOption] = useState<VersionSelectOption>();
   const toOption = (log: InstanceLog) => toInstanceVersionOption(log, instance.renderState);
 
-  const instanceLogsQuery = useGetInstanceLogs(instance.serviceEntity, instance.id).useOneTime();
+  const { resourceActionRunner } = useContext(DependencyContext);
+  const instanceLogsQuery = resourceActionRunner.useInstanceVersions(
+    instance.serviceEntity,
+    instance.id
+  );
   const loadedOptions = instanceLogsQuery.data?.map(toOption) ?? [];
   const versionSearch = useVersionSearch(loadedOptions, instanceLogsQuery);
-  const searchedVersionLookup = useGetInstanceLog(
+  const searchedVersionLookup = resourceActionRunner.useInstanceVersion(
     instance.serviceEntity,
     instance.id,
     versionSearch.versionToLookUp
@@ -82,7 +82,7 @@ export const InstanceVersionSelect: React.FC<Props> = ({
   const shownOption = blockedMessage ? defaultOption : (selectedOption ?? defaultOption);
 
   // The shown version also says which model version it maps to. Only the shown one is resolved.
-  const modelVersionOfShownOption = useGetModelVersionForInstanceVersion(
+  const modelVersionOfShownOption = resourceActionRunner.useModelVersionForInstanceVersion(
     instance.id,
     shownOption?.version
   ).data;

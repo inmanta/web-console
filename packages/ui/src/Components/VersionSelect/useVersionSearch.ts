@@ -60,7 +60,7 @@ export interface VersionSearch {
  *
  * @example
  * const versionSearch = useVersionSearch(loadedOptions, modelVersionsQuery);
- * const searchedVersionLookup = useGetDesiredStateVersion(versionSearch.versionToLookUp);
+ * const searchedVersionLookup = modelVersionSource.useModelVersion(versionSearch.versionToLookUp);
  * versionSearch.getListState(searchedVersionLookup, lookedUpOption).options // the loaded versions starting with the searched digits, plus lookedUpOption
  */
 export const useVersionSearch = (

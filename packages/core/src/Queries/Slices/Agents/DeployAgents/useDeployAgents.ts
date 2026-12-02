@@ -1,15 +1,8 @@
 import { useContext } from "react";
 import { UseMutationOptions, UseMutationResult, useMutation } from "@tanstack/react-query";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
+import { DeployAgentsAction } from "@inmanta/web-console-core/Domain/Agent";
 import { usePost } from "@inmanta/web-console-core/Queries/Helpers";
-
-/**
- * Deploy (incremental) or repair (full) action. The value is the scheduler's agent_trigger_method
- */
-export enum DeployAgentsAction {
-  deploy = "push_incremental_deploy",
-  repair = "push_full_deploy",
-}
 
 /**
  * Interface representing the request body for agent deployment

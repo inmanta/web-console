@@ -1,8 +1,7 @@
+import { useContext } from "react";
+import type { ModelVersionSource } from "@inmanta/web-console-core";
+import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { DesiredStateVersion } from "@inmanta/web-console-core/Domain/DesiredStateVersion";
-import {
-  useGetDesiredStateVersion,
-  useGetDesiredStateVersions,
-} from "@inmanta/web-console-core/Queries/Slices/DesiredState";
 import { VersionSelectOption } from "./VersionSelect";
 import { VersionSearch, useVersionSearch } from "./useVersionSearch";
 
@@ -11,7 +10,7 @@ import { VersionSearch, useVersionSearch } from "./useVersionSearch";
  */
 interface ModelVersionOptions {
   /** The paged list of model versions, newest first. */
-  modelVersionsQuery: ReturnType<typeof useGetDesiredStateVersions>;
+  modelVersionsQuery: ReturnType<ModelVersionSource["useModelVersions"]>;
 
   /** The search text of the select, and loading the next page of the list. */
   versionSearch: VersionSearch;
@@ -38,10 +37,11 @@ interface ModelVersionOptions {
 export const useModelVersionOptions = (
   createOption: (modelVersion: DesiredStateVersion) => VersionSelectOption
 ): ModelVersionOptions => {
-  const modelVersionsQuery = useGetDesiredStateVersions();
+  const { modelVersionSource } = useContext(DependencyContext);
+  const modelVersionsQuery = modelVersionSource.useModelVersions();
   const loadedOptions = modelVersionsQuery.data?.map(createOption) ?? [];
   const versionSearch = useVersionSearch(loadedOptions, modelVersionsQuery);
-  const searchedVersionLookup = useGetDesiredStateVersion(versionSearch.versionToLookUp);
+  const searchedVersionLookup = modelVersionSource.useModelVersion(versionSearch.versionToLookUp);
   const { options, isLoadingMore, listError } = versionSearch.getListState(
     searchedVersionLookup,
     searchedVersionLookup.data ? createOption(searchedVersionLookup.data) : undefined

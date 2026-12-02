@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { PageSize, ServiceInstanceParams } from "@inmanta/web-console-core";
 import { initialCurrentPage } from "@inmanta/web-console-core/Common/UrlState/useUrlStateWithCurrentPage";
 import { useDebounce } from "@inmanta/web-console-core/Common/useDebounce";
-import { useGetInstances } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
+import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { AutoCompleteInput } from "./AutoCompleteInput";
 
 interface Props {
@@ -56,7 +56,8 @@ export const AutoCompleteInputProvider: React.FC<Props> = ({
   const filter: ServiceInstanceParams.Filter = debouncedSearch
     ? { id_or_service_identity: [debouncedSearch] }
     : {};
-  const { data, isLoading, isSuccess } = useGetInstances(serviceName).useContinuous({
+  const { formFieldData } = useContext(DependencyContext);
+  const { data, isLoading, isSuccess } = formFieldData.useInstances(serviceName, {
     filter,
     pageSize: PageSize.from("250"),
     currentPage: initialCurrentPage,

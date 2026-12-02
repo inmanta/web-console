@@ -93,6 +93,23 @@ for (const path of [...core, ...ui, ...shell, ...app, ...allFeatures]) {
 const testUtils = ["./packages/test-utils"];
 
 /**
+ * The implementations of the data access the `ui` components get from the DependencyContext. They
+ * call the queries, so the code of `ui` doesn't import them.
+ */
+const dataAccessImplementations = [
+  "./packages/core/src/Dependency/FileFetcher.ts",
+  "./packages/core/src/Dependency/FormFieldData.ts",
+  "./packages/core/src/Dependency/ModelVersionSource.ts",
+  "./packages/core/src/Dependency/ResourceActionRunner.ts",
+];
+
+for (const path of dataAccessImplementations) {
+  if (!existsSync(inRoot(path))) {
+    throw new Error(`eslint.layers.js: ${path} does not exist.`);
+  }
+}
+
+/**
  * The zones of `import/no-restricted-paths` that enforce the layers. Tests follow the layers of
  * the code they test, and may also import the test helpers.
  *
@@ -113,6 +130,23 @@ const layerZones = (forTests) => {
       message:
         "Shared components only import the web-console core layer and other shared components.",
     },
+    {
+      target: ui,
+      from: ["./packages/core/src/Queries"],
+      message:
+        "Shared components stay domain-agnostic: they get their data through the DependencyContext (fileFetcher, formFieldData, modelVersionSource, resourceActionRunner) or their props, never from a query. See Shared components in docs/design/folder-structure.md.",
+    },
+    // Tests may wrap the implementations, e.g. to see what a component asks for.
+    ...(forTests
+      ? []
+      : [
+          {
+            target: ui,
+            from: dataAccessImplementations,
+            message:
+              "Shared components get their data access from the DependencyContext; the shell provides the implementations.",
+          },
+        ]),
     {
       target: shell,
       from: [...allFeatures, ...app, ...notShipped],

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import {
   Button,
   Card,
@@ -10,14 +10,14 @@ import {
   FormGroup,
 } from "@patternfly/react-core";
 import { ResourceActionFilter, words } from "@inmanta/web-console-core";
-import { NonEmptyArray } from "@inmanta/web-console-core/Language";
 import {
   DryRunVersion,
   getVersionSelectionBlocker,
-  useGetModelVersionForInstanceVersion,
   withActiveModelVersion,
   withDryRunVersion,
-} from "@inmanta/web-console-core/Queries/Slices/Resource";
+} from "@inmanta/web-console-core/Common/DryRunVersion";
+import { DependencyContext } from "@inmanta/web-console-core/Dependency";
+import { NonEmptyArray } from "@inmanta/web-console-core/Language";
 import { DryRunVersionField } from "./DryRunVersionField";
 import { ResourceActionInstance } from "./types";
 
@@ -156,10 +156,12 @@ export const ResourceActionConfirmModal: React.FC<Props> = ({
 
   // A selected instance version that has no model version has nothing to dry-run, so confirming
   // waits until its model version is known.
-  const modelVersionOfSelectedInstanceVersionQuery = useGetModelVersionForInstanceVersion(
-    instance?.id,
-    dryRunVersion?.type === "instanceVersion" ? dryRunVersion.version : undefined
-  );
+  const { resourceActionRunner } = useContext(DependencyContext);
+  const modelVersionOfSelectedInstanceVersionQuery =
+    resourceActionRunner.useModelVersionForInstanceVersion(
+      instance?.id,
+      dryRunVersion?.type === "instanceVersion" ? dryRunVersion.version : undefined
+    );
   const canConfirmSelectedVersion =
     !modelVersionOfSelectedInstanceVersionQuery.isLoading &&
     modelVersionOfSelectedInstanceVersionQuery.data !== null;

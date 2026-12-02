@@ -8,8 +8,8 @@ import {
   CreateModifierHandler,
   FieldCreator,
 } from "@inmanta/web-console-core/FormState";
+import { SuggestionVariables } from "@inmanta/web-console-core/FormState/Suggestions";
 import { set } from "@inmanta/web-console-core/Language/collection";
-import { SuggestionVariables } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
 import { AppAlert } from "@inmanta/web-console-ui/Components/AppAlert";
 import { FieldInput } from "@inmanta/web-console-ui/Components/FieldInputs";
 import { ComposerContext } from "../Data/Context";
