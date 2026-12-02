@@ -5,4 +5,3 @@ export * from "./ActiveFilterGroup";
 export * from "./ActiveFilters";
 export * from "./filterActions";
 export * from "./utils";
-export * from "./types";

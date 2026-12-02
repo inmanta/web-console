@@ -9,8 +9,8 @@ import {
   ActiveFilters,
   FilterDrawerPanelContent,
   getFilterActions,
-  getResourceIdFilterFields,
 } from "@inmanta/web-console-ui/Components/FilterDrawer";
+import { getResourceIdFilterFields } from "@inmanta/web-console-ui/Utils/ResourceIdFilterFields";
 
 interface DiscoveredResourcesFilterWidgetProps {
   onClose: () => void;

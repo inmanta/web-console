@@ -56,6 +56,7 @@ export const resourceManagerMessages = {
   "resources.filters.service.includeOwned.description":
     "Also match resources of services owned by the selected instances",
   "resources.filters.service.includeOwned.chipValue": "Included",
+  "resources.filters.resource.agent.selectPlaceholder": "Select Agent(s)",
   "resources.filters.resource.agent.selectInfoLabel": "Use text input",
   "resources.filters.resource.agent.textInfoLabel": "Use select input",
   "resources.filters.resource.agent.loading": "Loading agents...",

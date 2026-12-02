@@ -16,9 +16,9 @@ import {
   ActiveFilters,
   FilterDrawerPanelContent,
   getFilterActions,
-  getResourceIdFilterFields,
 } from "@inmanta/web-console-ui/Components/FilterDrawer";
 import { MultiTextSelect } from "@inmanta/web-console-ui/Components/MultiTextSelect";
+import { getResourceIdFilterFields } from "@inmanta/web-console-ui/Utils/ResourceIdFilterFields";
 import { DiffStatusLetterLabel } from "./DiffStatusLetterLabel";
 import { DiffFilter, RESOURCE_LIST_STATUS_ORDER } from "./types";
 

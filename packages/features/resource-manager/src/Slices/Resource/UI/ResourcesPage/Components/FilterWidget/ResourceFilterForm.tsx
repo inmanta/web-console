@@ -8,13 +8,13 @@ import {
   AddableSelectOption,
 } from "@inmanta/web-console-feature-resource-manager/Slices/Resource/UI/ResourcesPage/Components/AddableSelectInput";
 import { AddableTextInput } from "@inmanta/web-console-ui/Components/AddableTextInput";
+import { excludeIcons, includeIcons } from "@inmanta/web-console-ui/Components/IncludeExcludeIcons";
+import { OptionalToggleGroup } from "@inmanta/web-console-ui/Components/OptionalToggleGroup";
 import {
   getResourceIdFilterFields,
   ResourceIdFilterField,
   ResourceIdFilterKey,
-} from "@inmanta/web-console-ui/Components/FilterDrawer";
-import { excludeIcons, includeIcons } from "@inmanta/web-console-ui/Components/IncludeExcludeIcons";
-import { OptionalToggleGroup } from "@inmanta/web-console-ui/Components/OptionalToggleGroup";
+} from "@inmanta/web-console-ui/Utils/ResourceIdFilterFields";
 
 export interface ResourceFilterFormProps {
   onAddResourceIdFilter: (key: ResourceIdFilterKey, value: string) => void;
@@ -26,7 +26,7 @@ export interface ResourceFilterFormProps {
  * The ResourceFilterForm component.
  *
  * Collects free-form resource identifiers (type, value, agent) and forwards them to the filter state.
- * The agent field is a select of the known agents, with a text input as fallback.
+ * The agent field is a select of the known agents, which the user can switch to a free-text input.
  *
  * @Props {ResourceFilterFormProps} - Component props.
  *  @prop {(key: ResourceIdFilterKey, value: string) => void} onAddResourceIdFilter - Callback when a type, value or agent is added.
@@ -81,7 +81,7 @@ export const ResourceFilterForm: React.FC<ResourceFilterFormProps> = ({
     return (
       <AddableSelectInput
         label={label}
-        placeholder={placeholder}
+        placeholder={words("resources.filters.resource.agent.selectPlaceholder")}
         hint={hint}
         onAdd={onAdd}
         options={agentOptions.filter((option) => !filter.agent?.includes(option.value))}

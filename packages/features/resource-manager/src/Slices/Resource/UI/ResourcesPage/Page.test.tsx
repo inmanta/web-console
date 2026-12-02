@@ -537,7 +537,7 @@ describe("ResourcesPage", () => {
     await openFiltersDrawer();
 
     const agentInput = await screen.findByPlaceholderText(
-      words("resources.filters.resource.agent.placeholder")
+      words("resources.filters.resource.agent.selectPlaceholder")
     );
     await userEvent.click(agentInput);
 

@@ -1,6 +1,5 @@
 import { LabelProps } from "@patternfly/react-core";
 import { Diff } from "@inmanta/web-console-core";
-import { ResourceIdFilterKey } from "@inmanta/web-console-ui/Components/FilterDrawer";
 
 export interface Item {
   id: string;
@@ -128,9 +127,6 @@ export interface DiffFilter {
 
 /** How the filter fields that aren't string lists are stored in the URL. */
 export const DIFF_FILTER_URL_KEYS: Record<string, "Boolean"> = { disregardDefault: "Boolean" };
-
-/** The resource id filters of the filter drawer, matched against the parsed resource id. */
-export const DIFF_FILTER_ID_KEYS: ResourceIdFilterKey[] = ["type", "value", "agent"];
 
 /**
  * The parts of a resource id that the resource id filters match, one per ResourceIdFilterKey.

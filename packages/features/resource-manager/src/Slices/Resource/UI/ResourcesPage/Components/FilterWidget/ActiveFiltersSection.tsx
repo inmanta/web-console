@@ -1,12 +1,11 @@
 import React from "react";
 import { StackItem } from "@patternfly/react-core";
 import { hasAnySetValue, Resource, words } from "@inmanta/web-console-core";
+import { ActiveFilterGroup, ActiveFilters } from "@inmanta/web-console-ui/Components/FilterDrawer";
 import {
-  ActiveFilterGroup,
-  ActiveFilters,
   getResourceIdFilterFields,
   ResourceIdFilterKey,
-} from "@inmanta/web-console-ui/Components/FilterDrawer";
+} from "@inmanta/web-console-ui/Utils/ResourceIdFilterFields";
 
 export interface ActiveFiltersSectionProps {
   filter: Resource.FilterWithDefaultHandling;
