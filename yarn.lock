@@ -1818,7 +1818,7 @@ __metadata:
     "@types/jest-axe": "npm:^3.5.9"
     "@vitejs/plugin-react": "npm:^6.3.0"
     jest-axe: "npm:^11.0.0"
-    msw: "npm:^3.0.6"
+    msw: "npm:^3.0.8"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.3"
@@ -1845,7 +1845,7 @@ __metadata:
     graphql: "npm:^17.1.0"
     jsonpathly: "npm:^4.0.0"
     keycloak-js: "npm:^26.2.5"
-    msw: "npm:^3.0.6"
+    msw: "npm:^3.0.8"
     qs: "npm:^6.17.0"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
@@ -1872,7 +1872,7 @@ __metadata:
     "@testing-library/react": "npm:^16.3.3"
     "@testing-library/user-event": "npm:^14.6.13"
     "@xyflow/react": "npm:^13.0.3"
-    msw: "npm:^3.0.6"
+    msw: "npm:^3.0.8"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.3"
@@ -1902,7 +1902,7 @@ __metadata:
     "@testing-library/user-event": "npm:^14.6.13"
     "@types/jest-axe": "npm:^3.5.9"
     jest-axe: "npm:^11.0.0"
-    msw: "npm:^3.0.6"
+    msw: "npm:^3.0.8"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.3"
@@ -1930,7 +1930,7 @@ __metadata:
     graphql: "npm:^17.1.0"
     monaco-editor: "npm:^0.58.0"
     monaco-graphql: "npm:^2.0.1"
-    msw: "npm:^3.0.6"
+    msw: "npm:^3.0.8"
     prettier: "npm:^3.10.1"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
@@ -1968,7 +1968,7 @@ __metadata:
     markdown-it-emoji: "npm:^3.1.0"
     mermaid: "npm:^12.3.0"
     monaco-editor: "npm:^0.58.0"
-    msw: "npm:^3.0.6"
+    msw: "npm:^3.0.8"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-icons: "npm:^5.7.0"
@@ -2001,7 +2001,7 @@ __metadata:
     "@types/jest-axe": "npm:^3.5.9"
     jest-axe: "npm:^11.0.0"
     monaco-editor: "npm:^0.58.0"
-    msw: "npm:^3.0.6"
+    msw: "npm:^3.0.8"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.3"
@@ -2027,7 +2027,7 @@ __metadata:
     "@testing-library/user-event": "npm:^14.6.13"
     "@types/jest-axe": "npm:^3.5.9"
     jest-axe: "npm:^11.0.0"
-    msw: "npm:^3.0.6"
+    msw: "npm:^3.0.8"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.3"
@@ -2051,7 +2051,7 @@ __metadata:
     "@testing-library/user-event": "npm:^14.6.13"
     "@types/jest-axe": "npm:^3.5.9"
     jest-axe: "npm:^11.0.0"
-    msw: "npm:^3.0.6"
+    msw: "npm:^3.0.8"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
   languageName: unknown
@@ -2102,7 +2102,7 @@ __metadata:
     jest-axe: "npm:^11.0.0"
     keycloak-js: "npm:^26.2.5"
     monaco-editor: "npm:^0.58.0"
-    msw: "npm:^3.0.6"
+    msw: "npm:^3.0.8"
     oidc-client-ts: "npm:^3.5.0"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
@@ -2135,7 +2135,7 @@ __metadata:
     jest-axe: "npm:^11.0.0"
     mermaid: "npm:^12.3.0"
     monaco-editor: "npm:^0.58.0"
-    msw: "npm:^3.0.6"
+    msw: "npm:^3.0.8"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.3"
@@ -2165,7 +2165,7 @@ __metadata:
     highlight.js: "npm:^11.12.0"
     jest-axe: "npm:^11.0.0"
     monaco-editor: "npm:^0.58.0"
-    msw: "npm:^3.0.6"
+    msw: "npm:^3.0.8"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-icons: "npm:^5.7.0"
@@ -10808,9 +10808,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"msw@npm:^3.0.6":
-  version: 3.0.7
-  resolution: "msw@npm:3.0.7"
+"msw@npm:^3.0.8":
+  version: 3.0.8
+  resolution: "msw@npm:3.0.8"
   dependencies:
     "@inquirer/confirm": "npm:^6.0.11"
     "@msw/url": "npm:^0.1.3"
@@ -10837,7 +10837,7 @@ __metadata:
       optional: true
   bin:
     msw: cli/index.js
-  checksum: 10/b0c1582851415bef730904923ca85db3731b9755c15774943761c20fff6f4d0337414d91987c89b030ca51d5246b8882ab38613bca1cda641a65deff96309f5c
+  checksum: 10/fc459330e89dc8426d4c2fa582c8f673d159f6e2c5488f914ab85988d7f906af853603c8b8a73e30f456b26f952f290a3ca69c6844d75599dbdef22a57c6f0e3
   languageName: node
   linkType: hard
 
