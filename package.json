@@ -72,7 +72,7 @@
   "devDependencies": {
     "@eslint/compat": "^2.1.1",
     "@graphql-codegen/cli": "^8.0.0",
-    "@graphql-codegen/client-preset": "^7.0.0",
+    "@graphql-codegen/client-preset": "^7.0.1",
     "@inmanta/web-console-feature-composer": "workspace:^",
     "@inmanta/web-console-feature-graphiql": "workspace:^",
     "@parcel/watcher": "^2.6.0",
