@@ -359,11 +359,6 @@ export const uiMessages = {
   "theme.toggle": (theme: string) => `Switch to ${theme === "dark" ? "light" : "dark"} mode`,
 
   /**
-   * User Management
-   */
-  "userManagement.title": "User Management",
-
-  /**
    * Markdown Container related text
    */
   "markdownContainer.setState.error.invalidConfigArray":

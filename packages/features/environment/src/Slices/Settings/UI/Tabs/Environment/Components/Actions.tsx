@@ -40,7 +40,7 @@ export const Actions: React.FC<Props> = ({ environment }) => {
    */
   const openModal = (type: EnvActions): void => {
     triggerModal({
-      title: words("settings.tabs.environment.delete.warning"),
+      title: words("settings.tabs.environment.confirm.title"),
       description: (
         <p>{words(`settings.tabs.environment.${type}.confirmation`)(environment.name)}</p>
       ),

@@ -143,7 +143,7 @@ export const environmentMessages = {
   "settings.tabs.environment.copy": "Copy id",
   "settings.tabs.environment.delete": "Delete environment",
   "settings.tabs.environment.clear": "Clear environment",
-  "settings.tabs.environment.delete.warning": "Are you absolutely sure?",
+  "settings.tabs.environment.confirm.title": "Are you absolutely sure?",
   "settings.tabs.environment.delete.confirmation": (environment: string) => (
     <>
       This action cannot be undone. This will permanently delete the <b>{environment}</b>{" "}
