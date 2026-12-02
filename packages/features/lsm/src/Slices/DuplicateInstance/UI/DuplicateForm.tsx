@@ -1,20 +1,9 @@
-import React, { useCallback, useContext, useState } from "react";
-import { useNavigate } from "react-router";
-import {
-  InstanceAttributeModel,
-  ServiceInstanceModel,
-  ServiceModel,
-  words,
-} from "@inmanta/web-console-core";
+import React from "react";
+import { ServiceInstanceModel, ServiceModel, words } from "@inmanta/web-console-core";
 import { AttributeInputConverterImpl } from "@inmanta/web-console-core/Common";
-import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
-import {
-  CreateModifierHandler,
-  FieldCreator,
-  isAttributeValidationFailure,
-} from "@inmanta/web-console-core/FormState";
+import { CreateModifierHandler, FieldCreator } from "@inmanta/web-console-core/FormState";
 import { usePostInstance } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
+import { useInstanceForm } from "@inmanta/web-console-feature-lsm/Common/useInstanceForm";
 import { ServiceInstanceForm } from "@inmanta/web-console-feature-lsm/Components/ServiceInstanceForm";
 
 interface Props {
@@ -33,71 +22,31 @@ interface Props {
  * @returns {React.FC<Props>} - The DuplicateForm component.
  */
 export const DuplicateForm: React.FC<Props> = ({ serviceEntity, instance }) => {
-  const { environmentHandler, routeManager } = useContext(DependencyContext);
-  const [isDirty, setIsDirty] = useState(false);
-  const fieldCreator = new FieldCreator(new CreateModifierHandler());
-  const fields = fieldCreator.create(serviceEntity);
-  const { notifyError } = useAppAlert();
-  const isHalted = environmentHandler.useIsHalted();
-  const navigate = useNavigate();
-  const url = routeManager.useUrl("InstanceDetails", {
-    service: serviceEntity.name,
-    instance: instance.service_identity_attribute_value || instance.id,
-    instanceId: instance.id,
+  const { formProps, onError, redirectToInstance, handleSubmit } = useInstanceForm({
+    serviceEntity,
+    instance,
+    fieldCreator: new FieldCreator(new CreateModifierHandler()),
+    failedTitle: words("inventory.addInstance.failed"),
   });
 
-  const handleRedirect = useCallback(() => navigate(url), [navigate, url]);
+  const currentAttributes = new AttributeInputConverterImpl().getCurrentAttributes(instance);
 
-  const attributeInputConverter = new AttributeInputConverterImpl();
-  const currentAttributes = attributeInputConverter.getCurrentAttributes(instance);
-
-  const { mutate, error: submitError } = usePostInstance(serviceEntity.name, {
-    onError: (error) => {
-      setIsDirty(true);
-      if (!isAttributeValidationFailure(error)) {
-        notifyError({
-          title: words("inventory.addInstance.failed"),
-          message: error.message,
-        });
-      }
-    },
-    onSuccess: ({ data }) => {
-      const newUrl = routeManager.getUrl("InstanceDetails", {
-        service: serviceEntity.name,
-        instance: data.service_identity_attribute_value || data.id,
-        instanceId: data.id,
-      });
-
-      navigate(`${newUrl}${location.search}`);
-    },
+  const { mutate, error } = usePostInstance(serviceEntity.name, {
+    onError,
+    onSuccess: ({ data }) => redirectToInstance(data),
   });
 
-  const onSubmit = async (
-    attributes: InstanceAttributeModel,
-    setIsDirty: (values: boolean) => void,
-    initialState?: string
-  ) => {
-    //as setState used in setIsDirty doesn't change immediately we cannot use it only before handleRedirect() as it would trigger prompt from ServiceInstanceForm
-    setIsDirty(false);
-    mutate({ fields, attributes, initial_state: initialState });
-  };
+  const onSubmit = handleSubmit((attributes, initialState) =>
+    mutate({ fields: formProps.fields, attributes, initial_state: initialState })
+  );
 
   return (
-    <>
-      <ServiceInstanceForm
-        service_entity={serviceEntity.name}
-        fields={fields}
-        onSubmit={onSubmit}
-        onCancel={handleRedirect}
-        originalAttributes={currentAttributes ? currentAttributes : undefined}
-        isSubmitDisabled={isHalted}
-        isDirty={isDirty}
-        setIsDirty={setIsDirty}
-        initialStates={serviceEntity.lifecycle.alternative_initial_states}
-        identifyingAttributeName={serviceEntity.service_identity}
-        entityAnnotations={serviceEntity.entity_annotations}
-        submitError={submitError}
-      />
-    </>
+    <ServiceInstanceForm
+      {...formProps}
+      onSubmit={onSubmit}
+      originalAttributes={currentAttributes ?? undefined}
+      initialStates={serviceEntity.lifecycle.alternative_initial_states}
+      submitError={error}
+    />
   );
 };
