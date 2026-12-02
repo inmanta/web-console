@@ -40,3 +40,12 @@ export interface DryRunProgress {
   total: ParsedNumber;
   todo: ParsedNumber;
 }
+
+/**
+ * A dry run that was just started: its id and the model version the server resolved the filter
+ * to, which together locate its report.
+ */
+export interface StartedDryRun {
+  id: string;
+  modelVersion: number;
+}

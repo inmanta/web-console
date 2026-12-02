@@ -18,10 +18,7 @@ const testFiles = [
   "{src,packages,apps}/**/*.spec.ts",
   "{src,packages,apps}/**/*.spec.tsx",
   "packages/test-utils/**/*.{ts,tsx}",
-  "{src,packages,apps}/**/Test/**/*.{ts,tsx}",
-  "{src,packages,apps}/**/Mock.ts",
-  "{src,packages,apps}/**/Mock/**/*.{ts,tsx}",
-  "{src,packages,apps}/**/Spec/**/*.{ts,tsx}",
+  "{packages,apps}/**/Test/**/*.{ts,tsx}",
 ];
 
 // The files that may import a workspace's devDependencies: the test files above, the test setup

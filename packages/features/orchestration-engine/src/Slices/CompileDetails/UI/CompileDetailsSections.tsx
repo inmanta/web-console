@@ -1,7 +1,7 @@
 import React from "react";
 import { words } from "@inmanta/web-console-core";
 import { CompileDetails } from "@inmanta/web-console-core/Domain/CompileDetails";
-import { PageSectionWithTitle } from "@inmanta/web-console-feature-orchestration-engine/Components/PageSectionWithTitle";
+import { PageSectionWithTitle } from "@inmanta/web-console-feature-orchestration-engine/Slices/CompileDetails/UI/Components/PageSectionWithTitle";
 import { CompileErrorsSection } from "./CompileErrorsSection";
 import { CompileStageReportTable } from "./CompileStageReportTable";
 import { StatusSection } from "./StatusSection";

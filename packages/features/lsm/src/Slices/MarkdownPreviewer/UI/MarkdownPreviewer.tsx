@@ -3,7 +3,7 @@ import { Language } from "@patternfly/react-code-editor";
 import { Flex, FlexItem, Hint, HintTitle, HintBody, Button } from "@patternfly/react-core";
 import { CloseIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
-import { MarkdownCard } from "@inmanta/web-console-feature-lsm/Slices/ServiceInventory/UI/Tabs/MarkdownCard";
+import { MarkdownCard } from "@inmanta/web-console-feature-lsm/Components/MarkdownCard";
 import { CodeEditor } from "@inmanta/web-console-ui/Components/CodeEditor";
 import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer";
 import { useDocumentationContent } from "./DocumentationContent";

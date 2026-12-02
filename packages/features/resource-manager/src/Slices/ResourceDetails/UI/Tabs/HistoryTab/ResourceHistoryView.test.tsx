@@ -3,13 +3,13 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { HttpResponse, http, delay } from "msw";
+import * as ResourceDetails from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/Test/resourceDetails";
+import * as ResourceHistory from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/Test/resourceHistory";
+import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import {
   environmentReferences,
   referenceAttributes,
-} from "@inmanta/web-console-core/Common/References/Mock";
-import { ResourceHistory } from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/Data/Mock";
-import { ResourceDetails } from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/Data/Mock";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
+} from "@inmanta/web-console-test-utils/Data/References";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
@@ -20,7 +20,10 @@ function setup() {
     <QueryClientProvider client={testClient}>
       <TestMemoryRouter>
         <MockedDependencyProvider>
-          <ResourceHistoryView resourceId="abc" details={ResourceDetails.response.data} />
+          <ResourceHistoryView
+            resourceId="abc"
+            details={ResourceDetails.resourceDetailsResponse.data}
+          />
         </MockedDependencyProvider>
       </TestMemoryRouter>
     </QueryClientProvider>
@@ -78,7 +81,7 @@ describe("ResourceHistoryView", () => {
   test("ResourceHistoryView shows success table", async () => {
     server.use(
       http.get("/api/v2/resource/abc/history", () => {
-        return HttpResponse.json(ResourceHistory.response);
+        return HttpResponse.json(ResourceHistory.historyResponse);
       })
     );
     const { component } = setup();
@@ -95,12 +98,12 @@ describe("ResourceHistoryView", () => {
       http.get("/api/v2/resource/abc/history", ({ request }) => {
         if (request.url.includes("&sort=date.asc")) {
           return HttpResponse.json({
-            ...ResourceHistory.response,
-            data: ResourceHistory.response.data.reverse(),
+            ...ResourceHistory.historyResponse,
+            data: ResourceHistory.historyResponse.data.reverse(),
           });
         }
 
-        return HttpResponse.json(ResourceHistory.response);
+        return HttpResponse.json(ResourceHistory.historyResponse);
       })
     );
     const { component } = setup();
@@ -126,7 +129,7 @@ describe("ResourceHistoryView", () => {
   test("GIVEN The ResourceHistoryView WHEN the user clicks on the expansion toggle THEN the tabs are shown", async () => {
     server.use(
       http.get("/api/v2/resource/abc/history", () => {
-        return HttpResponse.json(ResourceHistory.response);
+        return HttpResponse.json(ResourceHistory.historyResponse);
       })
     );
     const { component } = setup();
@@ -142,13 +145,13 @@ describe("ResourceHistoryView", () => {
   });
 
   test("GIVEN The ResourceHistoryView WHEN an expanded entry has references THEN they render and stay expanded across its tabs", async () => {
-    const [first, ...rest] = ResourceHistory.response.data;
+    const [first, ...rest] = ResourceHistory.historyResponse.data;
     const nodeId = environmentReferences[0].id;
 
     server.use(
       http.get("/api/v2/resource/abc/history", () => {
         return HttpResponse.json({
-          ...ResourceHistory.response,
+          ...ResourceHistory.historyResponse,
           data: [{ ...first, attributes: referenceAttributes }, ...rest],
         });
       })
@@ -177,8 +180,8 @@ describe("ResourceHistoryView", () => {
       http.get("/api/v2/resource/abc/history", ({ request }) => {
         if (request.url.includes("&end=")) {
           return HttpResponse.json({
-            ...ResourceHistory.response,
-            data: ResourceHistory.response.data.slice(0, 1),
+            ...ResourceHistory.historyResponse,
+            data: ResourceHistory.historyResponse.data.slice(0, 1),
             metadata: {
               total: 103,
               before: 100,
@@ -189,7 +192,7 @@ describe("ResourceHistoryView", () => {
         }
 
         return HttpResponse.json({
-          ...ResourceHistory.response,
+          ...ResourceHistory.historyResponse,
           metadata: {
             total: 103,
             before: 0,
@@ -197,7 +200,7 @@ describe("ResourceHistoryView", () => {
             page_size: 100,
           },
           links: {
-            ...ResourceHistory.response.links,
+            ...ResourceHistory.historyResponse.links,
             next: "/fake-link?end=fake-first-param",
           },
         });

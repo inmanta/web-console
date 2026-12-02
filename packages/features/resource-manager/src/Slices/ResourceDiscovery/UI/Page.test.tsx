@@ -10,7 +10,7 @@ import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import * as DiscoveredResources from "../Data/Mock";
+import * as DiscoveredResources from "../Test/mockData";
 import { DiscoveredResourcesPage } from ".";
 
 function setup() {
@@ -46,11 +46,11 @@ describe("DiscoveredResourcesPage", () => {
 
         // First call: return full dataset
         if (callCount === 1) {
-          return HttpResponse.json(DiscoveredResources.response);
+          return HttpResponse.json(DiscoveredResources.discoveredResourcesResponse);
         }
 
         // Subsequent calls (e.g., after applying a filter): return a filtered subset
-        const filtered = DiscoveredResources.response.data.filter((item) => {
+        const filtered = DiscoveredResources.discoveredResourcesResponse.data.filter((item) => {
           const value = (item.values as { name?: string }).name ?? "";
 
           return value.toLowerCase().includes("ubuntu");

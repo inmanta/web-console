@@ -5,9 +5,9 @@ import { Tbody, Tr, Td } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { ServiceOrder } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
+import { OrderProgressBar } from "@inmanta/web-console-feature-lsm/Components/OrderProgressBar";
+import { OrderStatusLabel } from "@inmanta/web-console-feature-lsm/Components/OrderStatusLabel";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
-import { OrderProgressBar } from "./OrderProgressBar";
-import { OrderStatusLabel } from "./OrderStatusLabel";
 
 interface Props {
   row: ServiceOrder;

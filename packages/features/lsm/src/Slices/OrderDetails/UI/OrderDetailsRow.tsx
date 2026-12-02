@@ -13,7 +13,7 @@ import styled from "styled-components";
 import { words } from "@inmanta/web-console-core";
 import { JsonFormatter } from "@inmanta/web-console-core/Common";
 import { ServiceOrderItem } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
-import { OrderStatusLabel } from "@inmanta/web-console-feature-lsm/Slices/Orders/UI/OrderStatusLabel";
+import { OrderStatusLabel } from "@inmanta/web-console-feature-lsm/Components/OrderStatusLabel";
 import { CodeEditor } from "@inmanta/web-console-ui/Components/CodeEditor";
 import { OrderDependencies } from "./OrderDependencies";
 import { OrderInstanceLink } from "./OrderInstanceLink";

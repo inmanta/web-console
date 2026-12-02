@@ -1,0 +1,5 @@
+description: Write down the slice, query and shared-component rules in folder-structure.md, and move the code that already fits them.
+issue-nr: 8056
+change-type: patch
+destination-branches: [master, iso9]
+sections: {}

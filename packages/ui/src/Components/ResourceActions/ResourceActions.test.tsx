@@ -5,9 +5,9 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { DryRunContext, Resource, ResourceActionFilter, words } from "@inmanta/web-console-core";
+import { StartedDryRun } from "@inmanta/web-console-core/Domain/DryRun";
 import { NonEmptyArray } from "@inmanta/web-console-core/Language";
 import { getDesiredStateVersionKey } from "@inmanta/web-console-core/Queries/Slices/DesiredState";
-import { StartedDryRun } from "@inmanta/web-console-core/Queries/Slices/Resource";
 import { SearchHelper } from "@inmanta/web-console-core/Routing";
 import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
 import {
@@ -31,8 +31,11 @@ const deployLabel = words("resources.compoundStateSummary.deploy");
 const repairLabel = words("resources.compoundStateSummary.repair");
 const toggleLabel = words("resources.resourceActions.toggle");
 const dryRunLabel = words("resources.resourceActions.dryRun");
-const versionSelectLabel = words("resources.resourceActions.confirm.version.title");
-const searchLabel = words("resources.resourceActions.confirm.version.search");
+// The toggle's name also says which version it shows, so only its start is matched.
+const versionSelectLabel = new RegExp(
+  `^${words("resources.resourceActions.confirm.version.title")}`
+);
+const searchLabel = words("versionSelect.search");
 
 /**
  * Whether a version meets the `filter.version=ge:N` / `le:N` bounds of a mocked list request, the
@@ -791,13 +794,9 @@ describe("ResourceActions", () => {
       await userEvent.type(screen.getByLabelText(searchLabel), String(oldestModelVersion));
 
       expect(
-        await screen.findByText(
-          words("resources.resourceActions.confirm.version.lookupError")(String(oldestModelVersion))
-        )
+        await screen.findByText(words("versionSelect.lookupError")(String(oldestModelVersion)))
       ).toBeVisible();
-      expect(
-        screen.queryByText(words("resources.resourceActions.confirm.version.noResults"))
-      ).not.toBeInTheDocument();
+      expect(screen.queryByText(words("versionSelect.noResults"))).not.toBeInTheDocument();
     });
 
     test("WHEN a version that isn't loaded is searched THEN it is looked up and can be selected", async () => {

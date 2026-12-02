@@ -13,8 +13,8 @@ import { ExpandableRowContent, Table, Tbody, Td, Th, Thead, Tr } from "@patternf
 import { InstanceEvent, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
-import { DateWithTimeDiffTooltip } from "@inmanta/web-console-feature-lsm/Components/DateWithTimeDiffTooltip";
 import { EventIcon } from "@inmanta/web-console-feature-lsm/Components/EventIcon";
+import { DateWithTimeDiffTooltip } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI/Components/DateWithTimeDiffTooltip";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { Link } from "@inmanta/web-console-ui/Components/Link";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";

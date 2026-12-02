@@ -14,7 +14,7 @@ import {
   selectResource,
 } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/Test/resourceListQueries";
 import { mockResourceListViewport } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/Test/resourceListViewport";
-import * as Mock from "@inmanta/web-console-feature-orchestration-engine/Slices/ComplianceCheck/Data/Mock";
+import * as Mock from "@inmanta/web-console-feature-orchestration-engine/Slices/ComplianceCheck/Test/mockData";
 import {
   EnvironmentDetails,
   MockedDependencyProvider,
@@ -47,7 +47,9 @@ const resourcesShownByDefault = Mock.reportResponse.data.diff.filter((resource) 
  * The desired state lookup of the model version the mock reports ran on, with the given status.
  */
 const modelVersionResponse = (status: DesiredStateVersionStatus) => ({
-  data: [{ ...DesiredStateMock.response.data[0], version: Number(Mock.b.model), status }],
+  data: [
+    { ...DesiredStateMock.response.data[0], version: Number(Mock.filteredDryRun.model), status },
+  ],
 });
 
 /**
@@ -118,19 +120,19 @@ function setup(search = "", env = EnvironmentDetails.env, page = <View version="
 describe("ComplianceCheck page", () => {
   const server = setupTestServer(
     http.get("/api/v2/dryrun/123", () => {
-      return HttpResponse.json(Mock.listResponse);
+      return HttpResponse.json(Mock.dryRunsResponse);
     }),
     http.get("/api/v2/desiredstate", () =>
       HttpResponse.json(modelVersionResponse(DesiredStateVersionStatus.active))
     ),
-    http.get(`/api/v2/dryrun/123/${Mock.a.id}`, () => {
+    http.get(`/api/v2/dryrun/123/${Mock.pendingDryRun.id}`, () => {
       return HttpResponse.json(Mock.reportResponse);
     }),
-    http.get(`/api/v2/dryrun/123/${Mock.b.id}`, () => {
-      return HttpResponse.json({ summary: Mock.b, ...Mock.reportResponse });
+    http.get(`/api/v2/dryrun/123/${Mock.filteredDryRun.id}`, () => {
+      return HttpResponse.json({ summary: Mock.filteredDryRun, ...Mock.reportResponse });
     }),
-    http.get(`/api/v2/dryrun/123/${Mock.c.id}`, () => {
-      return HttpResponse.json({ summary: Mock.c, ...Mock.reportResponse });
+    http.get(`/api/v2/dryrun/123/${Mock.dryRunWithoutContext.id}`, () => {
+      return HttpResponse.json({ summary: Mock.dryRunWithoutContext, ...Mock.reportResponse });
     })
   );
 
@@ -147,9 +149,9 @@ describe("ComplianceCheck page", () => {
   test("GIVEN ComplianceCheck page THEN user sees latest dry run report", async () => {
     server.use(
       http.get("/api/v2/dryrun/123", () => {
-        return HttpResponse.json(Mock.listResponse);
+        return HttpResponse.json(Mock.dryRunsResponse);
       }),
-      http.get(`/api/v2/dryrun/123/${Mock.b.id}`, () => {
+      http.get(`/api/v2/dryrun/123/${Mock.filteredDryRun.id}`, () => {
         return HttpResponse.json(Mock.reportResponse);
       })
     );
@@ -160,7 +162,7 @@ describe("ComplianceCheck page", () => {
     const select = await screen.findByRole("button", { name: "ReportListSelect" });
 
     expect(select).toBeInTheDocument();
-    expect(select).toHaveTextContent(datePresenter.getFull(Mock.listResponse.data[0].date));
+    expect(select).toHaveTextContent(datePresenter.getFull(Mock.dryRunsResponse.data[0].date));
 
     await userEvent.click(select);
 
@@ -249,31 +251,37 @@ describe("ComplianceCheck page", () => {
   });
 
   test("GIVEN ComplianceCheck page WHEN user clicks on 'Dry run' THEN a full model dry run starts and gets selected", async () => {
-    let data = Mock.listResponse;
+    let data = Mock.dryRunsResponse;
     server.use(
       http.get("/api/v2/dryrun/123", () => {
         return HttpResponse.json(data);
       }),
       http.post("/api/v2/dryrun/123", () => {
-        data = { data: [Mock.a, ...Mock.listOfReports] };
+        data = { data: [Mock.pendingDryRun, ...Mock.dryRuns] };
 
-        return HttpResponse.json({ data: Mock.a.id });
+        return HttpResponse.json({ data: Mock.pendingDryRun.id });
       })
     );
     // Starts on an older report, to check that the new one replaces it.
-    const { component, datePresenter } = setup(`&state.ComplianceCheck.report=${Mock.c.id}`);
+    const { component, datePresenter } = setup(
+      `&state.ComplianceCheck.report=${Mock.dryRunWithoutContext.id}`
+    );
 
     render(component);
 
     const select = await screen.findByRole("button", { name: "ReportListSelect" });
 
-    await waitFor(() => expect(select).toHaveTextContent(datePresenter.getFull(Mock.c.date)));
+    await waitFor(() =>
+      expect(select).toHaveTextContent(datePresenter.getFull(Mock.dryRunWithoutContext.date))
+    );
 
     await userEvent.click(
       screen.getByRole("button", { name: words("desiredState.complianceCheck.action.dryRun") })
     );
 
-    await waitFor(() => expect(select).toHaveTextContent(datePresenter.getFull(Mock.a.date)));
+    await waitFor(() =>
+      expect(select).toHaveTextContent(datePresenter.getFull(Mock.pendingDryRun.date))
+    );
 
     // The new report is selected on this page, so the toast has no link to it.
     expect(await screen.findByTestId("ToastAlert")).toHaveTextContent(
@@ -307,7 +315,7 @@ describe("ComplianceCheck page", () => {
     ).toBeVisible();
     expect(
       screen.getByRole("menuitem", {
-        name: `${words("desiredState.complianceCheck.action.dryRun.reportScope")} ${words("desiredState.complianceCheck.action.dryRun.reportScope.hint")(Number(Mock.b.total))}`,
+        name: `${words("desiredState.complianceCheck.action.dryRun.reportScope")} ${words("desiredState.complianceCheck.action.dryRun.reportScope.hint")(Number(Mock.filteredDryRun.total))}`,
       })
     ).toBeVisible();
 
@@ -326,7 +334,7 @@ describe("ComplianceCheck page", () => {
       http.post("/api/v2/dryrun/123", async () => {
         await isDryRunStarted;
 
-        return HttpResponse.json({ data: Mock.a.id });
+        return HttpResponse.json({ data: Mock.pendingDryRun.id });
       })
     );
     const { component } = setup("", EnvironmentDetails.env, <LeavablePage />);
@@ -403,7 +411,7 @@ describe("ComplianceCheck page", () => {
 
       // Instances show by the labels stored with each report. createReportScopeParts is tested in
       // helpers.test.ts; this checks that each option shows its own scope label.
-      const scopeLabels = Mock.listOfReports.map((report) => createReportScopeParts(report).label);
+      const scopeLabels = Mock.dryRuns.map((report) => createReportScopeParts(report).label);
       const options = screen.getAllByRole("option");
 
       expect(
@@ -420,7 +428,11 @@ describe("ComplianceCheck page", () => {
         http.get("/api/v2/dryrun/123", () =>
           HttpResponse.json({
             data: [
-              { ...Mock.b, resource_filter: { serviceInstance: [instance.id] }, context: null },
+              {
+                ...Mock.filteredDryRun,
+                resource_filter: { serviceInstance: [instance.id] },
+                context: null,
+              },
             ],
           })
         )
@@ -446,7 +458,7 @@ describe("ComplianceCheck page", () => {
 
       await waitFor(() =>
         expect(scope).toHaveTextContent(
-          `${Number(Mock.b.total)} ${words("desiredState.complianceCheck.scope.resourcesOfTotal")(Number(modelVersion.total))}`
+          `${Number(Mock.filteredDryRun.total)} ${words("desiredState.complianceCheck.scope.resourcesOfTotal")(Number(modelVersion.total))}`
         )
       );
       expect(scope).toHaveTextContent(
@@ -456,7 +468,7 @@ describe("ComplianceCheck page", () => {
         `${changedCount} ${words("desiredState.complianceCheck.scope.changed")}`
       );
       expect(scope).toHaveTextContent(
-        `${DesiredStateVersionStatus.active} ${words("modelVersion")(Number(Mock.b.model))}`
+        `${DesiredStateVersionStatus.active} ${words("modelVersion")(Number(Mock.filteredDryRun.model))}`
       );
       expect(
         screen.queryByText(words("desiredState.complianceCheck.scope.notActive"))
@@ -485,14 +497,14 @@ describe("ComplianceCheck page", () => {
     });
 
     test("GIVEN a report on the whole model version THEN it shows no applied filter and its scope can't run", async () => {
-      const { component } = setup(`&state.ComplianceCheck.report=${Mock.c.id}`);
+      const { component } = setup(`&state.ComplianceCheck.report=${Mock.dryRunWithoutContext.id}`);
 
       render(component);
 
       const scope = await findScope();
 
       expect(scope).toHaveTextContent(
-        `${Number(Mock.c.total)} ${words("desiredState.complianceCheck.scope.resources")(Number(Mock.c.total))}`
+        `${Number(Mock.dryRunWithoutContext.total)} ${words("desiredState.complianceCheck.scope.resources")(Number(Mock.dryRunWithoutContext.total))}`
       );
       expect(
         within(scope).queryByRole("button", {
@@ -517,7 +529,9 @@ describe("ComplianceCheck page", () => {
     test("GIVEN a report whose filter only picks the model version THEN its scope can't run", async () => {
       server.use(
         http.get("/api/v2/dryrun/123", () =>
-          HttpResponse.json({ data: [{ ...Mock.b, resource_filter: { isOrphan: false } }] })
+          HttpResponse.json({
+            data: [{ ...Mock.filteredDryRun, resource_filter: { isOrphan: false } }],
+          })
         )
       );
       const { component } = setup();
@@ -567,7 +581,7 @@ describe("ComplianceCheck page", () => {
       );
 
       expect(within(scope).getByTestId("code-editor-content")).toHaveTextContent(
-        JSON.stringify(Mock.b.resource_filter, null, 2).replace(/\s+/g, " ")
+        JSON.stringify(Mock.filteredDryRun.resource_filter, null, 2).replace(/\s+/g, " ")
       );
       expect(
         within(scope).queryByRole("grid", {
@@ -579,8 +593,8 @@ describe("ComplianceCheck page", () => {
 
     test("WHEN 'This report's scope' is clicked THEN it posts the report's filter and context and selects the new report", async () => {
       const report: DryRun = {
-        ...Mock.b,
-        resource_filter: { ...Mock.b.resource_filter, serviceInstance: [instance.id] },
+        ...Mock.filteredDryRun,
+        resource_filter: { ...Mock.filteredDryRun.resource_filter, serviceInstance: [instance.id] },
         // A key another client stored, which "This report's scope" keeps.
         context: {
           web_instance_labels: { [instance.id]: Mock.filteredInstanceLabel },
@@ -594,9 +608,11 @@ describe("ComplianceCheck page", () => {
         http.get("/api/v2/dryrun/123", () => HttpResponse.json(data)),
         http.post("/api/v2/dryrun_filtered", async ({ request }) => {
           body = await request.json();
-          data = { data: [Mock.a, report] };
+          data = { data: [Mock.pendingDryRun, report] };
 
-          return HttpResponse.json({ data: { id: Mock.a.id, model: Mock.a.model } });
+          return HttpResponse.json({
+            data: { id: Mock.pendingDryRun.id, model: Mock.pendingDryRun.model },
+          });
         })
       );
       const { component, datePresenter } = setup();
@@ -613,7 +629,7 @@ describe("ComplianceCheck page", () => {
       );
       await waitFor(() =>
         expect(screen.getByRole("button", { name: "ReportListSelect" })).toHaveTextContent(
-          datePresenter.getFull(Mock.a.date)
+          datePresenter.getFull(Mock.pendingDryRun.date)
         )
       );
       const toast = await screen.findByTestId("ToastAlert");
@@ -639,7 +655,7 @@ describe("ComplianceCheck page", () => {
         await within(scope).findByText(words("desiredState.complianceCheck.scope.notActive"))
       ).toBeVisible();
       expect(scope).toHaveTextContent(
-        `${DesiredStateVersionStatus.retired} ${words("modelVersion")(Number(Mock.b.model))}`
+        `${DesiredStateVersionStatus.retired} ${words("modelVersion")(Number(Mock.filteredDryRun.model))}`
       );
 
       await expandScope(scope);
@@ -657,7 +673,7 @@ describe("ComplianceCheck page", () => {
 
       await userEvent.hover(getReportScopeItem());
 
-      // Mock.b's filter has a status condition, which can't target an older model version.
+      // Mock.filteredDryRun's filter has a status condition, which can't target an older model version.
       expect(await screen.findByRole("tooltip")).toHaveTextContent(
         words("resources.resourceActions.confirm.version.blockedBy.statusFilter")
       );
@@ -671,7 +687,7 @@ describe("ComplianceCheck page", () => {
           HttpResponse.json({
             data: [
               {
-                ...Mock.b,
+                ...Mock.filteredDryRun,
                 resource_filter: { isOrphan: false, includeOwned: true, agent: { eq: agents } },
               },
             ],

@@ -7,9 +7,9 @@ import {
 } from "@tanstack/react-query";
 import { DryRunContext, ResourceActionFilter } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
+import { StartedDryRun } from "@inmanta/web-console-core/Domain/DryRun";
 import { usePost } from "@inmanta/web-console-core/Queries/Helpers";
 import { getDryRunsKey } from "@inmanta/web-console-core/Queries/Slices/DryRun";
-import { StartedDryRun } from "./types";
 
 /**
  * What a filtered dry run is started with: the filter of the resources it covers, and the context
@@ -58,7 +58,6 @@ export const useDryRunFiltered = (
 
       return { id: data.id, modelVersion: data.model };
     },
-    mutationKey: ["dryrun_filtered", env],
     ...options,
     onSuccess: async (...args) => {
       // Waits for the open lists to include the new dry run, so the caller can select it right away.

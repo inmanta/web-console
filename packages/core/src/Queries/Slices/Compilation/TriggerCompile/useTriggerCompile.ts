@@ -52,7 +52,6 @@ export const useTriggerCompile = (
         },
         reinstall,
       }),
-    mutationKey: ["trigger_compile"],
     ...options,
   });
 };

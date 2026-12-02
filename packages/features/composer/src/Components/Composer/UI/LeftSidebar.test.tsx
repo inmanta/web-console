@@ -4,15 +4,15 @@ import { userEvent } from "@testing-library/user-event";
 import { ServiceModel, words } from "@inmanta/web-console-core";
 import { Inventories } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
 import { ServiceEntityShape } from "../Data/ServiceEntityShape";
-import { ComposerTestProvider } from "../Mock/ComposerTestProvider";
 import {
   childService,
   inventoryInstance,
   parentService,
   standaloneService,
-} from "../Mock/serviceModels";
-import { instanceShapes, toCanvasState } from "../Mock/shapes";
-import { defineReactFlowTestObjects } from "../testSetup";
+} from "../Test/serviceModels";
+import { instanceShapes, toCanvasState } from "../Test/shapes";
+import { ComposerTestProvider } from "../Test/testSetup";
+import { defineReactFlowTestObjects } from "../Test/testSetup";
 import { Canvas } from "./Canvas";
 import { LeftSidebar } from "./LeftSidebar";
 
@@ -65,22 +65,24 @@ const setup = (options: SetupOptions = {}) => {
 };
 
 const openInventory = () =>
-  userEvent.click(screen.getByRole("tab", { name: words("instanceComposer.stencil.inventory") }));
+  userEvent.click(
+    screen.getByRole("tab", { name: words("instanceComposer.palette.tab.inventory") })
+  );
 
 describe("LeftSidebar", () => {
   it("shows the selected tab in a tab panel the tabs control", async () => {
     setup();
 
-    const newTab = screen.getByRole("tab", { name: words("instanceComposer.stencil.new") });
+    const newTab = screen.getByRole("tab", { name: words("instanceComposer.palette.tab.new") });
     const panel = screen.getByRole("tabpanel");
 
     expect(newTab).toHaveAttribute("aria-controls", panel.id);
-    expect(panel).toHaveAccessibleName(words("instanceComposer.stencil.new"));
+    expect(panel).toHaveAccessibleName(words("instanceComposer.palette.tab.new"));
 
     await openInventory();
 
     expect(screen.getByRole("tabpanel")).toHaveAccessibleName(
-      words("instanceComposer.stencil.inventory")
+      words("instanceComposer.palette.tab.inventory")
     );
   });
 
@@ -88,7 +90,7 @@ describe("LeftSidebar", () => {
     setup();
 
     expect(
-      screen.getByRole("tab", { name: words("instanceComposer.stencil.new") })
+      screen.getByRole("tab", { name: words("instanceComposer.palette.tab.new") })
     ).toHaveAttribute("aria-selected", "true");
 
     const parentGroup = screen.getByTestId("palette-group-parent-service");
@@ -392,7 +394,7 @@ describe("LeftSidebar", () => {
       expect(refetchInventories).toHaveBeenCalledTimes(1);
 
       await userEvent.click(
-        screen.getByRole("tab", { name: words("instanceComposer.stencil.new") })
+        screen.getByRole("tab", { name: words("instanceComposer.palette.tab.new") })
       );
       await openInventory();
 

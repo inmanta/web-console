@@ -12,14 +12,14 @@ import { CopyIcon, ToolsIcon } from "@patternfly/react-icons";
 import styled from "styled-components";
 import { getServiceTitle, words } from "@inmanta/web-console-core";
 import { DependencyContext, useVisibleLinkActions } from "@inmanta/web-console-core/Dependency";
-import { InstanceDetailsContext } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Core/Context";
 import {
   getAvailableStateTargets,
   getExpertStateTargets,
   getTransferForType,
   isTransferDisabled,
   StateTarget,
-} from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Utils";
+} from "@inmanta/web-console-feature-lsm/Common/StateUtils";
+import { InstanceDetailsContext } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Core/Context";
 import { Link } from "@inmanta/web-console-ui/Components/Link";
 import { DeleteAction, DestroyAction, ExpertStateTransfer, StateAction } from "./Actions";
 

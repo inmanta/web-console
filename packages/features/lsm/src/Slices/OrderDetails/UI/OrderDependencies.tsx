@@ -9,7 +9,7 @@ import {
   ServiceOrderItemDependencies,
 } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
 import { CopyMultiOptions } from "@inmanta/web-console-feature-lsm/Components/CopyMultiOptions";
-import { OrderStatusLabel } from "@inmanta/web-console-feature-lsm/Slices/Orders/UI/OrderStatusLabel";
+import { OrderStatusLabel } from "@inmanta/web-console-feature-lsm/Components/OrderStatusLabel";
 import { TextWithCopy } from "@inmanta/web-console-ui/Components/TextWithCopy";
 import { getInstanceDisplayName } from "./getInstanceDisplayName";
 

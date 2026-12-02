@@ -24,7 +24,6 @@ export const useRevokeToken = (
 
   return useMutation({
     mutationFn: (jti) => deleteFn(`/api/v2/environment_auth/${encodeURIComponent(jti)}`),
-    mutationKey: ["revokeToken", env],
     onSuccess: () => {
       client.invalidateQueries({ queryKey: getTokensKey.root() });
     },

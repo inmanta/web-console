@@ -1,5 +1,5 @@
+import { configFor } from "@inmanta/web-console-test-utils/Utils/unitConfig";
 import { formatReadOnly, otherScaleCandidates, selectDisplayUnit } from "./display";
-import { configFor } from "./testUtils";
 
 describe("selectDisplayUnit", () => {
   test.each([
