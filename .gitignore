@@ -77,9 +77,6 @@ coverage
 junit.xml
 temp
 
-# Local dev-only request mocks (kept on-machine, never committed)
-src/Dev/
-
 # macOS
 .DS_Store
 

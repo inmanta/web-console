@@ -1,9 +1,6 @@
 const { join } = require("path");
 const { pathToFileURL } = require("url");
-const { defineConfig } = require("cypress");
-const { config } = require("dotenv");
-
-config();
+const { createCypressConfig } = require("./cypress.config.shared.cjs");
 
 /**
  * The tests of the composer's ship modes (cypress/e2e/ShipModes), against the ISO web console.
@@ -13,25 +10,9 @@ config();
  * `yarn install:orchestrator:iso`), or the folder in `WEB_CONSOLE_DIR`, e.g. one served by
  * `vite preview`.
  */
-module.exports = defineConfig({
-  env: {
-    GITLAB_TOKEN: process.env.GITLAB_TOKEN,
-  },
-  expose: {
-    edition: "iso",
-  },
-  video: false,
-  reporter: "junit",
-  viewportWidth: 1500,
-  viewportHeight: 900,
-  reporterOptions: {
-    mochaFile: "cypress/reports/junit/test-report-[hash].xml",
-  },
+module.exports = createCypressConfig({
+  expose: { edition: "iso" },
   e2e: {
-    baseUrl: "http://127.0.0.1:8888",
-    supportFile: "cypress/support/e2e.js",
-    defaultCommandTimeout: 10000,
-    requestTimeout: 10000,
     specPattern: "cypress/e2e/ShipModes/**",
     setupNodeEvents(on) {
       on("task", {
