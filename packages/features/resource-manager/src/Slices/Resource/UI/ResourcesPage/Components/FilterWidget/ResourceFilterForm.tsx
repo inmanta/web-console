@@ -6,7 +6,7 @@ import { useGetAgents } from "@inmanta/web-console-core/Queries/Slices/Agents";
 import {
   AddableSelectInput,
   AddableSelectOption,
-} from "@inmanta/web-console-feature-resource-manager/Components/AddableSelectInput";
+} from "@inmanta/web-console-feature-resource-manager/Slices/Resource/UI/ResourcesPage/Components/AddableSelectInput";
 import { AddableTextInput } from "@inmanta/web-console-ui/Components/AddableTextInput";
 import { excludeIcons, includeIcons } from "@inmanta/web-console-ui/Components/IncludeExcludeIcons";
 import { OptionalToggleGroup } from "@inmanta/web-console-ui/Components/OptionalToggleGroup";

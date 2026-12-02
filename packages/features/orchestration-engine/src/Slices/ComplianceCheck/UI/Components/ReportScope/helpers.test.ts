@@ -1,6 +1,6 @@
 import { Diff, ResourceActionFilter, words } from "@inmanta/web-console-core";
 import { DesiredStateVersionStatus } from "@inmanta/web-console-core/Domain/DesiredStateVersion";
-import * as Mock from "@inmanta/web-console-feature-orchestration-engine/Slices/ComplianceCheck/Data/Mock";
+import * as Mock from "@inmanta/web-console-feature-orchestration-engine/Slices/ComplianceCheck/Test/mockData";
 import { ServiceInstance } from "@inmanta/web-console-test-utils";
 import {
   countDiff,
@@ -21,16 +21,19 @@ const instanceLabels = { [instance.id]: instanceLabel };
 describe("getReportInstanceLabels", () => {
   it("reads the instance labels the web-console stored in the context", () => {
     expect(
-      getReportInstanceLabels({ ...Mock.a, context: { web_instance_labels: instanceLabels } })
+      getReportInstanceLabels({
+        ...Mock.pendingDryRun,
+        context: { web_instance_labels: instanceLabels },
+      })
     ).toEqual(instanceLabels);
   });
 
   it("has no labels for a report without the web-console's context", () => {
-    const { context: _context, ...reportWithoutContext } = Mock.a;
+    const { context: _context, ...reportWithoutContext } = Mock.pendingDryRun;
 
     expect(getReportInstanceLabels(reportWithoutContext)).toEqual({});
-    expect(getReportInstanceLabels({ ...Mock.a, context: null })).toEqual({});
-    expect(getReportInstanceLabels({ ...Mock.a, context: {} })).toEqual({});
+    expect(getReportInstanceLabels({ ...Mock.pendingDryRun, context: null })).toEqual({});
+    expect(getReportInstanceLabels({ ...Mock.pendingDryRun, context: {} })).toEqual({});
   });
 
   it.each`
@@ -43,7 +46,7 @@ describe("getReportInstanceLabels", () => {
     ({ contextInstanceLabels }) => {
       expect(
         getReportInstanceLabels({
-          ...Mock.a,
+          ...Mock.pendingDryRun,
           context: { web_instance_labels: contextInstanceLabels },
         })
       ).toEqual({});
@@ -53,7 +56,7 @@ describe("getReportInstanceLabels", () => {
   it("keeps only the labels that are strings", () => {
     expect(
       getReportInstanceLabels({
-        ...Mock.a,
+        ...Mock.pendingDryRun,
         context: {
           web_instance_labels: { ...instanceLabels, def: { name: "cpe-2" }, ghi: 7, jkl: null },
         },
@@ -222,19 +225,21 @@ describe("createReportScopeParts", () => {
   };
 
   it("reads Full model for a dry run on the whole model version", () => {
-    expect(createReportScopeParts({ ...Mock.a, resource_filter: null })).toEqual(fullModelScope);
+    expect(createReportScopeParts({ ...Mock.pendingDryRun, resource_filter: null })).toEqual(
+      fullModelScope
+    );
   });
 
   it("reads Full model when the filter only picks a version", () => {
-    expect(createReportScopeParts({ ...Mock.a, resource_filter: { isOrphan: false } })).toEqual(
-      fullModelScope
-    );
+    expect(
+      createReportScopeParts({ ...Mock.pendingDryRun, resource_filter: { isOrphan: false } })
+    ).toEqual(fullModelScope);
   });
 
   it("shows the instances by the labels stored with the report", () => {
     expect(
       createReportScopeParts({
-        ...Mock.a,
+        ...Mock.pendingDryRun,
         resource_filter: { isOrphan: false, serviceInstance: [instance.id] },
         context: { web_instance_labels: instanceLabels },
       })
@@ -251,7 +256,7 @@ describe("createReportScopeParts", () => {
   it("counts a filter with only status conditions as filtered", () => {
     expect(
       createReportScopeParts({
-        ...Mock.a,
+        ...Mock.pendingDryRun,
         resource_filter: { isOrphan: false, compliance: { eq: ["NON_COMPLIANT"] } },
       })
     ).toEqual({

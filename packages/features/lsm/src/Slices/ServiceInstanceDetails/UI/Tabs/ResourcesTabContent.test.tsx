@@ -10,7 +10,7 @@ import {
   defaultServer,
   versionErrorResourceServerInstance,
 } from "../../Test/mockServer";
-import { SetupWrapper } from "../../Test/mockSetup";
+import { SetupWrapper } from "../../Test/testSetup";
 import { ResourcesTabContent } from "./ResourcesTabContent";
 
 const setup = (instance: ServiceInstanceModel) => {

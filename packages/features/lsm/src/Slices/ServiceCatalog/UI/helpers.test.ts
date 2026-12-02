@@ -15,7 +15,7 @@ import {
   router,
   vpn,
   vpnTunnel,
-} from "./Mock";
+} from "../Test/mockData";
 import {
   createCatalogSections,
   filterCatalogSections,

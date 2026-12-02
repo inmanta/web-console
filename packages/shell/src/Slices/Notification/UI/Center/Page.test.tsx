@@ -6,7 +6,7 @@ import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
-import * as Mock from "@inmanta/web-console-shell/Slices/Notification/Core/Mock";
+import * as Mock from "@inmanta/web-console-shell/Slices/Notification/Test/mockData";
 import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { links, metadata } from "@inmanta/web-console-test-utils/Data/Pagination";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
@@ -54,7 +54,7 @@ describe("NotificationCenterPage", () => {
   test("Given Notification Center page THEN fetches notifications", async () => {
     server.use(
       http.get("/api/v2/notification", () => {
-        return HttpResponse.json({ data: Mock.list, links, metadata });
+        return HttpResponse.json({ data: Mock.notifications, links, metadata });
       })
     );
     const { component } = setup();
@@ -75,13 +75,13 @@ describe("NotificationCenterPage", () => {
       http.get("/api/v2/notification", ({ request }) => {
         if (request.url.includes("filter.severity=message")) {
           return HttpResponse.json({
-            data: [Mock.read, Mock.unread],
+            data: [Mock.readNotification, Mock.unreadNotification],
             links,
             metadata,
           });
         }
 
-        return HttpResponse.json({ data: Mock.list, links, metadata });
+        return HttpResponse.json({ data: Mock.notifications, links, metadata });
       })
     );
     const { component } = setup();
@@ -136,13 +136,13 @@ describe("NotificationCenterPage", () => {
       http.get("/api/v2/notification", ({ request }) => {
         if (request.url.includes("filter.read=true")) {
           return HttpResponse.json({
-            data: [Mock.read, Mock.unread],
+            data: [Mock.readNotification, Mock.unreadNotification],
             links,
             metadata,
           });
         }
 
-        return HttpResponse.json({ data: Mock.list, links, metadata });
+        return HttpResponse.json({ data: Mock.notifications, links, metadata });
       })
     );
     const { component } = setup();
@@ -182,10 +182,10 @@ describe("NotificationCenterPage", () => {
     server.use(
       http.get("/api/v2/notification", ({ request }) => {
         if (request.url.includes("filter.read=false")) {
-          return HttpResponse.json({ data: [Mock.unread], links, metadata });
+          return HttpResponse.json({ data: [Mock.unreadNotification], links, metadata });
         }
 
-        return HttpResponse.json({ data: Mock.list, links, metadata });
+        return HttpResponse.json({ data: Mock.notifications, links, metadata });
       })
     );
     const { component } = setup();
@@ -210,13 +210,13 @@ describe("NotificationCenterPage", () => {
       http.get("/api/v2/notification", ({ request }) => {
         if (request.url.includes("filter.message=abc")) {
           return HttpResponse.json({
-            data: [Mock.read, Mock.unread],
+            data: [Mock.readNotification, Mock.unreadNotification],
             links,
             metadata,
           });
         }
 
-        return HttpResponse.json({ data: Mock.list, links, metadata });
+        return HttpResponse.json({ data: Mock.notifications, links, metadata });
       })
     );
     const { component } = setup();
@@ -256,13 +256,13 @@ describe("NotificationCenterPage", () => {
       http.get("/api/v2/notification", ({ request }) => {
         if (request.url.includes("filter.title=abc")) {
           return HttpResponse.json({
-            data: [Mock.read, Mock.unread],
+            data: [Mock.readNotification, Mock.unreadNotification],
             links,
             metadata,
           });
         }
 
-        return HttpResponse.json({ data: Mock.list, links, metadata });
+        return HttpResponse.json({ data: Mock.notifications, links, metadata });
       })
     );
     const { component } = setup();
@@ -299,10 +299,10 @@ describe("NotificationCenterPage", () => {
     server.use(
       http.get("/api/v2/notification", ({ request }) => {
         if (request.url.includes("filter.read=false")) {
-          return HttpResponse.json({ data: [Mock.unread], links, metadata });
+          return HttpResponse.json({ data: [Mock.unreadNotification], links, metadata });
         }
 
-        return HttpResponse.json({ data: Mock.list, links, metadata });
+        return HttpResponse.json({ data: Mock.notifications, links, metadata });
       })
     );
     const { component } = setup(["/?state.NotificationCenter.filter.read=false"]);
@@ -337,13 +337,13 @@ describe("NotificationCenterPage", () => {
       http.get("/api/v2/notification", ({ request }) => {
         if (request.url.includes("end=fake-param")) {
           return HttpResponse.json({
-            data: [Mock.read, Mock.unread],
+            data: [Mock.readNotification, Mock.unreadNotification],
             links,
             metadata,
           });
         }
 
-        return HttpResponse.json({ data: Mock.list, links, metadata });
+        return HttpResponse.json({ data: Mock.notifications, links, metadata });
       })
     );
 
@@ -375,7 +375,7 @@ describe("NotificationCenterPage", () => {
           return HttpResponse.json({ data: [], links, metadata });
         }
 
-        return HttpResponse.json({ data: Mock.list, links, metadata });
+        return HttpResponse.json({ data: Mock.notifications, links, metadata });
       })
     );
     const { component } = setup(["/?state.NotificationCenter.filter.read=false"]);

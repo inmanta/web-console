@@ -1,6 +1,6 @@
 import { ServiceModel, ServiceInstanceModel } from "@inmanta/web-console-core";
 import { InstanceWithRelations } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance/GetInstanceWithRelations";
-import { defineCanvasTestObjects } from "../../testSetup";
+import { defineCanvasTestObjects } from "../../Test/testSetup";
 import { applyLayeredLayout } from "./canvasLayoutUtils";
 import { getCanvasConnections } from "./connectionUtils";
 import { RelationsDictionary } from "./createRelationsDictionary";

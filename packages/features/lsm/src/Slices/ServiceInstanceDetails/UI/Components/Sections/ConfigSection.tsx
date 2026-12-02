@@ -1,8 +1,8 @@
 import React, { useContext } from "react";
 import { Panel } from "@patternfly/react-core";
 import { Config, VersionedServiceInstanceIdentifier } from "@inmanta/web-console-core";
-import { ConfigSectionContent } from "@inmanta/web-console-feature-lsm/Slices/ServiceInventory/UI/Tabs/ConfigSectionContent";
 import { InstanceDetailsContext } from "../../../Core/Context";
+import { ConfigSectionContent } from "./ConfigSectionContent";
 
 /**
  * The ConfigSection Component

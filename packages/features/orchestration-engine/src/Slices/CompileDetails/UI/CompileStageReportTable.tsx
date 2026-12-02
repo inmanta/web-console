@@ -3,7 +3,7 @@ import { CompileStageReport } from "@inmanta/web-console-core/Domain/CompileDeta
 import {
   LogViewerComponent,
   LogViewerData,
-} from "@inmanta/web-console-feature-orchestration-engine/Components/LogViewer";
+} from "@inmanta/web-console-feature-orchestration-engine/Slices/CompileDetails/UI/Components/LogViewer";
 
 interface Props {
   reports: CompileStageReport[];

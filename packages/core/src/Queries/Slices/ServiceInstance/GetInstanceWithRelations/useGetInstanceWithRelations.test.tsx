@@ -6,7 +6,8 @@ import { ServiceInstanceModel } from "@inmanta/web-console-core";
 import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { testInstance, testService, childModel } from "./Mock";
+import { testInstance } from "./Test/serviceInstances";
+import { childModel, testService } from "./Test/services";
 import { useGetInstanceWithRelations } from "./useGetInstanceWithRelations";
 
 export const server = setupTestServer(

@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { ServiceModel } from "@inmanta/web-console-core";
-import { defineCanvasTestObjects } from "../../testSetup";
+import { defineCanvasTestObjects } from "../../Test/testSetup";
 import { ServiceEntityShape } from "../ServiceEntityShape";
 import { useLayoutAxis } from "./useLayoutAxis";
 

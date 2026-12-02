@@ -8,7 +8,7 @@ import {
 import { isObjectEmpty } from "@inmanta/web-console-core";
 import { AttributeClassifier } from "@inmanta/web-console-core/Common";
 import { ResourceLog } from "@inmanta/web-console-core/Domain/ResourceLog";
-import { CodeText } from "@inmanta/web-console-feature-resource-manager/Components/CodeText";
+import { CodeText } from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/UI/Components/CodeText";
 import { AttributeList } from "@inmanta/web-console-ui/Components/AttributeList";
 
 interface Props {

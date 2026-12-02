@@ -1,4 +1,4 @@
-import { configFor } from "./testUtils";
+import { configFor } from "@inmanta/web-console-test-utils/Utils/unitConfig";
 import { validateUnitInput } from "./validate";
 
 describe("validateUnitInput", () => {
