@@ -1,5 +1,5 @@
 import { EmbeddedEntity, ServiceModel } from "@inmanta/web-console-core";
-import { defineCanvasTestObjects } from "../testSetup";
+import { defineCanvasTestObjects } from "../Test/testSetup";
 import { addConnectionsBetweenShapes } from "./Helpers/connectionUtils";
 import {
   createRelationsDictionary,

@@ -8,7 +8,7 @@ import {
   AttributeViewToggles,
   getAttributeSetsFromInstance,
   getAvailableAttributesSets,
-} from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Utils";
+} from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI/Utils";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { AttributesCompare } from "./AttributesCompare";
 import { AttributesEditor } from "./AttributesEditor";

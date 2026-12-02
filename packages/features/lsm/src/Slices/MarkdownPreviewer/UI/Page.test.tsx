@@ -6,7 +6,7 @@ import {
   serviceModel,
 } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Test/mockData";
 import { defaultServer } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Test/mockServer";
-import { SetupWrapper } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Test/mockSetup";
+import { SetupWrapper } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Test/testSetup";
 import { Service } from "@inmanta/web-console-test-utils";
 import { useTheme } from "@inmanta/web-console-ui/Components/DarkmodeOption";
 import { MarkdownPreviewer } from "./MarkdownPreviewer";

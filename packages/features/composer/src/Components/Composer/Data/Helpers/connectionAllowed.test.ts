@@ -1,5 +1,5 @@
 import { ServiceModel } from "@inmanta/web-console-core";
-import { defineCanvasTestObjects } from "../../testSetup";
+import { defineCanvasTestObjects } from "../../Test/testSetup";
 import { ServiceEntityShape } from "../ServiceEntityShape";
 import { checkIfConnectionIsAllowed } from "./connectionAllowed";
 import { RelationsDictionary } from "./createRelationsDictionary";

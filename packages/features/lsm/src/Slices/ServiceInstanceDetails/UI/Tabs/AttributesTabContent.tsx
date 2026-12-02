@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Stack, ToggleGroup, ToggleGroupItem } from "@patternfly/react-core";
 import styled from "styled-components";
-import { AttributeViewToggles } from "../../Utils";
 import { AttributesViewProvider } from "../Components/AttributesComponents";
+import { AttributeViewToggles } from "../Utils";
 import { TabContentWrapper } from "./TabContentWrapper";
 
 /**

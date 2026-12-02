@@ -1,5 +1,8 @@
 import { Reference } from "@inmanta/web-console-core/Domain";
-import { complianceMutators, environmentMutators } from "./Mock";
+import {
+  complianceMutators,
+  environmentMutators,
+} from "@inmanta/web-console-test-utils/Data/References";
 import { collectReplacements } from "./collectReplacements";
 
 describe("collectReplacements", () => {

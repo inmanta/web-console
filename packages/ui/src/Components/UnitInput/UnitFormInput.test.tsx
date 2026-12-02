@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { otherScaleCandidates, selectDisplayUnit } from "@inmanta/web-console-core/Domain/Unit";
-import { configFor } from "@inmanta/web-console-core/Domain/Unit/testUtils";
+import { configFor } from "@inmanta/web-console-test-utils/Utils/unitConfig";
 import { UnitFormInput } from "./UnitFormInput";
 
 const axe = configureAxe({

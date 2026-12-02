@@ -5,7 +5,7 @@ import { configureAxe } from "jest-axe";
 import { HttpResponse, http } from "msw";
 import { getFeatureRoutes } from "@inmanta/web-console-core";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
-import { failureAndRejection } from "@inmanta/web-console-feature-lsm/Slices/Diagnose/Data/Mock";
+import { failureAndRejection } from "@inmanta/web-console-feature-lsm/Slices/Diagnose/Test/mockData";
 import { MockedDependencyProvider, Service, stubRoute } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";

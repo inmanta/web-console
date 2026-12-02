@@ -3,12 +3,9 @@ import { useLocation } from "react-router";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { environmentReferences } from "@inmanta/web-console-core/Common/References/Mock";
-import {
-  a,
-  withReferences,
-} from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/Data/Mock/ResourceDetails";
+import { resourceDetailsWithReferences } from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/Test/resourceDetails";
 import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
+import { environmentReferences } from "@inmanta/web-console-test-utils/Data/References";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { AttributesTab } from "./AttributesTab";
@@ -20,7 +17,7 @@ const LocationDisplay: React.FC = () => {
   return <div data-testid="location">{`${location.pathname}${location.search}`}</div>;
 };
 
-const renderTab = (details: typeof a, url = "/") =>
+const renderTab = (details: typeof resourceDetailsWithReferences, url = "/") =>
   render(
     <QueryClientProvider client={testClient}>
       <TestMemoryRouter initialEntries={[url]}>
@@ -33,7 +30,7 @@ const renderTab = (details: typeof a, url = "/") =>
   );
 
 test("a nested reference's expansion is kept in the URL and survives a remount", async () => {
-  const { unmount } = renderTab(withReferences);
+  const { unmount } = renderTab(resourceDetailsWithReferences);
   const nodeId = environmentReferences[0].id;
 
   expect(screen.queryByText(nodeId)).not.toBeInTheDocument();
@@ -47,7 +44,7 @@ test("a nested reference's expansion is kept in the URL and survives a remount",
   const url = screen.getByTestId("location").textContent ?? "";
 
   unmount();
-  renderTab(withReferences, url);
+  renderTab(resourceDetailsWithReferences, url);
 
   expect(screen.getByText(nodeId)).toBeVisible();
 });

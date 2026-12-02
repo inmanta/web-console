@@ -10,7 +10,7 @@ import { lsmFeature } from "@inmanta/web-console-feature-lsm";
 import { baseSetup } from "@inmanta/web-console-test-utils/Utils/base-setup";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { emptyResponse, orderResponse } from "../Data/Mock";
+import { emptyOrdersResponse, ordersResponse } from "../Test/mockData";
 import { OrdersPage } from ".";
 
 const OrderPage = (
@@ -41,7 +41,7 @@ describe("Order Page", () => {
       http.get("/lsm/v2/order", async () => {
         await delay(200);
 
-        return HttpResponse.json(emptyResponse);
+        return HttpResponse.json(emptyOrdersResponse);
       })
     );
     const { component } = baseSetup(OrderPage, [lsmFeature]);
@@ -82,7 +82,7 @@ describe("Order Page", () => {
   test("OrdersView shows success table", async () => {
     server.use(
       http.get("/lsm/v2/order", () => {
-        return HttpResponse.json(orderResponse);
+        return HttpResponse.json(ordersResponse);
       })
     );
     const { component } = baseSetup(OrderPage, [lsmFeature]);
@@ -112,10 +112,10 @@ describe("Order Page", () => {
         if (counter < 1) {
           counter++;
 
-          return HttpResponse.json(emptyResponse);
+          return HttpResponse.json(emptyOrdersResponse);
         }
 
-        return HttpResponse.json(orderResponse);
+        return HttpResponse.json(ordersResponse);
       })
     );
 
@@ -141,21 +141,21 @@ describe("Order Page", () => {
       http.get("/lsm/v2/order", ({ request }) => {
         if (request.url.includes("&end=fake-first-param")) {
           return HttpResponse.json({
-            ...orderResponse,
+            ...ordersResponse,
             metadata: {
               total: 103,
               before: 100,
               after: 0,
               page_size: 100,
             },
-            data: orderResponse.data.slice(0, 2),
+            data: ordersResponse.data.slice(0, 2),
           });
         }
 
         return HttpResponse.json({
-          ...orderResponse,
+          ...ordersResponse,
           links: {
-            ...orderResponse.links,
+            ...ordersResponse.links,
             next: "/fake-link?end=fake-first-param",
           },
           metadata: {
