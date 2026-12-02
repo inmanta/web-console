@@ -24,7 +24,7 @@ import { DiffFilter, DiffFilterIdKey, RESOURCE_LIST_STATUS_ORDER } from "./types
 interface Props {
   filter: DiffFilter;
   setFilter: (filter: DiffFilter) => void;
-  statusCounts: Map<Diff.Status, number>;
+  statusCounts: Map<Diff.Status, number> | undefined;
   onClose: () => void;
 }
 
@@ -76,7 +76,7 @@ const getStatusChipText = (value: string): string => {
  * @props {Props} props - The component props
  *  @prop {DiffFilter} filter - The filter, with the default statuses filled in
  *  @prop {(filter: DiffFilter) => void} setFilter - Stores the new filter
- *  @prop {Map<Diff.Status, number>} statusCounts - The number of resources of the diff per status
+ *  @prop {Map<Diff.Status, number> | undefined} statusCounts - The number of resources of the diff per status; undefined while the diff loads, which leaves the counts out
  *  @prop {() => void} onClose - Closes the drawer
  *
  * @returns {React.FC<Props>} The filter drawer panel
@@ -114,9 +114,11 @@ export const DiffFilterWidget: React.FC<Props> = ({ filter, setFilter, statusCou
                 value: status,
                 icon: <DiffStatusLetterLabel status={status} />,
                 children: words(`desiredState.compare.status.${status}`),
-                description: words("desiredState.compare.filters.status.resourceCount")(
-                  statusCounts.get(status) ?? 0
-                ),
+                description: statusCounts
+                  ? words("desiredState.compare.filters.status.resourceCount")(
+                      statusCounts.get(status) ?? 0
+                    )
+                  : undefined,
                 isSelected: selectedStatuses.includes(status),
               }))}
               setSelected={(selection) => {
