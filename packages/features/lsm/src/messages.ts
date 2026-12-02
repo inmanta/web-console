@@ -91,6 +91,7 @@ export const lsmMessages = {
   "instanceDetails.button": "Show instance",
   "instanceDetails.page.title": (serviceTitle: string, instance: string) =>
     `${serviceTitle}: ${instance}`,
+  "instanceDetails.route.label": (instance: string) => `Instance Details: ${instance}`,
   "instanceDetails.page.errorFallback": "Something went wrong retrieving the instance details",
   "instanceDetails.page.errorFallback.title": "Error",
   "instanceDetails.page.noData": "There is no data available to display.",
@@ -185,6 +186,7 @@ export const lsmMessages = {
    * Orders related text
    */
   "orders.title": "Orders Overview",
+  "orders.route.label": "Orders",
   "ordersDetails.title": "Order Details",
   "orders.column.created_at": "Created at",
   "orders.column.completed_at": "Completed at",

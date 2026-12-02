@@ -13,13 +13,6 @@ export const orchestrationEngineMessages = {
   currentState: "Current state",
   attribute: "Attribute",
 
-  /**
-   * Inventory related text
-   */
-  "inventory.deleteVersion.title": "Delete version",
-  "inventory.deleteVersion.header": (version: ParsedNumber) =>
-    `Are you sure you want to delete version ${version}?`,
-
   /** Compile report related text */
   "compileReports.title": "Compile Reports",
   "compileReports.empty.message": "No compile reports found",
@@ -48,6 +41,9 @@ export const orchestrationEngineMessages = {
   "desiredState.actions.promote.failed": "Promoting desired state version failed",
   "desiredState.actions.promote.disabledTooltip": "Promoting this version is not allowed",
   "desiredState.filters.status.placeholder": "Select status...",
+  "desiredState.deleteVersion.title": "Delete version",
+  "desiredState.deleteVersion.header": (version: ParsedNumber) =>
+    `Are you sure you want to delete version ${version}?`,
 
   /** Desired State Details */
   "desiredState.resourceDetails.title": "Resource Details",

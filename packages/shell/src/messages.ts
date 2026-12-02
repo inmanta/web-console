@@ -81,6 +81,7 @@ export const shellMessages = {
    * Status
    */
   "status.title": "Orchestrator Status",
+  "status.route.label": "Status",
   "status.description":
     "The status of the orchestration server, loaded extensions and active components.",
   "status.supportArchive.action.download": "Download support archive",

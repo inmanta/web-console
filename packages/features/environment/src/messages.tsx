@@ -17,6 +17,7 @@ export const environmentMessages = {
    * Dashboard
    */
   "dashboard.title": "Environment Health",
+  "dashboard.route.label": "Dashboard",
   "dashboard.environmentHealth.subtitle":
     "Live status across orchestration, resources, compiles and services",
   "dashboard.environmentHealth.switch": "Switch",
@@ -118,37 +119,10 @@ export const environmentMessages = {
   "environment.protected.tooltip":
     "This action is not allowed because the environment is protected",
 
-  /** Compile details related text */
-  "home.create.env": "Create environment",
-  "home.environment.icon": (name: string) => `Icon for environment ${name}`,
-  "home.environment.select": "Select this environment",
-  "home.environment.edit": "Edit environment",
-  "home.environment.delete": "Delete environment",
-  "home.environment.clear": "Clear environment",
-  "home.environment.delete.warning": "Are you absolutely sure?",
-  "home.environment.delete.confirmation": (environment: string) => (
-    <>
-      This action cannot be undone. This will permanently delete the <b>{environment}</b>{" "}
-      environment.
-    </>
-  ),
-  "home.environment.clear.confirmation": (environment: string) => (
-    <>
-      This action cannot be undone. This will permanently remove everything from the{" "}
-      <b>{environment}</b> environment and reset it to its initial state.
-      <br />
-      Only the <b>configuration options</b> will be preserved in their current state.
-    </>
-  ),
-  "home.environment.promptInput": (environment: string) => (
-    <>
-      Please type <b>{environment}</b> to confirm
-    </>
-  ),
-  "home.environment.delete.warning.action":
-    "I understand the consequences, delete this environment",
-  "home.environment.clear.warning.action": "I understand the consequences, clear this environment",
-  "home.environment.copy": "Copy id",
+  /**
+   * Create environment
+   */
+  "createEnv.title": "Create environment",
   "createEnv.projectName": "Project Name",
   "createEnv.repository": "Repository",
   "createEnv.repository.tooltip":
@@ -165,6 +139,33 @@ export const environmentMessages = {
   "settings.tabs.environment.repoSettings": "Repository Settings",
   "settings.tabs.environment.projectName": "Project Name",
   "settings.tabs.environment.icon": "Icon",
+  "settings.tabs.environment.copy": "Copy id",
+  "settings.tabs.environment.delete": "Delete environment",
+  "settings.tabs.environment.clear": "Clear environment",
+  "settings.tabs.environment.delete.warning": "Are you absolutely sure?",
+  "settings.tabs.environment.delete.confirmation": (environment: string) => (
+    <>
+      This action cannot be undone. This will permanently delete the <b>{environment}</b>{" "}
+      environment.
+    </>
+  ),
+  "settings.tabs.environment.clear.confirmation": (environment: string) => (
+    <>
+      This action cannot be undone. This will permanently remove everything from the{" "}
+      <b>{environment}</b> environment and reset it to its initial state.
+      <br />
+      Only the <b>configuration options</b> will be preserved in their current state.
+    </>
+  ),
+  "settings.tabs.environment.promptInput": (environment: string) => (
+    <>
+      Please type <b>{environment}</b> to confirm
+    </>
+  ),
+  "settings.tabs.environment.delete.warning.action":
+    "I understand the consequences, delete this environment",
+  "settings.tabs.environment.clear.warning.action":
+    "I understand the consequences, clear this environment",
   "settings.tabs.configuration": "Configuration",
   "settings.tabs.tokens": "Tokens",
   "settings.tabs.token.disabledInfo": "An authenticated user is required to create tokens",
