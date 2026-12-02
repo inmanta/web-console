@@ -21,6 +21,11 @@ export interface SuggestedValues {
 
   /** A `${form.*}` or `${self.*}` reference points at a field that has no value yet. */
   hasUnresolvedDependency: boolean;
+
+  /**
+   * A referenced value changed and the new fetch still waits for the debounce, so `data` is for
+   * the old value. `isFetching` only covers a request that is on its way.
+   */
   isRefreshing: boolean;
 }
 

@@ -11,5 +11,7 @@ export interface ModelVersionSource {
   useModelVersions(): UseInfiniteQueryResult<DesiredStateVersion[], Error>;
 
   /** One model version, or null when there is none. Doesn't fetch until the version is known. */
-  useModelVersion(version: number | undefined): UseQueryResult<DesiredStateVersion | null, Error>;
+  useModelVersion(
+    modelVersion: number | undefined
+  ): UseQueryResult<DesiredStateVersion | null, Error>;
 }

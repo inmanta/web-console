@@ -1,5 +1,5 @@
 import { GraphQLSuggestionQuery } from "@inmanta/web-console-core";
-import { normalizeSuggestions } from "@inmanta/web-console-core/FormState/Suggestions/helpers";
+import { normalizeSuggestions } from "@inmanta/web-console-core/FormState/Suggestions";
 import {
   buildSuggestionQuery,
   extractNodes,

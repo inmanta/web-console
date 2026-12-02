@@ -3,7 +3,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { renderHook, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { FormSuggestion, words } from "@inmanta/web-console-core";
-import { SUGGESTION_NAMESPACES } from "@inmanta/web-console-core/FormState/Suggestions/suggestionVariables";
+import { SUGGESTION_NAMESPACES } from "@inmanta/web-console-core/FormState/Suggestions";
 import { EnvironmentDetails, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";

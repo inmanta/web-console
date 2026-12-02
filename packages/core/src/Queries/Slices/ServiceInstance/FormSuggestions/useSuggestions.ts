@@ -1,23 +1,21 @@
 import { useContext, useMemo } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { FormSuggestion, words } from "@inmanta/web-console-core";
+import { FormSuggestion, SuggestedValues, words } from "@inmanta/web-console-core";
 import { useDebounce } from "@inmanta/web-console-core/Common/useDebounce";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { TypedDocumentString } from "@inmanta/web-console-core/Domain/GraphQL/generated/graphql";
 import {
   FieldScopes,
-  collectSuggestionReferences,
-  getUnsupportedFieldPaths,
-  resolveFieldReference,
-} from "@inmanta/web-console-core/FormState/Suggestions/fieldReferences";
-import { normalizeSuggestions } from "@inmanta/web-console-core/FormState/Suggestions/helpers";
-import {
   ParsedReference,
   SUGGESTION_NAMESPACES,
   SubstitutionValues,
   SuggestionVariables,
+  collectSuggestionReferences,
+  getUnsupportedFieldPaths,
+  normalizeSuggestions,
+  resolveFieldReference,
   substituteVariables,
-} from "@inmanta/web-console-core/FormState/Suggestions/suggestionVariables";
+} from "@inmanta/web-console-core/FormState/Suggestions";
 import { useGet, useGraphQLRequest } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 import { getParametersKey } from "@inmanta/web-console-core/Queries/Slices/Parameters";
@@ -140,7 +138,7 @@ export const useSuggestedValues = (
   suggestions: FormSuggestion | null | undefined,
   suggestionVariables: SuggestionVariables = {},
   fieldScopes: FieldScopes = NO_FIELD_SCOPES
-) => {
+): { useOneTime: () => SuggestedValues } => {
   const { environmentHandler } = useContext(DependencyContext);
   const env = environmentHandler.useId();
   const get = useGet(env)<ResponseData>;

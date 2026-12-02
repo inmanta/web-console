@@ -10,5 +10,5 @@ import {
  */
 export const ModelVersionSourceImpl: ModelVersionSource = {
   useModelVersions: () => useGetDesiredStateVersions(),
-  useModelVersion: (version) => useGetDesiredStateVersion(version),
+  useModelVersion: (modelVersion) => useGetDesiredStateVersion(modelVersion),
 };

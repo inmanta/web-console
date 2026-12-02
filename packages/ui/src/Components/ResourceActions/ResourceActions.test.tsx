@@ -9,6 +9,7 @@ import {
   Resource,
   ResourceActionFilter,
   ModelVersionSource,
+  RouteFactory,
   words,
 } from "@inmanta/web-console-core";
 import { ModelVersionSourceImpl } from "@inmanta/web-console-core/Dependency/ModelVersionSource";
@@ -128,8 +129,10 @@ const complianceCheckRoute = stubRoute("ComplianceCheck");
 
 function setup(
   props: React.ComponentProps<typeof ResourceActions> = { filter, tooltips },
-  registeredRoutes = [complianceCheckRoute],
-  modelVersionSource: ModelVersionSource = ModelVersionSourceImpl
+  {
+    registeredRoutes = [complianceCheckRoute],
+    modelVersionSource = ModelVersionSourceImpl,
+  }: { registeredRoutes?: RouteFactory[]; modelVersionSource?: ModelVersionSource } = {}
 ) {
   return (
     <QueryClientProvider client={testClient}>
@@ -618,7 +621,7 @@ describe("ResourceActions", () => {
     });
 
     test("GIVEN the Compliance Check route is not registered WHEN a dry run starts THEN its toast has no report link", async () => {
-      render(setup({ filter, tooltips }, []));
+      render(setup({ filter, tooltips }, { registeredRoutes: [] }));
 
       const dialog = await openDryRun();
 
@@ -752,10 +755,15 @@ describe("ResourceActions", () => {
       const useModelVersion = vi.fn(ModelVersionSourceImpl.useModelVersion);
 
       render(
-        setup({ scopes: filteredScopes, tooltips }, undefined, {
-          ...ModelVersionSourceImpl,
-          useModelVersion,
-        })
+        setup(
+          { scopes: filteredScopes, tooltips },
+          {
+            modelVersionSource: {
+              ...ModelVersionSourceImpl,
+              useModelVersion,
+            },
+          }
+        )
       );
 
       const dialog = await openDryRun();

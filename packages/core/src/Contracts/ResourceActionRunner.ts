@@ -18,7 +18,7 @@ export interface DeployRequest {
 
 /**
  * What a dry run of the resources matching a filter is started with, and the context stored with
- * it for its report.
+ * it for its report. Without a context (null or left out), it gets none.
  */
 export interface DryRunRequest {
   filter: ResourceActionFilter;
