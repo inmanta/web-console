@@ -8,7 +8,7 @@ config();
  * apart: what its specs read with `Cypress.expose` (`edition`, the auth method) and its e2e
  * options (which specs, the url).
  */
-const cypressConfig = ({ expose, e2e }) =>
+const createCypressConfig = ({ expose, e2e }) =>
   defineConfig({
     env: {
       GITLAB_TOKEN: process.env.GITLAB_TOKEN,
@@ -31,11 +31,11 @@ const cypressConfig = ({ expose, e2e }) =>
   });
 
 /** The specs that only run in their own suite, which the ISO and OSS suites leave out. */
-const separateSuites = [
+const separateSuiteSpecs = [
   "cypress/e2e/Keycloak/**",
   "cypress/e2e/LocalAuth/**",
   "cypress/e2e/Oidc/**",
   "cypress/e2e/ShipModes/**",
 ];
 
-module.exports = { cypressConfig, separateSuites };
+module.exports = { createCypressConfig, separateSuiteSpecs };

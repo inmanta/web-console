@@ -1,6 +1,6 @@
 const { join } = require("path");
 const { pathToFileURL } = require("url");
-const { cypressConfig } = require("./cypress.config.shared.cjs");
+const { createCypressConfig } = require("./cypress.config.shared.cjs");
 
 /**
  * The tests of the composer's ship modes (cypress/e2e/ShipModes), against the ISO web console.
@@ -10,7 +10,7 @@ const { cypressConfig } = require("./cypress.config.shared.cjs");
  * `yarn install:orchestrator:iso`), or the folder in `WEB_CONSOLE_DIR`, e.g. one served by
  * `vite preview`.
  */
-module.exports = cypressConfig({
+module.exports = createCypressConfig({
   expose: { edition: "iso" },
   e2e: {
     specPattern: "cypress/e2e/ShipModes/**",

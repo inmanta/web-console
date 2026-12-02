@@ -1,6 +1,6 @@
-const { cypressConfig, separateSuites } = require("./cypress.config.shared.cjs");
+const { createCypressConfig, separateSuiteSpecs } = require("./cypress.config.shared.cjs");
 
-module.exports = cypressConfig({
+module.exports = createCypressConfig({
   expose: { edition: "iso" },
-  e2e: { excludeSpecPattern: separateSuites },
+  e2e: { excludeSpecPattern: separateSuiteSpecs },
 });
