@@ -1,12 +1,11 @@
 import React from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { words, getFeatureRoutes } from "@inmanta/web-console-core";
 import { environmentFeature } from "@inmanta/web-console-feature-environment";
-import { MockedDependencyProvider, stubRoute } from "@inmanta/web-console-test-utils";
+import { stubRoute } from "@inmanta/web-console-test-utils";
 import * as Mock from "@inmanta/web-console-test-utils/Data/CompileReports";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { LatestCompileReportsPanel } from "./LatestCompileReportsPanel";
 
@@ -20,19 +19,7 @@ const linkedRoutes = [
 ];
 
 function setup(routes = linkedRoutes) {
-  const queryClient = new QueryClient({
-    defaultOptions: { queries: { retry: false } },
-  });
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      <TestMemoryRouter initialEntries={["/?env=aaa"]}>
-        <MockedDependencyProvider features={[environmentFeature]} routes={routes}>
-          <LatestCompileReportsPanel />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
+  renderWithProviders(<LatestCompileReportsPanel />, { features: [environmentFeature], routes });
 }
 
 function respondWith(data: typeof Mock.response.data) {
@@ -55,7 +42,7 @@ describe("LatestCompileReportsPanel", () => {
   it("shows the title and a link to the full compile reports page", async () => {
     respondWith([]);
 
-    render(setup());
+    setup();
 
     expect(await screen.findByText(words("dashboard.compileReports.title"))).toBeVisible();
 
@@ -67,7 +54,7 @@ describe("LatestCompileReportsPanel", () => {
   it("shows an empty message when there are no compile reports", async () => {
     respondWith([]);
 
-    render(setup());
+    setup();
 
     expect(await screen.findByText(words("dashboard.compileReports.empty"))).toBeVisible();
   });
@@ -75,7 +62,7 @@ describe("LatestCompileReportsPanel", () => {
   it("renders one row per compile report returned by the query", async () => {
     respondWith(Mock.response.data.slice(0, 3));
 
-    render(setup());
+    setup();
 
     const rows = await screen.findAllByText("message");
 
@@ -87,7 +74,7 @@ describe("LatestCompileReportsPanel", () => {
     // index 4 in the fixture: started, completed and success: true - a finished, successful compile.
     respondWith(Mock.response.data.slice(4, 5));
 
-    render(setup());
+    setup();
 
     // The icon renders on first paint with its pre-fetch fallback tone (warning), so waiting on
     // the row itself first proves the fixture was actually read, before asserting the tone that
@@ -105,7 +92,7 @@ describe("LatestCompileReportsPanel", () => {
     // index 0 in the fixture: started but not completed - still in progress, so not a success.
     respondWith(Mock.response.data.slice(0, 1));
 
-    render(setup());
+    setup();
 
     await screen.findAllByText("message");
 
@@ -118,7 +105,7 @@ describe("LatestCompileReportsPanel", () => {
   it("shows the compile reports without links when the app has no compile report pages", async () => {
     respondWith(Mock.response.data.slice(0, 3));
 
-    render(setup(getFeatureRoutes([environmentFeature])));
+    setup(getFeatureRoutes([environmentFeature]));
 
     expect(await screen.findAllByText("message")).toHaveLength(3);
     expect(screen.queryByRole("link")).not.toBeInTheDocument();

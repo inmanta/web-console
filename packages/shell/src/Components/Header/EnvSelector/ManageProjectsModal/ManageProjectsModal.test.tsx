@@ -1,21 +1,11 @@
 import React from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { HttpResponse, http } from "msw";
 import { Project } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { ManageProjectsModal } from "./ManageProjectsModal";
-
-const setup = () => {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-
-  return (
-    <QueryClientProvider client={client}>
-      <ManageProjectsModal />
-    </QueryClientProvider>
-  );
-};
 
 describe("ManageProjectsModal", () => {
   const server = setupTestServer();
@@ -31,7 +21,7 @@ describe("ManageProjectsModal", () => {
       })
     );
 
-    render(setup());
+    renderWithProviders(<ManageProjectsModal />);
 
     expect(screen.getByRole("progressbar")).toBeInTheDocument();
   });
@@ -43,7 +33,7 @@ describe("ManageProjectsModal", () => {
       )
     );
 
-    render(setup());
+    renderWithProviders(<ManageProjectsModal />);
 
     // PF6 inline Alert does not carry role="alert"; query by the rendered error title
     expect(await screen.findByText("Something went wrong")).toBeInTheDocument();
@@ -54,7 +44,7 @@ describe("ManageProjectsModal", () => {
       http.get("/api/v2/project", () => HttpResponse.json({ data: [Project.a, Project.empty] }))
     );
 
-    render(setup());
+    renderWithProviders(<ManageProjectsModal />);
 
     expect(await screen.findByText(Project.a.name)).toBeVisible();
     expect(screen.getByText(Project.empty.name)).toBeVisible();
@@ -63,7 +53,7 @@ describe("ManageProjectsModal", () => {
   test("GIVEN ManageProjectsModal WHEN project has environments THEN Delete button is disabled", async () => {
     server.use(http.get("/api/v2/project", () => HttpResponse.json({ data: [Project.a] })));
 
-    render(setup());
+    renderWithProviders(<ManageProjectsModal />);
 
     const deleteButton = await screen.findByTestId(`delete-project-${Project.a.id}`);
 
@@ -73,7 +63,7 @@ describe("ManageProjectsModal", () => {
   test("GIVEN ManageProjectsModal WHEN project has no environments THEN Delete button is enabled", async () => {
     server.use(http.get("/api/v2/project", () => HttpResponse.json({ data: [Project.empty] })));
 
-    render(setup());
+    renderWithProviders(<ManageProjectsModal />);
 
     const deleteButton = await screen.findByTestId(`delete-project-${Project.empty.id}`);
 
@@ -83,7 +73,7 @@ describe("ManageProjectsModal", () => {
   test("GIVEN ManageProjectsModal WHEN Delete is clicked THEN inline confirmation is shown", async () => {
     server.use(http.get("/api/v2/project", () => HttpResponse.json({ data: [Project.empty] })));
 
-    render(setup());
+    renderWithProviders(<ManageProjectsModal />);
 
     const deleteButton = await screen.findByTestId(`delete-project-${Project.empty.id}`);
 
@@ -97,7 +87,7 @@ describe("ManageProjectsModal", () => {
   test("GIVEN ManageProjectsModal WHEN Cancel is clicked after Delete THEN row returns to default state", async () => {
     server.use(http.get("/api/v2/project", () => HttpResponse.json({ data: [Project.empty] })));
 
-    render(setup());
+    renderWithProviders(<ManageProjectsModal />);
 
     const deleteButton = await screen.findByTestId(`delete-project-${Project.empty.id}`);
 
@@ -125,7 +115,7 @@ describe("ManageProjectsModal", () => {
       })
     );
 
-    render(setup());
+    renderWithProviders(<ManageProjectsModal />);
 
     const deleteButton = await screen.findByTestId(`delete-project-${Project.empty.id}`);
 

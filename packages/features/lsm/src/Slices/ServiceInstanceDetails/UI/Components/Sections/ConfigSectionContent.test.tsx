@@ -1,22 +1,12 @@
 import { useState, useEffect } from "react";
-import {
-  QueryClient,
-  QueryClientProvider,
-  UseInfiniteQueryResult,
-  UseQueryResult,
-} from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { UseInfiniteQueryResult, UseQueryResult } from "@tanstack/react-query";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { HttpResponse, http } from "msw";
 import { ServiceModel, VersionedServiceInstanceIdentifier, words } from "@inmanta/web-console-core";
 import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
-import {
-  Service,
-  ServiceInstance,
-  MockedDependencyProvider,
-  EnvironmentDetails,
-} from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { Service, ServiceInstance, EnvironmentDetails } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { InstanceDetailsContext } from "../../../Core/Context";
 import { ConfigSectionContent } from "./ConfigSectionContent";
@@ -77,40 +67,29 @@ vi.mock("@inmanta/web-console-core/Queries/Slices/ServiceInstance", () => ({
 }));
 
 function setup(halted: boolean = false) {
-  const client = new QueryClient();
-
   const instanceIdentifier: VersionedServiceInstanceIdentifier = {
     id: ServiceInstance.a.id,
     service_entity: Service.a.name,
     version: ServiceInstance.a.version,
   };
 
-  const component = (
-    <QueryClientProvider client={client}>
-      <TestMemoryRouter initialEntries={["/?env=aaa"]}>
-        <MockedDependencyProvider env={{ ...EnvironmentDetails.env, halted }}>
-          <InstanceDetailsContext.Provider
-            value={{
-              instance: ServiceInstance.a,
-              logsQuery: {} as unknown as UseInfiniteQueryResult<InstanceLog[], Error>,
-              serviceModelQuery: {
-                data: Service.a,
-                isLoading: false,
-                isError: false,
-                isSuccess: true,
-              } as UseQueryResult<ServiceModel, Error>,
-            }}
-          >
-            <ConfigSectionContent serviceInstanceIdentifier={instanceIdentifier} />
-          </InstanceDetailsContext.Provider>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  renderWithProviders(
+    <InstanceDetailsContext.Provider
+      value={{
+        instance: ServiceInstance.a,
+        logsQuery: {} as unknown as UseInfiniteQueryResult<InstanceLog[], Error>,
+        serviceModelQuery: {
+          data: Service.a,
+          isLoading: false,
+          isError: false,
+          isSuccess: true,
+        } as UseQueryResult<ServiceModel, Error>,
+      }}
+    >
+      <ConfigSectionContent serviceInstanceIdentifier={instanceIdentifier} />
+    </InstanceDetailsContext.Provider>,
+    { env: { ...EnvironmentDetails.env, halted } }
   );
-
-  return {
-    component,
-  };
 }
 
 describe("ConfigSectionContent", () => {
@@ -143,9 +122,7 @@ describe("ConfigSectionContent", () => {
   });
 
   test("ConfigTab can reset all settings", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const resetButton = await screen.findByRole("button", {
       name: words("config.reset"),
@@ -176,9 +153,7 @@ describe("ConfigSectionContent", () => {
       auto_update_designed: false,
       auto_update_inprogress: false,
     };
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const toggle = await screen.findByRole("switch", {
       name: "auto_designed-True",
@@ -197,9 +172,7 @@ describe("ConfigSectionContent", () => {
   });
 
   test("ConfigTab handles hooks with environment modifier correctly", async () => {
-    const { component } = setup(true);
-
-    render(component);
+    setup(true);
 
     const toggle = await screen.findByRole("switch", {
       name: "auto_designed-False",

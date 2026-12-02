@@ -1,16 +1,16 @@
 import React, { PropsWithChildren } from "react";
 import { loader } from "@monaco-editor/react";
 import { Page } from "@patternfly/react-core";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { FeatureModule, getFeatureRoutes } from "@inmanta/web-console-core";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
 import {
   EnvironmentDetails,
   MockedDependencyProvider,
-  ModalProvider,
   stubRoute,
 } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { ServiceInstanceDetails } from "../UI/Page";
 
 /** The display name of the instance the Instance Details setup opens. */
@@ -61,18 +61,10 @@ export const SetupWrapper: React.FC<PropsWithChildren<Props>> = ({
   expertMode,
   features = [lsmFeature],
 }) => {
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: {
-        retry: false,
-      },
-    },
-  });
-
   loader.init();
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <QueryClientProvider client={testClient}>
       <TestMemoryRouter
         initialEntries={[
           "/lsm/catalog/mobileCore/inventory/core1/1d96a1ab/details?env=c85c0a64-ed45-4cba-bdc5-703f65a225f7",
@@ -83,7 +75,7 @@ export const SetupWrapper: React.FC<PropsWithChildren<Props>> = ({
           features={features}
           routes={[...getFeatureRoutes(features), stubRoute("CompileDetails")]}
         >
-          <ModalProvider>{children}</ModalProvider>
+          {children}
         </MockedDependencyProvider>
       </TestMemoryRouter>
     </QueryClientProvider>

@@ -1,19 +1,18 @@
 import React from "react";
 import { useLocation } from "react-router";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { HttpResponse } from "msw";
 import { graphql } from "msw/graphql";
 import { words, getFeatureRoutes } from "@inmanta/web-console-core";
 import { SearchHelper } from "@inmanta/web-console-core/Routing/SearchHelper";
 import { environmentFeature } from "@inmanta/web-console-feature-environment";
-import { MockedDependencyProvider, stubRoute } from "@inmanta/web-console-test-utils";
+import { stubRoute } from "@inmanta/web-console-test-utils";
 import {
   createGetResourcesResponse,
   createMockResourceSummary,
 } from "@inmanta/web-console-test-utils/Data/Resource";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { ResourcesCard } from "./ResourcesCard";
 
@@ -52,17 +51,12 @@ function expectStatTile(
 }
 
 function setup(routes = [...getFeatureRoutes([environmentFeature]), stubRoute("Resources")]) {
-  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      <TestMemoryRouter initialEntries={["/?env=aaa"]}>
-        <MockedDependencyProvider features={[environmentFeature]} routes={routes}>
-          <LocationDisplay />
-          <ResourcesCard />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  renderWithProviders(
+    <>
+      <LocationDisplay />
+      <ResourcesCard />
+    </>,
+    { features: [environmentFeature], routes }
   );
 }
 
@@ -74,7 +68,7 @@ describe("ResourcesCard", () => {
   it("shows the title, per-status legend counts and the 4-tile summary", async () => {
     respondWith(createMockResourceSummary());
 
-    render(setup());
+    setup();
 
     expect(screen.getByText(words("dashboard.resourceManager.title"))).toBeVisible();
     expect(screen.getByText(words("dashboard.resourceManager.subtitle"))).toBeVisible();
@@ -98,7 +92,7 @@ describe("ResourcesCard", () => {
   it("shows a single empty placeholder segment per bar when totalCount is 0", async () => {
     respondWith(createMockResourceSummary({ totalCount: 0 }));
 
-    render(setup());
+    setup();
 
     expect(await screen.findAllByLabelText("LegendItem-empty")).toHaveLength(3);
     // the legend row (color dot + count per status) is suppressed too, not just the bar itself
@@ -108,7 +102,7 @@ describe("ResourcesCard", () => {
   it("navigates to the Resources page pre-filtered by status, keeping the default !orphaned filter, when a bar segment is clicked", async () => {
     respondWith(createMockResourceSummary());
 
-    render(setup());
+    setup();
 
     const failedSegment = await screen.findByLabelText("LegendItem-failed");
 
@@ -125,7 +119,7 @@ describe("ResourcesCard", () => {
   it("navigates with the clicked status for a different bar (Blocked) too", async () => {
     respondWith(createMockResourceSummary());
 
-    render(setup());
+    setup();
 
     const blockedSegment = await screen.findByLabelText("LegendItem-blocked");
 
@@ -140,7 +134,7 @@ describe("ResourcesCard", () => {
   it("colors the title icon warning when resources have failed handler runs", async () => {
     respondWith(createMockResourceSummary());
 
-    render(setup());
+    setup();
 
     // The icon renders on first paint with its pre-fetch fallback tone (success), so the
     // assertion has to wait for the query to resolve and the tone to update, rather than just
@@ -160,7 +154,7 @@ describe("ResourcesCard", () => {
       })
     );
 
-    render(setup());
+    setup();
 
     // The pre-fetch fallback tone is *also* success, so a bare wait on the tone would pass even
     // if the query never resolved. Gate on the resolved tile value first to prove the fixture was
@@ -176,7 +170,7 @@ describe("ResourcesCard", () => {
   it("doesn't navigate on a bar segment without the resources page", async () => {
     respondWith(createMockResourceSummary());
 
-    render(setup(getFeatureRoutes([environmentFeature])));
+    setup(getFeatureRoutes([environmentFeature]));
 
     await userEvent.click(await screen.findByLabelText("LegendItem-failed"));
 

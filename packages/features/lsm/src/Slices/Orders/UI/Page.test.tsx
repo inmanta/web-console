@@ -1,14 +1,14 @@
 import { act } from "react";
 import { Page } from "@patternfly/react-core";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { delay, http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { REFETCH_INTERVAL } from "@inmanta/web-console-core/Queries/Helpers";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
-import { baseSetup } from "@inmanta/web-console-test-utils/Utils/base-setup";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { emptyOrdersResponse, ordersResponse } from "../Test/mockData";
 import { OrdersPage } from ".";
@@ -44,9 +44,7 @@ describe("Order Page", () => {
         return HttpResponse.json(emptyOrdersResponse);
       })
     );
-    const { component } = baseSetup(OrderPage, [lsmFeature]);
-
-    render(component);
+    renderWithProviders(OrderPage, { features: [lsmFeature] });
 
     expect(screen.getByRole("region", { name: "OrdersView-Loading" })).toBeInTheDocument();
 
@@ -66,9 +64,7 @@ describe("Order Page", () => {
       })
     );
 
-    const { component } = baseSetup(OrderPage, [lsmFeature]);
-
-    render(component);
+    renderWithProviders(OrderPage, { features: [lsmFeature] });
 
     expect(await screen.findByRole("region", { name: "OrdersView-Error" })).toBeInTheDocument();
 
@@ -85,9 +81,7 @@ describe("Order Page", () => {
         return HttpResponse.json(ordersResponse);
       })
     );
-    const { component } = baseSetup(OrderPage, [lsmFeature]);
-
-    render(component);
+    renderWithProviders(OrderPage, { features: [lsmFeature] });
 
     expect(await screen.findByRole("generic", { name: "OrdersView-Success" })).toBeInTheDocument();
 
@@ -119,9 +113,7 @@ describe("Order Page", () => {
       })
     );
 
-    const { component } = baseSetup(OrderPage, [lsmFeature]);
-
-    render(component);
+    renderWithProviders(OrderPage, { features: [lsmFeature] });
 
     expect(await screen.findByRole("generic", { name: "OrdersView-Empty" })).toBeInTheDocument();
 
@@ -168,9 +160,7 @@ describe("Order Page", () => {
       })
     );
 
-    const { component } = baseSetup(OrderPage, [lsmFeature]);
-
-    render(component);
+    renderWithProviders(OrderPage, { features: [lsmFeature] });
 
     const rows = await screen.findAllByRole("row", {
       name: "ServiceOrderRow",

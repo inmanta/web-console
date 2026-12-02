@@ -1,11 +1,10 @@
 import React from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { Token } from "@inmanta/web-console-core/Domain";
-import { MockedDependencyProvider, ModalProvider } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
 import { TokenTable } from "./TokenTable";
@@ -24,20 +23,6 @@ const makeToken = (overrides: Partial<Token> = {}): Token => ({
   ...overrides,
 });
 
-function setup() {
-  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      <MockedDependencyProvider>
-        <ModalProvider>
-          <TokenTable />
-        </ModalProvider>
-      </MockedDependencyProvider>
-    </QueryClientProvider>
-  );
-}
-
 describe("TokenTable", () => {
   const server = setupTestServer();
 
@@ -48,7 +33,7 @@ describe("TokenTable", () => {
   test("GIVEN no registered tokens THEN the empty view is shown", async () => {
     server.use(http.get("/api/v2/environment_auth", () => HttpResponse.json({ data: [] })));
 
-    render(setup());
+    renderWithProviders(<TokenTable />);
 
     expect(await screen.findByLabelText("TokenTable-Empty")).toBeVisible();
   });
@@ -72,7 +57,7 @@ describe("TokenTable", () => {
       )
     );
 
-    render(setup());
+    renderWithProviders(<TokenTable />);
 
     const activeRow = await screen.findByLabelText("token-row-aaa");
     expect(within(activeRow).getByText("alice")).toBeVisible();
@@ -102,7 +87,7 @@ describe("TokenTable", () => {
       })
     );
 
-    render(setup());
+    renderWithProviders(<TokenTable />);
 
     await userEvent.click(await screen.findByRole("button", { name: "revoke-ccc" }));
     // Confirm in the modal.
@@ -126,7 +111,7 @@ describe("TokenTable", () => {
       })
     );
 
-    render(setup());
+    renderWithProviders(<TokenTable />);
 
     await userEvent.click(await screen.findByRole("button", { name: "revoke-ddd" }));
     await userEvent.click(await screen.findByRole("button", { name: words("cancel") }));
@@ -143,7 +128,7 @@ describe("TokenTable", () => {
       )
     );
 
-    render(setup());
+    renderWithProviders(<TokenTable />);
 
     expect(await screen.findByLabelText("TokenTable-Failed")).toBeVisible();
   });
