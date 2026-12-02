@@ -60,10 +60,7 @@ describe("useGetInventoryList", () => {
   const server = setupTestServer();
 
   beforeAll(() => server.listen());
-  afterEach(() => {
-    server.resetHandlers();
-    testClient.clear();
-  });
+  afterEach(() => server.resetHandlers());
   afterAll(() => server.close());
 
   test("GIVEN a service with more instances than fit in a page THEN it fetches every page", async () => {

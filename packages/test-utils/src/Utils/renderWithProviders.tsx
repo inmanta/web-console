@@ -17,8 +17,7 @@ export interface RenderWithProvidersOptions extends MockedDependencyProviderProp
 
 /**
  * Renders a component inside the providers of the app: the shared `testClient`, a
- * `TestMemoryRouter` and the `MockedDependencyProvider`. The providers are the render's wrapper,
- * so `rerender` keeps them.
+ * `TestMemoryRouter` and the `MockedDependencyProvider`.
  *
  * @example
  * renderWithProviders(<Page />, { features: [lsmFeature], initialEntries: ["/?env=aaa&state=up"] });

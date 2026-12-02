@@ -18,7 +18,6 @@ import {
   Environment,
   MockedDependencyProvider,
   Project,
-  ModalProvider,
 } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
@@ -479,12 +478,10 @@ describe("EnvironmentSelector", () => {
           <QueryClientProvider client={testClient}>
             <AuthProvider config={undefined}>
               <AuthTestWrapper>
-                <ModalProvider>
-                  <EnvSelectorWrapper
-                    onSelectEnvironment={() => {}}
-                    selectedEnvironment={Environment.previewFilterable[0]}
-                  />
-                </ModalProvider>
+                <EnvSelectorWrapper
+                  onSelectEnvironment={() => {}}
+                  selectedEnvironment={Environment.previewFilterable[0]}
+                />
               </AuthTestWrapper>
             </AuthProvider>
           </QueryClientProvider>

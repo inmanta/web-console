@@ -74,7 +74,6 @@ describe("EnvironmentHealthRow", () => {
   // the requests, so none of them is running when the server closes.
   afterEach(async () => {
     await waitFor(() => expect(testClient.isFetching()).toBe(0));
-    testClient.clear();
   });
   afterAll(() => server.close());
 

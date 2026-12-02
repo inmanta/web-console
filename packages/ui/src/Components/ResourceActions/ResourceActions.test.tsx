@@ -20,7 +20,6 @@ import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRo
 import {
   EnvironmentDetails,
   MockedDependencyProvider,
-  ModalProvider,
   stubRoute,
 } from "@inmanta/web-console-test-utils";
 import * as DesiredStatesMock from "@inmanta/web-console-test-utils/Data/DesiredStateVersions";
@@ -145,12 +144,10 @@ function setup(
           routes={registeredRoutes}
           modelVersionSource={modelVersionSource}
         >
-          <ModalProvider>
-            <Page>
-              <LocationDisplay />
-              <ResourceActions {...props} />
-            </Page>
-          </ModalProvider>
+          <Page>
+            <LocationDisplay />
+            <ResourceActions {...props} />
+          </Page>
         </MockedDependencyProvider>
       </TestMemoryRouter>
     </QueryClientProvider>
@@ -162,7 +159,6 @@ describe("ResourceActions", () => {
 
   beforeAll(() => server.listen());
   beforeEach(() => server.resetHandlers());
-  afterEach(() => testClient.clear());
   afterAll(() => server.close());
 
   test("WHEN Deploy is clicked THEN it triggers an incremental deploy against the filter", async () => {

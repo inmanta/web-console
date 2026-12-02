@@ -7,7 +7,6 @@ import { delay, http, HttpResponse } from "msw";
 import { getFeatureRoutes, words } from "@inmanta/web-console-core";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
 import { stubRoute } from "@inmanta/web-console-test-utils";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import {
@@ -44,12 +43,6 @@ describe("Order Details", () => {
   });
   beforeEach(() => {
     server.resetHandlers();
-  });
-  afterEach(() => {
-    // All tests in this file share the same query id ("1234"), so the query cache must be
-    // cleared between tests, otherwise a fresh render can briefly serve a previous test's
-    // cached order data instead of the new mocked response.
-    testClient.clear();
   });
   afterAll(() => {
     server.close();

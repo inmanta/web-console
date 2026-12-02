@@ -7,7 +7,6 @@ import { delay, http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { REFETCH_INTERVAL } from "@inmanta/web-console-core/Queries/Helpers";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { emptyOrdersResponse, ordersResponse } from "../Test/mockData";
@@ -28,10 +27,7 @@ describe("Order Page", () => {
   beforeEach(() => {
     server.resetHandlers();
   });
-  afterEach(() => {
-    vi.useRealTimers();
-    testClient.clear();
-  });
+  afterEach(() => vi.useRealTimers());
   afterAll(() => {
     server.close();
   });

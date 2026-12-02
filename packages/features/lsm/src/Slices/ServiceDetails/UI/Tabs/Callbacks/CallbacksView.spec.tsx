@@ -5,12 +5,7 @@ import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { getShortUuidFromRaw } from "@inmanta/web-console-core";
 import { CallbacksView } from "@inmanta/web-console-feature-lsm/Slices/ServiceDetails/UI/Tabs/Callbacks";
-import {
-  Service,
-  Callback,
-  MockedDependencyProvider,
-  ModalProvider,
-} from "@inmanta/web-console-test-utils";
+import { Service, Callback, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
@@ -22,9 +17,7 @@ function setup() {
     <QueryClientProvider client={testClient}>
       <TestMemoryRouter>
         <MockedDependencyProvider>
-          <ModalProvider>
-            <CallbacksView service_entity={Service.a.name} />
-          </ModalProvider>
+          <CallbacksView service_entity={Service.a.name} />
         </MockedDependencyProvider>
       </TestMemoryRouter>
     </QueryClientProvider>
