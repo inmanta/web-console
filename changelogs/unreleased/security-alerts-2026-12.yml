@@ -1,0 +1,6 @@
+change-type: patch
+description: Patch security vulnerabilities in transitive dependencies (tar 8.0.5, ws 8.23.1 and 7.5.14, minimatch 11.0.10)
+destination-branches:
+- master
+- iso9
+sections: {}
