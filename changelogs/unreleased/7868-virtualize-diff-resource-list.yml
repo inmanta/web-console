@@ -1,0 +1,5 @@
+description: The resource list of the Compliance Check and Desired State Compare pages draws only the rows in view.
+issue-nr: 7868
+change-type: patch
+destination-branches: [master, iso9]
+sections: {}

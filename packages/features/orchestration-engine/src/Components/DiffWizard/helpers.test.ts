@@ -3,10 +3,13 @@ import {
   getAttributeValueOrId,
   getDiffFilterWithDefaults,
   getDiffStatusCounts,
+  getDrawnResourceListTbodies,
+  getDrawnRowIndexes,
   getHiddenByStatusCount,
   getFilteredDiffResources,
   getResourceListGroups,
   getResourceListItems,
+  getResourceListTableRows,
 } from "./helpers";
 import { Item } from "./types";
 
@@ -48,6 +51,89 @@ describe("getResourceListItems", () => {
         { status: "added", startIndex: 1, items: [addedA, addedB] },
       ])
     ).toEqual([modifiedC, addedA, addedB]);
+  });
+});
+
+describe("getResourceListTableRows", () => {
+  it("returns each group's header row, then a row per resource with its index in the list", () => {
+    expect(
+      getResourceListTableRows([
+        { status: "modified", startIndex: 0, items: [modifiedC] },
+        { status: "added", startIndex: 1, items: [addedA, addedB] },
+      ])
+    ).toEqual([
+      { kind: "statusGroupHeader", status: "modified", resourceCount: 1 },
+      { kind: "resource", item: modifiedC, itemIndex: 0 },
+      { kind: "statusGroupHeader", status: "added", resourceCount: 2 },
+      { kind: "resource", item: addedA, itemIndex: 1 },
+      { kind: "resource", item: addedB, itemIndex: 2 },
+    ]);
+  });
+});
+
+describe("getDrawnRowIndexes", () => {
+  const range = { startIndex: 10, endIndex: 12, overscan: 1, count: 100 };
+
+  it("returns the rows in view and the overscan when the selected row is among them", () => {
+    expect(getDrawnRowIndexes(range, 11)).toEqual([9, 10, 11, 12, 13]);
+  });
+
+  it("adds the selected row in order when it is out of view", () => {
+    expect(getDrawnRowIndexes(range, 2)).toEqual([2, 9, 10, 11, 12, 13]);
+  });
+});
+
+describe("getDrawnResourceListTbodies", () => {
+  const ROW_HEIGHT = 10;
+  const rows = getResourceListTableRows([
+    { status: "modified", startIndex: 0, items: [modifiedC] },
+    { status: "added", startIndex: 1, items: [addedA, addedB] },
+  ]);
+  const totalHeight = rows.length * ROW_HEIGHT;
+  const getDrawnRow = (index: number) => ({
+    index,
+    start: index * ROW_HEIGHT,
+    end: (index + 1) * ROW_HEIGHT,
+  });
+
+  it("splits the drawn rows into one table body per status group", () => {
+    expect(
+      getDrawnResourceListTbodies(rows, [0, 1, 2, 3, 4].map(getDrawnRow), totalHeight)
+    ).toEqual([
+      {
+        status: "modified",
+        rows: [
+          { kind: "drawn", rowIndex: 0 },
+          { kind: "drawn", rowIndex: 1 },
+        ],
+      },
+      {
+        status: "added",
+        rows: [
+          { kind: "drawn", rowIndex: 2 },
+          { kind: "drawn", rowIndex: 3 },
+          { kind: "drawn", rowIndex: 4 },
+        ],
+      },
+    ]);
+  });
+
+  it("puts a spacer in place of the rows that aren't drawn, between and after the drawn rows", () => {
+    expect(getDrawnResourceListTbodies(rows, [0, 3].map(getDrawnRow), totalHeight)).toEqual([
+      { status: "modified", rows: [{ kind: "drawn", rowIndex: 0 }] },
+      {
+        status: "added",
+        rows: [
+          { kind: "spacer", height: 2 * ROW_HEIGHT, key: "spacer-before-3" },
+          { kind: "drawn", rowIndex: 3 },
+          { kind: "spacer", height: ROW_HEIGHT, key: "spacer-end" },
+        ],
+      },
+    ]);
+  });
+
+  it("returns no table bodies without drawn rows", () => {
+    expect(getDrawnResourceListTbodies(rows, [], totalHeight)).toEqual([]);
   });
 });
 

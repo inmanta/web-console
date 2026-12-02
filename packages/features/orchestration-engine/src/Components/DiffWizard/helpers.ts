@@ -1,3 +1,4 @@
+import { defaultRangeExtractor, Range, VirtualItem } from "@tanstack/react-virtual";
 import { Diff, Resource } from "@inmanta/web-console-core";
 import {
   DIFF_FILTER_ID_KEYS,
@@ -6,6 +7,8 @@ import {
   RESOURCE_LIST_STATUS_ORDER,
   ResourceIdParts,
   ResourceListGroup,
+  ResourceListTableRow,
+  ResourceListTbody,
 } from "./types";
 
 /**
@@ -56,6 +59,78 @@ export const getResourceListGroups = (items: Item[]): ResourceListGroup[] => {
  */
 export const getResourceListItems = (groups: ResourceListGroup[]): Item[] =>
   groups.flatMap((group) => group.items);
+
+/**
+ * Gets the rows of the resource list table in the order they show: for each status group, its
+ * header row, then a row per resource.
+ */
+export const getResourceListTableRows = (groups: ResourceListGroup[]): ResourceListTableRow[] =>
+  groups.flatMap((group): ResourceListTableRow[] => [
+    { kind: "statusGroupHeader", status: group.status, resourceCount: group.items.length },
+    ...group.items.map((item, indexInGroup): ResourceListTableRow => ({
+      kind: "resource",
+      item,
+      itemIndex: group.startIndex + indexInGroup,
+    })),
+  ]);
+
+/**
+ * Gets the indexes of the resource list rows to draw: the rows in view and a few around them, plus
+ * the selected row, so it keeps focus when it scrolls out of view.
+ */
+export const getDrawnRowIndexes = (range: Range, selectedRowIndex: number): number[] => {
+  const indexes = defaultRangeExtractor(range);
+
+  if (indexes.includes(selectedRowIndex)) {
+    return indexes;
+  }
+
+  return [...indexes, selectedRowIndex].sort((a, b) => a - b);
+};
+
+/**
+ * Gets the table bodies of the drawn rows of the resource list, one per status group. Before each
+ * drawn row that doesn't follow the previous one, and after the last, a spacer takes the height of
+ * the rows that aren't drawn, so the table keeps the height of all its rows.
+ */
+export const getDrawnResourceListTbodies = (
+  rows: ResourceListTableRow[],
+  drawnRows: Pick<VirtualItem, "index" | "start" | "end">[],
+  totalHeight: number
+): ResourceListTbody[] => {
+  const tbodies: ResourceListTbody[] = [];
+  let previousEnd = 0;
+
+  drawnRows.forEach(({ index, start, end }) => {
+    const row = rows[index];
+    const status = row.kind === "statusGroupHeader" ? row.status : row.item.status;
+    let tbody = tbodies.at(-1);
+
+    if (!tbody || tbody.status !== status) {
+      tbody = { status, rows: [] };
+      tbodies.push(tbody);
+    }
+
+    if (start > previousEnd) {
+      tbody.rows.push({
+        kind: "spacer",
+        height: start - previousEnd,
+        key: `spacer-before-${index}`,
+      });
+    }
+
+    tbody.rows.push({ kind: "drawn", rowIndex: index });
+    previousEnd = end;
+  });
+
+  const lastTbody = tbodies.at(-1);
+
+  if (lastTbody && totalHeight > previousEnd) {
+    lastTbody.rows.push({ kind: "spacer", height: totalHeight - previousEnd, key: "spacer-end" });
+  }
+
+  return tbodies;
+};
 
 /**
  * Gets the diff filter with the default statuses filled in, as long as the statuses were never

@@ -13,6 +13,7 @@ import {
   getResourceListRows,
   selectResource,
 } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/Test/resourceListQueries";
+import { mockResourceListViewport } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/Test/resourceListViewport";
 import * as Mock from "@inmanta/web-console-feature-orchestration-engine/Slices/ComplianceCheck/Test/mockData";
 import {
   EnvironmentDetails,
@@ -136,6 +137,9 @@ describe("ComplianceCheck page", () => {
   );
 
   beforeAll(() => server.listen());
+  beforeEach(() => {
+    mockResourceListViewport();
+  });
   afterEach(() => {
     server.resetHandlers();
     testClient.clear();

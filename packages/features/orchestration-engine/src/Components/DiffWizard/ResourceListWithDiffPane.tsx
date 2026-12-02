@@ -94,7 +94,7 @@ export const ResourceListWithDiffPane: React.FC<Props> = ({
             </DrawerPanelContent>
           }
         >
-          <DrawerContentBody>
+          <ResourceListDrawerContentBody>
             {groups && listedItems ? (
               <ResourceList
                 groups={groups}
@@ -105,7 +105,7 @@ export const ResourceListWithDiffPane: React.FC<Props> = ({
             ) : (
               <ResourceListSkeleton />
             )}
-          </DrawerContentBody>
+          </ResourceListDrawerContentBody>
         </DrawerContent>
       </Drawer>
     </OutlinedPanel>
@@ -127,4 +127,12 @@ const OutlinedPanel = styled(Panel)`
   &::before {
     z-index: var(--pf-t--global--z-index--md);
   }
+`;
+
+/**
+ * `min-height: 0` overrides the flex item's `min-height: auto`, so the body shrinks to the drawer
+ * instead of growing with the resource list.
+ */
+const ResourceListDrawerContentBody = styled(DrawerContentBody)`
+  min-height: 0;
 `;

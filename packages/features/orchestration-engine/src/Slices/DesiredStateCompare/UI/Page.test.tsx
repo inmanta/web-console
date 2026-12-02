@@ -15,6 +15,7 @@ import {
   getResourceListRows,
   selectResource,
 } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/Test/resourceListQueries";
+import { mockResourceListViewport } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/Test/resourceListViewport";
 import { getAttributeValueOrId } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/helpers";
 import {
   MockedDependencyProvider,
@@ -181,6 +182,10 @@ describe("DesiredStateCompare", () => {
 
   beforeAll(() => {
     server.listen();
+  });
+
+  beforeEach(() => {
+    mockResourceListViewport();
   });
 
   afterEach(() => {
