@@ -11,10 +11,7 @@ interface Props {
 }
 
 /**
- * The ParametersTableControls component for the Parameters page.
- *
- * Renders the toolbar with the pagination widget and the filter toggle button
- * that opens the side-panel filter drawer.
+ * The toolbar above the parameters table: the pagination and the toggle of the filter drawer.
  *
  * @Props {Props} - Component props.
  *  @prop {React.ReactNode} paginationWidget - The pagination widget.

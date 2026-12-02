@@ -13,6 +13,18 @@ interface Props {
   setSort: (sort: MultiSort<Resource.SortKey>) => void;
 }
 
+/**
+ * The resources table. The status column sorts through its own menu; the other sortable columns sort on click.
+ * Memoized, so a page re-render with the same rows and sort doesn't re-render the rows.
+ *
+ * @props {Props} props - The props of the component.
+ *  @prop {ResourcesTablePresenter} tablePresenter - The presenter that provides the columns.
+ *  @prop {ResourceRow[]} rows - The resources.
+ *  @prop {MultiSort<Resource.SortKey>} sort - The current sort.
+ *  @prop {(sort: MultiSort<Resource.SortKey>) => void} setSort - Changes the sort.
+ *
+ * @returns {React.FC<Props>} The resources table.
+ */
 export const ResourcesTable: React.FC<Props> = memo(
   ({ tablePresenter, rows, sort, setSort, ...props }) => {
     const sortableColumns = tablePresenter.getSortableColumnNames();

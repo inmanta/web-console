@@ -13,9 +13,7 @@ interface Props {
 }
 
 /**
- * The ResourcesTableControls component.
- *
- * This component is responsible of displaying the table controls.
+ * The toolbar above the resources table: the status summary, the pagination and the toggle of the filter drawer.
  *
  * @Props {Props} - The props of the component
  *  @prop {React.ReactNode} summaryWidget - The summary widget

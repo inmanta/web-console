@@ -17,9 +17,10 @@ import { FilterDrawer, countActiveFilters } from "@inmanta/web-console-ui/Compon
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer";
 import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
-import { DesiredStatesTableControls, ConnectedFilterWidget } from "./Components";
 import { DesiredStatesTable } from "./DesiredStatesTable";
+import { DesiredStatesTableControls } from "./DesiredStatesTableControls";
 import { createDesiredStatesTablePresenter } from "./DesiredStatesTablePresenter";
+import { ConnectedFilterWidget } from "./FilterWidget";
 import { GetDesiredStatesContext } from "./GetDesiredStatesContext";
 import { CompareSelection, applyFilterDefaults } from "./Utils";
 

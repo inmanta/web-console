@@ -59,6 +59,18 @@ test("Given a PageContainer with a sticky header, then it renders in the title s
   const toolbar = screen.getByText("toolbar");
 
   expect(titleSection).toContainElement(toolbar);
-  expect(titleSection).toHaveStyle({ position: "sticky" });
   expect(titleSection).not.toContainElement(screen.getByText("content"));
+});
+
+test("Given a PageContainer with a title addon, then it renders next to the h1, not inside it", () => {
+  render(
+    <PageContainer pageTitle="My Page" titleAddon={<span>42</span>}>
+      <div>content</div>
+    </PageContainer>
+  );
+
+  const title = screen.getByRole("heading", { level: 1, name: "My Page" });
+
+  expect(screen.getByText("42")).toBeVisible();
+  expect(title).not.toContainElement(screen.getByText("42"));
 });

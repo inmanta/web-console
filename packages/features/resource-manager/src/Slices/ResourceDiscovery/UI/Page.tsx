@@ -11,10 +11,10 @@ import { FilterDrawer, countActiveFilters } from "@inmanta/web-console-ui/Compon
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer";
 import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
-import { DiscoveredResourcesFilterWidget } from "./Components";
 import { DiscoveredResourcesTable } from "./DiscoveredResourcesTable";
 import { DiscoveredResourcesTableControls } from "./DiscoveredResourcesTableControls";
 import { createDiscoveredResourcesTablePresenter } from "./DiscoveredResourcesTablePresenter";
+import { DiscoveredResourcesFilterWidget } from "./FilterWidget";
 
 /**
  * The Page component.

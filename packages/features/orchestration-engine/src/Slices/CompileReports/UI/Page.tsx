@@ -26,7 +26,7 @@ export const Page: React.FC = () => {
     usePaginatedTable<Filter>({
       route: "CompileReports",
       defaultSort: { name: "requested", order: "desc" },
-      filterKeys: { requested: "DateRange", success: "Boolean" },
+      filterKeys: { requested: "DateRange" },
     });
 
   const [isDrawerExpanded, setIsDrawerExpanded] = useState(false);

@@ -16,8 +16,9 @@ import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer"
 import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
 import { ResourceActions } from "@inmanta/web-console-ui/Components/ResourceActions";
 import { Spinner } from "@inmanta/web-console-ui/Components/Spinner";
-import { ResourcesTableControls, ConnectedFilterWidget } from "./Components";
+import { ConnectedFilterWidget } from "./FilterWidget";
 import { ResourcesTable } from "./ResourcesTable";
+import { ResourcesTableControls } from "./ResourcesTableControls";
 import { createResourcesTablePresenter } from "./ResourcesTablePresenter";
 
 /**
@@ -108,34 +109,32 @@ export const Page: React.FC = () => {
 
   return (
     <PageContainer
-      pageTitle={
-        <Flex alignItems={{ default: "alignItemsCenter" }} gap={{ default: "gapSm" }}>
-          {words("resources")}
-          <Tooltip
-            content={words("resources.deploying.popover")(deployingCount)}
-            aria-label={words("resources.deploying.popover")(deployingCount)}
-            isVisible={deployingCount > 0 ? undefined : false}
+      pageTitle={words("resources")}
+      titleAddon={
+        <Tooltip
+          content={words("resources.deploying.popover")(deployingCount)}
+          aria-label={words("resources.deploying.popover")(deployingCount)}
+          isVisible={deployingCount > 0 ? undefined : false}
+        >
+          <Label
+            icon={<CubesIcon />}
+            variant="outline"
+            color="blue"
+            data-testid="deploying-label"
+            onClick={deployingCount > 0 ? onDeployingClick : undefined}
           >
-            <Label
-              icon={<CubesIcon />}
-              variant="outline"
-              color="blue"
-              data-testid="deploying-label"
-              onClick={deployingCount > 0 ? onDeployingClick : undefined}
-            >
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "2px" }}>
-                {deployingCount > 0 && (
-                  <>
-                    {deployingCount}
-                    <Spinner aria-label={words("resources.deploying.spinner")} />
-                    <span>/</span>
-                  </>
-                )}
-                {resourceSummary.totalCount}
-              </span>
-            </Label>
-          </Tooltip>
-        </Flex>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "2px" }}>
+              {deployingCount > 0 && (
+                <>
+                  {deployingCount}
+                  <Spinner aria-label={words("resources.deploying.spinner")} />
+                  <span>/</span>
+                </>
+              )}
+              {resourceSummary.totalCount}
+            </span>
+          </Label>
+        </Tooltip>
       }
       actions={
         <ResourceActions

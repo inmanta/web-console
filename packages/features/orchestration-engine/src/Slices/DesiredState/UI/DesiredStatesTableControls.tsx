@@ -3,7 +3,7 @@ import { Toolbar, ToolbarContent, ToolbarGroup, ToolbarItem } from "@patternfly/
 import { words } from "@inmanta/web-console-core";
 import { CompileWidget } from "@inmanta/web-console-feature-orchestration-engine/Components/CompileWidget";
 import { FilterToggleButton } from "@inmanta/web-console-ui/Components/FilterDrawer";
-import { CompareSelectionWidget } from "./CompareSelectionWidget";
+import { CompareSelectionWidget } from "./Components/CompareSelectionWidget";
 
 interface Props {
   paginationWidget: React.ReactNode;

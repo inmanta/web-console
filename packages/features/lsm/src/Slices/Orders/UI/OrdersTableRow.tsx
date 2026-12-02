@@ -14,10 +14,7 @@ interface Props {
 }
 
 /**
- * OrdersTableRow Component
- *
- * Displays the high-level information of the order.
- * A link forwards to the OrderDetailsPage
+ * A row of the orders table: the high-level information of the order and a link to its details page.
  *
  * @param row ServiceOrder
  * @returns ReactNode

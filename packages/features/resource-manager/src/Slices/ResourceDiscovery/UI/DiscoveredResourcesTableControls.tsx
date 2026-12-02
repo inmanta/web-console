@@ -19,9 +19,7 @@ interface Props {
 }
 
 /**
- * The DiscoveredResourcesTableControls component.
- *
- * This component is responsible of displaying the table controls.
+ * The toolbar above the discovered resources table: the pagination and the toggle of the filter drawer.
  *
  * @Props {Props} - The props of the component
  *  @prop {React.ReactNode} paginationWidget - The pagination widget

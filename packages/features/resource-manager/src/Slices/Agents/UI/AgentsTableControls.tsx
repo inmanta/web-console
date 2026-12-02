@@ -11,8 +11,6 @@ interface Props {
 }
 
 /**
- * The AgentsTableControls component.
- *
  * Renders the Agents table toolbar: the pagination widget and a toggle button
  * that opens the filter side panel, showing the number of active filters.
  *
