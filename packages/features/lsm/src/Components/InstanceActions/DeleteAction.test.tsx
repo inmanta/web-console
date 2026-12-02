@@ -10,28 +10,35 @@ import {
   ModalProvider,
 } from "@inmanta/web-console-test-utils";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
-import { DestroyAction } from "./DestroyAction";
+import { DeleteAction } from "./DeleteAction";
 
 const mockedMutate = vi.hoisted(() => vi.fn());
 
 vi.mock("@inmanta/web-console-core/Queries/Slices/ServiceInstance", () => ({
-  useDestroyInstance: () => ({ mutate: mockedMutate }),
+  useDeleteInstance: () => ({ mutate: mockedMutate }),
 }));
+
+const displayIdentity = ServiceInstance.a.service_identity_attribute_value ?? ServiceInstance.a.id;
 
 function setup(halted: boolean = false) {
   return {
-    component: () => (
+    component: ({
+      isDisabled = false,
+      webConfirm,
+      onModalOpen,
+    }: { isDisabled?: boolean; webConfirm?: string; onModalOpen?: () => void } = {}) => (
       <QueryClientProvider client={testClient}>
         <MockedDependencyProvider env={{ ...EnvironmentDetails.env, halted }}>
           <ModalProvider>
-            <DestroyAction
+            <DeleteAction
               id={ServiceInstance.a.id}
-              instance_identity={
-                ServiceInstance.a.service_identity_attribute_value ?? ServiceInstance.a.id
-              }
-              version={ServiceInstance.a.version}
               service_entity={ServiceInstance.a.service_entity}
+              version={ServiceInstance.a.version}
+              displayIdentity={displayIdentity}
               serviceTitle={Service.EntityAnnotations.valid.web_title}
+              isDisabled={isDisabled}
+              webConfirm={webConfirm}
+              onModalOpen={onModalOpen}
             />
           </ModalProvider>
         </MockedDependencyProvider>
@@ -40,12 +47,17 @@ function setup(halted: boolean = false) {
   };
 }
 
-describe("DestroyModal ", () => {
+describe("DeleteAction", () => {
+  afterEach(() => {
+    vi.clearAllMocks();
+  });
+
   it("Shows form when clicking on modal button", async () => {
     const { component } = setup();
+    const onModalOpen = vi.fn();
 
-    render(component());
-    const modalButton = await screen.findByText(words("inventory.destroyInstance.button"));
+    render(component({ onModalOpen }));
+    const modalButton = await screen.findByText(words("delete"));
 
     await userEvent.click(modalButton);
 
@@ -53,19 +65,40 @@ describe("DestroyModal ", () => {
     expect(await screen.findByText(words("no"))).toBeVisible();
     expect(
       screen.getByText(
-        words("inventory.destroyInstance.header")(
-          ServiceInstance.a.service_identity_attribute_value ?? ServiceInstance.a.id,
+        words("inventory.deleteInstance.header")(
+          displayIdentity,
+          Service.EntityAnnotations.valid.web_title
+        ),
+        { exact: false }
+      )
+    ).toBeVisible();
+    expect(onModalOpen).toHaveBeenCalledTimes(1);
+  });
+
+  it("Shows the web_confirm annotation instead of the default prompt", async () => {
+    const { component } = setup();
+
+    render(component({ webConfirm: "Really delete?" }));
+
+    await userEvent.click(await screen.findByText(words("delete")));
+
+    expect(await screen.findByText("Really delete?")).toBeVisible();
+    expect(
+      screen.queryByText(
+        words("inventory.deleteInstance.header")(
+          displayIdentity,
           Service.EntityAnnotations.valid.web_title
         )
       )
-    ).toBeVisible();
+    ).not.toBeInTheDocument();
   });
 
   it("Closes modal when cancelled", async () => {
     const { component } = setup();
 
     render(component());
-    const modalButton = await screen.findByText(words("inventory.destroyInstance.button"));
+
+    const modalButton = await screen.findByText(words("delete"));
 
     await userEvent.click(modalButton);
 
@@ -74,13 +107,15 @@ describe("DestroyModal ", () => {
     await userEvent.click(noButton);
 
     await waitFor(() => expect(screen.queryByText(words("yes"))).not.toBeInTheDocument());
+    expect(mockedMutate).not.toHaveBeenCalled();
   });
 
   it("Sends request when submitted", async () => {
     const { component } = setup();
 
     render(component());
-    const modalButton = await screen.findByText(words("inventory.destroyInstance.button"));
+
+    const modalButton = await screen.findByText(words("delete"));
 
     await userEvent.click(modalButton);
 
@@ -88,15 +123,22 @@ describe("DestroyModal ", () => {
 
     await userEvent.click(yesButton);
 
-    await waitFor(() => expect(screen.queryByText(words("yes"))).not.toBeInTheDocument());
     expect(mockedMutate).toHaveBeenCalled();
   });
 
-  it("Doesn't take environment halted status in account", async () => {
-    const { component } = setup(true);
-    const { rerender } = render(component());
+  it("Is disabled when the instance can't be deleted", async () => {
+    const { component } = setup();
 
-    rerender(component());
-    expect(await screen.findByText(words("inventory.destroyInstance.button"))).toBeEnabled();
+    render(component({ isDisabled: true }));
+
+    expect(await screen.findByRole("menuitem", { name: words("delete") })).toBeDisabled();
+  });
+
+  it("Takes environment halted status in account", async () => {
+    const { component } = setup(true);
+
+    render(component());
+
+    expect(await screen.findByRole("menuitem", { name: words("delete") })).toBeDisabled();
   });
 });

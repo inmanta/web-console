@@ -1,25 +1,25 @@
 import React, { useContext } from "react";
 import { DropdownGroup, DropdownItem, Menu, MenuContent, MenuList } from "@patternfly/react-core";
 import styled, { css } from "styled-components";
-import { ParsedNumber, words } from "@inmanta/web-console-core";
+import { VersionedServiceInstanceIdentifier, words } from "@inmanta/web-console-core";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
 import { StateTarget } from "@inmanta/web-console-feature-lsm/Common/StateUtils";
 import { DynamicFAIcon } from "@inmanta/web-console-ui/Components/FaIcon";
 import { iconColorFor } from "@inmanta/web-console-ui/Utils";
 import { StateTransferModalContent } from "./StateTransferModalContent";
 
-interface Props {
+interface Props extends VersionedServiceInstanceIdentifier {
   targets: StateTarget[];
 
   /** Targets whose transfer carries `web_advanced_state`. Listed in a flyout menu next to an
    * "Advanced" item instead of in the primary "Set state" group. */
   advancedTargets?: StateTarget[];
-  instance_display_identity: string;
-  instance_id: string;
-  service_entity: string;
-  version: ParsedNumber;
-  collapseToggle: () => void;
-  setInterfaceBlocked: React.Dispatch<React.SetStateAction<boolean>>;
+
+  /** The identity shown to the user: the service identity attribute value, or the id when the service has none. */
+  displayIdentity: string;
+
+  /** Called when the confirmation modal opens, e.g. to collapse the dropdown the action is in. */
+  onModalOpen?: () => void;
 }
 
 /**
@@ -28,30 +28,26 @@ interface Props {
  * @props {Props} props - The props of the components
  *  @prop {StateTarget[]} targets - a list of available target states, paired with the transfer that produces each one
  *  @prop {StateTarget[]} [advancedTargets] - targets listed in the "Advanced" flyout menu
- *  @prop {string} instance_display_identity - the display value of the instance Id
- *  @prop {string} instance_id - the hashed id of the instance
+ *  @prop {string} id - the id of the instance
  *  @prop {string} service_entity - the service entity type of the instance
  *  @prop {ParsedNumber} version - the current version of the instance
- *  @prop {function} collapseToggle - collapses the dropdown toggle when the modal opens
- *  @prop {React.Dispatch<React.SetStateAction<boolean>>} setInterfaceBlocked - setState variable to block the interface when the modal is opened.
- *  This is meant to avoid clickEvents triggering the onOpenChange from the dropdown to shut down the modal.
+ *  @prop {string} displayIdentity - the identity shown to the user
+ *  @prop {function} [onModalOpen] - called when the confirmation modal opens
  * @returns {React.FC<Props>} A React Component displaying the State transfer Dropdown Item
  */
 export const StateAction: React.FC<Props> = ({
+  id,
   service_entity,
-  instance_display_identity,
-  instance_id,
+  version,
+  displayIdentity,
   targets = [],
   advancedTargets = [],
-  version,
-  collapseToggle,
-  setInterfaceBlocked,
+  onModalOpen,
 }) => {
   const { triggerModal } = useContext(ModalContext);
 
   /**
-   * When a state is selected, block the interface, open the modal,
-   * and set the selected state
+   * Opens the modal that confirms the transfer to the selected state.
    *
    * @param {StateTarget} stateTarget - the selected target state and its transfer
    */
@@ -60,24 +56,17 @@ export const StateAction: React.FC<Props> = ({
       title: words("instanceDetails.stateTransfer.confirmTitle"),
       content: (
         <StateTransferModalContent
-          instance_id={instance_id}
+          id={id}
           service_entity={service_entity}
+          version={version}
+          displayIdentity={displayIdentity}
           targetState={stateTarget.target}
           webConfirm={stateTarget.transfer.annotations?.web_confirm}
-          instance_display_identity={instance_display_identity}
-          version={version}
-          setInterfaceBlocked={setInterfaceBlocked}
         />
       ),
       iconVariant: "danger",
-      cancelCb: () => {
-        setInterfaceBlocked(false);
-      },
     });
-    setInterfaceBlocked(true);
-    // Collapse the toggle now: setInterfaceBlocked(true) suppresses the dropdown's
-    // onOpenChange, so it can't collapse the toggle itself while the modal is open.
-    collapseToggle();
+    onModalOpen?.();
   };
 
   /**
