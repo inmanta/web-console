@@ -4,8 +4,11 @@ import {
   JsonPath,
   RawFormSuggestion,
 } from "@inmanta/web-console-core";
-import { isStringOrNumber } from "./helpers";
-import { SubstitutionValues, substituteVariables } from "./suggestionVariables";
+import {
+  SubstitutionValues,
+  isStringOrNumber,
+  substituteVariables,
+} from "@inmanta/web-console-core/FormState/Suggestions";
 
 /**
  * The `graphql` suggestion flavor: its query is generated from annotation data at runtime

@@ -2,7 +2,7 @@ import { ResourceActionFilter } from "@inmanta/web-console-core";
 import {
   getVersionSelectionBlocker,
   withDryRunVersion,
-} from "@inmanta/web-console-core/Queries/Slices/Resource";
+} from "@inmanta/web-console-core/Common/DryRunVersion";
 import { ReportScopeDryRunPlan } from "./types";
 
 /**

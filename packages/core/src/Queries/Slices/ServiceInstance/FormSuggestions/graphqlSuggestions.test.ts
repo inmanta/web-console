@@ -1,4 +1,5 @@
 import { GraphQLSuggestionQuery } from "@inmanta/web-console-core";
+import { normalizeSuggestions } from "@inmanta/web-console-core/FormState/Suggestions";
 import {
   buildSuggestionQuery,
   extractNodes,
@@ -6,7 +7,6 @@ import {
   getUnsupportedPaths,
   projectNodes,
 } from "./graphqlSuggestions";
-import { normalizeSuggestions } from "./helpers";
 
 const edge = (node: unknown) => ({ node });
 

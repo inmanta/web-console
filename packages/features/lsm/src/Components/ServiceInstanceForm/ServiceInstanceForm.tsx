@@ -35,9 +35,9 @@ import {
   resolveFieldDependencies,
   resolveFormTabs,
 } from "@inmanta/web-console-core/FormState";
+import { SuggestionVariables } from "@inmanta/web-console-core/FormState/Suggestions";
 import { set as setAtPath } from "@inmanta/web-console-core/Language/collection";
 import { CustomError } from "@inmanta/web-console-core/Queries/Helpers";
-import { SuggestionVariables } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
 import { ActionDisabledTooltip } from "@inmanta/web-console-ui/Components/ActionDisabledTooltip";
 import { AppAlert } from "@inmanta/web-console-ui/Components/AppAlert";
 import { DynamicFAIcon } from "@inmanta/web-console-ui/Components/FaIcon";

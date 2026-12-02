@@ -5,20 +5,11 @@ import {
   useMutation,
   useQueryClient,
 } from "@tanstack/react-query";
-import { DryRunContext, ResourceActionFilter } from "@inmanta/web-console-core";
+import { DryRunRequest } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { StartedDryRun } from "@inmanta/web-console-core/Domain/DryRun";
 import { usePost } from "@inmanta/web-console-core/Queries/Helpers";
 import { getDryRunsKey } from "@inmanta/web-console-core/Queries/Slices/DryRun";
-
-/**
- * What a filtered dry run is started with: the filter of the resources it covers, and the context
- * stored with it for its report. Without a context (null or left out), it gets none.
- */
-interface DryRunFilteredRequest {
-  filter: ResourceActionFilter;
-  context?: DryRunContext | null;
-}
 
 /**
  * The new dry run as the dryrun_filtered endpoint returns it: its id, and the model version the
@@ -42,13 +33,13 @@ interface DryRunFilteredResponse {
  * @returns {Mutation} The mutation object for sending the request.
  */
 export const useDryRunFiltered = (
-  options?: UseMutationOptions<StartedDryRun, Error, DryRunFilteredRequest>
-): UseMutationResult<StartedDryRun, Error, DryRunFilteredRequest> => {
+  options?: UseMutationOptions<StartedDryRun, Error, DryRunRequest>
+): UseMutationResult<StartedDryRun, Error, DryRunRequest> => {
   const client = useQueryClient();
   const { environmentHandler } = useContext(DependencyContext);
   const env = environmentHandler.useId();
   const post = usePost(env, { expectResponseBody: true })<
-    DryRunFilteredRequest,
+    DryRunRequest,
     { data: DryRunFilteredResponse }
   >;
 

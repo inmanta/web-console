@@ -8,10 +8,8 @@ import {
 } from "@patternfly/react-core";
 import { EllipsisVIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
-import {
-  DeployAgentsAction,
-  useDeployAgents,
-} from "@inmanta/web-console-core/Queries/Slices/Agents";
+import { DeployAgentsAction } from "@inmanta/web-console-core/Domain/Agent";
+import { useDeployAgents } from "@inmanta/web-console-core/Queries/Slices/Agents";
 
 interface Props {
   name: string;

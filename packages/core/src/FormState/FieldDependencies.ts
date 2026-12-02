@@ -2,7 +2,7 @@ import { Field, InstanceAttributeModel, JsonPath, words } from "@inmanta/web-con
 import {
   FieldReference,
   getFieldReferences,
-} from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
+} from "@inmanta/web-console-core/FormState/Suggestions";
 
 /**
  * Static validation of the cascading field-dependency graph, built from the schema before any

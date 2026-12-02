@@ -1,9 +1,9 @@
 import { useContext } from "react";
 import { UseMutationOptions, UseMutationResult, useMutation } from "@tanstack/react-query";
-import { ResourceActionFilter } from "@inmanta/web-console-core";
+import { DeployRequest, ResourceActionFilter } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
+import { DeployAgentsAction } from "@inmanta/web-console-core/Domain/Agent";
 import { usePost } from "@inmanta/web-console-core/Queries/Helpers";
-import { DeployAgentsAction } from "@inmanta/web-console-core/Queries/Slices/Agents";
 
 /**
  * Request body for the deploy_filtered endpoint.
@@ -12,16 +12,6 @@ interface Body {
   filter: ResourceActionFilter;
   agent_trigger_method: DeployAgentsAction;
 }
-
-/**
- * Parameters for the useDeployFiltered mutation function.
- * @property {DeployAgentsAction} method - Whether to deploy (incremental) or repair (full).
- * @property {ResourceActionFilter} filter - The scope the action acts on.
- */
-type Params = {
-  method: DeployAgentsAction;
-  filter: ResourceActionFilter;
-};
 
 /**
  * React Query hook for deploying or repairing the resources matching a filter.
@@ -37,8 +27,8 @@ type Params = {
  * @returns {Mutation} The mutation object for sending the request.
  */
 export const useDeployFiltered = (
-  options?: UseMutationOptions<void, Error, Params>
-): UseMutationResult<void, Error, Params> => {
+  options?: UseMutationOptions<void, Error, DeployRequest>
+): UseMutationResult<void, Error, DeployRequest> => {
   const { environmentHandler } = useContext(DependencyContext);
   const env = environmentHandler.useId();
   const post = usePost(env)<Body>;

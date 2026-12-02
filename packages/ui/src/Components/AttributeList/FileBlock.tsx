@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { Button, Flex } from "@patternfly/react-core";
 import { DownloadIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
-import { useGetFile } from "@inmanta/web-console-core/Queries/Slices/Server";
+import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { Spinner } from "@inmanta/web-console-ui/Components/Spinner";
 import { TextWithCopy } from "@inmanta/web-console-ui/Components/TextWithCopy";
 import { Delayed } from "@inmanta/web-console-ui/Utils";
@@ -21,7 +21,8 @@ interface Props {
  */
 export const FileBlock: React.FC<Props> = ({ hash }) => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const { mutate, data, error, isError, isSuccess, isPending } = useGetFile(hash);
+  const { fileFetcher } = useContext(DependencyContext);
+  const { mutate, data, error, isError, isSuccess, isPending } = fileFetcher.useFile(hash);
 
   const close = () => setErrorMessage(null);
 

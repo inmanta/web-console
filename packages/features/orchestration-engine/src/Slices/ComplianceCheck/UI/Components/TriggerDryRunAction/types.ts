@@ -1,5 +1,5 @@
 import { ResourceActionFilter } from "@inmanta/web-console-core";
-import { VersionSelectionBlocker } from "@inmanta/web-console-core/Queries/Slices/Resource";
+import { VersionSelectionBlocker } from "@inmanta/web-console-core/Common/DryRunVersion";
 
 /**
  * How to start a dry run on a report's scope: with this filter, or not at all because the filter
