@@ -1,7 +1,7 @@
-import { response } from "@inmanta/web-console-feature-resource-manager/Slices/Agents/Core/Mock";
+import { agentsResponse } from "@inmanta/web-console-feature-resource-manager/Slices/Agents/Test/mockData";
 import { createAgentsTablePresenter } from "./AgentsTablePresenter";
 
-const agents = response.data;
+const agents = agentsResponse.data;
 
 test("createRows drops the environment field from each agent", () => {
   const rows = createAgentsTablePresenter(true).createRows(agents);

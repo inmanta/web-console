@@ -3,10 +3,10 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { words } from "@inmanta/web-console-core";
 import { ServiceEntityShape } from "../Data/ServiceEntityShape";
-import { ComposerTestProvider } from "../Mock/ComposerTestProvider";
-import { childService, optionalChildService, parentService } from "../Mock/serviceModels";
-import { newServiceShapes, toCanvasState } from "../Mock/shapes";
-import { defineReactFlowTestObjects } from "../testSetup";
+import { childService, optionalChildService, parentService } from "../Test/serviceModels";
+import { newServiceShapes, toCanvasState } from "../Test/shapes";
+import { ComposerTestProvider } from "../Test/testSetup";
+import { defineReactFlowTestObjects } from "../Test/testSetup";
 import { Canvas } from "./Canvas";
 
 defineReactFlowTestObjects();

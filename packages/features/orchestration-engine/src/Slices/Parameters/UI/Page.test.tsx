@@ -6,7 +6,7 @@ import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
-import * as Parameters from "@inmanta/web-console-feature-orchestration-engine/Slices/Parameters/Data/Mock";
+import * as Parameters from "@inmanta/web-console-feature-orchestration-engine/Slices/Parameters/Test/mockData";
 import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
@@ -47,12 +47,12 @@ describe("ParametersPage", () => {
       http.get("/api/v2/parameters", ({ request }) => {
         if (request.url.includes("&filter.name=param")) {
           return HttpResponse.json({
-            ...Parameters.response,
-            data: Parameters.response.data.slice(0, 3),
+            ...Parameters.parametersResponse,
+            data: Parameters.parametersResponse.data.slice(0, 3),
           });
         }
 
-        return HttpResponse.json(Parameters.response);
+        return HttpResponse.json(Parameters.parametersResponse);
       })
     );
 
@@ -90,12 +90,12 @@ describe("ParametersPage", () => {
       http.get("/api/v2/parameters", ({ request }) => {
         if (request.url.includes("&filter.source=plugin")) {
           return HttpResponse.json({
-            ...Parameters.response,
-            data: Parameters.response.data.slice(0, 3),
+            ...Parameters.parametersResponse,
+            data: Parameters.parametersResponse.data.slice(0, 3),
           });
         }
 
-        return HttpResponse.json(Parameters.response);
+        return HttpResponse.json(Parameters.parametersResponse);
       })
     );
 
@@ -137,12 +137,12 @@ describe("ParametersPage", () => {
           )
         ) {
           return HttpResponse.json({
-            ...Parameters.response,
-            data: Parameters.response.data.slice(0, 3),
+            ...Parameters.parametersResponse,
+            data: Parameters.parametersResponse.data.slice(0, 3),
           });
         }
 
-        return HttpResponse.json(Parameters.response);
+        return HttpResponse.json(Parameters.parametersResponse);
       })
     );
 
@@ -191,15 +191,15 @@ describe("ParametersPage", () => {
       http.get("/api/v2/parameters", ({ request }) => {
         if (request.url.includes("end=fake-first-param")) {
           return HttpResponse.json({
-            ...Parameters.response,
-            data: Parameters.response.data.slice(0, 3),
+            ...Parameters.parametersResponse,
+            data: Parameters.parametersResponse.data.slice(0, 3),
           });
         }
 
         return HttpResponse.json({
-          ...Parameters.response,
+          ...Parameters.parametersResponse,
           links: {
-            ...Parameters.response.links,
+            ...Parameters.parametersResponse.links,
             next: "/fake-link?end=fake-first-param",
           },
           metadata: {
@@ -246,15 +246,17 @@ describe("ParametersPage", () => {
   });
 
   test("When a parameter has a long value Then it renders an expandable preview that reveals the code editor", async () => {
-    server.use(http.get("/api/v2/parameters", () => HttpResponse.json(Parameters.response)));
+    server.use(
+      http.get("/api/v2/parameters", () => HttpResponse.json(Parameters.parametersResponse))
+    );
 
     const { component } = setup();
 
     render(component);
 
     const longValue =
-      Parameters.response.data.find((parameter) => parameter.name === "different_param")?.value ??
-      "";
+      Parameters.parametersResponse.data.find((parameter) => parameter.name === "different_param")
+        ?.value ?? "";
 
     // A long value is now classified as expandable: the cell renders a preview
     // button (rather than the previous plain truncated cell) that reveals the

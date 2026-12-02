@@ -12,4 +12,5 @@ export * from "./EnvironmentHandler";
 export * from "./RuntimeFeatureEntry";
 export * from "./FileFetcher";
 export * from "./FormFieldData";
+export * from "./ModelVersionSource";
 export * from "./ResourceActionRunner";

@@ -3,12 +3,12 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, within } from "@testing-library/react";
 import { words } from "@inmanta/web-console-core";
 import { AttributeClassifier, useExpansion } from "@inmanta/web-console-core/Common";
-import { attributes as plainAttributes } from "@inmanta/web-console-core/Common/AttributeClassifier/Mock";
+import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
+import { rawAttributes } from "@inmanta/web-console-test-utils/Data/AttributeClassifier";
 import {
   environmentReferences,
   referenceAttributes,
-} from "@inmanta/web-console-core/Common/References/Mock";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
+} from "@inmanta/web-console-test-utils/Data/References";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { ResourceAttributes } from "./ResourceAttributes";
@@ -101,10 +101,10 @@ test("counts a replacement whose destination matches no attribute as not display
 });
 
 test("a resource without references renders its attributes as plain rows", () => {
-  renderView(plainAttributes);
+  renderView(rawAttributes);
 
   // no reference chips, the plain attributes are shown
   expect(screen.getByText("b")).toBeVisible();
-  expect(within(screen.getByTestId("attribute-b")).getByText(plainAttributes.b)).toBeVisible();
+  expect(within(screen.getByTestId("attribute-b")).getByText(rawAttributes.b)).toBeVisible();
   expect(screen.queryByRole("button", { name: /::/ })).not.toBeInTheDocument();
 });

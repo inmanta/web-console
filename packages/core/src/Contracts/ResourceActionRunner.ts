@@ -1,5 +1,4 @@
 import type { DeployAgentsAction } from "../Domain/Agent";
-import type { DesiredStateVersion } from "../Domain/DesiredStateVersion";
 import type { DryRunContext, StartedDryRun } from "../Domain/DryRun";
 import type { InstanceLog } from "../Domain/HistoryLog";
 import type { ResourceActionFilter } from "../Domain/ResourceActionFilter";
@@ -28,8 +27,8 @@ export interface DryRunRequest {
 
 /**
  * What the `ui` ResourceActions run and load: the deploy, repair and dry run of the resources
- * matching a filter, and the model and instance versions a dry run can pick. The shell provides
- * the implementation, which calls the server.
+ * matching a filter, and the instance versions a dry run can pick (the model versions come from
+ * ModelVersionSource). The shell provides the implementation, which calls the server.
  */
 export interface ResourceActionRunner {
   /** Deploys or repairs the resources matching a filter. */
@@ -37,12 +36,6 @@ export interface ResourceActionRunner {
 
   /** Starts a dry run on the resources matching a filter; resolves to the new dry run. */
   useDryRun(): UseMutationResult<StartedDryRun, Error, DryRunRequest>;
-
-  /** The model versions of the environment, newest first, page by page. */
-  useModelVersions(): UseInfiniteQueryResult<DesiredStateVersion[], Error>;
-
-  /** One model version, or null when there is none. Doesn't fetch until the version is known. */
-  useModelVersion(version: number | undefined): UseQueryResult<DesiredStateVersion | null, Error>;
 
   /** The versions of a service instance, newest first, page by page. */
   useInstanceVersions(

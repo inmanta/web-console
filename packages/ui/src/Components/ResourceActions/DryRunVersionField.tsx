@@ -45,10 +45,10 @@ export const DryRunVersionField: React.FC<Props> = ({ instance, onSelect, blocke
   );
   const showsInstanceVersions = instance !== undefined && versionType === "instanceVersion";
 
-  const { resourceActionRunner } = useContext(DependencyContext);
+  const { modelVersionSource } = useContext(DependencyContext);
 
   // Loads the model versions while the instance versions are shown, so switching doesn't wait.
-  resourceActionRunner.useModelVersions();
+  modelVersionSource.useModelVersions();
 
   // Switching starts over from the new type's default, since the select remounts.
   const switchVersionType = (next: DryRunVersionType) => {
@@ -57,10 +57,11 @@ export const DryRunVersionField: React.FC<Props> = ({ instance, onSelect, blocke
   };
 
   const selectVersion = (version: number) => onSelect({ type: versionType, version });
+  const versionLabel = words("resources.resourceActions.confirm.version.title");
 
   return (
     <FormGroup
-      label={words("resources.resourceActions.confirm.version.title")}
+      label={versionLabel}
       fieldId={FIELD_ID}
       labelHelp={
         <Popover
@@ -100,6 +101,7 @@ export const DryRunVersionField: React.FC<Props> = ({ instance, onSelect, blocke
           {showsInstanceVersions ? (
             <InstanceVersionSelect
               id={FIELD_ID}
+              label={versionLabel}
               instance={instance}
               onSelect={selectVersion}
               blockedMessage={blockedMessage}
@@ -107,6 +109,7 @@ export const DryRunVersionField: React.FC<Props> = ({ instance, onSelect, blocke
           ) : (
             <ModelVersionSelect
               id={FIELD_ID}
+              label={versionLabel}
               onSelect={selectVersion}
               blockedMessage={blockedMessage}
             />

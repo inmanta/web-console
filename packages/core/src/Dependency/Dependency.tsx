@@ -8,6 +8,7 @@ import {
   FeatureModule,
   FileFetcher,
   FormFieldData,
+  ModelVersionSource,
   ResourceActionRunner,
 } from "@inmanta/web-console-core";
 import {
@@ -22,6 +23,7 @@ import {
   DummyArchiveHelper,
   DummyFileFetcher,
   DummyFormFieldData,
+  DummyModelVersionSource,
   DummyResourceActionRunner,
 } from "./Dummy";
 
@@ -38,6 +40,7 @@ export interface Dependencies {
    */
   fileFetcher: FileFetcher;
   formFieldData: FormFieldData;
+  modelVersionSource: ModelVersionSource;
   resourceActionRunner: ResourceActionRunner;
 
   /**
@@ -55,6 +58,7 @@ export const DependencyContext = createContext<Dependencies>({
   authHelper: defaultAuthContext,
   fileFetcher: DummyFileFetcher,
   formFieldData: DummyFormFieldData,
+  modelVersionSource: DummyModelVersionSource,
   resourceActionRunner: DummyResourceActionRunner,
   features: [],
 });
@@ -72,6 +76,7 @@ export const DependencyProvider: React.FC<{
     authHelper,
     fileFetcher,
     formFieldData,
+    modelVersionSource,
     resourceActionRunner,
     features,
   },
@@ -87,6 +92,7 @@ export const DependencyProvider: React.FC<{
       authHelper: authHelper || defaultAuthContext,
       fileFetcher: fileFetcher || DummyFileFetcher,
       formFieldData: formFieldData || DummyFormFieldData,
+      modelVersionSource: modelVersionSource || DummyModelVersionSource,
       resourceActionRunner: resourceActionRunner || DummyResourceActionRunner,
       features: features || [],
     }}

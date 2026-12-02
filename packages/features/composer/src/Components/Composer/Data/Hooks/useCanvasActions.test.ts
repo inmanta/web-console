@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { act, renderHook } from "@testing-library/react";
 import { EmbeddedEntity, InterServiceRelation, ServiceModel } from "@inmanta/web-console-core";
-import { defineCanvasTestObjects } from "../../testSetup";
+import { defineCanvasTestObjects } from "../../Test/testSetup";
 import { createRelationsDictionary, RelationsDictionary } from "../Helpers";
 import { ServiceEntityShape } from "../ServiceEntityShape";
 import { useCanvasActions } from "./useCanvasActions";

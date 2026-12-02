@@ -88,7 +88,7 @@ A slice is a folder in a package's `Slices/`. It has two layers:
 - `Core/`: its route (`Route.ts`), and the types and React contexts only this slice uses.
 - `UI/`: its components, and the presenters and helpers that turn data into what they show.
 
-There is no `Data/` layer. Next to `Core/` and `UI/`, a slice only has a `Test/` folder for its test fixtures and setup (the fixture rule, #8057); tests sit next to the code they test. The `Data/` folders that still hold fixtures move in #8057.
+There is no `Data/` layer. Next to `Core/` and `UI/`, a slice only has a `Test/` folder for its test fixtures and setup (see [Test fixtures](#test-fixtures)); tests sit next to the code they test.
 
 A slice doesn't import another slice's `Core/` or `UI/` (only its route). Code that several slices of one feature share lives at the feature level: components in the feature's `Components/`, other code (contexts, helpers) in its `Common/`.
 
@@ -100,7 +100,7 @@ Every React Query hook for a server call (query or mutation) lives in the web-co
 
 `ui` holds components that more than one feature (or a feature and the shell) uses, and they stay domain-agnostic: a `ui` component never imports a query or mutation from the web-console core layer. It gets its data and its actions through props. Domain types (`@inmanta/web-console-core/Domain`) are fine.
 
-A shared component that loads its own data, because its callers can't (it renders itself recursively, or several features render it), gets that data access from the `DependencyContext` instead: a small contract in the web-console core layer's `Contracts/`, whose implementation in `Dependency/` calls the queries and is provided by the shell's `Injector` (and by `MockedDependencyProvider` in tests). `FileBlock` uses `fileFetcher`, `FieldInputs` uses `formFieldData`, and `ResourceActions` uses `resourceActionRunner`. `yarn lint` fails when `ui` imports from `@inmanta/web-console-core/Queries`.
+A shared component that loads its own data, because its callers can't (it renders itself recursively, or several features render it), gets that data access from the `DependencyContext` instead: a small contract in the web-console core layer's `Contracts/`, whose implementation in `Dependency/` calls the queries and is provided by the shell's `Injector` (and by `MockedDependencyProvider` in tests). `FileBlock` uses `fileFetcher`, `FieldInputs` uses `formFieldData`, the model version selects (`VersionSelect`'s `useModelVersionOptions`) use `modelVersionSource`, and `ResourceActions` uses `resourceActionRunner` for its actions and the instance versions. `yarn lint` fails when `ui` imports from `@inmanta/web-console-core/Queries`.
 
 ## Builds and tests
 
@@ -118,3 +118,17 @@ The words and routes registries (`WordsRegistry`, `RouteRegistry`) are filled th
 - A package that names a route of another feature, for a link or as a parent page, declares that route in `src/linkedRoutes.ts` with the same params as the feature that owns it (in `src/testTypes.ts` when only the tests of `core` or `ui` name it). `yarn tsc` checks those declarations against the owners (`scripts/check-linked-routes.js`).
 
 TypeScript 7's incremental build can keep a stale error after a declaration in another file changes. It happened once while setting this up: after routes were added to core's `testTypes.ts`, the core tests that use them kept reporting them as unknown until the build info was removed. If `yarn tsc` reports an error that doesn't match the code, run `yarn clean` (which removes `.tsbuild/`) and try again.
+
+## Test fixtures
+
+- A slice keeps its fixtures and test setup (mock data, MSW servers, setup wrappers, test queries) in a `Test/` folder, next to `Core/` and `UI/`. Code outside a slice does the same: a `Test/` folder next to that code, e.g. `Components/Composer/Test/` or `Queries/Slices/ServiceInstance/GetInstanceWithRelations/Test/` in the web-console core layer.
+- `Test/` holds no tests: a test sits next to the code it tests.
+- File names in a `Test/` folder:
+  - fixtures go in `mockData.ts`, or, when there are several fixture files, each is named after what it holds (`resourceDetails.ts`, `serviceModels.ts`);
+  - setup wrappers and providers go in `testSetup.ts(x)`;
+  - MSW handlers go in `mockServer.ts`;
+  - any other test helper is named after what it holds (`resourceListQueries.ts`).
+- Fixtures that several packages use live in `packages/test-utils/src/Data`, test helpers in `packages/test-utils/src/Utils`. `test-utils` can't depend on a feature, so a feature's fixtures stay in the feature, and another package's tests import them from there (the ISO app's tests use `ServiceInstanceDetails/Test`).
+- No fixtures in source folders (`Core/`, `UI/`, `Common/`, `Domain/`).
+- Fixture exports are camelCase and say what they hold: `agentsResponse`, `pendingDryRun`, `unreadNotification`, not `data` or `response`. In a shared set of entities in test-utils (`Service`, `ServiceInstance`, `Environment`), `a` is the generic one a test uses when any will do (`Service.a`); a variant that differs in a way a test depends on is named after that trait (`Environment.halted`). The existing `b`–`e` variants get a name when someone works on the tests that use them.
+- ESLint treats every file in a `Test/` folder as test code (`testFiles` in `eslint.config.js`), and code that ships can't import from one (`importBoundaryZones` in `eslint.layers.js`).

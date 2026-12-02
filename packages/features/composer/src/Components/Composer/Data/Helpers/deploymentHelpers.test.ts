@@ -1,5 +1,5 @@
 import { ServiceModel, ServiceOrderItemRequest } from "@inmanta/web-console-core";
-import { defineCanvasTestObjects } from "../../testSetup";
+import { defineCanvasTestObjects } from "../../Test/testSetup";
 import { ServiceEntityShape } from "../ServiceEntityShape";
 import { addConnectionsBetweenShapes } from "./connectionUtils";
 import {

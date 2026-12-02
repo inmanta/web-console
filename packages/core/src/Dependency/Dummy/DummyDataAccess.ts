@@ -1,4 +1,9 @@
-import { FileFetcher, FormFieldData, ResourceActionRunner } from "@inmanta/web-console-core";
+import {
+  FileFetcher,
+  FormFieldData,
+  ModelVersionSource,
+  ResourceActionRunner,
+} from "@inmanta/web-console-core";
 
 const notProvided = (name: string) => (): never => {
   throw new Error(`${name} isn't provided: pass it to the DependencyProvider.`);
@@ -14,11 +19,14 @@ export const DummyFormFieldData: FormFieldData = {
   useSuggestedValues: notProvided("formFieldData"),
 };
 
+export const DummyModelVersionSource: ModelVersionSource = {
+  useModelVersions: notProvided("modelVersionSource"),
+  useModelVersion: notProvided("modelVersionSource"),
+};
+
 export const DummyResourceActionRunner: ResourceActionRunner = {
   useDeploy: notProvided("resourceActionRunner"),
   useDryRun: notProvided("resourceActionRunner"),
-  useModelVersions: notProvided("resourceActionRunner"),
-  useModelVersion: notProvided("resourceActionRunner"),
   useInstanceVersions: notProvided("resourceActionRunner"),
   useInstanceVersion: notProvided("resourceActionRunner"),
   useModelVersionForInstanceVersion: notProvided("resourceActionRunner"),

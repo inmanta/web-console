@@ -5,7 +5,7 @@ import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { delay, http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
-import * as AgentsMock from "@inmanta/web-console-feature-resource-manager/Slices/Agents/Core/Mock";
+import * as AgentsMock from "@inmanta/web-console-feature-resource-manager/Slices/Agents/Test/mockData";
 import {
   EnvironmentDetails,
   MockedDependencyProvider,
@@ -111,7 +111,7 @@ describe("Agents", () => {
   test("AgentsView shows success table", async () => {
     server.use(
       http.get("/api/v2/agents", async () => {
-        return HttpResponse.json(AgentsMock.response);
+        return HttpResponse.json(AgentsMock.agentsResponse);
       })
     );
 
@@ -135,12 +135,12 @@ describe("Agents", () => {
       http.get("/api/v2/agents", ({ request }) => {
         if (request.url.includes("&filter.name=internal&sort=name.asc")) {
           return HttpResponse.json({
-            ...AgentsMock.response,
-            data: AgentsMock.response.data.slice(0, 3),
+            ...AgentsMock.agentsResponse,
+            data: AgentsMock.agentsResponse.data.slice(0, 3),
           });
         }
 
-        return HttpResponse.json(AgentsMock.response);
+        return HttpResponse.json(AgentsMock.agentsResponse);
       })
     );
 
@@ -178,12 +178,12 @@ describe("Agents", () => {
       http.get("/api/v2/agents", ({ request }) => {
         if (request.url.includes("&filter.status=up&sort=name.asc")) {
           return HttpResponse.json({
-            ...AgentsMock.response,
-            data: AgentsMock.response.data.slice(0, 3),
+            ...AgentsMock.agentsResponse,
+            data: AgentsMock.agentsResponse.data.slice(0, 3),
           });
         }
 
-        return HttpResponse.json(AgentsMock.response);
+        return HttpResponse.json(AgentsMock.agentsResponse);
       })
     );
 
@@ -223,7 +223,7 @@ describe("Agents", () => {
   });
 
   test("Given the Agents view with filters, When pausing an agent, then the correct request is fired", async () => {
-    const data = JSON.parse(JSON.stringify(AgentsMock.response)); //copy the object to avoid mutation overflow to others places
+    const data = JSON.parse(JSON.stringify(AgentsMock.agentsResponse)); //copy the object to avoid mutation overflow to others places
     server.use(
       http.post("/api/v2/agent/aws/pause", () => {
         data.data[0].status = "paused";
@@ -275,7 +275,7 @@ describe("Agents", () => {
   });
 
   test("Given the Agents view with filters, When unpausing an agent, then the correct request is fired", async () => {
-    const data = JSON.parse(JSON.stringify(AgentsMock.response)); //copy the object to avoid mutation overflow to others places
+    const data = JSON.parse(JSON.stringify(AgentsMock.agentsResponse)); //copy the object to avoid mutation overflow to others places
     server.use(
       http.post("/api/v2/agent/bru-23-r321/unpause", () => {
         data.data[1].status = "up";
@@ -332,7 +332,7 @@ describe("Agents", () => {
         return HttpResponse.json({ message: "something happened" }, { status: 500 });
       }),
       http.get("/api/v2/agents", () => {
-        return HttpResponse.json(AgentsMock.response);
+        return HttpResponse.json(AgentsMock.agentsResponse);
       })
     );
     const { component } = setup();
@@ -360,7 +360,7 @@ describe("Agents", () => {
   test("Given the Agents view with the environment NOT halted, THEN the on resume column shouldn't be shown", async () => {
     server.use(
       http.get("/api/v2/agents", async () => {
-        return HttpResponse.json(AgentsMock.response);
+        return HttpResponse.json(AgentsMock.agentsResponse);
       })
     );
     const { component } = setup();
@@ -383,7 +383,7 @@ describe("Agents", () => {
   });
 
   test("Given the Agents view with the environment halted, When setting keep_paused_on_resume on an agent, Then the correct request is fired", async () => {
-    const data = JSON.parse(JSON.stringify(AgentsMock.response)); //copy the object to avoid mutation overflow to others places
+    const data = JSON.parse(JSON.stringify(AgentsMock.agentsResponse)); //copy the object to avoid mutation overflow to others places
     server.use(
       http.post("/api/v2/agent/aws/keep_paused_on_resume", () => {
         data.data[0].keep_paused_on_resume = true;
@@ -424,7 +424,7 @@ describe("Agents", () => {
   });
 
   test("Given the Agents view with the environment halted, When setting unpause_on_resume on an agent, Then the correct request is fired", async () => {
-    const data = JSON.parse(JSON.stringify(AgentsMock.response)); //copy the object to avoid mutation overflow to others places
+    const data = JSON.parse(JSON.stringify(AgentsMock.agentsResponse)); //copy the object to avoid mutation overflow to others places
     server.use(
       http.post("/api/v2/agent/ecx/unpause_on_resume", () => {
         data.data[3].unpause_on_resume = true;
@@ -468,7 +468,7 @@ describe("Agents", () => {
   test("Given the Agents view with the environment halted, THEN the on resume column should be shown", async () => {
     server.use(
       http.get("/api/v2/agents", async () => {
-        return HttpResponse.json(AgentsMock.response);
+        return HttpResponse.json(AgentsMock.agentsResponse);
       })
     );
     const { component } = setup(true);
@@ -495,13 +495,13 @@ describe("Agents", () => {
       http.get("/api/v2/agents", async ({ request }) => {
         if (request.url.includes("end=fake-first-param")) {
           return HttpResponse.json({
-            ...AgentsMock.response,
-            data: AgentsMock.response.data.slice(0, 3),
+            ...AgentsMock.agentsResponse,
+            data: AgentsMock.agentsResponse.data.slice(0, 3),
           });
         }
 
         return HttpResponse.json({
-          ...AgentsMock.response,
+          ...AgentsMock.agentsResponse,
           metadata: {
             total: 103,
             before: 0,
@@ -546,7 +546,7 @@ describe("Agents", () => {
   test("Given the Agents view, the bulk Actions dropdown is shown next to the title", async () => {
     server.use(
       http.get("/api/v2/agents", () => {
-        return HttpResponse.json(AgentsMock.response);
+        return HttpResponse.json(AgentsMock.agentsResponse);
       })
     );
     const { component } = setup();
@@ -563,7 +563,7 @@ describe("Agents", () => {
   });
 
   test("Given the Agents view, when triggering Pause all from the Actions dropdown, then the correct request is fired and the table refreshes", async () => {
-    const data = JSON.parse(JSON.stringify(AgentsMock.response));
+    const data = JSON.parse(JSON.stringify(AgentsMock.agentsResponse));
     server.use(
       http.post("/api/v2/agents/pause", () => {
         data.data.forEach((agent: { status: string; paused: string }) => {

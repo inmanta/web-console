@@ -15,7 +15,7 @@ import {
   responseInProgressOrder,
   responseOrderFailed,
   responsePartialOrder,
-} from "../Data/Mock";
+} from "../Test/mockData";
 import { OrderDetailsPage } from ".";
 import type { Mock } from "vitest";
 

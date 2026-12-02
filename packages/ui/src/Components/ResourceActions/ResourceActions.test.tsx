@@ -8,10 +8,10 @@ import {
   DryRunContext,
   Resource,
   ResourceActionFilter,
-  ResourceActionRunner,
+  ModelVersionSource,
   words,
 } from "@inmanta/web-console-core";
-import { ResourceActionRunnerImpl } from "@inmanta/web-console-core/Dependency/ResourceActionRunner";
+import { ModelVersionSourceImpl } from "@inmanta/web-console-core/Dependency/ModelVersionSource";
 import { StartedDryRun } from "@inmanta/web-console-core/Domain/DryRun";
 import { NonEmptyArray } from "@inmanta/web-console-core/Language";
 import { SearchHelper } from "@inmanta/web-console-core/Routing";
@@ -37,8 +37,11 @@ const deployLabel = words("resources.compoundStateSummary.deploy");
 const repairLabel = words("resources.compoundStateSummary.repair");
 const toggleLabel = words("resources.resourceActions.toggle");
 const dryRunLabel = words("resources.resourceActions.dryRun");
-const versionSelectLabel = words("resources.resourceActions.confirm.version.title");
-const searchLabel = words("resources.resourceActions.confirm.version.search");
+// The toggle's name also says which version it shows, so only its start is matched.
+const versionSelectLabel = new RegExp(
+  `^${words("resources.resourceActions.confirm.version.title")}`
+);
+const searchLabel = words("versionSelect.search");
 
 /**
  * Whether a version meets the `filter.version=ge:N` / `le:N` bounds of a mocked list request, the
@@ -126,7 +129,7 @@ const complianceCheckRoute = stubRoute("ComplianceCheck");
 function setup(
   props: React.ComponentProps<typeof ResourceActions> = { filter, tooltips },
   registeredRoutes = [complianceCheckRoute],
-  resourceActionRunner: ResourceActionRunner = ResourceActionRunnerImpl
+  modelVersionSource: ModelVersionSource = ModelVersionSourceImpl
 ) {
   return (
     <QueryClientProvider client={testClient}>
@@ -137,7 +140,7 @@ function setup(
         <MockedDependencyProvider
           env={EnvironmentDetails.env}
           routes={registeredRoutes}
-          resourceActionRunner={resourceActionRunner}
+          modelVersionSource={modelVersionSource}
         >
           <ModalProvider>
             <Page>
@@ -746,11 +749,11 @@ describe("ResourceActions", () => {
     });
 
     test("WHEN digits of a loaded version are searched THEN the list narrows to it without a lookup", async () => {
-      const useModelVersion = vi.fn(ResourceActionRunnerImpl.useModelVersion);
+      const useModelVersion = vi.fn(ModelVersionSourceImpl.useModelVersion);
 
       render(
         setup({ scopes: filteredScopes, tooltips }, undefined, {
-          ...ResourceActionRunnerImpl,
+          ...ModelVersionSourceImpl,
           useModelVersion,
         })
       );
@@ -806,13 +809,9 @@ describe("ResourceActions", () => {
       await userEvent.type(screen.getByLabelText(searchLabel), String(oldestModelVersion));
 
       expect(
-        await screen.findByText(
-          words("resources.resourceActions.confirm.version.lookupError")(String(oldestModelVersion))
-        )
+        await screen.findByText(words("versionSelect.lookupError")(String(oldestModelVersion)))
       ).toBeVisible();
-      expect(
-        screen.queryByText(words("resources.resourceActions.confirm.version.noResults"))
-      ).not.toBeInTheDocument();
+      expect(screen.queryByText(words("versionSelect.noResults"))).not.toBeInTheDocument();
     });
 
     test("WHEN a version that isn't loaded is searched THEN it is looked up and can be selected", async () => {

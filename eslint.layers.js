@@ -99,6 +99,7 @@ const testUtils = ["./packages/test-utils"];
 const dataAccessImplementations = [
   "./packages/core/src/Dependency/FileFetcher.ts",
   "./packages/core/src/Dependency/FormFieldData.ts",
+  "./packages/core/src/Dependency/ModelVersionSource.ts",
   "./packages/core/src/Dependency/ResourceActionRunner.ts",
 ];
 
@@ -133,7 +134,7 @@ const layerZones = (forTests) => {
       target: ui,
       from: ["./packages/core/src/Queries"],
       message:
-        "Shared components stay domain-agnostic: they get their data through the DependencyContext (fileFetcher, formFieldData, resourceActionRunner) or their props, never from a query. See Shared components in docs/design/folder-structure.md.",
+        "Shared components stay domain-agnostic: they get their data through the DependencyContext (fileFetcher, formFieldData, modelVersionSource, resourceActionRunner) or their props, never from a query. See Shared components in docs/design/folder-structure.md.",
     },
     // Tests may wrap the implementations, e.g. to see what a component asks for.
     ...(forTests
@@ -166,9 +167,18 @@ const layerZones = (forTests) => {
 };
 
 /**
- * The zones for the code that ships.
+ * The zones for the code that ships. It never imports the fixtures and test setup that `Test/`
+ * folders hold.
  */
-export const importBoundaryZones = layerZones(false);
+export const importBoundaryZones = [
+  ...layerZones(false),
+  {
+    target: ["./packages", "./apps"],
+    from: ["./packages/**/Test/**", "./apps/**/Test/**"],
+    message:
+      "Code that ships doesn't import from a Test/ folder: those hold fixtures and test setup.",
+  },
+];
 
 /**
  * The zones for tests and test helpers. The test helpers import no feature, not the shell and not

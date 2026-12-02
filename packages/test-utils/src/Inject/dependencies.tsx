@@ -4,6 +4,7 @@ import {
   FileFetcher,
   FlatEnvironment,
   FormFieldData,
+  ModelVersionSource,
   ResourceActionRunner,
   getFeatureRoutes,
   RouteFactory,
@@ -13,6 +14,7 @@ import { PrimaryArchiveHelper } from "@inmanta/web-console-core/Common";
 import { DependencyProvider } from "@inmanta/web-console-core/Dependency";
 import { FileFetcherImpl } from "@inmanta/web-console-core/Dependency/FileFetcher";
 import { FormFieldDataImpl } from "@inmanta/web-console-core/Dependency/FormFieldData";
+import { ModelVersionSourceImpl } from "@inmanta/web-console-core/Dependency/ModelVersionSource";
 import { ResourceActionRunnerImpl } from "@inmanta/web-console-core/Dependency/ResourceActionRunner";
 import { EnvironmentPreview } from "@inmanta/web-console-core/Queries/Slices/Environment";
 import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
@@ -48,6 +50,7 @@ interface Props {
    */
   fileFetcher?: FileFetcher;
   formFieldData?: FormFieldData;
+  modelVersionSource?: ModelVersionSource;
   resourceActionRunner?: ResourceActionRunner;
 }
 
@@ -65,6 +68,7 @@ export const MockedDependencyProvider: React.FC<React.PropsWithChildren<Props>> 
   routes = getFeatureRoutes(features),
   fileFetcher = FileFetcherImpl,
   formFieldData = FormFieldDataImpl,
+  modelVersionSource = ModelVersionSourceImpl,
   resourceActionRunner = ResourceActionRunnerImpl,
   children,
 }) => {
@@ -87,6 +91,7 @@ export const MockedDependencyProvider: React.FC<React.PropsWithChildren<Props>> 
         authHelper,
         fileFetcher,
         formFieldData,
+        modelVersionSource,
         resourceActionRunner,
         features,
       }}

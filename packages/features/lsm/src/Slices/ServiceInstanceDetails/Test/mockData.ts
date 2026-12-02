@@ -1409,7 +1409,7 @@ export const logsWithMultipleDocumentationResponse = {
   },
 };
 
-export const JSONSchema = {
+export const jsonSchema = {
   data: {
     $defs: {
       clab_host_t: {

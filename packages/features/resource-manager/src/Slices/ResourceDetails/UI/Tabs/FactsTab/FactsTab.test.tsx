@@ -2,7 +2,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { delay, http, HttpResponse } from "msw";
-import { Mock } from "@inmanta/web-console-feature-resource-manager/Slices/Facts/Test";
+import * as Mock from "@inmanta/web-console-feature-resource-manager/Slices/Facts/Test/mockData";
 import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
@@ -10,7 +10,7 @@ import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTest
 import { FactsTab } from "./FactsTab";
 import { sortFactRows } from "./FactsTable";
 
-const valueOf = (name: string) => Mock.list.find((f) => f.name === name)?.value ?? "";
+const valueOf = (name: string) => Mock.facts.find((f) => f.name === name)?.value ?? "";
 
 // The code editor is mocked globally in the test setup; it renders its content
 // into a <pre data-testid="code-editor-content">. Scope to it so we match the
@@ -61,7 +61,7 @@ describe("FactsTab", () => {
       http.get("/api/v2/resource/abc/facts", () => {
         delay(100);
 
-        return HttpResponse.json(Mock.response);
+        return HttpResponse.json(Mock.factsResponse);
       })
     );
     const { component } = setup();
@@ -74,7 +74,7 @@ describe("FactsTab", () => {
   });
 
   test("Given the FactsTab When a fact has a JSON value Then it expands into the formatted editor", async () => {
-    server.use(http.get("/api/v2/resource/abc/facts", () => HttpResponse.json(Mock.response)));
+    server.use(http.get("/api/v2/resource/abc/facts", () => HttpResponse.json(Mock.factsResponse)));
     const { component } = setup();
 
     render(component);
@@ -87,7 +87,7 @@ describe("FactsTab", () => {
   });
 
   test("Given the FactsTab When a fact has an XML value Then it expands into the formatted editor", async () => {
-    server.use(http.get("/api/v2/resource/abc/facts", () => HttpResponse.json(Mock.response)));
+    server.use(http.get("/api/v2/resource/abc/facts", () => HttpResponse.json(Mock.factsResponse)));
     const { component } = setup();
 
     render(component);
@@ -98,39 +98,39 @@ describe("FactsTab", () => {
   });
 
   test("Given sortFactRows When sorting by different columns Then the result is correct", async () => {
-    const sortedByNameAsc = sortFactRows(Mock.response.data, "name", "asc");
+    const sortedByNameAsc = sortFactRows(Mock.factsResponse.data, "name", "asc");
 
     expect(sortedByNameAsc[0].name).toEqual("awsDevice");
     expect(sortedByNameAsc[sortedByNameAsc.length - 1].name).toEqual("xmlValueFact");
-    const sortedByNameDesc = sortFactRows(Mock.response.data, "name", "desc");
+    const sortedByNameDesc = sortFactRows(Mock.factsResponse.data, "name", "desc");
 
     expect(sortedByNameDesc[0].name).toEqual("xmlValueFact");
     expect(sortedByNameDesc[sortedByNameDesc.length - 1].name).toEqual("awsDevice");
 
-    const sortedByDateAsc = sortFactRows(Mock.response.data, "updated", "asc");
+    const sortedByDateAsc = sortFactRows(Mock.factsResponse.data, "updated", "asc");
 
     expect(sortedByDateAsc[0].name).toEqual("jumboFrameCapable");
     expect(sortedByDateAsc[sortedByDateAsc.length - 1].name).toEqual("location");
 
-    const sortedByDateDesc = sortFactRows(Mock.response.data, "updated", "desc");
+    const sortedByDateDesc = sortFactRows(Mock.factsResponse.data, "updated", "desc");
 
     expect(sortedByDateDesc[0].name).toEqual("location");
     expect(sortedByDateDesc[sortedByDateDesc.length - 1].name).toEqual("jumboFrameCapable");
 
-    const jsonValue = Mock.response.data.find((f) => f.name === "jsonValueFact")?.value;
+    const jsonValue = Mock.factsResponse.data.find((f) => f.name === "jsonValueFact")?.value;
 
-    const sortedByValueAsc = sortFactRows(Mock.response.data, "value", "asc");
+    const sortedByValueAsc = sortFactRows(Mock.factsResponse.data, "value", "asc");
 
     expect(sortedByValueAsc[0].value).toEqual(jsonValue);
     expect(sortedByValueAsc[sortedByValueAsc.length - 1].value).toEqual("no");
 
-    const sortedByValueDesc = sortFactRows(Mock.response.data, "value", "desc");
+    const sortedByValueDesc = sortFactRows(Mock.factsResponse.data, "value", "desc");
 
     expect(sortedByValueDesc[0].value).toEqual("no");
     expect(sortedByValueDesc[sortedByValueDesc.length - 1].value).toEqual(jsonValue);
 
     const factsWithUndefinedDate = [
-      ...Mock.response.data,
+      ...Mock.factsResponse.data,
       { name: "no_date", updated: undefined, value: "yes", id: "123" },
     ];
 
