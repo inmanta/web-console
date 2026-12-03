@@ -1,8 +1,8 @@
 import React from "react";
 import { Divider, Form, FormGroup, Stack, StackItem } from "@patternfly/react-core";
 import { hasAnySetValue, words } from "@inmanta/web-console-core";
+import { FilterWithDefaultHandling } from "@inmanta/web-console-core/Domain/DesiredStateFilter";
 import { DesiredStateVersionStatus } from "@inmanta/web-console-core/Domain/DesiredStateVersion";
-import { Filter } from "@inmanta/web-console-feature-orchestration-engine/Slices/DesiredState/Core/Types";
 import {
   ActiveFilterGroup,
   ActiveFilters,
@@ -16,8 +16,8 @@ import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
 const datePresenter = new CustomDatePresenter();
 
 interface Props {
-  filter: Filter;
-  setFilter: (filter: Filter) => void;
+  filter: FilterWithDefaultHandling;
+  setFilter: (filter: FilterWithDefaultHandling) => void;
   onClose: () => void;
 }
 

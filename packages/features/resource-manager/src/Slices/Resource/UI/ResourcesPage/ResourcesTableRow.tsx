@@ -16,7 +16,15 @@ export interface ResourceRow {
   status: Resource.ResourceState;
 }
 
-export const ResourceTableRow: React.FC<{
+/**
+ * A row of the resources table, with the resource's state and a link to its details.
+ *
+ * @props {object} props - The props of the component.
+ *  @prop {ResourceRow} row - The resource.
+ *
+ * @returns {React.FC} The table row.
+ */
+export const ResourcesTableRow: React.FC<{
   row: ResourceRow;
 }> = memo(({ row }) => {
   const buttonWrapperRef = useRef<HTMLDivElement>(null);

@@ -2,8 +2,8 @@ import React from "react";
 import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-table";
 import { Sort, words } from "@inmanta/web-console-core";
 import { ServiceOrder, SortKey } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
-import { OrdersRow } from "./OrdersRow";
 import { OrdersTablePresenter } from "./OrdersTablePresenter";
+import { OrdersTableRow } from "./OrdersTableRow";
 
 interface Props {
   tablePresenter: OrdersTablePresenter;
@@ -62,7 +62,7 @@ export const OrdersTable: React.FC<Props> = ({ tablePresenter, rows, sort, setSo
         </Tr>
       </Thead>
       {rows.map((row) => (
-        <OrdersRow row={row} key={row.id} />
+        <OrdersTableRow row={row} key={row.id} />
       ))}
     </Table>
   );

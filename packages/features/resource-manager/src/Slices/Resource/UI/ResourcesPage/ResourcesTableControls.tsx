@@ -13,9 +13,7 @@ interface Props {
 }
 
 /**
- * The ResourceTableControls component.
- *
- * This component is responsible of displaying the table controls.
+ * The toolbar above the resources table: the status summary, the pagination and the toggle of the filter drawer.
  *
  * @Props {Props} - The props of the component
  *  @prop {React.ReactNode} summaryWidget - The summary widget
@@ -25,7 +23,7 @@ interface Props {
  *  @prop {number} activeFilterCount - The number of active filters
  *  @props {boolean} noResourcesFound - Whether there are no resources found with the current filters
  */
-export const ResourceTableControls: React.FC<Props> = ({
+export const ResourcesTableControls: React.FC<Props> = ({
   summaryWidget,
   paginationWidget,
   onToggleFilters,

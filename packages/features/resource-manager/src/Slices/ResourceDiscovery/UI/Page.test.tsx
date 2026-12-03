@@ -35,8 +35,27 @@ describe("DiscoveredResourcesPage", () => {
   const server = setupTestServer();
 
   beforeAll(() => server.listen());
-  afterEach(() => server.resetHandlers());
+  afterEach(() => {
+    server.resetHandlers();
+    testClient.clear();
+  });
   afterAll(() => server.close());
+
+  test("GIVEN Discovered Resources page WHEN the request fails THEN the title stays visible", async () => {
+    server.use(
+      http.get("/api/v2/discovered", () => HttpResponse.json({ message: "error" }, { status: 500 }))
+    );
+
+    const { component } = setup();
+
+    render(component);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Discovered Resources" })).toBeVisible();
+    expect(
+      await screen.findByRole("region", { name: "DiscoveredResourcesView-Error" })
+    ).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Discovered Resources" })).toBeVisible();
+  });
 
   test("GIVEN Discovered Resources page THEN shows table", async () => {
     let callCount = 0;

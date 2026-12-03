@@ -23,7 +23,7 @@ interface Props {
 export const ConnectedFilterWidget: React.FC<Props> = memo(({ onClose }) => {
   const [filter, setFilter] = useUrlStateWithFilter<Filter>({
     route: "CompileReports",
-    keys: { requested: "DateRange", success: "Boolean" },
+    keys: { requested: "DateRange" },
   });
 
   return <FilterWidgetComponent filter={filter} setFilter={setFilter} onClose={onClose} />;

@@ -7,8 +7,9 @@ import * as wordsModule from "@inmanta/web-console-core/I18n/Words";
 import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
 import { resourceManagerFeature } from "@inmanta/web-console-feature-resource-manager";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { ResourceRow } from "./ResourceTableRow";
 import { ResourcesTable } from "./ResourcesTable";
+import { createResourcesTablePresenter } from "./ResourcesTablePresenter";
+import { ResourceRow } from "./ResourcesTableRow";
 
 const routeManager = PrimaryRouteManager("", getFeatureRoutes([resourceManagerFeature]));
 
@@ -29,6 +30,8 @@ function makeRow(id: string): ResourceRow {
   };
 }
 
+const tablePresenter = createResourcesTablePresenter();
+
 const defaultSort: Sort.Sort<Resource.SortKey>[] = [{ name: "resource_type", order: "asc" }];
 
 function Wrapper({ children }: { children: React.ReactNode }) {
@@ -45,7 +48,12 @@ describe("ResourcesTable", () => {
 
     render(
       <Wrapper>
-        <ResourcesTable rows={rows} sort={defaultSort} setSort={vi.fn()} />
+        <ResourcesTable
+          tablePresenter={tablePresenter}
+          rows={rows}
+          sort={defaultSort}
+          setSort={vi.fn()}
+        />
       </Wrapper>
     );
 
@@ -61,14 +69,24 @@ describe("ResourcesTable", () => {
 
     const { rerender } = render(
       <Wrapper>
-        <ResourcesTable rows={rows} sort={defaultSort} setSort={setSort} />
+        <ResourcesTable
+          tablePresenter={tablePresenter}
+          rows={rows}
+          sort={defaultSort}
+          setSort={setSort}
+        />
       </Wrapper>
     );
     wordsSpy.mockClear();
 
     rerender(
       <Wrapper>
-        <ResourcesTable rows={rows} sort={defaultSort} setSort={setSort} />
+        <ResourcesTable
+          tablePresenter={tablePresenter}
+          rows={rows}
+          sort={defaultSort}
+          setSort={setSort}
+        />
       </Wrapper>
     );
 
@@ -81,7 +99,12 @@ describe("ResourcesTable", () => {
 
     const { rerender } = render(
       <Wrapper>
-        <ResourcesTable rows={[makeRow("a")]} sort={defaultSort} setSort={setSort} />
+        <ResourcesTable
+          tablePresenter={tablePresenter}
+          rows={[makeRow("a")]}
+          sort={defaultSort}
+          setSort={setSort}
+        />
       </Wrapper>
     );
 
@@ -89,7 +112,12 @@ describe("ResourcesTable", () => {
 
     rerender(
       <Wrapper>
-        <ResourcesTable rows={[makeRow("a"), makeRow("b")]} sort={defaultSort} setSort={setSort} />
+        <ResourcesTable
+          tablePresenter={tablePresenter}
+          rows={[makeRow("a"), makeRow("b")]}
+          sort={defaultSort}
+          setSort={setSort}
+        />
       </Wrapper>
     );
 

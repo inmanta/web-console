@@ -4,7 +4,7 @@ import { CubeIcon, ShieldAltIcon, TrafficLightIcon } from "@patternfly/react-ico
 import { Resource } from "@inmanta/web-console-core";
 
 /** Status config which maps the compound state types to a displayed string output.
- * Used in the ResourceTableRow and CompoundResourceStatus.
+ * Used in the ResourcesTableRow and CompoundResourceStatus.
  */
 export const statusMapping: Record<Resource.CompoundState, string> = {
   // --- Blocked --

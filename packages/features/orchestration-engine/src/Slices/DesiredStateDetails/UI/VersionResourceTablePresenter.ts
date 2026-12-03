@@ -1,6 +1,6 @@
 import { Resource, words } from "@inmanta/web-console-core";
 import { createTablePresenter } from "@inmanta/web-console-ui/Presenters";
-import { RowFromVersion } from "./Row";
+import { RowFromVersion } from "./VersionResourceTableRow";
 
 /**
  * Table presenter for the resources of a desired state version.

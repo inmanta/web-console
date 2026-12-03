@@ -11,9 +11,9 @@ import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer";
 import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
 import { FactsTable } from "./FactsTable";
+import { FactsTableControls } from "./FactsTableControls";
 import { createFactsTablePresenter } from "./FactsTablePresenter";
 import { ConnectedFilterWidget } from "./FilterWidget";
-import { TableControls } from "./TableControls";
 
 /**
  * Page component for the Facts View.
@@ -21,6 +21,7 @@ import { TableControls } from "./TableControls";
  * @returns {React.FC} A React component that displays a list of facts
  */
 export const Page: React.FC = () => {
+  const tablePresenter = useMemo(() => createFactsTablePresenter(), []);
   const [isDrawerExpanded, setIsDrawerExpanded] = useState(false);
   const { currentPage, setCurrentPage, pageSize, setPageSize, filter, setFilter, sort, setSort } =
     usePaginatedTable<Filter, SortKey>({
@@ -42,8 +43,6 @@ export const Page: React.FC = () => {
     currentPage,
   }).useContinuous();
 
-  const tablePresenter = createFactsTablePresenter();
-
   if (isError) {
     return (
       <PageContainer pageTitle={words("facts.title")}>
@@ -58,7 +57,7 @@ export const Page: React.FC = () => {
         pageTitle={words("facts.title")}
         style={{ display: "flex", flexDirection: "column" }}
       >
-        <TableControls
+        <FactsTableControls
           paginationWidget={
             <PaginationWidget
               data={data}

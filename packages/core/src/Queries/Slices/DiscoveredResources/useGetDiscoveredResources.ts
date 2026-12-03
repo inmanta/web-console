@@ -3,6 +3,7 @@ import { UseQueryResult, keepPreviousData, useQuery } from "@tanstack/react-quer
 import { CurrentPage } from "@inmanta/web-console-core/Common/UrlState/useUrlStateWithCurrentPage";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { PageSize, Pagination } from "@inmanta/web-console-core/Domain";
+import { Filter } from "@inmanta/web-console-core/Domain/DiscoveredResourceFilter";
 import {
   useGet,
   REFETCH_INTERVAL,
@@ -21,16 +22,6 @@ export interface DiscoveredResource {
   resource_type: string;
   resource_id_value: string;
   agent: string;
-}
-
-export type SortKey = "discovered_resource_id";
-
-export interface Filter {
-  name?: string[];
-  discovered_resource_id?: string[];
-  type?: string[];
-  agent?: string[];
-  value?: string[];
 }
 
 /**

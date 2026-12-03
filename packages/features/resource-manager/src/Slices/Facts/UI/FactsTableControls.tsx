@@ -1,9 +1,7 @@
 import React from "react";
-import { Toolbar, ToolbarContent, ToolbarGroup, ToolbarItem } from "@patternfly/react-core";
+import { Toolbar, ToolbarContent, ToolbarItem } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
-import { CompileWidget } from "@inmanta/web-console-feature-orchestration-engine/Components/CompileWidget";
 import { FilterToggleButton } from "@inmanta/web-console-ui/Components/FilterDrawer";
-import { CompareSelectionWidget } from "./CompareSelectionWidget";
 
 interface Props {
   paginationWidget: React.ReactNode;
@@ -12,7 +10,18 @@ interface Props {
   activeFilterCount: number;
 }
 
-export const TableControls: React.FC<Props> = ({
+/**
+ * The toolbar above the facts table: the pagination and the toggle of the filter drawer.
+ *
+ * @Props {Props} - Component props.
+ *  @prop {React.ReactNode} paginationWidget - The pagination widget.
+ *  @prop {() => void} onToggleFilters - The function to toggle the filter drawer.
+ *  @prop {boolean} isDrawerExpanded - Whether the filter drawer is expanded.
+ *  @prop {number} activeFilterCount - The number of active filters.
+ *
+ * @returns {React.ReactElement} The rendered table controls.
+ */
+export const FactsTableControls: React.FC<Props> = ({
   paginationWidget,
   onToggleFilters,
   isDrawerExpanded,
@@ -20,12 +29,6 @@ export const TableControls: React.FC<Props> = ({
 }) => (
   <Toolbar>
     <ToolbarContent>
-      <ToolbarGroup>
-        <CompileWidget />
-      </ToolbarGroup>
-      <ToolbarGroup>
-        <CompareSelectionWidget />
-      </ToolbarGroup>
       <ToolbarItem variant="pagination">{paginationWidget}</ToolbarItem>
       <ToolbarItem>
         <FilterToggleButton

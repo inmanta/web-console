@@ -18,13 +18,24 @@ interface Props {
   activeFilterCount: number;
 }
 
-export const Controls: React.FC<Props> = ({
+/**
+ * The toolbar above the discovered resources table: the pagination and the toggle of the filter drawer.
+ *
+ * @Props {Props} - The props of the component
+ *  @prop {React.ReactNode} paginationWidget - The pagination widget
+ *  @prop {() => void} onToggleFilters - The function to toggle the filters drawer
+ *  @prop {boolean} isDrawerExpanded - Whether the filter drawer is expanded
+ *  @prop {number} activeFilterCount - The number of active filters
+ *
+ * @returns {React.FC} DiscoveredResourcesTableControls component
+ */
+export const DiscoveredResourcesTableControls: React.FC<Props> = ({
   paginationWidget,
   onToggleFilters,
   isDrawerExpanded,
   activeFilterCount,
 }) => (
-  <Toolbar aria-label="DesiredStateDetails-toolbar">
+  <Toolbar aria-label="DiscoveredResources-toolbar">
     <ToolbarContent>
       <ToolbarItem variant="pagination">{paginationWidget}</ToolbarItem>
       <ToolbarItem>

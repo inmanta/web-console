@@ -4,11 +4,11 @@ import { ParsedNumber, hasAnySetValue, words } from "@inmanta/web-console-core";
 import { usePaginatedTable } from "@inmanta/web-console-core/Common";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
+import { FilterWithDefaultHandling } from "@inmanta/web-console-core/Domain/DesiredStateFilter";
 import {
   useDeleteDesiredStateVersion,
   useGetDesiredStates,
 } from "@inmanta/web-console-core/Queries/Slices/DesiredState";
-import { Filter } from "@inmanta/web-console-feature-orchestration-engine/Slices/DesiredState/Core/Types";
 
 import { ConfirmUserActionForm } from "@inmanta/web-console-ui/Components/ConfirmUserActionForm";
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
@@ -17,8 +17,10 @@ import { FilterDrawer, countActiveFilters } from "@inmanta/web-console-ui/Compon
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer";
 import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
-import { TableControls, ConnectedFilterWidget } from "./Components";
 import { DesiredStatesTable } from "./DesiredStatesTable";
+import { DesiredStatesTableControls } from "./DesiredStatesTableControls";
+import { createDesiredStatesTablePresenter } from "./DesiredStatesTablePresenter";
+import { ConnectedFilterWidget } from "./FilterWidget";
 import { GetDesiredStatesContext } from "./GetDesiredStatesContext";
 import { CompareSelection, applyFilterDefaults } from "./Utils";
 
@@ -28,12 +30,13 @@ import { CompareSelection, applyFilterDefaults } from "./Utils";
  * @returns {React.FC} The rendered desired state page.
  */
 export const Page: React.FC = () => {
+  const tablePresenter = useMemo(() => createDesiredStatesTablePresenter(), []);
   const { triggerModal, closeModal } = useContext(ModalContext);
   const deleteVersion = useDeleteDesiredStateVersion();
   const { notifyError } = useAppAlert();
 
   const { currentPage, setCurrentPage, pageSize, setPageSize, filter, setFilter } =
-    usePaginatedTable<Filter>({
+    usePaginatedTable<FilterWithDefaultHandling>({
       route: "DesiredState",
       filterKeys: { date: "DateRange", version: "IntRange", disregardDefault: "Boolean" },
     });
@@ -99,13 +102,15 @@ export const Page: React.FC = () => {
 
   if (isError) {
     return (
-      <ErrorView
-        data-testid="ErrorView"
-        title={words("error")}
-        message={words("error.general")(error.message)}
-        ariaLabel="DesiredStatesView-Failed"
-        retry={refetch}
-      />
+      <PageContainer pageTitle={words("desiredState.title")}>
+        <ErrorView
+          data-testid="ErrorView"
+          title={words("error")}
+          message={words("error.general")(error.message)}
+          ariaLabel="DesiredStatesView-Failed"
+          retry={refetch}
+        />
+      </PageContainer>
     );
   }
 
@@ -125,7 +130,7 @@ export const Page: React.FC = () => {
             setDeleteModal,
           }}
         >
-          <TableControls
+          <DesiredStatesTableControls
             paginationWidget={
               <PaginationWidget
                 data={data}
@@ -151,7 +156,11 @@ export const Page: React.FC = () => {
             ) : (
               <Stack hasGutter style={{ flex: "1 1 auto", minHeight: 0, height: "100%" }}>
                 <StackItem isFilled style={{ minHeight: 0, height: "100%", overflow: "auto" }}>
-                  <DesiredStatesTable rows={data.data} aria-label="DesiredStatesView-Success" />
+                  <DesiredStatesTable
+                    aria-label="DesiredStatesView-Success"
+                    rows={tablePresenter.createRows(data.data)}
+                    tablePresenter={tablePresenter}
+                  />
                 </StackItem>
               </Stack>
             )}
@@ -161,5 +170,9 @@ export const Page: React.FC = () => {
     );
   }
 
-  return <LoadingView ariaLabel="DesiredStatesView-Loading" />;
+  return (
+    <PageContainer pageTitle={words("desiredState.title")}>
+      <LoadingView ariaLabel="DesiredStatesView-Loading" />
+    </PageContainer>
+  );
 };
