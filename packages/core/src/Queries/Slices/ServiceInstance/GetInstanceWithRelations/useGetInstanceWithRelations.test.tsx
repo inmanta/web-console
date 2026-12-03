@@ -1,10 +1,11 @@
 import React from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { renderHook, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { ServiceInstanceModel } from "@inmanta/web-console-core";
 import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { testInstance } from "./Test/serviceInstances";
 import { childModel, testService } from "./Test/services";
@@ -56,23 +57,13 @@ export const server = setupTestServer(
   })
 );
 
-const createWrapper = () => {
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: {
-        retry: false,
-      },
-    },
-  });
-
-  return ({ children }) => (
-    <TestMemoryRouter>
-      <QueryClientProvider client={queryClient}>
-        <MockedDependencyProvider>{children}</MockedDependencyProvider>
-      </QueryClientProvider>
-    </TestMemoryRouter>
-  );
-};
+const wrapper = ({ children }) => (
+  <TestMemoryRouter>
+    <QueryClientProvider client={testClient}>
+      <MockedDependencyProvider>{children}</MockedDependencyProvider>
+    </QueryClientProvider>
+  </TestMemoryRouter>
+);
 
 describe("useGetInstanceWithRelations", () => {
   // Establish API mocking before all tests.
@@ -86,7 +77,7 @@ describe("useGetInstanceWithRelations", () => {
     const { result } = renderHook(
       () => useGetInstanceWithRelations("test_id", false, testService).useOneTime(),
       {
-        wrapper: createWrapper(),
+        wrapper,
       }
     );
 
@@ -104,7 +95,7 @@ describe("useGetInstanceWithRelations", () => {
     const { result } = renderHook(
       () => useGetInstanceWithRelations("child_id", false, childModel).useOneTime(),
       {
-        wrapper: createWrapper(),
+        wrapper,
       }
     );
 
@@ -167,7 +158,7 @@ describe("useGetInstanceWithRelations", () => {
     const { result } = renderHook(
       () => useGetInstanceWithRelations("child_id", false, childModel).useOneTime(),
       {
-        wrapper: createWrapper(),
+        wrapper,
       }
     );
 
@@ -185,7 +176,7 @@ describe("useGetInstanceWithRelations", () => {
     const { result } = renderHook(
       () => useGetInstanceWithRelations("test_mpn_id", false, testService).useOneTime(),
       {
-        wrapper: createWrapper(),
+        wrapper,
       }
     );
 

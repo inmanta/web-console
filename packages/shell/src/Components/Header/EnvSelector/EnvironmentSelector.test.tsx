@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Router } from "react-router";
 import { createMemoryHistory } from "@remix-run/router";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { HttpResponse, http } from "msw";
@@ -18,7 +18,6 @@ import {
   Environment,
   MockedDependencyProvider,
   Project,
-  ModalProvider,
 } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
@@ -133,12 +132,11 @@ describe("EnvironmentSelector", () => {
       http.get("/api/v2/project", async () => HttpResponse.json({ data: Project.filterable }))
     );
 
-    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const history = createMemoryHistory();
 
     render(
       <Router location={history.location} navigator={history}>
-        <QueryClientProvider client={queryClient}>
+        <QueryClientProvider client={testClient}>
           <MockedDependencyProvider>
             <EnvSelectorWrapper onSelectEnvironment={() => {}} />
           </MockedDependencyProvider>
@@ -292,7 +290,7 @@ describe("EnvironmentSelector", () => {
       expect(screen.queryByText("test_user")).not.toBeInTheDocument();
     });
 
-    expect(screen.getByText("test-env1 (default)")).toBeVisible();
+    expect(await screen.findByText("test-env1 (default)")).toBeVisible();
   });
 
   test("GIVEN EnvironmentSelector WHEN jwt auth is enabled will display fetched username on load", async () => {
@@ -480,12 +478,10 @@ describe("EnvironmentSelector", () => {
           <QueryClientProvider client={testClient}>
             <AuthProvider config={undefined}>
               <AuthTestWrapper>
-                <ModalProvider>
-                  <EnvSelectorWrapper
-                    onSelectEnvironment={() => {}}
-                    selectedEnvironment={Environment.previewFilterable[0]}
-                  />
-                </ModalProvider>
+                <EnvSelectorWrapper
+                  onSelectEnvironment={() => {}}
+                  selectedEnvironment={Environment.previewFilterable[0]}
+                />
               </AuthTestWrapper>
             </AuthProvider>
           </QueryClientProvider>

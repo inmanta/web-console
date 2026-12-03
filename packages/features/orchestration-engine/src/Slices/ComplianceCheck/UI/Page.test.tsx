@@ -19,7 +19,6 @@ import {
   EnvironmentDetails,
   MockedDependencyProvider,
   ServiceInstance,
-  ModalProvider,
   stubRoute,
 } from "@inmanta/web-console-test-utils";
 import * as DesiredStateMock from "@inmanta/web-console-test-utils/Data/DesiredStateVersions";
@@ -108,7 +107,7 @@ function setup(search = "", env = EnvironmentDetails.env, page = <View version="
           routes={[...getFeatureRoutes([orchestrationEngineFeature]), stubRoute("ResourceDetails")]}
           env={env}
         >
-          <ModalProvider>{page}</ModalProvider>
+          {page}
         </MockedDependencyProvider>
       </QueryClientProvider>
     </TestMemoryRouter>
@@ -140,10 +139,7 @@ describe("ComplianceCheck page", () => {
   beforeEach(() => {
     mockResourceListViewport();
   });
-  afterEach(() => {
-    server.resetHandlers();
-    testClient.clear();
-  });
+  afterEach(() => server.resetHandlers());
   afterAll(() => server.close());
 
   test("GIVEN ComplianceCheck page THEN user sees latest dry run report", async () => {

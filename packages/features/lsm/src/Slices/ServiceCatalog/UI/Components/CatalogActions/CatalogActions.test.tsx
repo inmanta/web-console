@@ -6,7 +6,7 @@ import { configureAxe } from "jest-axe";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { defaultAuthContext } from "@inmanta/web-console-core/Auth";
-import { MockedDependencyProvider, ModalProvider } from "@inmanta/web-console-test-utils";
+import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { CatalogActions } from "./CatalogActions";
@@ -22,9 +22,7 @@ function setup() {
   const component = (
     <QueryClientProvider client={testClient}>
       <MockedDependencyProvider>
-        <ModalProvider>
-          <CatalogActions />
-        </ModalProvider>
+        <CatalogActions />
       </MockedDependencyProvider>
     </QueryClientProvider>
   );

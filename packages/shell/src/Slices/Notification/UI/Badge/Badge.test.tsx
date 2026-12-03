@@ -1,33 +1,16 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import { HttpResponse } from "msw";
 import { graphql } from "msw/graphql";
 import type { GetPartialNotificationsQuery } from "@inmanta/web-console-core/Domain/GraphQL/generated/graphql";
 import { GraphQLResponseBody } from "@inmanta/web-console-core/Queries/Helpers";
 import * as Mock from "@inmanta/web-console-shell/Slices/Notification/Test/mockData";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
+import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Badge } from "./Badge";
 
-function setup() {
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: {
-        retry: false,
-      },
-    },
-  });
+const setup = () => renderWithProviders(<Badge onClick={() => undefined} />);
 
-  const component = (
-    <QueryClientProvider client={queryClient}>
-      <MockedDependencyProvider>
-        <Badge onClick={() => undefined} />
-      </MockedDependencyProvider>
-    </QueryClientProvider>
-  );
-
-  return { component, queryClient };
-}
 const server = setupTestServer();
 
 describe("Badge", () => {
@@ -63,9 +46,7 @@ describe("Badge", () => {
           });
         })
       );
-      const { component, queryClient } = setup();
-
-      render(component);
+      setup();
 
       const button = await screen.findByRole("button", {
         name: "Badge-Success",
@@ -74,7 +55,7 @@ describe("Badge", () => {
       expect(button).toBeVisible();
       // Wait for the query to settle first — otherwise the `read` rows pass on the
       // identical loading default before the response is processed.
-      await waitFor(() => expect(queryClient.isFetching()).toBe(0));
+      await waitFor(() => expect(testClient.isFetching()).toBe(0));
       await waitFor(() => expect(button).toHaveAttribute("data-variant", variant));
     }
   );
@@ -87,8 +68,7 @@ describe("Badge", () => {
         })
       )
     );
-    const { component } = setup();
-    render(component);
+    setup();
 
     const badge = screen.getByRole("button", { name: "Badge-Success" });
     expect(badge).toBeVisible();
@@ -102,9 +82,7 @@ describe("Badge", () => {
         return HttpResponse.json({ errors: ["error"] }, { status: 500 });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
     expect(await screen.findByTestId("ToastAlert")).toBeVisible();
   });
 
@@ -114,9 +92,7 @@ describe("Badge", () => {
         return HttpResponse.json({ data: { data: null, errors: ["error"], extensions: {} } });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
     expect(await screen.findByTestId("ToastAlert")).toBeVisible();
   });
 });

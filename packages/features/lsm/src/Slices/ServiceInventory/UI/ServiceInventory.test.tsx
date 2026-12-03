@@ -13,7 +13,6 @@ import {
   ServiceInstance,
   Pagination,
   MockedDependencyProvider,
-  ModalProvider,
 } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
@@ -25,11 +24,9 @@ function setup(service = Service.a, pageSize = "") {
     <QueryClientProvider client={testClient}>
       <TestMemoryRouter initialEntries={[`/?env=aaa${pageSize}`]}>
         <MockedDependencyProvider features={[lsmFeature]}>
-          <ModalProvider>
-            <Page>
-              <ServiceInventory serviceName={service.name} service={service} />
-            </Page>
-          </ModalProvider>
+          <Page>
+            <ServiceInventory serviceName={service.name} service={service} />
+          </Page>
         </MockedDependencyProvider>
       </TestMemoryRouter>
     </QueryClientProvider>
@@ -44,10 +41,7 @@ describe("ServiceInventory", () => {
   const server = setupTestServer();
 
   beforeAll(() => server.listen());
-  afterEach(() => {
-    server.resetHandlers();
-    testClient.clear();
-  });
+  afterEach(() => server.resetHandlers());
   afterAll(() => server.close());
 
   // The unfiltered response used as the "before" state of the filter tests: two instances.
