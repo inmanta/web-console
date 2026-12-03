@@ -136,7 +136,11 @@ export const ConfirmationForm: React.FC<Props> = ({ environment, type }) => {
         </FormAlert>
       )}
       <FormGroup
-        label={<CustomLabel>{words("home.environment.promptInput")(environment.name)}</CustomLabel>}
+        label={
+          <CustomLabel>
+            {words("settings.tabs.environment.promptInput")(environment.name)}
+          </CustomLabel>
+        }
         type="text"
         fieldId="environmentName"
       >
@@ -159,7 +163,7 @@ export const ConfirmationForm: React.FC<Props> = ({ environment, type }) => {
               onClick={() => onConfirm(type)}
               isDisabled={validated !== "success" || isBusy}
             >
-              {words(`home.environment.${type}.warning.action`)}
+              {words(`settings.tabs.environment.${type}.warning.action`)}
             </Button>
           </FlexItem>
 

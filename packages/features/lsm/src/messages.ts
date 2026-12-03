@@ -48,10 +48,13 @@ export const lsmMessages = {
     `Create a new instance of ${serviceTitle} with the following parameters`,
   "inventory.addInstance.button": "Add instance",
   "inventory.createInstance.title": "Create instance",
+  "inventory.createInstance.route.label": "Create Instance",
   "inventory.editInstance.button": "Edit",
   "inventory.editInstance.title": "Edit instance",
+  "inventory.editInstance.route.label": "Edit Instance",
   "inventory.duplicateInstance.button": "Duplicate",
   "inventory.duplicateInstance.title": "Duplicate instance",
+  "inventory.duplicateInstance.route.label": "Duplicate Instance",
   "inventory.editInstance.failed": "Editing instance failed",
   "inventory.editInstance.header": (instanceId: string) =>
     `Edit the attributes of instance ${instanceId}`,
@@ -91,6 +94,7 @@ export const lsmMessages = {
   "instanceDetails.button": "Show instance",
   "instanceDetails.page.title": (serviceTitle: string, instance: string) =>
     `${serviceTitle}: ${instance}`,
+  "instanceDetails.route.label": (instance: string) => `Instance Details: ${instance}`,
   "instanceDetails.page.errorFallback": "Something went wrong retrieving the instance details",
   "instanceDetails.page.errorFallback.title": "Error",
   "instanceDetails.page.noData": "There is no data available to display.",
@@ -185,6 +189,7 @@ export const lsmMessages = {
    * Orders related text
    */
   "orders.title": "Orders Overview",
+  "orders.route.label": "Orders",
   "ordersDetails.title": "Order Details",
   "orders.column.created_at": "Created at",
   "orders.column.completed_at": "Completed at",

@@ -15,6 +15,7 @@ export const userManagementMessages = {
   /**
    * User Management
    */
+  "userManagement.title": "User Management",
   "userManagement.changePassword": "Change Password",
   "userManagement.changePassword.placeholder": "New Password...",
   "userManagement.changePassword.currentPassword": "Current Password",
