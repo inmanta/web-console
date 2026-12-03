@@ -1966,7 +1966,7 @@ __metadata:
     "@patternfly/react-log-viewer": "npm:^6.5.0"
     "@patternfly/react-table": "npm:^6.7.0"
     "@tanstack/react-query": "npm:^5.108.4"
-    "@tanstack/react-virtual": "npm:^3.14.30"
+    "@tanstack/react-virtual": "npm:^3.14.31"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     "@testing-library/user-event": "npm:^14.6.13"
@@ -4307,15 +4307,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/react-virtual@npm:^3.14.30":
-  version: 3.14.30
-  resolution: "@tanstack/react-virtual@npm:3.14.30"
+"@tanstack/react-virtual@npm:^3.14.31":
+  version: 3.14.31
+  resolution: "@tanstack/react-virtual@npm:3.14.31"
   dependencies:
-    "@tanstack/virtual-core": "npm:3.19.15"
+    "@tanstack/virtual-core": "npm:3.19.16"
   peerDependencies:
     react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
     react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-  checksum: 10/c00429533a76ec34ca20724b729dee0a6718e16886e13f59fb0d14c6f48272521d4630d77a05d3360ce5818107b982cacd2f44e876d3472354b73f4fdba4d516
+  checksum: 10/616a945819acc0f35d7283dbf740c71e1b75bac6b0a4ddcb0dcf8ca47c7518fe4f1bddb8aa6c74b16aae49a7378a4ea09e60ffd3c26cb9a16da1fed11cb79bc9
   languageName: node
   linkType: hard
 
@@ -4344,10 +4344,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/virtual-core@npm:3.19.15":
-  version: 3.19.15
-  resolution: "@tanstack/virtual-core@npm:3.19.15"
-  checksum: 10/c7afa12e89318bb93aa6a9088d0a87e3d347ed296ecf335a5ea431247e3518501c6a6436e380a24c4cf89170e9b631cd8772dac1546b03bc7dc74c96d246e534
+"@tanstack/virtual-core@npm:3.19.16":
+  version: 3.19.16
+  resolution: "@tanstack/virtual-core@npm:3.19.16"
+  checksum: 10/2376edd2f05a0b4f91faa8001fbbf463c40bae4710adc697e84d385d3ff1d9c0668d4bc2b794cf7ef3ad76fbb8967451ee249115a74024e3fffad205850f0472
   languageName: node
   linkType: hard
 
