@@ -38,7 +38,8 @@ export const ResourceTableRow: React.FC<{
             gap={{ default: "gapNone" }}
             flexWrap={{ default: "nowrap" }}
             alignItems={{ default: "alignItemsCenter" }}
-            style={{ height: "100%", justifySelf: "flex-end" }}
+            justifyContent={{ default: "justifyContentFlexEnd" }}
+            style={{ height: "100%" }}
           >
             <Bullseye style={{ width: "20px" }}>
               {row.status.isDeploying && <BlinkingDot $size={10} />}
