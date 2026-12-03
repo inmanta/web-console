@@ -12,6 +12,7 @@ import { CopyIcon, ToolsIcon } from "@patternfly/react-icons";
 import styled from "styled-components";
 import { getServiceTitle, words } from "@inmanta/web-console-core";
 import { DependencyContext, useVisibleLinkActions } from "@inmanta/web-console-core/Dependency";
+import { useNavigateTo } from "@inmanta/web-console-core/Routing";
 import {
   getAvailableStateTargets,
   getExpertStateTargets,
@@ -19,9 +20,13 @@ import {
   isTransferDisabled,
   StateTarget,
 } from "@inmanta/web-console-feature-lsm/Common/StateUtils";
+import {
+  DeleteAction,
+  DestroyAction,
+} from "@inmanta/web-console-feature-lsm/Components/InstanceActions";
 import { InstanceDetailsContext } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Core/Context";
 import { Link } from "@inmanta/web-console-ui/Components/Link";
-import { DeleteAction, DestroyAction, ExpertStateTransfer, StateAction } from "./Actions";
+import { ExpertStateTransfer, StateAction } from "./Actions";
 
 /**
  * The InstanceActions Component
@@ -46,13 +51,15 @@ export const InstanceActions: React.FC = () => {
   const deleteTransfer = getTransferForType(instance, "on_delete", serviceModelQuery.data);
   const deleteDisabled = instance.deleted || deleteTransfer === undefined;
   const serviceTitle = getServiceTitle(instance.service_entity, serviceModelQuery.data);
+  const displayIdentity = instance.service_identity_attribute_value ?? instance.id;
+  const navigateTo = useNavigateTo();
+  const environment = environmentHandler.useId();
 
   const actions = useVisibleLinkActions("instance.actions");
   const context = { service: instance.service_entity, instance: instance.id, editDisabled };
 
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
   const [isExpertDropdownOpen, setIsExpertDropdownOpen] = useState<boolean>(false);
-  const [blockedInterface, setBlockedInterface] = useState<boolean>(false);
 
   const stateTargets: StateTarget[] = getAvailableStateTargets(
     instance.state,
@@ -91,33 +98,33 @@ export const InstanceActions: React.FC = () => {
       {environmentHandler.useIsExpertModeEnabled() && (
         <Dropdown
           isOpen={isExpertDropdownOpen}
-          onOpenChange={(isOpen: boolean) => !blockedInterface && setIsExpertDropdownOpen(isOpen)}
+          onOpenChange={(isOpen: boolean) => setIsExpertDropdownOpen(isOpen)}
           toggle={expertToggle}
+          shouldFocusToggleOnSelect
           isScrollable
         >
           <DropdownList>
             <DestroyAction
-              instance_display_identity={instance.service_identity_attribute_value ?? instance.id}
-              instance_id={instance.id}
+              id={instance.id}
               service_entity={instance.service_entity}
-              serviceTitle={serviceTitle}
               version={instance.version}
-              collapseToggle={() => setIsExpertDropdownOpen(false)}
-              setInterfaceBlocked={setBlockedInterface}
+              displayIdentity={displayIdentity}
+              serviceTitle={serviceTitle}
+              onModalOpen={() => setIsExpertDropdownOpen(false)}
+              onDestroyed={() =>
+                navigateTo("Inventory", { service: instance.service_entity }, `?env=${environment}`)
+              }
             />
             {!instance.deleted && expertStateTargets.length > 0 && (
               <>
                 <Divider component="li" />
                 <ExpertStateTransfer
                   targets={expertStateTargets}
-                  instance_display_identity={
-                    instance.service_identity_attribute_value ?? instance.id
-                  }
-                  instance_id={instance.id}
+                  id={instance.id}
                   service_entity={instance.service_entity}
                   version={instance.version}
-                  collapseToggle={() => setIsExpertDropdownOpen(false)}
-                  setInterfaceBlocked={setBlockedInterface}
+                  displayIdentity={displayIdentity}
+                  onModalOpen={() => setIsExpertDropdownOpen(false)}
                 />
               </>
             )}
@@ -126,8 +133,9 @@ export const InstanceActions: React.FC = () => {
       )}
       <Dropdown
         isOpen={isDropdownOpen}
-        onOpenChange={(isOpen: boolean) => !blockedInterface && setIsDropdownOpen(isOpen)}
+        onOpenChange={(isOpen: boolean) => setIsDropdownOpen(isOpen)}
         toggle={toggle}
+        shouldFocusToggleOnSelect
         popperProps={{ position: "right" }}
         containsFlyout
       >
@@ -168,15 +176,14 @@ export const InstanceActions: React.FC = () => {
             </Link>
           </DropdownItem>
           <DeleteAction
-            isDisabled={deleteDisabled}
+            id={instance.id}
             service_entity={instance.service_entity}
-            serviceTitle={serviceTitle}
-            instance_display_identity={instance.service_identity_attribute_value ?? instance.id}
-            instance_id={instance.id}
             version={instance.version}
+            displayIdentity={displayIdentity}
+            serviceTitle={serviceTitle}
+            isDisabled={deleteDisabled}
             webConfirm={deleteTransfer?.annotations?.web_confirm}
-            collapseToggle={() => setIsDropdownOpen(false)}
-            setInterfaceBlocked={setBlockedInterface}
+            onModalOpen={() => setIsDropdownOpen(false)}
           />
           {stateTargets.length > 0 && (
             <>
@@ -185,14 +192,11 @@ export const InstanceActions: React.FC = () => {
                 <StateAction
                   targets={primaryStateTargets}
                   advancedTargets={advancedStateTargets}
-                  instance_display_identity={
-                    instance.service_identity_attribute_value ?? instance.id
-                  }
-                  instance_id={instance.id}
+                  id={instance.id}
                   service_entity={instance.service_entity}
                   version={instance.version}
-                  collapseToggle={() => setIsDropdownOpen(false)}
-                  setInterfaceBlocked={setBlockedInterface}
+                  displayIdentity={displayIdentity}
+                  onModalOpen={() => setIsDropdownOpen(false)}
                 />
               </DropdownGroup>
             </>

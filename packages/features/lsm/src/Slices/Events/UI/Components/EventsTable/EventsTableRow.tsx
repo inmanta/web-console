@@ -7,9 +7,9 @@ import {
 } from "@patternfly/react-core";
 import { ExpandableRowContent, Tbody, Td, Tr } from "@patternfly/react-table";
 import { EventRow, words } from "@inmanta/web-console-core";
+import { CompileReportLink } from "@inmanta/web-console-feature-lsm/Components/CompileReportLink";
 import { EventIcon } from "@inmanta/web-console-feature-lsm/Components/EventIcon";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
-import { CompileReportLink } from "./CompileReportLink";
 
 interface Props {
   index: number;
