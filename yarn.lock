@@ -1938,7 +1938,7 @@ __metadata:
     jest-axe: "npm:^11.0.0"
     markdown-it: "npm:^15.0.3"
     markdown-it-emoji: "npm:^3.1.0"
-    mermaid: "npm:^12.4.0"
+    mermaid: "npm:^12.4.1"
     monaco-editor: "npm:^0.58.0"
     msw: "npm:^3.0.8"
     react: "npm:^19.3.1"
@@ -2105,7 +2105,7 @@ __metadata:
     "@types/jest-axe": "npm:^3.5.9"
     happy-dom: "npm:^21.0.4"
     jest-axe: "npm:^11.0.0"
-    mermaid: "npm:^12.4.0"
+    mermaid: "npm:^12.4.1"
     monaco-editor: "npm:^0.58.0"
     msw: "npm:^3.0.8"
     react: "npm:^19.3.1"
@@ -10470,9 +10470,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mermaid@npm:^12.4.0":
-  version: 12.4.0
-  resolution: "mermaid@npm:12.4.0"
+"mermaid@npm:^12.4.1":
+  version: 12.4.1
+  resolution: "mermaid@npm:12.4.1"
   dependencies:
     "@braintree/sanitize-url": "npm:^7.1.2"
     "@iconify/utils": "npm:^3.0.2"
@@ -10496,7 +10496,7 @@ __metadata:
     roughjs: "npm:^4.6.6"
     stylis: "npm:^4.3.6"
     ts-dedent: "npm:^2.2.0"
-  checksum: 10/8b786df07fb78eda70e94042c5dbbc3cc0bf180a5a850c22959011a0c0fc9fd26b1ad19f21c3e473aba3c65583ab76975a81d9a414e756defad0c470e09f29cf
+  checksum: 10/4dbbea5390b62beddd5feffe351883671e9126f4ac8fc36e9709ed1e68df950b8f86b756df7c0bf9af2cbffa3802d396e9b10392da20c7acd2ab862efd607c49
   languageName: node
   linkType: hard
 
