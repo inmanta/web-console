@@ -6,28 +6,23 @@ import {
   FormFieldData,
   ModelVersionSource,
   ResourceActionRunner,
-  getFeatureRoutes,
   RouteFactory,
 } from "@inmanta/web-console-core";
 import { AuthContextInterface, defaultAuthContext } from "@inmanta/web-console-core/Auth";
-import { PrimaryArchiveHelper } from "@inmanta/web-console-core/Common";
-import { DependencyProvider } from "@inmanta/web-console-core/Dependency";
 import { FileFetcherImpl } from "@inmanta/web-console-core/Dependency/FileFetcher";
 import { FormFieldDataImpl } from "@inmanta/web-console-core/Dependency/FormFieldData";
 import { ModelVersionSourceImpl } from "@inmanta/web-console-core/Dependency/ModelVersionSource";
 import { ResourceActionRunnerImpl } from "@inmanta/web-console-core/Dependency/ResourceActionRunner";
 import { EnvironmentPreview } from "@inmanta/web-console-core/Queries/Slices/Environment";
-import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
 import { EnvironmentDetails } from "@inmanta/web-console-test-utils/Data";
 import {
   MockEnvironmentHandler,
   MockOrchestratorProvider,
   MockFileManager,
 } from "@inmanta/web-console-test-utils/Mock";
-import { AppAlertProvider } from "@inmanta/web-console-ui/Components/AppAlertProvider";
-import { UrlManagerImpl } from "@inmanta/web-console-ui/Utils";
+import { AppProviders } from "@inmanta/web-console-ui/Components/AppProviders";
 
-interface Props {
+export interface MockedDependencyProviderProps {
   env?: FlatEnvironment;
   authHelper?: AuthContextInterface;
   isCompiling?: boolean;
@@ -55,48 +50,40 @@ interface Props {
 }
 
 /**
- * MockedDependencyProvider is a component that provides the dependencies for the tested component.
+ * Provides the dependencies, alerts and modal of the app, like the shell's `Injector`, with test
+ * implementations: the environment is `env`, and the orchestrator and file manager are mocks.
  *
- * @returns {React.FC<React.PropsWithChildren<Props>>}
+ * @returns {React.FC<React.PropsWithChildren<MockedDependencyProviderProps>>}
  */
-export const MockedDependencyProvider: React.FC<React.PropsWithChildren<Props>> = ({
+export const MockedDependencyProvider: React.FC<
+  React.PropsWithChildren<MockedDependencyProviderProps>
+> = ({
   env = EnvironmentDetails.env,
   authHelper = defaultAuthContext,
   isCompiling = false,
   allEnvironments = [],
   features = [],
-  routes = getFeatureRoutes(features),
+  routes,
   fileFetcher = FileFetcherImpl,
   formFieldData = FormFieldDataImpl,
   modelVersionSource = ModelVersionSourceImpl,
   resourceActionRunner = ResourceActionRunnerImpl,
   children,
-}) => {
-  const baseUrl = "";
-  const routeManager = PrimaryRouteManager(baseUrl, routes);
-  const environmentHandler = MockEnvironmentHandler(env, isCompiling, allEnvironments);
-  const orchestratorProvider = new MockOrchestratorProvider();
-  const urlManager = new UrlManagerImpl(orchestratorProvider, baseUrl);
-  const fileManager = new MockFileManager();
-  const archiveHelper = new PrimaryArchiveHelper(fileManager);
-
-  return (
-    <DependencyProvider
-      dependencies={{
-        routeManager,
-        orchestratorProvider,
-        urlManager,
-        environmentHandler,
-        archiveHelper,
-        authHelper,
-        fileFetcher,
-        formFieldData,
-        modelVersionSource,
-        resourceActionRunner,
-        features,
-      }}
-    >
-      <AppAlertProvider>{children}</AppAlertProvider>
-    </DependencyProvider>
-  );
-};
+}) => (
+  <AppProviders
+    baseUrl=""
+    basePathname=""
+    features={features}
+    routes={routes}
+    orchestratorProvider={new MockOrchestratorProvider()}
+    fileManager={new MockFileManager()}
+    authHelper={authHelper}
+    createEnvironmentHandler={() => MockEnvironmentHandler(env, isCompiling, allEnvironments)}
+    fileFetcher={fileFetcher}
+    formFieldData={formFieldData}
+    modelVersionSource={modelVersionSource}
+    resourceActionRunner={resourceActionRunner}
+  >
+    {children}
+  </AppProviders>
+);

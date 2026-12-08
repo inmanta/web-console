@@ -737,7 +737,7 @@ describe("ConfigurationTab", () => {
 
     render(component);
 
-    const row = screen.getByRole("row", {
+    const row = await screen.findByRole("row", {
       name: "Row-autostart_agent_map",
     });
 

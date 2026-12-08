@@ -3,6 +3,7 @@ import React from "react";
 import { loader } from "@monaco-editor/react";
 import * as monaco from "monaco-editor";
 import dayjs from "@inmanta/web-console-core/dayjs";
+import { testClient } from "./Utils/react-query-setup";
 import {
   isTestServerListening,
   recordUnmockedRequest,
@@ -143,6 +144,9 @@ window.happyDOM.settings.fetch.interceptor = {
 
 // Runs after the test file's own afterAll, which closes its test server.
 afterAll(() => stopFallbackServer());
+
+// Every test starts with an empty cache in the shared query client, like the app on page load.
+afterEach(() => testClient.clear());
 
 // A request without a mock fails the test that sent it.
 afterEach(() => {

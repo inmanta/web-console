@@ -188,10 +188,7 @@ describe("DesiredStateCompare", () => {
     mockResourceListViewport();
   });
 
-  afterEach(() => {
-    testClient.clear();
-    server.resetHandlers();
-  });
+  afterEach(() => server.resetHandlers());
 
   afterAll(() => {
     server.close();

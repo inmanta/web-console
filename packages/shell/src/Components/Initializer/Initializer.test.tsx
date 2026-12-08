@@ -1,7 +1,6 @@
 import React from "react";
 import { act } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { HttpResponse, http } from "msw";
 import { graphql } from "msw/graphql";
@@ -14,7 +13,9 @@ import type { GetEnvironmentPreviewQuery } from "@inmanta/web-console-core/Domai
 import { GraphQLResponseBody } from "@inmanta/web-console-core/Queries/Helpers";
 import { GetEnvironmentPreviewKey } from "@inmanta/web-console-core/Queries/Slices/Environment";
 import { getServerStatusKey } from "@inmanta/web-console-core/Queries/Slices/Server";
-import { MockedDependencyProvider, ServerStatus } from "@inmanta/web-console-test-utils";
+import { ServerStatus } from "@inmanta/web-console-test-utils";
+import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Initializer } from "./Initializer";
 
@@ -22,10 +23,6 @@ const queryBase = graphql.link("/api/v2/graphql");
 
 const accessPolicyMessage = "Request is not allowed by the access policy.";
 const proxyErrorPage = "<html><body><h1>502 Bad Gateway</h1></body></html>";
-
-function createQueryClient(): QueryClient {
-  return new QueryClient({ defaultOptions: { queries: { retry: false } } });
-}
 
 const environmentPreviewSuccess = () =>
   HttpResponse.json<GraphQLResponseBody<GetEnvironmentPreviewQuery>>({
@@ -50,15 +47,12 @@ const environmentPreviewSuccess = () =>
     },
   });
 
-function setup(queryClient: QueryClient, authHelper: AuthContextInterface = defaultAuthContext) {
-  return (
-    <QueryClientProvider client={queryClient}>
-      <MockedDependencyProvider authHelper={authHelper}>
-        <Initializer>
-          <div>shell-content</div>
-        </Initializer>
-      </MockedDependencyProvider>
-    </QueryClientProvider>
+function setup(authHelper: AuthContextInterface = defaultAuthContext) {
+  renderWithProviders(
+    <Initializer>
+      <div>shell-content</div>
+    </Initializer>,
+    { authHelper }
   );
 }
 
@@ -75,7 +69,7 @@ describe("Initializer", () => {
       queryBase.operation(environmentPreviewSuccess)
     );
 
-    render(setup(createQueryClient()));
+    setup();
 
     expect(await screen.findByText("shell-content")).toBeVisible();
   });
@@ -86,7 +80,7 @@ describe("Initializer", () => {
       queryBase.operation(environmentPreviewSuccess)
     );
 
-    render(setup(createQueryClient()));
+    setup();
 
     await waitFor(() => expect(document.title).toBe(ServerStatus.withLsm.product));
   });
@@ -97,7 +91,7 @@ describe("Initializer", () => {
       queryBase.operation(environmentPreviewSuccess)
     );
 
-    render(setup(createQueryClient()));
+    setup();
 
     expect(await screen.findByRole("region", { name: "Initializer-Error" })).toBeVisible();
     expect(screen.queryByText("shell-content")).not.toBeInTheDocument();
@@ -109,7 +103,7 @@ describe("Initializer", () => {
       queryBase.operation(() => HttpResponse.error())
     );
 
-    render(setup(createQueryClient()));
+    setup();
 
     expect(await screen.findByRole("region", { name: "Initializer-Error" })).toBeVisible();
     expect(screen.queryByText("shell-content")).not.toBeInTheDocument();
@@ -125,7 +119,7 @@ describe("Initializer", () => {
       )
     );
 
-    render(setup(createQueryClient(), { ...defaultAuthContext, isDisabled: () => false, logout }));
+    setup({ ...defaultAuthContext, isDisabled: () => false, logout });
 
     expect(
       await screen.findByText(
@@ -147,7 +141,7 @@ describe("Initializer", () => {
       queryBase.operation(environmentPreviewSuccess)
     );
 
-    render(setup(createQueryClient(), { ...defaultAuthContext, isDisabled: () => false }));
+    setup({ ...defaultAuthContext, isDisabled: () => false });
 
     expect(
       await screen.findByText(
@@ -164,7 +158,7 @@ describe("Initializer", () => {
       queryBase.operation(environmentPreviewSuccess)
     );
 
-    render(setup(createQueryClient()));
+    setup();
 
     expect(await screen.findByText(words("error.response.unreachable")(502))).toBeVisible();
     expect(screen.queryByText(/Bad Gateway/)).not.toBeInTheDocument();
@@ -175,8 +169,6 @@ describe("Initializer", () => {
   });
 
   test("GIVEN EnvironmentPreview succeeded once THEN a later background poll failure keeps the shell rendered and signals the header status", async () => {
-    const queryClient = createQueryClient();
-
     let callCount = 0;
 
     server.use(
@@ -192,12 +184,12 @@ describe("Initializer", () => {
 
     document.addEventListener("status-down", onStatusDown);
 
-    render(setup(queryClient));
+    setup();
 
     expect(await screen.findByText("shell-content")).toBeVisible();
 
     await act(async () => {
-      await queryClient.refetchQueries({ queryKey: GetEnvironmentPreviewKey.list([]) });
+      await testClient.refetchQueries({ queryKey: GetEnvironmentPreviewKey.list([]) });
     });
 
     await waitFor(() => expect(onStatusDown).toHaveBeenCalled());
@@ -209,8 +201,6 @@ describe("Initializer", () => {
   });
 
   test("GIVEN serverStatus succeeded once THEN a later refetch failure (e.g. on window focus) keeps the shell rendered and signals the header status", async () => {
-    const queryClient = createQueryClient();
-
     let callCount = 0;
 
     server.use(
@@ -228,12 +218,12 @@ describe("Initializer", () => {
 
     document.addEventListener("status-down", onStatusDown);
 
-    render(setup(queryClient));
+    setup();
 
     expect(await screen.findByText("shell-content")).toBeVisible();
 
     await act(async () => {
-      await queryClient.refetchQueries({ queryKey: getServerStatusKey.root() });
+      await testClient.refetchQueries({ queryKey: getServerStatusKey.root() });
     });
 
     await waitFor(() => expect(onStatusDown).toHaveBeenCalled());

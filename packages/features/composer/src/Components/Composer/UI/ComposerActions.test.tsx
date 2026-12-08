@@ -1,11 +1,10 @@
 import React from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { HttpResponse, http } from "msw";
 import { ServiceOrderItemRequest, words } from "@inmanta/web-console-core";
 import { stubRoute } from "@inmanta/web-console-test-utils/Inject/stubRoute";
-import { baseSetup } from "@inmanta/web-console-test-utils/Utils/base-setup";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { inventoryInstance, parentService } from "../Test/serviceModels";
 import { instanceShapes, toCanvasState } from "../Test/shapes";
@@ -19,10 +18,7 @@ const server = setupTestServer();
 
 describe("ComposerActions", () => {
   beforeAll(() => server.listen());
-  afterEach(() => {
-    server.resetHandlers();
-    testClient.clear();
-  });
+  afterEach(() => server.resetHandlers());
   afterAll(() => server.close());
 
   it("saves the card positions with the edited instance's id and version when it deploys", async () => {
@@ -53,18 +49,15 @@ describe("ComposerActions", () => {
       http.post("/lsm/v2/order", () => HttpResponse.json({ message: "no" }, { status: 500 }))
     );
 
-    render(
-      baseSetup(
-        <ComposerTestProvider
-          shapes={toCanvasState(...instanceShapes(instance, parentService))}
-          serviceInstance={instance}
-          serviceOrderItems={new Map([[instance.id, orderItem]])}
-        >
-          <ComposerActions serviceName={parentService.name} editable />
-        </ComposerTestProvider>,
-        [],
-        [stubRoute("Dashboard"), stubRoute("Catalog"), stubRoute("Inventory")]
-      ).component
+    renderWithProviders(
+      <ComposerTestProvider
+        shapes={toCanvasState(...instanceShapes(instance, parentService))}
+        serviceInstance={instance}
+        serviceOrderItems={new Map([[instance.id, orderItem]])}
+      >
+        <ComposerActions serviceName={parentService.name} editable />
+      </ComposerTestProvider>,
+      { routes: [stubRoute("Dashboard"), stubRoute("Catalog"), stubRoute("Inventory")] }
     );
 
     await userEvent.click(screen.getByRole("button", { name: words("deploy") }));

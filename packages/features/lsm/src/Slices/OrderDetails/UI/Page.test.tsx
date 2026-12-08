@@ -1,14 +1,13 @@
 import { act } from "react";
 import { Page } from "@patternfly/react-core";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { delay, http, HttpResponse } from "msw";
 import { getFeatureRoutes, words } from "@inmanta/web-console-core";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
 import { stubRoute } from "@inmanta/web-console-test-utils";
-import { baseSetup } from "@inmanta/web-console-test-utils/Utils/base-setup";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import {
   responseCompletedOrder,
@@ -45,12 +44,6 @@ describe("Order Details", () => {
   beforeEach(() => {
     server.resetHandlers();
   });
-  afterEach(() => {
-    // All tests in this file share the same query id ("1234"), so the query cache must be
-    // cleared between tests, otherwise a fresh render can briefly serve a previous test's
-    // cached order data instead of the new mocked response.
-    testClient.clear();
-  });
   afterAll(() => {
     server.close();
   });
@@ -64,9 +57,7 @@ describe("Order Details", () => {
       })
     );
 
-    const { component } = baseSetup(DetailsPage, [lsmFeature], routes);
-
-    render(component);
+    renderWithProviders(DetailsPage, { features: [lsmFeature], routes });
 
     expect(
       await screen.findByRole("region", { name: "OrderDetailsView-Loading" })
@@ -90,9 +81,7 @@ describe("Order Details", () => {
       })
     );
 
-    const { component } = baseSetup(DetailsPage, [lsmFeature], routes);
-
-    render(component);
+    renderWithProviders(DetailsPage, { features: [lsmFeature], routes });
 
     expect(
       await screen.findByRole("generic", { name: "OrderDetailsView-Success" })
@@ -128,9 +117,7 @@ describe("Order Details", () => {
       })
     );
 
-    const { component } = baseSetup(DetailsPage, [lsmFeature], routes);
-
-    render(component);
+    renderWithProviders(DetailsPage, { features: [lsmFeature], routes });
 
     expect(
       await screen.findByRole("generic", { name: "OrderDetailsView-Success" })
@@ -181,9 +168,7 @@ describe("Order Details", () => {
       })
     );
 
-    const { component } = baseSetup(DetailsPage, [lsmFeature]);
-
-    render(component);
+    renderWithProviders(DetailsPage, { features: [lsmFeature] });
 
     await userEvent.click((await screen.findAllByLabelText("Details"))[0]);
     const rowDetails = await screen.findByLabelText("Expanded-Details");
@@ -199,9 +184,7 @@ describe("Order Details", () => {
       })
     );
 
-    const { component } = baseSetup(DetailsPage, [lsmFeature], routes);
-
-    render(component);
+    renderWithProviders(DetailsPage, { features: [lsmFeature], routes });
 
     expect(
       await screen.findByRole("generic", { name: "OrderDetailsView-Success" })
@@ -253,9 +236,7 @@ describe("Order Details", () => {
       })
     );
 
-    const { component } = baseSetup(DetailsPage, [lsmFeature]);
-
-    render(component);
+    renderWithProviders(DetailsPage, { features: [lsmFeature] });
 
     await userEvent.click(await screen.findByLabelText("Details"));
     const rowDetails = await screen.findByLabelText("Expanded-Details");
@@ -272,9 +253,7 @@ describe("Order Details", () => {
       })
     );
 
-    const { component } = baseSetup(DetailsPage, [lsmFeature], routes);
-
-    render(component);
+    renderWithProviders(DetailsPage, { features: [lsmFeature], routes });
 
     expect(
       await screen.findByRole("generic", { name: "OrderDetailsView-Success" })
@@ -341,9 +320,7 @@ describe("Order Details", () => {
         })
       );
 
-      const { component } = baseSetup(DetailsPage, [lsmFeature], routes);
-
-      render(component);
+      renderWithProviders(DetailsPage, { features: [lsmFeature], routes });
 
       expect(
         await screen.findByRole("generic", { name: "OrderDetailsView-Success" })
@@ -383,9 +360,7 @@ describe("Order Details", () => {
         })
       );
 
-      const { component } = baseSetup(DetailsPage, [lsmFeature], routes);
-
-      render(component);
+      renderWithProviders(DetailsPage, { features: [lsmFeature], routes });
 
       expect(
         await screen.findByRole("generic", { name: "OrderDetailsView-Success" })

@@ -1,5 +1,5 @@
 import { act } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
@@ -9,6 +9,7 @@ import { KeycloakAuthConfig, LocalConfig } from "@inmanta/web-console-core/Auth"
 import * as CookieHelper from "@inmanta/web-console-core/Common/CookieHelper";
 import { AuthProvider } from "@inmanta/web-console-shell/Auth/AuthProvider";
 import { AuthTestWrapper } from "@inmanta/web-console-test-utils/Inject";
+import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Login } from "./Page";
 
@@ -23,19 +24,15 @@ vi.mock("react-router", async (importOriginal) => {
   };
 });
 
-const setup = (config: KeycloakAuthConfig | LocalConfig | undefined) => {
-  const queryClient = new QueryClient();
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      <AuthProvider config={config}>
-        <AuthTestWrapper>
-          <Login />
-        </AuthTestWrapper>
-      </AuthProvider>
-    </QueryClientProvider>
-  );
-};
+const setup = (config: KeycloakAuthConfig | LocalConfig | undefined) => (
+  <QueryClientProvider client={testClient}>
+    <AuthProvider config={config}>
+      <AuthTestWrapper>
+        <Login />
+      </AuthTestWrapper>
+    </AuthProvider>
+  </QueryClientProvider>
+);
 
 describe("Login", () => {
   it("login page is properly rendered with PatternFly components", async () => {

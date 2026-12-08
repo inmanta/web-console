@@ -5,11 +5,7 @@ import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
-import {
-  EnvironmentDetails,
-  MockedDependencyProvider,
-  ModalProvider,
-} from "@inmanta/web-console-test-utils";
+import { EnvironmentDetails, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { AgentsActionsButton } from "./AgentsActionsButton";
@@ -25,9 +21,7 @@ function setup(halted: boolean = false, isDisabled: boolean = false) {
   const component = (
     <QueryClientProvider client={testClient}>
       <MockedDependencyProvider env={{ ...EnvironmentDetails.env, halted }}>
-        <ModalProvider>
-          <AgentsActionsButton isDisabled={isDisabled} />
-        </ModalProvider>
+        <AgentsActionsButton isDisabled={isDisabled} />
       </MockedDependencyProvider>
     </QueryClientProvider>
   );

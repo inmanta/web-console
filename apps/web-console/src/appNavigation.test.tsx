@@ -1,6 +1,5 @@
 import { act } from "react";
-import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { axe } from "jest-axe";
 import { FeatureModule, RouteFactory, words } from "@inmanta/web-console-core";
 import { environmentFeature } from "@inmanta/web-console-feature-environment";
@@ -11,11 +10,8 @@ import * as Resource from "@inmanta/web-console-feature-resource-manager/Slices/
 import { Navigation } from "@inmanta/web-console-shell/Components/Sidebar/Navigation/Navigation";
 // Loads the shell's words (the navigation group labels) into WordsRegistry for this test.
 import type {} from "@inmanta/web-console-shell/messages";
-import {
-  MockedDependencyProvider,
-  MockOrchestratorProvider,
-} from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { MockOrchestratorProvider } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { app } from "./app";
 
 function setup(
@@ -24,23 +20,12 @@ function setup(
   routes?: RouteFactory[],
   features?: FeatureModule[]
 ) {
-  const queryClient = new QueryClient();
-
-  const component = (
-    <QueryClientProvider client={queryClient}>
-      <TestMemoryRouter initialEntries={initialEntries}>
-        <MockedDependencyProvider
-          isCompiling={isCompiling}
-          routes={routes}
-          features={features ?? app.features}
-        >
-          <Navigation environment="env" />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return { component };
+  return renderWithProviders(<Navigation environment="env" />, {
+    initialEntries,
+    isCompiling,
+    routes,
+    features: features ?? app.features,
+  });
 }
 
 describe("Navigation", () => {
@@ -49,8 +34,7 @@ describe("Navigation", () => {
   });
 
   test("GIVEN Navigation THEN it should be accessible", async () => {
-    const { component } = setup();
-    const { container } = render(component);
+    const { container } = setup();
 
     await act(async () => {
       expect(await axe(container)).toHaveNoViolations();
@@ -58,9 +42,7 @@ describe("Navigation", () => {
   });
 
   test("GIVEN Navigation WHEN lsm enabled THEN shows all navigation items", () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const navigation = screen.getByRole("navigation", { name: "Global" });
 
@@ -92,9 +74,7 @@ describe("Navigation", () => {
   });
 
   test("GIVEN Navigation WHEN only some routes are registered THEN only shows links to those routes", () => {
-    const { component } = setup(undefined, false, [Dashboard.route, Resource.route, Agents.route]);
-
-    render(component);
+    setup(undefined, false, [Dashboard.route, Resource.route, Agents.route]);
 
     const navigation = screen.getByRole("navigation", { name: "Global" });
 
@@ -113,9 +93,7 @@ describe("Navigation", () => {
   });
 
   test("GIVEN Navigation WHEN a feature is left out THEN its links are not shown", () => {
-    const { component } = setup(undefined, false, undefined, [environmentFeature]);
-
-    render(component);
+    setup(undefined, false, undefined, [environmentFeature]);
 
     const navigation = screen.getByRole("navigation", { name: "Global" });
 
@@ -132,12 +110,10 @@ describe("Navigation", () => {
       (feature) => feature !== "ui.ui"
     );
 
-    const { component } = setup(undefined, false, undefined, [
+    setup(undefined, false, undefined, [
       environmentFeature,
       { ...resourceManagerFeature, licensedFeature: "ui.ui" },
     ]);
-
-    render(component);
 
     const navigation = screen.getByRole("navigation", { name: "Global" });
 
@@ -160,9 +136,7 @@ describe("Navigation", () => {
       false
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const navigation = screen.getByRole("navigation", { name: "Global" });
 
@@ -194,9 +168,7 @@ describe("Navigation", () => {
       true
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const navigation = screen.getByRole("navigation", { name: "Global" });
 
@@ -222,9 +194,7 @@ describe("Navigation", () => {
   });
 
   test("GIVEN Navigation WHEN on 'Service Catalog' THEN 'Service Catalog' is highlighted", () => {
-    const { component } = setup(["/lsm/catalog"]);
-
-    render(component);
+    setup(["/lsm/catalog"]);
 
     const navigation = screen.getByRole("navigation", { name: "Global" });
     const links = within(navigation).getAllByRole("link", {
@@ -238,18 +208,16 @@ describe("Navigation", () => {
   });
 
   test("GIVEN Navigation WHEN Compilation Reports are not pending THEN 'Compile Reports' Indication does not exist", async () => {
-    const { component } = setup(["/lsm/catalog"]);
+    setup(["/lsm/catalog"]);
 
-    render(component);
     const Indication = screen.queryByLabelText("CompileReportsIndication");
 
     expect(Indication).toBeNull();
   });
 
   test("GIVEN Navigation WHEN Compilation Reports are pending THEN 'Compile Reports' Indication is visible", async () => {
-    const { component } = setup(["/lsm/catalog"], true);
+    setup(["/lsm/catalog"], true);
 
-    render(component);
     const Indication = await screen.findByLabelText("CompileReportsIndication");
 
     expect(Indication).toBeVisible();
@@ -257,9 +225,7 @@ describe("Navigation", () => {
 
   describe("Navigation isActive functionality", () => {
     test("GIVEN Navigation WHEN on exact route match THEN navigation item is active", () => {
-      const { component } = setup(["/lsm/catalog"]);
-
-      render(component);
+      setup(["/lsm/catalog"]);
 
       const navigation = screen.getByRole("navigation", { name: "Global" });
       const links = within(navigation).getAllByRole("link", {
@@ -275,9 +241,7 @@ describe("Navigation", () => {
     });
 
     test("GIVEN Navigation WHEN on sub-route THEN parent navigation item is active", () => {
-      const { component } = setup(["/lsm/catalog/details/123"]);
-
-      render(component);
+      setup(["/lsm/catalog/details/123"]);
 
       const navigation = screen.getByRole("navigation", { name: "Global" });
       const links = within(navigation).getAllByRole("link", {
@@ -293,9 +257,7 @@ describe("Navigation", () => {
     });
 
     test("GIVEN Navigation WHEN on different route THEN navigation items are not active", () => {
-      const { component } = setup(["/different/route"]);
-
-      render(component);
+      setup(["/different/route"]);
 
       const navigation = screen.getByRole("navigation", { name: "Global" });
       const links = within(navigation).getAllByRole("link", {
@@ -311,9 +273,7 @@ describe("Navigation", () => {
     });
 
     test("GIVEN Navigation WHEN route has query parameters THEN navigation item is still active", () => {
-      const { component } = setup(["/lsm/catalog?env=test&filter=active"]);
-
-      render(component);
+      setup(["/lsm/catalog?env=test&filter=active"]);
 
       const navigation = screen.getByRole("navigation", { name: "Global" });
       const links = within(navigation).getAllByRole("link", {
@@ -329,9 +289,7 @@ describe("Navigation", () => {
     });
 
     test("GIVEN Navigation WHEN route has hash fragment THEN navigation item is still active", () => {
-      const { component } = setup(["/lsm/catalog#section1"]);
-
-      render(component);
+      setup(["/lsm/catalog#section1"]);
 
       const navigation = screen.getByRole("navigation", { name: "Global" });
       const links = within(navigation).getAllByRole("link", {
@@ -347,9 +305,7 @@ describe("Navigation", () => {
     });
 
     test("GIVEN Navigation WHEN on root path THEN no navigation items are active", () => {
-      const { component } = setup(["/"]);
-
-      render(component);
+      setup(["/"]);
 
       const navigation = screen.getByRole("navigation", { name: "Global" });
       const navItems = within(navigation).queryAllByRole("button", { name: /pf-m-current/ });
@@ -358,9 +314,7 @@ describe("Navigation", () => {
     });
 
     test("GIVEN Navigation WHEN on Resources page THEN Resources navigation item is active", () => {
-      const { component } = setup(["/resources"]);
-
-      render(component);
+      setup(["/resources"]);
 
       const navigation = screen.getByRole("navigation", { name: "Global" });
       const links = within(navigation).getAllByRole("link", {
@@ -375,9 +329,7 @@ describe("Navigation", () => {
     });
 
     test("GIVEN Navigation WHEN on Desired State page THEN Desired State navigation item is active", () => {
-      const { component } = setup(["/desiredstate"]);
-
-      render(component);
+      setup(["/desiredstate"]);
 
       const navigation = screen.getByRole("navigation", { name: "Global" });
       const links = within(navigation).getAllByRole("link", {

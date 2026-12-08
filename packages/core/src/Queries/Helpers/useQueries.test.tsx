@@ -20,10 +20,7 @@ describe("useQueries", () => {
   const server = setupTestServer();
 
   beforeAll(() => server.listen());
-  afterEach(() => {
-    server.resetHandlers();
-    testClient.clear();
-  });
+  afterEach(() => server.resetHandlers());
   afterAll(() => server.close());
 
   it("GIVEN a GET request with an empty body THEN it rejects with an empty response error", async () => {

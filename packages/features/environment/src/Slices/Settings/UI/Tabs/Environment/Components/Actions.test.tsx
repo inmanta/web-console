@@ -9,7 +9,6 @@ import {
   Environment,
   EnvironmentDetails,
   MockedDependencyProvider,
-  ModalProvider,
 } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
@@ -50,9 +49,7 @@ function setup(
           }}
           allEnvironments={allEnvironments}
         >
-          <ModalProvider>
-            <Actions environment={environment} />
-          </ModalProvider>
+          <Actions environment={environment} />
           <LocationView />
         </MockedDependencyProvider>
       </TestMemoryRouter>

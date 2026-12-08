@@ -11,7 +11,6 @@ import { setupServiceInstanceDetails } from "@inmanta/web-console-feature-lsm/Sl
 import { ServiceInventory } from "@inmanta/web-console-feature-lsm/Slices/ServiceInventory/UI/ServiceInventory";
 import {
   MockedDependencyProvider,
-  ModalProvider,
   Pagination,
   Service,
   ServiceInstance,
@@ -29,11 +28,9 @@ function setup(service: ServiceModel = Service.a) {
     <QueryClientProvider client={testClient}>
       <TestMemoryRouter initialEntries={["/?env=aaa"]}>
         <MockedDependencyProvider features={[lsmFeature, composerFeature]}>
-          <ModalProvider>
-            <Page>
-              <ServiceInventory serviceName={service.name} service={service} />
-            </Page>
-          </ModalProvider>
+          <Page>
+            <ServiceInventory serviceName={service.name} service={service} />
+          </Page>
         </MockedDependencyProvider>
       </TestMemoryRouter>
     </QueryClientProvider>
@@ -52,10 +49,7 @@ describe("ServiceInventory with the composer", () => {
   );
 
   beforeAll(() => server.listen());
-  afterEach(() => {
-    server.resetHandlers();
-    testClient.clear();
-  });
+  afterEach(() => server.resetHandlers());
   afterAll(() => server.close());
 
   test("ServiceInventory shows enabled composer buttons for root instances ", async () => {
