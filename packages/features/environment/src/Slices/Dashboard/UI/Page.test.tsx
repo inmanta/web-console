@@ -1,12 +1,10 @@
 import React, { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { configureAxe } from "jest-axe";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
-import { MockedDependencyProvider, EnvironmentDetails } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { EnvironmentDetails } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
 
@@ -21,20 +19,6 @@ const axe = configureAxe({
     region: { enabled: false },
   },
 });
-
-function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider>
-          <Page />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return { component };
-}
 
 describe("Dashboard Page", () => {
   const server = setupTestServer();
@@ -62,9 +46,7 @@ describe("Dashboard Page", () => {
         );
       })
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(<Page />);
 
     expect(await screen.findByRole("region", { name: "Dashboard-Loading" })).toBeInTheDocument();
 
@@ -85,9 +67,7 @@ describe("Dashboard Page", () => {
         });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(<Page />);
 
     expect(await screen.findByRole("region", { name: "Dashboard-Loading" })).toBeInTheDocument();
 

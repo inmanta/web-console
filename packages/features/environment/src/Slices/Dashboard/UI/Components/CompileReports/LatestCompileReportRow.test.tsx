@@ -1,14 +1,13 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
-import { words } from "@inmanta/web-console-core";
-import { DependencyProvider } from "@inmanta/web-console-core/Dependency";
+import { screen } from "@testing-library/react";
+import { RouteFactory, words } from "@inmanta/web-console-core";
 import { CompileReport } from "@inmanta/web-console-core/Domain/CompileReport";
-import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
 import { stubRoute } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { LatestCompileReportRow } from "./LatestCompileReportRow";
 
-const routeManager = PrimaryRouteManager("", [stubRoute("CompileDetails")]);
+// The compile details page belongs to the orchestration engine.
+const linkedRoutes = [stubRoute("CompileDetails")];
 
 function makeReport(overrides: Partial<CompileReport> = {}): CompileReport {
   return {
@@ -27,14 +26,8 @@ function makeReport(overrides: Partial<CompileReport> = {}): CompileReport {
   };
 }
 
-function renderRow(report: CompileReport, routeManagerForRow = routeManager) {
-  return render(
-    <TestMemoryRouter initialEntries={["/?env=aaa"]}>
-      <DependencyProvider dependencies={{ routeManager: routeManagerForRow }}>
-        <LatestCompileReportRow report={report} />
-      </DependencyProvider>
-    </TestMemoryRouter>
-  );
+function renderRow(report: CompileReport, routes: RouteFactory[] = linkedRoutes) {
+  return renderWithProviders(<LatestCompileReportRow report={report} />, { routes });
 }
 
 describe("LatestCompileReportRow", () => {
@@ -100,7 +93,7 @@ describe("LatestCompileReportRow", () => {
   });
 
   it("shows the compile without a link when the app has no compile report page", () => {
-    renderRow(makeReport(), PrimaryRouteManager("", []));
+    renderRow(makeReport(), []);
 
     expect(screen.getByText("Recompile trigger through API call")).toBeVisible();
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
