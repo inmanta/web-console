@@ -52,10 +52,6 @@ function setup({
 }
 
 describe("Navigation", () => {
-  afterEach(() => {
-    testClient.clear();
-  });
-
   test("GIVEN Navigation THEN it is accessible", async () => {
     const { container } = render(setup());
 

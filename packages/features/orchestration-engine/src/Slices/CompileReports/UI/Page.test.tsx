@@ -1,15 +1,14 @@
 import { act } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { REFETCH_INTERVAL } from "@inmanta/web-console-core/Queries/Helpers";
 import { orchestrationEngineFeature } from "@inmanta/web-console-feature-orchestration-engine";
-import { EnvironmentDetails, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
+import { EnvironmentDetails } from "@inmanta/web-console-test-utils";
 import * as Mock from "@inmanta/web-console-test-utils/Data/CompileReports";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
 
@@ -23,31 +22,13 @@ const axe = configureAxe({
 const server = setupTestServer();
 
 function setup(serverCompileEnabled: boolean = false) {
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: {
-        retry: false,
-      },
+  return renderWithProviders(<Page />, {
+    features: [orchestrationEngineFeature],
+    env: {
+      ...EnvironmentDetails.env,
+      settings: { ...EnvironmentDetails.env.settings, server_compile: serverCompileEnabled },
     },
   });
-
-  const component = (
-    <QueryClientProvider client={queryClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider
-          features={[orchestrationEngineFeature]}
-          env={{
-            ...EnvironmentDetails.env,
-            settings: { ...EnvironmentDetails.env.settings, server_compile: serverCompileEnabled },
-          }}
-        >
-          <Page />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return { component };
 }
 
 describe("CompileReports", () => {
@@ -71,9 +52,7 @@ describe("CompileReports", () => {
         });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(screen.getByRole("region", { name: "CompileReportsView-Loading" })).toBeInTheDocument();
 
@@ -101,9 +80,7 @@ describe("CompileReports", () => {
         );
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("region", { name: "CompileReportsView-Loading" })
@@ -126,9 +103,7 @@ describe("CompileReports", () => {
         return HttpResponse.json(Mock.response);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("region", { name: "CompileReportsView-Loading" })
@@ -165,9 +140,7 @@ describe("CompileReports", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(screen.getByRole("region", { name: "CompileReportsView-Loading" })).toBeInTheDocument();
 
@@ -201,9 +174,7 @@ describe("CompileReports", () => {
         return HttpResponse.json(Mock.response);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const initialRows = await screen.findAllByRole("row", {
       name: "Compile Reports Table Row",
@@ -249,9 +220,7 @@ describe("CompileReports", () => {
         return HttpResponse.json(Mock.response);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const initialRows = await screen.findAllByRole("row", {
       name: "Compile Reports Table Row",
@@ -301,9 +270,7 @@ describe("CompileReports", () => {
         return HttpResponse.json(Mock.response);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const initialRows = await screen.findAllByRole("row", {
       name: "Compile Reports Table Row",
@@ -361,9 +328,7 @@ describe("CompileReports", () => {
         return HttpResponse.json({});
       })
     );
-    const { component } = setup(true);
-
-    render(component);
+    setup(true);
 
     const initialRows = await screen.findAllByRole("row", {
       name: "Compile Reports Table Row",
@@ -415,9 +380,7 @@ describe("CompileReports", () => {
         });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("grid", { name: "CompileReportsView-Success" })

@@ -1,12 +1,11 @@
 import React from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { words, getFeatureRoutes } from "@inmanta/web-console-core";
 import { ServerStatus as ServerStatusType } from "@inmanta/web-console-core/Domain";
 import { environmentFeature } from "@inmanta/web-console-feature-environment";
-import { MockedDependencyProvider, ServerStatus, stubRoute } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { ServerStatus, stubRoute } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
 import { OrchestratorDetailCard } from "./OrchestratorDetailCard";
@@ -16,22 +15,10 @@ const datePresenter = new CustomDatePresenter();
 const server = setupTestServer();
 
 function setup() {
-  const queryClient = new QueryClient({
-    defaultOptions: { queries: { retry: false } },
+  renderWithProviders(<OrchestratorDetailCard />, {
+    features: [environmentFeature],
+    routes: [...getFeatureRoutes([environmentFeature]), stubRoute("Status")],
   });
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      <TestMemoryRouter initialEntries={["/?env=aaa"]}>
-        <MockedDependencyProvider
-          features={[environmentFeature]}
-          routes={[...getFeatureRoutes([environmentFeature]), stubRoute("Status")]}
-        >
-          <OrchestratorDetailCard />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
 }
 
 function respondWith(data: ServerStatusType) {
@@ -67,7 +54,7 @@ describe("OrchestratorDetailCard", () => {
   it("shows the title, product details and extensions, with a link to the full Status page", async () => {
     respondWith(withValidLicense);
 
-    render(setup());
+    setup();
 
     expect(screen.getByText(words("dashboard.orchestrator.title"))).toBeVisible();
     expect(await screen.findByText(withValidLicense.product)).toBeVisible();
@@ -87,7 +74,7 @@ describe("OrchestratorDetailCard", () => {
   it("shows an Operational badge and a checkmark when the license is valid and server/database/scheduler are all ok", async () => {
     respondWith(withValidLicense);
 
-    render(setup());
+    setup();
 
     expect(await screen.findByText(words("dashboard.environmentHealth.operational"))).toBeVisible();
     expect(
@@ -103,7 +90,7 @@ describe("OrchestratorDetailCard", () => {
     // above); its server/database/scheduler slices are all reported OK.
     respondWith(ServerStatus.withLsm);
 
-    render(setup());
+    setup();
 
     const entitlementValidUntil = ServerStatus.withLsm.slices.find(
       (slice) => slice.name === "license.license"
@@ -120,7 +107,7 @@ describe("OrchestratorDetailCard", () => {
   it("shows a Danger badge and an error icon when the database is not connected, even with a valid license", async () => {
     respondWith(withDatabaseDown);
 
-    render(setup());
+    setup();
 
     expect(
       await screen.findByText(words("dashboard.environmentHealth.status.danger"))

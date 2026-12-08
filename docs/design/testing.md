@@ -31,6 +31,6 @@ Also keep in mind that:
 
 `packages/test-utils` (`@inmanta/web-console-test-utils`) holds what tests in several packages share:
 
-- `MockedDependencyProvider` provides the `DependencyContext` with test implementations; `TestMemoryRouter` the router; `testClient` a React Query client that doesn't retry.
-- `baseSetup` renders a page inside all three.
+- `MockedDependencyProvider` provides the `DependencyContext` with test implementations, and the alert and modal providers. It builds them with `AppProviders` from `ui`, like the shell's `Injector`. `TestMemoryRouter` provides the router; `testClient` a React Query client that doesn't retry, and whose cache is cleared after every test. A test never creates its own `QueryClient`.
+- `renderWithProviders` renders a component inside all three. Its options set the url (`initialEntries`) and the props of `MockedDependencyProvider`: the environment (`env`), the `features` and `routes`, and the data access of the `ui` components (`fileFetcher`, `formFieldData`, `modelVersionSource`, `resourceActionRunner`).
 - `Data/` holds the shared fixtures, `Mock/` mock implementations such as `MockEnvironmentHandler`.

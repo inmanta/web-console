@@ -1,12 +1,11 @@
 import React from "react";
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { stubRoute } from "@inmanta/web-console-test-utils/Inject/stubRoute";
 import { MockOrchestratorProvider } from "@inmanta/web-console-test-utils/Mock/MockOrchestratorProvider";
-import { baseSetup } from "@inmanta/web-console-test-utils/Utils/base-setup";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { ComposerPage } from "./ComposerPage";
 import {
@@ -80,16 +79,14 @@ const server = setupTestServer();
  * Renders the page with the lsm routes its actions link to (Cancel goes to the inventory).
  */
 const renderPage = (page: React.ReactElement) =>
-  render(
-    baseSetup(page, [], [stubRoute("Dashboard"), stubRoute("Catalog"), stubRoute("Inventory")])
-      .component
-  );
+  renderWithProviders(page, {
+    routes: [stubRoute("Dashboard"), stubRoute("Catalog"), stubRoute("Inventory")],
+  });
 
 describe("ComposerPage", () => {
   beforeAll(() => server.listen());
   afterEach(() => {
     server.resetHandlers();
-    testClient.clear();
     vi.useRealTimers();
     vi.restoreAllMocks();
   });

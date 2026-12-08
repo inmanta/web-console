@@ -64,7 +64,6 @@ const expandErrors = () =>
 
 describe("JSONEditor", () => {
   beforeAll(() => server.listen());
-  afterEach(() => testClient.clear());
   afterAll(() => server.close());
 
   it("lists the markers of Monaco as errors and reports the value as invalid", async () => {

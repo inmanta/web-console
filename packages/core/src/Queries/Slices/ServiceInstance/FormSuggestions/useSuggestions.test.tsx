@@ -56,7 +56,6 @@ describe("useSuggestedValues templated parameter names", () => {
   beforeAll(() => server.listen());
   afterEach(() => {
     server.resetHandlers();
-    testClient.clear();
     requestedPaths.length = 0;
   });
   afterAll(() => server.close());
@@ -270,7 +269,6 @@ describe("useSuggestedValues graphql flavor", () => {
   beforeAll(() => server.listen());
   afterEach(() => {
     server.resetHandlers();
-    testClient.clear();
     sentQueries.length = 0;
   });
   afterAll(() => server.close());

@@ -37,7 +37,6 @@ describe("ResourceHistoryView", () => {
 
   beforeAll(() => server.listen());
   beforeEach(() => server.resetHandlers());
-  afterEach(() => testClient.clear());
   afterAll(() => server.close());
 
   test("ResourceHistoryView shows empty table", async () => {

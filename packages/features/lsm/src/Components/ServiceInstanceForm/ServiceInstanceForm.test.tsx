@@ -89,10 +89,7 @@ beforeAll(() => {
   server.listen();
 });
 
-beforeEach(() => {
-  server.restoreHandlers();
-  testClient.clear();
-});
+beforeEach(() => server.restoreHandlers());
 
 afterAll(() => server.close());
 

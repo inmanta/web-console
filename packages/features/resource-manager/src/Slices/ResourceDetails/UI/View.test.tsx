@@ -34,7 +34,6 @@ describe("ResourceDetailsView", () => {
 
   beforeAll(() => server.listen());
   beforeEach(() => server.resetHandlers());
-  afterEach(() => testClient.clear());
   afterAll(() => server.close());
 
   test("GIVEN The Resource details view THEN details data is fetched immediately", async () => {

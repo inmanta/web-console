@@ -7,12 +7,7 @@ import { axe } from "jest-axe";
 import { HttpResponse, http } from "msw";
 import { ServiceModel, words } from "@inmanta/web-console-core";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
-import {
-  MockedDependencyProvider,
-  Environment,
-  Service,
-  ModalProvider,
-} from "@inmanta/web-console-test-utils";
+import { MockedDependencyProvider, Environment, Service } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
@@ -33,15 +28,13 @@ const [env1] = Environment.filterable.map((env) => env.id);
 function setup() {
   const component = (
     <QueryClientProvider client={testClient}>
-      <ModalProvider>
-        <TestMemoryRouter initialEntries={["/lsm/catalog?env=" + env1]}>
-          <MockedDependencyProvider features={[lsmFeature]}>
-            <Page>
-              <ServiceCatalogPage />
-            </Page>
-          </MockedDependencyProvider>
-        </TestMemoryRouter>
-      </ModalProvider>
+      <TestMemoryRouter initialEntries={["/lsm/catalog?env=" + env1]}>
+        <MockedDependencyProvider features={[lsmFeature]}>
+          <Page>
+            <ServiceCatalogPage />
+          </Page>
+        </MockedDependencyProvider>
+      </TestMemoryRouter>
     </QueryClientProvider>
   );
 
@@ -57,10 +50,6 @@ describe("ServiceCatalog", () => {
 
   beforeEach(() => {
     server.resetHandlers();
-  });
-
-  afterEach(() => {
-    testClient.clear();
   });
 
   afterAll(() => {

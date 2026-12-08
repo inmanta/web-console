@@ -1,11 +1,10 @@
 import React from "react";
 import { Page } from "@patternfly/react-core";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, fireEvent } from "@testing-library/react";
+import { screen, waitFor, fireEvent } from "@testing-library/react";
 import { within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { UserInfo } from "@inmanta/web-console-core/Queries/Slices/Auth";
-import { AppAlertProvider } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { NestedUserRoleTable } from "./NestedUserRoleTable";
 
@@ -24,42 +23,28 @@ const mockUser: UserInfo = {
   },
 };
 
-function renderWithClient(ui: React.ReactElement) {
-  const queryClient = new QueryClient();
-
-  return render(
-    <QueryClientProvider client={queryClient}>
-      <AppAlertProvider>{ui}</AppAlertProvider>
-    </QueryClientProvider>
-  );
-}
-
 // Test wrapper to simulate parent state update
 function TestWrapper({ initialUser }: { initialUser: UserInfo }) {
   const [user, setUser] = React.useState(initialUser);
 
   return (
     <Page>
-      <QueryClientProvider client={new QueryClient()}>
-        <AppAlertProvider>
-          <NestedUserRoleTable {...user} />
-          {/* Expose a way to update user state for the test */}
-          <button
-            data-testid="simulate-parent-update"
-            onClick={() => {
-              setUser((prev) => ({
-                ...prev,
-                roles: {
-                  ...prev.roles,
-                  env1: prev.roles.env1.includes("admin")
-                    ? prev.roles.env1.filter((role) => role !== "admin")
-                    : [...prev.roles.env1, "admin"],
-                },
-              }));
-            }}
-          />
-        </AppAlertProvider>
-      </QueryClientProvider>
+      <NestedUserRoleTable {...user} />
+      {/* Expose a way to update user state for the test */}
+      <button
+        data-testid="simulate-parent-update"
+        onClick={() => {
+          setUser((prev) => ({
+            ...prev,
+            roles: {
+              ...prev.roles,
+              env1: prev.roles.env1.includes("admin")
+                ? prev.roles.env1.filter((role) => role !== "admin")
+                : [...prev.roles.env1, "admin"],
+            },
+          }));
+        }}
+      />
     </Page>
   );
 }
@@ -77,7 +62,7 @@ describe("NestedUserRoleTable (with MSW)", () => {
       http.get("/api/v2/role", () => HttpResponse.json({ data: mockRoles }))
     );
 
-    renderWithClient(<NestedUserRoleTable {...mockUser} />);
+    renderWithProviders(<NestedUserRoleTable {...mockUser} />);
 
     expect(await screen.findByText("Production")).toBeInTheDocument();
     expect(screen.getByText("Staging")).toBeInTheDocument();
@@ -90,7 +75,7 @@ describe("NestedUserRoleTable (with MSW)", () => {
       http.get("/api/v2/environment", () => HttpResponse.json({ data: mockEnvironments })),
       http.get("/api/v2/role", () => HttpResponse.json({ data: undefined }))
     );
-    renderWithClient(<NestedUserRoleTable {...mockUser} />);
+    renderWithProviders(<NestedUserRoleTable {...mockUser} />);
     expect(await screen.findByText(/no roles available/i)).toBeInTheDocument();
   });
 
@@ -105,7 +90,7 @@ describe("NestedUserRoleTable (with MSW)", () => {
         return HttpResponse.json({}, { status: 204 });
       })
     );
-    render(<TestWrapper initialUser={{ ...mockUser, roles: { env1: [] } }} />);
+    renderWithProviders(<TestWrapper initialUser={{ ...mockUser, roles: { env1: [] } }} />);
     const editDropdowns = await screen.findAllByLabelText("role-selector");
     fireEvent.click(editDropdowns[0]);
 
@@ -137,7 +122,7 @@ describe("NestedUserRoleTable (with MSW)", () => {
         return HttpResponse.json({}, { status: 204 });
       })
     );
-    render(<TestWrapper initialUser={mockUser} />);
+    renderWithProviders(<TestWrapper initialUser={mockUser} />);
     const editButtons = await screen.findAllByLabelText("role-selector");
     fireEvent.click(editButtons[0]); // env1
 
@@ -166,7 +151,7 @@ describe("NestedUserRoleTable (with MSW)", () => {
       })
     );
 
-    renderWithClient(<TestWrapper initialUser={{ ...mockUser, roles: { env1: [] } }} />);
+    renderWithProviders(<TestWrapper initialUser={{ ...mockUser, roles: { env1: [] } }} />);
     const editDropdowns = await screen.findAllByLabelText("role-selector");
     fireEvent.click(editDropdowns[1]); // env2
     // Find the menuitem for 'admin' in the dropdown
@@ -190,7 +175,7 @@ describe("NestedUserRoleTable (with MSW)", () => {
         return HttpResponse.json({ message: "Delete failed" }, { status: 500 });
       })
     );
-    renderWithClient(<NestedUserRoleTable {...mockUser} />);
+    renderWithProviders(<NestedUserRoleTable {...mockUser} />);
     const editDropdowns = await screen.findAllByLabelText("role-selector");
     fireEvent.click(editDropdowns[0]); // env1
     // Find the menuitem for 'admin' in the dropdown
@@ -214,7 +199,7 @@ describe("NestedUserRoleTable (with MSW)", () => {
       http.get("/api/v2/environment", () => HttpResponse.json({ data: mockEnvironments })),
       http.get("/api/v2/role", () => HttpResponse.json({ data: mockRoles }))
     );
-    renderWithClient(<NestedUserRoleTable {...multiRoleUser} />);
+    renderWithProviders(<NestedUserRoleTable {...multiRoleUser} />);
     expect(await screen.findByText("admin")).toBeInTheDocument();
     expect(screen.getByText("observer")).toBeInTheDocument();
   });
@@ -228,7 +213,7 @@ describe("NestedUserRoleTable (with MSW)", () => {
         return HttpResponse.json({ data: [] });
       })
     );
-    renderWithClient(<NestedUserRoleTable {...mockUser} />);
+    renderWithProviders(<NestedUserRoleTable {...mockUser} />);
     await waitFor(() => expect(environmentsAnswered).toBe(true));
     expect(screen.queryByText("Production")).not.toBeInTheDocument();
     expect(screen.queryByText("Staging")).not.toBeInTheDocument();

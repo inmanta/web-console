@@ -40,6 +40,8 @@ const LocationDisplay: React.FC = () => {
 };
 
 function setup(env?: FlatEnvironment, search = "") {
+  // TODO: use renderWithProviders once #8162 is merged.
+  // eslint-disable-next-line no-restricted-syntax
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: {

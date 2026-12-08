@@ -6,11 +6,7 @@ import { configureAxe } from "jest-axe";
 import { delay, http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
 import * as AgentsMock from "@inmanta/web-console-feature-resource-manager/Slices/Agents/Test/mockData";
-import {
-  EnvironmentDetails,
-  MockedDependencyProvider,
-  ModalProvider,
-} from "@inmanta/web-console-test-utils";
+import { EnvironmentDetails, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
@@ -26,13 +22,11 @@ const axe = configureAxe({
 function setup(halted: boolean = false) {
   const component = (
     <QueryClientProvider client={testClient}>
-      <ModalProvider>
-        <TestMemoryRouter>
-          <MockedDependencyProvider env={{ ...EnvironmentDetails.env, halted }}>
-            <Page />
-          </MockedDependencyProvider>
-        </TestMemoryRouter>
-      </ModalProvider>
+      <TestMemoryRouter>
+        <MockedDependencyProvider env={{ ...EnvironmentDetails.env, halted }}>
+          <Page />
+        </MockedDependencyProvider>
+      </TestMemoryRouter>
     </QueryClientProvider>
   );
 

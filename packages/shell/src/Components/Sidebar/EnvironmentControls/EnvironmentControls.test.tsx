@@ -4,11 +4,7 @@ import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { HttpResponse, http } from "msw";
-import {
-  EnvironmentDetails,
-  MockedDependencyProvider,
-  ModalProvider,
-} from "@inmanta/web-console-test-utils";
+import { EnvironmentDetails, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
@@ -17,13 +13,11 @@ import { EnvironmentControls } from "./EnvironmentControls";
 function setup() {
   const component = (
     <QueryClientProvider client={testClient}>
-      <ModalProvider>
-        <TestMemoryRouter initialEntries={["/?env=123"]}>
-          <MockedDependencyProvider>
-            <EnvironmentControls />
-          </MockedDependencyProvider>
-        </TestMemoryRouter>
-      </ModalProvider>
+      <TestMemoryRouter initialEntries={["/?env=123"]}>
+        <MockedDependencyProvider>
+          <EnvironmentControls />
+        </MockedDependencyProvider>
+      </TestMemoryRouter>
     </QueryClientProvider>
   );
 

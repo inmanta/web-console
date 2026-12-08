@@ -1,8 +1,8 @@
 import React from "react";
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { words } from "@inmanta/web-console-core";
-import { baseSetup } from "@inmanta/web-console-test-utils/Utils/base-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ServiceEntityShape } from "../Data/ServiceEntityShape";
 import { inventoryInstance, parentService } from "../Test/serviceModels";
 import {
@@ -23,16 +23,14 @@ const setup = (
   shapes: ServiceEntityShape[],
   options: { editable?: boolean; activeShapeId?: string } = {}
 ) =>
-  render(
-    baseSetup(
-      <ComposerTestProvider
-        shapes={toCanvasState(...shapes)}
-        activeShapeId={shapes[0].id}
-        {...options}
-      >
-        <RightSidebar />
-      </ComposerTestProvider>
-    ).component
+  renderWithProviders(
+    <ComposerTestProvider
+      shapes={toCanvasState(...shapes)}
+      activeShapeId={shapes[0].id}
+      {...options}
+    >
+      <RightSidebar />
+    </ComposerTestProvider>
   );
 
 const candidateToggle = () =>

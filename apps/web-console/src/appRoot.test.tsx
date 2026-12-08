@@ -1,6 +1,6 @@
 import { act } from "react";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { axe } from "jest-axe";
 import { HttpResponse, http } from "msw";
@@ -18,6 +18,7 @@ import {
   Project,
   ServerStatus,
 } from "@inmanta/web-console-test-utils";
+import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { app } from "./app";
 
@@ -28,8 +29,6 @@ const appHeaderTimeout = { timeout: 5000 };
 vi.spyOn(defaultAuthContext, "getToken").mockReturnValue("mocked_token");
 vi.spyOn(defaultAuthContext, "getUser").mockReturnValue("mocked_user");
 function setup() {
-  const queryClient = new QueryClient();
-
   const router = createMemoryRouter(
     [
       {
@@ -45,7 +44,7 @@ function setup() {
   );
 
   const component = (
-    <QueryClientProvider client={queryClient}>
+    <QueryClientProvider client={testClient}>
       <RouterProvider router={router} />
     </QueryClientProvider>
   );
