@@ -135,7 +135,7 @@ describe("Root", () => {
     render(component);
 
     expect(
-      await screen.findByRole("button", { name: "documentation link" }, appHeaderTimeout)
+      await screen.findByRole("link", { name: "documentation link" }, appHeaderTimeout)
     ).toBeVisible();
   });
 

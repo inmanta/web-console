@@ -1,6 +1,7 @@
 import React, { useContext } from "react";
 import {
   Button,
+  ButtonVariant,
   Divider,
   Flex,
   FlexItem,
@@ -13,12 +14,11 @@ import {
 import { Table, Tbody, Td, Tr } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
 import { useUrlStateWithString } from "@inmanta/web-console-core/Common";
-import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
 import { StateLabel } from "@inmanta/web-console-feature-lsm/Components/StateLabel";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
-import { Link } from "@inmanta/web-console-ui/Components/Link";
+import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { InstanceDetailsContext } from "../../../Core/Context";
 
@@ -36,7 +36,6 @@ import { InstanceDetailsContext } from "../../../Core/Context";
  */
 export const HistorySection: React.FC = () => {
   const { instance, logsQuery } = useContext(InstanceDetailsContext);
-  const { routeManager } = useContext(DependencyContext);
   const [selectedVersion, setSelectedVersion] = useUrlStateWithString<string>({
     default: String(instance.version),
     key: "version",
@@ -51,15 +50,14 @@ export const HistorySection: React.FC = () => {
             <Title headingLevel="h2">{words("history")}</Title>
           </FlexItem>
           <FlexItem>
-            <Link
-              pathname={routeManager.getUrl("Diagnose", {
-                service: instance.service_entity,
-                instance: instance.id,
-              })}
+            <RouteLink
+              kind="Diagnose"
+              params={{ service: instance.service_entity, instance: instance.id }}
+              buttonVariant={ButtonVariant.secondary}
               isDisabled={instance.deleted}
             >
-              <Button variant="secondary">{words("instanceDetails.history.diagnose")}</Button>
-            </Link>
+              {words("instanceDetails.history.diagnose")}
+            </RouteLink>
           </FlexItem>
         </Flex>
       </PanelHeader>

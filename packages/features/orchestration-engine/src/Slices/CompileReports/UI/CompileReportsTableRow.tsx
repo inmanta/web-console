@@ -1,11 +1,10 @@
-import React, { useContext } from "react";
-import { Link } from "react-router";
-import { Button } from "@patternfly/react-core";
+import React from "react";
+import { ButtonVariant } from "@patternfly/react-core";
 import { Tbody, Td, Tr } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
-import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { CompileReportRow } from "@inmanta/web-console-feature-orchestration-engine/Slices/CompileReports/Core/Types";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
+import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
 import { CompileStatusLabel } from "./Components";
 
 interface Props {
@@ -13,8 +12,6 @@ interface Props {
 }
 
 export const CompileReportsTableRow: React.FC<Props> = ({ row }) => {
-  const { routeManager } = useContext(DependencyContext);
-
   return (
     <Tbody isExpanded={false}>
       <Tr aria-label="Compile Reports Table Row">
@@ -28,16 +25,14 @@ export const CompileReportsTableRow: React.FC<Props> = ({ row }) => {
         <Td dataLabel={words("compileReports.columns.waitTime")}>{row.waitTime}</Td>
         <Td dataLabel={words("compileReports.columns.compileTime")}>{row.compileTime}</Td>
         <Td modifier="fitContent" isActionCell>
-          <Link
-            to={{
-              pathname: routeManager.getUrl("CompileDetails", {
-                id: row.id,
-              }),
-              search: location.search,
-            }}
+          <RouteLink
+            kind="CompileDetails"
+            params={{ id: row.id }}
+            buttonVariant={ButtonVariant.link}
+            fitContent
           >
-            <Button variant="link">{words("showDetails")}</Button>
-          </Link>
+            {words("showDetails")}
+          </RouteLink>
         </Td>
       </Tr>
     </Tbody>

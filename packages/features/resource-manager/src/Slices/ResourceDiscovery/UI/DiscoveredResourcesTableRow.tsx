@@ -1,10 +1,9 @@
-import React, { useContext } from "react";
-import { Link } from "react-router";
-import { Button } from "@patternfly/react-core";
+import React from "react";
+import { ButtonVariant } from "@patternfly/react-core";
 import { Tbody, Tr, Td } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
-import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { DiscoveredResource } from "@inmanta/web-console-core/Queries/Slices/DiscoveredResources";
+import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
 import { ActionsDropdown } from "./Components";
 
 interface Props {
@@ -20,8 +19,6 @@ interface Props {
  * @returns {React.FC<Props>} The table row.
  */
 export const DiscoveredResourcesTableRow: React.FC<Props> = ({ row }) => {
-  const { routeManager } = useContext(DependencyContext);
-
   const agent = row.agent;
   const value = row.resource_id_value;
   const type = row.resource_type;
@@ -44,16 +41,14 @@ export const DiscoveredResourcesTableRow: React.FC<Props> = ({ row }) => {
           width={20}
           isActionCell
         >
-          <Link
-            to={{
-              pathname: routeManager.getUrl("DiscoveredResourceDetails", {
-                resourceId: row.discovered_resource_id,
-              }),
-              search: location.search,
-            }}
+          <RouteLink
+            kind="DiscoveredResourceDetails"
+            params={{ resourceId: row.discovered_resource_id }}
+            buttonVariant={ButtonVariant.link}
+            fitContent
           >
-            <Button variant="link">{words("showDetails")}</Button>
-          </Link>
+            {words("showDetails")}
+          </RouteLink>
           <ActionsDropdown
             managedResourceId={row.managed_resource_id}
             discoveryResourceId={row.discovery_resource_id}

@@ -155,7 +155,6 @@ export const EventsTabContent: React.FC<Props> = ({ selectedVersion }) => {
           <Flex>
             <FlexItem align={{ default: "alignRight" }}>
               <Link
-                aria-label="See-all-events"
                 pathname={routeManager.getUrl("Events", {
                   service: instance.service_entity,
                   instance: instance.id,

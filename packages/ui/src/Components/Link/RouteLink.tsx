@@ -17,8 +17,13 @@ interface Props<K extends RouteKind> extends Omit<LinkProps, "pathname"> {
  * @props {Props} props - The component props, plus those of `Link` except `pathname`
  *  @prop {RouteKind} kind - The route of the page
  *  @prop {RouteParams} params - The params of the route
+ * @returns {React.ReactElement} The link, or the children when the route isn't registered
  */
-export const RouteLink = <K extends RouteKind>({ kind, params, ...linkProps }: Props<K>) => {
+export const RouteLink = <K extends RouteKind>({
+  kind,
+  params,
+  ...linkProps
+}: Props<K>): React.ReactElement => {
   const { routeManager } = useContext(DependencyContext);
 
   if (!routeManager.has(kind)) {

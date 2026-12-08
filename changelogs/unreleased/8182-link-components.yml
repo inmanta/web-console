@@ -1,4 +1,4 @@
-description: The links to a compile report, an order's instance, a desired state's resources and a discovered resource are real links, so they can open in a new tab.
+description: Links that look like buttons, such as "Show Details", the compile report links and an order's instance, are real links, so they can open in a new tab.
 issue-nr: 8182
 change-type: patch
 destination-branches: [master, iso9]
