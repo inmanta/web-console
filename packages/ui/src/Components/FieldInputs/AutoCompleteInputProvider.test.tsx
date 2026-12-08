@@ -1,15 +1,9 @@
 import { act, useState } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
-import {
-  MockedDependencyProvider,
-  Service,
-  ServiceInstance,
-} from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { Service, ServiceInstance } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { AutoCompleteInputProvider } from "./AutoCompleteInputProvider";
 
@@ -38,31 +32,25 @@ const TestWrapper = () => {
   const [value, setValue] = useState("");
 
   return (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider>
-          <AutoCompleteInputProvider
-            alreadySelected={[]}
-            attributeName={"test_attribute"}
-            attributeValue={value}
-            isOptional={false}
-            description={""}
-            handleInputChange={setValue}
-            serviceName={"test_entity"}
-            serviceTitle={Service.EntityAnnotations.valid.web_title}
-            isDisabled={false}
-            multi={false}
-          />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+    <AutoCompleteInputProvider
+      alreadySelected={[]}
+      attributeName={"test_attribute"}
+      attributeValue={value}
+      isOptional={false}
+      description={""}
+      handleInputChange={setValue}
+      serviceName={"test_entity"}
+      serviceTitle={Service.EntityAnnotations.valid.web_title}
+      isDisabled={false}
+      multi={false}
+    />
   );
 };
 
 test("Given the AutoCompleteInputProvider When typing an instance name or id Then the correct request is fired", async () => {
   server.listen();
 
-  render(<TestWrapper />);
+  renderWithProviders(<TestWrapper />);
 
   const relationInputField = await screen.findByPlaceholderText(
     words("common.serviceInstance.relation")(Service.EntityAnnotations.valid.web_title)

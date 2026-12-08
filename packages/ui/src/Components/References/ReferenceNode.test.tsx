@@ -1,12 +1,10 @@
 import React from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { words } from "@inmanta/web-console-core";
 import { indexReferences } from "@inmanta/web-console-core/Common/References";
 import { useExpansion } from "@inmanta/web-console-core/Common/useExpansion";
 import { Reference, ResourceDetailsTab } from "@inmanta/web-console-core/Domain";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import {
   complianceReferences,
   environmentReferences,
@@ -14,8 +12,7 @@ import {
   factSourceResourceId,
 } from "@inmanta/web-console-test-utils/Data/References";
 import { stubRoute } from "@inmanta/web-console-test-utils/Inject/stubRoute";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ReferenceNode } from "./ReferenceNode";
 
 /** A node driven by the real expansion hook, so a click actually expands it. */
@@ -36,15 +33,10 @@ const Harness: React.FC<{ referenceId: string; index: Reference.ReferenceIndex }
 };
 
 const renderNode = (ui: React.ReactNode, initialEntry = "/") =>
-  render(
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter initialEntries={[initialEntry]}>
-        <MockedDependencyProvider routes={[stubRoute("ResourceDetails")]}>
-          {ui}
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
+  renderWithProviders(ui, {
+    initialEntries: [initialEntry],
+    routes: [stubRoute("ResourceDetails")],
+  });
 
 const collapsed = () => false;
 const noToggle = () => () => undefined;
