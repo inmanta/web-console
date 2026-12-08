@@ -17,6 +17,12 @@ interface Props {
   success?: boolean | null;
 }
 
+/**
+ * Draws the compile timeline from formatted timestamps and durations.
+ *
+ * @props {Props} props - The props of the component.
+ * @returns {React.FC<Props>} The timeline.
+ */
 export const TimelineView: React.FC<Props> = ({
   requested,
   requestedDiff,

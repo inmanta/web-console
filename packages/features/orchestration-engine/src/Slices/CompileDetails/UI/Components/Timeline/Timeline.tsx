@@ -12,6 +12,17 @@ interface Props {
 
 const datePresenter = new CustomDatePresenter();
 
+/**
+ * The timeline of a compile: when it was requested, started and completed, and how long each step
+ * took. It ticks every second until the compile completes, so the durations keep running.
+ *
+ * @props {Props} props - The props of the component.
+ *  @prop {string} requested - When the compile was requested.
+ *  @prop {string | null} [started] - When it started.
+ *  @prop {string | null} [completed] - When it completed.
+ *  @prop {boolean | null} [success] - Whether it succeeded.
+ * @returns {React.FC<Props>} The compile timeline.
+ */
 export const Timeline: React.FC<Props> = ({ requested, started, completed, success }) => {
   useTickerWithInterval(!(started && completed) ? "OneSecond" : "Never");
   const now = new Date(Date.now()).toISOString();

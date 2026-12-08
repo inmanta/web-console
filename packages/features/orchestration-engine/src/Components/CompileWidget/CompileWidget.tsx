@@ -11,6 +11,14 @@ interface Props {
   afterTrigger?(): void;
 }
 
+/**
+ * The Recompile button with its update and cleanup options. Triggers a compile of the current
+ * environment, and is disabled when server compiles are turned off.
+ *
+ * @props {Props} props - The props of the component.
+ *  @prop {function} [afterTrigger] - Called once the compile request succeeded.
+ * @returns {React.FC<Props>} The compile widget.
+ */
 export const CompileWidget: React.FC<Props> = ({ afterTrigger }) => {
   const { environmentHandler } = useContext(DependencyContext);
   const isServerCompileEnabled = environmentHandler.useIsServerCompileEnabled();

@@ -18,6 +18,13 @@ interface Props {
   hint?: string;
 }
 
+/**
+ * The split button of the compile widget: Recompile, with Update & Recompile and Clean up &
+ * Recompile in its dropdown. A hint shows as a tooltip when it's disabled.
+ *
+ * @props {Props} props - The props of the component.
+ * @returns {React.FC<Props>} The compile widget's button.
+ */
 export const CompileWidgetView: React.FC<Props> = ({
   onRecompile,
   onUpdateAndRecompile,
