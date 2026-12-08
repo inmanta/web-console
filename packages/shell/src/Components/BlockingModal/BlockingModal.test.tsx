@@ -1,8 +1,8 @@
 import { act } from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import { configureAxe } from "jest-axe";
 import { words } from "@inmanta/web-console-core";
-import { ModalProvider } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { BlockingModal } from "./BlockingModal";
 
 const axe = configureAxe({
@@ -12,14 +12,8 @@ const axe = configureAxe({
   },
 });
 
-const Component = () => (
-  <ModalProvider>
-    <BlockingModal />
-  </ModalProvider>
-);
-
 test("Given BlockingModal WHEN firing corresponding events THEN Modal will appear and disappear", async () => {
-  render(<Component />);
+  renderWithProviders(<BlockingModal />);
 
   expect(screen.queryByTestId("blocking-modal-message")).not.toBeInTheDocument();
 

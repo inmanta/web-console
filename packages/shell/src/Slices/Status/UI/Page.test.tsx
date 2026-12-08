@@ -1,36 +1,23 @@
 import { act } from "react";
 import { Page } from "@patternfly/react-core";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { delay, http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { PrimaryArchiveHelper } from "@inmanta/web-console-core/Common/PrimaryArchiveHelper";
-import {
-  MockedDependencyProvider,
-  MockOrchestratorProvider,
-  ServerStatus,
-} from "@inmanta/web-console-test-utils";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { ServerStatus } from "@inmanta/web-console-test-utils/Data";
+import { MockOrchestratorProvider } from "@inmanta/web-console-test-utils/Mock/MockOrchestratorProvider";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { StatusPage } from ".";
 
-function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <MockedDependencyProvider>
-        <Page>
-          <StatusPage />
-        </Page>
-      </MockedDependencyProvider>
-    </QueryClientProvider>
+const setup = () =>
+  renderWithProviders(
+    <Page>
+      <StatusPage />
+    </Page>
   );
-
-  return {
-    component,
-  };
-}
 
 describe("StatusPage", () => {
   const server = setupTestServer(
@@ -53,9 +40,7 @@ describe("StatusPage", () => {
         return HttpResponse.json({ data: ServerStatus.withLsm });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findByRole("list", { name: "StatusList" })).toBeVisible();
     expect(
@@ -83,9 +68,7 @@ describe("StatusPage", () => {
 
   test("GIVEN StatusPage without support extension THEN download button is not present", async () => {
     vi.spyOn(MockOrchestratorProvider.prototype, "isSupportEnabled").mockReturnValue(false);
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(screen.queryByRole("button", { name: "DownloadArchiveButton" })).not.toBeInTheDocument();
 
@@ -99,9 +82,7 @@ describe("StatusPage", () => {
   test("GIVEN StatusPage with support extension THEN download button is present", async () => {
     vi.spyOn(MockOrchestratorProvider.prototype, "isSupportEnabled").mockReturnValue(true);
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(screen.getByRole("button", { name: "DownloadArchiveButton" })).toBeVisible();
 
@@ -127,9 +108,7 @@ describe("StatusPage", () => {
         return HttpResponse.json(ServerStatus.supportArchiveBase64);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const downloadButton = screen.getByRole("button", {
       name: "DownloadArchiveButton",
@@ -161,9 +140,7 @@ describe("StatusPage", () => {
         return HttpResponse.json({ message: "error" }, { status: 500 });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const downloadButton = await screen.findByRole("button", {
       name: "DownloadArchiveButton",

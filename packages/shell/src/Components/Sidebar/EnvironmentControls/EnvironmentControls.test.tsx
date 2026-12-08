@@ -1,30 +1,14 @@
 import { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { HttpResponse, http } from "msw";
-import { EnvironmentDetails, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { EnvironmentDetails } from "@inmanta/web-console-test-utils/Data";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { EnvironmentControls } from "./EnvironmentControls";
 
-function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter initialEntries={["/?env=123"]}>
-        <MockedDependencyProvider>
-          <EnvironmentControls />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return {
-    component,
-  };
-}
+const setup = () => renderWithProviders(<EnvironmentControls />, { initialEntries: ["/?env=123"] });
 
 describe("EnvironmentControls", () => {
   const server = setupTestServer();
@@ -40,8 +24,7 @@ describe("EnvironmentControls", () => {
       })
     );
 
-    const { component } = setup();
-    const { container } = render(component);
+    const { container } = setup();
 
     await act(async () => {
       expect(await axe(container)).toHaveNoViolations();
@@ -60,9 +43,7 @@ describe("EnvironmentControls", () => {
     const haltEventSpy = vi.fn();
     document.addEventListener("halt-event", haltEventSpy);
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const stopButton = await screen.findByText("STOP");
 
@@ -88,9 +69,7 @@ describe("EnvironmentControls", () => {
         return HttpResponse.json();
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
     const stopButton = await screen.findByText("STOP");
 
     expect(stopButton).toBeVisible();
@@ -116,9 +95,7 @@ describe("EnvironmentControls", () => {
     document.addEventListener("halt-event", haltEventSpy);
     document.addEventListener("resume-event", resumeEventSpy);
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findByText("Operations halted")).toBeVisible();
 
@@ -146,9 +123,7 @@ describe("EnvironmentControls", () => {
     const haltEventSpy = vi.fn();
     document.addEventListener("halt-event", haltEventSpy);
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const stopButton = await screen.findByText("STOP");
 
@@ -175,9 +150,7 @@ describe("EnvironmentControls", () => {
     const resumeEventSpy = vi.fn();
     document.addEventListener("resume-event", resumeEventSpy);
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const startButton = await screen.findByText("Resume");
 
