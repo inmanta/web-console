@@ -3,7 +3,7 @@ import { Route, Routes } from "react-router";
 import { getFeatureRoutes } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { NotFoundPage } from "@inmanta/web-console-shell/Slices/NotFound/UI";
-import { PrimaryPageManager } from "../PrimaryPageManager";
+import { createPageManager } from "../createPageManager";
 import { useAppFeatures } from "./AppFeatures";
 
 /**
@@ -23,7 +23,7 @@ export const RuntimeFeatureRoutes: React.FC = () => {
     const kinds = new Set(getFeatureRoutes(loadedRuntimeFeatures).map((route) => route("").kind));
     const routes = routeManager.getRoutes().filter(({ kind }) => kinds.has(kind));
 
-    return PrimaryPageManager(routes, loadedRuntimeFeatures).getPages();
+    return createPageManager(routes, loadedRuntimeFeatures).getPages();
   }, [routeManager, loadedRuntimeFeatures]);
 
   return (

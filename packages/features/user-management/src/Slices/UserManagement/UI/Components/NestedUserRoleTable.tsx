@@ -12,7 +12,7 @@ import { Table, Tbody, Tr, Td, Thead, Th } from "@patternfly/react-table";
 import { useQueryClient } from "@tanstack/react-query";
 import { words } from "@inmanta/web-console-core";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
-import { Environment } from "@inmanta/web-console-core/Domain/ProjectModel";
+import { Environment } from "@inmanta/web-console-core/Domain/EnvironmentModel";
 import {
   UserInfo,
   useGetRoles,

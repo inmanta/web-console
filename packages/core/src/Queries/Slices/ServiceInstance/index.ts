@@ -2,7 +2,7 @@ export * from "./DeleteInstance";
 export * from "./DestroyInstance";
 export * from "./FormSuggestions";
 export * from "./GetDiagnostics";
-export * from "./GetEvents";
+export * from "./GetInstanceEvents";
 export * from "./GetInstanceLogs";
 export * from "./GetInstanceResources";
 export * from "./GetInstance";

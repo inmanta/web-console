@@ -1,76 +1,91 @@
-import React, { useState } from "react";
-import { Page } from "@patternfly/react-core";
-import { createGlobalStyle } from "styled-components";
-import { EnvSelectorOpenContext } from "@inmanta/web-console-core/Dependency/EnvSelectorOpenContext";
-import { BlockingModal } from "@inmanta/web-console-shell/Components/BlockingModal";
-import { ExpertBanner } from "@inmanta/web-console-shell/Components/ExpertBanner";
-import { Header } from "@inmanta/web-console-shell/Components/Header";
-import { LicenseBanner } from "@inmanta/web-console-shell/Components/LicenseBanner";
-import { PageBreadcrumbs } from "@inmanta/web-console-shell/Components/PageBreadcrumbs";
-import { Sidebar } from "@inmanta/web-console-shell/Components/Sidebar";
-import { useDrawer } from "@inmanta/web-console-shell/Slices/NotificationCenter/UI/Drawer";
-
-/**
- * A page that puts the document in full screen, like the Instance Composer, gets the whole screen:
- * the banners, the masthead and the sidebar step aside until it leaves full screen.
- */
-const FullscreenFrame = createGlobalStyle`
-  :root:fullscreen {
-    .page-banners,
-    #page-header,
-    .pf-v6-c-page__sidebar {
-      display: none;
-    }
-  }
-`;
+import React, { useContext, useLayoutEffect } from "react";
+import { Navigate, useLocation } from "react-router";
+import { EnvironmentRole, words } from "@inmanta/web-console-core";
+import { DependencyContext } from "@inmanta/web-console-core/Dependency";
+import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
+import { EnvironmentPreview } from "@inmanta/web-console-core/Queries/Slices/Environment";
+import { PageFrameLayout } from "./PageFrameLayout";
 
 interface Props {
-  environmentId?: string;
-
-  /** Whether the page fills the height of the window (the route's `fillsPage`). */
-  isContentFilled?: boolean;
+  /**
+   * Whether the page needs an environment. Left out, it is the role of the route that matches
+   * the url, or "Required" when none does (the not-found page).
+   */
+  environmentRole?: EnvironmentRole;
 }
 
+/**
+ * The frame around every page: it picks the environment the page needs and renders the page in
+ * `PageFrameLayout`. When the page needs an environment and none is selected, it redirects to the
+ * dashboard of the first environment, or to the create environment page when there is none.
+ */
 export const PageFrame: React.FC<React.PropsWithChildren<Props>> = ({
   children,
-  environmentId,
-  isContentFilled,
+  environmentRole,
 }) => {
-  const {
-    onNotificationsToggle,
-    notificationDrawer,
-    onNotificationDrawerExpand,
-    isNotificationDrawerExpanded,
-  } = useDrawer(Boolean(environmentId));
-  const [isEnvSelectorOpen, setIsEnvSelectorOpen] = useState(false);
+  const { environmentHandler, routeManager } = useContext(DependencyContext);
+  const { pathname } = useLocation();
+  const matchedRoute = routeManager.getRouteMatchFromUrl(pathname)?.route;
+  const role = environmentRole ?? matchedRoute?.environmentRole ?? "Required";
+  const environment = environmentHandler.useSelected();
+  const allEnvironments = environmentHandler.useAll();
+  const { notifyInfo } = useAppAlert();
+  const environmentId = getEnvironmentId(role, environment);
+
+  const redirectingToCreateEnv =
+    environmentId === words("error.environment.missing") && allEnvironments.length === 0;
+
+  // useLayoutEffect fires before any useEffect, including Navigate's, so the alert
+  // is committed to AppAlertProvider's state before the navigation unmounts this component.
+  useLayoutEffect(() => {
+    if (redirectingToCreateEnv) {
+      notifyInfo({
+        title: words("pageFrame.noEnvironments.toast.title"),
+        message: words("pageFrame.noEnvironments.toast.message"),
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  if (environmentId === words("error.environment.missing")) {
+    if (allEnvironments.length > 0) {
+      return (
+        <Navigate
+          to={`${routeManager.getUrl("Dashboard", undefined)}?env=${allEnvironments[0].id}`}
+          replace
+        />
+      );
+    }
+
+    return <Navigate to={routeManager.getUrl("CreateEnvironment", undefined)} replace />;
+  }
 
   return (
-    <EnvSelectorOpenContext.Provider
-      value={{ isOpen: isEnvSelectorOpen, setIsOpen: setIsEnvSelectorOpen }}
-    >
-      <FullscreenFrame />
-      <div className="page-banners" role="alert" aria-label="bannerNotifications">
-        {environmentId && <ExpertBanner />}
-        <LicenseBanner />
-      </div>
-      <div className="pf-m-grow" style={{ minHeight: "0%" }}>
-        <BlockingModal />
-        <Page
-          {...{
-            notificationDrawer,
-            onNotificationDrawerExpand,
-            isNotificationDrawerExpanded,
-          }}
-          isManagedSidebar
-          isContentFilled={isContentFilled}
-          mainContainerId="primary-app-container"
-          breadcrumb={<PageBreadcrumbs />}
-          masthead={<Header {...{ onNotificationsToggle }} noEnv={!Boolean(environmentId)} />}
-          sidebar={<Sidebar environment={environmentId} />}
-        >
-          {children}
-        </Page>
-      </div>
-    </EnvSelectorOpenContext.Provider>
+    <PageFrameLayout environmentId={environmentId} isContentFilled={matchedRoute?.fillsPage}>
+      {children}
+    </PageFrameLayout>
   );
+};
+
+const getEnvironmentId = (
+  environmentRole: EnvironmentRole,
+  environment: EnvironmentPreview | undefined
+): string | undefined => {
+  if (environmentRole === "Forbidden") {
+    return undefined;
+  }
+
+  if (environmentRole === "Required") {
+    if (environment) {
+      return environment.id;
+    }
+
+    return words("error.environment.missing");
+  }
+
+  if (environment) {
+    return environment.id;
+  }
+
+  return undefined;
 };

@@ -1,1 +1,1 @@
-export { useSuggestedValues } from "./useSuggestions";
+export { useSuggestedValues } from "./useSuggestedValues";

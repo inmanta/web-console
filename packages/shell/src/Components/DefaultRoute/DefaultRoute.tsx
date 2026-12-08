@@ -10,7 +10,7 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
  * - If a last selected environment exists in localStorage → auto-select it and go to Dashboard
  * - If a last selected environment exists in localStorage but is not found in the list of environments → auto-select the first one and go to Dashboard
  *
- * This component is rendered inside RouteOutlet which wraps the Initializer, so
+ * This component is rendered inside AuthenticatedOutlet which wraps the Initializer, so
  * environmentHandler.useAll() is guaranteed to be populated before this renders.
  */
 export const DefaultRoute: React.FC = () => {

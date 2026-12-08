@@ -6,7 +6,7 @@ import { words } from "@inmanta/web-console-core";
 import { EnvironmentDetails, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { Provider } from "./Provider";
+import { CompileWidget } from "./CompileWidget";
 
 function setup({ serverCompileEnabled = true } = {}) {
   const afterTrigger = vi.fn();
@@ -19,7 +19,7 @@ function setup({ serverCompileEnabled = true } = {}) {
           settings: { ...EnvironmentDetails.env.settings, server_compile: serverCompileEnabled },
         }}
       >
-        <Provider afterTrigger={afterTrigger} />
+        <CompileWidget afterTrigger={afterTrigger} />
       </MockedDependencyProvider>
     </QueryClientProvider>
   );
@@ -32,7 +32,7 @@ const server = setupTestServer(
   })
 );
 
-describe("CompileWidgetProvider", () => {
+describe("CompileWidget", () => {
   beforeAll(() => server.listen());
   afterAll(() => {
     server.close();

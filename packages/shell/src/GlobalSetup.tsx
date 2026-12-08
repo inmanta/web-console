@@ -7,7 +7,7 @@ import {
   setThemePreference,
 } from "@inmanta/web-console-ui/Components/DarkmodeOption";
 import { GlobalStyles } from "@inmanta/web-console-ui/Styles";
-import { PrimaryPageManager } from "./PrimaryPageManager";
+import { createPageManager } from "./createPageManager";
 
 const ReactQueryDevtools = lazy(() =>
   import("@tanstack/react-query-devtools").then((mod) => ({
@@ -16,16 +16,18 @@ const ReactQueryDevtools = lazy(() =>
 );
 
 /**
- * The layout of the app. The matched route (see `createRootRoutes`) renders in its `Outlet`.
+ * What every route shares, the login page included: the theme, the global styles, the url search
+ * sanitizer and, in development, the React Query devtools. It also preloads the pages. It renders
+ * no layout: the matched route (see `createRootRoutes`) renders in its `Outlet`.
  */
-export const Root: React.FC = () => {
+export const GlobalSetup: React.FC = () => {
   const { routeManager, features } = useContext(DependencyContext);
   const themePreference = getThemePreference();
 
   setThemePreference(themePreference || "light");
 
   const pageManager = useMemo(
-    () => PrimaryPageManager(routeManager.getRoutes(), features),
+    () => createPageManager(routeManager.getRoutes(), features),
     [routeManager, features]
   );
 

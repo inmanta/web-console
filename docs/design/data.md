@@ -22,7 +22,7 @@ Five hooks return the query result directly instead: `useGetDesiredStateVersion`
 const { data, isError, isSuccess } = useGetAgents().useContinuous({ pageSize, currentPage });
 ```
 
-The request helpers in `Queries/Helpers/useQueries.ts` (`useGet`, `usePost`, `usePut`, `usePatch`, `useDelete`, and their `WithoutEnv` variants) add the base url, the auth headers and the environment header, and turn a failed response into a `CustomError` with its status.
+The request helpers in `Queries/Helpers/requestHooks.ts` (`useGet`, `usePost`, `usePut`, `usePatch`, `useDelete`, and their `WithoutEnv` variants) add the base url, the auth headers and the environment header, and turn a failed response into a `CustomError` with its status.
 
 ## Query keys
 

@@ -49,7 +49,7 @@ describe("createApp", () => {
     });
 
     expect(registerMessages).toHaveBeenCalledWith(feature.messages);
-    // The shell's initializer only renders inside the whole provider stack: router, Injector and Root.
+    // The shell's initializer only renders inside the whole provider stack: router, Injector and GlobalSetup.
     expect(within(container).getByRole("region", { name: "Initializer-Loading" })).toBeTruthy();
 
     act(() => unmount());

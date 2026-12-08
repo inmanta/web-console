@@ -6,7 +6,7 @@ import { words } from "@inmanta/web-console-core";
 import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { useGetFile } from "./useGetFile";
+import { useFetchFile } from "./useFetchFile";
 
 const wrapper = ({ children }: { children: React.ReactNode }) => {
   return (
@@ -16,7 +16,7 @@ const wrapper = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
-describe("useGetFile", () => {
+describe("useFetchFile", () => {
   const server = setupTestServer();
 
   beforeAll(() => server.listen());
@@ -43,7 +43,7 @@ describe("useGetFile", () => {
       })
     );
 
-    const { result } = renderHook(() => useGetFile(fileId), { wrapper });
+    const { result } = renderHook(() => useFetchFile(fileId), { wrapper });
 
     result.current.mutate();
 
@@ -63,7 +63,7 @@ describe("useGetFile", () => {
       })
     );
 
-    const { result } = renderHook(() => useGetFile(fileId), { wrapper });
+    const { result } = renderHook(() => useFetchFile(fileId), { wrapper });
 
     result.current.mutate();
 
@@ -81,7 +81,7 @@ describe("useGetFile", () => {
       })
     );
 
-    const { result } = renderHook(() => useGetFile(fileId), { wrapper });
+    const { result } = renderHook(() => useFetchFile(fileId), { wrapper });
 
     result.current.mutate();
 
@@ -99,7 +99,7 @@ describe("useGetFile", () => {
       })
     );
 
-    const { result } = renderHook(() => useGetFile(fileId), { wrapper });
+    const { result } = renderHook(() => useFetchFile(fileId), { wrapper });
 
     result.current.mutate();
 
@@ -122,7 +122,7 @@ describe("useGetFile", () => {
       })
     );
 
-    const { result } = renderHook(() => useGetFile(specialFileId), { wrapper });
+    const { result } = renderHook(() => useFetchFile(specialFileId), { wrapper });
 
     result.current.mutate();
 
@@ -142,7 +142,7 @@ describe("useGetFile", () => {
       })
     );
 
-    const { result } = renderHook(() => useGetFile(fileId), { wrapper });
+    const { result } = renderHook(() => useFetchFile(fileId), { wrapper });
 
     result.current.mutate();
 
