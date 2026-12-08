@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useMemo } from "react";
 import { Stack, StackItem } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
 import { usePaginatedTable } from "@inmanta/web-console-core/Common";
@@ -11,10 +11,16 @@ import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer";
 import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
 import { OrdersTable } from "./OrdersTable";
+import { OrdersTableControls } from "./OrdersTableControls";
 import { createOrdersTablePresenter } from "./OrdersTablePresenter";
-import { TableControls } from "./TableControls";
 
+/**
+ * The orders page: a paginated list of the service orders.
+ *
+ * @returns {React.FC} The orders page.
+ */
 export const Page: React.FC = () => {
+  const tablePresenter = useMemo(() => createOrdersTablePresenter(), []);
   const { orchestratorProvider } = useContext(DependencyContext);
   const { currentPage, setCurrentPage, pageSize, setPageSize, sort, setSort } = usePaginatedTable<
     undefined,
@@ -35,7 +41,7 @@ export const Page: React.FC = () => {
   if (isError) {
     return (
       <PageContainer pageTitle={words("orders.title")}>
-        <ErrorView ariaLabel="OrdersView-Error" retry={refetch} message={error.message} />;
+        <ErrorView ariaLabel="OrdersView-Error" retry={refetch} message={error.message} />
       </PageContainer>
     );
   }
@@ -46,7 +52,7 @@ export const Page: React.FC = () => {
         pageTitle={words("orders.title")}
         style={{ display: "flex", flexDirection: "column" }}
       >
-        <TableControls
+        <OrdersTableControls
           paginationWidget={
             <PaginationWidget
               data={data}
@@ -69,8 +75,8 @@ export const Page: React.FC = () => {
               aria-label="OrdersView-Success"
             >
               <OrdersTable
-                rows={data.data}
-                tablePresenter={createOrdersTablePresenter()}
+                rows={tablePresenter.createRows(data.data)}
+                tablePresenter={tablePresenter}
                 sort={sort}
                 setSort={setSort}
               />

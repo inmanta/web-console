@@ -13,8 +13,6 @@ interface Props {
 }
 
 /**
- * The CompileReportsTableControls component.
- *
  * Renders the Compile Reports table toolbar: a toggle button that opens the filter
  * side panel (showing the number of active filters), the recompile widget and the
  * pagination widget.

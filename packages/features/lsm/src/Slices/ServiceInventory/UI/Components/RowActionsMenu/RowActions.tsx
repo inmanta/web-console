@@ -10,9 +10,11 @@ import {
 import { CopyIcon, EllipsisVIcon, FileMedicalAltIcon, ToolsIcon } from "@patternfly/react-icons";
 import { ParsedNumber, words } from "@inmanta/web-console-core";
 import { DependencyContext, useVisibleLinkActions } from "@inmanta/web-console-core/Dependency";
+import {
+  DeleteAction,
+  DestroyAction,
+} from "@inmanta/web-console-feature-lsm/Components/InstanceActions";
 import { Link } from "@inmanta/web-console-ui/Components/Link";
-import { DeleteAction } from "./DeleteAction";
-import { DestroyAction } from "./DestroyAction";
 
 interface InstanceActionsProps {
   instanceId: string;
@@ -21,6 +23,7 @@ interface InstanceActionsProps {
   serviceTitle: string;
   editDisabled: boolean;
   deleteDisabled: boolean;
+  deleteWebConfirm?: string;
   diagnoseDisabled: boolean;
   version: ParsedNumber;
 }
@@ -32,11 +35,13 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
   serviceTitle,
   editDisabled,
   deleteDisabled,
+  deleteWebConfirm,
   diagnoseDisabled,
   version,
 }) => {
   const { routeManager, environmentHandler } = useContext(DependencyContext);
   const isExpertModeEnabled = environmentHandler.useIsExpertModeEnabled();
+  const displayIdentity = service_identity_attribute_value ?? instanceId;
 
   const [isOpen, setIsOpen] = React.useState(false);
 
@@ -65,6 +70,7 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
       toggle={toggle}
       onOpenChange={(isOpen: boolean) => setIsOpen(isOpen)}
       onSelect={() => setIsOpen(false)}
+      shouldFocusToggleOnSelect
       isOpen={isOpen}
       popperProps={{ position: "right" }}
     >
@@ -128,20 +134,21 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
 
         <Divider component="li" />
         <DeleteAction
-          isDisabled={deleteDisabled}
-          service_entity={entity}
-          serviceTitle={serviceTitle}
-          instance_identity={service_identity_attribute_value ?? instanceId}
           id={instanceId}
+          service_entity={entity}
           version={version}
+          displayIdentity={displayIdentity}
+          serviceTitle={serviceTitle}
+          isDisabled={deleteDisabled}
+          webConfirm={deleteWebConfirm}
         />
         {isExpertModeEnabled && (
           <DestroyAction
-            service_entity={entity}
-            serviceTitle={serviceTitle}
-            instance_identity={service_identity_attribute_value ?? instanceId}
             id={instanceId}
+            service_entity={entity}
             version={version}
+            displayIdentity={displayIdentity}
+            serviceTitle={serviceTitle}
           />
         )}
       </DropdownList>

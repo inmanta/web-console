@@ -92,6 +92,20 @@ There is no `Data/` layer. Next to `Core/` and `UI/`, a slice only has a `Test/`
 
 A slice doesn't import another slice's `Core/` or `UI/` (only its route). Code that several slices of one feature share lives at the feature level: components in the feature's `Components/`, other code (contexts, helpers) in its `Common/`.
 
+## List pages
+
+A page that lists entities in a paginated table (agents, compile reports, desired states, facts, parameters, resources, ...) follows one recipe. For a table named `<X>Table`, the page's folder (the slice's `UI/`, or the page's own folder like `ResourcesPage/`) has, directly in it:
+
+- `Page.tsx`: keeps the pagination, filter and sort in the url with `usePaginatedTable` (`usePaginatedTableWithMultiSort` for a multi-column sort), calls the query, and renders a `PageContainer` in every state (loading, error, empty, success), so the title is always there. It builds the presenter once (`useMemo`) and passes the table its rows (`tablePresenter.createRows(data)`) and the presenter.
+- `<X>TablePresenter.ts`: `create<X>TablePresenter`, built with `createTablePresenter`: the columns, the sortable ones, and how a response item becomes a row (unchanged when the table shows the items as they are).
+- `<X>Table.tsx`, `<X>TableRow.tsx`: the table and one row.
+- `<X>TableControls.tsx`: the toolbar above the table (pagination, filter toggle). Either way it stays in view while the table scrolls, because the table scrolls in its own area: at the top of the `PageContainer`'s content, or in its `toolbar`, which puts it in the title section, outside the scrolling content (DesiredStateDetails, DiscoveredResources, Resources).
+- `FilterWidget/`: the filter form in the `FilterDrawer`.
+
+Other components of the page can go in a `Components/` folder next to them.
+
+The filter type (`Filter`, and `SortKey` when the sort is typed) is defined once, in the web-console core layer's `Domain/` (`Domain/<Entity>Filter.ts`, or the entity's namespace like `Resource.Filter`): the query takes it, and the page and its filter widget import it from there. A filter flag only the page uses (like `disregardDefault`) goes in an extended type next to it (`FilterWithDefaultHandling`).
+
 ## Queries
 
 Every React Query hook for a server call (query or mutation) lives in the web-console core layer (`packages/core/src/Queries`), however many slices use it. A slice imports it from there; it never defines its own. The one exception is the shell's `DatabaseAuthProvider`, which renews its token (`/api/v2/login/renew`) with a plain `fetch`.

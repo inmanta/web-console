@@ -2,9 +2,9 @@ import { useContext } from "react";
 import { UseQueryResult, keepPreviousData, useQuery } from "@tanstack/react-query";
 import { CurrentPage } from "@inmanta/web-console-core/Common/UrlState/useUrlStateWithCurrentPage";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { DateRange, PageSize, Parameter, Sort } from "@inmanta/web-console-core/Domain";
+import { PageSize, Parameter, Sort } from "@inmanta/web-console-core/Domain";
 import { Handlers, Links, Metadata } from "@inmanta/web-console-core/Domain/Pagination/Pagination";
-import { SortKey } from "@inmanta/web-console-core/Domain/ParameterFilter";
+import { Filter, SortKey } from "@inmanta/web-console-core/Domain/ParameterFilter";
 import {
   useGet,
   REFETCH_INTERVAL,
@@ -12,15 +12,6 @@ import {
 } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 import { getUrl } from "./getUrl";
-
-/**
- * Interface for filtering parameters
- */
-interface Filter {
-  name?: string[];
-  source?: string[];
-  updated?: DateRange.Type[];
-}
 
 /**
  * Result interface for the parameters API response

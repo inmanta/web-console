@@ -7,7 +7,7 @@ import {
   statusMapping,
 } from "@inmanta/web-console-ui/Components/CompoundResourceStatus";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
-import { ResourceRow } from "./ResourceTableRow";
+import { ResourceRow } from "./ResourcesTableRow";
 
 const COMPOUND_STATE_KEYS: (keyof Resource.CompoundStateSummary)[] = [
   "blocked",

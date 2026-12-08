@@ -80,7 +80,6 @@ export const DocumentationTabContent: React.FC<Props> = ({
 
     return initial;
   });
-  const [, setInterfaceBlocked] = useState(false);
   const navigateTo = useNavigateTo();
 
   const isLatest = selectedVersion === String(instance.version);
@@ -146,24 +145,18 @@ export const DocumentationTabContent: React.FC<Props> = ({
         title: words("instanceDetails.stateTransfer.confirmTitle"),
         content: (
           <StateTransferModalContent
-            instance_id={instance.id}
+            id={instance.id}
             service_entity={instance.service_entity}
+            version={instance.version}
+            displayIdentity={instanceDisplayIdentity}
             targetState={targetState}
             webConfirm={webConfirm}
-            instance_display_identity={instanceDisplayIdentity}
-            version={instance.version}
-            setInterfaceBlocked={setInterfaceBlocked}
           />
         ),
         iconVariant: "danger",
-        cancelCb: () => {
-          setInterfaceBlocked(false);
-        },
       });
-
-      setInterfaceBlocked(true);
     },
-    [instance, stateTargetByTarget, triggerModal, setInterfaceBlocked]
+    [instance, stateTargetByTarget, triggerModal]
   );
 
   // Check expert mode for the MarkdownPreviewer button

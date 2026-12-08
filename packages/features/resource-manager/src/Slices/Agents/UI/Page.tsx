@@ -1,20 +1,22 @@
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useCallback, useContext, useMemo, useState } from "react";
 import { Stack, StackItem } from "@patternfly/react-core";
 import { hasAnySetValue, words } from "@inmanta/web-console-core";
 import { usePaginatedTable } from "@inmanta/web-console-core/Common";
+import { DependencyContext } from "@inmanta/web-console-core/Dependency";
+import { Filter } from "@inmanta/web-console-core/Domain/AgentFilter";
 import { useGetAgents } from "@inmanta/web-console-core/Queries/Slices/Agents";
-import { Filter } from "@inmanta/web-console-feature-resource-manager/Slices/Agents/Core/Types";
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { FilterDrawer, countActiveFilters } from "@inmanta/web-console-ui/Components/FilterDrawer";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer";
 import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
+import { AgentsTable } from "./AgentsTable";
 import { AgentsTableControls } from "./AgentsTableControls";
+import { createAgentsTablePresenter } from "./AgentsTablePresenter";
 import { AgentsActionsButton } from "./Components";
 import { ConnectedFilterWidget } from "./FilterWidget";
 import { GetAgentsContext } from "./GetAgentsContext";
-import { TableProvider } from "./TableProvider";
 
 /**
  * Agents Page - Component  responsible for rendering the Agents page in the application.
@@ -28,6 +30,9 @@ import { TableProvider } from "./TableProvider";
  * @returns {React.FC} The rendered Agents page.
  */
 export const Page: React.FC = () => {
+  const { environmentHandler } = useContext(DependencyContext);
+  const isHalted = environmentHandler.useIsHalted();
+  const tablePresenter = useMemo(() => createAgentsTablePresenter(isHalted), [isHalted]);
   const { currentPage, setCurrentPage, pageSize, setPageSize, filter, setFilter, sort, setSort } =
     usePaginatedTable<Filter>({
       route: "Agents",
@@ -92,9 +97,10 @@ export const Page: React.FC = () => {
             ) : (
               <Stack hasGutter style={{ flex: "1 1 auto", minHeight: 0, height: "100%" }}>
                 <StackItem isFilled style={{ minHeight: 0, height: "100%", overflow: "auto" }}>
-                  <TableProvider
-                    agents={data.data}
+                  <AgentsTable
                     aria-label="AgentsView-Success"
+                    rows={tablePresenter.createRows(data.data)}
+                    tablePresenter={tablePresenter}
                     sort={sort}
                     setSort={setSort}
                   />

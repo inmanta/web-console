@@ -190,6 +190,9 @@ describe("DesiredStatesView", () => {
     expect(
       await screen.findByRole("region", { name: "DesiredStatesView-Failed" })
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 1, name: words("desiredState.title") })
+    ).toBeVisible();
 
     await act(async () => {
       const results = await axe(document.body);

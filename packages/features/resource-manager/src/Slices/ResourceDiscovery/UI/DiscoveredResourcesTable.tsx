@@ -1,12 +1,10 @@
 import React from "react";
 import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-table";
 import { Sort, words } from "@inmanta/web-console-core";
-import {
-  DiscoveredResource,
-  SortKey,
-} from "@inmanta/web-console-core/Queries/Slices/DiscoveredResources";
-import { DiscoveredResourceRow } from "./DiscoveredResourcesRow";
+import { SortKey } from "@inmanta/web-console-core/Domain/DiscoveredResourceFilter";
+import { DiscoveredResource } from "@inmanta/web-console-core/Queries/Slices/DiscoveredResources";
 import { DiscoveredResourcesTablePresenter } from "./DiscoveredResourcesTablePresenter";
+import { DiscoveredResourcesTableRow } from "./DiscoveredResourcesTableRow";
 
 interface Props {
   tablePresenter: DiscoveredResourcesTablePresenter;
@@ -72,7 +70,7 @@ export const DiscoveredResourcesTable: React.FC<Props> = ({
         </Tr>
       </Thead>
       {rows.map((row: DiscoveredResource) => (
-        <DiscoveredResourceRow row={row} key={row.discovered_resource_id} />
+        <DiscoveredResourcesTableRow row={row} key={row.discovered_resource_id} />
       ))}
     </Table>
   );

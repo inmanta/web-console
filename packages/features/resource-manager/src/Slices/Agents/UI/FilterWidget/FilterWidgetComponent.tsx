@@ -2,7 +2,7 @@ import React from "react";
 import { Divider, Form, FormGroup, Stack, StackItem } from "@patternfly/react-core";
 import { hasAnySetValue, words } from "@inmanta/web-console-core";
 import { AgentStatus } from "@inmanta/web-console-core/Domain/Agent";
-import { Filter } from "@inmanta/web-console-feature-resource-manager/Slices/Agents/Core/Types";
+import { Filter } from "@inmanta/web-console-core/Domain/AgentFilter";
 import { AddableTextInput } from "@inmanta/web-console-ui/Components/AddableTextInput";
 import {
   ActiveFilterGroup,

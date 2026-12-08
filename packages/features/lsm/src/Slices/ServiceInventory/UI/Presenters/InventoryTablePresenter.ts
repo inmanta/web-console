@@ -6,7 +6,10 @@ import {
   getUuidFromRaw,
   words,
 } from "@inmanta/web-console-core";
-import { isTransferDisabled } from "@inmanta/web-console-feature-lsm/Common/StateUtils";
+import {
+  getTransferForType,
+  isTransferDisabled,
+} from "@inmanta/web-console-feature-lsm/Common/StateUtils";
 import { ColumnHead, createTablePresenter } from "@inmanta/web-console-ui/Presenters";
 
 const instanceToRow = (instance: ServiceInstanceModel, service: ServiceModel): Row => {
@@ -22,6 +25,7 @@ const instanceToRow = (instance: ServiceInstanceModel, service: ServiceModel): R
     service_identity_attribute_value,
     deleted,
   } = instance;
+  const deleteTransfer = getTransferForType(instance, "on_delete", service);
 
   return {
     id: getUuidFromRaw(id),
@@ -35,7 +39,8 @@ const instanceToRow = (instance: ServiceInstanceModel, service: ServiceModel): R
     serviceIdentityValue: service_identity_attribute_value,
     deleted,
     editDisabled: isTransferDisabled(instance, "on_update", service),
-    deleteDisabled: isTransferDisabled(instance, "on_delete", service),
+    deleteDisabled: deleteTransfer === undefined,
+    deleteWebConfirm: deleteTransfer?.annotations?.web_confirm,
   };
 };
 

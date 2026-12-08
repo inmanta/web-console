@@ -234,7 +234,9 @@ describe("ResourcesPage", () => {
     setup();
 
     expect(screen.getByRole("region", { name: "ResourcesPage-Loading" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: words("resources") })).toBeVisible();
     expect(await screen.findByRole("region", { name: "ResourcesPage-Error" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: words("resources") })).toBeVisible();
 
     await act(async () => {
       const results = await axe(document.body);

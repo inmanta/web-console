@@ -1,12 +1,10 @@
 import { useContext } from "react";
 import { UseQueryResult, keepPreviousData, useQuery } from "@tanstack/react-query";
-import { DateRange, IntRange, PageSize, Pagination } from "@inmanta/web-console-core";
+import { PageSize, Pagination } from "@inmanta/web-console-core";
 import { CurrentPage } from "@inmanta/web-console-core/Common/UrlState/useUrlStateWithCurrentPage";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import {
-  DesiredStateVersion,
-  DesiredStateVersionStatus,
-} from "@inmanta/web-console-core/Domain/DesiredStateVersion";
+import { Filter } from "@inmanta/web-console-core/Domain/DesiredStateFilter";
+import { DesiredStateVersion } from "@inmanta/web-console-core/Domain/DesiredStateVersion";
 import {
   CustomError,
   REFETCH_INTERVAL,
@@ -15,15 +13,6 @@ import {
 } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 import { getDesiredStatesUrl } from "./getDesiredStatesUrl";
-
-/**
- * interface of filter object for desired states
- */
-interface Filter {
-  version?: IntRange.IntRange[];
-  date?: DateRange.DateRange[];
-  status?: DesiredStateVersionStatus[];
-}
 
 /**
  * interface of Result of the useGetDesiredStates React Query
