@@ -1,0 +1,6 @@
+description: Delete and Destroy work the same on the inventory and the instance details page.
+issue-nr: 8063
+change-type: patch
+destination-branches: [master, iso9]
+sections:
+  minor-improvement: "{{description}}"

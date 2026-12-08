@@ -13,13 +13,13 @@ import { ExpandableRowContent, Table, Tbody, Td, Th, Thead, Tr } from "@patternf
 import { InstanceEvent, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
+import { CompileReportLink } from "@inmanta/web-console-feature-lsm/Components/CompileReportLink";
 import { EventIcon } from "@inmanta/web-console-feature-lsm/Components/EventIcon";
 import { DateWithTimeDiffTooltip } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI/Components/DateWithTimeDiffTooltip";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { Link } from "@inmanta/web-console-ui/Components/Link";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { InstanceDetailsContext } from "../../Core/Context";
-import { CompileReportLink } from "../Components/CompileReportLink";
 import { TabContentWrapper } from "./TabContentWrapper";
 
 interface Props {
@@ -216,7 +216,11 @@ export const EventsTabContent: React.FC<Props> = ({ selectedVersion }) => {
                     {event.id_compile_report && (
                       <CompileReportLink
                         compileId={event.id_compile_report}
-                        isExport={isExportReport(event.message)}
+                        label={
+                          isExportReport(event.message)
+                            ? words("export")
+                            : words("instanceDetails.events.validationReport")
+                        }
                       />
                     )}
                   </Td>

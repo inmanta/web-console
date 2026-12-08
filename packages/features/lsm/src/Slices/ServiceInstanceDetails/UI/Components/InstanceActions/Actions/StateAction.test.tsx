@@ -33,19 +33,18 @@ const buildTarget = (overrides: Partial<StateTarget> = {}): StateTarget => ({
 function renderStateAction(
   targets: StateTarget[],
   advancedTargets: StateTarget[] = [],
-  collapseToggle = vi.fn()
+  onModalOpen = vi.fn()
 ) {
   return render(
     <ModalProvider>
       <StateAction
         targets={targets}
         advancedTargets={advancedTargets}
-        instance_display_identity="ntels.com"
-        instance_id="instance-id"
+        id="instance-id"
         service_entity="testService"
         version={1}
-        collapseToggle={collapseToggle}
-        setInterfaceBlocked={vi.fn()}
+        displayIdentity="ntels.com"
+        onModalOpen={onModalOpen}
       />
     </ModalProvider>
   );

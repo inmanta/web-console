@@ -28,3 +28,20 @@ describe("without a service identity", () => {
     expect(presenter.getSortableColumnNames()).not.toContain("service_id");
   });
 });
+
+test("createRows passes the on_delete transfer's web_confirm to the row", () => {
+  const deleteTransfer = Service.a.lifecycle.transfers.find(({ on_delete }) => on_delete)!;
+  const service = {
+    ...Service.a,
+    lifecycle: {
+      ...Service.a.lifecycle,
+      transfers: [{ ...deleteTransfer, annotations: { web_confirm: "Really delete?" } }],
+    },
+  };
+  const instance = { ...ServiceInstance.a, state: deleteTransfer.source };
+
+  const [row] = createInventoryTablePresenter().createRows([instance], service);
+
+  expect(row.deleteDisabled).toBe(false);
+  expect(row.deleteWebConfirm).toBe("Really delete?");
+});

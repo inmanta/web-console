@@ -9,6 +9,7 @@ import { ParsedNumber } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { usePost } from "@inmanta/web-console-core/Queries/Helpers";
 import { getInstanceKey } from "../GetInstance";
+import { getInstanceLogsKey } from "../GetInstanceLogs";
 
 /**
  * Required attributes to construct the post request to force update the state of an instance in Expert mode
@@ -22,6 +23,7 @@ interface PostExpertStateTransfer {
 
 /**
  * React Query to Force update the state of an instance in expert mode.
+ * On success, the instance queries (the inventory and the instance details) and the instance logs are invalidated.
  *
  * @param {string} instance_id - the UUID of the instance
  * @param {string } service_entity - The service entity type of the instance
@@ -40,9 +42,12 @@ export const usePostExpertStateTransfer = (
   return useMutation({
     mutationFn: (data) =>
       post(`/lsm/v1/service_inventory/${service_entity}/${instance_id}/expert/state`, data),
-    onSuccess: () => {
-      client.refetchQueries({ queryKey: getInstanceKey.single(instance_id) });
-    },
     ...options,
+    onSuccess: (...args) => {
+      client.invalidateQueries({ queryKey: getInstanceKey.root() });
+      client.invalidateQueries({ queryKey: getInstanceLogsKey.root() });
+
+      return options?.onSuccess?.(...args);
+    },
   });
 };

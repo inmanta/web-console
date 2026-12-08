@@ -9,6 +9,7 @@ import { ParsedNumber } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { usePost } from "@inmanta/web-console-core/Queries/Helpers";
 import { getInstanceKey } from "../GetInstance";
+import { getInstanceLogsKey } from "../GetInstanceLogs";
 
 interface PostStateTransfer {
   message: string;
@@ -18,6 +19,7 @@ interface PostStateTransfer {
 
 /**
  * React Query to update the state of an instance.
+ * On success, the instance queries (the inventory and the instance details) and the instance logs are invalidated.
  *
  * @param {string} instance_id - the UUID of the instance
  * @param {string } service_entity - The service entity type of the instance
@@ -36,10 +38,12 @@ export const usePostStateTransfer = (
   return useMutation({
     mutationFn: (body) =>
       post(`/lsm/v1/service_inventory/${service_entity}/${instance_id}/state`, body),
-    onSuccess: () => {
-      client.refetchQueries({ queryKey: getInstanceKey.single(instance_id) });
-      client.invalidateQueries({ queryKey: getInstanceKey.root() });
-    },
     ...options,
+    onSuccess: (...args) => {
+      client.invalidateQueries({ queryKey: getInstanceKey.root() });
+      client.invalidateQueries({ queryKey: getInstanceLogsKey.root() });
+
+      return options?.onSuccess?.(...args);
+    },
   });
 };

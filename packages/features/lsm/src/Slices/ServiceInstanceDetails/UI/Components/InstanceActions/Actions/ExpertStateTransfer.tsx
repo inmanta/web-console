@@ -1,4 +1,4 @@
-import React, { FormEvent, useCallback, useContext, useEffect, useState } from "react";
+import React, { FormEvent, useContext, useState } from "react";
 import {
   DropdownGroup,
   DropdownItem,
@@ -8,26 +8,23 @@ import {
   FormSelectOption,
   TextArea,
   Content,
-  Button,
-  Flex,
-  FlexItem,
 } from "@patternfly/react-core";
-import { ParsedNumber, words } from "@inmanta/web-console-core";
+import { VersionedServiceInstanceIdentifier, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
 import { usePostExpertStateTransfer } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
 import { AppAlert } from "@inmanta/web-console-ui/Components/AppAlert";
-import { Spinner } from "@inmanta/web-console-ui/Components/Spinner";
+import { ConfirmUserActionForm } from "@inmanta/web-console-ui/Components/ConfirmUserActionForm";
 
-interface Props {
+interface Props extends VersionedServiceInstanceIdentifier {
   targets: string[];
-  instance_display_identity: string;
-  instance_id: string;
-  service_entity: string;
-  version: ParsedNumber;
-  collapseToggle: () => void;
-  setInterfaceBlocked: React.Dispatch<React.SetStateAction<boolean>>;
+
+  /** The identity shown to the user: the service identity attribute value, or the id when the service has none. */
+  displayIdentity: string;
+
+  /** Called when the confirmation modal opens, e.g. to collapse the dropdown the action is in. */
+  onModalOpen?: () => void;
 }
 
 /**
@@ -35,62 +32,44 @@ interface Props {
  *
  * @props {Props} props - The props of the components
  *  @prop {string[]} targets - a list of available states targets for the expert mode
- *  @prop {string} instance_display_identity - the display value of the instance Id
- *  @prop {string} instance_id - the UUID of the instance
+ *  @prop {string} id - the UUID of the instance
  *  @prop {string} service_entity - the service entity type of the instance
  *  @prop {ParsedNumber} version - the current version of the instance
- *  @prop {function} collapseToggle - collapses the dropdown toggle when the modal opens
- *  @prop {React.Dispatch<React.SetStateAction<boolean>>} setInterfaceBlocked - setState variable to block the interface when the modal is opened.
- *  This is meant to avoid clickEvents triggering the onOpenChange from the dropdown to shut down the modal.
+ *  @prop {string} displayIdentity - the identity shown to the user
+ *  @prop {function} [onModalOpen] - called when the confirmation modal opens
  * @returns {React.FC<Props>} A React Component displaying the Expert State transfer Dropdown Item
  */
 export const ExpertStateTransfer: React.FC<Props> = ({
+  id,
   service_entity,
-  instance_display_identity,
-  instance_id,
-  targets = [],
   version,
-  collapseToggle,
-  setInterfaceBlocked,
+  displayIdentity,
+  targets = [],
+  onModalOpen,
 }) => {
-  const { triggerModal, closeModal } = useContext(ModalContext);
+  const { triggerModal } = useContext(ModalContext);
 
   /**
-   * When a state is selected in the list, block the interface, open the modal,
-   * and set the selected state target
+   * Opens the modal that confirms the forced transfer to the selected state.
    *
    * @param {string} value - selected state
    */
   const onStateSelect = (value: string) => {
-    setInterfaceBlocked(true);
     triggerModal({
       title: words("instanceDetails.stateTransfer.confirmTitle"),
       content: (
         <ModalContent
-          instance_id={instance_id}
+          id={id}
           service_entity={service_entity}
-          targetState={value}
-          instance_display_identity={instance_display_identity}
           version={version}
-          value={value}
-          closeModalCallback={closeModalCallback}
+          displayIdentity={displayIdentity}
+          targetState={value}
         />
       ),
       iconVariant: "danger",
-      cancelCb: closeModalCallback,
     });
-    // Collapse the toggle now: setInterfaceBlocked(true) suppresses the dropdown's
-    // onOpenChange, so it can't collapse the toggle itself while the modal is open.
-    collapseToggle();
+    onModalOpen?.();
   };
-
-  /**
-   *  shorthand method to handle the state updates when the modal is closed
-   */
-  const closeModalCallback = useCallback(() => {
-    closeModal();
-    setInterfaceBlocked(false);
-  }, [closeModal, setInterfaceBlocked]);
 
   return (
     <>
@@ -105,49 +84,47 @@ export const ExpertStateTransfer: React.FC<Props> = ({
   );
 };
 
-interface ModalContentProps {
-  instance_id: string;
-  service_entity: string;
+interface ModalContentProps extends VersionedServiceInstanceIdentifier {
+  displayIdentity: string;
   targetState: string;
-  instance_display_identity: string;
-  value: string;
-  version: ParsedNumber;
-  closeModalCallback: () => void;
 }
 
 /**
  * The ModalContent Component
  *
  * @props {ModalContentProps} props - The props of the components
- *  @prop {string} instance_id - the hashed id of the instance
+ *  @prop {string} id - the UUID of the instance
  *  @prop {string} service_entity - the service entity type of the instance
- *  @prop {string} targetState - the target state to be set
- *  @prop {string} instance_display_identity - the display value of the instance Id
- *  @prop {string} value - the value of the state to be set
  *  @prop {ParsedNumber} version - the current version of the instance
+ *  @prop {string} displayIdentity - the identity shown to the user
+ *  @prop {string} targetState - the target state to be set
  *
  * @returns {React.FC<ModalContentProps>} A React Component displaying the Modal Content
  */
 const ModalContent: React.FC<ModalContentProps> = ({
-  instance_id,
+  id,
   service_entity,
-  targetState,
-  instance_display_identity,
-  value,
   version,
-  closeModalCallback,
+  displayIdentity,
+  targetState,
 }) => {
   const { authHelper } = useContext(DependencyContext);
+  const { closeModal } = useContext(ModalContext);
   const { notifyError } = useAppAlert();
   const username = authHelper.getUser();
   const [message, setMessage] = useState<string>(
     words("instanceDetails.API.message.update")(username)
   );
 
-  const { mutate, isError, error, isSuccess, isPending } = usePostExpertStateTransfer(
-    instance_id,
-    service_entity
-  );
+  const { mutate, isPending } = usePostExpertStateTransfer(id, service_entity, {
+    onSuccess: () => closeModal(),
+    onError: (error) => {
+      notifyError({
+        title: error.message,
+        testId: "error-toast-actions-error-message",
+      });
+    },
+  });
 
   /**
    * The available expert state operation allowed by the Backend.
@@ -167,9 +144,9 @@ const ModalContent: React.FC<ModalContentProps> = ({
   };
 
   /**
-   * async method sending out the request to force update the state of the instance
+   * Sends the request to force the instance into the target state.
    */
-  const onSubmitForceState = async (): Promise<void> => {
+  const onSubmitForceState = (): void => {
     mutate({
       message: message,
       current_version: version,
@@ -178,23 +155,10 @@ const ModalContent: React.FC<ModalContentProps> = ({
     });
   };
 
-  useEffect(() => {
-    if (isError) {
-      notifyError({
-        title: error.message,
-        testId: "error-toast-actions-error-message",
-      });
-    }
-
-    if (isSuccess) {
-      closeModalCallback();
-    }
-  }, [isError, isSuccess, error, closeModalCallback, notifyError]);
-
   return (
     <>
       <Content component="p">
-        {words("inventory.statustab.confirmMessage")(instance_display_identity, value)}
+        {words("inventory.statustab.confirmMessage")(displayIdentity, targetState)}
       </Content>
       <br />
       <Form>
@@ -212,37 +176,17 @@ const ModalContent: React.FC<ModalContentProps> = ({
             value={message}
             onChange={(_event, value) => setMessage(value)}
             aria-label="expert-state-transfer-message-input"
-            data-testid={`${instance_display_identity}-state-message`}
+            data-testid={`${displayIdentity}-state-message`}
           />
         </FormGroup>
       </Form>
       <br />
       <AppAlert title={words("instanceDetails.expert.confirm.warning")} isInline />
-      <br />
-      <Flex>
-        <FlexItem>
-          <Button
-            key="confirm"
-            variant="primary"
-            data-testid={`${instance_display_identity}-delete-modal-confirm`}
-            onClick={onSubmitForceState}
-            isDisabled={isPending}
-          >
-            {words("yes")}
-            {isPending && <Spinner />}
-          </Button>
-        </FlexItem>
-        <FlexItem>
-          <Button
-            key="cancel"
-            variant="link"
-            data-testid={`${instance_display_identity}-delete-modal-cancel`}
-            onClick={closeModalCallback}
-          >
-            {words("no")}
-          </Button>
-        </FlexItem>
-      </Flex>
+      <ConfirmUserActionForm
+        onSubmit={onSubmitForceState}
+        onCancel={closeModal}
+        isPending={isPending}
+      />
     </>
   );
 };

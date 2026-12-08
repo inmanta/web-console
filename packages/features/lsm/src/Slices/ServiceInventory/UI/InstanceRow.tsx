@@ -102,6 +102,7 @@ export const InstanceRow: React.FC<Props> = ({
                 serviceTitle={serviceTitle}
                 editDisabled={row.editDisabled}
                 deleteDisabled={row.deleteDisabled}
+                deleteWebConfirm={row.deleteWebConfirm}
                 diagnoseDisabled={row.deleted}
                 version={row.version}
               />
