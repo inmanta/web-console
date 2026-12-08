@@ -36,6 +36,9 @@ export interface Row {
   deleted: boolean;
   editDisabled: boolean;
   deleteDisabled: boolean;
+
+  /** The `web_confirm` annotation of the instance's on_delete transfer, if any. */
+  deleteWebConfirm?: string;
 }
 
 export interface State {

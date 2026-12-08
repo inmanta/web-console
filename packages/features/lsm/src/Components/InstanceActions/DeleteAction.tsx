@@ -1,12 +1,10 @@
 import React, { useContext } from "react";
-import { Content, DropdownItem } from "@patternfly/react-core";
+import { DropdownItem } from "@patternfly/react-core";
 import { TrashAltIcon } from "@patternfly/react-icons";
 import { VersionedServiceInstanceIdentifier, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
-import { useDeleteInstance } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
-import { ConfirmUserActionForm } from "@inmanta/web-console-ui/Components/ConfirmUserActionForm";
+import { DeleteModalContent } from "./DeleteModalContent";
 
 interface Props extends VersionedServiceInstanceIdentifier {
   /** The identity shown to the user: the service identity attribute value, or the id when the service has none. */
@@ -14,6 +12,8 @@ interface Props extends VersionedServiceInstanceIdentifier {
 
   /** The `web_title` of the service, or its name when it has none. */
   serviceTitle: string;
+
+  /** Whether the instance can't be deleted, e.g. no on_delete transfer from its current state. A halted environment disables it too. */
   isDisabled?: boolean;
 
   /** Custom confirmation prompt from the on_delete transfer's `web_confirm` annotation. Falls back to the default confirmation text when absent. */
@@ -92,44 +92,5 @@ export const DeleteAction: React.FC<Props> = ({
     >
       {words("delete")}
     </DropdownItem>
-  );
-};
-
-interface DeleteModalContentProps extends VersionedServiceInstanceIdentifier {
-  prompt: string;
-}
-
-/**
- * The content of the Delete modal: the prompt, and the buttons that confirm and send the request.
- */
-const DeleteModalContent: React.FC<DeleteModalContentProps> = ({
-  id,
-  service_entity,
-  version,
-  prompt,
-}) => {
-  const { closeModal } = useContext(ModalContext);
-  const { notifyError } = useAppAlert();
-
-  const { mutate, isPending } = useDeleteInstance(id, service_entity, version, {
-    onSuccess: () => closeModal(),
-    onError: (error) => {
-      notifyError({
-        title: words("inventory.deleteInstance.failed"),
-        message: error.message,
-        testId: "error-toast-actions-error-message",
-      });
-    },
-  });
-
-  return (
-    <>
-      <Content component="p">{prompt}</Content>
-      <ConfirmUserActionForm
-        onSubmit={() => mutate()}
-        onCancel={closeModal}
-        isPending={isPending}
-      />
-    </>
   );
 };

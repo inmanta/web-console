@@ -1,12 +1,9 @@
 import React, { useContext } from "react";
-import { Content, DropdownItem } from "@patternfly/react-core";
+import { DropdownItem } from "@patternfly/react-core";
 import { WarningTriangleIcon } from "@patternfly/react-icons";
 import { VersionedServiceInstanceIdentifier, words } from "@inmanta/web-console-core";
-import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
-import { useDestroyInstance } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
-import { ConfirmUserActionForm } from "@inmanta/web-console-ui/Components/ConfirmUserActionForm";
+import { DestroyModalContent } from "./DestroyModalContent";
 
 interface Props extends VersionedServiceInstanceIdentifier {
   /** The identity shown to the user: the service identity attribute value, or the id when the service has none. */
@@ -76,53 +73,5 @@ export const DestroyAction: React.FC<Props> = ({
     >
       {words("inventory.destroyInstance.button")}
     </DropdownItem>
-  );
-};
-
-interface DestroyModalContentProps extends VersionedServiceInstanceIdentifier {
-  prompt: string;
-  onDestroyed?: () => void;
-}
-
-/**
- * The content of the Destroy modal: the prompt, and the buttons that confirm and send the request.
- */
-const DestroyModalContent: React.FC<DestroyModalContentProps> = ({
-  id,
-  service_entity,
-  version,
-  prompt,
-  onDestroyed,
-}) => {
-  const { closeModal } = useContext(ModalContext);
-  const { authHelper } = useContext(DependencyContext);
-  const { notifyError } = useAppAlert();
-  const message = words("instanceDetails.API.message.update")(authHelper.getUser());
-
-  const { mutate, isPending } = useDestroyInstance(id, service_entity, version, message, {
-    onSuccess: () => {
-      closeModal();
-      onDestroyed?.();
-    },
-    onError: (error) => {
-      notifyError({
-        title: words("inventory.destroyInstance.failed"),
-        message: error.message,
-        testId: "error-toast-actions-error-message",
-      });
-    },
-  });
-
-  return (
-    <>
-      <Content component="p">{prompt}</Content>
-      <br />
-      <Content component="p">{words("inventory.destroyInstance.text")}</Content>
-      <ConfirmUserActionForm
-        onSubmit={() => mutate()}
-        onCancel={closeModal}
-        isPending={isPending}
-      />
-    </>
   );
 };

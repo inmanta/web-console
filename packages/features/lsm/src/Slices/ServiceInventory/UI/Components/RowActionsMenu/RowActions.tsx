@@ -23,6 +23,7 @@ interface InstanceActionsProps {
   serviceTitle: string;
   editDisabled: boolean;
   deleteDisabled: boolean;
+  deleteWebConfirm?: string;
   diagnoseDisabled: boolean;
   version: ParsedNumber;
 }
@@ -34,6 +35,7 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
   serviceTitle,
   editDisabled,
   deleteDisabled,
+  deleteWebConfirm,
   diagnoseDisabled,
   version,
 }) => {
@@ -138,6 +140,7 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
           displayIdentity={displayIdentity}
           serviceTitle={serviceTitle}
           isDisabled={deleteDisabled}
+          webConfirm={deleteWebConfirm}
         />
         {isExpertModeEnabled && (
           <DestroyAction
