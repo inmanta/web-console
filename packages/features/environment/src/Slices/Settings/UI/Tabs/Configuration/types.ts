@@ -46,14 +46,8 @@ export type SettingUnit = "seconds" | "hours" | "days" | "versions";
  */
 export type SettingTextFormat = "cronOrEmpty" | "secondsOrCron";
 
-/**
- * How the Configuration tab shows an environment setting it knows, on top of its definition.
- */
 interface KnownSettingDisplay {
-  /** The unit shown after the number input, or null for a setting without a unit. */
   unit: SettingUnit | null;
-
-  /** The format the text of a text setting is validated against, or null for any text. */
   textFormat: SettingTextFormat | null;
 }
 

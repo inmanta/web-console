@@ -32,9 +32,6 @@ const getTab = (name: string) => screen.getByRole("tab", { name: new RegExp(`^${
 
 const badgeText = words("settings.configuration.unsavedChanges.badge");
 
-/**
- * Finds the unsaved changes badge on the Configuration tab, with its count and screen reader text.
- */
 const queryUnsavedChangesBadge = () =>
   within(getTab(words("settings.tabs.configuration"))).queryByText(badgeText)?.parentElement ??
   null;
@@ -70,7 +67,9 @@ describe("Settings Page", () => {
 
     const row = await screen.findByRole("group", { name: getSettingLabel("auto_deploy") });
 
-    await userEvent.click(within(row).getByRole("switch", { name: "Toggle-auto_deploy" }));
+    await userEvent.click(
+      within(row).getByRole("switch", { name: getSettingLabel("auto_deploy") })
+    );
 
     const configurationTab = getTab(words("settings.tabs.configuration"));
 
@@ -96,7 +95,9 @@ describe("Settings Page", () => {
 
     const row = await screen.findByRole("group", { name: getSettingLabel("auto_deploy") });
 
-    await userEvent.click(within(row).getByRole("switch", { name: "Toggle-auto_deploy" }));
+    await userEvent.click(
+      within(row).getByRole("switch", { name: getSettingLabel("auto_deploy") })
+    );
     await userEvent.type(
       screen.getByRole("textbox", { name: words("settings.configuration.search") }),
       "auto"

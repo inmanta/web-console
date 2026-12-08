@@ -137,10 +137,7 @@ export const Row: React.FC<React.PropsWithChildren<Props>> = ({
   );
 };
 
-/**
- * The card body of a setting row. A row with an unsaved change gets the subtle brand background,
- * which CardBody has no prop for.
- */
+// CardBody has no prop for a background color.
 const RowBody = styled(CardBody)<{ $hasUnsavedChange: boolean }>`
   background-color: ${({ $hasUnsavedChange }) =>
     $hasUnsavedChange ? "var(--pf-t--global--color--brand--subtle--default)" : "transparent"};

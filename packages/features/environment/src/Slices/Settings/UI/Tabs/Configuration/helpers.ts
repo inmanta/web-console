@@ -8,16 +8,9 @@ import {
   knownSettings,
 } from "./types";
 
-/**
- * Checks whether the frontend has a readable label for an environment setting.
- */
 const isKnownSettingName = (name: string): name is KnownSettingName =>
   Object.hasOwn(knownSettings, name);
 
-/**
- * Finds the known category for a settings category the server sends as `section`, or undefined
- * for a category the frontend has no title for.
- */
 const findSettingCategory = (category: string): SettingCategory | undefined =>
   SETTING_CATEGORIES.find((knownCategory) => knownCategory === category);
 
@@ -244,15 +237,8 @@ export const formatSeconds = (seconds: number): string => {
   return words("settings.configuration.duration.seconds")(seconds);
 };
 
-/**
- * Checks whether a text is a whole number of seconds.
- */
 const isWholeSeconds = (text: string): boolean => /^\d+$/.test(text.trim());
 
-/**
- * Checks whether a text is a cron expression: 5 to 7 fields separated by spaces, or a shortcut
- * such as @daily.
- */
 const isCronExpression = (text: string): boolean => {
   const fields = text.trim().split(/\s+/);
 

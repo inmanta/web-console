@@ -5,20 +5,23 @@ type InputType = EnvironmentSettings.InputInfo["type"];
 
 const INPUT_TYPES: InputType[] = ["bool", "int", "positive_float", "enum", "dict", "str"];
 
-/**
- * Checks whether the type of a setting definition has its own input. Other types get a text input.
- */
 const isInputType = (type: string): type is InputType =>
   INPUT_TYPES.some((inputType) => inputType === type);
 
 /**
  * Turns the environment settings and their definitions into input infos, grouped by category. The
- * handlers of an input info only change the draft values, through `setDraftValues`. A setting
- * without a saved or draft value falls back to its default.
+ * handlers of an input info only change the draft values, through `setDraftValues`, and the edit
+ * errors of dict settings, through `setDictEditError`. A setting without a saved or draft value
+ * falls back to its default.
  */
 export class InputInfoCreator {
   constructor(
-    private readonly setDraftValues: (draftValues: EnvironmentSettings.ValuesMap) => void
+    private readonly setDraftValues: (draftValues: EnvironmentSettings.ValuesMap) => void,
+    private readonly dictEditErrors: Record<string, EnvironmentSettings.DictEditError>,
+    private readonly setDictEditError: (
+      name: string,
+      editError: EnvironmentSettings.DictEditError | null
+    ) => void
   ) {}
 
   create(
@@ -42,6 +45,11 @@ export class InputInfoCreator {
         set: setValue,
         reset: () => setValue(definition.default),
         undo: () => setValue(savedValue),
+        ...(definition.type === "dict" && {
+          editError: this.dictEditErrors[definition.name] ?? null,
+          setEditError: (editError: EnvironmentSettings.DictEditError | null) =>
+            this.setDictEditError(definition.name, editError),
+        }),
       } as EnvironmentSettings.InputInfo;
     });
 

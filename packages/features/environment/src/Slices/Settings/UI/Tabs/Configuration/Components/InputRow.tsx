@@ -45,9 +45,6 @@ export const InputRow: React.FC<Props> = ({ info, draftValues, isDisabled }) => 
   );
 };
 
-/**
- * Renders the input that fits the type of an environment setting.
- */
 const renderInput = (
   info: EnvironmentSettings.InputInfo,
   isInvalid: boolean,

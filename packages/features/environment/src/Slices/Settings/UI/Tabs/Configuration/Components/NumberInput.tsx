@@ -30,8 +30,8 @@ export const NumberInput: React.FC<Props> = ({ info, isInvalid, isDisabled }) =>
           type="number"
           min={0}
           step={info.type === "positive_float" ? "any" : undefined}
-          value={String(info.value)}
-          onChange={(_event, value) => info.set(Number(value))}
+          value={Number.isNaN(info.value) ? "" : String(info.value)}
+          onChange={(_event, value) => info.set(value === "" ? NaN : Number(value))}
           onWheel={preventNumberInputScroll}
           aria-labelledby={getSettingLabelId(info.name)}
           validated={isInvalid ? "error" : "default"}

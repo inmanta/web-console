@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { DictField, EnvironmentSettings, words } from "@inmanta/web-console-core";
 import { DictFieldInput } from "@inmanta/web-console-ui/Components/FieldInputs/DictFieldInput";
 import { isSettingDict } from "../helpers";
@@ -10,8 +10,8 @@ interface Props {
 
 /**
  * The JSON editor of a dict environment setting. Every edit that parses to an object of text,
- * number or true/false values becomes the draft value; other JSON shows an error and leaves the
- * draft as it was.
+ * number or true/false values becomes the draft value; other text sets the setting's edit error,
+ * which keeps the draft from being saved.
  *
  * @props {Props} props - The props of the component.
  *  @prop {DictInputInfo} info - The setting, with its draft value and handlers.
@@ -19,12 +19,6 @@ interface Props {
  * @returns {React.FC<Props>} The JSON editor.
  */
 export const DictInput: React.FC<Props> = ({ info, isDisabled }) => {
-  const [hasDisallowedDictValues, setHasDisallowedDictValues] = useState(false);
-
-  // Undo, Reset to default and Discard replace the editor content, so the error no longer applies.
-  useEffect(() => {
-    setHasDisallowedDictValues(false);
-  }, [info.value]);
   const field: DictField = {
     kind: "Dict",
     name: info.name,
@@ -35,13 +29,14 @@ export const DictInput: React.FC<Props> = ({ info, isDisabled }) => {
   };
 
   const setDraftValue = (value: Record<string, unknown> | null) => {
-    const isValid = value !== null && isSettingDict(value);
+    if (value === null || !isSettingDict(value)) {
+      info.setEditError("disallowedValues");
 
-    setHasDisallowedDictValues(!isValid);
-
-    if (isValid) {
-      info.set(value);
+      return;
     }
+
+    info.setEditError(null);
+    info.set(value);
   };
 
   return (
@@ -50,9 +45,14 @@ export const DictInput: React.FC<Props> = ({ info, isDisabled }) => {
       label={null}
       value={info.value}
       onChange={setDraftValue}
+      onIsInvalidJsonChange={(isInvalidJson) =>
+        info.setEditError(isInvalidJson ? "invalidJson" : null)
+      }
       readOnly={isDisabled}
       validationError={
-        hasDisallowedDictValues ? words("settings.configuration.error.dictValues") : undefined
+        info.editError === "disallowedValues"
+          ? words("settings.configuration.error.dictValues")
+          : undefined
       }
     />
   );

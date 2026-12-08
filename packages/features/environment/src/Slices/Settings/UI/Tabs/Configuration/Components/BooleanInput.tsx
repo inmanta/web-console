@@ -1,6 +1,7 @@
 import React from "react";
 import { Switch } from "@patternfly/react-core";
 import { EnvironmentSettings, words } from "@inmanta/web-console-core";
+import { getSettingLabelId } from "../helpers";
 
 interface Props {
   info: EnvironmentSettings.BooleanInputInfo;
@@ -20,7 +21,7 @@ export const BooleanInput: React.FC<Props> = ({ info, isDisabled }) => (
     isDisabled={isDisabled}
     isChecked={info.value}
     onChange={(_event, value) => info.set(value)}
-    aria-label={`Toggle-${info.name}`}
+    aria-labelledby={getSettingLabelId(info.name)}
     label={info.value ? words("settings.configuration.on") : words("settings.configuration.off")}
   />
 );

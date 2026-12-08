@@ -1,17 +1,14 @@
 import { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
 import type { Value, ValuesMap } from "@inmanta/web-console-core/Domain/EnvironmentSettings";
 import { isEqual } from "@inmanta/web-console-core/Language/collection";
-import { EnvironmentSettings, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { EnvironmentSettings } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { ModalProvider } from "@inmanta/web-console-ui/Components/ModalProvider";
 import { Tab } from "./Tab";
 import { formatSeconds, getCategoryTitle, getSettingLabel } from "./helpers";
 
@@ -22,26 +19,12 @@ const axe = configureAxe({
   },
 });
 
-function setup(onUnsavedChangeCountChange = vi.fn()) {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter initialEntries={["/?env=env"]}>
-        <MockedDependencyProvider>
-          <ModalProvider>
-            <Tab environmentId="env" onUnsavedChangeCountChange={onUnsavedChangeCountChange} />
-          </ModalProvider>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+const renderTab = (onUnsavedChangeCountChange = vi.fn()) =>
+  renderWithProviders(
+    <Tab environmentId="env" onUnsavedChangeCountChange={onUnsavedChangeCountChange} />,
+    { initialEntries: ["/?env=env"] }
   );
 
-  return { component };
-}
-
-/**
- * Handlers for a small settings server that starts from the base fixture: POST saves a value and
- * DELETE resets a setting to its default. Both fail for `failingSettingName`.
- */
 const createSettingsHandlers = (failingSettingName?: string) => {
   let settings: ValuesMap = { ...EnvironmentSettings.base.settings };
   const createFailure = (name: string) =>
@@ -133,7 +116,6 @@ const reviewAndSave = async (count: number) => {
   );
 };
 
-// The global code editor mock in test-setup renders a textarea that forwards changes.
 const setDictJson = (row: HTMLElement, value: unknown) =>
   fireEvent.change(within(row).getByTestId("code-editor-textarea"), {
     target: { value: JSON.stringify(value) },
@@ -169,7 +151,6 @@ describe("ConfigurationTab", () => {
   });
 
   afterEach(() => {
-    testClient.clear();
     vi.restoreAllMocks();
   });
 
@@ -180,9 +161,7 @@ describe("ConfigurationTab", () => {
   test("GIVEN ConfigurationTab THEN shows a card per category, known categories first", async () => {
     server.use(...createSettingsHandlers());
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     await findSettingRow("auto_deploy");
 
@@ -203,9 +182,7 @@ describe("ConfigurationTab", () => {
   test("GIVEN ConfigurationTab THEN a setting row shows its label, name, labels, input and hint", async () => {
     server.use(...createSettingsHandlers());
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const autoDeployRow = await findSettingRow("auto_deploy");
 
@@ -219,7 +196,7 @@ describe("ConfigurationTab", () => {
       )
     ).toBeVisible();
     expect(
-      within(autoDeployRow).getByRole("switch", { name: "Toggle-auto_deploy" })
+      within(autoDeployRow).getByRole("switch", { name: getSettingLabel("auto_deploy") })
     ).not.toBeChecked();
     expect(queryUnsavedChangesBar()).not.toBeInTheDocument();
 
@@ -259,9 +236,7 @@ describe("ConfigurationTab", () => {
       return this.id === "setting-auto_full_compile-doc" ? 100 : 0;
     });
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const row = await findSettingRow("auto_full_compile");
     const label = getSettingLabel("auto_full_compile");
@@ -290,15 +265,13 @@ describe("ConfigurationTab", () => {
   test("GIVEN ConfigurationTab WHEN searching THEN shows only the matching settings and counts", async () => {
     server.use(...createSettingsHandlers());
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     await findSettingRow("auto_deploy");
 
     await userEvent.type(
       screen.getByRole("textbox", { name: words("settings.configuration.search") }),
-      "retention"
+      "action log"
     );
 
     expect(queryShownSettingLabels()).toEqual([getSettingLabel("resource_action_logs_retention")]);
@@ -318,9 +291,7 @@ describe("ConfigurationTab", () => {
   test("GIVEN ConfigurationTab WHEN showing modified settings THEN shows the settings that differ from the default or have an unsaved change", async () => {
     server.use(...createSettingsHandlers());
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const { settings, definition } = EnvironmentSettings.base;
     const savedModifiedCount = Object.entries(settings).filter(
@@ -329,7 +300,7 @@ describe("ConfigurationTab", () => {
 
     await userEvent.click(
       within(await findSettingRow("server_compile")).getByRole("switch", {
-        name: "Toggle-server_compile",
+        name: getSettingLabel("server_compile"),
       })
     );
     await userEvent.click(
@@ -352,9 +323,7 @@ describe("ConfigurationTab", () => {
       )
     );
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     await findSettingRow("auto_deploy");
 
@@ -382,9 +351,7 @@ describe("ConfigurationTab", () => {
   test("GIVEN ConfigurationTab WHEN selecting a category THEN shows only its card", async () => {
     server.use(...createSettingsHandlers());
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     await findSettingRow("auto_deploy");
 
@@ -408,9 +375,7 @@ describe("ConfigurationTab", () => {
   test("GIVEN ConfigurationTab WHEN nothing matches THEN resetting the filters shows all settings again", async () => {
     server.use(...createSettingsHandlers());
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     await findSettingRow("auto_deploy");
 
@@ -436,9 +401,7 @@ describe("ConfigurationTab", () => {
     server.use(...createSettingsHandlers());
     const onUnsavedChangeCountChange = vi.fn();
 
-    const { component } = setup(onUnsavedChangeCountChange);
-
-    render(component);
+    renderTab(onUnsavedChangeCountChange);
 
     const boolRow = await findSettingRow("auto_deploy");
     const intRow = await findSettingRow("resource_action_logs_retention");
@@ -451,7 +414,9 @@ describe("ConfigurationTab", () => {
       expect(queryUnsavedLabel(row)).not.toBeInTheDocument();
     }
 
-    await userEvent.click(within(boolRow).getByRole("switch", { name: "Toggle-auto_deploy" }));
+    await userEvent.click(
+      within(boolRow).getByRole("switch", { name: getSettingLabel("auto_deploy") })
+    );
     await userEvent.type(
       within(intRow).getByRole("spinbutton", {
         name: getSettingLabel("resource_action_logs_retention"),
@@ -488,12 +453,10 @@ describe("ConfigurationTab", () => {
   test("GIVEN an unsaved change WHEN clicking Undo THEN the saved value is back and the bar is gone", async () => {
     server.use(...createSettingsHandlers());
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const row = await findSettingRow("auto_deploy");
-    const toggle = within(row).getByRole("switch", { name: "Toggle-auto_deploy" });
+    const toggle = within(row).getByRole("switch", { name: getSettingLabel("auto_deploy") });
 
     await userEvent.click(toggle);
 
@@ -519,15 +482,13 @@ describe("ConfigurationTab", () => {
   test("GIVEN unsaved changes WHEN clicking Discard THEN every saved value is back", async () => {
     server.use(...createSettingsHandlers());
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const autoDeployToggle = within(await findSettingRow("auto_deploy")).getByRole("switch", {
-      name: "Toggle-auto_deploy",
+      name: getSettingLabel("auto_deploy"),
     });
     const serverCompileToggle = within(await findSettingRow("server_compile")).getByRole("switch", {
-      name: "Toggle-server_compile",
+      name: getSettingLabel("server_compile"),
     });
 
     await userEvent.click(autoDeployToggle);
@@ -546,9 +507,7 @@ describe("ConfigurationTab", () => {
   test("GIVEN an invalid value WHEN editing THEN the field shows the error and saving is disabled", async () => {
     server.use(...createSettingsHandlers());
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const row = await findSettingRow("resource_action_logs_retention");
 
@@ -573,12 +532,56 @@ describe("ConfigurationTab", () => {
     ).toBeDisabled();
   });
 
+  test("GIVEN an emptied number field THEN it stays empty, shows the error and saving is disabled", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    const row = await findSettingRow("resource_action_logs_retention");
+    const input = within(row).getByRole("spinbutton", {
+      name: getSettingLabel("resource_action_logs_retention"),
+    });
+
+    await userEvent.clear(input);
+
+    expect(input).toHaveValue(null);
+    expect(within(row).getByText(words("settings.configuration.error.wholeNumber"))).toBeVisible();
+    expect(
+      within(getUnsavedChangesBar(1)).getByRole("button", {
+        name: words("settings.configuration.unsavedChanges.review"),
+      })
+    ).toBeDisabled();
+  });
+
+  test("GIVEN a dict with invalid JSON next to a valid change THEN saving is disabled", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    const numberRow = await findSettingRow("resource_action_logs_retention");
+    const dictRow = await findSettingRow("autostart_agent_map");
+
+    await userEvent.type(
+      within(numberRow).getByRole("spinbutton", {
+        name: getSettingLabel("resource_action_logs_retention"),
+      }),
+      "1"
+    );
+    fireEvent.change(within(dictRow).getByTestId("code-editor-textarea"), {
+      target: { value: "{" },
+    });
+
+    expect(
+      within(getUnsavedChangesBar(1)).getByRole("button", {
+        name: words("settings.configuration.unsavedChanges.review"),
+      })
+    ).toBeDisabled();
+  });
+
   test("GIVEN a deploy interval that isn't smaller than the repair interval THEN only the edited field shows the error", async () => {
     server.use(...createSettingsHandlers());
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const deployRow = await findSettingRow("autostart_agent_deploy_interval");
     const repairRow = await findSettingRow("autostart_agent_repair_interval");
@@ -605,12 +608,10 @@ describe("ConfigurationTab", () => {
   test("GIVEN an unsaved change WHEN reviewing and saving THEN the change is saved and the bar is gone", async () => {
     server.use(...createSettingsHandlers());
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const row = await findSettingRow("auto_deploy");
-    const toggle = within(row).getByRole("switch", { name: "Toggle-auto_deploy" });
+    const toggle = within(row).getByRole("switch", { name: getSettingLabel("auto_deploy") });
 
     await userEvent.click(toggle);
     await userEvent.click(
@@ -641,9 +642,7 @@ describe("ConfigurationTab", () => {
   test("GIVEN a value the server stores in another form WHEN saving THEN the change is no longer unsaved", async () => {
     server.use(...createSettingsHandlers());
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const deployRow = await findSettingRow("autostart_agent_deploy_interval");
     const deployInput = within(deployRow).getByRole("textbox", {
@@ -672,9 +671,7 @@ describe("ConfigurationTab", () => {
   test("GIVEN a change that restarts agents WHEN reviewing THEN the dialog warns about it", async () => {
     server.use(...createSettingsHandlers());
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const agentRestartSetting = "autostart_agent_deploy_splay_time";
     const row = await findSettingRow(agentRestartSetting);
@@ -699,18 +696,16 @@ describe("ConfigurationTab", () => {
   test("GIVEN two unsaved changes WHEN one fails to save THEN the failed one stays unsaved and the error toast names it", async () => {
     server.use(...createSettingsHandlers("auto_deploy"));
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const autoDeployRow = await findSettingRow("auto_deploy");
     const serverCompileRow = await findSettingRow("server_compile");
 
     await userEvent.click(
-      within(autoDeployRow).getByRole("switch", { name: "Toggle-auto_deploy" })
+      within(autoDeployRow).getByRole("switch", { name: getSettingLabel("auto_deploy") })
     );
     await userEvent.click(
-      within(serverCompileRow).getByRole("switch", { name: "Toggle-server_compile" })
+      within(serverCompileRow).getByRole("switch", { name: getSettingLabel("server_compile") })
     );
     await reviewAndSave(2);
 
@@ -734,12 +729,10 @@ describe("ConfigurationTab", () => {
   test("GIVEN a modified setting WHEN resetting to default and saving THEN the setting is reset", async () => {
     server.use(...createSettingsHandlers());
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const row = await findSettingRow("auto_deploy");
-    const toggle = within(row).getByRole("switch", { name: "Toggle-auto_deploy" });
+    const toggle = within(row).getByRole("switch", { name: getSettingLabel("auto_deploy") });
 
     expect(toggle).not.toBeChecked();
 
@@ -778,12 +771,10 @@ describe("ConfigurationTab", () => {
       ...createSettingsHandlers()
     );
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const row = await findSettingRow("server_compile");
-    const toggle = within(row).getByRole("switch", { name: "Toggle-server_compile" });
+    const toggle = within(row).getByRole("switch", { name: getSettingLabel("server_compile") });
 
     await userEvent.click(toggle);
     await reviewAndSave(1);
@@ -800,9 +791,7 @@ describe("ConfigurationTab", () => {
   test("GIVEN ConfigurationTab and dict input WHEN removing a default key THEN shows an error and blocks saving", async () => {
     server.use(...createSettingsHandlers());
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const row = await findSettingRow("autostart_agent_map");
     const defaultKeys = Object.keys(
@@ -826,9 +815,7 @@ describe("ConfigurationTab", () => {
   test("GIVEN ConfigurationTab and dict input WHEN entering a value that isn't text, a number or true/false THEN shows an error and keeps the draft", async () => {
     server.use(...createSettingsHandlers());
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const row = await findSettingRow("autostart_agent_map");
 
@@ -841,9 +828,7 @@ describe("ConfigurationTab", () => {
   test("GIVEN ConfigurationTab and dict input WHEN adding an entry and saving THEN the entry is saved", async () => {
     server.use(...createSettingsHandlers());
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const row = await findSettingRow("autostart_agent_map");
     const value = { ...savedAgentMap, testKey: "testValue" };
@@ -861,9 +846,7 @@ describe("ConfigurationTab", () => {
   test("GIVEN ConfigurationTab WITH protected dict setting THEN disables editing", async () => {
     server.use(createProtectedSettingHandler("autostart_agent_map", "project.yml"));
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const row = await findSettingRow("autostart_agent_map");
 
@@ -880,13 +863,10 @@ describe("ConfigurationTab", () => {
   test("GIVEN ConfigurationTab WITH protected enum field THEN disables editing", async () => {
     server.use(createProtectedSettingHandler("agent_trigger_method_on_auto_deploy", "project.yml"));
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const row = await findSettingRow("agent_trigger_method_on_auto_deploy");
 
-    // Check that the toggle button (which contains the combobox) is disabled by CSS class
     const toggle = within(row).getByTestId("EnumInput-agent_trigger_method_on_auto_deploy-toggle");
     expect(toggle).toHaveClass("pf-m-disabled");
 
@@ -896,9 +876,7 @@ describe("ConfigurationTab", () => {
   test("GIVEN ConfigurationTab WITH protected boolean field THEN disables editing and resetting and does not count it as modified", async () => {
     server.use(createProtectedSettingHandler("auto_deploy", "config.yml"));
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const row = await findSettingRow("auto_deploy");
 
@@ -906,7 +884,9 @@ describe("ConfigurationTab", () => {
     expect(
       within(row).queryByText(words("settings.configuration.label.modified"))
     ).not.toBeInTheDocument();
-    expect(within(row).getByRole("switch", { name: "Toggle-auto_deploy" })).toBeDisabled();
+    expect(
+      within(row).getByRole("switch", { name: getSettingLabel("auto_deploy") })
+    ).toBeDisabled();
     expect(
       within(row).getByRole("button", { name: words("settings.configuration.resetToDefault") })
     ).toBeDisabled();
@@ -917,9 +897,7 @@ describe("ConfigurationTab", () => {
   test("GIVEN ConfigurationTab WITH protected integer field THEN disables editing", async () => {
     server.use(createProtectedSettingHandler("autostart_agent_interval", "environment.yml"));
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const row = await findSettingRow("autostart_agent_interval");
 
@@ -936,9 +914,7 @@ describe("ConfigurationTab", () => {
   test("GIVEN ConfigurationTab WITH protected positive float field THEN disables editing", async () => {
     server.use(createProtectedSettingHandler("recompile_backoff", "project.yml"));
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const row = await findSettingRow("recompile_backoff");
 
@@ -953,9 +929,7 @@ describe("ConfigurationTab", () => {
   test("GIVEN ConfigurationTab WITH protected string field THEN disables editing", async () => {
     server.use(createProtectedSettingHandler("auto_full_compile", "server.conf"));
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const row = await findSettingRow("auto_full_compile");
 
@@ -970,9 +944,7 @@ describe("ConfigurationTab", () => {
   test("ConfigurationTab can display unknown setting types as strings", async () => {
     server.use(...createSettingsHandlers());
 
-    const { component } = setup();
-
-    render(component);
+    renderTab();
 
     const row = await findSettingRow("an_unknown_setting_type");
     const field = within(row).getByRole("textbox", {

@@ -66,9 +66,9 @@ export const Container: React.FC<Props> = ({
       (selectedCategory === undefined || category === selectedCategory) &&
       matchingSettings[category].length > 0
   );
-  const hasInvalidValues = unsavedInfos.some(
-    (info) => getSettingValidationError(info, draftValues) !== null
-  );
+  const hasInvalidValues =
+    unsavedInfos.some((info) => getSettingValidationError(info, draftValues) !== null) ||
+    allSettings.some((info) => info.type === "dict" && info.editError !== null);
   const modifiedSettingCount = allSettings.filter(isModified).length;
   const hasNoModifiedSettings = shownSettings === "modified" && modifiedSettingCount === 0;
 

@@ -20,13 +20,24 @@ interface UpdateParams {
 }
 
 /**
- * React Query hook for updating an environment setting.
+ * The mutation options of the update environment setting hook.
+ */
+type UpdateOptions = UseMutationOptions<void, Error, UpdateParams> & {
+  /** Whether the environment settings and preview are refetched after an update. True by default. */
+  refetchOnSuccess?: boolean;
+};
+
+/**
+ * React Query hook for updating an environment setting. After an update it refetches the
+ * environment settings and preview, unless `refetchOnSuccess` is false, and then calls the
+ * caller's `onSuccess`.
  *
  * @returns {UseMutationResult<void, Error, UpdateParams, unknown>} The mutation object for updating an environment setting.
  */
-export const useUpdateEnvironmentSetting = (
-  options?: UseMutationOptions<void, Error, UpdateParams>
-): UseMutationResult<void, Error, UpdateParams> => {
+export const useUpdateEnvironmentSetting = ({
+  refetchOnSuccess = true,
+  ...options
+}: UpdateOptions = {}): UseMutationResult<void, Error, UpdateParams> => {
   const { environmentHandler } = useContext(DependencyContext);
   const env = environmentHandler.useId();
   const post = usePost(env);
@@ -34,10 +45,14 @@ export const useUpdateEnvironmentSetting = (
 
   return useMutation({
     mutationFn: ({ id, value }) => post(`/api/v2/environment_settings/${id}`, { value }),
-    onSuccess: () => {
-      queryClient.refetchQueries({ queryKey: getEnvironmentSettingsKey.root() });
-      queryClient.refetchQueries({ queryKey: GetEnvironmentPreviewKey.root() });
-    },
     ...options,
+    onSuccess: (...args) => {
+      if (refetchOnSuccess) {
+        queryClient.refetchQueries({ queryKey: getEnvironmentSettingsKey.root() });
+        queryClient.refetchQueries({ queryKey: GetEnvironmentPreviewKey.root() });
+      }
+
+      return options.onSuccess?.(...args);
+    },
   });
 };

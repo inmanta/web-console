@@ -1,4 +1,4 @@
-import React, { ComponentProps, useEffect, useRef, useState } from "react";
+import React, { ComponentProps, useEffect, useEffectEvent, useRef, useState } from "react";
 import { Language } from "@patternfly/react-code-editor";
 import { FormGroup, FormHelperText, HelperText, HelperTextItem } from "@patternfly/react-core";
 import { DictField, words } from "@inmanta/web-console-core";
@@ -16,11 +16,10 @@ const EDITOR_OPTIONS: ComponentProps<typeof CodeEditor>["options"] = {
 
 interface Props {
   field: DictField;
-
-  /** Visible label; defaults to `field.name`. Pass null to render no label, e.g. inside a caller's own labeled row. */
   label?: string | null;
   value: unknown;
   onChange: (value: DictValue | null) => void;
+  onIsInvalidJsonChange?: (isInvalidJson: boolean) => void;
   readOnly?: boolean;
   validationError?: string;
 }
@@ -38,6 +37,8 @@ interface Props {
  * @prop {string | null} [label] - The visible label, `field.name` by default; null renders none.
  * @prop {unknown} value - Current value; synced into the editor when changed externally (e.g. form reset).
  * @prop {(value: DictValue | null) => void} onChange - Called with the parsed object on every valid edit.
+ * @prop {(isInvalidJson: boolean) => void} [onIsInvalidJsonChange] - Called on every edit with
+ *   whether the text is invalid JSON, and with false when an external change replaces the text.
  * @prop {boolean} [readOnly=false] - Disables editing and marks the editor with aria-disabled.
  * @prop {string} [validationError] - A validation error of the last submit, shown below the editor.
  *
@@ -48,6 +49,7 @@ export const DictFieldInput: React.FC<Props> = ({
   label,
   value,
   onChange,
+  onIsInvalidJsonChange,
   readOnly = false,
   validationError,
 }) => {
@@ -63,6 +65,7 @@ export const DictFieldInput: React.FC<Props> = ({
   // can distinguish a parent re-render carrying our own round-tripped value from
   // a genuine external change (e.g. a form reset) that should update the editor.
   const lastEmittedRef = useRef(toText(value));
+  const reportValidJson = useEffectEvent(() => onIsInvalidJsonChange?.(false));
 
   useEffect(() => {
     const incoming = toText(value);
@@ -71,6 +74,7 @@ export const DictFieldInput: React.FC<Props> = ({
       lastEmittedRef.current = incoming;
       setText(incoming);
       setIsInvalid(false);
+      reportValidJson();
     }
   }, [value]);
 
@@ -97,6 +101,7 @@ export const DictFieldInput: React.FC<Props> = ({
     setText(val);
     const parsed = toDict(val);
     setIsInvalid(parsed === undefined);
+    onIsInvalidJsonChange?.(parsed === undefined);
 
     if (parsed !== undefined) {
       lastEmittedRef.current = toText(parsed);

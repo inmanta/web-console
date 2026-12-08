@@ -321,7 +321,6 @@ describe("Environment", () => {
       resource_action_logs_retention: "8",
     };
 
-    // Change the settings as one draft
     switchedSettings.forEach((settingName) => {
       getSettingRow(settingName).find(".pf-v6-c-switch").click();
       getSettingRow(settingName).should("contain", "Unsaved");
@@ -331,14 +330,12 @@ describe("Environment", () => {
       getSettingRow(settingName).should("contain", "Unsaved");
     });
 
-    // Save the draft in one go
     saveSettingChanges(switchedSettings.length + Object.keys(typedValues).length);
     cy.get("body").should("not.contain", "Unsaved");
     Object.entries(typedValues).forEach(([settingName, value]) => {
       getSettingRow(settingName).find("input").should("have.value", value);
     });
 
-    // Change protected_environment, then change it back so the environment can be deleted
     getSettingRow("protected_environment").find(".pf-v6-c-switch").click();
     saveSettingChanges(1);
     getSettingRow("protected_environment").find(".pf-v6-c-switch").click();
