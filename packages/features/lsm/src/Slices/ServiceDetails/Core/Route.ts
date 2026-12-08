@@ -12,6 +12,6 @@ export const route = (base: string): Route<"ServiceDetails"> => ({
   kind: "ServiceDetails",
   parent: "Catalog",
   path: `${base}${path}`,
-  generateLabel: (params) => words("ServiceDetails.title")(params.service),
+  generateLabel: (params) => words("serviceDetails.title")(params.service),
   environmentRole: "Required",
 });

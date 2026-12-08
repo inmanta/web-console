@@ -85,7 +85,7 @@ export const lsmMessages = {
   "inventory.filters.deleted.include.description": "Also include deleted instances",
   "inventory.filters.deleted.only.label": "Only",
   "inventory.filters.deleted.only.description": "Only show deleted instances",
-  "ServiceDetails.title": (serviceTitle: string) => `Service Details: ${serviceTitle}`,
+  "serviceDetails.title": (serviceTitle: string) => `Service Details: ${serviceTitle}`,
   "inventory.test.creating": "creating",
 
   /**
