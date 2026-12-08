@@ -1,11 +1,10 @@
-import React, { useContext } from "react";
+import React from "react";
 import { useLocation } from "react-router";
-import { Button, ButtonVariant, Truncate } from "@patternfly/react-core";
+import { ButtonVariant, Truncate } from "@patternfly/react-core";
 import { keepKeys } from "@inmanta/web-console-core";
-import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { ResourceDetailsTab } from "@inmanta/web-console-core/Domain";
 import { SearchHelper } from "@inmanta/web-console-core/Routing";
-import { Link } from "@inmanta/web-console-ui/Components/Link";
+import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
 
 const searchHelper = new SearchHelper();
 
@@ -22,7 +21,8 @@ interface Props {
  * Renders a link to a resource's details page, keeping the current environment.
  * Blocks (tables) get a button-styled link that truncates long ids; inline links
  * (e.g. inside a title) size to their content instead of filling the container.
- * A `tab` opens the details page on that tab.
+ * A `tab` opens the details page on that tab. Without the resource details page,
+ * it shows the text without a link.
  *
  * @example <ResourceLink resourceId="std::File[a,path=/tmp]" /> -> link to /resources/std::File...?env=...
  * @example <ResourceLink resourceId="std::File[a,path=/tmp]" tab={ResourceDetailsTab.Facts} /> -> ...?env=...&state.ResourceDetails.tab=Facts
@@ -42,16 +42,8 @@ export const ResourceLink: React.FC<Props> = ({
   tab,
   opensInNewTab = false,
 }) => {
-  const { routeManager } = useContext(DependencyContext);
   const { search: currentSearch } = useLocation();
   const text = linkText || resourceId;
-
-  // Without the resource details page, show the resource id as plain text instead of a broken link.
-  if (!routeManager.has("ResourceDetails")) {
-    return isInline ? <>{text}</> : <Truncate content={text} />;
-  }
-
-  const pathname = routeManager.getUrl("ResourceDetails", { resourceId });
 
   const search = tab
     ? searchHelper.stringify({
@@ -60,19 +52,17 @@ export const ResourceLink: React.FC<Props> = ({
       })
     : undefined;
 
-  if (isInline) {
-    return (
-      <Link pathname={pathname} search={search} envOnly fitContent opensInNewTab={opensInNewTab}>
-        {text}
-      </Link>
-    );
-  }
-
   return (
-    <Link pathname={pathname} search={search} envOnly opensInNewTab={opensInNewTab}>
-      <Button variant={variant} component="span">
-        <Truncate content={text} />
-      </Button>
-    </Link>
+    <RouteLink
+      kind="ResourceDetails"
+      params={{ resourceId }}
+      search={search}
+      envOnly
+      buttonVariant={isInline ? undefined : variant}
+      fitContent={isInline}
+      opensInNewTab={opensInNewTab}
+    >
+      {isInline ? text : <Truncate content={text} />}
+    </RouteLink>
   );
 };
