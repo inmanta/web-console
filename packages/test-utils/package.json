@@ -44,6 +44,6 @@
     "vitest": "^5.1.2"
   },
   "devDependencies": {
-    "@testing-library/user-event": "^14.6.13"
+    "@testing-library/user-event": "^14.6.14"
   }
 }
