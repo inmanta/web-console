@@ -1,22 +1,14 @@
 import React, { useContext } from "react";
 import { Content } from "@patternfly/react-core";
-import { ParsedNumber, words } from "@inmanta/web-console-core";
+import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
 import { useDestroyInstance } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
 import { ConfirmUserActionForm } from "@inmanta/web-console-ui/Components/ConfirmUserActionForm";
+import { InstanceActionTarget } from "./InstanceActionTarget";
 
-interface DestroyModalContentProps {
-  /** The id of the instance. */
-  instanceId: string;
-
-  /** The name of the service entity of the instance. */
-  serviceName: string;
-
-  /** The current version of the instance. */
-  version: ParsedNumber;
-
+interface DestroyModalContentProps extends InstanceActionTarget {
   prompt: string;
   onDestroyed?: () => void;
 }

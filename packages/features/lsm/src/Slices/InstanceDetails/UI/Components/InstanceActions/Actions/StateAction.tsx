@@ -1,23 +1,15 @@
 import React, { useContext } from "react";
 import { DropdownGroup, DropdownItem, Menu, MenuContent, MenuList } from "@patternfly/react-core";
 import styled, { css } from "styled-components";
-import { ParsedNumber, words } from "@inmanta/web-console-core";
+import { words } from "@inmanta/web-console-core";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
 import { StateTarget } from "@inmanta/web-console-feature-lsm/Common/StateUtils";
+import { InstanceActionTarget } from "@inmanta/web-console-feature-lsm/Components/InstanceActions";
 import { DynamicFAIcon } from "@inmanta/web-console-ui/Components/FaIcon";
 import { StateTransferModalContent } from "./StateTransferModalContent";
 import { iconColorFor } from "./iconColorFor";
 
-interface Props {
-  /** The id of the instance. */
-  instanceId: string;
-
-  /** The name of the service entity of the instance. */
-  serviceName: string;
-
-  /** The current version of the instance. */
-  version: ParsedNumber;
-
+interface Props extends InstanceActionTarget {
   targets: StateTarget[];
 
   /** Targets whose transfer carries `web_advanced_state`. Listed in a flyout menu next to an

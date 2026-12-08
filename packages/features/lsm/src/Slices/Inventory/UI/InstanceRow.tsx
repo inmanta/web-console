@@ -98,7 +98,7 @@ export const InstanceRow: React.FC<Props> = ({
               <RowActions
                 instanceId={row.id.full}
                 serviceIdentityValue={row.serviceIdentityValue}
-                entity={service.name}
+                serviceName={service.name}
                 serviceTitle={serviceTitle}
                 editDisabled={row.editDisabled}
                 deleteDisabled={row.deleteDisabled}

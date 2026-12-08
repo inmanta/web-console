@@ -14,7 +14,7 @@ import { InstanceDetailsContext } from "../Core/Context";
 import { InstanceHeaderActions, VersionedPageTitle } from "./Components/Sections";
 import { ServiceInstanceDetailsLayout } from "./ServiceInstanceDetailsLayout";
 interface Props {
-  service: string;
+  serviceName: string;
   instanceDisplayName: string;
   instanceId: string;
   version: string;
@@ -24,25 +24,25 @@ interface Props {
  * The ServiceInstanceDetails Component
  *
  * @props {Props} props - The props of the component.
- *  @prop {string} service - the name of the service_entity
+ *  @prop {string} serviceName - the name of the service
  *  @prop {string} instanceDisplayName - the display name of the instance
  *  @prop {string} instanceId - the uuid of the instance
  * @returns {React.FC<Props>}  A React Component that provides the context for the Service Instance Details.
  */
 export const ServiceInstanceDetails: React.FC<Props> = ({
-  service,
+  serviceName,
   instanceDisplayName,
   instanceId,
   version,
 }) => {
-  const instanceDetails = useGetInstance(service, instanceId).useContinuous();
+  const instanceDetails = useGetInstance(serviceName, instanceId).useContinuous();
 
-  const logsQuery = useGetInstanceLogs(service, instanceId).useContinuous(version);
+  const logsQuery = useGetInstanceLogs(serviceName, instanceId).useContinuous(version);
 
-  const serviceModelQuery = useGetServiceModel(service).useOneTime();
+  const serviceModelQuery = useGetServiceModel(serviceName).useOneTime();
 
   const pageTitle = words("instanceDetails.page.title")(
-    getServiceTitle(service, serviceModelQuery.data),
+    getServiceTitle(serviceName, serviceModelQuery.data),
     instanceDisplayName
   );
 
@@ -127,7 +127,7 @@ export const Page: React.FC = () => {
 
   return (
     <ServiceInstanceDetails
-      service={service}
+      serviceName={service}
       instanceDisplayName={instanceDisplayName}
       instanceId={instanceId}
       version={initialVersion}

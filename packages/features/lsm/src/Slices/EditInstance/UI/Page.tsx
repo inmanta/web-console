@@ -20,9 +20,7 @@ export const Page: React.FC = () => {
       serviceName={service}
       instanceId={instanceId}
     >
-      {(serviceEntity, serviceInstance) => (
-        <EditForm service={serviceEntity} instance={serviceInstance} />
-      )}
+      {(service, instance) => <EditForm service={service} instance={instance} />}
     </InstanceFormPage>
   );
 };

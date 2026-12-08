@@ -32,7 +32,7 @@ export const setupServiceInstanceDetails = (
       <Page>
         <ServiceInstanceDetails
           instanceDisplayName={instanceName}
-          service="mobileCore"
+          serviceName="mobileCore"
           instanceId="1d96a1ab"
           version="1"
         />

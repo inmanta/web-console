@@ -9,7 +9,7 @@ import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer"
 import { useDocumentationContent } from "./DocumentationContent";
 
 interface Props {
-  service: string;
+  serviceName: string;
   instanceDisplayName: string;
   instanceId: string;
 }
@@ -18,17 +18,20 @@ interface Props {
  * The MarkdownPreviewer Component
  *
  * @props {Props} props - The props of the component.
- *  @prop {string} service - the name of the service_entity
+ *  @prop {string} serviceName - the name of the service
  *  @prop {string} instanceDisplayName - the display name of the instance
  *  @prop {string} instanceId - the uuid of the instance
  * @returns {React.FC<Props>}  A React Component that provides the context for the Markdown Previewer.
  */
 export const MarkdownPreviewer: React.FC<Props> = ({
-  service,
+  serviceName,
   instanceDisplayName,
   instanceId,
 }) => {
-  const { code: initialCode, pageTitle } = useDocumentationContent({ service, instanceId });
+  const { code: initialCode, pageTitle } = useDocumentationContent({
+    service: serviceName,
+    instanceId,
+  });
   const [showHint, setShowHint] = useState(true);
   const [markdownContent, setMarkdownContent] = useState(initialCode);
 
@@ -59,7 +62,7 @@ export const MarkdownPreviewer: React.FC<Props> = ({
             language={Language.markdown}
             isReadOnly={false}
             height="calc(100vh - 550px)"
-            downloadFileName={`${service}-${instanceDisplayName}-documentation`}
+            downloadFileName={`${serviceName}-${instanceDisplayName}-documentation`}
             onChange={setMarkdownContent}
           />
         </FlexItem>
@@ -67,7 +70,7 @@ export const MarkdownPreviewer: React.FC<Props> = ({
           <MarkdownCard
             key={markdownContent}
             attributeValue={markdownContent}
-            webTitle={`${service}-${instanceDisplayName}-documentation-preview`}
+            webTitle={`${serviceName}-${instanceDisplayName}-documentation-preview`}
           />
         </FlexItem>
       </Flex>

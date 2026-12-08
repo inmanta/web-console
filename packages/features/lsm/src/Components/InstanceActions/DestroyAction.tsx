@@ -1,20 +1,12 @@
 import React, { useContext } from "react";
 import { DropdownItem } from "@patternfly/react-core";
 import { WarningTriangleIcon } from "@patternfly/react-icons";
-import { ParsedNumber, words } from "@inmanta/web-console-core";
+import { words } from "@inmanta/web-console-core";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
 import { DestroyModalContent } from "./DestroyModalContent";
+import { InstanceActionTarget } from "./InstanceActionTarget";
 
-interface Props {
-  /** The id of the instance. */
-  instanceId: string;
-
-  /** The name of the service entity of the instance. */
-  serviceName: string;
-
-  /** The current version of the instance. */
-  version: ParsedNumber;
-
+interface Props extends InstanceActionTarget {
   /** The identity shown to the user: the service identity attribute value, or the id when the service has none. */
   displayIdentity: string;
 

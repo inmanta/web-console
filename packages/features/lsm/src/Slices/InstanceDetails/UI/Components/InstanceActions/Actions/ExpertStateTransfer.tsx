@@ -14,19 +14,11 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
 import { usePostExpertStateTransfer } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
+import { InstanceActionTarget } from "@inmanta/web-console-feature-lsm/Components/InstanceActions";
 import { AppAlert } from "@inmanta/web-console-ui/Components/AppAlert";
 import { ConfirmUserActionForm } from "@inmanta/web-console-ui/Components/ConfirmUserActionForm";
 
-interface Props {
-  /** The id of the instance. */
-  instanceId: string;
-
-  /** The name of the service entity of the instance. */
-  serviceName: string;
-
-  /** The current version of the instance. */
-  version: ParsedNumber;
-
+interface Props extends InstanceActionTarget {
   targets: string[];
 
   /** The identity shown to the user: the service identity attribute value, or the id when the service has none. */

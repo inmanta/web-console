@@ -92,6 +92,12 @@ There is no `Data/` layer. Next to `Core/` and `UI/`, a slice only has a `Test/`
 
 A slice doesn't import another slice's `Core/` or `UI/` (only its route). Code that several slices of one feature share lives at the feature level: components in the feature's `Components/`, other code (contexts, helpers) in its `Common/`.
 
+Names:
+
+- A slice folder is named after its route kind (`Slices/Inventory` holds the `Inventory` route).
+- Route params: `:instanceId` is always the instance uuid, `:instanceDisplayName` its display identity.
+- Props: a `ServiceModel` is `service`, a service name `serviceName`, an instance uuid `instanceId`. Props are camelCase, also when they carry an API field (`webTitle` for `web_title`); API payloads and domain types keep the API's snake_case.
+
 ## List pages
 
 A page that lists entities in a paginated table (agents, compile reports, desired states, facts, parameters, resources, ...) follows one recipe. For a table named `<X>Table`, the page's folder (the slice's `UI/`, or the page's own folder like `ResourcesPage/`) has, directly in it:

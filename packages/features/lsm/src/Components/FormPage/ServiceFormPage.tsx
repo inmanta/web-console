@@ -7,7 +7,7 @@ interface Props {
   pageTitle: string;
   ariaLabel: string;
   serviceName: string;
-  children: (serviceEntity: ServiceModel) => React.ReactNode;
+  children: (service: ServiceModel) => React.ReactNode;
 }
 
 /**

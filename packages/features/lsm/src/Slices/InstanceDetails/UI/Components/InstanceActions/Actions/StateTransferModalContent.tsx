@@ -1,22 +1,14 @@
 import React, { useContext, useState } from "react";
 import { Content, Form, FormGroup, TextArea } from "@patternfly/react-core";
-import { ParsedNumber, words } from "@inmanta/web-console-core";
+import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
 import { usePostStateTransfer } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
+import { InstanceActionTarget } from "@inmanta/web-console-feature-lsm/Components/InstanceActions";
 import { ConfirmUserActionForm } from "@inmanta/web-console-ui/Components/ConfirmUserActionForm";
 
-export interface StateTransferModalContentProps {
-  /** The id of the instance. */
-  instanceId: string;
-
-  /** The name of the service entity of the instance. */
-  serviceName: string;
-
-  /** The current version of the instance. */
-  version: ParsedNumber;
-
+export interface StateTransferModalContentProps extends InstanceActionTarget {
   /** The identity shown to the user: the service identity attribute value, or the id when the service has none. */
   displayIdentity: string;
   targetState: string;

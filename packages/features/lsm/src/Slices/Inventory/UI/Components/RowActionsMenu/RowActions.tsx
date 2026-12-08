@@ -19,7 +19,7 @@ import { Link } from "@inmanta/web-console-ui/Components/Link";
 interface InstanceActionsProps {
   instanceId: string;
   serviceIdentityValue: string | undefined;
-  entity: string;
+  serviceName: string;
   serviceTitle: string;
   editDisabled: boolean;
   deleteDisabled: boolean;
@@ -31,7 +31,7 @@ interface InstanceActionsProps {
 export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
   instanceId,
   serviceIdentityValue,
-  entity,
+  serviceName,
   serviceTitle,
   editDisabled,
   deleteDisabled,
@@ -46,7 +46,7 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
   const [isOpen, setIsOpen] = React.useState(false);
 
   const actions = useVisibleLinkActions("inventory.row.actions");
-  const context = { service: entity, instanceId, editDisabled };
+  const context = { service: serviceName, instanceId, editDisabled };
 
   const onToggleClick = () => {
     setIsOpen(!isOpen);
@@ -78,7 +78,7 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
         <Link
           variant="plain"
           pathname={routeManager.getUrl("Diagnose", {
-            service: entity,
+            service: serviceName,
             instanceId,
           })}
           isDisabled={diagnoseDisabled}
@@ -110,7 +110,7 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
         <Link
           variant="plain"
           pathname={routeManager.getUrl("EditInstance", {
-            service: entity,
+            service: serviceName,
             instanceId,
           })}
           isDisabled={editDisabled}
@@ -123,7 +123,7 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
         <Link
           variant="plain"
           pathname={routeManager.getUrl("DuplicateInstance", {
-            service: entity,
+            service: serviceName,
             instanceId,
           })}
         >
@@ -135,7 +135,7 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
         <Divider component="li" />
         <DeleteAction
           instanceId={instanceId}
-          serviceName={entity}
+          serviceName={serviceName}
           version={version}
           displayIdentity={displayIdentity}
           serviceTitle={serviceTitle}
@@ -145,7 +145,7 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
         {isExpertModeEnabled && (
           <DestroyAction
             instanceId={instanceId}
-            serviceName={entity}
+            serviceName={serviceName}
             version={version}
             displayIdentity={displayIdentity}
             serviceTitle={serviceTitle}

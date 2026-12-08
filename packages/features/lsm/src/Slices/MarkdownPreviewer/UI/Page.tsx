@@ -15,7 +15,7 @@ export const Page: React.FC = () => {
 
   return (
     <MarkdownPreviewer
-      service={service}
+      serviceName={service}
       instanceDisplayName={instanceDisplayName}
       instanceId={instanceId}
     />
