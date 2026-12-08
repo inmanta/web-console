@@ -51,34 +51,27 @@ export const PageContainer: React.FC<React.PropsWithChildren<Props>> = ({
         hasBodyWrapper={false}
         style={toolbar ? { paddingBlockEnd: "var(--pf-t--global--spacer--md)" } : undefined}
       >
-        <Flex
-          direction={{ default: "column" }}
-          alignItems={{ default: "alignItemsStretch" }}
-          flexWrap={{ default: "nowrap" }}
-          gap={{ default: "gapSm" }}
-        >
-          <Content>
-            {actions ? (
-              <Flex
-                alignItems={{ default: description ? "alignItemsFlexStart" : "alignItemsCenter" }}
-                justifyContent={{ default: "justifyContentSpaceBetween" }}
-                flexWrap={description ? { default: "nowrap" } : undefined}
-              >
-                <FlexItem flex={description ? { default: "flex_1" } : undefined}>
-                  {title}
-                  {description}
-                </FlexItem>
-                <FlexItem>{actions}</FlexItem>
-              </Flex>
-            ) : (
-              <>
+        <Content>
+          {actions ? (
+            <Flex
+              alignItems={{ default: description ? "alignItemsFlexStart" : "alignItemsCenter" }}
+              justifyContent={{ default: "justifyContentSpaceBetween" }}
+              flexWrap={description ? { default: "nowrap" } : undefined}
+            >
+              <FlexItem flex={description ? { default: "flex_1" } : undefined}>
                 {title}
                 {description}
-              </>
-            )}
-          </Content>
-          {toolbar}
-        </Flex>
+              </FlexItem>
+              <FlexItem>{actions}</FlexItem>
+            </Flex>
+          ) : (
+            <>
+              {title}
+              {description}
+            </>
+          )}
+        </Content>
+        {toolbar}
       </PageSection>
       <PageSection
         hasBodyWrapper={false}
