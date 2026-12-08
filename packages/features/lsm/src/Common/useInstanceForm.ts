@@ -80,7 +80,7 @@ export const useInstanceForm = ({
   const getInstanceUrl = ({ service_identity_attribute_value, id }: ServiceInstanceModel) =>
     `${routeManager.getUrl("InstanceDetails", {
       service: serviceEntity.name,
-      instance: service_identity_attribute_value || id,
+      instanceDisplayName: service_identity_attribute_value || id,
       instanceId: id,
     })}${search}`;
 

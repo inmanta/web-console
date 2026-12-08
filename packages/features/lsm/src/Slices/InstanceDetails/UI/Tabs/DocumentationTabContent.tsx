@@ -212,7 +212,7 @@ export const DocumentationTabContent: React.FC<Props> = ({
             onClick={() => {
               navigateTo("MarkdownPreviewer", {
                 service: instance.service_entity,
-                instance: instance.service_identity_attribute_value || instance.id,
+                instanceDisplayName: instance.service_identity_attribute_value || instance.id,
                 instanceId: instance.id,
               });
             }}

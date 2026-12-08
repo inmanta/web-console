@@ -34,7 +34,7 @@ export const OrderInstanceLink: React.FC<Props> = ({ row }) => {
 
   const instanceDetailsUrl = routeManager.useUrl("InstanceDetails", {
     service: row.service_entity,
-    instance: instanceDisplayName || row.instance_id,
+    instanceDisplayName: instanceDisplayName || row.instance_id,
     instanceId: row.instance_id,
   });
 

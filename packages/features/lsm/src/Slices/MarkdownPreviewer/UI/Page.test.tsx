@@ -34,7 +34,7 @@ vi.mock("@patternfly/react-code-editor", () => ({
 
 const defaultProps = {
   service: instanceData.service_entity,
-  instance: "core1",
+  instanceDisplayName: "core1",
   instanceId: instanceData.id,
 };
 

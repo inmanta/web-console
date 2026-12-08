@@ -158,7 +158,7 @@ export const EventsTabContent: React.FC<Props> = ({ selectedVersion }) => {
                 aria-label="See-all-events"
                 pathname={routeManager.getUrl("Events", {
                   service: instance.service_entity,
-                  instance: instance.id,
+                  instanceId: instance.id,
                 })}
               >
                 {words("instanceDetails.events.seeAll")}

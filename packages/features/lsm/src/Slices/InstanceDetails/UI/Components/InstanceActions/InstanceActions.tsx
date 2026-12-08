@@ -56,7 +56,7 @@ export const InstanceActions: React.FC = () => {
   const environment = environmentHandler.useId();
 
   const actions = useVisibleLinkActions("instance.actions");
-  const context = { service: instance.service_entity, instance: instance.id, editDisabled };
+  const context = { service: instance.service_entity, instanceId: instance.id, editDisabled };
 
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
   const [isExpertDropdownOpen, setIsExpertDropdownOpen] = useState<boolean>(false);
@@ -157,7 +157,7 @@ export const InstanceActions: React.FC = () => {
               variant="plain"
               pathname={routeManager.getUrl("EditInstance", {
                 service: instance.service_entity,
-                instance: instance.id,
+                instanceId: instance.id,
               })}
               isDisabled={editDisabled}
             >
@@ -169,7 +169,7 @@ export const InstanceActions: React.FC = () => {
               variant="plain"
               pathname={routeManager.getUrl("DuplicateInstance", {
                 service: instance.service_entity,
-                instance: instance.id,
+                instanceId: instance.id,
               })}
             >
               {words("inventory.duplicateInstance.button")}

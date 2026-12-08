@@ -10,7 +10,7 @@ import { useDocumentationContent } from "./DocumentationContent";
 
 interface Props {
   service: string;
-  instance: string;
+  instanceDisplayName: string;
   instanceId: string;
 }
 
@@ -19,11 +19,15 @@ interface Props {
  *
  * @props {Props} props - The props of the component.
  *  @prop {string} service - the name of the service_entity
- *  @prop {string} instance - the displayName of the instance
+ *  @prop {string} instanceDisplayName - the display name of the instance
  *  @prop {string} instanceId - the uuid of the instance
  * @returns {React.FC<Props>}  A React Component that provides the context for the Markdown Previewer.
  */
-export const MarkdownPreviewer: React.FC<Props> = ({ service, instance, instanceId }) => {
+export const MarkdownPreviewer: React.FC<Props> = ({
+  service,
+  instanceDisplayName,
+  instanceId,
+}) => {
   const { code: initialCode, pageTitle } = useDocumentationContent({ service, instanceId });
   const [showHint, setShowHint] = useState(true);
   const [markdownContent, setMarkdownContent] = useState(initialCode);
@@ -55,7 +59,7 @@ export const MarkdownPreviewer: React.FC<Props> = ({ service, instance, instance
             language={Language.markdown}
             isReadOnly={false}
             height="calc(100vh - 550px)"
-            downloadFileName={`${service}-${instance}-documentation`}
+            downloadFileName={`${service}-${instanceDisplayName}-documentation`}
             onChange={setMarkdownContent}
           />
         </FlexItem>
@@ -63,7 +67,7 @@ export const MarkdownPreviewer: React.FC<Props> = ({ service, instance, instance
           <MarkdownCard
             key={markdownContent}
             attributeValue={markdownContent}
-            web_title={`${service}-${instance}-documentation-preview`}
+            web_title={`${service}-${instanceDisplayName}-documentation-preview`}
           />
         </FlexItem>
       </Flex>

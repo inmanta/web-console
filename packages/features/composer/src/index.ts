@@ -20,8 +20,8 @@ const editInComposer: LinkAction<InstanceLinkContext> = {
   id: "edit-composer",
   getLabel: () => words("instanceComposer.editButton"),
   icon: ToolsIcon,
-  getUrl: (routeManager, { service, instance }) =>
-    routeManager.getUrl("InstanceComposerEditor", { service, instance }),
+  getUrl: (routeManager, { service, instanceId }) =>
+    routeManager.getUrl("InstanceComposerEditor", { service, instanceId }),
   isVisible: isComposerEnabled,
   isDisabled: ({ editDisabled }) => editDisabled,
 };
@@ -30,8 +30,8 @@ const showInComposer: LinkAction<InstanceLinkContext> = {
   id: "show-composer",
   getLabel: () => words("instanceComposer.showButton"),
   icon: EyeIcon,
-  getUrl: (routeManager, { service, instance }) =>
-    routeManager.getUrl("InstanceComposerViewer", { service, instance }),
+  getUrl: (routeManager, { service, instanceId }) =>
+    routeManager.getUrl("InstanceComposerViewer", { service, instanceId }),
 };
 
 /**

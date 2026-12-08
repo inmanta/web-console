@@ -33,7 +33,7 @@ export const InstanceRow: React.FC<Props> = ({
 
   const instanceDetailsPath = routeManager.getUrl("InstanceDetails", {
     service: service.name,
-    instance: row.serviceIdentityValue || row.id.full,
+    instanceDisplayName: row.serviceIdentityValue || row.id.full,
     instanceId: row.id.full,
   });
   const { search } = useLocation();

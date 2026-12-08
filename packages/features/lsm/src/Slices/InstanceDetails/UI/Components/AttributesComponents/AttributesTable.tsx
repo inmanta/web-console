@@ -90,7 +90,7 @@ export const AttributesTable: React.FC<Props> = ({
 
     const url = routeManager.getUrl("InstanceDetails", {
       service: serviceName,
-      instance: cellValue,
+      instanceDisplayName: cellValue,
       instanceId: instanceId,
     });
 

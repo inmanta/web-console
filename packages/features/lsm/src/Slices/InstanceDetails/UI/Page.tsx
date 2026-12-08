@@ -15,7 +15,7 @@ import { InstanceHeaderActions, VersionedPageTitle } from "./Components/Sections
 import { ServiceInstanceDetailsLayout } from "./ServiceInstanceDetailsLayout";
 interface Props {
   service: string;
-  instance: string;
+  instanceDisplayName: string;
   instanceId: string;
   version: string;
 }
@@ -25,13 +25,13 @@ interface Props {
  *
  * @props {Props} props - The props of the component.
  *  @prop {string} service - the name of the service_entity
- *  @prop {string} instance - the displayName of the instance
+ *  @prop {string} instanceDisplayName - the display name of the instance
  *  @prop {string} instanceId - the uuid of the instance
  * @returns {React.FC<Props>}  A React Component that provides the context for the Service Instance Details.
  */
 export const ServiceInstanceDetails: React.FC<Props> = ({
   service,
-  instance,
+  instanceDisplayName,
   instanceId,
   version,
 }) => {
@@ -43,7 +43,7 @@ export const ServiceInstanceDetails: React.FC<Props> = ({
 
   const pageTitle = words("instanceDetails.page.title")(
     getServiceTitle(service, serviceModelQuery.data),
-    instance
+    instanceDisplayName
   );
 
   if (instanceDetails.isError) {
@@ -105,7 +105,7 @@ export const ServiceInstanceDetails: React.FC<Props> = ({
  * @returns {React.FC} A React Component to wrap the ServiceInstanceDetails.
  */
 export const Page: React.FC = () => {
-  const { service, instance, instanceId } = useRouteParams<"InstanceDetails">();
+  const { service, instanceDisplayName, instanceId } = useRouteParams<"InstanceDetails">();
   const [selectedVersion] = useUrlStateWithString<string>({
     default: "",
     key: "version",
@@ -128,7 +128,7 @@ export const Page: React.FC = () => {
   return (
     <ServiceInstanceDetails
       service={service}
-      instance={instance}
+      instanceDisplayName={instanceDisplayName}
       instanceId={instanceId}
       version={initialVersion}
     />

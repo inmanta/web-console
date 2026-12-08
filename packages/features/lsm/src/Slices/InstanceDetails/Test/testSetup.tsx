@@ -31,7 +31,7 @@ export const setupServiceInstanceDetails = (
     <SetupWrapper expertMode={expertMode} features={features}>
       <Page>
         <ServiceInstanceDetails
-          instance={instanceName}
+          instanceDisplayName={instanceName}
           service="mobileCore"
           instanceId="1d96a1ab"
           version="1"

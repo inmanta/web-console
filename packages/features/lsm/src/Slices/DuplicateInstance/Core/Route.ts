@@ -2,11 +2,11 @@ import { Route, words } from "@inmanta/web-console-core";
 
 declare module "@inmanta/web-console-core/Domain/Route" {
   interface RouteRegistry {
-    DuplicateInstance: { service: string; instance: string };
+    DuplicateInstance: { service: string; instanceId: string };
   }
 }
 
-export const path = "/lsm/catalog/:service/inventory/:instance/duplicate";
+export const path = "/lsm/catalog/:service/inventory/:instanceId/duplicate";
 
 export const route = (base: string): Route<"DuplicateInstance"> => ({
   kind: "DuplicateInstance",

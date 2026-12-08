@@ -46,7 +46,7 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
   const [isOpen, setIsOpen] = React.useState(false);
 
   const actions = useVisibleLinkActions("inventory.row.actions");
-  const context = { service: entity, instance: instanceId, editDisabled };
+  const context = { service: entity, instanceId, editDisabled };
 
   const onToggleClick = () => {
     setIsOpen(!isOpen);
@@ -79,7 +79,7 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
           variant="plain"
           pathname={routeManager.getUrl("Diagnose", {
             service: entity,
-            instance: instanceId,
+            instanceId,
           })}
           isDisabled={diagnoseDisabled}
         >
@@ -111,7 +111,7 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
           variant="plain"
           pathname={routeManager.getUrl("EditInstance", {
             service: entity,
-            instance: instanceId,
+            instanceId,
           })}
           isDisabled={editDisabled}
         >
@@ -124,7 +124,7 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
           variant="plain"
           pathname={routeManager.getUrl("DuplicateInstance", {
             service: entity,
-            instance: instanceId,
+            instanceId,
           })}
         >
           <DropdownItem itemId="duplicate" icon={<CopyIcon />}>

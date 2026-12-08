@@ -2,11 +2,11 @@ import { Route, words } from "@inmanta/web-console-core";
 
 declare module "@inmanta/web-console-core/Domain/Route" {
   interface RouteRegistry {
-    InstanceComposerEditor: { service: string; instance: string };
+    InstanceComposerEditor: { service: string; instanceId: string };
   }
 }
 
-export const path = "/lsm/catalog/:service/inventory/:instance/composer";
+export const path = "/lsm/catalog/:service/inventory/:instanceId/composer";
 
 /**
  * Creates a route object for the Instance Composer Editor.

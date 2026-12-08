@@ -54,7 +54,7 @@ export const HistorySection: React.FC = () => {
             <Link
               pathname={routeManager.getUrl("Diagnose", {
                 service: instance.service_entity,
-                instance: instance.id,
+                instanceId: instance.id,
               })}
               isDisabled={instance.deleted}
             >
