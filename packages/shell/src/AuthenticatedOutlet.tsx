@@ -1,4 +1,4 @@
-import { useContext, useEffect } from "react";
+import React, { useContext, useEffect } from "react";
 import { Outlet, useLocation } from "react-router";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { Initializer } from "@inmanta/web-console-shell/Components/Initializer";
@@ -8,7 +8,7 @@ import { Initializer } from "@inmanta/web-console-shell/Components/Initializer";
  * token, renders the matched route inside the `Initializer`, and scrolls the page content back to
  * the top when the path changes.
  */
-export const AuthenticatedOutlet = () => {
+export const AuthenticatedOutlet: React.FC = () => {
   const { authHelper } = useContext(DependencyContext);
   const { pathname } = useLocation();
 

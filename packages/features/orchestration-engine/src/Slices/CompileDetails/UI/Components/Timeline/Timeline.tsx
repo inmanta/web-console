@@ -1,86 +1,53 @@
 import React from "react";
-import styled from "styled-components";
-import { Frame } from "./Frame";
-import {
-  Timestamp,
-  RequestedTimestampLabel,
-  StartedTimestampLabel,
-  CompletedTimestampLabel,
-} from "./Timestamp";
+import dayjs from "@inmanta/web-console-core/dayjs";
+import { CustomDatePresenter, useTickerWithInterval } from "@inmanta/web-console-ui/Utils";
+import { TimelineView } from "./TimelineView";
 
 interface Props {
-  requested: Timestamp;
-  requestedDiff: string;
-  started?: Timestamp;
-  startedDiff?: string;
-  completed?: Timestamp;
+  requested: string;
+  started?: string | null;
+  completed?: string | null;
   success?: boolean | null;
 }
 
-export const Timeline: React.FC<Props> = ({
-  requested,
-  requestedDiff,
-  started,
-  startedDiff,
-  completed,
-  success,
-}) => (
-  <Container aria-label="Timeline">
-    <RequestedLabel>Requested</RequestedLabel>
-    <RequestedDiff>{requestedDiff}</RequestedDiff>
-    <StartedLabel>Started</StartedLabel>
-    {startedDiff && <StartedDiff>{startedDiff}</StartedDiff>}
-    <CompletedLabel>Completed</CompletedLabel>
-    <Frame started={started} completed={completed} success={success} />
-    <RequestedTimestampLabel timestamp={requested} />
-    {started && <StartedTimestampLabel timestamp={started} />}
-    {completed && <CompletedTimestampLabel timestamp={completed} />}
-  </Container>
-);
+const datePresenter = new CustomDatePresenter();
 
-const Container = styled.div`
-  display: inline-block;
-  position: relative;
-`;
+export const Timeline: React.FC<Props> = ({ requested, started, completed, success }) => {
+  useTickerWithInterval(!(started && completed) ? "OneSecond" : "Never");
+  const now = new Date(Date.now()).toISOString();
 
-const Diff = styled.p`
-  position: absolute;
-  top: 40px;
-  text-align: center;
-  width: 200px;
-  font-size: 14px;
-`;
+  return (
+    <TimelineView
+      requested={{
+        day: datePresenter.getDate(requested),
+        time: datePresenter.getTime(requested),
+      }}
+      requestedDiff={getDiff(started ? started : now, requested)}
+      started={
+        !started
+          ? undefined
+          : {
+              day: datePresenter.getDate(started),
+              time: datePresenter.getTime(started),
+            }
+      }
+      startedDiff={!started ? undefined : getDiff(completed ? completed : now, started)}
+      completed={
+        !completed
+          ? undefined
+          : {
+              day: datePresenter.getDate(completed),
+              time: datePresenter.getTime(completed),
+            }
+      }
+      success={success}
+    />
+  );
+};
 
-const RequestedDiff = styled(Diff)`
-  left: 183px;
-  transform: translateX(-50%);
-`;
+const getDiff = (timestampA: string, timestampB: string): string => {
+  const seconds = dayjs.duration(dayjs.utc(timestampA).diff(dayjs.utc(timestampB))).asSeconds();
+  const rounded = Math.round(seconds);
 
-const StartedDiff = styled(Diff)`
-  right: 183px;
-  transform: translateX(50%);
-`;
-
-const Label = styled.p`
-  position: absolute;
-  font-size: 16px;
-  font-weight: 600;
-  top: 16px;
-  text-align: center;
-  width: 120px;
-`;
-
-const RequestedLabel = styled(Label)`
-  left: 65px;
-  transform: translateX(-50%);
-`;
-
-const StartedLabel = styled(Label)`
-  left: 50%;
-  transform: translateX(-50%);
-`;
-
-const CompletedLabel = styled(Label)`
-  right: 65px;
-  transform: translateX(50%);
-`;
+  return rounded === 1 ? "1 second" : `${rounded} seconds`;
+};

@@ -70,12 +70,12 @@ function reducer(
 }
 
 /**
- * Provider component for the Environment Settings tab
+ * The editor of the Configuration tab: keeps the edited settings and saves or resets them.
  *
  * @param props - The props for the Environment Settings tab
  * @returns The Environment Settings tab
  */
-export const Provider: React.FC<Props> = ({ settings: { settings, definition } }) => {
+export const ConfigurationEditor: React.FC<Props> = ({ settings: { settings, definition } }) => {
   /*
   useReducer in this component is used due to dependency issues in useEffect, 
   to keep track of unsaved changes we had to add logic that was updating the state 

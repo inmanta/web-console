@@ -2,7 +2,7 @@ import React from "react";
 import { useGetEnvironmentSettings } from "@inmanta/web-console-core/Queries/Slices/Environment";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
-import { Provider } from "./Provider";
+import { ConfigurationEditor } from "./ConfigurationEditor";
 
 interface Props {
   environmentId: string;
@@ -24,7 +24,7 @@ export const Tab: React.FC<Props> = ({ environmentId }) => {
   }
 
   if (isSuccess) {
-    return <Provider settings={data} />;
+    return <ConfigurationEditor settings={data} />;
   }
 
   return <LoadingView ariaLabel="EnvironmentSettings-Loading" />;
