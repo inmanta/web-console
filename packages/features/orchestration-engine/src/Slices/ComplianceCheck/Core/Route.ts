@@ -1,4 +1,4 @@
-import { Route } from "@inmanta/web-console-core";
+import { Route, words } from "@inmanta/web-console-core";
 
 declare module "@inmanta/web-console-core/Domain/Route" {
   interface RouteRegistry {
@@ -12,7 +12,7 @@ export const route = (base: string): Route<"ComplianceCheck"> => ({
   kind: "ComplianceCheck",
   parent: "DesiredState",
   path: `${base}${path}`,
-  generateLabel: () => "Compliance Check",
+  generateLabel: () => words("desiredState.complianceCheck.title"),
   environmentRole: "Required",
   fillsPage: true,
 });

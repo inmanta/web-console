@@ -1,0 +1,6 @@
+change-type: patch
+description: 'Build(deps): bump prettier from 3.10.1 to 3.10.2'
+destination-branches:
+- master
+- iso9
+sections: {}

@@ -101,9 +101,9 @@ export const resourceManagerMessages = {
   "discoveredResourceDetails.title": "Discovered Resource Details",
   "discoveredResourceDetails.empty": "No discovered resource details found",
   "discovered.column.discovery_resource": "Discovery resource",
-  "discovered_resources.title": "Discovered Resources",
-  "discovered_resources.show_resource.managed": "Show managed resource",
-  "discovered_resources.show_resource.discovery": "Show discovery resource",
+  "discoveredResources.title": "Discovered Resources",
+  "discoveredResources.showResource.managed": "Show managed resource",
+  "discoveredResources.showResource.discovery": "Show discovery resource",
 
   /** Agents */
   "agents.title": "Agents",

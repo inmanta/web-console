@@ -1,0 +1,6 @@
+change-type: patch
+description: 'Build(deps): bump @tanstack/react-virtual from 3.14.31 to 3.14.32'
+destination-branches:
+- master
+- iso9
+sections: {}

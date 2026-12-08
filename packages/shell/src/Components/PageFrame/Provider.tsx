@@ -35,8 +35,8 @@ export const Provider: React.FC<React.PropsWithChildren<Props>> = ({
   useLayoutEffect(() => {
     if (redirectingToCreateEnv) {
       notifyInfo({
-        title: words("home.noEnvironments.toast.title"),
-        message: words("home.noEnvironments.toast.message"),
+        title: words("pageFrame.noEnvironments.toast.title"),
+        message: words("pageFrame.noEnvironments.toast.message"),
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

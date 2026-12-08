@@ -48,10 +48,10 @@ export const ManageProjectsModal: React.FC = () => {
   return (
     <Stack hasGutter>
       <StackItem>
-        <Alert variant="info" isInline title={words("home.manageProjects.callout.title")}>
-          {words("home.manageProjects.callout")}
-          <strong>{words("home.manageProjects.callout.bold")}</strong>
-          {words("home.manageProjects.callout.suffix")}
+        <Alert variant="info" isInline title={words("manageProjects.callout.title")}>
+          {words("manageProjects.callout")}
+          <strong>{words("manageProjects.callout.bold")}</strong>
+          {words("manageProjects.callout.suffix")}
         </Alert>
       </StackItem>
       <StackItem>
@@ -127,7 +127,7 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ project }) => {
             >
               <FlexItem>
                 <Label isCompact variant="outline" color="grey">
-                  {words("home.manageProjects.environments.count")(envCount)}
+                  {words("manageProjects.environments.count")(envCount)}
                 </Label>
               </FlexItem>
               {envCount === 0 ? (
@@ -138,7 +138,7 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ project }) => {
                       fontSize: "var(--pf-t--global--font--size--sm)",
                     }}
                   >
-                    {words("home.manageProjects.environments.empty")}
+                    {words("manageProjects.environments.empty")}
                   </Content>
                 </FlexItem>
               ) : (
@@ -181,7 +181,7 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ project }) => {
                         whiteSpace: "nowrap",
                       }}
                     >
-                      {words("home.manageProjects.environments.remain")(envCount)}
+                      {words("manageProjects.environments.remain")(envCount)}
                     </Content>
                   </FlexItem>
                 </Flex>
@@ -212,7 +212,7 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ project }) => {
                   whiteSpace: "nowrap",
                 }}
               >
-                {words("home.manageProjects.delete.confirm.warning")}
+                {words("manageProjects.delete.confirm.warning")}
               </Content>
             </FlexItem>
             <FlexItem>
@@ -221,7 +221,7 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ project }) => {
                 onClick={handleCancel}
                 data-testid={`cancel-delete-project-${project.id}`}
               >
-                {words("home.manageProjects.delete.cancel.button")}
+                {words("manageProjects.delete.cancel.button")}
               </Button>
             </FlexItem>
             <FlexItem>
@@ -232,7 +232,7 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ project }) => {
                 onClick={handleConfirm}
                 data-testid={`confirm-delete-project-${project.id}`}
               >
-                {words("home.manageProjects.delete.confirm.button")}
+                {words("manageProjects.delete.confirm.button")}
               </Button>
             </FlexItem>
           </Flex>
