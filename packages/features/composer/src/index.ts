@@ -8,7 +8,7 @@ import {
   OrchestratorProvider,
   words,
 } from "@inmanta/web-console-core";
-import * as InstanceComposer from "@inmanta/web-console-feature-composer/Slices/InstanceComposerCreator/Core/Route";
+import * as InstanceComposer from "@inmanta/web-console-feature-composer/Slices/InstanceComposer/Core/Route";
 import * as InstanceComposerEditor from "@inmanta/web-console-feature-composer/Slices/InstanceComposerEditor/Core/Route";
 import * as InstanceComposerViewer from "@inmanta/web-console-feature-composer/Slices/InstanceComposerViewer/Core/Route";
 import { composerMessages } from "./messages";
@@ -48,7 +48,7 @@ export const composerFeature: FeatureModule = {
     {
       route: InstanceComposer.route,
       page: () =>
-        import("@inmanta/web-console-feature-composer/Slices/InstanceComposerCreator/UI").then(
+        import("@inmanta/web-console-feature-composer/Slices/InstanceComposer/UI").then(
           (module) => module.InstanceComposerPage
         ),
     },

@@ -8,7 +8,7 @@ import { Header } from "@inmanta/web-console-shell/Components/Header";
 import { LicenseBanner } from "@inmanta/web-console-shell/Components/LicenseBanner";
 import { PageBreadcrumbs } from "@inmanta/web-console-shell/Components/PageBreadcrumbs";
 import { Sidebar } from "@inmanta/web-console-shell/Components/Sidebar";
-import { useDrawer } from "@inmanta/web-console-shell/Slices/Notification/UI/Drawer";
+import { useDrawer } from "@inmanta/web-console-shell/Slices/NotificationCenter/UI/Drawer";
 
 /**
  * A page that puts the document in full screen, like the Instance Composer, gets the whole screen:

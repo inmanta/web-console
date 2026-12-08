@@ -4,9 +4,9 @@ import { words } from "@inmanta/web-console-core";
 import {
   instanceData,
   serviceModel,
-} from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Test/mockData";
-import { defaultServer } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Test/mockServer";
-import { SetupWrapper } from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Test/testSetup";
+} from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/Test/mockData";
+import { defaultServer } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/Test/mockServer";
+import { SetupWrapper } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/Test/testSetup";
 import { Service } from "@inmanta/web-console-test-utils";
 import { useTheme } from "@inmanta/web-console-ui/Components/DarkmodeOption";
 import { MarkdownPreviewer } from "./MarkdownPreviewer";
