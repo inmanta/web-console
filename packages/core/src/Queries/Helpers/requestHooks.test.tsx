@@ -5,7 +5,7 @@ import { words } from "@inmanta/web-console-core";
 import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { useGet, usePost } from "./useQueries";
+import { useGet, usePost } from "./requestHooks";
 
 const environmentId = "c85c0a64-ed45-4cba-bdc5-703f65a225f7";
 const projectsPath = "/api/v2/project";
@@ -16,7 +16,7 @@ const wrapper = ({ children }) => (
   </QueryClientProvider>
 );
 
-describe("useQueries", () => {
+describe("requestHooks", () => {
   const server = setupTestServer();
 
   beforeAll(() => server.listen());
