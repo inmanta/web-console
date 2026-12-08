@@ -36,7 +36,7 @@ export const DiscoveredResourceLink: React.FC<Props> = ({
   return (
     <ResourceLink
       resourceId={resourceId}
-      linkText={words(`discovered_resources.show_resource.${resourceType}`)}
+      linkText={words(`discoveredResources.showResource.${resourceType}`)}
       variant={buttonType}
     />
   );

@@ -680,7 +680,7 @@ describe("DesiredStatesView", () => {
 
       await userEvent.click(screen.getByRole("menuitem", { name: "Delete" }));
 
-      expect(await screen.findByText(words("inventory.deleteVersion.header")(9))).toBeVisible();
+      expect(await screen.findByText(words("desiredState.deleteVersion.header")(9))).toBeVisible();
       expect(await screen.findByText("Yes")).toBeVisible();
       expect(await screen.findByText("No")).toBeVisible();
 

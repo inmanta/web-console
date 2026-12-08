@@ -81,10 +81,10 @@ export const Page: React.FC = () => {
     };
 
     triggerModal({
-      title: words("inventory.deleteVersion.title"),
+      title: words("desiredState.deleteVersion.title"),
       content: (
         <>
-          {words("inventory.deleteVersion.header")(version)}
+          {words("desiredState.deleteVersion.header")(version)}
           <ConfirmUserActionForm onSubmit={onSubmit} onCancel={closeModal} />
         </>
       ),

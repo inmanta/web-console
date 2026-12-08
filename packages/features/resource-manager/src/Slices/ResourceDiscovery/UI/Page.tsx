@@ -50,7 +50,7 @@ export const Page: React.FC = () => {
 
   if (isError) {
     return (
-      <PageContainer pageTitle={words("discovered_resources.title")}>
+      <PageContainer pageTitle={words("discoveredResources.title")}>
         <ErrorView
           message={error.message}
           ariaLabel="DiscoveredResourcesView-Error"
@@ -63,7 +63,7 @@ export const Page: React.FC = () => {
   if (isSuccess) {
     return (
       <PageContainer
-        pageTitle={words("discovered_resources.title")}
+        pageTitle={words("discoveredResources.title")}
         toolbar={
           <DiscoveredResourcesTableControls
             paginationWidget={
@@ -114,7 +114,7 @@ export const Page: React.FC = () => {
   }
 
   return (
-    <PageContainer pageTitle={words("discovered_resources.title")}>
+    <PageContainer pageTitle={words("discoveredResources.title")}>
       <LoadingView ariaLabel="DiscoveredResourcesView-Loading" />
     </PageContainer>
   );

@@ -19,7 +19,7 @@ export const Page: React.FC = () => {
 
   if (isError) {
     return (
-      <PageContainer pageTitle={words("home.create.env")}>
+      <PageContainer pageTitle={words("createEnv.title")}>
         <ErrorView message={error.message} ariaLabel="CreateEnvironment-Error" retry={refetch} />
       </PageContainer>
     );
@@ -27,14 +27,14 @@ export const Page: React.FC = () => {
 
   if (isSuccess) {
     return (
-      <PageContainer pageTitle={words("home.create.env")}>
+      <PageContainer pageTitle={words("createEnv.title")}>
         <CreateEnvironmentForm projects={data} aria-label="CreateEnvironment-Success" />
       </PageContainer>
     );
   }
 
   return (
-    <PageContainer pageTitle={words("home.create.env")}>
+    <PageContainer pageTitle={words("createEnv.title")}>
       <LoadingView ariaLabel="CreateEnvironment-Loading" />,
     </PageContainer>
   );
