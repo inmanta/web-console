@@ -1,7 +1,7 @@
 import { screen, waitFor, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import * as useUpdateEnvironmentSettingModule from "@inmanta/web-console-core/Queries/Slices/Environment/UpdateEnvironmentSetting/useUpdateEnvironmentSetting";
-import { EnvironmentDetails } from "@inmanta/web-console-test-utils/Data";
+import { EnvironmentDetails } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ExpertBanner } from "./ExpertBanner";
 

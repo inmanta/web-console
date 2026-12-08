@@ -34,17 +34,16 @@ const attribute2: AttributeModel = {
 };
 
 function setup(service: ServiceModel) {
-  return <AttributeTable service={service} />;
+  return renderWithProviders(<AttributeTable service={service} />);
 }
 
 test("GIVEN AttributeTable WHEN passed no attributes THEN the empty container is shown", async () => {
-  const component = setup({
+  setup({
     ...Service.a,
     attributes: [],
     embedded_entities: [],
   });
 
-  renderWithProviders(component);
   expect(screen.getByText("No attributes found for the service")).toBeVisible();
 
   await act(async () => {
@@ -55,13 +54,11 @@ test("GIVEN AttributeTable WHEN passed no attributes THEN the empty container is
 });
 
 test("GIVEN AttributeTable WHEN passed 1 attribute THEN 1 row is shown", async () => {
-  const component = setup({
+  setup({
     ...Service.a,
     attributes: [attribute1],
     embedded_entities: [],
   });
-
-  renderWithProviders(component);
 
   expect(await screen.findByRole("row", { name: "Row-order_id" })).toBeVisible();
 
@@ -73,13 +70,11 @@ test("GIVEN AttributeTable WHEN passed 1 attribute THEN 1 row is shown", async (
 });
 
 test("GIVEN AttributeTable WHEN passed 2 attributes THEN 2 rows are shown", async () => {
-  const component = setup({
+  setup({
     ...Service.a,
     attributes: [attribute1, attribute2],
     embedded_entities: [],
   });
-
-  renderWithProviders(component);
 
   expect(await screen.findByRole("row", { name: "Row-order_id" })).toBeVisible();
   expect(await screen.findByRole("row", { name: "Row-service_mtu" })).toBeVisible();
@@ -92,12 +87,10 @@ test("GIVEN AttributeTable WHEN passed 2 attributes THEN 2 rows are shown", asyn
 });
 
 test("GIVEN AttributeTable WHEN passed no attributes but some embedded entities THEN the rows are shown", async () => {
-  const component = setup({
+  setup({
     ...Service.a,
     attributes: [],
   });
-
-  renderWithProviders(component);
 
   expect(await screen.findByRole("row", { name: "Row-circuits" })).toBeVisible();
 
@@ -109,13 +102,11 @@ test("GIVEN AttributeTable WHEN passed no attributes but some embedded entities 
 });
 
 test("GIVEN AttributeTable WHEN passed 2 attributes THEN 2 rows are shown", async () => {
-  const component = setup({
+  setup({
     ...Service.a,
     attributes: [attribute1, attribute2],
     embedded_entities: [],
   });
-
-  renderWithProviders(component);
 
   expect(await screen.findByRole("row", { name: "Row-order_id" })).toBeVisible();
   expect(await screen.findByRole("row", { name: "Row-service_mtu" })).toBeVisible();
@@ -128,13 +119,11 @@ test("GIVEN AttributeTable WHEN passed 2 attributes THEN 2 rows are shown", asyn
 });
 
 test("GIVEN AttributeTable WHEN passed embedded attributes THEN expendable rows are shown and availalbe to expand/collapse one", async () => {
-  const component = setup({
+  setup({
     ...Service.a,
     name: "service_name_a",
     embedded_entities: multiNestedEditable,
   });
-
-  renderWithProviders(component);
 
   //default embedded entity
   expect(await screen.findByRole("row", { name: "Row-bandwidth" })).toBeVisible();

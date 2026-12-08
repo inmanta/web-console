@@ -5,13 +5,13 @@ import { words } from "@inmanta/web-console-core";
 import { indexReferences } from "@inmanta/web-console-core/Common/References";
 import { useExpansion } from "@inmanta/web-console-core/Common/useExpansion";
 import { Reference, ResourceDetailsTab } from "@inmanta/web-console-core/Domain";
+import { stubRoute } from "@inmanta/web-console-test-utils";
 import {
   complianceReferences,
   environmentReferences,
   factReferences,
   factSourceResourceId,
 } from "@inmanta/web-console-test-utils/Data/References";
-import { stubRoute } from "@inmanta/web-console-test-utils/Inject/stubRoute";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ReferenceNode } from "./ReferenceNode";
 

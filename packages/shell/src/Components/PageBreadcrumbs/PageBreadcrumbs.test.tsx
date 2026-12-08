@@ -2,7 +2,7 @@ import React from "react";
 import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
-import { stubRoute } from "@inmanta/web-console-test-utils/Inject/stubRoute";
+import { stubRoute } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { PageBreadcrumbs } from "./PageBreadcrumbs";
 

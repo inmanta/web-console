@@ -1,6 +1,6 @@
 import { screen } from "@testing-library/react";
 import { words } from "@inmanta/web-console-core";
-import { stubRoute } from "@inmanta/web-console-test-utils/Inject/stubRoute";
+import { stubRoute } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ResourceLink } from "./ResourceLink";
 

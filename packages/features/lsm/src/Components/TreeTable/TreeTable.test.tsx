@@ -7,7 +7,7 @@ import { PathHelper, TreeExpansionManager } from "./Helpers";
 import { TreeTable } from "./TreeTable";
 
 function catalogSetup(service: EntityLike) {
-  return (
+  return renderWithProviders(
     <TreeTable
       treeTableHelper={
         new CatalogTreeTableHelper(
@@ -48,7 +48,7 @@ test("TreeTable with catalog entries can be expanded", async () => {
     ],
   };
 
-  renderWithProviders(catalogSetup(service));
+  catalogSetup(service);
 
   expect(screen.queryByRole("row", { name: "Row-a$c" })).not.toBeInTheDocument();
   expect(getRowToggle("a")).toHaveAttribute("aria-expanded", "false");
@@ -84,7 +84,7 @@ test("TreeTable rows with child rows open and close when their name is clicked",
     ],
   };
 
-  renderWithProviders(catalogSetup(service));
+  catalogSetup(service);
 
   fireEvent.click(within(screen.getByRole("row", { name: "Row-a" })).getByText("a"));
 
@@ -121,7 +121,7 @@ test("TreeTable rows carry their tree position and only rows with child rows get
     ],
   };
 
-  renderWithProviders(catalogSetup(service));
+  catalogSetup(service);
   fireEvent.click(getRowToggle("a"));
 
   const rootRow = screen.getByRole("row", { name: "Row-a" });
@@ -150,7 +150,7 @@ test("TreeTable rows of an embedded entity without attributes cannot be opened",
     embedded_entities: [{ name: "a", description: "", attributes: [], embedded_entities: [] }],
   };
 
-  renderWithProviders(catalogSetup(service));
+  catalogSetup(service);
 
   const emptyRow = screen.getByRole("row", { name: "Row-a" });
 
@@ -213,7 +213,7 @@ test("TreeTable with catalog entries all can be expanded at once", async () => {
     ],
   };
 
-  renderWithProviders(catalogSetup(service));
+  catalogSetup(service);
 
   //get buttons from dropdown
   const dropdown = screen.getByRole("button", {

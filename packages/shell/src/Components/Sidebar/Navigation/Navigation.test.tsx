@@ -3,7 +3,7 @@ import { screen, within } from "@testing-library/react";
 import { axe } from "jest-axe";
 import { FeatureModule } from "@inmanta/web-console-core";
 import { ShellOptions, ShellOptionsContext } from "@inmanta/web-console-shell/ShellOptions";
-import { stubRoute } from "@inmanta/web-console-test-utils/Inject/stubRoute";
+import { stubRoute } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { Navigation } from "./Navigation";
 
