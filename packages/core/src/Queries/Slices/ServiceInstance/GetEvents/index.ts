@@ -1,1 +1,0 @@
-export { useGetInstanceEvents } from "./useGetEvents";
