@@ -1,137 +1,122 @@
-import React, { useEffect, useReducer } from "react";
+import React, { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { EnvironmentSettings, words } from "@inmanta/web-console-core";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
-import { merge } from "@inmanta/web-console-core/Language/collection";
+import { isEqual } from "@inmanta/web-console-core/Language/collection";
 import {
+  GetEnvironmentPreviewKey,
+  getEnvironmentSettingsKey,
   useResetEnvironmentSetting,
   useUpdateEnvironmentSetting,
-  getEnvironmentSettingsKey,
-  GetEnvironmentPreviewKey,
 } from "@inmanta/web-console-core/Queries/Slices/Environment";
 import { Container } from "./Container";
 import { InputInfoCreator } from "./InputInfoCreator";
+import { getSettingLabel, getUnsavedValues } from "./helpers";
 
 interface Props {
   settings: EnvironmentSettings.EnvironmentSettings;
+  onUnsavedChangeCountChange: (count: number) => void;
 }
 
-/**
- * Reducer function for the Environment Settings tab
- *
- * @param state - The current state of the environment settings
- * @param action - The action to be performed
- * @returns The new state of the environment settings
- */
-function reducer(
-  state: { settings: EnvironmentSettings.ValuesMap; resetedValueName: string },
-  action: {
-    type: string;
-    payload: EnvironmentSettings.ValuesMap | string;
-  }
-) {
-  const { type, payload } = action;
-
-  switch (type) {
-    case "reset":
-      return {
-        settings: state.settings,
-        resetedValueName: payload as string,
-      };
-    case "update":
-      const copy = JSON.parse(JSON.stringify(state.settings));
-
-      if (state.resetedValueName !== "") {
-        delete copy[state.resetedValueName];
-      }
-
-      // We deliberately use a double merge here:
-      // - The inner merge deep-merges the current settings (minus any reset key)
-      //   into a deep-cloned payload, so neither the original payload nor state
-      //   objects are mutated.
-      // - The outer merge copies that merged result into a fresh empty object,
-      //   ensuring the reducer returns a brand‑new, standalone state object
-      //   without shared references, while still reusing our lodash-like
-      //   `merge` helper that mutates its target.
-      const mergedSettings = merge(
-        {},
-        merge(JSON.parse(JSON.stringify(payload)) as EnvironmentSettings.ValuesMap, copy)
-      );
-
-      return {
-        settings: mergedSettings,
-        resetedValueName: "",
-      };
-    case "set":
-      return { ...state, settings: payload };
-    default:
-      return state;
-  }
-}
+// The settings are refetched once after all changes are saved, not after each one.
+const SKIP_REFETCH = { onSuccess: () => undefined };
 
 /**
- * The editor of the Configuration tab: keeps the edited settings and saves or resets them.
+ * The editor of the Configuration tab: holds the draft and saves it. The draft only keeps the
+ * unsaved values, the ones that differ from the saved values, so a value the server returns as
+ * saved leaves the draft. A setting that saved without errors leaves the draft too.
  *
- * @param props - The props for the Environment Settings tab
- * @returns The Environment Settings tab
+ * @props {Props} props - The props of the component.
+ *  @prop {EnvironmentSettings} settings - The saved settings and their definitions.
+ *  @prop {function} onUnsavedChangeCountChange - Called with the number of unsaved changes when
+ *    it changes, and with 0 when the tab closes.
+ * @returns {React.FC<Props>} The Configuration tab content.
  */
-export const ConfigurationEditor: React.FC<Props> = ({ settings: { settings, definition } }) => {
-  /*
-  useReducer in this component is used due to dependency issues in useEffect, 
-  to keep track of unsaved changes we had to add logic that was updating the state 
-  through mentioned hook and having state in the dependency array and altering it there is against 
-  React's rules as it results in infinite re-renders
-  */
-  const [state, dispatch] = useReducer(reducer, {
-    settings: settings,
-    resetedValueName: "",
-  });
-  const client = useQueryClient();
+export const ConfigurationEditor: React.FC<Props> = ({
+  settings: { settings, definition },
+  onUnsavedChangeCountChange,
+}) => {
+  const [unsavedValues, setUnsavedValues] = useState<EnvironmentSettings.ValuesMap>({});
+  const [isSaving, setIsSaving] = useState(false);
   const { notifySuccess, notifyError } = useAppAlert();
-
-  const updateSetting = useUpdateEnvironmentSetting({
-    onSuccess: () => {
-      client.refetchQueries({ queryKey: getEnvironmentSettingsKey.root() });
-      client.refetchQueries({ queryKey: GetEnvironmentPreviewKey.root() });
-      document.dispatchEvent(new Event("settings-update"));
-      notifySuccess({ title: words("settings.update") });
-    },
-    onError: (error) =>
-      notifyError({ title: words("settings.update.failed"), message: error.message }),
-  });
-
-  const resetSetting = useResetEnvironmentSetting({
-    onSuccess: () => {
-      client.refetchQueries({ queryKey: getEnvironmentSettingsKey.root() });
-      notifySuccess({ title: words("settings.update") });
-    },
-    onError: (error) =>
-      notifyError({ title: words("settings.update.failed"), message: error.message }),
-  });
-
-  const handleReset = (id: string) => {
-    dispatch({ type: "reset", payload: id });
-
-    return resetSetting.mutate(id);
-  };
-
-  const handleUpdate = (id: string, value: EnvironmentSettings.Value) => {
-    dispatch({ type: "update", payload: { [id]: value } });
-
-    return updateSetting.mutate({ id, value });
-  };
-
-  const infos = new InputInfoCreator(
-    (values: EnvironmentSettings.ValuesMap) => {
-      dispatch({ type: "set", payload: values });
-    },
-    handleUpdate,
-    handleReset
-  ).create(settings, definition, state.settings);
+  const queryClient = useQueryClient();
+  const updateSetting = useUpdateEnvironmentSetting(SKIP_REFETCH);
+  const resetSetting = useResetEnvironmentSetting(SKIP_REFETCH);
 
   useEffect(() => {
-    dispatch({ type: "update", payload: settings });
-  }, [settings]);
+    setUnsavedValues((current) => getUnsavedValues(current, settings, definition));
+  }, [settings, definition]);
 
-  return <Container infos={infos} />;
+  const setDraftValues = (values: EnvironmentSettings.ValuesMap) =>
+    setUnsavedValues(getUnsavedValues(values, settings, definition));
+
+  const infos = new InputInfoCreator(setDraftValues).create(settings, definition, {
+    ...settings,
+    ...unsavedValues,
+  });
+  const unsavedInfos = Object.values(infos)
+    .flat()
+    .filter((info) => info.hasUnsavedChange);
+  const unsavedChangeCount = unsavedInfos.length;
+
+  useEffect(() => {
+    onUnsavedChangeCountChange(unsavedChangeCount);
+
+    return () => onUnsavedChangeCountChange(0);
+  }, [unsavedChangeCount, onUnsavedChangeCountChange]);
+
+  const saveSetting = (info: EnvironmentSettings.InputInfo): Promise<void> =>
+    isEqual(info.value, info.default)
+      ? resetSetting.mutateAsync(info.name)
+      : updateSetting.mutateAsync({ id: info.name, value: info.value });
+
+  const saveChanges = async () => {
+    setIsSaving(true);
+    const failures: string[] = [];
+    const savedNames: string[] = [];
+
+    // The server has an endpoint per setting, so the changes are saved one after the other.
+    for (const info of unsavedInfos) {
+      try {
+        await saveSetting(info);
+        savedNames.push(info.name);
+      } catch (error) {
+        failures.push(
+          words("settings.configuration.saveFailure")(
+            getSettingLabel(info.name),
+            error instanceof Error ? error.message : String(error)
+          )
+        );
+      }
+    }
+
+    await Promise.all([
+      queryClient.refetchQueries({ queryKey: getEnvironmentSettingsKey.root() }),
+      queryClient.refetchQueries({ queryKey: GetEnvironmentPreviewKey.root() }),
+    ]);
+    // The server can store a value in another form, such as " 600" as "600", so a saved setting
+    // leaves the draft even when its value differs from the stored one.
+    setUnsavedValues((current) =>
+      Object.fromEntries(Object.entries(current).filter(([name]) => !savedNames.includes(name)))
+    );
+    setIsSaving(false);
+
+    if (savedNames.length > 0) {
+      notifySuccess({ title: words("settings.configuration.saved")(savedNames.length) });
+    }
+
+    if (failures.length > 0) {
+      notifyError({ title: words("settings.update.failed"), message: failures.join("\n") });
+    }
+  };
+
+  return (
+    <Container
+      infos={infos}
+      unsavedInfos={unsavedInfos}
+      isSaving={isSaving}
+      onDiscard={() => setUnsavedValues({})}
+      onSave={saveChanges}
+    />
+  );
 };

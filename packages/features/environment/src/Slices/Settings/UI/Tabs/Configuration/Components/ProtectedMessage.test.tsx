@@ -17,12 +17,12 @@ const createMockInputInfo = (
     section: "test",
     protected: false,
     protected_by: null,
-    initial: false,
+    savedValue: false,
     value: false,
+    hasUnsavedChange: false,
     set: vi.fn(),
-    update: vi.fn(),
     reset: vi.fn(),
-    isUpdateable: vi.fn(),
+    undo: vi.fn(),
     ...overrides,
   }) as EnvironmentSettings.BooleanInputInfo;
 

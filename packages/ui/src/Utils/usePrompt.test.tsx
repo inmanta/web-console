@@ -1,15 +1,15 @@
 import React, { useState } from "react";
-import { Link, Route, Routes } from "react-router";
+import { BlockerFunction, Link, Route, Routes, useLocation } from "react-router";
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { usePrompt } from "./usePrompt";
 
-const setup = () => {
+const setup = (shouldPrompt?: BlockerFunction) => {
   const Component: React.FC = () => {
     const [promptValue, setPromptValue] = useState(false);
 
-    usePrompt("Prompt message", promptValue);
+    usePrompt("Prompt message", promptValue, shouldPrompt);
 
     return (
       <>
@@ -17,6 +17,10 @@ const setup = () => {
         <Link to="/page">
           <span>Link</span>
         </Link>
+        <Link to="/?search=text">
+          <span>Same page link</span>
+        </Link>
+        <SearchText />
       </>
     );
   };
@@ -41,6 +45,11 @@ const setup = () => {
 
   return component;
 };
+
+const SearchText: React.FC = () => <span>{useLocation().search}</span>;
+
+const isPathnameChange: BlockerFunction = ({ currentLocation, nextLocation }) =>
+  currentLocation.pathname !== nextLocation.pathname;
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -94,4 +103,22 @@ test("GIVEN usePrompt WHEN hook's parameter is equal true and user confirm alert
 
   expect(prompt).toHaveBeenCalledTimes(1);
   expect(screen.getByText("new page")).toBeInTheDocument();
+});
+
+test("GIVEN usePrompt with shouldPrompt WHEN only the search changes THEN it navigates without a prompt", async () => {
+  const prompt = vi.fn(() => false);
+  vi.stubGlobal("confirm", prompt);
+
+  render(setup(isPathnameChange));
+
+  await userEvent.click(screen.getByText("Click"));
+  await userEvent.click(screen.getByText("Same page link"));
+
+  expect(prompt).not.toHaveBeenCalled();
+  expect(screen.getByText("?search=text")).toBeInTheDocument();
+
+  await userEvent.click(screen.getByText("Link"));
+
+  expect(prompt).toHaveBeenCalledTimes(1);
+  expect(screen.getByText("Click")).toBeInTheDocument();
 });

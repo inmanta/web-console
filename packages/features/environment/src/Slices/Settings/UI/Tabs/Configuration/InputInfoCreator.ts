@@ -1,187 +1,50 @@
 import { EnvironmentSettings } from "@inmanta/web-console-core";
-import {
-  BooleanDefinition,
-  DictDefinition,
-  EnumDefinition,
-  IntDefinition,
-  PositiveFloatDefinition,
-  StrDefinition,
-  UnknownDefinition,
-} from "@inmanta/web-console-core/Domain/EnvironmentSettings";
 import { groupBy, isEqual } from "@inmanta/web-console-core/Language/collection";
 
-type Update = (id: string, value: EnvironmentSettings.Value) => void;
+type InputType = EnvironmentSettings.InputInfo["type"];
 
-type Reset = (id: string) => void;
+const INPUT_TYPES: InputType[] = ["bool", "int", "positive_float", "enum", "dict", "str"];
 
 /**
- * InputInfoCreator class
- *
- * @param setValues - The function to set the values
- * @param update - The function to update the values
- * @param reset - The function to reset the values
+ * Checks whether the type of a setting definition has its own input. Other types get a text input.
+ */
+const isInputType = (type: string): type is InputType =>
+  INPUT_TYPES.some((inputType) => inputType === type);
+
+/**
+ * Turns the environment settings and their definitions into input infos, grouped by category. The
+ * handlers of an input info only change the draft values, through `setDraftValues`. A setting
+ * without a saved or draft value falls back to its default.
  */
 export class InputInfoCreator {
   constructor(
-    private readonly setValues: (values: EnvironmentSettings.ValuesMap) => void,
-    private readonly update: Update,
-    private readonly reset: Reset
+    private readonly setDraftValues: (draftValues: EnvironmentSettings.ValuesMap) => void
   ) {}
 
   create(
     settingsMap: EnvironmentSettings.ValuesMap,
     definitionMap: EnvironmentSettings.DefinitionMap,
-    values: EnvironmentSettings.ValuesMap
+    draftValues: EnvironmentSettings.ValuesMap
   ): EnvironmentSettings.SectionnedInputInfo {
-    const inputInfos = Object.values(definitionMap)
-      .map((definition) =>
-        this.definitionToInputInfo(
-          settingsMap[definition.name],
-          values[definition.name],
-          definition,
-          (value) => this.setValues({ ...values, [definition.name]: value })
-        )
-      )
-      .sort(this.compare);
+    const inputInfos = Object.values(definitionMap).map((definition) => {
+      const savedValue = settingsMap[definition.name] ?? definition.default;
+      const draftValue = draftValues[definition.name] ?? definition.default;
+      const setValue = (value: EnvironmentSettings.Value) =>
+        this.setDraftValues({ ...draftValues, [definition.name]: value });
 
-    const groupedBySection = groupBy(inputInfos, "section");
+      // The definition's type decides the type of its values, which TypeScript can't follow here.
+      return {
+        ...definition,
+        type: isInputType(definition.type) ? definition.type : "str",
+        savedValue,
+        value: draftValue,
+        hasUnsavedChange: !isEqual(draftValue, savedValue),
+        set: setValue,
+        reset: () => setValue(definition.default),
+        undo: () => setValue(savedValue),
+      } as EnvironmentSettings.InputInfo;
+    });
 
-    // Return an object with sections sorted alphabetically
-    return Object.keys(groupedBySection)
-      .sort()
-      .reduce((sortedSections, sectionName) => {
-        sortedSections[sectionName] = groupedBySection[sectionName];
-
-        return sortedSections;
-      }, {} as EnvironmentSettings.SectionnedInputInfo);
-  }
-
-  private compare(a: EnvironmentSettings.InputInfo, b: EnvironmentSettings.InputInfo): number {
-    return a.name < b.name ? -1 : 1;
-  }
-
-  private definitionToInputInfo(
-    initial: EnvironmentSettings.Value,
-    value: EnvironmentSettings.Value | undefined,
-    definition: EnvironmentSettings.Definition,
-    setValue: (value: EnvironmentSettings.Value) => void
-  ): EnvironmentSettings.InputInfo {
-    const update = async (value: EnvironmentSettings.Value) => {
-      this.update(definition.name, value);
-    };
-
-    const reset = () => {
-      if (initial === definition.default && value !== definition.default) {
-        setValue(definition.default);
-      } else {
-        this.reset(definition.name);
-      }
-    };
-
-    const isUpdateable: EnvironmentSettings.IsUpdateable = (info) => {
-      if (info.initial === undefined && info.value === info.default) {
-        return false;
-      }
-
-      return !isEqual(info.value, info.initial);
-    };
-
-    switch (definition.type) {
-      case "bool":
-        const BooleanDefinition = definition as BooleanDefinition;
-
-        return {
-          ...BooleanDefinition,
-          type: "bool",
-          initial: initial as boolean,
-          value: this.undefinedFallback(value, BooleanDefinition.default),
-          set: (value) => setValue(value),
-          update,
-          reset,
-          isUpdateable,
-        };
-      case "int":
-        const intDefinition = definition as IntDefinition;
-
-        return {
-          ...intDefinition,
-          type: "int",
-          initial: initial as number,
-          value: this.undefinedFallback(value, intDefinition.default),
-          set: (value) => setValue(value),
-          update,
-          reset,
-          isUpdateable,
-        };
-      case "positive_float":
-        const positiveFloatDefinition = definition as PositiveFloatDefinition;
-
-        return {
-          ...positiveFloatDefinition,
-          type: "positive_float",
-          initial: initial as number,
-          value: this.undefinedFallback(value, positiveFloatDefinition.default),
-          set: (value) => setValue(value),
-          update,
-          reset,
-          isUpdateable,
-        };
-      case "enum":
-        const enumerationDefinition = definition as EnumDefinition;
-
-        return {
-          ...enumerationDefinition,
-          type: "enum",
-          initial: initial as string,
-          value: this.undefinedFallback(value, enumerationDefinition.default),
-          set: (value) => setValue(value),
-          update,
-          reset,
-          isUpdateable,
-        };
-      case "dict":
-        const dictDefinition = definition as DictDefinition;
-
-        return {
-          ...dictDefinition,
-          type: "dict",
-          initial: initial as EnvironmentSettings.Dict,
-          value: this.undefinedFallback(value, dictDefinition.default as EnvironmentSettings.Dict),
-          set: (value) => setValue(value),
-          update,
-          reset,
-          isUpdateable,
-        };
-      case "str":
-        const strDefinition = definition as StrDefinition;
-
-        return {
-          ...strDefinition,
-          type: "str",
-          initial: initial as string,
-          value: this.undefinedFallback(value, strDefinition.default),
-          set: (value) => setValue(value),
-          update,
-          reset,
-          isUpdateable,
-        };
-      default:
-        const unknown = definition as UnknownDefinition;
-
-        return {
-          ...unknown,
-          type: "str",
-          initial: initial as string,
-          value: this.undefinedFallback(value, unknown.default),
-          set: (value) => setValue(value),
-          update,
-          reset,
-          isUpdateable,
-        };
-    }
-  }
-
-  private undefinedFallback<V>(value: unknown | undefined, fallback: V): V {
-    return typeof value === "undefined" ? fallback : (value as V);
+    return groupBy(inputInfos, "section");
   }
 }

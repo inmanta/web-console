@@ -3,9 +3,7 @@ import { InputInfoCreator } from "./InputInfoCreator";
 import type { Mock } from "vitest";
 
 describe("InputInfoCreator", () => {
-  let mockSetValues: Mock;
-  let mockUpdate: Mock;
-  let mockReset: Mock;
+  let mockSetDraftValues: Mock;
   let inputInfoCreator: InputInfoCreator;
 
   // Helper function to create common definition structure
@@ -27,10 +25,8 @@ describe("InputInfoCreator", () => {
     }) as EnvironmentSettings.Definition;
 
   beforeEach(() => {
-    mockSetValues = vi.fn() as Mock;
-    mockUpdate = vi.fn() as Mock;
-    mockReset = vi.fn() as Mock;
-    inputInfoCreator = new InputInfoCreator(mockSetValues, mockUpdate, mockReset);
+    mockSetDraftValues = vi.fn() as Mock;
+    inputInfoCreator = new InputInfoCreator(mockSetDraftValues);
   });
 
   afterEach(() => {
@@ -44,9 +40,9 @@ describe("InputInfoCreator", () => {
         server_compile: createDefinition("server_compile", "bool", true, "compilation"),
       };
       const settingsMap = { auto_deploy: true, server_compile: false };
-      const values = { auto_deploy: false, server_compile: true };
+      const draftValues = { auto_deploy: false, server_compile: true };
 
-      const result = inputInfoCreator.create(settingsMap, definitionMap, values);
+      const result = inputInfoCreator.create(settingsMap, definitionMap, draftValues);
 
       expect(result).toHaveProperty("deployment");
       expect(result).toHaveProperty("compilation");
@@ -56,57 +52,42 @@ describe("InputInfoCreator", () => {
       expect(result.compilation[0].name).toBe("server_compile");
     });
 
-    it("should sort sections alphabetically", () => {
-      const definitionMap = {
-        setting1: createDefinition("setting1", "bool", false, "zebra"),
-        setting2: createDefinition("setting2", "str", "", "alpha"),
-        setting3: createDefinition("setting3", "int", 0, "beta"),
-      };
-      const settingsMap = { setting1: true, setting2: "test", setting3: 42 };
-      const values = { setting1: false, setting2: "new", setting3: 24 };
-
-      const result = inputInfoCreator.create(settingsMap, definitionMap, values);
-      const sectionKeys = Object.keys(result);
-
-      expect(sectionKeys).toEqual(["alpha", "beta", "zebra"]);
-      expect(result.alpha).toHaveLength(1);
-      expect(result.beta).toHaveLength(1);
-      expect(result.zebra).toHaveLength(1);
-    });
-
     it("should handle empty definition map", () => {
       const result = inputInfoCreator.create({}, {}, {});
       expect(result).toEqual({});
     });
   });
 
-  describe("definitionToInputInfo", () => {
+  describe("input info per type", () => {
     // Helper to test input info creation with different types
     const testInputInfoCreation = (
       type: string,
       defaultValue: EnvironmentSettings.Value | EnvironmentSettings.Dict,
-      initialValue: EnvironmentSettings.Value | EnvironmentSettings.Dict,
-      currentValue: EnvironmentSettings.Value | EnvironmentSettings.Dict,
+      savedValue: EnvironmentSettings.Value | EnvironmentSettings.Dict,
+      draftValue: EnvironmentSettings.Value | EnvironmentSettings.Dict,
       additionalProps: Partial<EnvironmentSettings.Definition> = {}
     ) => {
       const definition = {
         ...createDefinition("test_setting", type, defaultValue),
         ...additionalProps,
       };
-      const settingsMap = { test_setting: initialValue };
-      const values = { test_setting: currentValue };
+      const settingsMap = { test_setting: savedValue };
+      const draftValues = { test_setting: draftValue };
 
-      const result = inputInfoCreator.create(settingsMap, { test_setting: definition }, values);
+      const result = inputInfoCreator.create(
+        settingsMap,
+        { test_setting: definition },
+        draftValues
+      );
       const inputInfo = result.test[0];
 
       expect(inputInfo.type).toBe(type === "unknown_type" ? "str" : type);
-      expect(inputInfo.initial).toBe(initialValue);
-      expect(inputInfo.value).toBe(currentValue);
+      expect(inputInfo.savedValue).toBe(savedValue);
+      expect(inputInfo.value).toBe(draftValue);
       expect(inputInfo.default).toEqual(defaultValue);
       expect(typeof inputInfo.set).toBe("function");
-      expect(typeof inputInfo.update).toBe("function");
       expect(typeof inputInfo.reset).toBe("function");
-      expect(typeof inputInfo.isUpdateable).toBe("function");
+      expect(typeof inputInfo.undo).toBe("function");
 
       return inputInfo;
     };
@@ -174,41 +155,42 @@ describe("InputInfoCreator", () => {
       inputInfo = result.deployment[0] as EnvironmentSettings.BooleanInputInfo;
     });
 
-    it("should handle set, update, and reset operations", async () => {
-      // Test set handler
+    it("set, reset and undo only change the draft values", () => {
       inputInfo.set(true);
-      expect(mockSetValues).toHaveBeenCalledWith({ auto_deploy: true });
+      expect(mockSetDraftValues).toHaveBeenLastCalledWith({ auto_deploy: true });
 
-      // Test update handler
-      await inputInfo.update(true);
-      expect(mockUpdate).toHaveBeenCalledWith("auto_deploy", true);
-
-      // Test reset when initial !== default
       inputInfo.reset();
-      expect(mockReset).toHaveBeenCalledWith("auto_deploy");
+      expect(mockSetDraftValues).toHaveBeenLastCalledWith({ auto_deploy: false });
+
+      inputInfo.undo();
+      expect(mockSetDraftValues).toHaveBeenLastCalledWith({ auto_deploy: true });
     });
 
-    it("should call setValue with default when initial equals default", () => {
-      const definition = createDefinition("test_setting", "bool", false);
+    it("undo sets the default when the setting was never saved", () => {
+      const definition = createDefinition("test_setting", "bool", true);
       const result = inputInfoCreator.create(
-        { test_setting: false }, // initial === default
+        {},
         { test_setting: definition },
-        { test_setting: true } // value !== default
+        { test_setting: false }
       );
-      const resetInputInfo = result.test[0] as EnvironmentSettings.BooleanInputInfo;
 
-      resetInputInfo.reset();
-      expect(mockSetValues).toHaveBeenCalledWith({ test_setting: false });
+      result.test[0].undo();
+      expect(mockSetDraftValues).toHaveBeenLastCalledWith({ test_setting: true });
     });
 
-    it("should determine updateability based on value-initial comparison", () => {
-      expect(inputInfo.isUpdateable({ initial: true, value: false, default: false })).toBe(true);
-      expect(inputInfo.isUpdateable({ initial: true, value: true, default: false })).toBe(false);
+    it("has an unsaved change when the draft value differs from the saved value", () => {
+      expect(inputInfo.hasUnsavedChange).toBe(true);
 
-      // Complex object comparison
-      const initial = { a: 1, b: 2 };
-      expect(inputInfo.isUpdateable({ initial, value: { a: 1, b: 2 }, default: {} })).toBe(false);
-      expect(inputInfo.isUpdateable({ initial, value: { a: 1, b: 3 }, default: {} })).toBe(true);
+      const definition = createDefinition("test_setting", "dict", {});
+      const createDictInfo = (value: EnvironmentSettings.Dict) =>
+        inputInfoCreator.create(
+          { test_setting: { a: 1, b: 2 } },
+          { test_setting: definition },
+          { test_setting: value }
+        ).test[0];
+
+      expect(createDictInfo({ a: 1, b: 2 }).hasUnsavedChange).toBe(false);
+      expect(createDictInfo({ a: 1, b: 3 }).hasUnsavedChange).toBe(true);
     });
   });
 
@@ -219,9 +201,9 @@ describe("InputInfoCreator", () => {
         setting2: createDefinition("setting2", "str", ""),
       };
       const settingsMap = { setting1: true, setting2: "test" };
-      const values = { setting1: false, setting2: "new" };
+      const draftValues = { setting1: false, setting2: "new" };
 
-      const result = inputInfoCreator.create(settingsMap, definitionMap, values);
+      const result = inputInfoCreator.create(settingsMap, definitionMap, draftValues);
       expect(result.test).toHaveLength(2);
     });
 
@@ -230,8 +212,9 @@ describe("InputInfoCreator", () => {
       const result = inputInfoCreator.create({}, { auto_deploy: definition }, {});
       const inputInfo = result.deployment[0] as EnvironmentSettings.BooleanInputInfo;
 
-      expect(inputInfo.initial).toBeUndefined();
-      expect(inputInfo.value).toBe(false); // Should use default
+      expect(inputInfo.savedValue).toBe(false);
+      expect(inputInfo.value).toBe(false);
+      expect(inputInfo.hasUnsavedChange).toBe(false);
     });
   });
 });

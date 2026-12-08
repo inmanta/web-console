@@ -1,0 +1,5 @@
+description: The Configuration tab of the settings page groups settings by category with search, and saves changes together after a review.
+issue-nr: 7945
+change-type: patch
+destination-branches: [master, iso9]
+sections: {}
