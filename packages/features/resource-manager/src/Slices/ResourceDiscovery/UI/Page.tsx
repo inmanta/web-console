@@ -72,7 +72,7 @@ export const Page: React.FC = () => {
             paddingBottom: "var(--pf-t--global--spacer--md)",
           }}
         >
-          <Content component="h1">{words("discovered_resources.title")}</Content>
+          <Content component="h1">{words("discoveredResources.title")}</Content>
           <TableControls
             paginationWidget={
               <PaginationWidget

@@ -47,7 +47,7 @@ const Location: React.FC = () => {
  */
 const accountItems = (): string[] => {
   const labels = screen.getAllByRole("menuitem").map((item) => item.textContent ?? "");
-  const start = labels.indexOf(words("home.environmentSwitcher.manageProjects.button"));
+  const start = labels.indexOf(words("environmentSwitcher.manageProjects.button"));
 
   return labels.slice(start, labels.indexOf(words("dashboard.logout")) + 1);
 };
@@ -67,7 +67,7 @@ describe("EnvSelector", () => {
     setup([linkingFeature], databaseSession);
 
     expect(accountItems()).toEqual([
-      words("home.environmentSwitcher.manageProjects.button"),
+      words("environmentSwitcher.manageProjects.button"),
       "Users",
       words("dashboard.logout"),
     ]);
@@ -87,7 +87,7 @@ describe("EnvSelector", () => {
     setup([], databaseSession);
 
     expect(accountItems()).toEqual([
-      words("home.environmentSwitcher.manageProjects.button"),
+      words("environmentSwitcher.manageProjects.button"),
       words("dashboard.logout"),
     ]);
   });

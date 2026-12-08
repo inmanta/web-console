@@ -19,7 +19,7 @@ interface Props {
 export const Wrapper: React.FC<Props> = ({ children, name, service, ...props }) => (
   <PageContainer
     {...props}
-    pageTitle={words("ServiceDetails.title")(getServiceTitle(name, service))}
+    pageTitle={words("serviceDetails.title")(getServiceTitle(name, service))}
   >
     {children}
   </PageContainer>

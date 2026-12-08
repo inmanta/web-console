@@ -40,8 +40,10 @@ export const Actions: React.FC<Props> = ({ environment }) => {
    */
   const openModal = (type: EnvActions): void => {
     triggerModal({
-      title: words("home.environment.delete.warning"),
-      description: <p>{words(`home.environment.${type}.confirmation`)(environment.name)}</p>,
+      title: words("settings.tabs.environment.confirm.title"),
+      description: (
+        <p>{words(`settings.tabs.environment.${type}.confirmation`)(environment.name)}</p>
+      ),
       iconVariant: "danger",
       content: <ConfirmationForm environment={environment} type={type} />,
     });
@@ -52,7 +54,10 @@ export const Actions: React.FC<Props> = ({ environment }) => {
       <HoverRowGroup>
         <DescriptionListTerm>{words("id")}</DescriptionListTerm>
         <DescriptionListDescription>
-          <TextWithCopy value={environment.id} tooltipContent={words("home.environment.copy")} />
+          <TextWithCopy
+            value={environment.id}
+            tooltipContent={words("settings.tabs.environment.copy")}
+          />
         </DescriptionListDescription>
       </HoverRowGroup>
       <DescriptionListGroup>
@@ -68,7 +73,7 @@ export const Actions: React.FC<Props> = ({ environment }) => {
               onClick={() => openModal("clear")}
               isDisabled={isProtected}
             >
-              {words("home.environment.clear")}
+              {words("settings.tabs.environment.clear")}
             </Button>
           </ActionDisabledTooltip>
         </DescriptionListDescription>
@@ -86,7 +91,7 @@ export const Actions: React.FC<Props> = ({ environment }) => {
               icon={<TrashAltIcon />}
               isDisabled={isProtected}
             >
-              {words("home.environment.delete")}
+              {words("settings.tabs.environment.delete")}
             </Button>
           </ActionDisabledTooltip>
         </DescriptionListDescription>
