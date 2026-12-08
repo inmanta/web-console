@@ -97,7 +97,7 @@ export const InstanceRow: React.FC<Props> = ({
             <FlexItem>
               <RowActions
                 instanceId={row.id.full}
-                service_identity_attribute_value={row.serviceIdentityValue}
+                serviceIdentityValue={row.serviceIdentityValue}
                 entity={service.name}
                 serviceTitle={serviceTitle}
                 editDisabled={row.editDisabled}

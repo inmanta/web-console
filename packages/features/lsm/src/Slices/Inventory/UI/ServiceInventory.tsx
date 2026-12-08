@@ -125,7 +125,7 @@ export const ServiceInventory: React.FunctionComponent<{
                 <TableProvider
                   aria-label="ServiceInventory-Success"
                   instances={data.data}
-                  serviceEntity={service}
+                  service={service}
                   sort={sort}
                   setSort={setSort}
                 />

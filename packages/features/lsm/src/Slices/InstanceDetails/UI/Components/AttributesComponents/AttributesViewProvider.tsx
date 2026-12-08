@@ -67,14 +67,14 @@ export const AttributesViewProvider: React.FC<Props> = ({ selectedView }) => {
         <AttributesTable
           attributeSets={attributeSets}
           dropdownOptions={dropdownOptions}
-          serviceModel={serviceModelQuery.data}
+          service={serviceModelQuery.data}
         />
       )}
       {selectedView === AttributeViewToggles.EDITOR && (
         <AttributesEditor
           attributeSets={attributeSets}
           dropdownOptions={dropdownOptions}
-          service_entity={instance.service_entity}
+          serviceName={instance.service_entity}
           selectedVersion={selectedVersion}
         />
       )}

@@ -1,14 +1,23 @@
 import React, { useContext } from "react";
 import { DropdownGroup, DropdownItem, Menu, MenuContent, MenuList } from "@patternfly/react-core";
 import styled, { css } from "styled-components";
-import { VersionedServiceInstanceIdentifier, words } from "@inmanta/web-console-core";
+import { ParsedNumber, words } from "@inmanta/web-console-core";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
 import { StateTarget } from "@inmanta/web-console-feature-lsm/Common/StateUtils";
 import { DynamicFAIcon } from "@inmanta/web-console-ui/Components/FaIcon";
 import { StateTransferModalContent } from "./StateTransferModalContent";
 import { iconColorFor } from "./iconColorFor";
 
-interface Props extends VersionedServiceInstanceIdentifier {
+interface Props {
+  /** The id of the instance. */
+  instanceId: string;
+
+  /** The name of the service entity of the instance. */
+  serviceName: string;
+
+  /** The current version of the instance. */
+  version: ParsedNumber;
+
   targets: StateTarget[];
 
   /** Targets whose transfer carries `web_advanced_state`. Listed in a flyout menu next to an
@@ -28,16 +37,16 @@ interface Props extends VersionedServiceInstanceIdentifier {
  * @props {Props} props - The props of the components
  *  @prop {StateTarget[]} targets - a list of available target states, paired with the transfer that produces each one
  *  @prop {StateTarget[]} [advancedTargets] - targets listed in the "Advanced" flyout menu
- *  @prop {string} id - the id of the instance
- *  @prop {string} service_entity - the service entity type of the instance
+ *  @prop {string} instanceId - the id of the instance
+ *  @prop {string} serviceName - the service entity type of the instance
  *  @prop {ParsedNumber} version - the current version of the instance
  *  @prop {string} displayIdentity - the identity shown to the user
  *  @prop {function} [onModalOpen] - called when the confirmation modal opens
  * @returns {React.FC<Props>} A React Component displaying the State transfer Dropdown Item
  */
 export const StateAction: React.FC<Props> = ({
-  id,
-  service_entity,
+  instanceId,
+  serviceName,
   version,
   displayIdentity,
   targets = [],
@@ -56,8 +65,8 @@ export const StateAction: React.FC<Props> = ({
       title: words("instanceDetails.stateTransfer.confirmTitle"),
       content: (
         <StateTransferModalContent
-          id={id}
-          service_entity={service_entity}
+          instanceId={instanceId}
+          serviceName={serviceName}
           version={version}
           displayIdentity={displayIdentity}
           targetState={stateTarget.target}

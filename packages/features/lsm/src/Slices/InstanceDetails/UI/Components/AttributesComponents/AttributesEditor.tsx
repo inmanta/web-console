@@ -24,7 +24,7 @@ import { Spinner } from "@inmanta/web-console-ui/Components/Spinner";
 interface Props {
   dropdownOptions: string[];
   attributeSets: Partial<Record<AttributeSets, InstanceAttributeModel>>;
-  service_entity: string;
+  serviceName: string;
   selectedVersion: string;
 }
 
@@ -35,13 +35,13 @@ interface Props {
  * @Props {Props} - The props of the component
  *  @prop {string[]} dropdownOptions - Dropdown options for the available attribute sets for the active version on the InstanceDetails page
  *  @prop {Partial<Record<AttributeSets, InstanceAttributeModel>>} attributeSets - The available attribute sets for the active version on the InstanceDetails page
- *  @prop {string} service_entity - the service entity name of the instance
+ *  @prop {string} serviceName - the service entity name of the instance
  * @returns {React.FC<Props>} A React Component displaying the selected AttributeSet in a JSON-Editor
  */
 export const AttributesEditor: React.FC<Props> = ({
   dropdownOptions,
   attributeSets,
-  service_entity,
+  serviceName,
   selectedVersion,
 }) => {
   const { triggerModal } = useContext(ModalContext);
@@ -136,7 +136,7 @@ export const AttributesEditor: React.FC<Props> = ({
       </Flex>
       <JSONEditor
         data={editorDataOriginal}
-        service_entity={service_entity}
+        serviceName={serviceName}
         onChange={onEditorUpdate}
         readOnly={!environmentHandler.useIsExpertModeEnabled()}
       />

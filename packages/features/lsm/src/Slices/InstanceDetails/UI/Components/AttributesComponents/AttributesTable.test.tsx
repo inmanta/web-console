@@ -18,7 +18,7 @@ const setup = (
       <AttributesTable
         dropdownOptions={dropdownOptions}
         attributeSets={attributeSets}
-        serviceModel={customServiceModel}
+        service={customServiceModel}
       />
     </SetupWrapper>
   );
@@ -79,7 +79,7 @@ describe("AttributesTable", () => {
         <AttributesTable
           dropdownOptions={["active_attributes"]}
           attributeSets={{ active_attributes: { name: "active-name" } }}
-          serviceModel={serviceModel}
+          service={serviceModel}
         />
       </SetupWrapper>
     );
@@ -101,7 +101,7 @@ describe("AttributesTable", () => {
         <AttributesTable
           dropdownOptions={dropdownOptions}
           attributeSets={attributeSets}
-          serviceModel={serviceModel}
+          service={serviceModel}
         />
       </SetupWrapper>
     );

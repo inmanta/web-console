@@ -40,8 +40,8 @@ function renderStateAction(
       <StateAction
         targets={targets}
         advancedTargets={advancedTargets}
-        id="instance-id"
-        service_entity="testService"
+        instanceId="instance-id"
+        serviceName="testService"
         version={1}
         displayIdentity="ntels.com"
         onModalOpen={onModalOpen}

@@ -47,7 +47,7 @@ import { usePrompt } from "@inmanta/web-console-ui/Utils/usePrompt";
 import { JSONEditor } from "../JSONEditor";
 
 interface Props {
-  service_entity: string;
+  serviceName: string;
   fields: Field[];
   onSubmit(
     formState: InstanceAttributeModel,
@@ -112,7 +112,7 @@ const getFormState = (
  * @returns {React.FC<Props>} The rendered ServiceInstanceForm component.
  */
 export const ServiceInstanceForm: React.FC<Props> = ({
-  service_entity,
+  serviceName,
   fields,
   onSubmit,
   onCancel,
@@ -207,7 +207,7 @@ export const ServiceInstanceForm: React.FC<Props> = ({
       : undefined;
 
     return {
-      entity_type: service_entity,
+      entity_type: serviceName,
       identifying_attribute:
         identifyingAttributeValue === undefined ||
         identifyingAttributeValue === null ||
@@ -216,7 +216,7 @@ export const ServiceInstanceForm: React.FC<Props> = ({
           : String(identifyingAttributeValue),
       instance_id: instanceId,
     };
-  }, [service_entity, identifyingAttributeName, instanceId, formState]);
+  }, [serviceName, identifyingAttributeName, instanceId, formState]);
 
   usePrompt(words("notification.instanceForm.prompt"), isDirty);
 
@@ -362,7 +362,7 @@ export const ServiceInstanceForm: React.FC<Props> = ({
 
       {!isForm ? (
         <JSONEditor
-          service_entity={service_entity}
+          serviceName={serviceName}
           data={JSON.stringify(formState, null, 2)}
           onChange={onEditorChange}
         />

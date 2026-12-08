@@ -105,8 +105,8 @@ export const InstanceActions: React.FC = () => {
         >
           <DropdownList>
             <DestroyAction
-              id={instance.id}
-              service_entity={instance.service_entity}
+              instanceId={instance.id}
+              serviceName={instance.service_entity}
               version={instance.version}
               displayIdentity={displayIdentity}
               serviceTitle={serviceTitle}
@@ -120,8 +120,8 @@ export const InstanceActions: React.FC = () => {
                 <Divider component="li" />
                 <ExpertStateTransfer
                   targets={expertStateTargets}
-                  id={instance.id}
-                  service_entity={instance.service_entity}
+                  instanceId={instance.id}
+                  serviceName={instance.service_entity}
                   version={instance.version}
                   displayIdentity={displayIdentity}
                   onModalOpen={() => setIsExpertDropdownOpen(false)}
@@ -176,8 +176,8 @@ export const InstanceActions: React.FC = () => {
             </Link>
           </DropdownItem>
           <DeleteAction
-            id={instance.id}
-            service_entity={instance.service_entity}
+            instanceId={instance.id}
+            serviceName={instance.service_entity}
             version={instance.version}
             displayIdentity={displayIdentity}
             serviceTitle={serviceTitle}
@@ -192,8 +192,8 @@ export const InstanceActions: React.FC = () => {
                 <StateAction
                   targets={primaryStateTargets}
                   advancedTargets={advancedStateTargets}
-                  id={instance.id}
-                  service_entity={instance.service_entity}
+                  instanceId={instance.id}
+                  serviceName={instance.service_entity}
                   version={instance.version}
                   displayIdentity={displayIdentity}
                   onModalOpen={() => setIsDropdownOpen(false)}

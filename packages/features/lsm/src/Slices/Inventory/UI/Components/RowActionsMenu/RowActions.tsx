@@ -18,7 +18,7 @@ import { Link } from "@inmanta/web-console-ui/Components/Link";
 
 interface InstanceActionsProps {
   instanceId: string;
-  service_identity_attribute_value: string | undefined;
+  serviceIdentityValue: string | undefined;
   entity: string;
   serviceTitle: string;
   editDisabled: boolean;
@@ -30,7 +30,7 @@ interface InstanceActionsProps {
 
 export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
   instanceId,
-  service_identity_attribute_value,
+  serviceIdentityValue,
   entity,
   serviceTitle,
   editDisabled,
@@ -41,7 +41,7 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
 }) => {
   const { routeManager, environmentHandler } = useContext(DependencyContext);
   const isExpertModeEnabled = environmentHandler.useIsExpertModeEnabled();
-  const displayIdentity = service_identity_attribute_value ?? instanceId;
+  const displayIdentity = serviceIdentityValue ?? instanceId;
 
   const [isOpen, setIsOpen] = React.useState(false);
 
@@ -134,8 +134,8 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
 
         <Divider component="li" />
         <DeleteAction
-          id={instanceId}
-          service_entity={entity}
+          instanceId={instanceId}
+          serviceName={entity}
           version={version}
           displayIdentity={displayIdentity}
           serviceTitle={serviceTitle}
@@ -144,8 +144,8 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
         />
         {isExpertModeEnabled && (
           <DestroyAction
-            id={instanceId}
-            service_entity={entity}
+            instanceId={instanceId}
+            serviceName={entity}
             version={version}
             displayIdentity={displayIdentity}
             serviceTitle={serviceTitle}

@@ -9,29 +9,23 @@ import { createInventoryTablePresenter } from "./Presenters";
 
 interface Props {
   instances: ServiceInstanceModelWithTargetStates[];
-  serviceEntity: ServiceModel;
+  service: ServiceModel;
   sort: Sort.Type;
   setSort: (sort: Sort.Type) => void;
 }
 
-export const TableProvider: React.FC<Props> = ({
-  instances,
-  serviceEntity,
-  sort,
-  setSort,
-  ...props
-}) => {
+export const TableProvider: React.FC<Props> = ({ instances, service, sort, setSort, ...props }) => {
   const tablePresenter = createInventoryTablePresenter(
-    serviceEntity.service_identity,
-    serviceEntity.service_identity_display_name
+    service.service_identity,
+    service.service_identity_display_name
   );
-  const rows = tablePresenter.createRows(instances, serviceEntity);
+  const rows = tablePresenter.createRows(instances, service);
 
   return (
     <InventoryTable
       {...props}
       rows={rows}
-      service={serviceEntity}
+      service={service}
       tablePresenter={tablePresenter}
       sort={sort}
       setSort={setSort}

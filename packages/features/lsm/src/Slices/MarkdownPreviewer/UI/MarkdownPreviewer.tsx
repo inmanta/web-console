@@ -67,7 +67,7 @@ export const MarkdownPreviewer: React.FC<Props> = ({
           <MarkdownCard
             key={markdownContent}
             attributeValue={markdownContent}
-            web_title={`${service}-${instanceDisplayName}-documentation-preview`}
+            webTitle={`${service}-${instanceDisplayName}-documentation-preview`}
           />
         </FlexItem>
       </Flex>

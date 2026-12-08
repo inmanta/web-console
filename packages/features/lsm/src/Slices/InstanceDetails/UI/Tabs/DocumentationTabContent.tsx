@@ -145,8 +145,8 @@ export const DocumentationTabContent: React.FC<Props> = ({
         title: words("instanceDetails.stateTransfer.confirmTitle"),
         content: (
           <StateTransferModalContent
-            id={instance.id}
-            service_entity={instance.service_entity}
+            instanceId={instance.id}
+            serviceName={instance.service_entity}
             version={instance.version}
             displayIdentity={instanceDisplayIdentity}
             targetState={targetState}
@@ -230,7 +230,7 @@ export const DocumentationTabContent: React.FC<Props> = ({
         <MarkdownPreviewerButton />
         <MarkdownCard
           attributeValue={sections[0].value}
-          web_title={sections[0].title}
+          webTitle={sections[0].title}
           onSetStateClick={handleStateTransferClick}
           stateTransferDefaults={stateTransferDefaults}
           disableStateTransfer={!isLatest}
@@ -256,7 +256,7 @@ export const DocumentationTabContent: React.FC<Props> = ({
             <AccordionContent id={`${section.title}-accordion-toggle`}>
               <MarkdownCard
                 attributeValue={section.value}
-                web_title={section.title}
+                webTitle={section.title}
                 onSetStateClick={handleStateTransferClick}
                 isExpanded={expandedSet.has(index)}
                 stateTransferDefaults={stateTransferDefaults}

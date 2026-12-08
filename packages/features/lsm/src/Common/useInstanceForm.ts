@@ -15,7 +15,7 @@ type FormProps = React.ComponentProps<typeof ServiceInstanceForm>;
 
 interface Params {
   /** The service the form is for. */
-  serviceEntity: ServiceModel;
+  service: ServiceModel;
 
   /** Creates the fields of the form from the service. */
   fieldCreator: FieldCreator;
@@ -34,7 +34,7 @@ interface InstanceForm {
   /** The props every instance form passes to `ServiceInstanceForm`. */
   formProps: Pick<
     FormProps,
-    | "service_entity"
+    | "serviceName"
     | "fields"
     | "onCancel"
     | "isSubmitDisabled"
@@ -65,7 +65,7 @@ interface InstanceForm {
  * to `handleSubmit`.
  */
 export const useInstanceForm = ({
-  serviceEntity,
+  service,
   fieldCreator,
   failedTitle,
   instance,
@@ -79,14 +79,14 @@ export const useInstanceForm = ({
 
   const getInstanceUrl = ({ service_identity_attribute_value, id }: ServiceInstanceModel) =>
     `${routeManager.getUrl("InstanceDetails", {
-      service: serviceEntity.name,
+      service: service.name,
       instanceDisplayName: service_identity_attribute_value || id,
       instanceId: id,
     })}${search}`;
 
   const cancelUrl = instance
     ? getInstanceUrl(instance)
-    : `${routeManager.getUrl("Inventory", { service: serviceEntity.name })}${search}`;
+    : `${routeManager.getUrl("Inventory", { service: service.name })}${search}`;
 
   const onCancel = useCallback(() => navigate(cancelUrl), [navigate, cancelUrl]);
 
@@ -111,14 +111,14 @@ export const useInstanceForm = ({
 
   return {
     formProps: {
-      service_entity: serviceEntity.name,
-      fields: fieldCreator.create(serviceEntity),
+      serviceName: service.name,
+      fields: fieldCreator.create(service),
       onCancel,
       isSubmitDisabled: isHalted,
       isDirty,
       setIsDirty,
-      identifyingAttributeName: serviceEntity.service_identity,
-      entityAnnotations: serviceEntity.entity_annotations,
+      identifyingAttributeName: service.service_identity,
+      entityAnnotations: service.entity_annotations,
     },
     onError,
     redirectToInstance: (target) => navigate(getInstanceUrl(target)),

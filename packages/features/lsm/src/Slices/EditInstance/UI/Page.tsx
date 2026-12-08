@@ -21,7 +21,7 @@ export const Page: React.FC = () => {
       instanceId={instanceId}
     >
       {(serviceEntity, serviceInstance) => (
-        <EditForm serviceEntity={serviceEntity} instance={serviceInstance} />
+        <EditForm service={serviceEntity} instance={serviceInstance} />
       )}
     </InstanceFormPage>
   );

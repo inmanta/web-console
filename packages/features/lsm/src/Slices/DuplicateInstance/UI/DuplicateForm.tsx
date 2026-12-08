@@ -7,7 +7,7 @@ import { useInstanceForm } from "@inmanta/web-console-feature-lsm/Common/useInst
 import { ServiceInstanceForm } from "@inmanta/web-console-feature-lsm/Components/ServiceInstanceForm";
 
 interface Props {
-  serviceEntity: ServiceModel;
+  service: ServiceModel;
   instance: ServiceInstanceModel;
 }
 
@@ -16,14 +16,14 @@ interface Props {
  * It handles form submission, validation, and redirection upon success or failure.
  *
  * @props {Props} props - The properties object.
- * @prop {ServiceModel} props.serviceEntity - The service entity model.
+ * @prop {ServiceModel} props.service - The service entity model.
  * @prop {ServiceInstanceModel} props.instance - The service instance model.
  *
  * @returns {React.FC<Props>} - The DuplicateForm component.
  */
-export const DuplicateForm: React.FC<Props> = ({ serviceEntity, instance }) => {
+export const DuplicateForm: React.FC<Props> = ({ service, instance }) => {
   const { formProps, onError, redirectToInstance, handleSubmit } = useInstanceForm({
-    serviceEntity,
+    service,
     instance,
     fieldCreator: new FieldCreator(new CreateModifierHandler()),
     failedTitle: words("inventory.addInstance.failed"),
@@ -31,7 +31,7 @@ export const DuplicateForm: React.FC<Props> = ({ serviceEntity, instance }) => {
 
   const currentAttributes = new AttributeInputConverterImpl().getCurrentAttributes(instance);
 
-  const { mutate, error } = usePostInstance(serviceEntity.name, {
+  const { mutate, error } = usePostInstance(service.name, {
     onError,
     onSuccess: ({ data }) => redirectToInstance(data),
   });
@@ -45,7 +45,7 @@ export const DuplicateForm: React.FC<Props> = ({ serviceEntity, instance }) => {
       {...formProps}
       onSubmit={onSubmit}
       originalAttributes={currentAttributes ?? undefined}
-      initialStates={serviceEntity.lifecycle.alternative_initial_states}
+      initialStates={service.lifecycle.alternative_initial_states}
       submitError={error}
     />
   );

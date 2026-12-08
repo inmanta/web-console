@@ -33,7 +33,7 @@ const setup = (
       <AttributesEditor
         dropdownOptions={dropdownOptions}
         attributeSets={attributeSets}
-        service_entity={instanceData.service_entity}
+        serviceName={instanceData.service_entity}
         selectedVersion={String(instanceData.version)}
       />
     </InstanceDetailsContext.Provider>

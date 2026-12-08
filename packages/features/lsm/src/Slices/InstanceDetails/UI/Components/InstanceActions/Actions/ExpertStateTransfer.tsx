@@ -9,7 +9,7 @@ import {
   TextArea,
   Content,
 } from "@patternfly/react-core";
-import { VersionedServiceInstanceIdentifier, words } from "@inmanta/web-console-core";
+import { ParsedNumber, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
@@ -17,7 +17,16 @@ import { usePostExpertStateTransfer } from "@inmanta/web-console-core/Queries/Sl
 import { AppAlert } from "@inmanta/web-console-ui/Components/AppAlert";
 import { ConfirmUserActionForm } from "@inmanta/web-console-ui/Components/ConfirmUserActionForm";
 
-interface Props extends VersionedServiceInstanceIdentifier {
+interface Props {
+  /** The id of the instance. */
+  instanceId: string;
+
+  /** The name of the service entity of the instance. */
+  serviceName: string;
+
+  /** The current version of the instance. */
+  version: ParsedNumber;
+
   targets: string[];
 
   /** The identity shown to the user: the service identity attribute value, or the id when the service has none. */
@@ -32,16 +41,16 @@ interface Props extends VersionedServiceInstanceIdentifier {
  *
  * @props {Props} props - The props of the components
  *  @prop {string[]} targets - a list of available states targets for the expert mode
- *  @prop {string} id - the UUID of the instance
- *  @prop {string} service_entity - the service entity type of the instance
+ *  @prop {string} instanceId - the UUID of the instance
+ *  @prop {string} serviceName - the service entity type of the instance
  *  @prop {ParsedNumber} version - the current version of the instance
  *  @prop {string} displayIdentity - the identity shown to the user
  *  @prop {function} [onModalOpen] - called when the confirmation modal opens
  * @returns {React.FC<Props>} A React Component displaying the Expert State transfer Dropdown Item
  */
 export const ExpertStateTransfer: React.FC<Props> = ({
-  id,
-  service_entity,
+  instanceId,
+  serviceName,
   version,
   displayIdentity,
   targets = [],
@@ -59,8 +68,8 @@ export const ExpertStateTransfer: React.FC<Props> = ({
       title: words("instanceDetails.stateTransfer.confirmTitle"),
       content: (
         <ModalContent
-          id={id}
-          service_entity={service_entity}
+          instanceId={instanceId}
+          serviceName={serviceName}
           version={version}
           displayIdentity={displayIdentity}
           targetState={value}
@@ -84,7 +93,16 @@ export const ExpertStateTransfer: React.FC<Props> = ({
   );
 };
 
-interface ModalContentProps extends VersionedServiceInstanceIdentifier {
+interface ModalContentProps {
+  /** The id of the instance. */
+  instanceId: string;
+
+  /** The name of the service entity of the instance. */
+  serviceName: string;
+
+  /** The current version of the instance. */
+  version: ParsedNumber;
+
   displayIdentity: string;
   targetState: string;
 }
@@ -93,8 +111,8 @@ interface ModalContentProps extends VersionedServiceInstanceIdentifier {
  * The ModalContent Component
  *
  * @props {ModalContentProps} props - The props of the components
- *  @prop {string} id - the UUID of the instance
- *  @prop {string} service_entity - the service entity type of the instance
+ *  @prop {string} instanceId - the UUID of the instance
+ *  @prop {string} serviceName - the service entity type of the instance
  *  @prop {ParsedNumber} version - the current version of the instance
  *  @prop {string} displayIdentity - the identity shown to the user
  *  @prop {string} targetState - the target state to be set
@@ -102,8 +120,8 @@ interface ModalContentProps extends VersionedServiceInstanceIdentifier {
  * @returns {React.FC<ModalContentProps>} A React Component displaying the Modal Content
  */
 const ModalContent: React.FC<ModalContentProps> = ({
-  id,
-  service_entity,
+  instanceId,
+  serviceName,
   version,
   displayIdentity,
   targetState,
@@ -116,7 +134,7 @@ const ModalContent: React.FC<ModalContentProps> = ({
     words("instanceDetails.API.message.update")(username)
   );
 
-  const { mutate, isPending } = usePostExpertStateTransfer(id, service_entity, {
+  const { mutate, isPending } = usePostExpertStateTransfer(instanceId, serviceName, {
     onSuccess: () => closeModal(),
     onError: (error) => {
       notifyError({

@@ -40,7 +40,7 @@ import {
 interface Props {
   dropdownOptions: string[];
   attributeSets: Partial<Record<AttributeSets, InstanceAttributeModel>>;
-  serviceModel: ServiceModel;
+  service: ServiceModel;
 }
 
 /**
@@ -55,11 +55,7 @@ interface Props {
  *  @prop {Partial<Record<AttributeSets, InstanceAttributeModel>>} attributeSets - The attributeSets available for the selected version.
  * @returns {React.FC<Props>} A React Component displaying the Attributes in a TreeRowTable
  */
-export const AttributesTable: React.FC<Props> = ({
-  dropdownOptions,
-  attributeSets,
-  serviceModel,
-}) => {
+export const AttributesTable: React.FC<Props> = ({ dropdownOptions, attributeSets, service }) => {
   const { routeManager } = useContext(DependencyContext);
   const navigate = useNavigate();
 
@@ -239,7 +235,7 @@ export const AttributesTable: React.FC<Props> = ({
         collapseAll();
         break;
       case "Reset-sort":
-        setTableData(formatTreeRowData(attributeSets[activeSet], serviceModel));
+        setTableData(formatTreeRowData(attributeSets[activeSet], service));
         setActiveSortIndex(0);
         setActiveSortDirection(undefined);
         break;
@@ -388,8 +384,8 @@ export const AttributesTable: React.FC<Props> = ({
   };
 
   useEffect(() => {
-    setTableData(formatTreeRowData(attributeSets[activeSet], serviceModel));
-  }, [attributeSets, activeSet, serviceModel]);
+    setTableData(formatTreeRowData(attributeSets[activeSet], service));
+  }, [attributeSets, activeSet, service]);
 
   useEffect(() => {
     if (activeSortDirection) {
