@@ -12,8 +12,9 @@ export interface Filter {
 }
 
 /**
- * The filter as the page keeps it in the url: disregardDefault turns off the default status filter.
+ * The filter as the page keeps it in the url.
  */
 export interface FilterWithDefaultHandling extends Filter {
+  /** Turns off the default status filter. */
   disregardDefault?: boolean;
 }

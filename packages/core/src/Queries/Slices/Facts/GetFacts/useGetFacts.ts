@@ -4,7 +4,7 @@ import { CurrentPage } from "@inmanta/web-console-core/Common/UrlState/useUrlSta
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { PageSize, Pagination, Sort } from "@inmanta/web-console-core/Domain";
 import { Fact } from "@inmanta/web-console-core/Domain/Fact";
-import { SortKey } from "@inmanta/web-console-core/Domain/FactFilter";
+import { Filter, SortKey } from "@inmanta/web-console-core/Domain/FactFilter";
 import { Handlers, Links } from "@inmanta/web-console-core/Domain/Pagination/Pagination";
 import {
   useGet,
@@ -13,14 +13,6 @@ import {
 } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 import { getUrl } from "./getUrl";
-
-/**
- * Interface for filtering facts
- */
-interface Filter {
-  name?: string[];
-  resource_id?: string[];
-}
 
 /**
  * Interface for the API response containing the facts data

@@ -46,9 +46,9 @@ test("Given a PageContainer with actions and a description, then the description
   );
 });
 
-test("Given a PageContainer with a sticky header, then it renders in the title section, outside the scrolling content", () => {
+test("Given a PageContainer with a toolbar, then it renders in the title section, outside the scrolling content", () => {
   render(
-    <PageContainer pageTitle="My Page" stickyHeader={<div>toolbar</div>}>
+    <PageContainer pageTitle="My Page" toolbar={<div>toolbar</div>}>
       <div>content</div>
     </PageContainer>
   );

@@ -56,7 +56,8 @@ describe("DesiredStateDetails", () => {
     render(component);
 
     expect(screen.getByRole("region", { name: "VersionResourcesTable-Loading" })).toBeVisible();
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Version: 123");
+    expect(screen.getByRole("heading", { level: 1, name: "Details" })).toBeVisible();
+    expect(screen.getByTestId("version-label")).toHaveTextContent("Version: 123");
 
     await act(async () => {
       const results = await axe(document.body);

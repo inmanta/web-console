@@ -64,7 +64,7 @@ export const Page: React.FC = () => {
     return (
       <PageContainer
         pageTitle={words("discovered_resources.title")}
-        stickyHeader={
+        toolbar={
           <DiscoveredResourcesTableControls
             paginationWidget={
               <PaginationWidget

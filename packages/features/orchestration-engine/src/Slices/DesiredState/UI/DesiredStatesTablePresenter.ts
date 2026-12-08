@@ -4,8 +4,6 @@ import { createTablePresenter } from "@inmanta/web-console-ui/Presenters";
 
 /**
  * Table presenter for the desired states view. Rows are the versions unchanged, and no column is sortable.
- *
- * @example createDesiredStatesTablePresenter().getNumberOfColumns() // 7
  */
 export const createDesiredStatesTablePresenter = () =>
   createTablePresenter<DesiredStateVersion, DesiredStateVersion>({

@@ -163,7 +163,7 @@ export const Page: React.FC = () => {
           ]}
         />
       }
-      stickyHeader={
+      toolbar={
         <ResourcesTableControls
           summaryWidget={
             <CompoundResourceStatus

@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState } from "react";
-import { Flex, Label, Stack, StackItem } from "@patternfly/react-core";
+import { Label, Stack, StackItem } from "@patternfly/react-core";
 import { Resource, hasAnySetValue, words } from "@inmanta/web-console-core";
 import { usePaginatedTable } from "@inmanta/web-console-core/Common";
 import { useGetVersionResources } from "@inmanta/web-console-core/Queries/Slices/DesiredState";
@@ -56,18 +56,16 @@ export const Page: React.FC<{ version: string }> = ({ version }) => {
     currentPage,
   }).useContinuous();
 
-  const pageTitle = (
-    <Flex gap={{ default: "gapSm" }} alignItems={{ default: "alignItemsCenter" }}>
-      {words("details")}
-      <Label color="purple" data-testid="version-label">
-        {words("versionLabel")(version)}
-      </Label>
-    </Flex>
+  const pageTitle = words("details");
+  const versionLabel = (
+    <Label color="purple" data-testid="version-label">
+      {words("versionLabel")(version)}
+    </Label>
   );
 
   if (isError) {
     return (
-      <PageContainer pageTitle={pageTitle}>
+      <PageContainer pageTitle={pageTitle} titleAddon={versionLabel}>
         <ErrorView
           ariaLabel="VersionResourcesTable-Error"
           retry={refetch}
@@ -81,7 +79,8 @@ export const Page: React.FC<{ version: string }> = ({ version }) => {
     return (
       <PageContainer
         pageTitle={pageTitle}
-        stickyHeader={
+        titleAddon={versionLabel}
+        toolbar={
           <VersionResourceTableControls
             paginationWidget={
               <PaginationWidget
@@ -128,7 +127,7 @@ export const Page: React.FC<{ version: string }> = ({ version }) => {
   }
 
   return (
-    <PageContainer pageTitle={pageTitle}>
+    <PageContainer pageTitle={pageTitle} titleAddon={versionLabel}>
       <LoadingView ariaLabel="VersionResourcesTable-Loading" />
     </PageContainer>
   );
