@@ -1,0 +1,6 @@
+change-type: patch
+description: Patch security vulnerabilities in transitive dependencies (dompurify 3.5.1, glob 14.0.7 only, zod 4.6.7)
+destination-branches:
+- master
+- iso9
+sections: {}
