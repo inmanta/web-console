@@ -14,7 +14,7 @@ test.each`
     render(<Wrapper name={Service.a.name} service={service} />);
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      words("ServiceDetails.title")(serviceTitle)
+      words("serviceDetails.title")(serviceTitle)
     );
   }
 );

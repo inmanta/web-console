@@ -1,4 +1,6 @@
+import { ORCHESTRATOR_KEYS } from "@inmanta/web-console-ui/Components/ResourceAttributes";
 import {
+  getAttributeGroups,
   getChangedParts,
   getSidesWithValues,
   getUnmarkedParts,
@@ -64,6 +66,22 @@ describe("isLongValue", () => {
     ${""}     | ${"line\nend"} | ${true}
   `("$fromValue and $toValue give $expected", ({ fromValue, toValue, expected }) => {
     expect(isLongValue(fromValue, toValue)).toBe(expected);
+  });
+});
+
+describe("getAttributeGroups", () => {
+  test("puts short model values first, then long ones, then orchestrator attributes, each sorted by name", () => {
+    const [orchestratorKey] = ORCHESTRATOR_KEYS;
+    const orchestratorAttribute = { title: orchestratorKey, fromValue: "false", toValue: "true" };
+    const mode = { title: "mode", fromValue: "644", toValue: "600" };
+    const group = { title: "group", fromValue: "root", toValue: "frr" };
+    const content = { title: "content", fromValue: "a\nb", toValue: "a\nc" };
+
+    expect(getAttributeGroups([orchestratorAttribute, mode, content, group])).toEqual({
+      modelAttributesWithShortValue: [group, mode],
+      modelAttributesWithLongValue: [content],
+      orchestratorAttributes: [orchestratorAttribute],
+    });
   });
 });
 

@@ -44,30 +44,40 @@ export const shellMessages = {
   "environment.resume.details":
     "Are you sure you want to resume all operations in the current environment?",
 
-  /** Compile details related text */
-  "home.environmentSwitcher.search.placeholder": "Search by name or project",
-  "home.environmentSwitcher.create.button": "Create new environment",
-  "home.environmentSwitcher.manageProjects.button": "Manage projects",
-  "home.environmentSwitcher.noEnvironments": "No environments available",
-  "home.environmentSwitcher.signedInAs": "Signed in as: ",
-  "home.manageProjects.title": "Manage projects",
-  "home.manageProjects.description":
+  /**
+   * Environment switcher
+   */
+  "environmentSwitcher.environments": "Environments",
+  "environmentSwitcher.search.placeholder": "Search by name or project",
+  "environmentSwitcher.create.button": "Create new environment",
+  "environmentSwitcher.manageProjects.button": "Manage projects",
+  "environmentSwitcher.noEnvironments": "No environments available",
+  "environmentSwitcher.signedInAs": "Signed in as: ",
+
+  /**
+   * Manage projects
+   */
+  "manageProjects.title": "Manage projects",
+  "manageProjects.description":
     "Projects group related environments. Deleting a project is permanent.",
-  "home.manageProjects.callout.title": "Note",
-  "home.manageProjects.callout": "A project can only be deleted once it has ",
-  "home.manageProjects.callout.bold": "no environments",
-  "home.manageProjects.callout.suffix": ". Delete its environments first to unlock the action.",
-  "home.manageProjects.environments.count": (n: number) => `${n} environment${n === 1 ? "" : "s"}`,
-  "home.manageProjects.environments.remain": (n: number) =>
+  "manageProjects.callout.title": "Note",
+  "manageProjects.callout": "A project can only be deleted once it has ",
+  "manageProjects.callout.bold": "no environments",
+  "manageProjects.callout.suffix": ". Delete its environments first to unlock the action.",
+  "manageProjects.environments.count": (n: number) => `${n} environment${n === 1 ? "" : "s"}`,
+  "manageProjects.environments.remain": (n: number) =>
     `${n} environment${n === 1 ? "" : "s"} remaining`,
-  "home.manageProjects.environments.empty": "empty",
-  "home.manageProjects.delete.confirm.button": "Confirm delete",
-  "home.manageProjects.delete.cancel.button": "Cancel",
-  "home.manageProjects.delete.confirm.warning": "This action cannot be undone.",
-  "home.manageProjects.close.button": "Close",
-  "home.noEnvironments.toast.title": "No environments available",
-  "home.noEnvironments.toast.message": "You were redirected to create an environment.",
-  "home.environment.selector": "Environments",
+  "manageProjects.environments.empty": "empty",
+  "manageProjects.delete.confirm.button": "Confirm delete",
+  "manageProjects.delete.cancel.button": "Cancel",
+  "manageProjects.delete.confirm.warning": "This action cannot be undone.",
+  "manageProjects.close.button": "Close",
+
+  /**
+   * Page frame
+   */
+  "pageFrame.noEnvironments.toast.title": "No environments available",
+  "pageFrame.noEnvironments.toast.message": "You were redirected to create an environment.",
 
   /**
    * Navigation related text
@@ -81,6 +91,7 @@ export const shellMessages = {
    * Status
    */
   "status.title": "Orchestrator Status",
+  "status.route.label": "Status",
   "status.description":
     "The status of the orchestration server, loaded extensions and active components.",
   "status.supportArchive.action.download": "Download support archive",

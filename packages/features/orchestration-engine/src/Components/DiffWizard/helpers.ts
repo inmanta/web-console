@@ -1,7 +1,7 @@
 import { defaultRangeExtractor, Range, VirtualItem } from "@tanstack/react-virtual";
 import { Diff, Resource } from "@inmanta/web-console-core";
+import { RESOURCE_ID_FILTER_KEYS } from "@inmanta/web-console-ui/Utils/ResourceIdFilterFields";
 import {
-  DIFF_FILTER_ID_KEYS,
   DiffFilter,
   Item,
   RESOURCE_LIST_STATUS_ORDER,
@@ -148,7 +148,7 @@ export const getFilteredDiffResources = (
   filter: DiffFilter
 ): Diff.Resource[] => {
   const statuses = filter.status ?? [];
-  const idFilters = DIFF_FILTER_ID_KEYS.map((key) => ({
+  const idFilters = RESOURCE_ID_FILTER_KEYS.map((key) => ({
     key,
     values: (filter[key] ?? []).map((value) => value.toLocaleLowerCase()),
   })).filter(({ values }) => values.length > 0);

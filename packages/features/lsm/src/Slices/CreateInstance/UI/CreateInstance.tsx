@@ -1,19 +1,8 @@
-import React, { useCallback, useContext, useState } from "react";
-import { useLocation, useNavigate } from "react-router";
-import {
-  InstanceAttributeModel,
-  ServiceModel,
-  resolveEntityAnnotations,
-  words,
-} from "@inmanta/web-console-core";
-import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
-import {
-  CreateModifierHandler,
-  FieldCreator,
-  isAttributeValidationFailure,
-} from "@inmanta/web-console-core/FormState";
+import React from "react";
+import { ServiceModel, resolveEntityAnnotations, words } from "@inmanta/web-console-core";
+import { CreateModifierHandler, FieldCreator } from "@inmanta/web-console-core/FormState";
 import { usePostInstance } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
+import { useInstanceForm } from "@inmanta/web-console-feature-lsm/Common/useInstanceForm";
 import { ServiceInstanceForm } from "@inmanta/web-console-feature-lsm/Components/ServiceInstanceForm";
 import { Description } from "@inmanta/web-console-ui/Components/Description";
 
@@ -33,50 +22,20 @@ interface Props {
  * @returns {React.FC<Props>} A React functional component.
  */
 export const CreateInstance: React.FC<Props> = ({ serviceEntity }) => {
-  const { environmentHandler, routeManager } = useContext(DependencyContext);
-  const { notifyError } = useAppAlert();
-  const [isDirty, setIsDirty] = useState(false);
-  const fieldCreator = new FieldCreator(new CreateModifierHandler());
-  const fields = fieldCreator.create(serviceEntity);
-  const location = useLocation();
-  const isHalted = environmentHandler.useIsHalted();
-  const navigate = useNavigate();
-  const url = routeManager.useUrl("Inventory", {
-    service: serviceEntity.name,
+  const { formProps, onError, redirectToInstance, handleSubmit } = useInstanceForm({
+    serviceEntity,
+    fieldCreator: new FieldCreator(new CreateModifierHandler()),
+    failedTitle: words("inventory.addInstance.failed"),
   });
 
-  const handleRedirect = useCallback(() => navigate(url), [navigate, url]);
-
-  const { mutate, error: submitError } = usePostInstance(serviceEntity.name, {
-    onError: (error) => {
-      setIsDirty(true);
-      if (!isAttributeValidationFailure(error)) {
-        notifyError({
-          title: words("inventory.addInstance.failed"),
-          message: error.message,
-        });
-      }
-    },
-    onSuccess: ({ data }) => {
-      const newUrl = routeManager.getUrl("InstanceDetails", {
-        service: serviceEntity.name,
-        instance: data.service_identity_attribute_value || data.id,
-        instanceId: data.id,
-      });
-
-      navigate(`${newUrl}${location.search}`);
-    },
+  const { mutate, error } = usePostInstance(serviceEntity.name, {
+    onError,
+    onSuccess: ({ data }) => redirectToInstance(data),
   });
 
-  const onSubmit = async (
-    attributes: InstanceAttributeModel,
-    setIsDirty: (values: boolean) => void,
-    initialState?: string
-  ) => {
-    //as setState used in setIsDirty doesn't change immediately we cannot use it only before handleRedirect() as it would trigger prompt from ServiceInstanceForm
-    setIsDirty(false);
-    mutate({ fields, attributes, initial_state: initialState });
-  };
+  const onSubmit = handleSubmit((attributes, initialState) =>
+    mutate({ fields: formProps.fields, attributes, initial_state: initialState })
+  );
 
   return (
     <>
@@ -84,17 +43,10 @@ export const CreateInstance: React.FC<Props> = ({ serviceEntity }) => {
         {words("inventory.addInstance.title")(resolveEntityAnnotations(serviceEntity).web_title)}
       </Description>
       <ServiceInstanceForm
-        service_entity={serviceEntity.name}
-        fields={fields}
+        {...formProps}
         onSubmit={onSubmit}
-        onCancel={handleRedirect}
-        isSubmitDisabled={isHalted}
-        isDirty={isDirty}
-        setIsDirty={setIsDirty}
         initialStates={serviceEntity.lifecycle.alternative_initial_states}
-        identifyingAttributeName={serviceEntity.service_identity}
-        entityAnnotations={serviceEntity.entity_annotations}
-        submitError={submitError}
+        submitError={error}
       />
     </>
   );

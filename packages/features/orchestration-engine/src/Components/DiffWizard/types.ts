@@ -128,13 +128,8 @@ export interface DiffFilter {
 /** How the filter fields that aren't string lists are stored in the URL. */
 export const DIFF_FILTER_URL_KEYS: Record<string, "Boolean"> = { disregardDefault: "Boolean" };
 
-/** The resource id filters of the filter drawer, matched against the parsed resource id. */
-export const DIFF_FILTER_ID_KEYS = ["type", "agent", "value"] as const;
-
-export type DiffFilterIdKey = (typeof DIFF_FILTER_ID_KEYS)[number];
-
 /**
- * The parts of a resource id that the resource id filters match, one per DiffFilterIdKey.
+ * The parts of a resource id that the resource id filters match, one per ResourceIdFilterKey.
  */
 export interface ResourceIdParts {
   /** The resource type, e.g. "std::File", or null when the id doesn't parse. */

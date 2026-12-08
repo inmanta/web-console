@@ -33,6 +33,7 @@ export const uiMessages = {
   resize: (name: string) => `Resize ${name}`,
   "info.title": "Info",
   noResults: "No results found",
+  "link.opensInNewTab": "(opens in new tab)",
 
   /**
    * Generic labels reused across views (column headers, tabs, field labels)
@@ -212,8 +213,7 @@ export const uiMessages = {
   "resources.filters.resource.type.placeholder": "Resource type...",
   "resources.filters.resource.value.placeholder": "Value...",
   "resources.filters.resource.agent.label": "Agent(s)",
-  "resources.filters.resource.agent.placeholder": "Select Agent(s)",
-  "resources.filters.resource.agent.textPlaceholder": "Agent...",
+  "resources.filters.resource.agent.placeholder": "Agent...",
   "resources.filters.resource.type.hint":
     "Matches any resource whose type contains this text, ignoring case.",
   "resources.filters.resource.value.hint":
@@ -357,11 +357,6 @@ export const uiMessages = {
     "The server_compile setting is disabled. You can enable it on the settings page under the configuration tab.",
   "common.emptyColumnHeader": "Column header for collapsible-expandable action",
   "theme.toggle": (theme: string) => `Switch to ${theme === "dark" ? "light" : "dark"} mode`,
-
-  /**
-   * User Management
-   */
-  "userManagement.title": "User Management",
 
   /**
    * Markdown Container related text

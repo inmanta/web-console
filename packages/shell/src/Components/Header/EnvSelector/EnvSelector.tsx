@@ -109,12 +109,12 @@ export const EnvSelector: React.FC<Props> = ({
       onSelect={() => setIsOpen(false)}
     >
       <MenuContent>
-        <MenuGroup label={words("home.environment.selector")} key="envs-group">
+        <MenuGroup label={words("environmentSwitcher.environments")} key="envs-group">
           <MenuSearch>
             <MenuSearchInput>
               <SearchInput
-                aria-label={words("home.environmentSwitcher.search.placeholder")}
-                placeholder={words("home.environmentSwitcher.search.placeholder")}
+                aria-label={words("environmentSwitcher.search.placeholder")}
+                placeholder={words("environmentSwitcher.search.placeholder")}
                 value={searchText}
                 onChange={(_event, value) => setSearchText(value)}
                 onClear={() => setSearchText("")}
@@ -128,7 +128,7 @@ export const EnvSelector: React.FC<Props> = ({
         <MenuList>
           {items.length === 0 ? (
             <MenuItem isDisabled key="no-env">
-              {words("home.environmentSwitcher.noEnvironments")}
+              {words("environmentSwitcher.noEnvironments")}
             </MenuItem>
           ) : (
             filteredItems.map((item, index) => (
@@ -159,18 +159,18 @@ export const EnvSelector: React.FC<Props> = ({
             onClick={() => navigate(routeManager.getUrl("CreateEnvironment", undefined))}
             icon={<PlusCircleIcon />}
           >
-            {words("home.environmentSwitcher.create.button")}
+            {words("environmentSwitcher.create.button")}
           </MenuItem>
           <MenuItem
             onClick={() =>
               triggerModal({
-                title: words("home.manageProjects.title"),
-                description: words("home.manageProjects.description"),
+                title: words("manageProjects.title"),
+                description: words("manageProjects.description"),
                 content: <ManageProjectsModal />,
                 variant: ModalVariant.medium,
                 actions: (
                   <Button key="close" variant="secondary" onClick={closeModal}>
-                    {words("home.manageProjects.close.button")}
+                    {words("manageProjects.close.button")}
                   </Button>
                 ),
               })
@@ -178,7 +178,7 @@ export const EnvSelector: React.FC<Props> = ({
             icon={<FolderOpenIcon />}
             data-testid="manage-projects-menu-item"
           >
-            {words("home.environmentSwitcher.manageProjects.button")}
+            {words("environmentSwitcher.manageProjects.button")}
           </MenuItem>
           {userActions.map(({ id, getLabel, icon: Icon, getUrl, isDisabled }) => (
             <MenuItem
@@ -214,7 +214,7 @@ export const EnvSelector: React.FC<Props> = ({
                 </FlexItem>
                 <FlexItem>
                   <span>
-                    {words("home.environmentSwitcher.signedInAs")}
+                    {words("environmentSwitcher.signedInAs")}
                     <strong>{authHelper.getUser()}</strong>
                   </span>
                 </FlexItem>

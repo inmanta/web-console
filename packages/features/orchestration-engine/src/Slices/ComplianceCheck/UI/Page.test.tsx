@@ -191,7 +191,9 @@ describe("ComplianceCheck page", () => {
 
     await selectResource(notInitiallySelectedResourceId);
 
-    const link = screen.getByRole("link", { name: words("desiredState.resourceDetails.title") });
+    const link = screen.getByRole("link", {
+      name: `${words("desiredState.resourceDetails.title")} ${words("link.opensInNewTab")}`,
+    });
     const href = link.getAttribute("href") ?? "";
 
     // The link points at the resource details page for this resource, keeping the environment.

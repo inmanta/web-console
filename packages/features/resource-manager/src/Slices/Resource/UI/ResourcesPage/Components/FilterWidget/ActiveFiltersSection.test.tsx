@@ -5,13 +5,9 @@ import { ActiveFiltersSection } from "./ActiveFiltersSection";
 
 const createHandlers = () => ({
   onResetFilters: vi.fn(),
-  removeTypeChip: vi.fn(),
-  removeAgentChip: vi.fn(),
-  removeValueChip: vi.fn(),
+  removeResourceIdChip: vi.fn(),
+  clearResourceIdFilters: vi.fn(),
   removeStatusChip: vi.fn(),
-  clearTypeFilters: vi.fn(),
-  clearAgentFilters: vi.fn(),
-  clearValueFilters: vi.fn(),
   clearStatusFilters: vi.fn(),
   removeServiceEntityChip: vi.fn(),
   clearServiceEntities: vi.fn(),
@@ -61,28 +57,28 @@ describe("ActiveFiltersSection", () => {
         name: /Remove Type filters/,
       })
     );
-    expect(handlers.clearTypeFilters).toHaveBeenCalledTimes(1);
+    expect(handlers.clearResourceIdFilters).toHaveBeenCalledWith("type");
 
     await userEvent.click(
       screen.getByRole("button", {
         name: /close service::Instance\[test\]/i,
       })
     );
-    expect(handlers.removeTypeChip).toHaveBeenCalledWith("service::Instance[test]");
+    expect(handlers.removeResourceIdChip).toHaveBeenCalledWith("type", "service::Instance[test]");
 
     await userEvent.click(
       screen.getByRole("button", {
         name: /close agent-1/i,
       })
     );
-    expect(handlers.removeAgentChip).toHaveBeenCalledWith("agent-1");
+    expect(handlers.removeResourceIdChip).toHaveBeenCalledWith("agent", "agent-1");
 
     await userEvent.click(
       screen.getByRole("button", {
         name: /close value-1/i,
       })
     );
-    expect(handlers.removeValueChip).toHaveBeenCalledWith("value-1");
+    expect(handlers.removeResourceIdChip).toHaveBeenCalledWith("value", "value-1");
 
     await userEvent.click(
       screen.getByRole("button", {

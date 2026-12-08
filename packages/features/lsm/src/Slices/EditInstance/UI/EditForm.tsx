@@ -1,24 +1,12 @@
-import React, { useCallback, useContext, useState } from "react";
-import { useNavigate } from "react-router";
-import {
-  InstanceAttributeModel,
-  ServiceInstanceModel,
-  ServiceModel,
-  words,
-} from "@inmanta/web-console-core";
+import React from "react";
+import { ServiceInstanceModel, ServiceModel, words } from "@inmanta/web-console-core";
 import { AttributeInputConverterImpl } from "@inmanta/web-console-core/Common";
-import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
-import {
-  FieldCreator,
-  EditModifierHandler,
-  isAttributeValidationFailure,
-} from "@inmanta/web-console-core/FormState";
-import { CustomError } from "@inmanta/web-console-core/Queries/Helpers";
+import { EditModifierHandler, FieldCreator } from "@inmanta/web-console-core/FormState";
 import {
   usePatchAttributes,
   usePutAttributes,
 } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
+import { useInstanceForm } from "@inmanta/web-console-feature-lsm/Common/useInstanceForm";
 import { ServiceInstanceForm } from "@inmanta/web-console-feature-lsm/Components/ServiceInstanceForm";
 
 interface Props {
@@ -41,25 +29,14 @@ interface Props {
  * @returns {React.FC<Props>} A React functional component that renders the edit form.
  */
 export const EditForm: React.FC<Props> = ({ serviceEntity, instance }) => {
-  const { environmentHandler, routeManager } = useContext(DependencyContext);
-  const [isDirty, setIsDirty] = useState(false);
-  const { notifyError } = useAppAlert();
-  const isDisabled = true;
-  const fieldCreator = new FieldCreator(new EditModifierHandler(), isDisabled);
-  const fields = fieldCreator.create(serviceEntity);
-  const isHalted = environmentHandler.useIsHalted();
-  const navigate = useNavigate();
-
-  const url = routeManager.useUrl("InstanceDetails", {
-    service: serviceEntity.name,
-    instance: instance.service_identity_attribute_value || instance.id,
-    instanceId: instance.id,
+  const { formProps, onError, redirectToInstance, handleSubmit } = useInstanceForm({
+    serviceEntity,
+    instance,
+    fieldCreator: new FieldCreator(new EditModifierHandler(), true),
+    failedTitle: words("inventory.editInstance.failed"),
   });
 
-  const handleRedirect = useCallback(() => navigate(url), [navigate, url]);
-
-  const attributeInputConverter = new AttributeInputConverterImpl();
-  const currentAttributes = attributeInputConverter.getCurrentAttributes(instance);
+  const currentAttributes = new AttributeInputConverterImpl().getCurrentAttributes(instance);
 
   const isStrictEnforcement = serviceEntity.strict_modifier_enforcement ?? false;
 
@@ -67,64 +44,40 @@ export const EditForm: React.FC<Props> = ({ serviceEntity, instance }) => {
   // read-only fields are visible (but disabled), matching the PUT full-attribute payload.
   const formApiVersion = isStrictEnforcement ? "v2" : "v1";
 
-  const onMutationError = (error: CustomError) => {
-    setIsDirty(true);
-    if (!isAttributeValidationFailure(error)) {
-      notifyError({
-        title: words("inventory.editInstance.failed"),
-        message: error.message,
-      });
-    }
-  };
-
-  const onMutationSuccess = () => handleRedirect();
+  const mutationOptions = { onError, onSuccess: () => redirectToInstance(instance) };
 
   // Both hooks are always called (React rules of hooks). Only the relevant mutate is used.
-  const { mutate: patchMutate, error: patchError } = usePatchAttributes(
+  const patch = usePatchAttributes(
     serviceEntity.name,
     instance.id,
     Number(instance.version),
-    { onError: onMutationError, onSuccess: onMutationSuccess }
+    mutationOptions
   );
 
-  const { mutate: putMutate, error: putError } = usePutAttributes(
+  const put = usePutAttributes(
     serviceEntity.name,
     instance.id,
     Number(instance.version),
-    { onError: onMutationError, onSuccess: onMutationSuccess }
+    mutationOptions
   );
 
-  const onSubmit = async (
-    updatedAttributes: InstanceAttributeModel,
-    setIsDirty: (values: boolean) => void
-  ) => {
-    //as setState used in setIsDirty doesn't change immediately we cannot use it only before handleRedirect() as it would trigger prompt from ServiceInstanceForm
-    setIsDirty(false);
+  const onSubmit = handleSubmit((updatedAttributes) => {
     if (isStrictEnforcement) {
-      putMutate({ fields, updatedAttributes });
+      put.mutate({ fields: formProps.fields, updatedAttributes });
     } else {
-      patchMutate({ fields, currentAttributes, updatedAttributes });
+      patch.mutate({ fields: formProps.fields, currentAttributes, updatedAttributes });
     }
-  };
+  });
 
   return (
-    <>
-      <ServiceInstanceForm
-        service_entity={serviceEntity.name}
-        isEdit={true}
-        fields={fields}
-        onSubmit={onSubmit}
-        onCancel={handleRedirect}
-        isSubmitDisabled={isHalted}
-        originalAttributes={currentAttributes ? currentAttributes : undefined}
-        apiVersion={formApiVersion}
-        isDirty={isDirty}
-        setIsDirty={setIsDirty}
-        identifyingAttributeName={serviceEntity.service_identity}
-        instanceId={instance.id}
-        entityAnnotations={serviceEntity.entity_annotations}
-        submitError={isStrictEnforcement ? putError : patchError}
-      />
-    </>
+    <ServiceInstanceForm
+      {...formProps}
+      isEdit={true}
+      onSubmit={onSubmit}
+      originalAttributes={currentAttributes ?? undefined}
+      apiVersion={formApiVersion}
+      instanceId={instance.id}
+      submitError={isStrictEnforcement ? put.error : patch.error}
+    />
   );
 };

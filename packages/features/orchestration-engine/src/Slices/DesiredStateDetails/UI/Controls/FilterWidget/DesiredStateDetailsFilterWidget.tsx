@@ -9,30 +9,11 @@ import {
   FilterDrawerPanelContent,
   getFilterActions,
 } from "@inmanta/web-console-ui/Components/FilterDrawer";
+import { getResourceIdFilterFields } from "@inmanta/web-console-ui/Utils/ResourceIdFilterFields";
 
 interface DesiredStateDetailsFilterWidgetProps {
   onClose: () => void;
 }
-
-type TextFilterKey = "type" | "agent" | "value";
-
-const getFields = (): { key: TextFilterKey; label: string; placeholder: string }[] => [
-  {
-    key: "type",
-    label: words("type"),
-    placeholder: words("resources.filters.resource.type.placeholder"),
-  },
-  {
-    key: "agent",
-    label: words("resources.filters.resource.agent.label"),
-    placeholder: words("resources.filters.resource.agent.placeholder"),
-  },
-  {
-    key: "value",
-    label: words("value"),
-    placeholder: words("resources.filters.resource.value.placeholder"),
-  },
-];
 
 /**
  * The DesiredStateDetailsFilterWidget component.
@@ -56,7 +37,7 @@ export const DesiredStateDetailsFilterWidget: React.FC<DesiredStateDetailsFilter
 
     const { addString, removeStringChip, clearStringGroup } = getFilterActions(filter, setFilter);
 
-    const fields = getFields();
+    const fields = getResourceIdFilterFields();
     const hasActiveFilters = hasAnySetValue(filter);
 
     return (
@@ -68,11 +49,12 @@ export const DesiredStateDetailsFilterWidget: React.FC<DesiredStateDetailsFilter
                 {words("resourceId")}
               </Title>
             </StackItem>
-            {fields.map(({ key, label, placeholder }) => (
+            {fields.map(({ key, label, placeholder, hint }) => (
               <StackItem key={key}>
                 <AddableTextInput
                   label={label}
                   placeholder={placeholder}
+                  hint={hint}
                   onAdd={(value) => addString(key, value)}
                 />
               </StackItem>

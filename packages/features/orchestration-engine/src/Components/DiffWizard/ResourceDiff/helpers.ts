@@ -1,5 +1,7 @@
 import { Diff, Resource, words } from "@inmanta/web-console-core";
-import { DIFF_SIDES, DiffSide, StatusAlertContent, ValueParts } from "./types";
+import { EntryInfo } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/types";
+import { ORCHESTRATOR_KEYS } from "@inmanta/web-console-ui/Components/ResourceAttributes";
+import { AttributeGroups, DIFF_SIDES, DiffSide, StatusAlertContent, ValueParts } from "./types";
 
 /**
  * Splits both values of a changed attribute around the part that differs: what lies between the
@@ -58,6 +60,32 @@ export const getUnmarkedParts = (value: string): ValueParts => ({
  */
 export const isLongValue = (fromValue: string, toValue: string): boolean =>
   fromValue.includes("\n") || toValue.includes("\n");
+
+/**
+ * Groups the changed attributes of a resource in the order of the attribute table: the model's
+ * attributes with a short value, then those with a long value, then the orchestrator attributes.
+ * Each group is sorted by attribute name.
+ */
+export const getAttributeGroups = (entries: EntryInfo[]): AttributeGroups => {
+  const sortedEntries = [...entries].sort((a, b) => a.title.localeCompare(b.title));
+  const attributeGroups: AttributeGroups = {
+    modelAttributesWithShortValue: [],
+    modelAttributesWithLongValue: [],
+    orchestratorAttributes: [],
+  };
+
+  for (const entry of sortedEntries) {
+    if (ORCHESTRATOR_KEYS.includes(entry.title)) {
+      attributeGroups.orchestratorAttributes.push(entry);
+    } else if (isLongValue(entry.fromValue, entry.toValue)) {
+      attributeGroups.modelAttributesWithLongValue.push(entry);
+    } else {
+      attributeGroups.modelAttributesWithShortValue.push(entry);
+    }
+  }
+
+  return attributeGroups;
+};
 
 /**
  * Whether an attribute is the hash of a file resource (`fs::File`, or `std::File` on older

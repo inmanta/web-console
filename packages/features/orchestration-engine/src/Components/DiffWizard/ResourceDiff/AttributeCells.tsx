@@ -1,7 +1,8 @@
 import React from "react";
-import { Content } from "@patternfly/react-core";
 import { Td } from "@patternfly/react-table";
+import styled from "styled-components";
 import { words } from "@inmanta/web-console-core";
+import { MISSING_VALUE_STRIPES } from "@inmanta/web-console-ui/Utils";
 import { AttributeName } from "./AttributeName";
 import { ShortValue } from "./ShortValue";
 import { getChangedParts, getUnmarkedParts } from "./helpers";
@@ -16,7 +17,8 @@ interface Props {
 
 /**
  * The cells of an attribute with a short value: its name, then a cell per side of the diff with
- * the changed part marked. A side without values says so.
+ * the changed part marked. A side without values is filled with diagonal stripes and is named
+ * "No value" for screen readers.
  *
  * @props {Props} props - The component props
  *  @prop {string} attributeName - The name of the attribute
@@ -41,19 +43,23 @@ export const AttributeCells: React.FC<Props> = ({
       <AttributeName scope="rowgroup" modifier="breakWord">
         {attributeName}
       </AttributeName>
-      {DIFF_SIDES.map((side) => (
-        <Td key={side}>
-          {sidesWithValues.includes(side) ? (
+      {DIFF_SIDES.map((side) =>
+        sidesWithValues.includes(side) ? (
+          <Td key={side}>
             <ShortValue
               side={side}
               parts={hasBothSides ? parts[side] : getUnmarkedParts(values[side])}
               isChanged={fromValue !== toValue}
             />
-          ) : (
-            <Content component="small">{words("desiredState.compare.notPresent")}</Content>
-          )}
-        </Td>
-      ))}
+          </Td>
+        ) : (
+          <MissingValueCell key={side} aria-label={words("desiredState.compare.noValue")} />
+        )
+      )}
     </>
   );
 };
+
+const MissingValueCell = styled(Td)`
+  ${MISSING_VALUE_STRIPES}
+`;

@@ -56,6 +56,7 @@ export const resourceManagerMessages = {
   "resources.filters.service.includeOwned.description":
     "Also match resources of services owned by the selected instances",
   "resources.filters.service.includeOwned.chipValue": "Included",
+  "resources.filters.resource.agent.selectPlaceholder": "Select Agent(s)",
   "resources.filters.resource.agent.selectInfoLabel": "Use text input",
   "resources.filters.resource.agent.textInfoLabel": "Use select input",
   "resources.filters.resource.agent.loading": "Loading agents...",
@@ -100,9 +101,9 @@ export const resourceManagerMessages = {
   "discoveredResourceDetails.title": "Discovered Resource Details",
   "discoveredResourceDetails.empty": "No discovered resource details found",
   "discovered.column.discovery_resource": "Discovery resource",
-  "discovered_resources.title": "Discovered Resources",
-  "discovered_resources.show_resource.managed": "Show managed resource",
-  "discovered_resources.show_resource.discovery": "Show discovery resource",
+  "discoveredResources.title": "Discovered Resources",
+  "discoveredResources.showResource.managed": "Show managed resource",
+  "discoveredResources.showResource.discovery": "Show discovery resource",
 
   /** Agents */
   "agents.title": "Agents",

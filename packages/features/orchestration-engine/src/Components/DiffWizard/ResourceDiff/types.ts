@@ -1,5 +1,6 @@
 import { DiffEditorProps, DiffOnMount } from "@monaco-editor/react";
 import { AlertProps } from "@patternfly/react-core";
+import { EntryInfo } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/types";
 import { DiffChange } from "@inmanta/web-console-ui/Utils";
 
 /** Monaco's diff editor, as the DiffEditor hands it to its onMount callback. */
@@ -65,6 +66,21 @@ export interface ValueParts {
 
   /** The end the value shares with the other side. */
   commonEnd: string;
+}
+
+/**
+ * The changed attributes of a resource, in the groups and order of the attribute table. Each
+ * group is sorted by attribute name.
+ */
+export interface AttributeGroups {
+  /** The model's own attributes whose values fit on one line. */
+  modelAttributesWithShortValue: EntryInfo[];
+
+  /** The model's own attributes with a value of more than one line on either side. */
+  modelAttributesWithLongValue: EntryInfo[];
+
+  /** The attributes the orchestrator adds to every resource, like `send_event` and `purged`. */
+  orchestratorAttributes: EntryInfo[];
 }
 
 /** The variant and title of the inline alert that explains the diff status of a resource. */

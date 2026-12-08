@@ -1,37 +1,24 @@
 import React from "react";
 import { words } from "@inmanta/web-console-core";
-import { useGetServiceModel } from "@inmanta/web-console-core/Queries/Slices/Service";
 import { useRouteParams } from "@inmanta/web-console-core/Routing";
-import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
-import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
-import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer";
+import { ServiceFormPage } from "@inmanta/web-console-feature-lsm/Components/FormPage";
 import { CreateInstance } from "./CreateInstance";
 
+/**
+ * Page component for creating an instance
+ *
+ * @returns {React.FC} A React functional component that renders the create instance page.
+ */
 export const Page: React.FC = () => {
-  const { service: serviceName } = useRouteParams<"CreateInstance">();
-
-  const { data, isError, error, isSuccess, refetch } =
-    useGetServiceModel(serviceName).useContinuous();
-
-  if (isError) {
-    <PageContainer pageTitle={words("inventory.createInstance.title")}>
-      <ErrorView message={error.message} retry={refetch} ariaLabel="ServicesProvider-Failed" />
-    </PageContainer>;
-  }
-
-  if (isSuccess) {
-    return (
-      <PageContainer pageTitle={words("inventory.createInstance.title")}>
-        <div aria-label="AddInstance-Success">
-          <CreateInstance serviceEntity={data} />
-        </div>
-      </PageContainer>
-    );
-  }
+  const { service } = useRouteParams<"CreateInstance">();
 
   return (
-    <PageContainer pageTitle={words("inventory.createInstance.title")}>
-      <LoadingView ariaLabel="ServicesProvider-Loading" />
-    </PageContainer>
+    <ServiceFormPage
+      pageTitle={words("inventory.createInstance.title")}
+      ariaLabel="CreateInstance"
+      serviceName={service}
+    >
+      {(serviceEntity) => <CreateInstance serviceEntity={serviceEntity} />}
+    </ServiceFormPage>
   );
 };
