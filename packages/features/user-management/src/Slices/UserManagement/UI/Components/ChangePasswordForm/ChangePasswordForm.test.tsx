@@ -1,23 +1,14 @@
 import React from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { AuthContextInterface, defaultAuthContext } from "@inmanta/web-console-core/Auth";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { ChangePasswordForm } from "./ChangePasswordForm";
 
 function setup(user: string, authHelper: AuthContextInterface = defaultAuthContext) {
-  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      <MockedDependencyProvider authHelper={authHelper}>
-        <ChangePasswordForm user={user} />
-      </MockedDependencyProvider>
-    </QueryClientProvider>
-  );
+  renderWithProviders(<ChangePasswordForm user={user} />, { authHelper });
 }
 
 describe("ChangePasswordForm", () => {
@@ -38,7 +29,7 @@ describe("ChangePasswordForm", () => {
     );
 
     // Default auth helper: getUser() returns null, so this is not a self-service change.
-    render(setup("other_user"));
+    setup("other_user");
 
     expect(screen.queryByLabelText("current-password-input")).toBeNull();
 
@@ -59,7 +50,7 @@ describe("ChangePasswordForm", () => {
     );
 
     const selfAuth: AuthContextInterface = { ...defaultAuthContext, getUser: () => "self_user" };
-    render(setup("self_user", selfAuth));
+    setup("self_user", selfAuth);
 
     const currentPasswordInput = screen.getByLabelText("current-password-input");
     const newPasswordInput = screen.getByLabelText("new-password-input");

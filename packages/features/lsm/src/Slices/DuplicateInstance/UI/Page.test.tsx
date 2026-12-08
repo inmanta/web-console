@@ -64,10 +64,7 @@ describe("DuplicateInstancePage", () => {
     })
   );
 
-  beforeEach(() => {
-    mockPostFn.mockClear();
-    testClient.clear();
-  });
+  beforeEach(() => mockPostFn.mockClear());
 
   beforeAll(() => {
     server.listen();

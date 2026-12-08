@@ -1,12 +1,10 @@
 import React from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { mockedMetrics } from "@inmanta/web-console-feature-environment/Slices/Dashboard/Test/mockData";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { OrchestrationEngineCard } from "./OrchestrationEngineCard";
 
@@ -35,20 +33,6 @@ function respondWith(totalCompiles: number, totalFailed: number) {
   );
 }
 
-function setup() {
-  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      <TestMemoryRouter initialEntries={["/?env=aaa"]}>
-        <MockedDependencyProvider>
-          <OrchestrationEngineCard />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-}
-
 // Each stat tile renders immediately with a "0"/"—" fallback before its query resolves, so the
 // value must be awaited rather than asserted on synchronously (unlike the always-present label).
 async function expectStat(testId: string, value: string, label: string): Promise<void> {
@@ -66,7 +50,7 @@ describe("OrchestrationEngineCard", () => {
   it("shows the title, subtitle and the Compiles/Failed/Avg compile/Avg waiting stats", async () => {
     respondWith(142, 3);
 
-    render(setup());
+    renderWithProviders(<OrchestrationEngineCard />);
 
     expect(screen.getByText(words("dashboard.orchestrationEngine.title"))).toBeVisible();
     expect(screen.getByText(words("dashboard.orchestrationEngine.subtitle")(7))).toBeVisible();
@@ -90,7 +74,7 @@ describe("OrchestrationEngineCard", () => {
   it("shows a dash for the averages and 0 for the counts before the queries resolve", () => {
     respondWith(142, 3);
 
-    render(setup());
+    renderWithProviders(<OrchestrationEngineCard />);
 
     // Asserted synchronously, right after render and before MSW's (async) responses land, so
     // this exercises the pre-data fallback state rather than the loaded one.
@@ -108,7 +92,7 @@ describe("OrchestrationEngineCard", () => {
   it("defaults to the Compile rate tab, and switches the chart title when another tab is selected", async () => {
     respondWith(142, 3);
 
-    render(setup());
+    renderWithProviders(<OrchestrationEngineCard />);
 
     expect(
       await screen.findByText(words("dashboard.orchestrationEngine.chart.rate.title"))
@@ -135,7 +119,7 @@ describe("OrchestrationEngineCard", () => {
   it("defaults to a 7-day range, and switches to 14/30 days when picked from the range dropdown", async () => {
     respondWith(142, 3);
 
-    render(setup());
+    renderWithProviders(<OrchestrationEngineCard />);
 
     expect(
       screen.getByRole("button", { name: words("dashboard.orchestrationEngine.range.last7Days") })
@@ -162,7 +146,7 @@ describe("OrchestrationEngineCard", () => {
   it("colors the title icon success when there are no failed compiles in range", async () => {
     respondWith(142, 0);
 
-    render(setup());
+    renderWithProviders(<OrchestrationEngineCard />);
 
     // The pre-fetch fallback tone is *also* success, so a bare wait on the tone would pass even
     // if the query never resolved. Gate on the resolved compiles count first (its fallback is
@@ -178,7 +162,7 @@ describe("OrchestrationEngineCard", () => {
   it("colors the title icon warning when there are failed compiles in range", async () => {
     respondWith(142, 3);
 
-    render(setup());
+    renderWithProviders(<OrchestrationEngineCard />);
 
     // The icon renders on first paint with its pre-fetch fallback tone (success), so the
     // assertion has to wait for the query to resolve and the tone to update, rather than just
@@ -209,7 +193,7 @@ describe("OrchestrationEngineCard", () => {
       )
     );
 
-    render(setup());
+    renderWithProviders(<OrchestrationEngineCard />);
 
     await screen.findByText(words("dashboard.orchestrationEngine.chart.rate.title"));
     expect(metricsRequestCount).toBe(1);

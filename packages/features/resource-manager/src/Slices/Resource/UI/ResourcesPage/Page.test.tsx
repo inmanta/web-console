@@ -1,6 +1,5 @@
 import { act } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { http, HttpResponse } from "msw";
@@ -11,17 +10,13 @@ import {
   mapStatusToGraphQLFilter,
 } from "@inmanta/web-console-core/Queries/Slices/Resource";
 import { agentsResponse } from "@inmanta/web-console-feature-resource-manager/Slices/Agents/Test/mockData";
-import {
-  EnvironmentDetails,
-  MockedDependencyProvider,
-  Resource,
-  ModalProvider,
-} from "@inmanta/web-console-test-utils";
+import { EnvironmentDetails, Resource } from "@inmanta/web-console-test-utils";
 import {
   createGetResourcesResponse,
   createMockResourceSummary,
 } from "@inmanta/web-console-test-utils/Data/Resource";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
 
@@ -118,22 +113,10 @@ const serviceCatalogMock = http.get("/lsm/v1/service_catalog", () =>
 // ---------------------------------------------------------------------------
 
 function setup(entries?: string[], halted = false) {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-
-  return {
-    client,
-    component: (
-      <QueryClientProvider client={client}>
-        <TestMemoryRouter initialEntries={entries}>
-          <MockedDependencyProvider env={{ ...EnvironmentDetails.env, halted }}>
-            <ModalProvider>
-              <Page />
-            </ModalProvider>
-          </MockedDependencyProvider>
-        </TestMemoryRouter>
-      </QueryClientProvider>
-    ),
-  };
+  return renderWithProviders(<Page />, {
+    initialEntries: entries,
+    env: { ...EnvironmentDetails.env, halted },
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -187,9 +170,7 @@ describe("ResourcesPage", () => {
       queryLink.query("GetResources", () => HttpResponse.json(createGetResourcesResponse()))
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(screen.getByRole("region", { name: "ResourcesPage-Loading" })).toBeInTheDocument();
     expect(
@@ -207,9 +188,7 @@ describe("ResourcesPage", () => {
       queryLink.query("GetResources", () => HttpResponse.json(createGetResourcesResponse()))
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const emptyView = await screen.findByRole("generic", { name: "ResourcesPage-Empty" });
 
@@ -231,9 +210,7 @@ describe("ResourcesPage", () => {
       )
     );
 
-    const { component } = setup(["/?state.Resources.filter.agent[0]=unknown"]);
-
-    render(component);
+    setup(["/?state.Resources.filter.agent[0]=unknown"]);
 
     const emptyView = await screen.findByRole("generic", { name: "ResourcesPage-Empty" });
 
@@ -254,9 +231,7 @@ describe("ResourcesPage", () => {
   test("shows error view when the request fails", async () => {
     server.use(http.post("/api/v2/graphql", () => new HttpResponse(null, { status: 500 })));
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(screen.getByRole("region", { name: "ResourcesPage-Loading" })).toBeInTheDocument();
     expect(await screen.findByRole("region", { name: "ResourcesPage-Error" })).toBeInTheDocument();
@@ -270,9 +245,7 @@ describe("ResourcesPage", () => {
   test("shows success table", async () => {
     server.use(queryLink.query("GetResources", () => HttpResponse.json({ data: gqlFull })));
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findByRole("grid", { name: "ResourcesPage-Success" })).toBeInTheDocument();
 
@@ -287,9 +260,7 @@ describe("ResourcesPage", () => {
   test("shows sorting buttons for sortable columns", async () => {
     server.use(queryLink.query("GetResources", () => HttpResponse.json({ data: gqlFull })));
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const table = await screen.findByRole("grid", { name: "ResourcesPage-Success" });
 
@@ -320,9 +291,7 @@ describe("ResourcesPage", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const rows = await screen.findAllByLabelText("Resource Table Row");
 
@@ -352,9 +321,7 @@ describe("ResourcesPage", () => {
       )
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const rows = await screen.findAllByLabelText("Resource Table Row");
     expect(rows).toHaveLength(3);
@@ -389,9 +356,7 @@ describe("ResourcesPage", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const rows = await screen.findAllByLabelText("Resource Table Row");
     expect(rows).toHaveLength(3);
@@ -434,9 +399,7 @@ describe("ResourcesPage", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const rows = await screen.findAllByLabelText("Resource Table Row");
     expect(rows).toHaveLength(6);
@@ -472,9 +435,7 @@ describe("ResourcesPage", () => {
       )
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     // Default !orphaned filter is active — only non-orphaned resources shown
     const rows = await screen.findAllByLabelText("Resource Table Row");
@@ -505,9 +466,7 @@ describe("ResourcesPage", () => {
   test("active filter count badge increments when filters are applied", async () => {
     server.use(queryLink.query("GetResources", () => HttpResponse.json({ data: gqlFull })));
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await screen.findByRole("grid", { name: "ResourcesPage-Success" });
 
@@ -528,9 +487,7 @@ describe("ResourcesPage", () => {
   test("agent filter dropdown shows options fetched from the API", async () => {
     server.use(queryLink.query("GetResources", () => HttpResponse.json({ data: gqlFull })));
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await screen.findByRole("grid", { name: "ResourcesPage-Success" });
 
@@ -550,9 +507,7 @@ describe("ResourcesPage", () => {
   test("shows deploy summary bar", async () => {
     server.use(queryLink.query("GetResources", () => HttpResponse.json({ data: gqlFull })));
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await screen.findByRole("grid", { name: "ResourcesPage-Success" });
 
@@ -579,9 +534,7 @@ describe("ResourcesPage", () => {
       )
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await screen.findByRole("grid", { name: "ResourcesPage-Success" });
 
@@ -606,9 +559,7 @@ describe("ResourcesPage", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await screen.findByRole("grid", { name: "ResourcesPage-Success" });
 
@@ -632,9 +583,7 @@ describe("ResourcesPage", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await screen.findByRole("grid", { name: "ResourcesPage-Success" });
 
@@ -669,9 +618,7 @@ describe("ResourcesPage", () => {
       )
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await screen.findByRole("grid", { name: "ResourcesPage-Success" });
 
@@ -699,9 +646,7 @@ describe("ResourcesPage", () => {
       })
     );
 
-    const { component } = setup(["/resources?pageSize=20"]);
-
-    render(component);
+    setup(["/resources?pageSize=20"]);
 
     await screen.findByRole("grid", { name: "ResourcesPage-Success" });
 
@@ -751,9 +696,7 @@ describe("ResourcesPage", () => {
       })
     );
 
-    const { component, client } = setup();
-
-    render(component);
+    setup();
 
     await screen.findByRole("grid", { name: "ResourcesPage-Success" });
 
@@ -765,7 +708,7 @@ describe("ResourcesPage", () => {
 
     // Refetch the query
     await act(async () => {
-      await client.refetchQueries();
+      await testClient.refetchQueries();
     });
 
     // Wait for the DOM to reflect the updated value
@@ -793,9 +736,7 @@ describe("ResourcesPage", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await screen.findByRole("grid", { name: "ResourcesPage-Success" });
 
@@ -833,9 +774,7 @@ describe("ResourcesPage", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await screen.findByRole("grid", { name: "ResourcesPage-Success" });
 
@@ -869,9 +808,7 @@ describe("ResourcesPage", () => {
   test("deploy actions are disabled when environment is halted", async () => {
     server.use(queryLink.query("GetResources", () => HttpResponse.json({ data: gqlFull })));
 
-    const { component } = setup(undefined, true);
-
-    render(component);
+    setup(undefined, true);
 
     await screen.findByRole("grid", { name: "ResourcesPage-Success" });
 

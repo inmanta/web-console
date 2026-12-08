@@ -37,7 +37,6 @@ describe("ServiceProvider", () => {
   afterEach(() => {
     vi.useRealTimers();
     server.resetHandlers();
-    testClient.clear();
   });
   afterAll(() => {
     server.close();

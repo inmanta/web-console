@@ -30,10 +30,7 @@ describe("useGraphQLRequest", () => {
   const server = setupTestServer();
 
   beforeAll(() => server.listen());
-  afterEach(() => {
-    server.resetHandlers();
-    testClient.clear();
-  });
+  afterEach(() => server.resetHandlers());
   afterAll(() => server.close());
 
   it("GIVEN a JSON response THEN it resolves to the query result", async () => {

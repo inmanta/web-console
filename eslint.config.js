@@ -255,6 +255,21 @@ export default [
     },
   },
   {
+    // Tests share testClient (test-utils' react-query-setup), which setup.ts clears after every test.
+    // Only these files, so it doesn't replace the no-restricted-syntax rule above.
+    files: ["**/*.test.ts", "**/*.test.tsx"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "NewExpression[callee.name='QueryClient']",
+          message:
+            "Don't create a QueryClient in a test: use testClient, e.g. through renderWithProviders.",
+        },
+      ],
+    },
+  },
+  {
     // The layer rules of the composition architecture (#7451) for the code that ships.
     files: ["{src,packages,apps}/**/*.ts", "{src,packages,apps}/**/*.tsx"],
     ignores: testFiles,

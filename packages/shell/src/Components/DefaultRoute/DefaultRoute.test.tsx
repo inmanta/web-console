@@ -1,12 +1,13 @@
 import React from "react";
 import { MemoryRouter, Route, Routes, useSearchParams } from "react-router";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { DependencyProvider } from "@inmanta/web-console-core/Dependency";
 import { EnvironmentPreview } from "@inmanta/web-console-core/Queries/Slices/Environment";
 import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
 import { stubRoute } from "@inmanta/web-console-test-utils";
 import { MockEnvironmentHandler } from "@inmanta/web-console-test-utils/Mock";
+import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { DefaultRoute } from "./DefaultRoute";
 
 const DashboardSentinel: React.FC = () => {
@@ -40,7 +41,6 @@ const setup = ({
   allEnvironments = [],
   selectedEnvironment,
 }: SetupProps = {}) => {
-  const queryClient = new QueryClient();
   const baseUrl = "";
   const routeManager = PrimaryRouteManager(baseUrl, [
     stubRoute("Dashboard", { environmentRole: "Required" }),
@@ -63,7 +63,7 @@ const setup = ({
   };
 
   return render(
-    <QueryClientProvider client={queryClient}>
+    <QueryClientProvider client={testClient}>
       <MemoryRouter initialEntries={[initialPath]}>
         <DependencyProvider dependencies={{ routeManager, environmentHandler }}>
           <Routes>

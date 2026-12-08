@@ -53,10 +53,6 @@ const Component = (serviceModels: ServiceModel[]) => {
   );
 };
 
-afterEach(() => {
-  testClient.clear();
-});
-
 test("GIVEN CatalogSections WHEN no service has a group THEN one list without section headings is shown", async () => {
   render(Component([Service.a, Service.b]));
 

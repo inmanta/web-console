@@ -60,10 +60,7 @@ describe("Events Page", () => {
   beforeEach(() => {
     server.resetHandlers();
   });
-  afterEach(() => {
-    vi.useRealTimers();
-    testClient.clear();
-  });
+  afterEach(() => vi.useRealTimers());
   afterAll(() => {
     server.close();
   });

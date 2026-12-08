@@ -1,42 +1,21 @@
 import { act } from "react";
 import { Page } from "@patternfly/react-core";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { DefaultBodyType, HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { UserInfo } from "@inmanta/web-console-core/Queries/Slices/Auth";
-import { MockedDependencyProvider, ModalProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { UserManagementPage } from "./Page";
 
-const setup = () => {
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: {
-        retry: false,
-      },
-    },
-  });
-
-  const component = (
-    <TestMemoryRouter>
-      <QueryClientProvider client={queryClient}>
-        <MockedDependencyProvider>
-          <ModalProvider>
-            <Page>
-              <UserManagementPage />
-            </Page>
-          </ModalProvider>
-        </MockedDependencyProvider>
-      </QueryClientProvider>
-    </TestMemoryRouter>
+const setup = () =>
+  renderWithProviders(
+    <Page>
+      <UserManagementPage />
+    </Page>
   );
-
-  return component;
-};
 
 describe("UserManagementPage", () => {
   it("should render empty view when no users are returned by API", async () => {
@@ -49,9 +28,7 @@ describe("UserManagementPage", () => {
     );
 
     server.listen();
-    const component = setup();
-
-    render(component);
+    setup();
 
     const loadingView = await screen.findByLabelText("UserManagement-Loading");
 
@@ -87,9 +64,7 @@ describe("UserManagementPage", () => {
     );
 
     server.listen();
-    const component = setup();
-
-    render(component);
+    setup();
 
     const loadingView = await screen.findByLabelText("UserManagement-Loading");
 
@@ -132,9 +107,7 @@ describe("UserManagementPage", () => {
     );
 
     server.listen();
-    const component = setup();
-
-    render(component);
+    setup();
 
     const loadingView = await screen.findByLabelText("UserManagement-Loading");
 
@@ -215,9 +188,7 @@ describe("UserManagementPage", () => {
     );
 
     server.listen();
-    const component = setup();
-
-    render(component);
+    setup();
 
     const loadingView = await screen.findByLabelText("UserManagement-Loading");
 
@@ -301,9 +272,7 @@ describe("UserManagementPage", () => {
     );
 
     server.listen();
-    const component = setup();
-
-    render(component);
+    setup();
 
     const successView = await screen.findByLabelText("users-table");
 
@@ -352,9 +321,7 @@ describe("UserManagementPage", () => {
     );
 
     server.listen();
-    const component = setup();
-
-    render(component);
+    setup();
 
     const loadingView = await screen.findByLabelText("UserManagement-Loading");
 
@@ -402,9 +369,7 @@ describe("UserManagementPage", () => {
     );
 
     server.listen();
-    const component = setup();
-
-    render(component);
+    setup();
 
     const loadingView = await screen.findByLabelText("UserManagement-Loading");
 
