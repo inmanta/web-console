@@ -70,13 +70,28 @@ export interface StrDefinition extends BaseDefinition {
   default: string;
 }
 
+/**
+ * The values of an environment setting in the draft of the Configuration tab, and the handlers
+ * that change the draft. Saving the draft happens for all settings at once.
+ */
 interface WithHandlers<ValueType extends Value> {
-  initial: ValueType;
+  /** The saved value, or the default when the setting was never saved. */
+  savedValue: ValueType;
+
+  /** The value in the draft. */
   value: ValueType;
+
+  /** Whether the value in the draft differs from the saved value. */
+  hasUnsavedChange: boolean;
+
+  /** Sets the value in the draft. */
   set: (value: ValueType) => void;
-  update: (value: ValueType) => void;
+
+  /** Sets the value in the draft to the default. */
   reset: () => void;
-  isUpdateable: IsUpdateable;
+
+  /** Sets the value in the draft back to the saved value. */
+  undo: () => void;
 }
 
 export type BooleanInputInfo = WithHandlers<boolean> & BooleanDefinition;
@@ -95,5 +110,3 @@ export type InputInfo =
   | PositiveFloatInputInfo;
 
 export type SectionnedInputInfo = Record<string, InputInfo[]>;
-
-export type IsUpdateable = (info: Pick<InputInfo, "initial" | "value" | "default">) => boolean;

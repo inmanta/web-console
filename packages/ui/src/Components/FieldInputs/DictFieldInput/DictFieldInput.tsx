@@ -16,6 +16,9 @@ const EDITOR_OPTIONS: ComponentProps<typeof CodeEditor>["options"] = {
 
 interface Props {
   field: DictField;
+
+  /** Visible label; defaults to `field.name`. Pass null to render no label, e.g. inside a caller's own labeled row. */
+  label?: string | null;
   value: unknown;
   onChange: (value: DictValue | null) => void;
   readOnly?: boolean;
@@ -32,6 +35,7 @@ interface Props {
  * It validates JSON in real time and surfaces parse errors below the editor.
  *
  * @prop {DictField} field - Field metadata: name, description, isOptional.
+ * @prop {string | null} [label] - The visible label, `field.name` by default; null renders none.
  * @prop {unknown} value - Current value; synced into the editor when changed externally (e.g. form reset).
  * @prop {(value: DictValue | null) => void} onChange - Called with the parsed object on every valid edit.
  * @prop {boolean} [readOnly=false] - Disables editing and marks the editor with aria-disabled.
@@ -41,6 +45,7 @@ interface Props {
  */
 export const DictFieldInput: React.FC<Props> = ({
   field,
+  label,
   value,
   onChange,
   readOnly = false,
@@ -100,7 +105,11 @@ export const DictFieldInput: React.FC<Props> = ({
   };
 
   return (
-    <FormGroup isRequired={!field.isOptional} fieldId={field.name} label={field.name}>
+    <FormGroup
+      isRequired={!field.isOptional}
+      fieldId={field.name}
+      label={label === null ? undefined : (label ?? field.name)}
+    >
       <CodeEditor
         data-testid={`DictInput-${field.name}`}
         aria-disabled={readOnly || undefined}
@@ -125,7 +134,7 @@ export const DictFieldInput: React.FC<Props> = ({
       />
       <FormHelperText>
         <HelperText>
-          <HelperTextItem>{field.description}</HelperTextItem>
+          {field.description && <HelperTextItem>{field.description}</HelperTextItem>}
           <HelperTextItem variant={isInvalid ? "error" : "indeterminate"}>
             {isInvalid ? words("validation.invalidJson") : words("inventory.form.typeHint.dict")}
           </HelperTextItem>

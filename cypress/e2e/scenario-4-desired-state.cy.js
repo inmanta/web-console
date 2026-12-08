@@ -1,6 +1,12 @@
 import environmentHelpers from "../support/environmentHelpers.js";
 
-const { clearEnvironment, forceUpdateEnvironment, selectEnvironment } = environmentHelpers;
+const {
+  clearEnvironment,
+  forceUpdateEnvironment,
+  selectEnvironment,
+  getSettingRow,
+  saveSettingChanges,
+} = environmentHelpers;
 
 const isIso = Cypress.expose("edition") === "iso";
 
@@ -222,8 +228,8 @@ describe("Scenario 4 Desired State", () => {
     // Update the settings to disable the auto-deploy setting.
     cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Settings").click();
     cy.get(".pf-v6-c-tabs__link").contains("Configuration").click();
-    cy.get('[aria-label="Row-auto_deploy"]').find(".pf-v6-c-switch").click();
-    cy.get('[aria-label="Row-auto_deploy"]').find('[aria-label="SaveAction"]').click();
+    getSettingRow("auto_deploy").find(".pf-v6-c-switch").click();
+    saveSettingChanges(1);
 
     // Go back to the desired state page.
     cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Desired State").click();
@@ -249,8 +255,8 @@ describe("Scenario 4 Desired State", () => {
     // Turn back the auto-deploy setting to true.
     cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Settings").click();
     cy.get(".pf-v6-c-tabs__link").contains("Configuration").click();
-    cy.get('[aria-label="Row-auto_deploy"]').find(".pf-v6-c-switch").click();
-    cy.get('[aria-label="Row-auto_deploy"]').find('[aria-label="SaveAction"]').click();
+    getSettingRow("auto_deploy").find(".pf-v6-c-switch").click();
+    saveSettingChanges(1);
 
     // Get back to the Desired State page.
     cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Desired State").click();

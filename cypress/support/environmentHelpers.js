@@ -128,7 +128,31 @@ const forceUpdateEnvironment = (nameEnvironment = getDefaultEnvName()) => {
   });
 };
 
+/**
+ * Finds the row of an environment setting in the Configuration tab of the Settings page.
+ *
+ * @param {string} settingName - The name of the setting, such as auto_deploy.
+ */
+const getSettingRow = (settingName) => cy.get(`[aria-labelledby="setting-${settingName}-label"]`);
+
+/**
+ * Saves the unsaved changes in the Configuration tab: opens the review dialog, saves, and waits
+ * until the unsaved changes bar is gone.
+ *
+ * @param {number} changeCount - The number of unsaved changes the review dialog lists.
+ */
+const saveSettingChanges = (changeCount) => {
+  cy.get("button").contains("Review & save").click();
+  cy.get('[role="dialog"]')
+    .find("button")
+    .contains(changeCount === 1 ? "Save 1 change" : `Save ${changeCount} changes`)
+    .click();
+  cy.get("button").contains("Review & save", { timeout: 20000 }).should("not.exist");
+};
+
 export default {
+  getSettingRow,
+  saveSettingChanges,
   getDefaultEnvName,
   selectEnvironment,
   getEnvironmentId,

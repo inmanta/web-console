@@ -1,6 +1,12 @@
 import environmentHelpers from "../support/environmentHelpers.js";
 
-const { selectEnvironment, getDefaultEnvName, getEnvironmentId } = environmentHelpers;
+const {
+  selectEnvironment,
+  getDefaultEnvName,
+  getEnvironmentId,
+  getSettingRow,
+  saveSettingChanges,
+} = environmentHelpers;
 
 const testProjectName = (id) => "Test Project Name " + id;
 const testName = (id) => "TestName " + id;
@@ -290,171 +296,53 @@ describe("Environment", () => {
     openSettings(testName(6), testProjectName(6));
     cy.get("button").contains("Configuration").click();
 
-    //Change auto_deploy
-    cy.get('[aria-label="Row-auto_deploy"]').find(".pf-v6-c-switch").click();
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-auto_deploy"]').find('[aria-label="SaveAction"]').click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
+    const switchedSettings = [
+      "auto_deploy",
+      "autostart_on_start",
+      "reset_deploy_progress_on_start",
+      "server_compile",
+      ...(isIso
+        ? [
+            "enable_batched_partial_compiles",
+            "enable_lsm_expert_mode",
+            "enable_lsm_transfer_optimization",
+            "lsm_partial_compile",
+          ]
+        : []),
+    ];
+    const typedValues = {
+      auto_full_compile: "1 2 3 4 5",
+      autostart_agent_deploy_interval: "610",
+      autostart_agent_repair_interval: "86410",
+      available_versions_to_keep: "110",
+      environment_metrics_retention: "375",
+      notification_retention: "375",
+      recompile_backoff: "2",
+      resource_action_logs_retention: "8",
+    };
 
-    //Change auto_full_compile
-    cy.get('[aria-label="Row-auto_full_compile"]').clear();
-    cy.get('[aria-label="Row-auto_full_compile"]').type("1 2 3 4 5");
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-auto_full_compile"]').find('[aria-label="SaveAction"]').click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-    cy.get('[aria-label="Row-auto_full_compile"]')
-      .find(".pf-v6-c-form-control input")
-      .should("have.value", "1 2 3 4 5");
+    // Change the settings as one draft
+    switchedSettings.forEach((settingName) => {
+      getSettingRow(settingName).find(".pf-v6-c-switch").click();
+      getSettingRow(settingName).should("contain", "Unsaved");
+    });
+    Object.entries(typedValues).forEach(([settingName, value]) => {
+      getSettingRow(settingName).find("input").type(`{selectAll}${value}`);
+      getSettingRow(settingName).should("contain", "Unsaved");
+    });
 
-    //Change autostart_agent_deploy_interval
-    cy.get('[aria-label="Row-autostart_agent_deploy_interval"]')
-      .find(".pf-v6-c-form-control")
-      .type("{selectAll}610");
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-autostart_agent_deploy_interval"]')
-      .find('[aria-label="SaveAction"]')
-      .click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-    cy.get('[aria-label="Row-autostart_agent_deploy_interval"]')
-      .find(".pf-v6-c-form-control input")
-      .should("have.value", "610");
+    // Save the draft in one go
+    saveSettingChanges(switchedSettings.length + Object.keys(typedValues).length);
+    cy.get("body").should("not.contain", "Unsaved");
+    Object.entries(typedValues).forEach(([settingName, value]) => {
+      getSettingRow(settingName).find("input").should("have.value", value);
+    });
 
-    //Change autostart_agent_repair_interval
-    cy.get('[aria-label="Row-autostart_agent_repair_interval"]')
-      .find(".pf-v6-c-form-control")
-      .type("{selectAll}86410");
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-autostart_agent_repair_interval"]')
-      .find('[aria-label="SaveAction"]')
-      .click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-    cy.get('[aria-label="Row-autostart_agent_repair_interval"]')
-      .find(".pf-v6-c-form-control input")
-      .should("have.value", "86410");
-
-    //Change autostart_on_start
-    cy.get('[aria-label="Row-autostart_on_start"]').find(".pf-v6-c-switch").click();
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-autostart_on_start"]').find('[aria-label="SaveAction"]').click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-
-    //Change available_versions_to_keep
-    cy.get('[aria-label="Row-available_versions_to_keep"]')
-      .find(".pf-v6-c-form-control")
-      .type("{selectAll}110");
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-available_versions_to_keep"]')
-      .find('[aria-label="SaveAction"]')
-      .click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-    cy.get('[aria-label="Row-available_versions_to_keep"]')
-      .find(".pf-v6-c-form-control input")
-      .should("have.value", "110");
-
-    // specific to ISO
-    if (isIso) {
-      // Change enable_batched_partial_compiles
-      cy.get('[aria-label="Row-enable_batched_partial_compiles"]').find(".pf-v6-c-switch").click();
-
-      cy.get('[data-testid="Warning"]').should("exist");
-      cy.get('[aria-label="Row-enable_batched_partial_compiles"]')
-        .find('[aria-label="SaveAction"]')
-        .click();
-      cy.get('[data-testid="Warning"]').should("not.exist");
-
-      // Change lsm_expert_mode
-      cy.get('[aria-label="Row-enable_lsm_expert_mode"]').find(".pf-v6-c-switch").click();
-
-      cy.get('[data-testid="Warning"]').should("exist");
-      cy.get('[aria-label="Row-enable_lsm_expert_mode"]').find('[aria-label="SaveAction"]').click();
-      cy.get('[data-testid="Warning"]').should("not.exist");
-
-      // Change enable_lsm_transfer_optimization
-      cy.get('[aria-label="Row-enable_lsm_transfer_optimization"]').find(".pf-v6-c-switch").click();
-
-      cy.get('[data-testid="Warning"]').should("exist");
-      cy.get('[aria-label="Row-enable_lsm_transfer_optimization"]')
-        .find('[aria-label="SaveAction"]')
-        .click();
-      cy.get('[data-testid="Warning"]').should("not.exist");
-
-      // Change lsm_partial_compile
-      cy.get('[aria-label="Row-lsm_partial_compile"]').find(".pf-v6-c-switch").click();
-
-      cy.get('[data-testid="Warning"]').should("exist");
-      cy.get('[aria-label="Row-lsm_partial_compile"]').find('[aria-label="SaveAction"]').click();
-      cy.get('[data-testid="Warning"]').should("not.exist");
-    }
-
-    //change environment_metrics_retention
-    cy.get('[aria-label="Row-environment_metrics_retention"]')
-      .find(".pf-v6-c-form-control")
-      .type("{selectAll}375");
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-environment_metrics_retention"]')
-      .find('[aria-label="SaveAction"]')
-      .click();
-
-    //change notification_retention
-    cy.get('[aria-label="Row-notification_retention"]')
-      .find(".pf-v6-c-form-control")
-      .type("{selectAll}375");
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-notification_retention"]').find('[aria-label="SaveAction"]').click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-    cy.get('[aria-label="Row-notification_retention"]')
-      .find(".pf-v6-c-form-control input")
-      .should("have.value", "375");
-
-    //Change protected_environment
-    cy.get('[aria-label="Row-protected_environment"]').find(".pf-v6-c-switch").click();
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-protected_environment"]').find('[aria-label="SaveAction"]').click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-
-    //Change recompile_backoff
-    cy.get('[aria-label="Row-recompile_backoff"]')
-      .find(".pf-v6-c-form-control")
-      .type("{selectAll}2");
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-recompile_backoff"]').find('[aria-label="SaveAction"]').click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-    cy.get('[aria-label="Row-recompile_backoff"]')
-      .find(".pf-v6-c-form-control input")
-      .should("have.value", "2");
-
-    //Change reset_deploy_progress_on_start
-    cy.get('[aria-label="Row-reset_deploy_progress_on_start"]').find(".pf-v6-c-switch").click();
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-reset_deploy_progress_on_start"]')
-      .find('[aria-label="SaveAction"]')
-      .click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-
-    //Change resource_action_logs_retention
-    cy.get('[aria-label="Row-resource_action_logs_retention"]')
-      .find(".pf-v6-c-form-control")
-      .type("{selectAll}8");
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-resource_action_logs_retention"]')
-      .find('[aria-label="SaveAction"]')
-      .click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-    cy.get('[aria-label="Row-resource_action_logs_retention"]')
-      .find(".pf-v6-c-form-control input")
-      .should("have.value", "8");
-
-    //change server_compile
-    cy.get('[aria-label="Row-server_compile"]').find(".pf-v6-c-switch").click();
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-server_compile"]').find('[aria-label="SaveAction"]').click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-
-    //re-enable to delete env
-    cy.get('[aria-label="Row-protected_environment"]').find(".pf-v6-c-switch").click();
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-protected_environment"]').find('[aria-label="SaveAction"]').click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
+    // Change protected_environment, then change it back so the environment can be deleted
+    getSettingRow("protected_environment").find(".pf-v6-c-switch").click();
+    saveSettingChanges(1);
+    getSettingRow("protected_environment").find(".pf-v6-c-switch").click();
+    saveSettingChanges(1);
 
     cy.get(".pf-v6-c-tabs__list").find("button").contains("Environment").click();
     deleteEnv(testName(6), testProjectName(6));

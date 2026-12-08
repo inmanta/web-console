@@ -5,6 +5,9 @@ export interface TabDescriptor<K extends string> {
   id: K;
   title: string;
   icon: React.ReactNode;
+
+  /** Shown after the title, such as a Badge with a count. */
+  badge?: React.ReactNode;
   view: React.ReactNode;
   isDisabled?: boolean;
   ref?: React.MutableRefObject<HTMLElement | undefined>;
@@ -69,6 +72,7 @@ export const IconTabs = <Key extends string>({
             <>
               <TabTitleIcon>{tab.icon}</TabTitleIcon>
               <TabTitleText>{tab.title}</TabTitleText>
+              {tab.badge}
             </>
           }
         >
