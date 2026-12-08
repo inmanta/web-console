@@ -1,11 +1,12 @@
 import { act } from "react";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import * as InstanceEvent from "@inmanta/web-console-feature-lsm/Slices/Events/Test/mockData";
 import { Service, Pagination } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { EventsPageComposer } from "../Test/testSetup";
+import { Events } from "./Events";
 
 /** Test with the whole events page rendered */
 describe("Given the Events Page", () => {
@@ -42,9 +43,7 @@ describe("Given the Events Page", () => {
         })
       );
 
-      const { component } = new EventsPageComposer().compose(Service.a);
-
-      render(component);
+      renderWithProviders(<Events service={Service.a} instanceId="id1" />);
 
       const initialRows = await screen.findAllByRole("row", {
         name: "Event table row",
@@ -92,9 +91,7 @@ describe("Given the Events Page", () => {
         });
       })
     );
-    const { component } = new EventsPageComposer().compose(Service.a);
-
-    render(component);
+    renderWithProviders(<Events service={Service.a} instanceId="id1" />);
 
     const initialRows = await screen.findAllByRole("row", {
       name: "Event table row",
@@ -156,9 +153,7 @@ describe("Given the Events Page", () => {
         })
       );
 
-      const { component } = new EventsPageComposer().compose(Service.a);
-
-      render(component);
+      renderWithProviders(<Events service={Service.a} instanceId="id1" />);
 
       const initialRows = await screen.findAllByRole("row", {
         name: "Event table row",

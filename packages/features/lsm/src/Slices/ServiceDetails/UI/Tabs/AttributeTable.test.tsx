@@ -1,13 +1,11 @@
 import { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { AttributeModel, ServiceModel } from "@inmanta/web-console-core";
-import { MockedDependencyProvider, Service } from "@inmanta/web-console-test-utils";
+import { Service } from "@inmanta/web-console-test-utils";
 import { multiNestedEditable } from "@inmanta/web-console-test-utils/Data/Service/EmbeddedEntity";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { AttributeTable } from "./AttributeTable";
 
 const axe = configureAxe({
@@ -36,17 +34,7 @@ const attribute2: AttributeModel = {
 };
 
 function setup(service: ServiceModel) {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider>
-          <AttributeTable service={service} />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return component;
+  return <AttributeTable service={service} />;
 }
 
 test("GIVEN AttributeTable WHEN passed no attributes THEN the empty container is shown", async () => {
@@ -56,7 +44,7 @@ test("GIVEN AttributeTable WHEN passed no attributes THEN the empty container is
     embedded_entities: [],
   });
 
-  render(component);
+  renderWithProviders(component);
   expect(screen.getByText("No attributes found for the service")).toBeVisible();
 
   await act(async () => {
@@ -73,7 +61,7 @@ test("GIVEN AttributeTable WHEN passed 1 attribute THEN 1 row is shown", async (
     embedded_entities: [],
   });
 
-  render(component);
+  renderWithProviders(component);
 
   expect(await screen.findByRole("row", { name: "Row-order_id" })).toBeVisible();
 
@@ -91,7 +79,7 @@ test("GIVEN AttributeTable WHEN passed 2 attributes THEN 2 rows are shown", asyn
     embedded_entities: [],
   });
 
-  render(component);
+  renderWithProviders(component);
 
   expect(await screen.findByRole("row", { name: "Row-order_id" })).toBeVisible();
   expect(await screen.findByRole("row", { name: "Row-service_mtu" })).toBeVisible();
@@ -109,7 +97,7 @@ test("GIVEN AttributeTable WHEN passed no attributes but some embedded entities 
     attributes: [],
   });
 
-  render(component);
+  renderWithProviders(component);
 
   expect(await screen.findByRole("row", { name: "Row-circuits" })).toBeVisible();
 
@@ -127,7 +115,7 @@ test("GIVEN AttributeTable WHEN passed 2 attributes THEN 2 rows are shown", asyn
     embedded_entities: [],
   });
 
-  render(component);
+  renderWithProviders(component);
 
   expect(await screen.findByRole("row", { name: "Row-order_id" })).toBeVisible();
   expect(await screen.findByRole("row", { name: "Row-service_mtu" })).toBeVisible();
@@ -146,7 +134,7 @@ test("GIVEN AttributeTable WHEN passed embedded attributes THEN expendable rows 
     embedded_entities: multiNestedEditable,
   });
 
-  render(component);
+  renderWithProviders(component);
 
   //default embedded entity
   expect(await screen.findByRole("row", { name: "Row-bandwidth" })).toBeVisible();

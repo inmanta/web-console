@@ -1,33 +1,22 @@
 import { Route, Routes } from "react-router";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { HttpResponse, delay, http } from "msw";
 import { getShortUuidFromRaw } from "@inmanta/web-console-core";
 import { Page } from "@inmanta/web-console-feature-lsm/Slices/ServiceDetails/UI/Page";
-import { Service, Callback, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { Service, Callback } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 
 const server = setupTestServer();
 
 function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter initialEntries={[`/lsm/catalog/${Service.a.name}/details`]}>
-        <MockedDependencyProvider>
-          <Routes>
-            <Route path="/lsm/catalog/:service/details" element={<Page />} />
-          </Routes>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  renderWithProviders(
+    <Routes>
+      <Route path="/lsm/catalog/:service/details" element={<Page />} />
+    </Routes>,
+    { initialEntries: [`/lsm/catalog/${Service.a.name}/details`] }
   );
-
-  return {
-    component,
-  };
 }
 
 test("GIVEN ServiceDetails WHEN click on callbacks tab THEN shows callbacks tab", async () => {
@@ -44,9 +33,7 @@ test("GIVEN ServiceDetails WHEN click on callbacks tab THEN shows callbacks tab"
   server.listen();
   const shortenUUID = getShortUuidFromRaw(Callback.list[0].callback_id);
 
-  const { component } = setup();
-
-  render(component);
+  setup();
 
   const callbacksButton = await screen.findByRole("tab", { name: "Callbacks" });
 
