@@ -286,11 +286,10 @@ describe("EnvironmentSelector", () => {
 
     render(setup(onSelectEnv, { method: "jwt" }));
 
-    await waitFor(() => {
-      expect(screen.queryByText("test_user")).not.toBeInTheDocument();
-    });
-
     expect(await screen.findByText("test-env1 (default)")).toBeVisible();
+    await waitFor(() => expect(testClient.isFetching()).toBe(0));
+
+    expect(screen.queryByText("test_user")).not.toBeInTheDocument();
   });
 
   test("GIVEN EnvironmentSelector WHEN jwt auth is enabled will display fetched username on load", async () => {

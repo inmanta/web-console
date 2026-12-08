@@ -8,6 +8,7 @@ import {
 import { TestMemoryRouter } from "./TestMemoryRouter";
 import { testClient } from "./react-query-setup";
 
+/** The options of `renderWithProviders`: the url to start at, and `MockedDependencyProvider`'s props. */
 export interface RenderWithProvidersOptions extends MockedDependencyProviderProps {
   /**
    * The history of the router; the last entry is the current url. Defaults to `/?env=aaa`.
@@ -21,10 +22,6 @@ export interface RenderWithProvidersOptions extends MockedDependencyProviderProp
  *
  * @example
  * renderWithProviders(<Page />, { features: [lsmFeature], initialEntries: ["/?env=aaa&state=up"] });
- *
- * @param ui - the component to render
- * @param options - the url to start at, and the dependencies to provide (`MockedDependencyProvider`'s props)
- * @returns the result of `render`
  */
 export function renderWithProviders(
   ui: React.ReactNode,
