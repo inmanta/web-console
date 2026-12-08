@@ -1,0 +1,4 @@
+description: Jenkins no longer builds the same commit twice when the runners are busy.
+change-type: patch
+destination-branches: [master, iso9]
+sections: {}

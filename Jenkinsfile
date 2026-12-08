@@ -12,7 +12,6 @@ pipeline {
         ansiColor('xterm')
     }
     triggers{
-        pollSCM('* * * * *')
         cron(BRANCH_NAME ==~ /master|iso[0-9]+/ ? "H H(2-5) * * *" : "")
     }
     environment {
