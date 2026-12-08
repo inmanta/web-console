@@ -30,7 +30,7 @@ export interface StatusLicense {
 // These are not local feature flags.
 export type Feature = "core.resource" | "lsm.order" | "ui.ui";
 
-export type Extention = "support" | "lsm";
+export type Extension = "support" | "lsm";
 
 export const FEATURE_LIST: Record<string, Feature> = {
   resource: "core.resource",
@@ -38,7 +38,7 @@ export const FEATURE_LIST: Record<string, Feature> = {
   composer: "ui.ui",
 };
 
-export const EXTENSION_LIST: Record<string, Extention> = {
+export const EXTENSION_LIST: Record<string, Extension> = {
   support: "support",
   lsm: "lsm",
 };

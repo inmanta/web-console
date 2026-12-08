@@ -23,9 +23,9 @@ import { Page } from "./Page";
 // Mock usePatch and usePut before the test
 const mockPatchFn = vi.fn();
 const mockPutFn = vi.fn();
-vi.mock("@inmanta/web-console-core/Queries/Helpers/useQueries", async (importActual) => {
+vi.mock("@inmanta/web-console-core/Queries/Helpers/requestHooks", async (importActual) => {
   const actual =
-    await importActual<typeof import("@inmanta/web-console-core/Queries/Helpers/useQueries")>();
+    await importActual<typeof import("@inmanta/web-console-core/Queries/Helpers/requestHooks")>();
 
   return {
     ...actual,

@@ -1,6 +1,6 @@
 import { PageSize } from "@inmanta/web-console-core";
 import { getUrl } from "./getUrl";
-import { GetInstanceEventParams } from "./useGetEvents";
+import { GetInstanceEventParams } from "./useGetInstanceEvents";
 
 describe("getUrl for events ", () => {
   const serviceName = "service_a";

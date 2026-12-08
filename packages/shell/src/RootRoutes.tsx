@@ -3,14 +3,14 @@ import { RouteObject } from "react-router";
 import { FeatureModule, getFeatureRoutes } from "@inmanta/web-console-core";
 import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
 import { LoginPage } from "@inmanta/web-console-shell/Slices/Login";
+import { AuthenticatedOutlet } from "./AuthenticatedOutlet";
 import { PageFrame } from "./Components";
 import { DefaultRoute } from "./Components/DefaultRoute";
-import { PrimaryPageManager } from "./PrimaryPageManager";
-import { RouteOutlet } from "./RouteOutlet";
 import { RuntimeFeatureRoutes } from "./RuntimeFeatures/RuntimeFeatureRoutes";
+import { createPageManager } from "./createPageManager";
 
 /**
- * Builds the route objects of the app, to be rendered inside the `Root` layout.
+ * Builds the route objects of the app, to be rendered inside `GlobalSetup`.
  *
  * The page routes are registered on the data router itself instead of in descendant `<Routes>`
  * under a `/*` route. React Router compiles splats to `(.*)$` without the `s` flag, so a splat
@@ -27,12 +27,12 @@ export const createRootRoutes = (
   features: FeatureModule[]
 ): RouteObject[] => {
   const routeManager = PrimaryRouteManager(basePathname, getFeatureRoutes(features));
-  const pages = PrimaryPageManager(routeManager.getRoutes(), features).getPages();
+  const pages = createPageManager(routeManager.getRoutes(), features).getPages();
 
   return [
     { path: `${basePathname}/login`, element: <LoginPage /> },
     {
-      element: <RouteOutlet />,
+      element: <AuthenticatedOutlet />,
       children: [
         { path: "/", element: <DefaultRoute /> },
         { path: basePathname, element: <DefaultRoute /> },

@@ -7,7 +7,7 @@ import { SUGGESTION_NAMESPACES } from "@inmanta/web-console-core/FormState/Sugge
 import { EnvironmentDetails, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { useSuggestedValues } from "./useSuggestions";
+import { useSuggestedValues } from "./useSuggestedValues";
 
 const wrapper = ({ children }: { children: React.ReactNode }) => {
   return (

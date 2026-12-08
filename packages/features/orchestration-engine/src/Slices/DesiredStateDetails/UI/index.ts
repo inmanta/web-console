@@ -1,1 +1,1 @@
-export { Provider as DesiredStateDetailsPage } from "./Page";
+export { DesiredStateDetailsPage } from "./Page";

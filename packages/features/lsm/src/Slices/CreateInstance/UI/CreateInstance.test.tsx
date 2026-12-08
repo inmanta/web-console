@@ -26,9 +26,9 @@ const axe = configureAxe({
 
 // Mock usePost before the test
 const postMock = vi.fn();
-vi.mock("@inmanta/web-console-core/Queries/Helpers/useQueries", async (importActual) => {
+vi.mock("@inmanta/web-console-core/Queries/Helpers/requestHooks", async (importActual) => {
   const actual =
-    await importActual<typeof import("@inmanta/web-console-core/Queries/Helpers/useQueries")>();
+    await importActual<typeof import("@inmanta/web-console-core/Queries/Helpers/requestHooks")>();
 
   return {
     ...actual,

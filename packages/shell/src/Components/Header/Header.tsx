@@ -20,7 +20,7 @@ import { Badge } from "@inmanta/web-console-shell/Slices/Notification/UI/Badge";
 import { APIActionsButton } from "./Actions/APIActionsButton";
 import { DocumentationLinks } from "./Actions/DocumentationLinks";
 import { StatusButton } from "./Actions/StatusButton";
-import { EnvSelectorWithProvider } from "./EnvSelector";
+import { EnvSelectorWithQueries } from "./EnvSelector";
 
 /**
  * Properties for the Header component.
@@ -90,7 +90,7 @@ export const Header: React.FC<Props> = ({ noEnv, onNotificationsToggle }) => {
                 <APIActionsButton />
               </ToolbarGroup>
               <ToolbarItem>
-                <EnvSelectorWithProvider />
+                <EnvSelectorWithQueries />
               </ToolbarItem>
             </ToolbarContent>
           </Toolbar>

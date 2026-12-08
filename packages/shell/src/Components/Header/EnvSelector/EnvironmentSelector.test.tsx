@@ -35,7 +35,7 @@ const EnvSelectorWrapper = ({
 }) => {
   const environments = useGetEnvironments().useOneTime(true);
   const projects = useGetProjects().useOneTime();
-  // Production provides this via PageFrame; tests need their own stateful Provider, otherwise
+  // Production provides this via PageFrameLayout; tests need their own stateful Provider, otherwise
   // the toggle falls back to the context's default no-op setIsOpen and never actually opens.
   const [isOpen, setIsOpen] = useState(false);
 

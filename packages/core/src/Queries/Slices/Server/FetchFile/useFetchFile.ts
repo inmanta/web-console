@@ -10,11 +10,11 @@ interface RawResponse {
 }
 
 /**
- * Fetches a file from the server and returns the content as a string.
+ * A mutation that fetches a file from the server when it runs, and resolves to its content.
  * @param fileId - The ID of the file to fetch.
- * @returns A string containing the file content.
+ * @returns The mutation result, with the file content as its data.
  */
-export const useGetFile = (fileId: string) => {
+export const useFetchFile = (fileId: string) => {
   const { environmentHandler } = useContext(DependencyContext);
   const env = environmentHandler.useId();
   const sanitizeFileId = (fileId: string): string => {

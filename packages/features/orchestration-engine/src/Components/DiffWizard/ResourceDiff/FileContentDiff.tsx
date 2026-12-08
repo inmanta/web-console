@@ -2,7 +2,7 @@ import React from "react";
 import { Alert, AlertActionLink, Button, Content, Flex, FlexItem } from "@patternfly/react-core";
 import { ActionsColumn, Td, Tr } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
-import { useGetFile } from "@inmanta/web-console-core/Queries/Slices/Server";
+import { useFetchFile } from "@inmanta/web-console-core/Queries/Slices/Server";
 import { DiffSideLabels } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/types";
 import { AttributeCells } from "./AttributeCells";
 import { LongValueDiff } from "./LongValueDiff";
@@ -40,8 +40,8 @@ export const FileContentDiff: React.FC<Props> = ({
   toLabel,
   sidesWithValues,
 }) => {
-  const fromFileRequest = useGetFile(fromHash);
-  const toFileRequest = useGetFile(toHash);
+  const fromFileRequest = useFetchFile(fromHash);
+  const toFileRequest = useFetchFile(toHash);
   const fileRequests: (typeof fromFileRequest)[] = [];
 
   if (fromHash) {
