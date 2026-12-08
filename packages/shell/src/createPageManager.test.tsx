@@ -4,7 +4,7 @@ import { userEvent } from "@testing-library/user-event";
 import { FeatureModule, PageLoader } from "@inmanta/web-console-core";
 import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
 import { stubRoute } from "@inmanta/web-console-test-utils";
-import { PrimaryPageManager } from "./PrimaryPageManager";
+import { createPageManager } from "./createPageManager";
 
 const Agents = { route: stubRoute("Agents") };
 const Facts = { route: stubRoute("Facts") };
@@ -32,18 +32,18 @@ const setup = ({ preload, factsPage }: { preload?: boolean; factsPage?: PageLoad
   return {
     loadAgents,
     loadFacts,
-    createPageManager: () => PrimaryPageManager(routes, [feature]),
+    newPageManager: () => createPageManager(routes, [feature]),
   };
 };
 
-describe("PrimaryPageManager", () => {
+describe("createPageManager", () => {
   afterEach(() => {
     vi.useRealTimers();
   });
 
   test("GIVEN the registered routes WHEN getting the pages THEN each page lazily renders the page of its feature", async () => {
-    const { createPageManager, loadAgents } = setup();
-    const pages = createPageManager().getPages();
+    const { newPageManager, loadAgents } = setup();
+    const pages = newPageManager().getPages();
 
     expect(pages.map(({ kind, path }) => ({ kind, path }))).toEqual([
       { kind: "Agents", path: "/agents" },
@@ -59,16 +59,16 @@ describe("PrimaryPageManager", () => {
 
   test("GIVEN a registered route that no feature declares WHEN getting the pages THEN its element is null", () => {
     const routes = PrimaryRouteManager("", [Facts.route]).getRoutes();
-    const pages = PrimaryPageManager(routes, []).getPages();
+    const pages = createPageManager(routes, []).getPages();
 
     expect(pages).toHaveLength(1);
     expect(pages[0].element).toBeNull();
   });
 
   test("GIVEN the page manager is rebuilt WHEN rendering the new page THEN the page is not remounted", async () => {
-    const { createPageManager } = setup();
-    const [first] = createPageManager().getPages();
-    const [second] = createPageManager().getPages();
+    const { newPageManager } = setup();
+    const [first] = newPageManager().getPages();
+    const [second] = newPageManager().getPages();
 
     const { rerender } = render(first.element);
     const page = await screen.findByText("Agents page");
@@ -80,8 +80,8 @@ describe("PrimaryPageManager", () => {
 
   test("GIVEN a page that loads slowly WHEN opening it THEN the loading view only shows after a delay", async () => {
     vi.useFakeTimers();
-    const { createPageManager } = setup({ factsPage: () => new Promise(() => {}) });
-    const [, facts] = createPageManager().getPages();
+    const { newPageManager } = setup({ factsPage: () => new Promise(() => {}) });
+    const [, facts] = newPageManager().getPages();
 
     render(facts.element);
 
@@ -95,8 +95,8 @@ describe("PrimaryPageManager", () => {
   });
 
   test("GIVEN the pages are preloaded WHEN opening a page THEN it renders right away", async () => {
-    const { createPageManager, loadAgents, loadFacts } = setup();
-    const pageManager = createPageManager();
+    const { newPageManager, loadAgents, loadFacts } = setup();
+    const pageManager = newPageManager();
 
     pageManager.preloadPages();
 
@@ -114,9 +114,9 @@ describe("PrimaryPageManager", () => {
 
   test("GIVEN a feature that is not preloaded WHEN preloading the pages THEN its pages are not fetched", async () => {
     vi.useFakeTimers();
-    const { createPageManager, loadAgents, loadFacts } = setup({ preload: false });
+    const { newPageManager, loadAgents, loadFacts } = setup({ preload: false });
 
-    createPageManager().preloadPages();
+    newPageManager().preloadPages();
 
     await act(async () => {
       await vi.runAllTimersAsync();
@@ -143,10 +143,10 @@ describe("PrimaryPageManager", () => {
     });
 
     test("WHEN the app has not reloaded yet THEN it reloads once and keeps the loading view", async () => {
-      const { createPageManager } = setup({
+      const { newPageManager } = setup({
         factsPage: () => Promise.reject(new Error("Failed to fetch")),
       });
-      const [, facts] = createPageManager().getPages();
+      const [, facts] = newPageManager().getPages();
 
       render(facts.element);
 
@@ -160,8 +160,8 @@ describe("PrimaryPageManager", () => {
         .fn<PageLoader>()
         .mockRejectedValueOnce(new Error("Failed to fetch"))
         .mockResolvedValue(FactsPage);
-      const { createPageManager } = setup({ factsPage });
-      const [, facts] = createPageManager().getPages();
+      const { newPageManager } = setup({ factsPage });
+      const [, facts] = newPageManager().getPages();
 
       render(facts.element);
 
@@ -178,9 +178,9 @@ describe("PrimaryPageManager", () => {
 
   test("GIVEN preloading is stopped WHEN the browser is idle THEN no pages are fetched", async () => {
     vi.useFakeTimers();
-    const { createPageManager, loadAgents, loadFacts } = setup();
+    const { newPageManager, loadAgents, loadFacts } = setup();
 
-    const stop = createPageManager().preloadPages();
+    const stop = newPageManager().preloadPages();
 
     stop();
 

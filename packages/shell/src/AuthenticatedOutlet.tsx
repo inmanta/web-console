@@ -4,12 +4,11 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { Initializer } from "@inmanta/web-console-shell/Components/Initializer";
 
 /**
- * Renders a component that checks if the user is authenticated before rendering the child components.
- * If the user is not authenticated, it triggers login flow.
- *
- * @returns The rendered private route component.
+ * The parent of every route except the login page. It starts the login flow when the user has no
+ * token, renders the matched route inside the `Initializer`, and scrolls the page content back to
+ * the top when the path changes.
  */
-export const RouteOutlet = () => {
+export const AuthenticatedOutlet = () => {
   const { authHelper } = useContext(DependencyContext);
   const { pathname } = useLocation();
 

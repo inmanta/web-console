@@ -233,13 +233,16 @@ const whenIdle = (callback: () => void): (() => void) => {
 };
 
 /**
- * Builds the pages of the registered routes from the features that declare them.
+ * Creates the page manager of the registered routes, with the pages of the features that declare
+ * them. Each page is loaded lazily and only once, the loaded pages are kept across page managers,
+ * an error of a page is shown in place of that page, and `preloadPages` loads the pages of the
+ * features that preload them while the browser is idle.
  *
  * @param routes - the registered routes
  * @param features - the features the app ships
  * @returns the page manager
  */
-export function PrimaryPageManager(routes: Route[], features: FeatureModule[]): PageManager {
+export function createPageManager(routes: Route[], features: FeatureModule[]): PageManager {
   const featureRoutes = features.flatMap(({ routes, preload = true }) =>
     routes.map(({ route, page }) => ({ kind: route("").kind, page, preload }))
   );
