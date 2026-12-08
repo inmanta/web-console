@@ -1774,7 +1774,7 @@ __metadata:
     "@inmanta/web-console-feature-user-management": "workspace:^"
     "@inmanta/web-console-shell": "workspace:^"
     "@inmanta/web-console-test-utils": "workspace:^"
-    "@module-federation/vite": "npm:1.25.1"
+    "@module-federation/vite": "npm:1.25.3"
     "@patternfly/react-core": "npm:^6.7.0"
     "@tanstack/react-query": "npm:^5.108.4"
     "@testing-library/dom": "npm:^10.4.2"
@@ -1830,7 +1830,7 @@ __metadata:
     "@inmanta/web-console-core": "workspace:^"
     "@inmanta/web-console-test-utils": "workspace:^"
     "@inmanta/web-console-ui": "workspace:^"
-    "@module-federation/vite": "npm:1.25.1"
+    "@module-federation/vite": "npm:1.25.3"
     "@patternfly/react-core": "npm:^6.7.0"
     "@patternfly/react-icons": "npm:^6.7.0"
     "@testing-library/dom": "npm:^10.4.2"
@@ -2688,14 +2688,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@module-federation/dts-plugin@npm:2.9.4":
-  version: 2.9.4
-  resolution: "@module-federation/dts-plugin@npm:2.9.4"
+"@module-federation/dts-plugin@npm:2.9.5":
+  version: 2.9.5
+  resolution: "@module-federation/dts-plugin@npm:2.9.5"
   dependencies:
-    "@module-federation/error-codes": "npm:2.9.4"
-    "@module-federation/managers": "npm:2.9.4"
-    "@module-federation/sdk": "npm:2.9.4"
-    "@module-federation/third-party-dts-extractor": "npm:2.9.4"
+    "@module-federation/error-codes": "npm:2.9.5"
+    "@module-federation/managers": "npm:2.9.5"
+    "@module-federation/sdk": "npm:2.9.5"
+    "@module-federation/third-party-dts-extractor": "npm:2.9.5"
     adm-zip: "npm:^0.6.1"
     isomorphic-ws: "npm:5.0.0"
     undici: "npm:7.30.1"
@@ -2706,71 +2706,71 @@ __metadata:
   peerDependenciesMeta:
     vue-tsc:
       optional: true
-  checksum: 10/83eb2c9a8b89871753dc888697ac38c4f9793a16062d45eb75a2e9eb891bbfab656cbb51ed8740c507540f42d5319a31ae3c400df0abfc6ef9404f84a08b996b
+  checksum: 10/9d651a1d5cd5783c1cff801017086c0333fdb0082ffb156c1fcc6c2c3247ec28491fec5df62085056bac5604eec80c5695dc541efe1f336914d6b7f4eccbfc3e
   languageName: node
   linkType: hard
 
-"@module-federation/error-codes@npm:2.9.4":
-  version: 2.9.4
-  resolution: "@module-federation/error-codes@npm:2.9.4"
-  checksum: 10/ea2dfa450a568af975f046a0af402a29797662c7926b6e365d580acc2b3761d50f289e0e759ed30c44aa44d343addf28a42ff86f64c98abf04c10ed4e12fa52a
+"@module-federation/error-codes@npm:2.9.5":
+  version: 2.9.5
+  resolution: "@module-federation/error-codes@npm:2.9.5"
+  checksum: 10/ba3f642c66c8924dcc96c4a6e52cd93a0a4612c4ff88d01435a5223e193b61123000bb9b10afca6dbf052d68db345173c0dfa6020c801ef743172b13c6dcdc38
   languageName: node
   linkType: hard
 
-"@module-federation/managers@npm:2.9.4":
-  version: 2.9.4
-  resolution: "@module-federation/managers@npm:2.9.4"
+"@module-federation/managers@npm:2.9.5":
+  version: 2.9.5
+  resolution: "@module-federation/managers@npm:2.9.5"
   dependencies:
-    "@module-federation/sdk": "npm:2.9.4"
-  checksum: 10/75ca18407b7d063fbcbca884b7d41f5646dac68149e91f1fbf3c334e8a2c962d49fdcf9aa48923ec9188b7f93186f3b9756527060a6ae86b067d93d6a397c03e
+    "@module-federation/sdk": "npm:2.9.5"
+  checksum: 10/3f406375ad4f51c2fdfb2aa8df909a61ef4c69becfc2b6346ad5d8ef789232b2a18718a1357eec7cd9f27fe555eea9c1f8be555d245b463c6b7c8b22353b5c01
   languageName: node
   linkType: hard
 
-"@module-federation/runtime-core@npm:2.9.4":
-  version: 2.9.4
-  resolution: "@module-federation/runtime-core@npm:2.9.4"
+"@module-federation/runtime-core@npm:2.9.5":
+  version: 2.9.5
+  resolution: "@module-federation/runtime-core@npm:2.9.5"
   dependencies:
-    "@module-federation/error-codes": "npm:2.9.4"
-    "@module-federation/sdk": "npm:2.9.4"
-  checksum: 10/4727667231acf1cf3a8fbb2958fe15863967557463280adfd03fef366c177fc30378939ec151d9992a6d17dc4f786b1524d8105b85139209877011ed1f0bbb50
+    "@module-federation/error-codes": "npm:2.9.5"
+    "@module-federation/sdk": "npm:2.9.5"
+  checksum: 10/06c005bb348b7409f0590964eaf8ac5afb74cf86ef94bf5339b6076de61ec553f6c6dcde3b57d3433acb5add5886bdb16ecb0dc4417c98c837c1c1a9f30baf73
   languageName: node
   linkType: hard
 
-"@module-federation/runtime@npm:2.9.4":
-  version: 2.9.4
-  resolution: "@module-federation/runtime@npm:2.9.4"
+"@module-federation/runtime@npm:2.9.5":
+  version: 2.9.5
+  resolution: "@module-federation/runtime@npm:2.9.5"
   dependencies:
-    "@module-federation/error-codes": "npm:2.9.4"
-    "@module-federation/runtime-core": "npm:2.9.4"
-    "@module-federation/sdk": "npm:2.9.4"
-  checksum: 10/4c7ea3d089f8f97d6eaeb0c4bc3ec569981e87bfd73ea079cb6aac4517b74a42d0c6f405630b6c240c150a069ce9837d79ca24d0c8bead0fbf909b46708549ef
+    "@module-federation/error-codes": "npm:2.9.5"
+    "@module-federation/runtime-core": "npm:2.9.5"
+    "@module-federation/sdk": "npm:2.9.5"
+  checksum: 10/434d6cc40fce3f37036ceb3ad2dcfe00454e63698a4c5599ffe76e83984c01e1a584232adba42c4734305cc616b6a01adbdbb1fe15f0816cd1e6f063855fa4c5
   languageName: node
   linkType: hard
 
-"@module-federation/sdk@npm:2.9.4":
-  version: 2.9.4
-  resolution: "@module-federation/sdk@npm:2.9.4"
-  checksum: 10/726b9cdb81809854ebc18cead89eca16fb4b40237b341ef8434ff87d9110a725ac4f04ab9ac7f2d5ccec0456b21b0d80468090d61dd6f8bf0e49b888fb60e4b7
+"@module-federation/sdk@npm:2.9.5":
+  version: 2.9.5
+  resolution: "@module-federation/sdk@npm:2.9.5"
+  checksum: 10/adf09113643a2ab325e94ac986f6cb2024c878c35307fe821e191bc32dcdb52912bb1fb95e7e05c48141cc0bac3a4cb460b57eb950de77e29d64df419ec69a9d
   languageName: node
   linkType: hard
 
-"@module-federation/third-party-dts-extractor@npm:2.9.4":
-  version: 2.9.4
-  resolution: "@module-federation/third-party-dts-extractor@npm:2.9.4"
-  checksum: 10/f7dd12c1cf93849e0ecaba6d4e91373009c8e344580a5b041bce4dceacee4fc8c5b46db742d075076722fe4878692bfae95a86a84aca31d62b8bf90c586f47d1
+"@module-federation/third-party-dts-extractor@npm:2.9.5":
+  version: 2.9.5
+  resolution: "@module-federation/third-party-dts-extractor@npm:2.9.5"
+  checksum: 10/206af995a708e317ec60510322d863879fd3628cc40578cb3aadeb7f70e89779d560b3ac0b1fcd6cb34e0e8c0957d5e9c3a2f5d46bf345e8c7d9b5de7ea392b2
   languageName: node
   linkType: hard
 
-"@module-federation/vite@npm:1.25.1":
-  version: 1.25.1
-  resolution: "@module-federation/vite@npm:1.25.1"
+"@module-federation/vite@npm:1.25.3":
+  version: 1.25.3
+  resolution: "@module-federation/vite@npm:1.25.3"
   dependencies:
-    "@module-federation/dts-plugin": "npm:2.9.4"
-    "@module-federation/runtime": "npm:2.9.4"
-    "@module-federation/sdk": "npm:2.9.4"
+    "@module-federation/dts-plugin": "npm:2.9.5"
+    "@module-federation/runtime": "npm:2.9.5"
+    "@module-federation/sdk": "npm:2.9.5"
   peerDependencies:
     vite: ^5.1.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
-  checksum: 10/a2e7ffce939918d4b9e6fa2c82f55929e9b0069d99fed24ddfa86ad1f1582fdb3113ab63470ebc2677182de72bd210f7c1a0a705fc8ca44f0ca90092680b9f86
+  checksum: 10/d8780fca71af4806a4987b939f117a9c1f7a83e504549dcc29f24c09873e81a09bdf1d873abff240097bf5e238aee0572e0732cbf2613af4dab5f2caff7b3145
   languageName: node
   linkType: hard
 
