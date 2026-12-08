@@ -1,5 +1,5 @@
+import { FilterWithDefaultHandling } from "@inmanta/web-console-core/Domain/DesiredStateFilter";
 import { DesiredStateVersionStatus } from "@inmanta/web-console-core/Domain/DesiredStateVersion";
-import { Filter } from "@inmanta/web-console-feature-orchestration-engine/Slices/DesiredState/Core/Types";
 
 export type CompareSelection = number | undefined;
 
@@ -11,7 +11,9 @@ export type CompareSelection = number | undefined;
  * to keep the view relevant. Setting `disregardDefault` in the URL signals the user
  * explicitly cleared those defaults, so they are not re-applied.
  */
-export const applyFilterDefaults = (filter: Filter): Filter =>
+export const applyFilterDefaults = (
+  filter: FilterWithDefaultHandling
+): FilterWithDefaultHandling =>
   !filter.disregardDefault && !filter.status
     ? {
         ...filter,

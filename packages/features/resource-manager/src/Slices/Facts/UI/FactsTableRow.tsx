@@ -22,7 +22,19 @@ interface Props {
   showExpandColumn: boolean;
 }
 
-export const FactsRow: React.FC<Props> = memo(
+/**
+ * A row of the facts table. A long or structured value expands into a row below it.
+ *
+ * @props {Props} props - The props of the component.
+ *  @prop {Pick<Fact, "name" | "updated" | "value" | "resource_id">} row - The fact.
+ *  @prop {ClassifiedAttribute} attribute - The fact's value, classified for display.
+ *  @prop {number} rowIndex - The index of the row.
+ *  @prop {number} numberOfColumns - The number of columns, for the expanded row.
+ *  @prop {boolean} showExpandColumn - Whether the table has an expand column.
+ *
+ * @returns {React.FC<Props>} The table row.
+ */
+export const FactsTableRow: React.FC<Props> = memo(
   ({ row, attribute, rowIndex, numberOfColumns, showExpandColumn }) => {
     const { routeManager } = useContext(DependencyContext);
     const { isExpandable, isExpanded, toggleExpanded } = useAttributeExpansion(attribute);

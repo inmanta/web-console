@@ -45,3 +45,32 @@ test("Given a PageContainer with actions and a description, then the description
     title.parentElement
   );
 });
+
+test("Given a PageContainer with a toolbar, then it renders in the title section, outside the scrolling content", () => {
+  render(
+    <PageContainer pageTitle="My Page" toolbar={<div>toolbar</div>}>
+      <div>content</div>
+    </PageContainer>
+  );
+
+  const titleSection = screen
+    .getByRole("heading", { level: 1, name: "My Page" })
+    .closest("section");
+  const toolbar = screen.getByText("toolbar");
+
+  expect(titleSection).toContainElement(toolbar);
+  expect(titleSection).not.toContainElement(screen.getByText("content"));
+});
+
+test("Given a PageContainer with a title addon, then it renders next to the h1, not inside it", () => {
+  render(
+    <PageContainer pageTitle="My Page" titleAddon={<span>42</span>}>
+      <div>content</div>
+    </PageContainer>
+  );
+
+  const title = screen.getByRole("heading", { level: 1, name: "My Page" });
+
+  expect(screen.getByText("42")).toBeVisible();
+  expect(title).not.toContainElement(screen.getByText("42"));
+});

@@ -1,6 +1,6 @@
 import { Resource, words } from "@inmanta/web-console-core";
 import { createTablePresenter } from "@inmanta/web-console-ui/Presenters";
-import { ResourceRow } from "./ResourceTableRow";
+import { ResourceRow } from "./ResourcesTableRow";
 
 /**
  * Table presenter for the resources page.

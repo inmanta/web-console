@@ -10,16 +10,23 @@ import { FilterDrawer, countActiveFilters } from "@inmanta/web-console-ui/Compon
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer";
 import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
+import { CompileReportsTable } from "./CompileReportsTable";
 import { CompileReportsTableControls } from "./CompileReportsTableControls";
+import { createCompileReportsTablePresenter } from "./CompileReportsTablePresenter";
 import { ConnectedFilterWidget } from "./FilterWidget";
-import { TableProvider } from "./TableProvider";
 
+/**
+ * The compile reports page: a filterable, paginated list of the compile reports.
+ *
+ * @returns {React.FC} The compile reports page.
+ */
 export const Page: React.FC = () => {
+  const tablePresenter = useMemo(() => createCompileReportsTablePresenter(), []);
   const { currentPage, setCurrentPage, pageSize, setPageSize, filter, setFilter, sort, setSort } =
     usePaginatedTable<Filter>({
       route: "CompileReports",
       defaultSort: { name: "requested", order: "desc" },
-      filterKeys: { requested: "DateRange", success: "Boolean" },
+      filterKeys: { requested: "DateRange" },
     });
 
   const [isDrawerExpanded, setIsDrawerExpanded] = useState(false);
@@ -83,9 +90,10 @@ export const Page: React.FC = () => {
           ) : (
             <Stack hasGutter style={{ flex: "1 1 auto", minHeight: 0, height: "100%" }}>
               <StackItem isFilled style={{ minHeight: 0, height: "100%", overflow: "auto" }}>
-                <TableProvider
-                  compileReports={data.data}
+                <CompileReportsTable
                   aria-label="CompileReportsView-Success"
+                  rows={tablePresenter.createRows(data.data)}
+                  tablePresenter={tablePresenter}
                   sort={sort}
                   setSort={setSort}
                 />

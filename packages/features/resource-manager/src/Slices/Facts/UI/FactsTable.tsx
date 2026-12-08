@@ -4,8 +4,8 @@ import { Sort } from "@inmanta/web-console-core";
 import { Fact } from "@inmanta/web-console-core/Domain/Fact";
 import { SortKey } from "@inmanta/web-console-core/Domain/FactFilter";
 import { useClassifiedRows } from "@inmanta/web-console-ui/Components/AttributeList";
-import { FactsRow } from "./FactsRow";
 import { FactsTablePresenter } from "./FactsTablePresenter";
+import { FactsTableRow } from "./FactsTableRow";
 
 interface Props {
   rows: Fact[];
@@ -55,7 +55,7 @@ export const FactsTable: React.FC<Props> = ({ rows, tablePresenter, sort, setSor
         </Tr>
       </Thead>
       {classifiedRows.map(({ row, attribute }, rowIndex) => (
-        <FactsRow
+        <FactsTableRow
           row={row}
           attribute={attribute}
           key={row.id}

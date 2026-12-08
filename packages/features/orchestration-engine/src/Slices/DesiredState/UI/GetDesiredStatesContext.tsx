@@ -4,11 +4,11 @@ import {
   CurrentPage,
   initialCurrentPage,
 } from "@inmanta/web-console-core/Common/UrlState/useUrlStateWithCurrentPage";
-import { Filter } from "@inmanta/web-console-feature-orchestration-engine/Slices/DesiredState/Core/Types";
+import { FilterWithDefaultHandling } from "@inmanta/web-console-core/Domain/DesiredStateFilter";
 import { CompareSelection } from "./Utils";
 
 interface GetDesiredStatesProvider {
-  filter: Filter;
+  filter: FilterWithDefaultHandling;
   pageSize: PageSize.Type;
   currentPage: CurrentPage;
   compareSelection: CompareSelection;

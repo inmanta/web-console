@@ -19,25 +19,23 @@ interface Props {
 }
 
 /**
- * The TableControls component.
+ * The toolbar above the resources of a desired state version: the pagination and the filter toggle.
  *
- * This component is responsible of displaying the table controls.
+ * @props {Props} props - The props of the component.
+ *  @prop {React.ReactNode} paginationWidget - The pagination widget.
+ *  @prop {() => void} onToggleFilters - Opens or closes the filter drawer.
+ *  @prop {boolean} isDrawerExpanded - Whether the filter drawer is open.
+ *  @prop {number} activeFilterCount - The number of active filters.
  *
- * @Props {Props} - The props of the component
- *  @prop {React.ReactNode} paginationWidget - The pagination widget
- *  @prop {() => void} onToggleFilters - The function to toggle the filters drawer
- *  @prop {boolean} isDrawerExpanded - Whether the filter drawer is expanded
- *  @prop {number} activeFilterCount - The number of active filters
- *
- * @returns {React.FC} TableControls component
+ * @returns {React.FC<Props>} The version resources table toolbar.
  */
-export const TableControls: React.FC<Props> = ({
+export const VersionResourceTableControls: React.FC<Props> = ({
   paginationWidget,
   onToggleFilters,
   isDrawerExpanded,
   activeFilterCount,
 }) => (
-  <Toolbar aria-label="DiscoveredResources-toolbar">
+  <Toolbar aria-label="DesiredStateDetails-toolbar">
     <ToolbarContent>
       <ToolbarItem variant="pagination">{paginationWidget}</ToolbarItem>
       <ToolbarItem>

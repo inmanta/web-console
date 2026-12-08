@@ -1,7 +1,9 @@
 import React from "react";
-import { Toolbar, ToolbarContent, ToolbarItem } from "@patternfly/react-core";
+import { Toolbar, ToolbarContent, ToolbarGroup, ToolbarItem } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
+import { CompileWidget } from "@inmanta/web-console-feature-orchestration-engine/Components/CompileWidget";
 import { FilterToggleButton } from "@inmanta/web-console-ui/Components/FilterDrawer";
+import { CompareSelectionWidget } from "./Components/CompareSelectionWidget";
 
 interface Props {
   paginationWidget: React.ReactNode;
@@ -11,20 +13,17 @@ interface Props {
 }
 
 /**
- * The TableControls component for the Parameters page.
+ * The toolbar above the desired states table: the compile widget, the compare selection, the pagination and the filter toggle.
  *
- * Renders the toolbar with the pagination widget and the filter toggle button
- * that opens the side-panel filter drawer.
- *
- * @Props {Props} - Component props.
+ * @props {Props} props - The props of the component.
  *  @prop {React.ReactNode} paginationWidget - The pagination widget.
- *  @prop {() => void} onToggleFilters - The function to toggle the filter drawer.
- *  @prop {boolean} isDrawerExpanded - Whether the filter drawer is expanded.
+ *  @prop {() => void} onToggleFilters - Opens or closes the filter drawer.
+ *  @prop {boolean} isDrawerExpanded - Whether the filter drawer is open.
  *  @prop {number} activeFilterCount - The number of active filters.
  *
- * @returns {React.ReactElement} The rendered table controls.
+ * @returns {React.FC<Props>} The desired states table toolbar.
  */
-export const TableControls: React.FC<Props> = ({
+export const DesiredStatesTableControls: React.FC<Props> = ({
   paginationWidget,
   onToggleFilters,
   isDrawerExpanded,
@@ -32,6 +31,12 @@ export const TableControls: React.FC<Props> = ({
 }) => (
   <Toolbar>
     <ToolbarContent>
+      <ToolbarGroup>
+        <CompileWidget />
+      </ToolbarGroup>
+      <ToolbarGroup>
+        <CompareSelectionWidget />
+      </ToolbarGroup>
       <ToolbarItem variant="pagination">{paginationWidget}</ToolbarItem>
       <ToolbarItem>
         <FilterToggleButton

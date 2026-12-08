@@ -2,9 +2,9 @@ import { useContext } from "react";
 import { UseQueryResult, keepPreviousData, useQuery } from "@tanstack/react-query";
 import { CurrentPage } from "@inmanta/web-console-core/Common/UrlState/useUrlStateWithCurrentPage";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { CompileStatus, Sort, PageSize, Pagination } from "@inmanta/web-console-core/Domain";
-import { DateRange } from "@inmanta/web-console-core/Domain";
+import { Sort, PageSize, Pagination } from "@inmanta/web-console-core/Domain";
 import { CompileReport } from "@inmanta/web-console-core/Domain/CompileReport";
+import { Filter } from "@inmanta/web-console-core/Domain/CompileReportFilter";
 import {
   CustomError,
   REFETCH_INTERVAL,
@@ -13,11 +13,6 @@ import {
 } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 import { getUrl } from "./getUrl";
-
-interface Filter {
-  requested?: DateRange.DateRange[];
-  status?: CompileStatus;
-}
 
 export interface CompileReportsParams {
   filter?: Filter;

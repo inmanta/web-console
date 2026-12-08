@@ -10,7 +10,8 @@ import {
 import { PageSize, Pagination, Sort } from "@inmanta/web-console-core";
 import { CurrentPage } from "@inmanta/web-console-core/Common/UrlState/useUrlStateWithCurrentPage";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { Agent, AgentStatus } from "@inmanta/web-console-core/Domain/Agent";
+import { Agent } from "@inmanta/web-console-core/Domain/Agent";
+import { Filter } from "@inmanta/web-console-core/Domain/AgentFilter";
 import {
   CustomError,
   REFETCH_INTERVAL,
@@ -19,15 +20,6 @@ import {
 } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 import { getUrl } from "./getUrl";
-
-/**
- * Interface for filtering agents
- */
-interface Filter {
-  name?: string[];
-  process_name?: string[];
-  status?: AgentStatus[];
-}
 
 interface GetAgentsBaseParams {
   filter?: Filter;
