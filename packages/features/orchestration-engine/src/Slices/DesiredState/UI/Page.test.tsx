@@ -1,7 +1,6 @@
 import { act } from "react";
 import { useLocation } from "react-router";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { HttpResponse, http } from "msw";
@@ -9,13 +8,9 @@ import { FlatEnvironment, getFeatureRoutes, words } from "@inmanta/web-console-c
 import { SearchHelper } from "@inmanta/web-console-core/Routing";
 import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
 import { orchestrationEngineFeature } from "@inmanta/web-console-feature-orchestration-engine";
-import {
-  EnvironmentDetails,
-  MockedDependencyProvider,
-  ModalProvider,
-} from "@inmanta/web-console-test-utils";
+import { EnvironmentDetails } from "@inmanta/web-console-test-utils";
 import * as DesiredStateVersions from "@inmanta/web-console-test-utils/Data/DesiredStateVersions";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
 
@@ -40,30 +35,17 @@ const LocationDisplay: React.FC = () => {
 };
 
 function setup(env?: FlatEnvironment, search = "") {
-  // TODO: use renderWithProviders once #8162 is merged.
-  // eslint-disable-next-line no-restricted-syntax
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: {
-        retry: false,
-      },
-    },
-  });
-
-  const component = (
-    <QueryClientProvider client={queryClient}>
-      <ModalProvider>
-        <TestMemoryRouter initialEntries={[`/?env=${EnvironmentDetails.env.id}${search}`]}>
-          <MockedDependencyProvider env={env} features={[orchestrationEngineFeature]}>
-            <LocationDisplay />
-            <Page />
-          </MockedDependencyProvider>
-        </TestMemoryRouter>
-      </ModalProvider>
-    </QueryClientProvider>
+  renderWithProviders(
+    <>
+      <LocationDisplay />
+      <Page />
+    </>,
+    {
+      initialEntries: [`/?env=${EnvironmentDetails.env.id}${search}`],
+      env,
+      features: [orchestrationEngineFeature],
+    }
   );
-
-  return { component };
 }
 
 describe("DesiredStatesView", () => {
@@ -115,9 +97,7 @@ describe("DesiredStatesView", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("region", { name: "DesiredStatesView-Loading" })
@@ -156,12 +136,7 @@ describe("DesiredStatesView", () => {
       })
     );
 
-    const { component } = setup(
-      undefined,
-      "&state.DesiredState.filter.status[0]=skipped_candidate"
-    );
-
-    render(component);
+    setup(undefined, "&state.DesiredState.filter.status[0]=skipped_candidate");
 
     await userEvent.click(
       await screen.findByRole("button", { name: words("resources.filters.active.resetFilters") })
@@ -179,9 +154,7 @@ describe("DesiredStatesView", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("region", { name: "DesiredStatesView-Loading" })
@@ -208,9 +181,7 @@ describe("DesiredStatesView", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("region", { name: "DesiredStatesView-Loading" })
@@ -245,9 +216,7 @@ describe("DesiredStatesView", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const initialRows = await screen.findAllByRole("row", {
       name: "DesiredStates Table Row",
@@ -302,9 +271,7 @@ describe("DesiredStatesView", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const initialRows = await screen.findAllByRole("row", {
       name: "DesiredStates Table Row",
@@ -357,9 +324,7 @@ describe("DesiredStatesView", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const initialRows = await screen.findAllByRole("row", {
       name: "DesiredStates Table Row",
@@ -404,9 +369,7 @@ describe("DesiredStatesView", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const rows = await screen.findAllByRole("row", {
       name: "DesiredStates Table Row",
@@ -485,9 +448,7 @@ describe("DesiredStatesView", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const initialRows = await screen.findAllByRole("row", {
       name: "DesiredStates Table Row",
@@ -550,9 +511,7 @@ describe("DesiredStatesView", () => {
         return HttpResponse.json({ message: "something happened" }, { status: 500 });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const rows = await screen.findAllByRole("row", {
       name: "DesiredStates Table Row",
@@ -598,9 +557,7 @@ describe("DesiredStatesView", () => {
         })
       );
 
-      const { component } = setup();
-
-      render(component);
+      setup();
 
       await openActions(retiredIndex);
       await userEvent.click(
@@ -635,9 +592,7 @@ describe("DesiredStatesView", () => {
         http.get("/api/v2/desiredstate", () => HttpResponse.json(DesiredStateVersions.response))
       );
 
-      const { component } = setup(EnvironmentDetails.halted);
-
-      render(component);
+      setup(EnvironmentDetails.halted);
 
       await openActions(retiredIndex);
 
@@ -653,9 +608,7 @@ describe("DesiredStatesView", () => {
         return HttpResponse.json(DesiredStateVersions.response);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findByRole("button", { name: "RecompileButton" })).toBeVisible();
   });
@@ -667,9 +620,7 @@ describe("DesiredStatesView", () => {
           return HttpResponse.json(DesiredStateVersions.response);
         })
       );
-      const { component } = setup();
-
-      render(component);
+      setup();
       const rows = await screen.findAllByRole("row", {
         name: "DesiredStates Table Row",
       });
@@ -700,9 +651,7 @@ describe("DesiredStatesView", () => {
         })
       );
 
-      const { component } = setup();
-
-      render(component);
+      setup();
 
       const rows = await screen.findAllByRole("row", {
         name: "DesiredStates Table Row",
@@ -755,9 +704,7 @@ describe("DesiredStatesView", () => {
         })
       );
 
-      const { component } = setup();
-
-      render(component);
+      setup();
 
       const rows = await screen.findAllByRole("row", {
         name: "DesiredStates Table Row",
