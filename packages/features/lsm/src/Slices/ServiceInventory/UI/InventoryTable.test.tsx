@@ -43,9 +43,17 @@ interface SetupOptions {
 
   /** The urls the router starts with, the last one being the current url. */
   initialEntries?: string[];
+
+  /** The rows of the table. Defaults to `Row.a`. */
+  rows?: (typeof Row.a)[];
 }
 
-function setup({ expertMode = false, setSortFn = dummySetter, initialEntries }: SetupOptions = {}) {
+function setup({
+  expertMode = false,
+  setSortFn = dummySetter,
+  initialEntries,
+  rows = [Row.a],
+}: SetupOptions = {}) {
   const component = (
     <QueryClientProvider client={testClient}>
       <TestMemoryRouter initialEntries={initialEntries}>
@@ -59,7 +67,7 @@ function setup({ expertMode = false, setSortFn = dummySetter, initialEntries }: 
         >
           <ModalProvider>
             <InventoryTable
-              rows={[Row.a]}
+              rows={rows}
               tablePresenter={tablePresenterWithIdentity()}
               service={Service.withIdentity}
               setSort={setSortFn}
@@ -213,6 +221,27 @@ describe("Actions", () => {
       expect(deletedUrl).toContain(
         `/lsm/v1/service_inventory/${Service.withIdentity.name}/${Row.a.id.full}?current_version=${Row.a.version}`
       );
+    });
+
+    it("shows the on_delete transfer's web_confirm instead of the default prompt", async () => {
+      render(setup({ rows: [{ ...Row.a, deleteWebConfirm: "Really remove this service?" }] }));
+
+      await userEvent.click(await screen.findByRole("button", { name: "row actions toggle" }));
+      await userEvent.click(await screen.findByRole("menuitem", { name: words("delete") }));
+
+      const dialog = await screen.findByRole("dialog");
+
+      expect(within(dialog).getByText("Really remove this service?")).toBeVisible();
+      expect(
+        within(dialog).queryByText(
+          words("inventory.deleteInstance.header")(
+            Row.a.serviceIdentityValue as string,
+            Service.withIdentity.name
+          )
+        )
+      ).not.toBeInTheDocument();
+
+      await userEvent.click(within(dialog).getByRole("button", { name: words("no") }));
     });
   });
 });
