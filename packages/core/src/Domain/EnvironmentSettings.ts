@@ -98,7 +98,21 @@ export type BooleanInputInfo = WithHandlers<boolean> & BooleanDefinition;
 export type IntInputInfo = WithHandlers<ParsedNumber> & IntDefinition;
 export type EnumInputInfo = WithHandlers<string> & EnumDefinition;
 export type StrInputInfo = WithHandlers<string> & StrDefinition;
-export type DictInputInfo = WithHandlers<Dict> & DictDefinition;
+
+/**
+ * Why the JSON editor text of a dict setting can't become its draft value: the text isn't valid
+ * JSON, or it holds values other than text, numbers and true/false.
+ */
+export type DictEditError = "invalidJson" | "disallowedValues";
+
+export type DictInputInfo = WithHandlers<Dict> &
+  DictDefinition & {
+    /** Why the editor text can't become the draft value, or null when it can. */
+    editError: DictEditError | null;
+
+    /** Sets why the editor text can't become the draft value, or null when it can. */
+    setEditError: (editError: DictEditError | null) => void;
+  };
 export type PositiveFloatInputInfo = WithHandlers<ParsedNumber> & PositiveFloatDefinition;
 
 export type InputInfo =

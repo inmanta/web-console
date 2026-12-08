@@ -18,13 +18,11 @@ interface Props {
   onUnsavedChangeCountChange: (count: number) => void;
 }
 
-// The settings are refetched once after all changes are saved, not after each one.
-const SKIP_REFETCH = { onSuccess: () => undefined };
-
 /**
  * The editor of the Configuration tab: holds the draft and saves it. The draft only keeps the
  * unsaved values, the ones that differ from the saved values, so a value the server returns as
- * saved leaves the draft. A setting that saved without errors leaves the draft too.
+ * saved leaves the draft. A setting that saved without errors leaves the draft too. The settings
+ * are refetched once after all changes are saved, not after each one.
  *
  * @props {Props} props - The props of the component.
  *  @prop {EnvironmentSettings} settings - The saved settings and their definitions.
@@ -37,11 +35,14 @@ export const ConfigurationEditor: React.FC<Props> = ({
   onUnsavedChangeCountChange,
 }) => {
   const [unsavedValues, setUnsavedValues] = useState<EnvironmentSettings.ValuesMap>({});
+  const [dictEditErrors, setDictEditErrors] = useState<
+    Record<string, EnvironmentSettings.DictEditError>
+  >({});
   const [isSaving, setIsSaving] = useState(false);
   const { notifySuccess, notifyError } = useAppAlert();
   const queryClient = useQueryClient();
-  const updateSetting = useUpdateEnvironmentSetting(SKIP_REFETCH);
-  const resetSetting = useResetEnvironmentSetting(SKIP_REFETCH);
+  const updateSetting = useUpdateEnvironmentSetting({ refetchOnSuccess: false });
+  const resetSetting = useResetEnvironmentSetting({ refetchOnSuccess: false });
 
   useEffect(() => {
     setUnsavedValues((current) => getUnsavedValues(current, settings, definition));
@@ -50,10 +51,27 @@ export const ConfigurationEditor: React.FC<Props> = ({
   const setDraftValues = (values: EnvironmentSettings.ValuesMap) =>
     setUnsavedValues(getUnsavedValues(values, settings, definition));
 
-  const infos = new InputInfoCreator(setDraftValues).create(settings, definition, {
-    ...settings,
-    ...unsavedValues,
-  });
+  const setDictEditError = (name: string, editError: EnvironmentSettings.DictEditError | null) =>
+    setDictEditErrors((current) => {
+      if ((current[name] ?? null) === editError) {
+        return current;
+      }
+
+      const others = Object.fromEntries(
+        Object.entries(current).filter(([otherName]) => otherName !== name)
+      );
+
+      return editError === null ? others : { ...others, [name]: editError };
+    });
+
+  const infos = new InputInfoCreator(setDraftValues, dictEditErrors, setDictEditError).create(
+    settings,
+    definition,
+    {
+      ...settings,
+      ...unsavedValues,
+    }
+  );
   const unsavedInfos = Object.values(infos)
     .flat()
     .filter((info) => info.hasUnsavedChange);
@@ -75,7 +93,6 @@ export const ConfigurationEditor: React.FC<Props> = ({
     const failures: string[] = [];
     const savedNames: string[] = [];
 
-    // The server has an endpoint per setting, so the changes are saved one after the other.
     for (const info of unsavedInfos) {
       try {
         await saveSetting(info);

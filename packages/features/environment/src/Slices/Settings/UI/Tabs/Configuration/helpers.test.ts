@@ -27,7 +27,7 @@ import {
 
 // InputInfoCreator has its own tests; it only turns the fixture into the infos the helpers take.
 const createInfos = (draftValues: ValuesMap = EnvironmentSettings.base.settings) =>
-  new InputInfoCreator(vi.fn()).create(
+  new InputInfoCreator(vi.fn(), {}, vi.fn()).create(
     EnvironmentSettings.base.settings,
     EnvironmentSettings.base.definition,
     draftValues
@@ -35,10 +35,6 @@ const createInfos = (draftValues: ValuesMap = EnvironmentSettings.base.settings)
 
 const infos = createInfos();
 
-/**
- * Returns the info of a fixture setting, with `draftValue` as its draft value when given. Its saved
- * value stays the fixture's.
- */
 const getInfo = (name: string, draftValue?: Value) => {
   const shownInfos =
     draftValue === undefined
@@ -177,7 +173,7 @@ describe("getMatchingSettings", () => {
   });
 
   it("keeps only the settings matching the search", () => {
-    const matchingSettings = getMatchingSettings(infos, "retention", "all");
+    const matchingSettings = getMatchingSettings(infos, "action log", "all");
 
     expect(
       Object.values(matchingSettings)
@@ -324,11 +320,7 @@ describe("getSettingHint", () => {
   });
 
   it("explains the metrics retention in days or hours, and 0", () => {
-    // The fixture has no metrics retention, so another int setting stands in for it.
-    const getMetricsRetention = (hours: number) => ({
-      ...getInfo("resource_action_logs_retention", hours),
-      name: "environment_metrics_retention",
-    });
+    const getMetricsRetention = (hours: number) => getInfo("environment_metrics_retention", hours);
     const duration = words("settings.configuration.hint.metricsRetention.duration");
 
     expect(getSettingHint(getMetricsRetention(24))).toBe(duration("1 day"));

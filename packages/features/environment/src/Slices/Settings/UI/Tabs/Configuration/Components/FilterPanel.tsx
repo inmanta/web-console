@@ -95,9 +95,6 @@ export const FilterPanel: React.FC<Props> = ({
   );
 };
 
-/**
- * Renders a category list item: its title, with the number of matching settings on the right.
- */
 const renderCategoryItem = (title: string, count: number): React.ReactNode => (
   <Flex justifyContent={{ default: "justifyContentSpaceBetween" }} flexWrap={{ default: "nowrap" }}>
     <FlexItem>{title}</FlexItem>

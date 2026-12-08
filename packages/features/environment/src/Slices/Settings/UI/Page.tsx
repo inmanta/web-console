@@ -1,18 +1,13 @@
 import React, { useState } from "react";
 import { BlockerFunction } from "react-router";
-import { words } from "@inmanta/web-console-core";
-import { useUrlStateWithString } from "@inmanta/web-console-core/Common";
+import { RouteKind, words } from "@inmanta/web-console-core";
+import { getUrlStateValue, useUrlStateWithString } from "@inmanta/web-console-core/Common";
 import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer";
 import { usePrompt } from "@inmanta/web-console-ui/Utils/usePrompt";
 import { TabKey, Tabs } from "./Tabs";
 
-// The URL search param that holds the open tab, set by the useUrlStateWithString call below.
-const TAB_URL_PARAM = "state.Settings.tab";
+const TAB_URL_STATE: { route: RouteKind; key: string } = { route: "Settings", key: "tab" };
 
-/**
- * Checks whether a navigation leaves the Configuration tab: it opens another page, another
- * environment or another tab. Filter changes stay on the tab, so they don't count.
- */
 const isLeavingConfigurationTab: BlockerFunction = ({ currentLocation, nextLocation }) => {
   if (currentLocation.pathname !== nextLocation.pathname) {
     return true;
@@ -23,7 +18,8 @@ const isLeavingConfigurationTab: BlockerFunction = ({ currentLocation, nextLocat
 
   return (
     currentParams.get("env") !== nextParams.get("env") ||
-    currentParams.get(TAB_URL_PARAM) !== nextParams.get(TAB_URL_PARAM)
+    getUrlStateValue(currentLocation.search, TAB_URL_STATE) !==
+      getUrlStateValue(nextLocation.search, TAB_URL_STATE)
   );
 };
 
@@ -35,9 +31,8 @@ const isLeavingConfigurationTab: BlockerFunction = ({ currentLocation, nextLocat
  */
 export const Page: React.FC = () => {
   const [activeTab, setActiveTab] = useUrlStateWithString<TabKey>({
+    ...TAB_URL_STATE,
     default: TabKey.Environment,
-    key: "tab",
-    route: "Settings",
   });
   const [unsavedChangeCount, setUnsavedChangeCount] = useState(0);
 

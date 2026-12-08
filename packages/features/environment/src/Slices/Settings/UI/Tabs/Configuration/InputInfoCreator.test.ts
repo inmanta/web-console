@@ -26,7 +26,7 @@ describe("InputInfoCreator", () => {
 
   beforeEach(() => {
     mockSetDraftValues = vi.fn() as Mock;
-    inputInfoCreator = new InputInfoCreator(mockSetDraftValues);
+    inputInfoCreator = new InputInfoCreator(mockSetDraftValues, {}, vi.fn());
   });
 
   afterEach(() => {
