@@ -161,7 +161,7 @@ describe("EditInstancePage", () => {
   });
 
   test("Edit Instance View shows failed state", async () => {
-    mockedUseParams.mockReturnValue({ service: "service_name_b", instance });
+    mockedUseParams.mockReturnValue({ service: "service_name_b", instanceId: instance });
 
     const { component } = setup();
 
@@ -179,7 +179,7 @@ describe("EditInstancePage", () => {
   });
 
   test("EditInstance View shows success form", async () => {
-    mockedUseParams.mockReturnValue({ service: "service_name_a", instance });
+    mockedUseParams.mockReturnValue({ service: "service_name_a", instanceId: instance });
 
     const { component } = setup();
 
@@ -205,7 +205,7 @@ describe("EditInstancePage", () => {
   });
 
   test("Given the EditInstance View When changing a v1 embedded entity Then the correct request is fired", async () => {
-    mockedUseParams.mockReturnValue({ service: "service_name_a", instance });
+    mockedUseParams.mockReturnValue({ service: "service_name_a", instanceId: instance });
 
     const { component } = setup();
 
@@ -242,7 +242,7 @@ describe("EditInstancePage", () => {
   });
 
   test("Given the EditInstance View When changing a strict-enforcement embedded entity Then the correct PUT request with correct body is fired", async () => {
-    mockedUseParams.mockReturnValue({ service: "service_name_d", instance });
+    mockedUseParams.mockReturnValue({ service: "service_name_d", instanceId: instance });
 
     const { component } = setup();
 
@@ -297,7 +297,7 @@ describe("EditInstancePage", () => {
   });
 
   test("Given the EditInstance View When changing an embedded entity Then the inputs are displayed correctly", async () => {
-    mockedUseParams.mockReturnValue({ service: "service_name_all_attrs", instance });
+    mockedUseParams.mockReturnValue({ service: "service_name_all_attrs", instanceId: instance });
     const { component } = setup();
 
     render(component);
@@ -510,7 +510,7 @@ describe("EditInstancePage", () => {
   }, 30000);
 
   test("Given the EditInstance View When adding new nested embedded entity Then the inputs for it are displayed correctly", async () => {
-    mockedUseParams.mockReturnValue({ service: "service_name_all_attrs", instance });
+    mockedUseParams.mockReturnValue({ service: "service_name_all_attrs", instanceId: instance });
     const { component } = setup();
 
     render(component);
@@ -649,7 +649,7 @@ describe("EditInstancePage", () => {
   });
 
   test("GIVEN the EditInstance View WHEN changing an embedded entity with nested embedded entities THEN the new fields are enabled", async () => {
-    mockedUseParams.mockReturnValue({ service: "service_name_c", instance });
+    mockedUseParams.mockReturnValue({ service: "service_name_c", instanceId: instance });
 
     const { component } = setup();
 

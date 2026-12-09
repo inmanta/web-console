@@ -18,7 +18,7 @@ export const Page: React.FC = () => {
       ariaLabel="CreateInstance"
       serviceName={service}
     >
-      {(serviceEntity) => <CreateInstance serviceEntity={serviceEntity} />}
+      {(service) => <CreateInstance service={service} />}
     </ServiceFormPage>
   );
 };

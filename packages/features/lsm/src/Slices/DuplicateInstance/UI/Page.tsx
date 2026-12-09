@@ -10,7 +10,7 @@ import { DuplicateForm } from "./DuplicateForm";
  * @returns {React.FC} A React functional component that renders the duplicate instance page.
  */
 export const Page: React.FC = () => {
-  const { service, instance } = useRouteParams<"DuplicateInstance">();
+  const { service, instanceId } = useRouteParams<"DuplicateInstance">();
 
   return (
     <InstanceFormPage
@@ -18,11 +18,9 @@ export const Page: React.FC = () => {
       getHeader={words("inventory.duplicateInstance.header")}
       ariaLabel="DuplicateInstance"
       serviceName={service}
-      instanceId={instance}
+      instanceId={instanceId}
     >
-      {(serviceEntity, serviceInstance) => (
-        <DuplicateForm serviceEntity={serviceEntity} instance={serviceInstance} />
-      )}
+      {(service, instance) => <DuplicateForm service={service} instance={instance} />}
     </InstanceFormPage>
   );
 };

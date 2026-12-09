@@ -6,7 +6,7 @@ import { ComposerPage } from "@inmanta/web-console-feature-composer/Components/C
  * The Instance Composer page that edits the route's instance.
  */
 export const Page: React.FC = () => {
-  const { service: serviceName, instance } = useRouteParams<"InstanceComposerEditor">();
+  const { service: serviceName, instanceId } = useRouteParams<"InstanceComposerEditor">();
 
-  return <ComposerPage serviceName={serviceName} instanceId={instance} editable />;
+  return <ComposerPage serviceName={serviceName} instanceId={instanceId} editable />;
 };

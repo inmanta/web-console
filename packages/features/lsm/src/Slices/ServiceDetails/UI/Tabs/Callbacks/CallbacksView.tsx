@@ -5,7 +5,7 @@ import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { CallbacksTable } from "./CallbacksTable";
 
 interface Props {
-  service_entity: string;
+  serviceName: string;
 }
 
 /**
@@ -15,11 +15,11 @@ interface Props {
  * It handles loading, error, and success states when fetching callbacks data.
  *
  * @param {Props} props - Component props
- * @param {string} props.service_entity - The service entity identifier to fetch callbacks for
+ * @param {string} props.serviceName - The service entity identifier to fetch callbacks for
  * @returns {React.FC<Props>} A component that displays callbacks table or loading/error states
  */
 
-export const CallbacksView: React.FC<Props> = ({ service_entity }) => {
+export const CallbacksView: React.FC<Props> = ({ serviceName }) => {
   const { data, isSuccess, isError, error, refetch } = useGetCallbacks().useOneTime();
 
   if (isError) {
@@ -27,7 +27,7 @@ export const CallbacksView: React.FC<Props> = ({ service_entity }) => {
   }
 
   if (isSuccess) {
-    return <CallbacksTable callbacks={data} service_entity={service_entity} />;
+    return <CallbacksTable callbacks={data} serviceName={serviceName} />;
   }
 
   return <LoadingView ariaLabel="Callbacks-Loading" />;

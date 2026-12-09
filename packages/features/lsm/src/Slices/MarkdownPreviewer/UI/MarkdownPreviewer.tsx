@@ -9,8 +9,8 @@ import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer"
 import { useDocumentationContent } from "./DocumentationContent";
 
 interface Props {
-  service: string;
-  instance: string;
+  serviceName: string;
+  instanceDisplayName: string;
   instanceId: string;
 }
 
@@ -18,13 +18,20 @@ interface Props {
  * The MarkdownPreviewer Component
  *
  * @props {Props} props - The props of the component.
- *  @prop {string} service - the name of the service_entity
- *  @prop {string} instance - the displayName of the instance
+ *  @prop {string} serviceName - the name of the service
+ *  @prop {string} instanceDisplayName - the display name of the instance
  *  @prop {string} instanceId - the uuid of the instance
  * @returns {React.FC<Props>}  A React Component that provides the context for the Markdown Previewer.
  */
-export const MarkdownPreviewer: React.FC<Props> = ({ service, instance, instanceId }) => {
-  const { code: initialCode, pageTitle } = useDocumentationContent({ service, instanceId });
+export const MarkdownPreviewer: React.FC<Props> = ({
+  serviceName,
+  instanceDisplayName,
+  instanceId,
+}) => {
+  const { code: initialCode, pageTitle } = useDocumentationContent({
+    service: serviceName,
+    instanceId,
+  });
   const [showHint, setShowHint] = useState(true);
   const [markdownContent, setMarkdownContent] = useState(initialCode);
 
@@ -55,7 +62,7 @@ export const MarkdownPreviewer: React.FC<Props> = ({ service, instance, instance
             language={Language.markdown}
             isReadOnly={false}
             height="calc(100vh - 550px)"
-            downloadFileName={`${service}-${instance}-documentation`}
+            downloadFileName={`${serviceName}-${instanceDisplayName}-documentation`}
             onChange={setMarkdownContent}
           />
         </FlexItem>
@@ -63,7 +70,7 @@ export const MarkdownPreviewer: React.FC<Props> = ({ service, instance, instance
           <MarkdownCard
             key={markdownContent}
             attributeValue={markdownContent}
-            web_title={`${service}-${instance}-documentation-preview`}
+            webTitle={`${serviceName}-${instanceDisplayName}-documentation-preview`}
           />
         </FlexItem>
       </Flex>

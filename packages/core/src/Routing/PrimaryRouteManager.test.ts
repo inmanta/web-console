@@ -18,7 +18,7 @@ const routes = [
   stubRoute("Events"),
   stubRoute("Diagnose"),
   stubRoute("InstanceDetails", {
-    label: ({ instance }) => `Instance Details: ${instance}`,
+    label: ({ instanceDisplayName }) => `Instance Details: ${instanceDisplayName}`,
   }),
   stubRoute("Resources", { label: () => "Resources" }),
   stubRoute("ResourceDetails", {
@@ -73,12 +73,12 @@ it.each`
 );
 
 it.each`
-  url                                          | result                                                              | resultTxt
-  ${"/lsm/catalog"}                            | ${{ route: Catalog, params: undefined }}                            | ${"Catalog(undefined)"}
-  ${"/lsm/catalog/xyz/inventory"}              | ${{ route: Inventory, params: { service: "xyz" } }}                 | ${"Inventory({service: 'xyz'})"}
-  ${"/lsm/catalog/xyz/inventory/add"}          | ${{ route: CreateInstance, params: { service: "xyz" } }}            | ${"CreateInstance({service: 'xyz'})"}
-  ${"/lsm/catalog/xyz/inventory/123/events"}   | ${{ route: Events, params: { service: "xyz", instance: "123" } }}   | ${"Events({service: 'xyz', instance: '123'})"}
-  ${"/lsm/catalog/xyz/inventory/123/diagnose"} | ${{ route: Diagnose, params: { service: "xyz", instance: "123" } }} | ${"Diagnose({service: 'xyz', instance: '123'})"}
+  url                                          | result                                                                | resultTxt
+  ${"/lsm/catalog"}                            | ${{ route: Catalog, params: undefined }}                              | ${"Catalog(undefined)"}
+  ${"/lsm/catalog/xyz/inventory"}              | ${{ route: Inventory, params: { service: "xyz" } }}                   | ${"Inventory({service: 'xyz'})"}
+  ${"/lsm/catalog/xyz/inventory/add"}          | ${{ route: CreateInstance, params: { service: "xyz" } }}              | ${"CreateInstance({service: 'xyz'})"}
+  ${"/lsm/catalog/xyz/inventory/123/events"}   | ${{ route: Events, params: { service: "xyz", instanceId: "123" } }}   | ${"Events({service: 'xyz', instanceId: '123'})"}
+  ${"/lsm/catalog/xyz/inventory/123/diagnose"} | ${{ route: Diagnose, params: { service: "xyz", instanceId: "123" } }} | ${"Diagnose({service: 'xyz', instanceId: '123'})"}
 `(
   "GIVEN getRouteWithParamsFromUrl WHEN passed '$url' THEN returns $resultTxt",
   ({ url, result }) => {
@@ -173,7 +173,7 @@ test("GIVEN a route param containing a space WHEN building a url with getUrl and
   // PageBreadcrumbs) as "Parent%201" instead of "Parent 1".
   const url = routeManager.getUrl("InstanceDetails", {
     service: "basic-service",
-    instance: "Parent 1",
+    instanceDisplayName: "Parent 1",
     instanceId: "Parent 1",
   });
 

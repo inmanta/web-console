@@ -10,7 +10,7 @@ import { getJSONEditorErrors } from "./helpers";
 import type { editor } from "monaco-editor";
 
 interface Props {
-  service_entity: string;
+  serviceName: string;
   data: string;
   onChange: (value: string, isValid: boolean) => void;
   readOnly?: boolean;
@@ -20,20 +20,15 @@ interface Props {
  * The CodeEditor for the JSON of a service instance, validated against the JSON schema of its
  * service entity. Below the editor it lists the errors, unless it is read only.
  *
- * @prop {string} service_entity - The service entity whose JSON schema validates the value.
+ * @prop {string} serviceName - The service entity whose JSON schema validates the value.
  * @prop {string} data - The JSON to show. The editor resets to it when it changes.
  * @prop {function} onChange - Called with the value and whether it has no errors, on each change.
  * @prop {boolean} [readOnly] - Whether the value can't be edited. Defaults to false.
  */
-export const JSONEditor: React.FC<Props> = ({
-  service_entity,
-  data,
-  onChange,
-  readOnly = false,
-}) => {
+export const JSONEditor: React.FC<Props> = ({ serviceName, data, onChange, readOnly = false }) => {
   const [value, setValue] = useState(data);
   const [markers, setMarkers] = useState<editor.IMarker[]>([]);
-  const schema = useGetJSONSchema(service_entity).useOneTime();
+  const schema = useGetJSONSchema(serviceName).useOneTime();
   const monaco = useMonaco();
 
   const errors = getJSONEditorErrors(value, markers);
@@ -48,7 +43,7 @@ export const JSONEditor: React.FC<Props> = ({
   }, [value, isValid, onChange]);
 
   // The schema only matches this editor's model, so other JSON editors aren't validated against it.
-  const modelPath = `inmanta://service-instance/${service_entity}.json`;
+  const modelPath = `inmanta://service-instance/${serviceName}.json`;
 
   useEffect(() => {
     monaco?.json.jsonDefaults.setDiagnosticsOptions({

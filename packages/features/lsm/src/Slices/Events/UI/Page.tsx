@@ -25,14 +25,14 @@ const Wrapper: React.FC<React.PropsWithChildren<unknown>> = ({ children, ...prop
  * @returns {React.FC<Props>} - A React component that wraps the event details in a page container.
  */
 const Wrapped: React.FC<{ service: ServiceModel }> = ({ service }) => {
-  const { instance } = useRouteParams<"Events">();
-  const { data } = useGetInstance(service.name, instance).useOneTime();
-  const id = data?.service_identity_attribute_value || instance;
+  const { instanceId } = useRouteParams<"Events">();
+  const { data } = useGetInstance(service.name, instanceId).useOneTime();
+  const id = data?.service_identity_attribute_value || instanceId;
 
   return (
     <Wrapper>
       <Description withSpace>{words("events.caption")(id)}</Description>
-      <Events service={service} instanceId={instance} />
+      <Events service={service} instanceId={instanceId} />
     </Wrapper>
   );
 };

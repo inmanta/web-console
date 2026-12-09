@@ -19,11 +19,11 @@ declare module "@inmanta/web-console-core/Domain/Route" {
     DesiredState: undefined; // orchestration-engine
     DesiredStateDetails: { version: string }; // orchestration-engine
     DesiredStateResourceDetails: { version: string; resourceId: string }; // orchestration-engine
-    Diagnose: { service: string; instance: string }; // lsm
-    EditInstance: { service: string; instance: string }; // lsm
-    Events: { service: string; instance: string }; // lsm
+    Diagnose: { service: string; instanceId: string }; // lsm
+    EditInstance: { service: string; instanceId: string }; // lsm
+    Events: { service: string; instanceId: string }; // lsm
     Facts: undefined; // resource-manager
-    InstanceDetails: { service: string; instance: string; instanceId: string }; // lsm
+    InstanceDetails: { service: string; instanceDisplayName: string; instanceId: string }; // lsm
     Inventory: { service: string }; // lsm
     ResourceDetails: { resourceId: string }; // resource-manager
     Resources: undefined; // resource-manager

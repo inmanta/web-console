@@ -39,7 +39,7 @@ const { path: instanceDetailsPath } = routeManager.getRoute("InstanceDetails");
 test("GIVEN a route param containing a literal '%' WHEN read via useRouteParams THEN the original value is returned without throwing", () => {
   const url = routeManager.getUrl("InstanceDetails", {
     service: "basic-service",
-    instance: "100%",
+    instanceDisplayName: "100%",
     instanceId: "100%",
   });
 
@@ -47,14 +47,14 @@ test("GIVEN a route param containing a literal '%' WHEN read via useRouteParams 
 
   const params = getRenderedParams();
 
-  expect(params.instance).toEqual("100%");
+  expect(params.instanceDisplayName).toEqual("100%");
   expect(params.instanceId).toEqual("100%");
 });
 
 test("GIVEN a route param containing a space WHEN written with getUrl and read back with useRouteParams THEN the value is decoded exactly once", () => {
   const url = routeManager.getUrl("InstanceDetails", {
     service: "basic-service",
-    instance: "Parent 1",
+    instanceDisplayName: "Parent 1",
     instanceId: "Parent 1",
   });
 
@@ -62,7 +62,7 @@ test("GIVEN a route param containing a space WHEN written with getUrl and read b
 
   const params = getRenderedParams();
 
-  expect(params.instance).toEqual("Parent 1");
+  expect(params.instanceDisplayName).toEqual("Parent 1");
   expect(params.instanceId).toEqual("Parent 1");
 });
 

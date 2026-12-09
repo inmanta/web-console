@@ -15,7 +15,7 @@ import { EventTypesList, words } from "@inmanta/web-console-core";
  *
  */
 interface Props {
-  event_types: string[];
+  eventTypes: string[];
 }
 
 /**
@@ -23,17 +23,17 @@ interface Props {
  * It shows a grid of cards, each representing an event type with its properties.
  *
  * @props {Props} props - The component props
- * @prop {string[]} event_types - Array of event types associated with the callback
+ * @prop {string[]} eventTypes - Array of event types associated with the callback
  *
  * @returns {React.FC<Props>} A React component that renders detailed information about callback event types
  */
-export const Details: React.FC<Props> = ({ event_types }) => {
+export const Details: React.FC<Props> = ({ eventTypes }) => {
   return (
     <DescriptionList>
       <DescriptionListGroup>
         <DescriptionListTerm>{words("catalog.callbacks.eventTypes")}</DescriptionListTerm>
         <DescriptionListDescription>
-          <CheckedList all={EventTypesList} available={event_types} />
+          <CheckedList all={EventTypesList} available={eventTypes} />
         </DescriptionListDescription>
       </DescriptionListGroup>
     </DescriptionList>

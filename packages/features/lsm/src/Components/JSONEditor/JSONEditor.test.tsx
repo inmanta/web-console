@@ -48,7 +48,7 @@ const setup = (data: string, readOnly = false) => {
   render(
     <QueryClientProvider client={testClient}>
       <MockedDependencyProvider>
-        <JSONEditor service_entity="service" data={data} onChange={onChange} readOnly={readOnly} />
+        <JSONEditor serviceName="service" data={data} onChange={onChange} readOnly={readOnly} />
       </MockedDependencyProvider>
     </QueryClientProvider>
   );

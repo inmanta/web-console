@@ -1,13 +1,14 @@
 import React, { useContext } from "react";
 import { Content } from "@patternfly/react-core";
-import { VersionedServiceInstanceIdentifier, words } from "@inmanta/web-console-core";
+import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
 import { useDestroyInstance } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
 import { ConfirmUserActionForm } from "@inmanta/web-console-ui/Components/ConfirmUserActionForm";
+import { InstanceActionTarget } from "./InstanceActionTarget";
 
-interface DestroyModalContentProps extends VersionedServiceInstanceIdentifier {
+interface DestroyModalContentProps extends InstanceActionTarget {
   prompt: string;
   onDestroyed?: () => void;
 }
@@ -16,8 +17,8 @@ interface DestroyModalContentProps extends VersionedServiceInstanceIdentifier {
  * The content of the Destroy modal: the prompt, and the buttons that confirm and send the request.
  */
 export const DestroyModalContent: React.FC<DestroyModalContentProps> = ({
-  id,
-  service_entity,
+  instanceId,
+  serviceName,
   version,
   prompt,
   onDestroyed,
@@ -27,7 +28,7 @@ export const DestroyModalContent: React.FC<DestroyModalContentProps> = ({
   const { notifyError } = useAppAlert();
   const message = words("instanceDetails.API.message.update")(authHelper.getUser());
 
-  const { mutate, isPending } = useDestroyInstance(id, service_entity, version, message, {
+  const { mutate, isPending } = useDestroyInstance(instanceId, serviceName, version, message, {
     onSuccess: () => {
       closeModal();
       onDestroyed?.();

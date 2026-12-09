@@ -41,7 +41,7 @@ function setup(service) {
     <QueryClientProvider client={testClient}>
       <TestMemoryRouter>
         <MockedDependencyProvider features={[lsmFeature]}>
-          <CreateInstance serviceEntity={service} />
+          <CreateInstance service={service} />
         </MockedDependencyProvider>
       </TestMemoryRouter>
     </QueryClientProvider>
