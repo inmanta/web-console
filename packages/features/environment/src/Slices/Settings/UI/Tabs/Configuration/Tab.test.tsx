@@ -216,7 +216,7 @@ describe("ConfigurationTab", () => {
 
     const retentionRow = await findSettingRow("resource_action_logs_retention");
 
-    expect(within(retentionRow).getByText(words("settings.configuration.unit.days"))).toBeVisible();
+    expect(within(retentionRow).getByText(words("unitInput.durationUnit.d"))).toBeVisible();
 
     // formatSeconds has its own tests on fixed values in helpers.test.ts.
     const deployIntervalRow = await findSettingRow("autostart_agent_deploy_interval");
