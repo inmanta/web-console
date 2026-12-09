@@ -31,7 +31,7 @@ export const OrderInstanceLink: React.FC<Props> = ({ row }) => {
 
   const instanceDetailsParams: RouteParams<"InstanceDetails"> = {
     service: row.service_entity,
-    instance: instanceDisplayName || row.instance_id,
+    instanceDisplayName: instanceDisplayName || row.instance_id,
     instanceId: row.instance_id,
   };
 

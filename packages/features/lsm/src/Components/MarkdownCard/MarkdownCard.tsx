@@ -7,7 +7,7 @@ import {
 
 interface Props {
   attributeValue: unknown;
-  web_title: string;
+  webTitle: string;
   onSetStateClick?: (detail: SetStateClickDetail) => void;
   isExpanded?: boolean;
   stateTransferDefaults?: Record<string, SetStateButtonDefaults>;
@@ -20,7 +20,7 @@ interface Props {
  * @component
  * @param {Props} props - The component props.
  *  @prop {unknown} attributeValue - The value of the attribute.
- *  @prop {string} web_title - The title of the web page.
+ *  @prop {string} webTitle - The title of the web page.
  *  @prop {(detail: SetStateClickDetail) => void} [onSetStateClick] - Optional handler for state transfer button clicks.
  *  @prop {boolean} isExpanded - Optional prop which is needed to work with accordions/collapsibles to show mermaid renders correctly
  *  @prop {Record<string, SetStateButtonDefaults>} [stateTransferDefaults] - Annotation-derived setState button defaults, keyed by target state.
@@ -29,7 +29,7 @@ interface Props {
  */
 export const MarkdownCard: React.FC<Props> = ({
   attributeValue,
-  web_title,
+  webTitle,
   onSetStateClick,
   isExpanded,
   stateTransferDefaults,
@@ -40,7 +40,7 @@ export const MarkdownCard: React.FC<Props> = ({
   return (
     <MarkdownContainer
       text={data}
-      web_title={web_title}
+      webTitle={webTitle}
       onSetStateClick={onSetStateClick}
       isVisible={isExpanded}
       stateTransferDefaults={stateTransferDefaults}

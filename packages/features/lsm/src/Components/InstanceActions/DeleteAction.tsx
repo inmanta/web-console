@@ -1,12 +1,13 @@
 import React, { useContext } from "react";
 import { DropdownItem } from "@patternfly/react-core";
 import { TrashAltIcon } from "@patternfly/react-icons";
-import { VersionedServiceInstanceIdentifier, words } from "@inmanta/web-console-core";
+import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
 import { DeleteModalContent } from "./DeleteModalContent";
+import { InstanceActionTarget } from "./InstanceActionTarget";
 
-interface Props extends VersionedServiceInstanceIdentifier {
+interface Props extends InstanceActionTarget {
   /** The identity shown to the user: the service identity attribute value, or the id when the service has none. */
   displayIdentity: string;
 
@@ -28,9 +29,9 @@ interface Props extends VersionedServiceInstanceIdentifier {
  * It is disabled when the environment is halted.
  *
  * @props {Props} props - The props of the component.
- *  @prop {string} id - The id of the instance.
- *  @prop {string} service_entity - The service entity of the instance.
- *  @prop {ParsedNumber} version - The current version of the instance.
+ *  @prop {string} instanceId - The id of the instance.
+ *  @prop {string} serviceName - The name of the service.
+ *  @prop {ParsedNumber} instanceVersion - The current version of the instance.
  *  @prop {string} displayIdentity - The identity shown to the user.
  *  @prop {string} serviceTitle - The `web_title` of the service, or its name when it has none.
  *  @prop {boolean} [isDisabled] - Whether the action is disabled.
@@ -39,9 +40,9 @@ interface Props extends VersionedServiceInstanceIdentifier {
  * @returns {React.FC<Props>} The Delete dropdown item.
  */
 export const DeleteAction: React.FC<Props> = ({
-  id,
-  service_entity,
-  version,
+  instanceId,
+  serviceName,
+  instanceVersion,
   displayIdentity,
   serviceTitle,
   isDisabled,
@@ -61,9 +62,9 @@ export const DeleteAction: React.FC<Props> = ({
       iconVariant: "danger",
       content: (
         <DeleteModalContent
-          id={id}
-          service_entity={service_entity}
-          version={version}
+          instanceId={instanceId}
+          serviceName={serviceName}
+          instanceVersion={instanceVersion}
           prompt={
             webConfirm ?? words("inventory.deleteInstance.header")(displayIdentity, serviceTitle)
           }

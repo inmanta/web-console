@@ -77,7 +77,7 @@ describe("DuplicateInstancePage", () => {
   afterAll(() => server.close());
 
   test("Duplicate Instance View shows failed state", async () => {
-    mockUseParams.mockReturnValue({ service: "service_name_a", instance });
+    mockUseParams.mockReturnValue({ service: "service_name_a", instanceId: instance });
 
     server.use(
       http.get(
@@ -103,7 +103,7 @@ describe("DuplicateInstancePage", () => {
   });
 
   test("DuplicateInstance View shows success form", async () => {
-    mockUseParams.mockReturnValue({ service: "service_name_a", instance });
+    mockUseParams.mockReturnValue({ service: "service_name_a", instanceId: instance });
 
     server.use(
       http.get(
@@ -186,7 +186,7 @@ describe("DuplicateInstancePage", () => {
   });
 
   test("Given the DuplicateInstance View When changing a embedded entity Then the correct request is fired", async () => {
-    mockUseParams.mockReturnValue({ service: "service_name_a", instance });
+    mockUseParams.mockReturnValue({ service: "service_name_a", instanceId: instance });
 
     server.use(
       http.get(
@@ -275,7 +275,7 @@ describe("DuplicateInstancePage", () => {
   });
 
   test("GIVEN DuplicateInstance page WHEN user submits form THEN instance is duplicated", async () => {
-    mockUseParams.mockReturnValue({ service: "service_name_a", instance });
+    mockUseParams.mockReturnValue({ service: "service_name_a", instanceId: instance });
 
     server.use(
       http.get(
@@ -349,7 +349,7 @@ describe("DuplicateInstancePage", () => {
   });
 
   test("GIVEN DuplicateInstance page with alternative initial states WHEN user selects initial state THEN instance is duplicated with initial_state", async () => {
-    mockUseParams.mockReturnValue({ service: "service_name_a", instance });
+    mockUseParams.mockReturnValue({ service: "service_name_a", instanceId: instance });
 
     const serviceWithInitialStates = {
       ...Service.a,

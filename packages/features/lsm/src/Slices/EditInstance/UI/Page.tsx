@@ -10,19 +10,17 @@ import { EditForm } from "./EditForm";
  * @returns {React.FC} A React functional component that renders the edit instance page.
  */
 export const Page: React.FC = () => {
-  const { service, instance } = useRouteParams<"EditInstance">();
+  const { service: serviceName, instanceId } = useRouteParams<"EditInstance">();
 
   return (
     <InstanceFormPage
       pageTitle={words("inventory.editInstance.title")}
       getHeader={words("inventory.editInstance.header")}
       ariaLabel="EditInstance"
-      serviceName={service}
-      instanceId={instance}
+      serviceName={serviceName}
+      instanceId={instanceId}
     >
-      {(serviceEntity, serviceInstance) => (
-        <EditForm serviceEntity={serviceEntity} instance={serviceInstance} />
-      )}
+      {(service, instance) => <EditForm service={service} instance={instance} />}
     </InstanceFormPage>
   );
 };

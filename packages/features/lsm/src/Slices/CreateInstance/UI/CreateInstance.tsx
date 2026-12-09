@@ -7,7 +7,7 @@ import { ServiceInstanceForm } from "@inmanta/web-console-feature-lsm/Components
 import { Description } from "@inmanta/web-console-ui/Components/Description";
 
 interface Props {
-  serviceEntity: ServiceModel;
+  service: ServiceModel;
 }
 
 /**
@@ -17,18 +17,18 @@ interface Props {
  *
  * @component
  * @props {Props} props - The props for the component.
- * @prop {ServiceModel} props.serviceEntity - The service entity for which an instance is being created.
+ * @prop {ServiceModel} props.service - The service entity for which an instance is being created.
  *
  * @returns {React.FC<Props>} A React functional component.
  */
-export const CreateInstance: React.FC<Props> = ({ serviceEntity }) => {
+export const CreateInstance: React.FC<Props> = ({ service }) => {
   const { formProps, onError, redirectToInstance, handleSubmit } = useInstanceForm({
-    serviceEntity,
+    service,
     fieldCreator: new FieldCreator(new CreateModifierHandler()),
     failedTitle: words("inventory.addInstance.failed"),
   });
 
-  const { mutate, error } = usePostInstance(serviceEntity.name, {
+  const { mutate, error } = usePostInstance(service.name, {
     onError,
     onSuccess: ({ data }) => redirectToInstance(data),
   });
@@ -40,12 +40,12 @@ export const CreateInstance: React.FC<Props> = ({ serviceEntity }) => {
   return (
     <>
       <Description withSpace>
-        {words("inventory.addInstance.title")(resolveEntityAnnotations(serviceEntity).web_title)}
+        {words("inventory.addInstance.title")(resolveEntityAnnotations(service).web_title)}
       </Description>
       <ServiceInstanceForm
         {...formProps}
         onSubmit={onSubmit}
-        initialStates={serviceEntity.lifecycle.alternative_initial_states}
+        initialStates={service.lifecycle.alternative_initial_states}
         submitError={error}
       />
     </>

@@ -10,15 +10,15 @@ import { CreateInstance } from "./CreateInstance";
  * @returns {React.FC} A React functional component that renders the create instance page.
  */
 export const Page: React.FC = () => {
-  const { service } = useRouteParams<"CreateInstance">();
+  const { service: serviceName } = useRouteParams<"CreateInstance">();
 
   return (
     <ServiceFormPage
       pageTitle={words("inventory.createInstance.title")}
       ariaLabel="CreateInstance"
-      serviceName={service}
+      serviceName={serviceName}
     >
-      {(serviceEntity) => <CreateInstance serviceEntity={serviceEntity} />}
+      {(service) => <CreateInstance service={service} />}
     </ServiceFormPage>
   );
 };

@@ -32,9 +32,9 @@ const instanceFormPage = (
     serviceName={Service.a.name}
     instanceId={instanceId}
   >
-    {(serviceEntity, instance) => (
+    {(service, instance) => (
       <p>
-        Form of {serviceEntity.name} {instance.id}
+        Form of {service.name} {instance.id}
       </p>
     )}
   </InstanceFormPage>

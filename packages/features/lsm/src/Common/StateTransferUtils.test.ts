@@ -3,7 +3,7 @@ import {
   instanceData,
   instanceDataDeleted,
   serviceModel,
-} from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Test/mockData";
+} from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/Test/mockData";
 import { getAvailableStateTargets, getExpertStateTargets, isTransferDisabled } from "./StateUtils";
 
 describe("isTransferDisabled", () => {

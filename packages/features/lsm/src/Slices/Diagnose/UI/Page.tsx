@@ -12,7 +12,7 @@ import { Diagnose } from "./Diagnose";
 import { LookBackSlider } from "./LookBackSlider";
 
 export const Page: React.FC = () => {
-  const { service, instance } = useRouteParams<"Diagnose">();
+  const { service, instanceId } = useRouteParams<"Diagnose">();
 
   const [amountOfVersionToLookBehind, setAmountOfVersionToLookBehind] =
     useUrlStateWithString<string>({
@@ -20,7 +20,7 @@ export const Page: React.FC = () => {
       key: "lookBehind",
       route: "Diagnose",
     });
-  const { data, error, isError, isSuccess } = useGetInstance(service, instance).useContinuous();
+  const { data, error, isError, isSuccess } = useGetInstance(service, instanceId).useContinuous();
 
   const handleSliding = (value: number) => {
     setAmountOfVersionToLookBehind(value.toString());
@@ -31,7 +31,7 @@ export const Page: React.FC = () => {
   }
 
   if (isSuccess) {
-    const id = data.service_identity_attribute_value || instance;
+    const id = data.service_identity_attribute_value || instanceId;
     const versionAsNumber = Number(data.version);
 
     return (
@@ -44,7 +44,7 @@ export const Page: React.FC = () => {
         <Description withSpace>{words("diagnose.main.subtitle")(id)}</Description>
         <Diagnose
           serviceName={service}
-          instanceId={instance}
+          instanceId={instanceId}
           lookBehind={amountOfVersionToLookBehind}
           instanceIdentity={data.service_identity_attribute_value || data.id}
         />

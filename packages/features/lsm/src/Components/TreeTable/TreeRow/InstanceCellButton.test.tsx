@@ -13,7 +13,7 @@ function setup(serviceName: string, id: string) {
     <QueryClientProvider client={testClient}>
       <TestMemoryRouter>
         <MockedDependencyProvider>
-          <InstanceCellButton id={id} serviceName={serviceName} onClick={handleClick} />
+          <InstanceCellButton instanceId={id} serviceName={serviceName} onClick={handleClick} />
         </MockedDependencyProvider>
       </TestMemoryRouter>
     </QueryClientProvider>

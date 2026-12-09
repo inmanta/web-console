@@ -13,9 +13,9 @@ declare module "@inmanta/web-console-core/Domain/Route" {
     CreateInstance: { service: string }; // lsm
     Dashboard: undefined; // environment
     DesiredStateResourceDetails: { version: string; resourceId: string }; // orchestration-engine
-    Diagnose: { service: string; instance: string }; // lsm
-    Events: { service: string; instance: string }; // lsm
-    InstanceDetails: { service: string; instance: string; instanceId: string }; // lsm
+    Diagnose: { service: string; instanceId: string }; // lsm
+    Events: { service: string; instanceId: string }; // lsm
+    InstanceDetails: { service: string; instanceDisplayName: string; instanceId: string }; // lsm
     Inventory: { service: string }; // lsm
     ResourceDetails: { resourceId: string }; // resource-manager
   }
