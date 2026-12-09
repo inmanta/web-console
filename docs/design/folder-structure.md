@@ -95,7 +95,7 @@ A slice doesn't import another slice's `Core/` or `UI/` (only its route). Code t
 Names:
 
 - A slice folder is named after its route kind (`Slices/Inventory` holds the `Inventory` route).
-- Route params: `:instanceId` is always the instance uuid, `:instanceDisplayName` its display identity.
+- Route params: `:service` is the service name, `:instanceId` is always the instance uuid, `:instanceDisplayName` its display identity.
 - Props: a `ServiceModel` is `service`, a service name `serviceName`, an instance uuid `instanceId`. Props are camelCase, also when they carry an API field (`webTitle` for `web_title`); API payloads and domain types keep the API's snake_case.
 
 ## List pages

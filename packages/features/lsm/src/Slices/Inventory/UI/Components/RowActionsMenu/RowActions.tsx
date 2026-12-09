@@ -25,7 +25,7 @@ interface InstanceActionsProps {
   deleteDisabled: boolean;
   deleteWebConfirm?: string;
   diagnoseDisabled: boolean;
-  version: ParsedNumber;
+  instanceVersion: ParsedNumber;
 }
 
 export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
@@ -37,7 +37,7 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
   deleteDisabled,
   deleteWebConfirm,
   diagnoseDisabled,
-  version,
+  instanceVersion,
 }) => {
   const { routeManager, environmentHandler } = useContext(DependencyContext);
   const isExpertModeEnabled = environmentHandler.useIsExpertModeEnabled();
@@ -136,7 +136,7 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
         <DeleteAction
           instanceId={instanceId}
           serviceName={serviceName}
-          version={version}
+          instanceVersion={instanceVersion}
           displayIdentity={displayIdentity}
           serviceTitle={serviceTitle}
           isDisabled={deleteDisabled}
@@ -146,7 +146,7 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
           <DestroyAction
             instanceId={instanceId}
             serviceName={serviceName}
-            version={version}
+            instanceVersion={instanceVersion}
             displayIdentity={displayIdentity}
             serviceTitle={serviceTitle}
           />

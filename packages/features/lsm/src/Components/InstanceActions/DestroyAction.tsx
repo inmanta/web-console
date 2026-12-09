@@ -26,8 +26,8 @@ interface Props extends InstanceActionTarget {
  *
  * @props {Props} props - The props of the component.
  *  @prop {string} instanceId - The id of the instance.
- *  @prop {string} serviceName - The service entity of the instance.
- *  @prop {ParsedNumber} version - The current version of the instance.
+ *  @prop {string} serviceName - The name of the service.
+ *  @prop {ParsedNumber} instanceVersion - The current version of the instance.
  *  @prop {string} displayIdentity - The identity shown to the user.
  *  @prop {string} serviceTitle - The `web_title` of the service, or its name when it has none.
  *  @prop {function} [onModalOpen] - Called when the confirmation modal opens.
@@ -37,7 +37,7 @@ interface Props extends InstanceActionTarget {
 export const DestroyAction: React.FC<Props> = ({
   instanceId,
   serviceName,
-  version,
+  instanceVersion,
   displayIdentity,
   serviceTitle,
   onModalOpen,
@@ -53,7 +53,7 @@ export const DestroyAction: React.FC<Props> = ({
         <DestroyModalContent
           instanceId={instanceId}
           serviceName={serviceName}
-          version={version}
+          instanceVersion={instanceVersion}
           prompt={words("inventory.destroyInstance.header")(displayIdentity, serviceTitle)}
           onDestroyed={onDestroyed}
         />

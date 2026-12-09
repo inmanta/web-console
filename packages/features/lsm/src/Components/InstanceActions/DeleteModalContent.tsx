@@ -17,13 +17,13 @@ interface DeleteModalContentProps extends InstanceActionTarget {
 export const DeleteModalContent: React.FC<DeleteModalContentProps> = ({
   instanceId,
   serviceName,
-  version,
+  instanceVersion,
   prompt,
 }) => {
   const { closeModal } = useContext(ModalContext);
   const { notifyError } = useAppAlert();
 
-  const { mutate, isPending } = useDeleteInstance(instanceId, serviceName, version, {
+  const { mutate, isPending } = useDeleteInstance(instanceId, serviceName, instanceVersion, {
     onSuccess: () => closeModal(),
     onError: (error) => {
       notifyError({

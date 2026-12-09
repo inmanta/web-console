@@ -104,7 +104,7 @@ export const InstanceRow: React.FC<Props> = ({
                 deleteDisabled={row.deleteDisabled}
                 deleteWebConfirm={row.deleteWebConfirm}
                 diagnoseDisabled={row.deleted}
-                version={row.version}
+                instanceVersion={row.version}
               />
             </FlexItem>
           </Flex>

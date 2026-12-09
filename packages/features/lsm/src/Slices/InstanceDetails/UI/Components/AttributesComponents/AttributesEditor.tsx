@@ -35,7 +35,7 @@ interface Props {
  * @Props {Props} - The props of the component
  *  @prop {string[]} dropdownOptions - Dropdown options for the available attribute sets for the active version on the InstanceDetails page
  *  @prop {Partial<Record<AttributeSets, InstanceAttributeModel>>} attributeSets - The available attribute sets for the active version on the InstanceDetails page
- *  @prop {string} serviceName - the service entity name of the instance
+ *  @prop {string} serviceName - the name of the service
  * @returns {React.FC<Props>} A React Component displaying the selected AttributeSet in a JSON-Editor
  */
 export const AttributesEditor: React.FC<Props> = ({

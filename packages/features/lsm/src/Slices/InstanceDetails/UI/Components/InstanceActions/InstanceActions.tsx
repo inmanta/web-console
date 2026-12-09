@@ -107,7 +107,7 @@ export const InstanceActions: React.FC = () => {
             <DestroyAction
               instanceId={instance.id}
               serviceName={instance.service_entity}
-              version={instance.version}
+              instanceVersion={instance.version}
               displayIdentity={displayIdentity}
               serviceTitle={serviceTitle}
               onModalOpen={() => setIsExpertDropdownOpen(false)}
@@ -122,7 +122,7 @@ export const InstanceActions: React.FC = () => {
                   targets={expertStateTargets}
                   instanceId={instance.id}
                   serviceName={instance.service_entity}
-                  version={instance.version}
+                  instanceVersion={instance.version}
                   displayIdentity={displayIdentity}
                   onModalOpen={() => setIsExpertDropdownOpen(false)}
                 />
@@ -178,7 +178,7 @@ export const InstanceActions: React.FC = () => {
           <DeleteAction
             instanceId={instance.id}
             serviceName={instance.service_entity}
-            version={instance.version}
+            instanceVersion={instance.version}
             displayIdentity={displayIdentity}
             serviceTitle={serviceTitle}
             isDisabled={deleteDisabled}
@@ -194,7 +194,7 @@ export const InstanceActions: React.FC = () => {
                   advancedTargets={advancedStateTargets}
                   instanceId={instance.id}
                   serviceName={instance.service_entity}
-                  version={instance.version}
+                  instanceVersion={instance.version}
                   displayIdentity={displayIdentity}
                   onModalOpen={() => setIsDropdownOpen(false)}
                 />

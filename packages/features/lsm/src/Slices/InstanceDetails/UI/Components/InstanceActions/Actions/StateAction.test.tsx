@@ -42,7 +42,7 @@ function renderStateAction(
         advancedTargets={advancedTargets}
         instanceId="instance-id"
         serviceName="testService"
-        version={1}
+        instanceVersion={1}
         displayIdentity="ntels.com"
         onModalOpen={onModalOpen}
       />

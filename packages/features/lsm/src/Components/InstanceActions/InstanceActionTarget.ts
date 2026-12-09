@@ -7,9 +7,9 @@ export interface InstanceActionTarget {
   /** The id of the instance. */
   instanceId: string;
 
-  /** The name of the service entity of the instance. */
+  /** The name of the service. */
   serviceName: string;
 
   /** The current version of the instance. */
-  version: ParsedNumber;
+  instanceVersion: ParsedNumber;
 }

@@ -9,7 +9,7 @@ import {
   TextArea,
   Content,
 } from "@patternfly/react-core";
-import { ParsedNumber, words } from "@inmanta/web-console-core";
+import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
@@ -34,8 +34,8 @@ interface Props extends InstanceActionTarget {
  * @props {Props} props - The props of the components
  *  @prop {string[]} targets - a list of available states targets for the expert mode
  *  @prop {string} instanceId - the UUID of the instance
- *  @prop {string} serviceName - the service entity type of the instance
- *  @prop {ParsedNumber} version - the current version of the instance
+ *  @prop {string} serviceName - The name of the service.
+ *  @prop {ParsedNumber} instanceVersion - the current version of the instance
  *  @prop {string} displayIdentity - the identity shown to the user
  *  @prop {function} [onModalOpen] - called when the confirmation modal opens
  * @returns {React.FC<Props>} A React Component displaying the Expert State transfer Dropdown Item
@@ -43,7 +43,7 @@ interface Props extends InstanceActionTarget {
 export const ExpertStateTransfer: React.FC<Props> = ({
   instanceId,
   serviceName,
-  version,
+  instanceVersion,
   displayIdentity,
   targets = [],
   onModalOpen,
@@ -62,7 +62,7 @@ export const ExpertStateTransfer: React.FC<Props> = ({
         <ModalContent
           instanceId={instanceId}
           serviceName={serviceName}
-          version={version}
+          instanceVersion={instanceVersion}
           displayIdentity={displayIdentity}
           targetState={value}
         />
@@ -85,16 +85,7 @@ export const ExpertStateTransfer: React.FC<Props> = ({
   );
 };
 
-interface ModalContentProps {
-  /** The id of the instance. */
-  instanceId: string;
-
-  /** The name of the service entity of the instance. */
-  serviceName: string;
-
-  /** The current version of the instance. */
-  version: ParsedNumber;
-
+interface ModalContentProps extends InstanceActionTarget {
   displayIdentity: string;
   targetState: string;
 }
@@ -104,8 +95,8 @@ interface ModalContentProps {
  *
  * @props {ModalContentProps} props - The props of the components
  *  @prop {string} instanceId - the UUID of the instance
- *  @prop {string} serviceName - the service entity type of the instance
- *  @prop {ParsedNumber} version - the current version of the instance
+ *  @prop {string} serviceName - The name of the service.
+ *  @prop {ParsedNumber} instanceVersion - the current version of the instance
  *  @prop {string} displayIdentity - the identity shown to the user
  *  @prop {string} targetState - the target state to be set
  *
@@ -114,7 +105,7 @@ interface ModalContentProps {
 const ModalContent: React.FC<ModalContentProps> = ({
   instanceId,
   serviceName,
-  version,
+  instanceVersion,
   displayIdentity,
   targetState,
 }) => {
@@ -159,7 +150,7 @@ const ModalContent: React.FC<ModalContentProps> = ({
   const onSubmitForceState = (): void => {
     mutate({
       message: message,
-      current_version: version,
+      current_version: instanceVersion,
       target_state: targetState,
       ...(selectedOperation && { operation: selectedOperation }),
     });

@@ -30,7 +30,7 @@ interface Props {
  * of callbacks through the API.
  *
  * @props {Props} props - The props of the component.
- * @prop {string} serviceName  - The entity associated with the callback
+ * @prop {string} serviceName - The name of the service.
  * @prop {number} numberOfColumns - The number of columns in the parent table for proper layout
  *
  * @returns {React.FC<Props>} The rendered Component to create a callback.
