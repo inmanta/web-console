@@ -7,11 +7,10 @@ import { EnvSelectorWithData } from "./EnvSelectorWithData";
 import { EnvironmentSelectorItem } from "./EnvSelectorWrapper";
 
 /**
- * Provider component for the EnvironmentSelector
- *
- * @returns {React.FC} The Provider component
+ * The environment selector of the header: it fetches the environments and the projects for
+ * `EnvSelectorWithData` and switches to the environment the user selects.
  */
-export const Provider: React.FC = () => {
+export const EnvSelectorWithQueries: React.FC = () => {
   const { environmentHandler, routeManager } = useContext(DependencyContext);
   const location = useLocation();
   const navigate = useNavigate();

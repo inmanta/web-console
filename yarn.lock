@@ -939,6 +939,35 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@graphiql/react@npm:^1.1.0":
+  version: 1.1.0
+  resolution: "@graphiql/react@npm:1.1.0"
+  dependencies:
+    "@graphiql/toolkit": "npm:^1.0.1"
+    "@radix-ui/react-dialog": "npm:^1.1"
+    "@radix-ui/react-dropdown-menu": "npm:^2.1"
+    "@radix-ui/react-tooltip": "npm:^1.2"
+    "@radix-ui/react-visually-hidden": "npm:^1.2"
+    clsx: "npm:^2.1.1"
+    framer-motion: "npm:^14.14.0"
+    get-value: "npm:^4.1.0"
+    graphql-language-service: "npm:^6.0.1"
+    jsonc-parser: "npm:^3.3.1"
+    markdown-it: "npm:^15.0.3"
+    monaco-editor: "npm:>=0.56.0 <0.59.0"
+    monaco-graphql: "npm:^2.0.1"
+    prettier: "npm:^3.10.1"
+    react-compiler-runtime: "npm:^1.0.0"
+    set-value: "npm:^4.1.0"
+    zustand: "npm:^5"
+  peerDependencies:
+    graphql: ^16.11.0 || ^17.0.0
+    react: ^18 || ^19
+    react-dom: ^18 || ^19
+  checksum: 10/89fdd686fdb3e571a46af7f0e332a1fbd01fe21349d54d65234d57943924c939d2f2da051c18810fa53dd967fd761612e83a1b103dc9bf7167fcb69d596db523
+  languageName: node
+  linkType: hard
+
 "@graphiql/toolkit@npm:^1.0.0":
   version: 1.0.0
   resolution: "@graphiql/toolkit@npm:1.0.0"
@@ -1774,12 +1803,12 @@ __metadata:
     "@inmanta/web-console-feature-user-management": "workspace:^"
     "@inmanta/web-console-shell": "workspace:^"
     "@inmanta/web-console-test-utils": "workspace:^"
-    "@module-federation/vite": "npm:1.25.1"
+    "@module-federation/vite": "npm:1.25.3"
     "@patternfly/react-core": "npm:^6.7.0"
     "@tanstack/react-query": "npm:^5.108.4"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
-    "@testing-library/user-event": "npm:^14.6.13"
+    "@testing-library/user-event": "npm:^14.6.14"
     "@types/jest-axe": "npm:^3.5.9"
     "@vitejs/plugin-react": "npm:^6.3.1"
     jest-axe: "npm:^11.0.0"
@@ -1787,7 +1816,7 @@ __metadata:
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.3"
-    vite: "npm:^8.4.0"
+    vite: "npm:^8.4.1"
     vite-plugin-mkcert: "npm:^2.1.0"
   languageName: unknown
   linkType: soft
@@ -1816,7 +1845,7 @@ __metadata:
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.3"
     uuid: "npm:^14.0.3"
-    vite: "npm:^8.4.0"
+    vite: "npm:^8.4.1"
     vitest: "npm:^5.1.2"
     xml-formatter: "npm:^3.7.1"
   languageName: unknown
@@ -1830,12 +1859,12 @@ __metadata:
     "@inmanta/web-console-core": "workspace:^"
     "@inmanta/web-console-test-utils": "workspace:^"
     "@inmanta/web-console-ui": "workspace:^"
-    "@module-federation/vite": "npm:1.25.1"
+    "@module-federation/vite": "npm:1.25.3"
     "@patternfly/react-core": "npm:^6.7.0"
     "@patternfly/react-icons": "npm:^6.7.0"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
-    "@testing-library/user-event": "npm:^14.6.13"
+    "@testing-library/user-event": "npm:^14.6.14"
     "@xyflow/react": "npm:^13.0.3"
     msw: "npm:^3.0.8"
     react: "npm:^19.3.1"
@@ -1844,7 +1873,7 @@ __metadata:
     styled-components: "npm:^6.7.0"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     uuid: "npm:^14.0.3"
-    vite: "npm:^8.4.0"
+    vite: "npm:^8.4.1"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -1864,7 +1893,7 @@ __metadata:
     "@tanstack/react-query": "npm:^5.108.4"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
-    "@testing-library/user-event": "npm:^14.6.13"
+    "@testing-library/user-event": "npm:^14.6.14"
     "@types/jest-axe": "npm:^3.5.9"
     jest-axe: "npm:^11.0.0"
     msw: "npm:^3.0.8"
@@ -1873,7 +1902,7 @@ __metadata:
     react-router: "npm:^8.5.3"
     styled-components: "npm:^6.7.0"
     victory: "npm:^38.1.1"
-    vite: "npm:^8.4.0"
+    vite: "npm:^8.4.1"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -1882,7 +1911,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@inmanta/web-console-feature-graphiql@workspace:packages/features/graphiql"
   dependencies:
-    "@graphiql/react": "npm:^1.0.2"
+    "@graphiql/react": "npm:^1.1.0"
     "@graphiql/toolkit": "npm:^1.0.1"
     "@inmanta/web-console-core": "workspace:^"
     "@inmanta/web-console-test-utils": "workspace:^"
@@ -1901,7 +1930,7 @@ __metadata:
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.3"
     styled-components: "npm:^6.7.0"
-    vite: "npm:^8.4.0"
+    vite: "npm:^8.4.1"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -1923,7 +1952,7 @@ __metadata:
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/jest-dom": "npm:^8.0.0"
     "@testing-library/react": "npm:^16.3.3"
-    "@testing-library/user-event": "npm:^14.6.13"
+    "@testing-library/user-event": "npm:^14.6.14"
     "@types/jest-axe": "npm:^3.5.9"
     "@types/markdown-it-emoji": "npm:^3.0.1"
     copy-to-clipboard: "npm:^4.0.2"
@@ -1940,7 +1969,7 @@ __metadata:
     react-router: "npm:^8.5.3"
     styled-components: "npm:^6.7.0"
     uuid: "npm:^14.0.3"
-    vite: "npm:^8.4.0"
+    vite: "npm:^8.4.1"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -1962,7 +1991,7 @@ __metadata:
     "@tanstack/react-virtual": "npm:^3.14.32"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
-    "@testing-library/user-event": "npm:^14.6.13"
+    "@testing-library/user-event": "npm:^14.6.14"
     "@types/jest-axe": "npm:^3.5.9"
     jest-axe: "npm:^11.0.0"
     monaco-editor: "npm:^0.58.0"
@@ -1989,7 +2018,7 @@ __metadata:
     "@tanstack/react-query": "npm:^5.108.4"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
-    "@testing-library/user-event": "npm:^14.6.13"
+    "@testing-library/user-event": "npm:^14.6.14"
     "@types/jest-axe": "npm:^3.5.9"
     jest-axe: "npm:^11.0.0"
     msw: "npm:^3.0.8"
@@ -2013,7 +2042,7 @@ __metadata:
     "@tanstack/react-query": "npm:^5.108.4"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
-    "@testing-library/user-event": "npm:^14.6.13"
+    "@testing-library/user-event": "npm:^14.6.14"
     "@types/jest-axe": "npm:^3.5.9"
     jest-axe: "npm:^11.0.0"
     msw: "npm:^3.0.8"
@@ -2039,7 +2068,7 @@ __metadata:
     "@types/react-dom": "npm:^19.3.0"
     "@vitejs/plugin-react": "npm:^6.3.1"
     typescript-7: "npm:typescript@^7.0.2"
-    vite: "npm:^8.4.0"
+    vite: "npm:^8.4.1"
     vite-plugin-mkcert: "npm:^2.1.0"
     vitest: "npm:^5.1.2"
   languageName: unknown
@@ -2062,7 +2091,7 @@ __metadata:
     "@tanstack/react-query-devtools": "npm:^5.108.4"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
-    "@testing-library/user-event": "npm:^14.6.13"
+    "@testing-library/user-event": "npm:^14.6.14"
     "@types/jest-axe": "npm:^3.5.9"
     jest-axe: "npm:^11.0.0"
     keycloak-js: "npm:^26.2.5"
@@ -2075,7 +2104,7 @@ __metadata:
     react-router: "npm:^8.5.3"
     styled-components: "npm:^6.7.0"
     uuid: "npm:^14.0.3"
-    vite: "npm:^8.4.0"
+    vite: "npm:^8.4.1"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -2094,7 +2123,7 @@ __metadata:
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/jest-dom": "npm:^8.0.0"
     "@testing-library/react": "npm:^16.3.3"
-    "@testing-library/user-event": "npm:^14.6.13"
+    "@testing-library/user-event": "npm:^14.6.14"
     "@types/jest-axe": "npm:^3.5.9"
     happy-dom: "npm:^21.0.4"
     jest-axe: "npm:^11.0.0"
@@ -2104,7 +2133,7 @@ __metadata:
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.3"
-    vite: "npm:^8.4.0"
+    vite: "npm:^8.4.1"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -2124,7 +2153,7 @@ __metadata:
     "@tanstack/react-query": "npm:^5.108.4"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
-    "@testing-library/user-event": "npm:^14.6.13"
+    "@testing-library/user-event": "npm:^14.6.14"
     "@types/jest-axe": "npm:^3.5.9"
     copy-to-clipboard: "npm:^4.0.2"
     highlight.js: "npm:^11.12.0"
@@ -2137,7 +2166,7 @@ __metadata:
     react-router: "npm:^8.5.3"
     styled-components: "npm:^6.7.0"
     uuid: "npm:^14.0.3"
-    vite: "npm:^8.4.0"
+    vite: "npm:^8.4.1"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -2180,7 +2209,7 @@ __metadata:
     typescript: "npm:@typescript/typescript6@^6.0.2"
     typescript-7: "npm:typescript@^7.0.2"
     typescript-eslint: "npm:^8.74.0"
-    vite: "npm:^8.4.0"
+    vite: "npm:^8.4.1"
     vite-plugin-mkcert: "npm:^2.1.0"
     vitest: "npm:^5.1.2"
   languageName: unknown
@@ -2688,14 +2717,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@module-federation/dts-plugin@npm:2.9.4":
-  version: 2.9.4
-  resolution: "@module-federation/dts-plugin@npm:2.9.4"
+"@module-federation/dts-plugin@npm:2.9.5":
+  version: 2.9.5
+  resolution: "@module-federation/dts-plugin@npm:2.9.5"
   dependencies:
-    "@module-federation/error-codes": "npm:2.9.4"
-    "@module-federation/managers": "npm:2.9.4"
-    "@module-federation/sdk": "npm:2.9.4"
-    "@module-federation/third-party-dts-extractor": "npm:2.9.4"
+    "@module-federation/error-codes": "npm:2.9.5"
+    "@module-federation/managers": "npm:2.9.5"
+    "@module-federation/sdk": "npm:2.9.5"
+    "@module-federation/third-party-dts-extractor": "npm:2.9.5"
     adm-zip: "npm:^0.6.1"
     isomorphic-ws: "npm:5.0.0"
     undici: "npm:7.30.1"
@@ -2706,71 +2735,71 @@ __metadata:
   peerDependenciesMeta:
     vue-tsc:
       optional: true
-  checksum: 10/83eb2c9a8b89871753dc888697ac38c4f9793a16062d45eb75a2e9eb891bbfab656cbb51ed8740c507540f42d5319a31ae3c400df0abfc6ef9404f84a08b996b
+  checksum: 10/9d651a1d5cd5783c1cff801017086c0333fdb0082ffb156c1fcc6c2c3247ec28491fec5df62085056bac5604eec80c5695dc541efe1f336914d6b7f4eccbfc3e
   languageName: node
   linkType: hard
 
-"@module-federation/error-codes@npm:2.9.4":
-  version: 2.9.4
-  resolution: "@module-federation/error-codes@npm:2.9.4"
-  checksum: 10/ea2dfa450a568af975f046a0af402a29797662c7926b6e365d580acc2b3761d50f289e0e759ed30c44aa44d343addf28a42ff86f64c98abf04c10ed4e12fa52a
+"@module-federation/error-codes@npm:2.9.5":
+  version: 2.9.5
+  resolution: "@module-federation/error-codes@npm:2.9.5"
+  checksum: 10/ba3f642c66c8924dcc96c4a6e52cd93a0a4612c4ff88d01435a5223e193b61123000bb9b10afca6dbf052d68db345173c0dfa6020c801ef743172b13c6dcdc38
   languageName: node
   linkType: hard
 
-"@module-federation/managers@npm:2.9.4":
-  version: 2.9.4
-  resolution: "@module-federation/managers@npm:2.9.4"
+"@module-federation/managers@npm:2.9.5":
+  version: 2.9.5
+  resolution: "@module-federation/managers@npm:2.9.5"
   dependencies:
-    "@module-federation/sdk": "npm:2.9.4"
-  checksum: 10/75ca18407b7d063fbcbca884b7d41f5646dac68149e91f1fbf3c334e8a2c962d49fdcf9aa48923ec9188b7f93186f3b9756527060a6ae86b067d93d6a397c03e
+    "@module-federation/sdk": "npm:2.9.5"
+  checksum: 10/3f406375ad4f51c2fdfb2aa8df909a61ef4c69becfc2b6346ad5d8ef789232b2a18718a1357eec7cd9f27fe555eea9c1f8be555d245b463c6b7c8b22353b5c01
   languageName: node
   linkType: hard
 
-"@module-federation/runtime-core@npm:2.9.4":
-  version: 2.9.4
-  resolution: "@module-federation/runtime-core@npm:2.9.4"
+"@module-federation/runtime-core@npm:2.9.5":
+  version: 2.9.5
+  resolution: "@module-federation/runtime-core@npm:2.9.5"
   dependencies:
-    "@module-federation/error-codes": "npm:2.9.4"
-    "@module-federation/sdk": "npm:2.9.4"
-  checksum: 10/4727667231acf1cf3a8fbb2958fe15863967557463280adfd03fef366c177fc30378939ec151d9992a6d17dc4f786b1524d8105b85139209877011ed1f0bbb50
+    "@module-federation/error-codes": "npm:2.9.5"
+    "@module-federation/sdk": "npm:2.9.5"
+  checksum: 10/06c005bb348b7409f0590964eaf8ac5afb74cf86ef94bf5339b6076de61ec553f6c6dcde3b57d3433acb5add5886bdb16ecb0dc4417c98c837c1c1a9f30baf73
   languageName: node
   linkType: hard
 
-"@module-federation/runtime@npm:2.9.4":
-  version: 2.9.4
-  resolution: "@module-federation/runtime@npm:2.9.4"
+"@module-federation/runtime@npm:2.9.5":
+  version: 2.9.5
+  resolution: "@module-federation/runtime@npm:2.9.5"
   dependencies:
-    "@module-federation/error-codes": "npm:2.9.4"
-    "@module-federation/runtime-core": "npm:2.9.4"
-    "@module-federation/sdk": "npm:2.9.4"
-  checksum: 10/4c7ea3d089f8f97d6eaeb0c4bc3ec569981e87bfd73ea079cb6aac4517b74a42d0c6f405630b6c240c150a069ce9837d79ca24d0c8bead0fbf909b46708549ef
+    "@module-federation/error-codes": "npm:2.9.5"
+    "@module-federation/runtime-core": "npm:2.9.5"
+    "@module-federation/sdk": "npm:2.9.5"
+  checksum: 10/434d6cc40fce3f37036ceb3ad2dcfe00454e63698a4c5599ffe76e83984c01e1a584232adba42c4734305cc616b6a01adbdbb1fe15f0816cd1e6f063855fa4c5
   languageName: node
   linkType: hard
 
-"@module-federation/sdk@npm:2.9.4":
-  version: 2.9.4
-  resolution: "@module-federation/sdk@npm:2.9.4"
-  checksum: 10/726b9cdb81809854ebc18cead89eca16fb4b40237b341ef8434ff87d9110a725ac4f04ab9ac7f2d5ccec0456b21b0d80468090d61dd6f8bf0e49b888fb60e4b7
+"@module-federation/sdk@npm:2.9.5":
+  version: 2.9.5
+  resolution: "@module-federation/sdk@npm:2.9.5"
+  checksum: 10/adf09113643a2ab325e94ac986f6cb2024c878c35307fe821e191bc32dcdb52912bb1fb95e7e05c48141cc0bac3a4cb460b57eb950de77e29d64df419ec69a9d
   languageName: node
   linkType: hard
 
-"@module-federation/third-party-dts-extractor@npm:2.9.4":
-  version: 2.9.4
-  resolution: "@module-federation/third-party-dts-extractor@npm:2.9.4"
-  checksum: 10/f7dd12c1cf93849e0ecaba6d4e91373009c8e344580a5b041bce4dceacee4fc8c5b46db742d075076722fe4878692bfae95a86a84aca31d62b8bf90c586f47d1
+"@module-federation/third-party-dts-extractor@npm:2.9.5":
+  version: 2.9.5
+  resolution: "@module-federation/third-party-dts-extractor@npm:2.9.5"
+  checksum: 10/206af995a708e317ec60510322d863879fd3628cc40578cb3aadeb7f70e89779d560b3ac0b1fcd6cb34e0e8c0957d5e9c3a2f5d46bf345e8c7d9b5de7ea392b2
   languageName: node
   linkType: hard
 
-"@module-federation/vite@npm:1.25.1":
-  version: 1.25.1
-  resolution: "@module-federation/vite@npm:1.25.1"
+"@module-federation/vite@npm:1.25.3":
+  version: 1.25.3
+  resolution: "@module-federation/vite@npm:1.25.3"
   dependencies:
-    "@module-federation/dts-plugin": "npm:2.9.4"
-    "@module-federation/runtime": "npm:2.9.4"
-    "@module-federation/sdk": "npm:2.9.4"
+    "@module-federation/dts-plugin": "npm:2.9.5"
+    "@module-federation/runtime": "npm:2.9.5"
+    "@module-federation/sdk": "npm:2.9.5"
   peerDependencies:
     vite: ^5.1.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
-  checksum: 10/a2e7ffce939918d4b9e6fa2c82f55929e9b0069d99fed24ddfa86ad1f1582fdb3113ab63470ebc2677182de72bd210f7c1a0a705fc8ca44f0ca90092680b9f86
+  checksum: 10/d8780fca71af4806a4987b939f117a9c1f7a83e504549dcc29f24c09873e81a09bdf1d873abff240097bf5e238aee0572e0732cbf2613af4dab5f2caff7b3145
   languageName: node
   linkType: hard
 
@@ -4387,12 +4416,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@testing-library/user-event@npm:^14.6.13":
-  version: 14.6.13
-  resolution: "@testing-library/user-event@npm:14.6.13"
+"@testing-library/user-event@npm:^14.6.14":
+  version: 14.6.14
+  resolution: "@testing-library/user-event@npm:14.6.14"
   peerDependencies:
     "@testing-library/dom": ">=7.21.4"
-  checksum: 10/d3904066cf622586356b0d85cd6b6840e1f89f68697db27d9c3d800e8868dd2446b59c3a28e2d109ea7d6c0ba4e2713ae2e3d9f980073924886caac878d25b8a
+  checksum: 10/1895918881aec25c2110c5ea64fb91c1fa90b8556753b46c4e14a70ee5679acf059b03fce3327b9b08f1445ebf7928f7d3562ef084fcf0d23136fd28f1f39477
   languageName: node
   linkType: hard
 
@@ -8351,6 +8380,28 @@ __metadata:
   languageName: node
   linkType: hard
 
+"framer-motion@npm:^14.14.0":
+  version: 14.14.0
+  resolution: "framer-motion@npm:14.14.0"
+  dependencies:
+    motion-dom: "npm:14.14.0"
+    motion-utils: "npm:14.7.0"
+    tslib: "npm:^2.4.0"
+  peerDependencies:
+    react: ^18.0.0 || ^19.0.0
+    react-dom: ^18.0.0 || ^19.0.0
+    remix: ^3.1.0
+  peerDependenciesMeta:
+    react:
+      optional: true
+    react-dom:
+      optional: true
+    remix:
+      optional: true
+  checksum: 10/563b51a3d9030d91362e374d32bb2a2011a27ad22795dcb5935d544ad3c9a7054a25792d4736616fcb305aec4c8ce4d9941f59cb1e1601bdcdcfcf619991aba8
+  languageName: node
+  linkType: hard
+
 "framer-motion@npm:^14.8.0":
   version: 14.9.1
   resolution: "framer-motion@npm:14.9.1"
@@ -10276,7 +10327,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"monaco-editor@npm:^0.58.0":
+"monaco-editor@npm:>=0.56.0 <0.59.0, monaco-editor@npm:^0.58.0":
   version: 0.58.0
   resolution: "monaco-editor@npm:0.58.0"
   dependencies:
@@ -10298,6 +10349,15 @@ __metadata:
     monaco-editor: ">=0.56.0 <0.58.0"
     prettier: ^2.8.0 || ^3.0.0
   checksum: 10/aac5d5e05fb750c4381555bf1a8b4f6401b27ed317b3a29aeac800c81b8256fa388afb9f876ff46f946bf4be8acddb282bb6afad848e33505fddac54cbd7a309
+  languageName: node
+  linkType: hard
+
+"motion-dom@npm:14.14.0":
+  version: 14.14.0
+  resolution: "motion-dom@npm:14.14.0"
+  dependencies:
+    motion-utils: "npm:14.7.0"
+  checksum: 10/fdb045a3efb315ec5f9ba29767e6872dd2cb2c9c97ff8910f2ef31adeeca176312b1b8b558014bf285447559e3a431a3612b07c95813b3d69fc19fd639060ff0
   languageName: node
   linkType: hard
 
@@ -10880,7 +10940,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss@npm:^8.5.33":
+"postcss@npm:^8.5.34":
   version: 8.5.34
   resolution: "postcss@npm:8.5.34"
   dependencies:
@@ -10898,7 +10958,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prettier@npm:^3.10.2":
+"prettier@npm:^3.10.1, prettier@npm:^3.10.2":
   version: 3.10.2
   resolution: "prettier@npm:3.10.2"
   bin:
@@ -11466,7 +11526,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rolldown@npm:~1.3.2":
+"rolldown@npm:~1.3.4":
   version: 1.3.4
   resolution: "rolldown@npm:1.3.4"
   dependencies:
@@ -13375,16 +13435,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vite@npm:^8.4.0":
-  version: 8.4.0
-  resolution: "vite@npm:8.4.0"
+"vite@npm:^8.4.1":
+  version: 8.4.1
+  resolution: "vite@npm:8.4.1"
   dependencies:
     fsevents: "npm:~2.3.3"
     lightningcss: "npm:^1.33.0"
     napi-windows-process-start-time: "npm:^0.1.0"
     picomatch: "npm:^4.0.7"
-    postcss: "npm:^8.5.33"
-    rolldown: "npm:~1.3.2"
+    postcss: "npm:^8.5.34"
+    rolldown: "npm:~1.3.4"
     tinyglobby: "npm:^0.2.17"
   peerDependencies:
     "@types/node": ^20.19.0 || >=22.12.0
@@ -13431,7 +13491,7 @@ __metadata:
       optional: true
   bin:
     vite: bin/vite.js
-  checksum: 10/514db40767dd36afb750a9f6c365f293de14a0e5942fc47303e69d67c8b9c04db708cdf07d401459aa0b8fac9bdbc6c051cd602033e354ecc8df1e680d8267d3
+  checksum: 10/27255dcf0ad1ce5e8b53c560160713db1a4a8bf76f6b6469fd0f8a7d3db7ad1cec91a8cb71c1d48c22eec11d568d91a20db8a79f087d1f590159dd3fee617b0c
   languageName: node
   linkType: hard
 

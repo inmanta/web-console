@@ -186,7 +186,7 @@ describe("useTheme", () => {
     expect(result.current.isDark).toBe(false);
 
     await act(async () => {
-      setThemePreference("dark"); // simulates Root.tsx or any other external caller
+      setThemePreference("dark"); // simulates GlobalSetup.tsx or any other external caller
     });
 
     expect(result.current.isDark).toBe(true);

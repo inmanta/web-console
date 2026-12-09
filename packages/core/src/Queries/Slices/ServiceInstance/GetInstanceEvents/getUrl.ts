@@ -2,7 +2,7 @@ import qs from "qs";
 import { RangeOperator } from "@inmanta/web-console-core";
 import { urlEncodeParams } from "@inmanta/web-console-core/Queries/Helpers";
 import dayjs from "@inmanta/web-console-core/dayjs";
-import { Filter, GetInstanceEventParams } from "./useGetEvents";
+import { Filter, GetInstanceEventParams } from "./useGetInstanceEvents";
 
 /**
  * Constructs a URL for fetching events for a specific service instance.

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import {
   OrchestratorProvider as OrchestratorProviderType,
   Feature,
-  Extention,
+  Extension,
   ServerStatus,
   StatusLicense,
   EXTENSION_LIST,
@@ -67,7 +67,7 @@ export const OrchestratorProvider = (commitHash: string = ""): OrchestratorProvi
    * @param extension - The name of the extension.
    * @returns True if the extension is enabled, false otherwise.
    */
-  function isExtensionEnabled(extension: Extention): boolean {
+  function isExtensionEnabled(extension: Extension): boolean {
     return getExtensions().includes(extension);
   }
 

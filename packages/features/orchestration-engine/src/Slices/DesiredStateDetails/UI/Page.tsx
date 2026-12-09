@@ -20,7 +20,7 @@ import { createVersionResourceTablePresenter } from "./VersionResourceTablePrese
  *
  * @returns {React.FC} The desired state details page.
  */
-export const Provider: React.FC = () => {
+export const DesiredStateDetailsPage: React.FC = () => {
   const { version } = useRouteParams<"DesiredStateDetails">();
 
   return <Page version={version} />;

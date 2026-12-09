@@ -1,1 +1,1 @@
-export { Provider as CompileWidget } from "./Provider";
+export { CompileWidget } from "./CompileWidget";

@@ -34,7 +34,7 @@ interface Props {
  *  @prop {boolean} [isDisabled] - Disables pagination interactions during loading states.
  *  @prop {"top" | "bottom"} [variant] - Visual placement variant of the pagination component.
  */
-export const Provider: React.FC<Props> = ({
+export const PaginationWidget: React.FC<Props> = ({
   data,
   pageSize,
   setPageSize,

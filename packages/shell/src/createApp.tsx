@@ -9,8 +9,8 @@ import { PrimaryBaseUrlManager } from "@inmanta/web-console-core/Routing";
 import CustomRouter from "@inmanta/web-console-core/Routing/CustomRouter";
 import ErrorBoundary from "@inmanta/web-console-ui/Utils/ErrorBoundary";
 import { AuthProvider } from "./Auth/AuthProvider";
+import { GlobalSetup } from "./GlobalSetup";
 import { Injector } from "./Injector";
-import { Root } from "./Root";
 import { createRootRoutes } from "./RootRoutes";
 import { AppFeaturesProvider, useAppFeatures } from "./RuntimeFeatures/AppFeatures";
 import { RuntimeFeature } from "./RuntimeFeatures/RuntimeFeature";
@@ -123,7 +123,7 @@ export const createApp = ({ features, runtimeFeatures = [], shell = {} }: AppOpt
                     >
                       <AppFeaturesProvider features={appFeatures} runtimeFeatures={runtimeFeatures}>
                         <AppInjector>
-                          <Root />
+                          <GlobalSetup />
                         </AppInjector>
                       </AppFeaturesProvider>
                     </Flex>
