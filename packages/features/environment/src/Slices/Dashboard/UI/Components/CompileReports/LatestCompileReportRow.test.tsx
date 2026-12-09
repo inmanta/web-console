@@ -42,9 +42,8 @@ describe("LatestCompileReportRow", () => {
       name: `${words("dashboard.compileReports.viewReport")} >`,
     });
 
-    // The details link is built from the global `location.search`, not the router's own
-    // location (see LatestCompileReportRow.tsx), which happy-dom defaults to empty in tests.
-    expect(link).toHaveAttribute("href", "/compilereports/report-1");
+    // The details link keeps the current search.
+    expect(link).toHaveAttribute("href", "/compilereports/report-1?env=aaa");
   });
 
   it("shows a danger 'View report' link for a failed compile", () => {
@@ -67,9 +66,8 @@ describe("LatestCompileReportRow", () => {
       name: `${words("dashboard.compileReports.viewProgress")} >`,
     });
 
-    // The details link is built from the global `location.search`, not the router's own
-    // location (see LatestCompileReportRow.tsx), which happy-dom defaults to empty in tests.
-    expect(link).toHaveAttribute("href", "/compilereports/report-1");
+    // The details link keeps the current search.
+    expect(link).toHaveAttribute("href", "/compilereports/report-1?env=aaa");
   });
 
   it("shows 'Queued' without a 'started X ago' line for a queued compile", () => {

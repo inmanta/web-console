@@ -93,7 +93,7 @@ if (isIso) {
       cy.get('[aria-label="LegendItem-completed"]').should("contain", 2);
 
       // click on the show details
-      cy.get("button").contains("Show Details").click();
+      cy.get("a").contains("Show Details").click();
 
       // should be redirected to the Order details page
       cy.get("h1").contains("Order Details").should("to.exist");

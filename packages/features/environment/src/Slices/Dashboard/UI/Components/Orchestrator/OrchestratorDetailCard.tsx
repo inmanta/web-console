@@ -1,7 +1,6 @@
-import React, { useContext } from "react";
-import { Link } from "react-router";
+import React from "react";
 import {
-  Button,
+  ButtonVariant,
   Card,
   CardBody,
   CardFooter,
@@ -15,8 +14,8 @@ import {
 } from "@patternfly/react-core";
 import { CheckIcon, ExclamationCircleIcon, ExclamationTriangleIcon } from "@patternfly/react-icons";
 import { ServerStatus, StatusLicense, WordKey, words } from "@inmanta/web-console-core";
-import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { useGetServerStatus } from "@inmanta/web-console-core/Queries/Slices/Server";
+import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
 import { deriveOrchestratorHealth } from "../../orchestratorHealth";
 import { IconBadge } from "../IconBadge";
@@ -124,9 +123,6 @@ const DetailRow: React.FC<DetailRowProps> = ({ label, value }) => (
  * card, so React Query dedupes the two into a single network request.
  */
 export const OrchestratorDetailCard: React.FC = () => {
-  const { routeManager } = useContext(DependencyContext);
-  const statusUrl = routeManager.useUrl("Status", undefined);
-
   const { data: serverStatus } = useGetServerStatus().useContinuous();
 
   const severity = deriveSeverity(serverStatus);
@@ -225,11 +221,15 @@ export const OrchestratorDetailCard: React.FC = () => {
       </CardBody>
       <Divider />
       <CardFooter>
-        <Link to={statusUrl}>
-          <Button variant="link" isInline>
-            {words("dashboard.orchestrator.viewFullStatus")} &gt;
-          </Button>
-        </Link>
+        <RouteLink
+          kind="Status"
+          params={undefined}
+          buttonVariant={ButtonVariant.link}
+          isInline
+          fitContent
+        >
+          {words("dashboard.orchestrator.viewFullStatus")} &gt;
+        </RouteLink>
       </CardFooter>
     </Card>
   );

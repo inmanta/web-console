@@ -1,5 +1,4 @@
 import React, { useContext } from "react";
-import { Link } from "react-router";
 import { Button, ToolbarItem, Tooltip } from "@patternfly/react-core";
 import { BookIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
@@ -17,9 +16,15 @@ export const DocumentationLinks: React.FC = () => {
   return (
     <ToolbarItem>
       <Tooltip content={words("dashboard.documentation.tooltip")} position="bottom">
-        <Link to={urlManager.getDocumentationLink()} target="_blank" rel="noopener noreferrer">
-          <Button icon={<BookIcon />} aria-label="documentation link" variant="plain" />
-        </Link>
+        <Button
+          component="a"
+          href={urlManager.getDocumentationLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+          icon={<BookIcon />}
+          aria-label="documentation link"
+          variant="plain"
+        />
       </Tooltip>
     </ToolbarItem>
   );

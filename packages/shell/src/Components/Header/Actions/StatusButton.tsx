@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Button, ToolbarItem, Tooltip } from "@patternfly/react-core";
+import { ButtonVariant, ToolbarItem, Tooltip } from "@patternfly/react-core";
 import { PortIcon } from "@patternfly/react-icons";
 import styled from "styled-components";
 import { words } from "@inmanta/web-console-core";
@@ -28,17 +28,17 @@ export const StatusButton: React.FC = () => {
   const statusColor = isEnvironmentDown || isHealthDown ? "red" : "currentColor";
 
   return (
-    <ToolbarItem>
+    <PaddedToolbarItem>
       <Tooltip content={words("dashboard.status_page.tooltip")} position="bottom">
-        <StyledLink pathname={routeManager.getUrl("Status", undefined)} envOnly>
-          <Button
-            icon={<StyledIcon color={statusColor} />}
-            aria-label="ServerStatus action"
-            variant="plain"
-          />
-        </StyledLink>
+        <Link
+          pathname={routeManager.getUrl("Status", undefined)}
+          envOnly
+          buttonVariant={ButtonVariant.plain}
+          icon={<StyledIcon color={statusColor} />}
+          aria-label="ServerStatus action"
+        />
       </Tooltip>
-    </ToolbarItem>
+    </PaddedToolbarItem>
   );
 };
 
@@ -46,7 +46,7 @@ const StyledIcon = styled(PortIcon)`
   color: ${(props) => props.color};
 `;
 
-const StyledLink = styled(Link)`
+const PaddedToolbarItem = styled(ToolbarItem)`
   padding-left: 8px;
   padding-right: 8px;
 `;

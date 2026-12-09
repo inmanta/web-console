@@ -14,7 +14,7 @@ import { EllipsisVIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { Failure } from "@inmanta/web-console-core/Domain/Diagnostics";
-import { Link } from "@inmanta/web-console-ui/Components/Link";
+import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
 import { getResourceIdFromResourceVersionId } from "@inmanta/web-console-ui/Utils";
 import { Pre } from "./Pre";
 
@@ -26,32 +26,30 @@ interface Props {
 export const FailureCard: React.FC<Props> = ({ resourceId, failure }) => {
   const { routeManager } = useContext(DependencyContext);
   const [isOpen, setIsOpen] = useState(false);
-  // The links go to pages of the resource manager and the orchestration engine, so each is only
-  // there when the app has that feature.
+  // The links go to pages of the resource manager and the orchestration engine, so the menu only
+  // offers each when the app has that feature.
   const hasResourceDetailsLink = routeManager.has("ResourceDetails");
   const hasModelVersionLink = routeManager.has("DesiredStateDetails");
   const dropdownItems = (
     <DropdownList>
       {hasResourceDetailsLink && (
         <DropdownItem key="resourceDetailsLink">
-          <Link
-            pathname={routeManager.getUrl("ResourceDetails", {
-              resourceId: getResourceIdFromResourceVersionId(resourceId),
-            })}
+          <RouteLink
+            kind="ResourceDetails"
+            params={{ resourceId: getResourceIdFromResourceVersionId(resourceId) }}
           >
             {words("diagnose.links.resourceDetails")}
-          </Link>
+          </RouteLink>
         </DropdownItem>
       )}
       {hasModelVersionLink && (
         <DropdownItem key="modelVersionLink">
-          <Link
-            pathname={routeManager.getUrl("DesiredStateDetails", {
-              version: failure.model_version.toString(),
-            })}
+          <RouteLink
+            kind="DesiredStateDetails"
+            params={{ version: failure.model_version.toString() }}
           >
             {words("diagnose.links.modelVersionDetails")}
-          </Link>
+          </RouteLink>
         </DropdownItem>
       )}
     </DropdownList>

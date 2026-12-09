@@ -37,7 +37,12 @@ function setup(row: ServiceOrderItem) {
 test("GIVEN OrderInstanceLink WHEN no service identity is set THEN the raw instance_id is shown as a link", () => {
   render(setup(baseRow));
 
-  expect(screen.getByRole("button", { name: baseRow.instance_id })).toBeVisible();
+  const link = screen.getByRole("link", { name: baseRow.instance_id });
+
+  expect(link).toBeVisible();
+  expect(link.getAttribute("href")).toMatch(
+    new RegExp(`/${baseRow.service_entity}/.*${baseRow.instance_id}.*\\?env=aaa$`)
+  );
 });
 
 test("GIVEN OrderInstanceLink WHEN only service_identity_display_name is set THEN the raw instance_id is shown, not the display name (regression)", () => {
@@ -48,7 +53,7 @@ test("GIVEN OrderInstanceLink WHEN only service_identity_display_name is set THE
 
   render(setup(row));
 
-  expect(screen.getByRole("button", { name: row.instance_id })).toBeVisible();
+  expect(screen.getByRole("link", { name: row.instance_id })).toBeVisible();
   expect(screen.queryByText("Parent 1")).not.toBeInTheDocument();
 });
 
@@ -60,7 +65,7 @@ test("GIVEN OrderInstanceLink WHEN only service_identity_attribute_value is set 
 
   render(setup(row));
 
-  expect(screen.getByRole("button", { name: "attribute-value" })).toBeVisible();
+  expect(screen.getByRole("link", { name: "attribute-value" })).toBeVisible();
 });
 
 test("GIVEN OrderInstanceLink WHEN both service_identity_display_name and service_identity_attribute_value are set THEN the attribute value is used, not the display name", () => {
@@ -75,7 +80,7 @@ test("GIVEN OrderInstanceLink WHEN both service_identity_display_name and servic
 
   render(setup(row));
 
-  expect(screen.getByRole("button", { name: "attribute-value" })).toBeVisible();
+  expect(screen.getByRole("link", { name: "attribute-value" })).toBeVisible();
   expect(screen.queryByText("Display Name")).not.toBeInTheDocument();
 });
 
@@ -92,7 +97,7 @@ test("GIVEN OrderInstanceLink WHEN a create order item failed before the instanc
 
   render(setup(row));
 
-  expect(screen.queryByRole("button", { name: "attribute-value" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "attribute-value" })).not.toBeInTheDocument();
   expect(screen.getByText("attribute-value")).toBeVisible();
 });
 

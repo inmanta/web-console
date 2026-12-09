@@ -1,11 +1,11 @@
-import React, { useContext } from "react";
-import { useNavigate } from "react-router";
-import { Button, Icon, Tooltip } from "@patternfly/react-core";
+import React from "react";
+import { ButtonVariant, Icon, Tooltip } from "@patternfly/react-core";
 import { ExclamationTriangleIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
-import { DependencyContext } from "@inmanta/web-console-core/Dependency";
+import { RouteParams } from "@inmanta/web-console-core/Domain/Route";
 import { ServiceOrderItem } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
 import { CopyMultiOptions } from "@inmanta/web-console-feature-lsm/Components/CopyMultiOptions";
+import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
 import { TextWithCopy } from "@inmanta/web-console-ui/Components/TextWithCopy";
 import { getInstanceDisplayName } from "./getInstanceDisplayName";
 
@@ -18,7 +18,7 @@ interface Props {
  * attribute value when the status provides one, same as the Instance rows
  * on the Service Inventory table.
  *
- * Navigates to the instance details page when clicked. If the order item is a create action
+ * Links to the instance details page. If the order item is a create action
  * that failed before the instance could be created (EXECUTION_SKIPPED or INVALID_ORDER_ITEM),
  * there is no instance to navigate to, so the id is shown as plain text with a warning icon.
  *
@@ -26,17 +26,14 @@ interface Props {
  * @returns ReactNode
  */
 export const OrderInstanceLink: React.FC<Props> = ({ row }) => {
-  const { routeManager } = useContext(DependencyContext);
-  const navigate = useNavigate();
-
   const instanceDisplayName = getInstanceDisplayName(row);
   const displayValue = instanceDisplayName || row.instance_id;
 
-  const instanceDetailsUrl = routeManager.useUrl("InstanceDetails", {
+  const instanceDetailsParams: RouteParams<"InstanceDetails"> = {
     service: row.service_entity,
     instanceDisplayName: instanceDisplayName || row.instance_id,
     instanceId: row.instance_id,
-  });
+  };
 
   const instanceWasNeverCreated =
     row.action === "create" &&
@@ -53,9 +50,15 @@ export const OrderInstanceLink: React.FC<Props> = ({ row }) => {
       </Tooltip>
     </>
   ) : (
-    <Button variant="link" isInline onClick={() => navigate(instanceDetailsUrl)}>
+    <RouteLink
+      kind="InstanceDetails"
+      params={instanceDetailsParams}
+      buttonVariant={ButtonVariant.link}
+      isInline
+      fitContent
+    >
       {displayValue}
-    </Button>
+    </RouteLink>
   );
 
   if (instanceDisplayName) {

@@ -1,7 +1,6 @@
-import React from "react";
-import { Link } from "react-router";
+import React, { useContext } from "react";
 import {
-  Button,
+  ButtonVariant,
   Card,
   CardBody,
   CardHeader,
@@ -13,7 +12,8 @@ import {
 } from "@patternfly/react-core";
 import { CodeIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
-import { useUrlIfRegistered } from "@inmanta/web-console-core/Routing";
+import { DependencyContext } from "@inmanta/web-console-core/Dependency";
+import { Link } from "@inmanta/web-console-ui/Components/Link";
 import { deriveCompilesHealth } from "../../compilesHealth";
 import { useLatestCompileReports } from "../../useLatestCompileReports";
 import { HEALTH_TONE, IconBadge } from "../IconBadge";
@@ -23,8 +23,9 @@ import { LatestCompileReportRow } from "./LatestCompileReportRow";
  * Latest Compile Reports panel: title + "View all" link, and the most recent compile reports.
  */
 export const LatestCompileReportsPanel: React.FC = () => {
+  const { routeManager } = useContext(DependencyContext);
   // The compile reports page belongs to the orchestration engine, so "View all" needs it.
-  const compileReportsUrl = useUrlIfRegistered("CompileReports", undefined);
+  const hasCompileReports = routeManager.has("CompileReports");
 
   const { data } = useLatestCompileReports();
 
@@ -35,16 +36,19 @@ export const LatestCompileReportsPanel: React.FC = () => {
     <Card>
       <CardHeader
         actions={
-          compileReportsUrl
+          hasCompileReports
             ? {
                 // Default false applies a negative margin calibrated for a plain-text CardTitle;
                 // ours is taller (icon + text), so that offset would misalign the action against it.
                 hasNoOffset: true,
                 actions: (
-                  <Link to={compileReportsUrl}>
-                    <Button variant="link" isInline>
-                      {words("dashboard.compileReports.viewAll")}
-                    </Button>
+                  <Link
+                    pathname={routeManager.getUrl("CompileReports", undefined)}
+                    buttonVariant={ButtonVariant.link}
+                    isInline
+                    fitContent
+                  >
+                    {words("dashboard.compileReports.viewAll")}
                   </Link>
                 ),
               }

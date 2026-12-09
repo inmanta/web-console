@@ -1,6 +1,6 @@
 import React, { useContext, useState } from "react";
 import {
-  Button,
+  ButtonVariant,
   Dropdown,
   DropdownItem,
   DropdownList,
@@ -71,11 +71,11 @@ export const AddInstanceButton: React.FC<Props> = ({ serviceName }) => {
         pathname={routeManager.getUrl("CreateInstance", {
           service: serviceName,
         })}
-        search={location.search}
+        buttonVariant={ButtonVariant.primary}
+        icon={<PlusIcon />}
+        id="add-instance-button"
       >
-        <Button icon={<PlusIcon />} id="add-instance-button">
-          {words("inventory.addInstance.button")}
-        </Button>
+        {words("inventory.addInstance.button")}
       </Link>
     );
   }

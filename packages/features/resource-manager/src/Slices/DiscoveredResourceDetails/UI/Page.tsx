@@ -3,12 +3,12 @@ import { ButtonVariant, Flex, FlexItem } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
 import { useGetDiscoveredResourceDetails } from "@inmanta/web-console-core/Queries/Slices/DiscoveredResources/useGetDiscoveredResourceDetails";
 import { useRouteParams } from "@inmanta/web-console-core/Routing";
-import { DiscoveredResourceLink } from "@inmanta/web-console-feature-resource-manager/Components/DiscoveredResourceLink";
 import { Description } from "@inmanta/web-console-ui/Components/Description";
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer";
+import { ResourceLink } from "@inmanta/web-console-ui/Components/ResourceLink";
 import { AttributesCard } from "./AttributesCard";
 
 // The wrapper is purely meant to extract the logic from the routing,
@@ -67,17 +67,17 @@ export const Page: React.FC<{ resourceId: string }> = ({ resourceId }) => {
               </FlexItem>
               <FlexItem>
                 {data.managed_resource_id && (
-                  <DiscoveredResourceLink
+                  <ResourceLink
                     resourceId={data.managed_resource_id}
-                    resourceType="managed"
-                    buttonType={ButtonVariant.primary}
+                    linkText={words("discoveredResources.showResource.managed")}
+                    variant={ButtonVariant.primary}
                   />
                 )}
                 {data.discovery_resource_id && (
-                  <DiscoveredResourceLink
+                  <ResourceLink
                     resourceId={data.discovery_resource_id}
-                    resourceType="discovery"
-                    buttonType={ButtonVariant.primary}
+                    linkText={words("discoveredResources.showResource.discovery")}
+                    variant={ButtonVariant.primary}
                   />
                 )}
               </FlexItem>
