@@ -10,6 +10,7 @@ export const coreMessages = {
   /**
    * Error related text
    */
+  "error.title": "Error",
   "error.authentication": (message: string) => `Authentication error: ${message}`,
   "error.response.unreachable": (status: number) =>
     `The server can't be reached (status ${status}).`,

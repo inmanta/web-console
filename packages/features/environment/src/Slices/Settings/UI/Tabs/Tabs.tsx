@@ -8,12 +8,7 @@ import { IconTabs, TabDescriptor } from "@inmanta/web-console-ui/Components/Icon
 import { ConfigurationTab } from "./Configuration";
 import { EnvironmentTab } from "./Environment";
 import { TokenTab } from "./Token";
-
-export enum TabKey {
-  Environment = "Environment",
-  Configuration = "Configuration",
-  Tokens = "Tokens",
-}
+import { TabKey } from "./types";
 
 interface Props {
   activeTab: TabKey;
