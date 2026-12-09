@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { screen, fireEvent, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
 import {
@@ -6,7 +6,7 @@ import {
   serviceModel,
 } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/Test/mockData";
 import { defaultServer } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/Test/mockServer";
-import { SetupWrapper } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/Test/testSetup";
+import { renderWithInstanceDetailsSetup } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/Test/testSetup";
 import { Service } from "@inmanta/web-console-test-utils";
 import { useTheme } from "@inmanta/web-console-ui/Components/DarkmodeOption";
 import { MarkdownPreviewer } from "./MarkdownPreviewer";
@@ -39,11 +39,7 @@ const defaultProps = {
 };
 
 const setup = (props = defaultProps) => {
-  return (
-    <SetupWrapper expertMode={false}>
-      <MarkdownPreviewer {...props} />
-    </SetupWrapper>
-  );
+  return renderWithInstanceDetailsSetup(<MarkdownPreviewer {...props} />);
 };
 
 describe("MarkdownPreviewer", () => {
@@ -65,7 +61,7 @@ describe("MarkdownPreviewer", () => {
       )
     );
 
-    render(setup());
+    setup();
 
     expect(
       await screen.findByText(
@@ -78,7 +74,7 @@ describe("MarkdownPreviewer", () => {
   });
 
   it("should render successfully with all required props", async () => {
-    render(setup());
+    setup();
 
     // Wait for the content to load and render
     await waitFor(() => {
@@ -97,7 +93,7 @@ describe("MarkdownPreviewer", () => {
   });
 
   it("should close the hint when the close button is clicked", async () => {
-    render(setup());
+    setup();
 
     // Wait for the content to load
     await waitFor(() => {
@@ -120,7 +116,7 @@ describe("MarkdownPreviewer", () => {
       setTheme: vi.fn(),
     });
 
-    render(setup());
+    setup();
 
     // Wait for the content to load
     await waitFor(() => {
@@ -131,7 +127,7 @@ describe("MarkdownPreviewer", () => {
   });
 
   it("should handle code changes correctly", async () => {
-    render(setup());
+    setup();
 
     // Wait for the content to load
     await waitFor(() => {

@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
@@ -45,7 +45,7 @@ describe("Page Actions - Success", () => {
       })
     );
 
-    render(setupServiceInstanceDetails());
+    setupServiceInstanceDetails();
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })
@@ -91,7 +91,7 @@ describe("Page Actions - Success", () => {
       })
     );
 
-    render(setupServiceInstanceDetails());
+    setupServiceInstanceDetails();
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })
@@ -136,7 +136,7 @@ describe("Page Actions - Success", () => {
       )
     );
 
-    render(setupServiceInstanceDetails());
+    setupServiceInstanceDetails();
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })
@@ -160,7 +160,7 @@ describe("Page Actions - Success", () => {
       )
     );
 
-    render(setupServiceInstanceDetails());
+    setupServiceInstanceDetails();
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })
@@ -190,7 +190,7 @@ describe("Page Actions - Success", () => {
       )
     );
 
-    render(setupServiceInstanceDetails());
+    setupServiceInstanceDetails();
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })
@@ -212,7 +212,7 @@ describe("Page Actions - Success", () => {
       )
     );
 
-    render(setupServiceInstanceDetails());
+    setupServiceInstanceDetails();
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })
@@ -230,7 +230,7 @@ describe("Page Actions - Success", () => {
     // The catalog never answers, so serviceModelQuery stays pending for the whole test.
     server.use(http.get("/lsm/v1/service_catalog/mobileCore", () => new Promise(() => {})));
 
-    render(setupServiceInstanceDetails());
+    setupServiceInstanceDetails();
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })
@@ -246,9 +246,7 @@ describe("Page Actions - Success", () => {
   });
 
   it("Expert actions - Force State", async () => {
-    const component = setupServiceInstanceDetails(true);
-
-    render(component);
+    setupServiceInstanceDetails(true);
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Loading" })
@@ -295,9 +293,7 @@ describe("Page Actions - Success", () => {
   });
 
   it("Expert actions - Destroy", async () => {
-    const component = setupServiceInstanceDetails(true);
-
-    render(component);
+    setupServiceInstanceDetails(true);
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Loading" })
@@ -346,7 +342,7 @@ describe("Page Actions - Success", () => {
       )
     );
 
-    render(setupServiceInstanceDetails(true));
+    setupServiceInstanceDetails(true);
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })
@@ -373,7 +369,7 @@ describe("Page Actions - Success", () => {
   });
 
   it("Expert actions - collapses the toggle when an action opens its modal", async () => {
-    render(setupServiceInstanceDetails(true));
+    setupServiceInstanceDetails(true);
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })
@@ -404,9 +400,7 @@ describe("Page Actions - Success", () => {
   });
 
   it("Normal Instance Actions Enabled - delete action", async () => {
-    const component = setupServiceInstanceDetails();
-
-    render(component);
+    setupServiceInstanceDetails();
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Loading" })
@@ -453,7 +447,7 @@ describe("Page Actions - Success", () => {
   });
 
   it("Normal Instance Actions - without the composer feature, has no composer link", async () => {
-    render(setupServiceInstanceDetails(false));
+    setupServiceInstanceDetails(false);
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })
@@ -469,9 +463,7 @@ describe("Page Actions - Success", () => {
   });
 
   it("Normal Instance Actions Enabled - update state action", async () => {
-    const component = setupServiceInstanceDetails();
-
-    render(component);
+    setupServiceInstanceDetails();
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Loading" })
@@ -513,9 +505,7 @@ describe("Page Actions - Success", () => {
   });
 
   it("Normal Instance Actions Enabled - set-state transfer with web_button_* annotations (issue #7093)", async () => {
-    const component = setupServiceInstanceDetails();
-
-    render(component);
+    setupServiceInstanceDetails();
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })
@@ -577,7 +567,7 @@ describe("Page Actions - Success", () => {
       })
     );
 
-    render(setupServiceInstanceDetails());
+    setupServiceInstanceDetails();
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })
@@ -626,7 +616,7 @@ describe("Page Actions - Success", () => {
       })
     );
 
-    render(setupServiceInstanceDetails());
+    setupServiceInstanceDetails();
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })
@@ -672,7 +662,7 @@ describe("Page Actions - Success", () => {
       })
     );
 
-    render(setupServiceInstanceDetails());
+    setupServiceInstanceDetails();
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })
@@ -705,7 +695,7 @@ describe("Page Actions - Success", () => {
       )
     );
 
-    render(setupServiceInstanceDetails(true));
+    setupServiceInstanceDetails(true);
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })
@@ -755,9 +745,7 @@ describe("Page Actions - Failed", () => {
   afterAll(() => server.close());
 
   it("Expert actions - Force State", async () => {
-    const component = setupServiceInstanceDetails(true);
-
-    render(component);
+    setupServiceInstanceDetails(true);
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Loading" })
@@ -806,9 +794,7 @@ describe("Page Actions - Failed", () => {
   });
 
   it("Expert actions - Destroy", async () => {
-    const component = setupServiceInstanceDetails(true);
-
-    render(component);
+    setupServiceInstanceDetails(true);
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Loading" })
@@ -846,9 +832,7 @@ describe("Page Actions - Failed", () => {
   });
 
   it("Normal Instance Actions Enabled - delete action", async () => {
-    const component = setupServiceInstanceDetails();
-
-    render(component);
+    setupServiceInstanceDetails();
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Loading" })
@@ -898,9 +882,7 @@ describe("Page Actions - Failed", () => {
   });
 
   it("Normal Instance Actions Enabled - update state action", async () => {
-    const component = setupServiceInstanceDetails();
-
-    render(component);
+    setupServiceInstanceDetails();
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Loading" })

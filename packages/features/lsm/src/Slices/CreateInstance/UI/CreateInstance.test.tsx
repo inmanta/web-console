@@ -1,19 +1,12 @@
 import { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
-import {
-  getBooleanFieldOption,
-  MockedDependencyProvider,
-  Service,
-  ServiceInstance,
-} from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { getBooleanFieldOption, Service, ServiceInstance } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { CreateInstance } from "./CreateInstance";
 
@@ -37,17 +30,7 @@ vi.mock("@inmanta/web-console-core/Queries/Helpers/requestHooks", async (importA
 });
 
 function setup(service) {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider features={[lsmFeature]}>
-          <CreateInstance service={service} />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return { component };
+  renderWithProviders(<CreateInstance service={service} />, { features: [lsmFeature] });
 }
 
 const getDictValue = (testId: string, container: HTMLElement = document.body) => {
@@ -81,18 +64,14 @@ describe("CreateInstance", () => {
   `(
     "Given the CreateInstance View $case Then the header names the service by $serviceTitle",
     ({ service, serviceTitle }) => {
-      const { component } = setup(service);
-
-      render(component);
+      setup(service);
 
       expect(screen.getByText(words("inventory.addInstance.title")(serviceTitle))).toBeVisible();
     }
   );
 
   test("Given the CreateInstance View When creating an instance with attributes Then the correct request is fired", async () => {
-    const { component } = setup(Service.a);
-
-    render(component);
+    setup(Service.a);
 
     const bandwidthField = screen.getByText("bandwidth");
 
@@ -173,9 +152,7 @@ describe("CreateInstance", () => {
         });
       })
     );
-    const { component } = setup(Service.withRelationsOnly);
-
-    render(component);
+    setup(Service.withRelationsOnly);
 
     // await for the relation input be rendered, named by the web_title of the related service
     await screen.findByPlaceholderText(
@@ -215,9 +192,7 @@ describe("CreateInstance", () => {
   });
 
   test("Given the CreateInstance View When creating entity with default values Then the inputs have correct values set", async () => {
-    const { component } = setup(Service.ServiceWithAllAttrs);
-
-    render(component);
+    setup(Service.ServiceWithAllAttrs);
 
     await act(async () => {
       const results = await axe(document.body);
@@ -344,9 +319,7 @@ describe("CreateInstance", () => {
       },
     };
 
-    const { component } = setup(serviceWithInitialStates);
-
-    render(component);
+    setup(serviceWithInitialStates);
 
     const bandwidthField = screen.getByText("bandwidth");
     await userEvent.type(bandwidthField, "2");
@@ -403,9 +376,7 @@ describe("CreateInstance", () => {
       })
     );
 
-    const { component } = setup(Service.a);
-
-    render(component);
+    setup(Service.a);
 
     await userEvent.click(screen.getByText(words("confirm")));
 
@@ -425,9 +396,7 @@ describe("CreateInstance", () => {
 
     postMock.mockRejectedValueOnce(new Error(errorMessage));
 
-    const { component } = setup(Service.a);
-
-    render(component);
+    setup(Service.a);
 
     await userEvent.click(screen.getByText(words("confirm")));
 

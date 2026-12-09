@@ -1,15 +1,12 @@
 import { act } from "react";
 import { Page } from "@patternfly/react-core";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { resourceManagerFeature } from "@inmanta/web-console-feature-resource-manager";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page as ResourceDiscoveryDetailsPage } from "./Page";
 
@@ -68,21 +65,12 @@ const mockResourceDetailsNoLinks = {
 };
 
 function setup(resourceId = "test-resource-id") {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider features={[resourceManagerFeature]}>
-          <Page>
-            <ResourceDiscoveryDetailsPage resourceId={resourceId} />
-          </Page>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  renderWithProviders(
+    <Page>
+      <ResourceDiscoveryDetailsPage resourceId={resourceId} />
+    </Page>,
+    { features: [resourceManagerFeature] }
   );
-
-  return {
-    component,
-  };
 }
 
 describe("ResourceDiscoveryDetailsPage", () => {
@@ -100,9 +88,7 @@ describe("ResourceDiscoveryDetailsPage", () => {
       })
     );
 
-    const { component } = setup(resourceId);
-
-    render(component);
+    setup(resourceId);
 
     expect(screen.getByLabelText("DiscoveredResourceDetails-Loading")).toBeVisible();
     expect(await screen.findByText(mockResourceDetails.discovered_resource_id)).toBeVisible();
@@ -122,9 +108,7 @@ describe("ResourceDiscoveryDetailsPage", () => {
       })
     );
 
-    const { component } = setup(resourceId);
-
-    render(component);
+    setup(resourceId);
 
     expect(await screen.findByLabelText("DiscoveredResourceDetailsView-Error")).toBeVisible();
 
@@ -141,9 +125,7 @@ describe("ResourceDiscoveryDetailsPage", () => {
       })
     );
 
-    const { component } = setup(resourceId);
-
-    render(component);
+    setup(resourceId);
 
     expect(await screen.findByLabelText("DiscoveredResourceDetailsView-Empty")).toBeVisible();
     expect(screen.getByText(words("discoveredResourceDetails.empty"))).toBeVisible();
@@ -157,9 +139,7 @@ describe("ResourceDiscoveryDetailsPage", () => {
       })
     );
 
-    const { component } = setup(resourceId);
-
-    render(component);
+    setup(resourceId);
 
     expect(await screen.findByText(mockResourceDetails.discovered_resource_id)).toBeVisible();
 
@@ -189,9 +169,7 @@ describe("ResourceDiscoveryDetailsPage", () => {
       })
     );
 
-    const { component } = setup(resourceId);
-
-    render(component);
+    setup(resourceId);
 
     // Wait for the component to load and render
     await screen.findByText(mockResourceDetails.discovered_resource_id);
@@ -218,9 +196,7 @@ describe("ResourceDiscoveryDetailsPage", () => {
       })
     );
 
-    const { component } = setup(resourceId);
-
-    render(component);
+    setup(resourceId);
 
     // Wait for the component to load and render
     await screen.findByText(mockResourceDetails.discovered_resource_id);
@@ -247,9 +223,7 @@ describe("ResourceDiscoveryDetailsPage", () => {
       })
     );
 
-    const { component } = setup(resourceId);
-
-    render(component);
+    setup(resourceId);
 
     // Wait for the component to load and render
     await screen.findByText(mockResourceDetails.discovered_resource_id);
@@ -276,9 +250,7 @@ describe("ResourceDiscoveryDetailsPage", () => {
       })
     );
 
-    const { component } = setup(resourceId);
-
-    render(component);
+    setup(resourceId);
 
     expect(await screen.findByText(words("discoveredResourceDetails.title"))).toBeVisible();
   });

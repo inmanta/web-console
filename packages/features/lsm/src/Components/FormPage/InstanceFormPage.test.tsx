@@ -1,14 +1,8 @@
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
-import {
-  MockedDependencyProvider,
-  Service,
-  ServiceInstance,
-} from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { Service, ServiceInstance } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { InstanceFormPage } from "./InstanceFormPage";
 
@@ -16,29 +10,23 @@ const instanceId = ServiceInstance.a.id;
 const serviceUrl = `/lsm/v1/service_catalog/${Service.a.name}`;
 const instanceUrl = `/lsm/v1/service_inventory/${Service.a.name}/${instanceId}`;
 
-const setup = (page: React.ReactNode) => (
-  <QueryClientProvider client={testClient}>
-    <TestMemoryRouter>
-      <MockedDependencyProvider features={[lsmFeature]}>{page}</MockedDependencyProvider>
-    </TestMemoryRouter>
-  </QueryClientProvider>
-);
-
-const instanceFormPage = (
-  <InstanceFormPage
-    pageTitle="Form page"
-    ariaLabel="FormPage"
-    getHeader={(identifier) => `Header of ${identifier}`}
-    serviceName={Service.a.name}
-    instanceId={instanceId}
-  >
-    {(service, instance) => (
-      <p>
-        Form of {service.name} {instance.id}
-      </p>
-    )}
-  </InstanceFormPage>
-);
+const setup = () =>
+  renderWithProviders(
+    <InstanceFormPage
+      pageTitle="Form page"
+      ariaLabel="FormPage"
+      getHeader={(identifier) => `Header of ${identifier}`}
+      serviceName={Service.a.name}
+      instanceId={instanceId}
+    >
+      {(service, instance) => (
+        <p>
+          Form of {service.name} {instance.id}
+        </p>
+      )}
+    </InstanceFormPage>,
+    { features: [lsmFeature] }
+  );
 
 describe("InstanceFormPage", () => {
   const server = setupTestServer(
@@ -53,7 +41,7 @@ describe("InstanceFormPage", () => {
   afterAll(() => server.close());
 
   test("GIVEN InstanceFormPage WHEN the service and instance load THEN the header names the instance by its identity", async () => {
-    render(setup(instanceFormPage));
+    setup();
 
     expect(screen.getByText(`Header of ${instanceId}`)).toBeVisible();
     expect(screen.getByRole("region", { name: "FormPage-Loading" })).toBeInTheDocument();
@@ -75,7 +63,7 @@ describe("InstanceFormPage", () => {
       )
     );
 
-    render(setup(instanceFormPage));
+    setup();
 
     expect(await screen.findByRole("generic", { name: "FormPage-Success" })).toBeInTheDocument();
     expect(screen.getByText(`Header of ${instanceId}`)).toBeVisible();
@@ -88,7 +76,7 @@ describe("InstanceFormPage", () => {
       )
     );
 
-    render(setup(instanceFormPage));
+    setup();
 
     expect(await screen.findByRole("region", { name: "FormPage-Failed" })).toHaveTextContent(
       "Instance went wrong"
