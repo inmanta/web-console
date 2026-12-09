@@ -6,13 +6,18 @@ import { useGetEnvironmentDetails } from "@inmanta/web-console-core/Queries/Slic
 import { useGetProjects } from "@inmanta/web-console-core/Queries/Slices/Project";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
-import { IdentifiersCard, OperationsCard } from "./Components";
-import { EnvironmentSettings } from "./EnvironmentSettings";
+import {
+  Actions,
+  IdentifiersCard,
+  OperationsCard,
+  OverviewCard,
+  RepositoryCard,
+} from "./Components";
 
 /**
- * The Environment tab of the Settings page: the editable environment fields next to a column
- * with the Operations and Identifiers cards. It shows a loading or error view until the
- * environment and the projects are loaded.
+ * The Environment tab of the Settings page: the Overview and Model repository cards and the
+ * clear and delete actions, next to a column with the Operations and Identifiers cards. It shows
+ * a loading or error view until the environment and the projects are loaded.
  *
  * @returns {React.FC} The Environment tab.
  */
@@ -38,11 +43,11 @@ export const Tab: React.FC = () => {
     return (
       <Grid hasGutter>
         <GridItem lg={8}>
-          <EnvironmentSettings
-            environment={environment}
-            projects={projectsData.data}
-            aria-label="Environment-Success"
-          />
+          <Stack hasGutter>
+            <OverviewCard environment={environment} projects={projectsData.data} />
+            <RepositoryCard environment={environment} />
+            <Actions environment={environment} />
+          </Stack>
         </GridItem>
         <GridItem lg={4}>
           <Stack hasGutter>

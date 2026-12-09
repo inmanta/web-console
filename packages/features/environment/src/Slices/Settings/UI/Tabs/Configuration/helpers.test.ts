@@ -247,7 +247,7 @@ describe("formatSettingValue", () => {
   });
 
   it("shows an empty string as Not set", () => {
-    expect(formatSettingValue("")).toBe(words("settings.configuration.notSet"));
+    expect(formatSettingValue("")).toBe(words("settings.notSet"));
   });
 
   it("shows a dict as JSON", () => {

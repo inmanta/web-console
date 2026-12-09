@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { Button, DescriptionListDescription, DescriptionListGroup } from "@patternfly/react-core";
+import { ActionList, ActionListGroup, ActionListItem, Button } from "@patternfly/react-core";
 import { TrashAltIcon } from "@patternfly/react-icons";
 import { FlatEnvironment, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
@@ -43,9 +43,9 @@ export const Actions: React.FC<Props> = ({ environment }) => {
   };
 
   return (
-    <>
-      <DescriptionListGroup>
-        <DescriptionListDescription>
+    <ActionList>
+      <ActionListGroup>
+        <ActionListItem>
           <ActionDisabledTooltip
             isDisabled={isProtected}
             testingId={"clear"}
@@ -60,10 +60,8 @@ export const Actions: React.FC<Props> = ({ environment }) => {
               {words("settings.tabs.environment.clear")}
             </Button>
           </ActionDisabledTooltip>
-        </DescriptionListDescription>
-      </DescriptionListGroup>
-      <DescriptionListGroup>
-        <DescriptionListDescription>
+        </ActionListItem>
+        <ActionListItem>
           <ActionDisabledTooltip
             isDisabled={isProtected}
             testingId={"delete"}
@@ -78,8 +76,8 @@ export const Actions: React.FC<Props> = ({ environment }) => {
               {words("settings.tabs.environment.delete")}
             </Button>
           </ActionDisabledTooltip>
-        </DescriptionListDescription>
-      </DescriptionListGroup>
-    </>
+        </ActionListItem>
+      </ActionListGroup>
+    </ActionList>
   );
 };
