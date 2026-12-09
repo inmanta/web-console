@@ -211,7 +211,7 @@ if (isIso) {
       cy.get(".pf-v6-c-label", { timeout: 120000 }).should("contain", "Failed");
 
       // Check Instance Details page
-      cy.get('[aria-label="instance-details-link"]', { timeout: 50000 }).first().click();
+      cy.get('a:contains("Show instance")', { timeout: 50000 }).first().click();
 
       // Check the state of the instance is failed in the history section.
       cy.get('[aria-label="History-Row"]').eq(0).should("contain", "Failed");

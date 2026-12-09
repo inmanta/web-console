@@ -68,7 +68,7 @@ if (isIso) {
       cy.get("#basic-service").contains("Inventory").click();
 
       // Go to the instance details
-      cy.get('[aria-label="instance-details-link"]', { timeout: 20000 }).first().click();
+      cy.get('a:contains("Show instance")', { timeout: 20000 }).first().click();
 
       // expect to find in the history the up state as last
       // "Up" (not "up"): the up state carries a web_label annotation (issue #7094).
@@ -104,7 +104,7 @@ if (isIso) {
       cy.get("#basic-service").contains("Inventory").click();
 
       // Go to the instance details
-      cy.get('[aria-label="instance-details-link"]', { timeout: 20000 }).first().click();
+      cy.get('a:contains("Show instance")', { timeout: 20000 }).first().click();
 
       // Go to the documentation tab
       cy.get('[aria-label="documentation-content"]').click();
@@ -149,7 +149,7 @@ if (isIso) {
       cy.get("#basic-service").contains("Inventory").click();
 
       // Go to the instance details
-      cy.get('[aria-label="instance-details-link"]', { timeout: 20000 }).last().click();
+      cy.get('a:contains("Show instance")', { timeout: 20000 }).last().click();
 
       // Go to the attributes tab and select the JSON view
       cy.get('[aria-label="attributes-content"]').click();
@@ -225,7 +225,7 @@ if (isIso) {
       cy.get("#basic-service").contains("Inventory").click();
 
       // Go to the instance details
-      cy.get('[aria-label="instance-details-link"]', { timeout: 20000 }).first().click();
+      cy.get('a:contains("Show instance")', { timeout: 20000 }).first().click();
 
       // Open Expert menu
       cy.get('[aria-label="Expert-Actions-Toggle"]').click();

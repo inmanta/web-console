@@ -67,7 +67,7 @@ if (isIso) {
       cy.get('[aria-label="ServiceInventory-Success"]').should("to.be.visible");
 
       // Check Instance Details page
-      cy.get('[aria-label="instance-details-link"]', { timeout: 20000 }).first().click();
+      cy.get('a:contains("Show instance")', { timeout: 20000 }).first().click();
 
       // Check if there are three versions in the history table
       cy.get('[aria-label="History-Row"]', { timeout: 60000 }).should("have.length", 3);

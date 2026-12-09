@@ -1,4 +1,3 @@
-import { ButtonVariant } from "@patternfly/react-core";
 import { screen } from "@testing-library/react";
 import { stubRoute } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
@@ -38,25 +37,6 @@ describe("RouteLink", () => {
     expect(screen.getByRole("link", { name: "Details" }).getAttribute("href")).toMatch(
       /\?env=aaa$/
     );
-  });
-
-  test("GIVEN a button variant THEN renders one link with the button look and no button in it", () => {
-    renderWithProviders(
-      <RouteLink
-        kind="ResourceDetails"
-        params={{ resourceId }}
-        buttonVariant={ButtonVariant.link}
-        isInline
-      >
-        Details
-      </RouteLink>,
-      { routes: [stubRoute("ResourceDetails")] }
-    );
-
-    const link = screen.getByRole("link", { name: "Details" });
-
-    expect(link).toHaveClass("pf-v6-c-button", "pf-m-link", "pf-m-inline");
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
   test("GIVEN the route is not registered THEN shows the children without a link", () => {

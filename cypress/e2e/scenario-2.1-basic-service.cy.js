@@ -149,7 +149,7 @@ if (isIso) {
 
       // Check Instance Details page
       // The first button should be the one redirecting to the details page.
-      cy.get('[aria-label="instance-details-link"]').first().click();
+      cy.get('a:contains("Show instance")').first().click();
 
       // Check if there are three versions in the history table
       cy.get('[aria-label="History-Row"]', { timeout: 60000 }).should("have.length", 3);
@@ -377,7 +377,7 @@ if (isIso) {
       cy.get("#basic-service").contains("Inventory").click();
 
       // Check Instance Details page
-      cy.get('[aria-label="instance-details-link"]', { timeout: 20000 }).last().click();
+      cy.get('a:contains("Show instance")', { timeout: 20000 }).last().click();
 
       // click on the attributes tab
       cy.get('[aria-label="attributes-content"]').click();
@@ -464,7 +464,7 @@ if (isIso) {
       cy.get("#basic-service").contains("Inventory").click();
 
       // go back to the details page
-      cy.get('[aria-label="instance-details-link"]', { timeout: 20000 }).last().click();
+      cy.get('a:contains("Show instance")', { timeout: 20000 }).last().click();
 
       // change version and go to events page. The second version should contain a validation report.
       selectHistoryVersion(2);
@@ -527,7 +527,7 @@ if (isIso) {
       cy.get("#basic-service").contains("Inventory").click();
 
       // Check Instance Details page
-      cy.get('[aria-label="instance-details-link"]', { timeout: 20000 }).first().click();
+      cy.get('a:contains("Show instance")', { timeout: 20000 }).first().click();
 
       // Check the state of the instance is up in the history section.
       // "Up" (not "up"): the up state carries a web_label annotation (issue #7094).

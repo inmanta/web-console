@@ -1,6 +1,6 @@
 import React, { forwardRef } from "react";
 import { Link as RRLink, useLocation } from "react-router";
-import { Button, ButtonVariant, Flex } from "@patternfly/react-core";
+import { Button, ButtonVariant, Flex, FlexItem } from "@patternfly/react-core";
 import { ExternalLinkAltIcon } from "@patternfly/react-icons";
 import styled from "styled-components";
 import { words } from "@inmanta/web-console-core";
@@ -84,7 +84,10 @@ export const Link: React.FC<LinkProps> = forwardRef<HTMLAnchorElement, LinkProps
         flexWrap={{ default: "nowrap" }}
       >
         {children}
-        <ExternalLinkAltIcon title={words("link.opensInNewTab")} style={{ flexShrink: 0 }} />
+        {/* Keeps a space before "(opens in new tab)" in the accessible name, also without CSS. */}{" "}
+        <FlexItem component="span" flex={{ default: "flexNone" }}>
+          <ExternalLinkAltIcon title={words("link.opensInNewTab")} />
+        </FlexItem>
       </Flex>
     ) : (
       children
