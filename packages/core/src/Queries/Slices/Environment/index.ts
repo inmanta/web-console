@@ -6,6 +6,7 @@ export * from "./CreateEnvironment";
 export * from "./DeleteEnvironment";
 export * from "./HaltEnvironment";
 export * from "./ResumeEnvironment";
+export * from "./HaltOrResumeEnvironment";
 export * from "./ClearEnvironment";
 export * from "./ResetEnvironmentSetting";
 export * from "./UpdateEnvironmentSetting";

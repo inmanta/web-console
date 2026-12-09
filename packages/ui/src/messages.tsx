@@ -70,7 +70,6 @@ export const uiMessages = {
   "versionSelect.lookupError": (version: string) => `Version ${version} couldn't be looked up.`,
 
   error: "Something went wrong",
-  "error.title": "Error",
   "error.unknown": "Unknown error",
   "error.general": (message: string) => `The following error occured: ${message}`,
   "error.environment.missing": "Environment is missing",
@@ -175,6 +174,12 @@ export const uiMessages = {
   "environment.halt.process": "Halting environment",
   "environment.halt.tooltip": "Operations in this environment are halted",
   "environment.resume.process": "Resuming environment",
+  "environment.halt.title": "Halt environment",
+  "environment.halt.details":
+    "Are you sure you want to initiate an emergency stop and halt all operations in the current environment?",
+  "environment.resume.title": "Resume environment",
+  "environment.resume.details":
+    "Are you sure you want to resume all operations in the current environment?",
 
   "resources.empty.message": "No resources found",
   "resources.filters.resource.type.placeholder": "Resource type...",

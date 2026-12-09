@@ -6,7 +6,7 @@ import { Environment, EnvironmentSettings, Project } from "@inmanta/web-console-
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
-import { getSettingLabel } from "./Tabs/Configuration/helpers";
+import { getChangedFromDefaultCount, getSettingLabel } from "./Tabs/Configuration/helpers";
 
 // getSettingLabel has its own tests on fixed values.
 const autoDeployLabel = getSettingLabel("auto_deploy");
@@ -70,6 +70,92 @@ describe("Settings Page", () => {
 
     expect(getTab(words("settings.tabs.environment"))).toHaveAttribute("aria-selected", "true");
     expect(queryUnsavedChangesBadge()).not.toBeInTheDocument();
+  });
+
+  test("GIVEN a running environment THEN the Environment tab shows its status, its modified settings and its ids", async () => {
+    renderWithProviders(<Page />, { initialEntries: ["/?env=env"] });
+
+    const operationsCard = await screen.findByRole("region", {
+      name: words("settings.environment.operations.title"),
+    });
+    // getChangedFromDefaultCount has its own tests on the same fixture.
+    const changedCount = getChangedFromDefaultCount(EnvironmentSettings.base);
+    const settingCount = Object.keys(EnvironmentSettings.base.definition).length;
+
+    expect(
+      within(operationsCard).getByText(words("settings.environment.operations.status.running"))
+    ).toBeVisible();
+    expect(
+      within(operationsCard).getByRole("button", {
+        name: words("settings.environment.operations.halt"),
+      })
+    ).toBeVisible();
+    expect(
+      within(operationsCard).getByText(
+        words("settings.environment.operations.changedFromDefault")(changedCount, settingCount)
+      )
+    ).toBeVisible();
+
+    const identifiersCard = screen.getByRole("region", {
+      name: words("settings.environment.identifiers.title"),
+    });
+
+    expect(within(identifiersCard).getByText(Environment.env.id)).toBeVisible();
+    expect(within(identifiersCard).getByText(Environment.env.project_id)).toBeVisible();
+    expect(screen.queryByText(words("settings.haltedBanner.description"))).not.toBeInTheDocument();
+  });
+
+  test("GIVEN the Environment tab WHEN clicking Review THEN the Configuration tab opens on the modified settings", async () => {
+    renderWithProviders(<Page />, { initialEntries: ["/?env=env"] });
+
+    await userEvent.click(
+      await screen.findByRole("button", { name: words("settings.environment.operations.review") })
+    );
+
+    expect(getTab(words("settings.tabs.configuration"))).toHaveAttribute("aria-selected", "true");
+    const modifiedToggleText = words("settings.configuration.shownSettings.modified")(
+      getChangedFromDefaultCount(EnvironmentSettings.base)
+    );
+
+    expect(await screen.findByRole("button", { name: modifiedToggleText })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
+  });
+
+  test("GIVEN a halted environment THEN the page shows the halted banner, and Resume asks to confirm", async () => {
+    server.use(
+      http.get("/api/v2/environment/:id", () =>
+        HttpResponse.json({ data: { ...Environment.env, halted: true } })
+      )
+    );
+
+    renderWithProviders(<Page />, { initialEntries: ["/?env=env"] });
+
+    const banner = await screen.findByText(words("settings.haltedBanner.description"));
+    const operationsCard = await screen.findByRole("region", {
+      name: words("settings.environment.operations.title"),
+    });
+
+    expect(banner).toBeVisible();
+    expect(
+      within(operationsCard).getByText(words("settings.environment.operations.status.halted"))
+    ).toBeVisible();
+    expect(
+      within(operationsCard).getByRole("button", {
+        name: words("settings.environment.operations.resume"),
+      })
+    ).toBeVisible();
+
+    const bannerResumeButtons = screen
+      .getAllByRole("button", { name: words("settings.environment.operations.resume") })
+      .filter((button) => !operationsCard.contains(button));
+
+    expect(bannerResumeButtons).toHaveLength(1);
+
+    await userEvent.click(bannerResumeButtons[0]);
+
+    expect(await screen.findByText(words("environment.resume.details"))).toBeVisible();
   });
 
   test("GIVEN unsaved configuration changes WHEN filtering the settings THEN does not ask to discard them", async () => {
