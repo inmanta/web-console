@@ -19,7 +19,7 @@ interface DestroyModalContentProps extends InstanceActionTarget {
 export const DestroyModalContent: React.FC<DestroyModalContentProps> = ({
   instanceId,
   serviceName,
-  version,
+  instanceVersion,
   prompt,
   onDestroyed,
 }) => {
@@ -28,19 +28,25 @@ export const DestroyModalContent: React.FC<DestroyModalContentProps> = ({
   const { notifyError } = useAppAlert();
   const message = words("instanceDetails.API.message.update")(authHelper.getUser());
 
-  const { mutate, isPending } = useDestroyInstance(instanceId, serviceName, version, message, {
-    onSuccess: () => {
-      closeModal();
-      onDestroyed?.();
-    },
-    onError: (error) => {
-      notifyError({
-        title: words("inventory.destroyInstance.failed"),
-        message: error.message,
-        testId: "error-toast-actions-error-message",
-      });
-    },
-  });
+  const { mutate, isPending } = useDestroyInstance(
+    instanceId,
+    serviceName,
+    instanceVersion,
+    message,
+    {
+      onSuccess: () => {
+        closeModal();
+        onDestroyed?.();
+      },
+      onError: (error) => {
+        notifyError({
+          title: words("inventory.destroyInstance.failed"),
+          message: error.message,
+          testId: "error-toast-actions-error-message",
+        });
+      },
+    }
+  );
 
   return (
     <>

@@ -23,7 +23,7 @@ export interface StateTransferModalContentProps extends InstanceActionTarget {
 export const StateTransferModalContent: React.FC<StateTransferModalContentProps> = ({
   instanceId,
   serviceName,
-  version,
+  instanceVersion,
   displayIdentity,
   targetState,
   webConfirm,
@@ -52,7 +52,7 @@ export const StateTransferModalContent: React.FC<StateTransferModalContentProps>
   const onSubmit = (): void => {
     mutate({
       message: message,
-      current_version: version,
+      current_version: instanceVersion,
       target_state: targetState,
     });
   };

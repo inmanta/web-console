@@ -25,7 +25,7 @@ function setup(
     <DeleteAction
       instanceId={ServiceInstance.a.id}
       serviceName={ServiceInstance.a.service_entity}
-      version={ServiceInstance.a.version}
+      instanceVersion={ServiceInstance.a.version}
       displayIdentity={displayIdentity}
       serviceTitle={Service.EntityAnnotations.valid.web_title}
       isDisabled={isDisabled}

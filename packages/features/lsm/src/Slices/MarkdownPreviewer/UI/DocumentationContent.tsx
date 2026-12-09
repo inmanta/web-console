@@ -6,11 +6,11 @@ import { useGetInstance } from "@inmanta/web-console-core/Queries/Slices/Service
 /**
  * Props interface for the useDocumentationContent hook
  * @interface Props
- * @property {string} service - The service identifier
+ * @property {string} serviceName - The name of the service
  * @property {string} instanceId - The instance identifier
  */
 interface Props {
-  service: string;
+  serviceName: string;
   instanceId: string;
 }
 
@@ -37,13 +37,13 @@ interface Result {
  * @param {Props} props - The props containing service and instance information
  * @returns {Result} An object containing the combined markdown content and page title
  */
-export const useDocumentationContent = ({ service, instanceId }: Props): Result => {
-  const instanceDetails = useGetInstance(service, instanceId).useOneTime();
-  const serviceModelQuery = useGetServiceModel(service).useOneTime();
+export const useDocumentationContent = ({ serviceName, instanceId }: Props): Result => {
+  const instanceDetails = useGetInstance(serviceName, instanceId).useOneTime();
+  const serviceModelQuery = useGetServiceModel(serviceName).useOneTime();
   const [code, setCode] = useState<string>("");
 
   const pageTitle = words("markdownPreviewer.pageTitle")(
-    getServiceTitle(service, serviceModelQuery.data),
+    getServiceTitle(serviceName, serviceModelQuery.data),
     instanceDetails.data?.service_identity_attribute_value || instanceId
   );
 

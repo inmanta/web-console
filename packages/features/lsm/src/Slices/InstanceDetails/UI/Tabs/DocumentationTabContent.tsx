@@ -147,7 +147,7 @@ export const DocumentationTabContent: React.FC<Props> = ({
           <StateTransferModalContent
             instanceId={instance.id}
             serviceName={instance.service_entity}
-            version={instance.version}
+            instanceVersion={instance.version}
             displayIdentity={instanceDisplayIdentity}
             targetState={targetState}
             webConfirm={webConfirm}

@@ -15,7 +15,7 @@ interface Props {
  * It handles loading, error, and success states when fetching callbacks data.
  *
  * @param {Props} props - Component props
- * @param {string} props.serviceName - The service entity identifier to fetch callbacks for
+ * @param {string} props.serviceName - The name of the service to fetch callbacks for
  * @returns {React.FC<Props>} A component that displays callbacks table or loading/error states
  */
 

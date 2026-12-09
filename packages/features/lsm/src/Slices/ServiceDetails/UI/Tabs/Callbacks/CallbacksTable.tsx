@@ -11,7 +11,7 @@ import { Row } from "./Row";
  *
  * @interface Props
  * @property {Callback[]} callbacks - Array of callback objects to be displayed in the table
- * @property {string} serviceName - The entity associated with the callbacks
+ * @property {string} serviceName - The name of the service.
  */
 interface Props {
   callbacks: Callback[];

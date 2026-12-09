@@ -20,7 +20,7 @@ interface Props {
  * The CodeEditor for the JSON of a service instance, validated against the JSON schema of its
  * service entity. Below the editor it lists the errors, unless it is read only.
  *
- * @prop {string} serviceName - The service entity whose JSON schema validates the value.
+ * @prop {string} serviceName - The name of the service whose JSON schema validates the value.
  * @prop {string} data - The JSON to show. The editor resets to it when it changes.
  * @prop {function} onChange - Called with the value and whether it has no errors, on each change.
  * @prop {boolean} [readOnly] - Whether the value can't be edited. Defaults to false.

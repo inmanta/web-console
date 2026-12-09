@@ -30,8 +30,8 @@ interface Props extends InstanceActionTarget {
  *  @prop {StateTarget[]} targets - a list of available target states, paired with the transfer that produces each one
  *  @prop {StateTarget[]} [advancedTargets] - targets listed in the "Advanced" flyout menu
  *  @prop {string} instanceId - the id of the instance
- *  @prop {string} serviceName - the service entity type of the instance
- *  @prop {ParsedNumber} version - the current version of the instance
+ *  @prop {string} serviceName - The name of the service.
+ *  @prop {ParsedNumber} instanceVersion - the current version of the instance
  *  @prop {string} displayIdentity - the identity shown to the user
  *  @prop {function} [onModalOpen] - called when the confirmation modal opens
  * @returns {React.FC<Props>} A React Component displaying the State transfer Dropdown Item
@@ -39,7 +39,7 @@ interface Props extends InstanceActionTarget {
 export const StateAction: React.FC<Props> = ({
   instanceId,
   serviceName,
-  version,
+  instanceVersion,
   displayIdentity,
   targets = [],
   advancedTargets = [],
@@ -59,7 +59,7 @@ export const StateAction: React.FC<Props> = ({
         <StateTransferModalContent
           instanceId={instanceId}
           serviceName={serviceName}
-          version={version}
+          instanceVersion={instanceVersion}
           displayIdentity={displayIdentity}
           targetState={stateTarget.target}
           webConfirm={stateTarget.transfer.annotations?.web_confirm}

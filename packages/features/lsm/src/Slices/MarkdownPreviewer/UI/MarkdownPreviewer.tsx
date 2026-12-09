@@ -29,7 +29,7 @@ export const MarkdownPreviewer: React.FC<Props> = ({
   instanceId,
 }) => {
   const { code: initialCode, pageTitle } = useDocumentationContent({
-    service: serviceName,
+    serviceName,
     instanceId,
   });
   const [showHint, setShowHint] = useState(true);
