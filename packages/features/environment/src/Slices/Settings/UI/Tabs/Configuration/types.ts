@@ -36,9 +36,16 @@ export interface SettingsFilter {
 }
 
 /**
- * The unit a numeric environment setting is expressed in, shown after its number input.
+ * The duration units environment settings use, as codes of the shared unit catalogue, so their
+ * text comes from the same words as the unit input.
  */
-export type SettingUnit = "seconds" | "hours" | "days" | "versions";
+export type SettingDurationUnit = "s" | "h" | "d";
+
+/**
+ * The unit a numeric environment setting is expressed in, shown after its number input: a
+ * duration, or a number of versions.
+ */
+export type SettingUnit = SettingDurationUnit | "versions";
 
 /**
  * The format a text setting expects: a cron expression or empty, or a number of seconds or a
@@ -68,15 +75,15 @@ export const knownSettings = {
   reset_deploy_progress_on_start: { unit: null, textFormat: null },
   server_compile: { unit: null, textFormat: null },
   auto_full_compile: { unit: null, textFormat: "cronOrEmpty" },
-  recompile_backoff: { unit: "seconds", textFormat: null },
+  recompile_backoff: { unit: "s", textFormat: null },
   lsm_partial_compile: { unit: null, textFormat: null },
   enable_batched_partial_compiles: { unit: null, textFormat: null },
   enable_lsm_transfer_optimization: { unit: null, textFormat: null },
   enable_lsm_expert_mode: { unit: null, textFormat: null },
   available_versions_to_keep: { unit: "versions", textFormat: null },
-  resource_action_logs_retention: { unit: "days", textFormat: null },
-  notification_retention: { unit: "days", textFormat: null },
-  environment_metrics_retention: { unit: "hours", textFormat: null },
+  resource_action_logs_retention: { unit: "d", textFormat: null },
+  notification_retention: { unit: "d", textFormat: null },
+  environment_metrics_retention: { unit: "h", textFormat: null },
   protected_environment: { unit: null, textFormat: null },
 } satisfies Record<string, KnownSettingDisplay>;
 

@@ -32,7 +32,15 @@ export const getSettingLabelId = (name: string): string => `setting-${name}-labe
 export const getSettingUnitText = (name: string): string | null => {
   const unit = isKnownSettingName(name) ? knownSettings[name].unit : null;
 
-  return unit === null ? null : words(`settings.configuration.unit.${unit}`);
+  if (unit === null) {
+    return null;
+  }
+
+  if (unit === "versions") {
+    return words("settings.configuration.unit.versions");
+  }
+
+  return words(`unitInput.durationUnit.${unit}`);
 };
 
 /**

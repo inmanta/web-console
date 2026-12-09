@@ -65,8 +65,9 @@ describe("getSettingLabel", () => {
 
 describe("getSettingUnitText", () => {
   it("returns the unit of a numeric setting", () => {
-    expect(getSettingUnitText("notification_retention")).toBe(
-      words("settings.configuration.unit.days")
+    expect(getSettingUnitText("notification_retention")).toBe(words("unitInput.durationUnit.d"));
+    expect(getSettingUnitText("available_versions_to_keep")).toBe(
+      words("settings.configuration.unit.versions")
     );
   });
 
@@ -376,7 +377,7 @@ describe("formatSettingValue", () => {
 
   it("shows a number with its unit, or alone without one", () => {
     expect(formatSettingValue(getInfo("resource_action_logs_retention"), 7)).toBe(
-      words("settings.configuration.valueWithUnit")("7", words("settings.configuration.unit.days"))
+      words("settings.configuration.valueWithUnit")("7", words("unitInput.durationUnit.d"))
     );
     expect(formatSettingValue(getInfo("autostart_splay"), 10)).toBe("10");
   });
