@@ -19,7 +19,7 @@ interface UseServiceOrderItemsReturn {
 export const useServiceOrderItems = ({
   canvasState,
 }: UseServiceOrderItemsParams): UseServiceOrderItemsReturn => {
-  // Each new canvas map recomputes the order items (see CanvasActions in Context.tsx)
+  // Each new canvas map recomputes the order items (see CanvasActions in context.ts)
   const serviceOrderItems = useMemo(
     () => canvasStateToServiceOrderItems(canvasState),
     [canvasState]
