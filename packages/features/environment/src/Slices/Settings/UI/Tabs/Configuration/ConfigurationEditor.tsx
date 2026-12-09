@@ -93,19 +93,24 @@ export const ConfigurationEditor: React.FC<Props> = ({
     const failures: string[] = [];
     const savedNames: string[] = [];
 
-    for (const info of unsavedInfos) {
-      try {
-        await saveSetting(info);
-        savedNames.push(info.name);
-      } catch (error) {
-        failures.push(
-          words("settings.configuration.saveFailure")(
-            getSettingLabel(info.name),
-            error instanceof Error ? error.message : String(error)
-          )
-        );
+    const results = await Promise.allSettled(unsavedInfos.map(saveSetting));
+
+    results.forEach((result, index) => {
+      const { name } = unsavedInfos[index];
+
+      if (result.status === "fulfilled") {
+        savedNames.push(name);
+
+        return;
       }
-    }
+
+      failures.push(
+        words("settings.configuration.saveFailure")(
+          getSettingLabel(name),
+          result.reason instanceof Error ? result.reason.message : String(result.reason)
+        )
+      );
+    });
 
     await Promise.all([
       queryClient.refetchQueries({ queryKey: getEnvironmentSettingsKey.root() }),

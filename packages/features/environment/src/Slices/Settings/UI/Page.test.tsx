@@ -1,32 +1,17 @@
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
-import {
-  Environment,
-  EnvironmentSettings,
-  MockedDependencyProvider,
-  Project,
-} from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { Environment, EnvironmentSettings, Project } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { ModalProvider } from "@inmanta/web-console-ui/Components/ModalProvider";
 import { Page } from "./Page";
 import { getSettingLabel } from "./Tabs/Configuration/helpers";
 
-const setup = () => (
-  <QueryClientProvider client={testClient}>
-    <TestMemoryRouter initialEntries={["/?env=env&state.Settings.tab=Configuration"]}>
-      <MockedDependencyProvider>
-        <ModalProvider>
-          <Page />
-        </ModalProvider>
-      </MockedDependencyProvider>
-    </TestMemoryRouter>
-  </QueryClientProvider>
-);
+const renderPage = () =>
+  renderWithProviders(<Page />, {
+    initialEntries: ["/?env=env&state.Settings.tab=Configuration"],
+  });
 
 const getTab = (name: string) => screen.getByRole("tab", { name: new RegExp(`^${name}`) });
 
@@ -50,7 +35,6 @@ describe("Settings Page", () => {
   });
 
   afterEach(() => {
-    testClient.clear();
     server.resetHandlers();
     vi.unstubAllGlobals();
   });
@@ -63,7 +47,7 @@ describe("Settings Page", () => {
     const confirm = vi.fn(() => false);
     vi.stubGlobal("confirm", confirm);
 
-    render(setup());
+    renderPage();
 
     const row = await screen.findByRole("group", { name: getSettingLabel("auto_deploy") });
 
@@ -91,7 +75,7 @@ describe("Settings Page", () => {
     const confirm = vi.fn(() => false);
     vi.stubGlobal("confirm", confirm);
 
-    render(setup());
+    renderPage();
 
     const row = await screen.findByRole("group", { name: getSettingLabel("auto_deploy") });
 

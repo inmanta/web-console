@@ -11,7 +11,6 @@ import {
   Stack,
   Title,
 } from "@patternfly/react-core";
-import styled from "styled-components";
 import { EnvironmentSettings, words } from "@inmanta/web-console-core";
 import {
   formatSettingValue,
@@ -61,7 +60,7 @@ export const Row: React.FC<React.PropsWithChildren<Props>> = ({
   const { hasUnsavedChange } = info;
 
   return (
-    <RowBody role="group" aria-labelledby={labelId} $hasUnsavedChange={hasUnsavedChange}>
+    <CardBody role="group" aria-labelledby={labelId}>
       <Grid hasGutter>
         <GridItem md={7}>
           <Stack>
@@ -73,7 +72,7 @@ export const Row: React.FC<React.PropsWithChildren<Props>> = ({
                 {getSettingLabel(info.name)}
               </Title>
               {hasUnsavedChange && (
-                <Label isCompact status="info">
+                <Label isCompact variant="outline" status="warning">
                   {words("settings.configuration.label.unsaved")}
                 </Label>
               )}
@@ -133,12 +132,6 @@ export const Row: React.FC<React.PropsWithChildren<Props>> = ({
           </Stack>
         </GridItem>
       </Grid>
-    </RowBody>
+    </CardBody>
   );
 };
-
-// CardBody has no prop for a background color.
-const RowBody = styled(CardBody)<{ $hasUnsavedChange: boolean }>`
-  background-color: ${({ $hasUnsavedChange }) =>
-    $hasUnsavedChange ? "var(--pf-t--global--color--brand--subtle--default)" : "transparent"};
-`;

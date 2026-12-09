@@ -15,7 +15,7 @@ interface Props {
 }
 
 /**
- * A dark bar that floats at the bottom center of the page while there are unsaved changes, with
+ * A bar that floats at the bottom center of the page while there are unsaved changes, with
  * Discard and Review & save. Review & save opens a dialog that lists the changes and saves them.
  *
  * @props {Props} props - The props of the component.
@@ -78,9 +78,9 @@ export const UnsavedChangesBar: React.FC<Props> = ({
         {hasInvalidValues && (
           <FlexItem>{words("settings.configuration.unsavedChanges.invalid")}</FlexItem>
         )}
-        <DiscardButton variant="secondary" onClick={onDiscard} isDisabled={isSaving}>
+        <Button variant="secondary" onClick={onDiscard} isDisabled={isSaving}>
           {words("settings.configuration.unsavedChanges.discard")}
-        </DiscardButton>
+        </Button>
         <Button
           variant="primary"
           onClick={openReview}
@@ -107,22 +107,8 @@ const Bar = styled(Flex)`
   padding-block: var(--pf-t--global--spacer--sm);
   padding-inline: var(--pf-t--global--spacer--lg) var(--pf-t--global--spacer--sm);
   border-radius: var(--pf-t--global--border--radius--pill);
-  background-color: var(--pf-t--global--background--color--inverse--default);
-  color: var(--pf-t--global--text--color--inverse);
+  background-color: var(--pf-t--global--background--color--floating--default);
   box-shadow: var(--pf-t--global--box-shadow--lg);
-`;
-
-/**
- * The secondary button variables are PatternFly 6 internals; they make Discard readable on the
- * dark background. The doubled selector outranks PatternFly's own button class.
- */
-const DiscardButton = styled(Button)`
-  && {
-    --pf-v6-c-button--m-secondary--Color: var(--pf-t--global--text--color--inverse);
-    --pf-v6-c-button--m-secondary--BorderColor: var(--pf-t--global--text--color--inverse);
-    --pf-v6-c-button--m-secondary--hover--Color: var(--pf-t--global--text--color--inverse);
-    --pf-v6-c-button--m-secondary--hover--BorderColor: var(--pf-t--global--text--color--inverse);
-  }
 `;
 
 const BarText = styled(FlexItem)`
