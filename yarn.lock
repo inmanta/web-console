@@ -849,93 +849,64 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@graphiql/plugin-collections@npm:^1.0.0":
-  version: 1.0.1
-  resolution: "@graphiql/plugin-collections@npm:1.0.1"
+"@graphiql/plugin-collections@npm:^1.0.2":
+  version: 1.0.2
+  resolution: "@graphiql/plugin-collections@npm:1.0.2"
   dependencies:
     zod: "npm:^4.6.6"
     zustand: "npm:^5"
   peerDependencies:
-    "@graphiql/react": ^1.0.1
+    "@graphiql/react": ^1.1.0
     graphql: ^16.11.0 || ^17.0.0
     react: ^18 || ^19
     react-dom: ^18 || ^19
-  checksum: 10/1ca57bb170b155663c903f8110c6932434498e0b49e39e04a6874bb97f52d590bcc1dd21283dcca4b66aac53383eaccbaf938d0fa21373ac223f42e2dd9df692
+  checksum: 10/4666665648b650afd3141229b9d869c0e0ce093ca08ed33b170fd65875b1a641babade1d00b85973c471348348ad9a8f4bc5fc16b294e9e731a3f5c689c5c98d
   languageName: node
   linkType: hard
 
-"@graphiql/plugin-doc-explorer@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "@graphiql/plugin-doc-explorer@npm:1.0.0"
+"@graphiql/plugin-doc-explorer@npm:^1.0.2":
+  version: 1.0.2
+  resolution: "@graphiql/plugin-doc-explorer@npm:1.0.2"
   dependencies:
     "@headlessui/react": "npm:^2.2"
     react-compiler-runtime: "npm:^1.0.0"
     zustand: "npm:^5"
   peerDependencies:
-    "@graphiql/react": ^1.0.0
+    "@graphiql/react": ^1.1.0
     graphql: ^16.11.0 || ^17.0.0
     react: ^18 || ^19
     react-dom: ^18 || ^19
-  checksum: 10/7ff40aa77787f54ee601dd5beefa748b2d5df343452a659ebb3f364edc072793af1a18443c04267fb7180943aefd3dfa4f0f1f3df584246dcea3e3a34a7dca01
+  checksum: 10/56f2eeafd35bf81ee135dc3ac49b911d08670269906dfc1c752a5016035217d9d38b8c983da91e0c79c28b7e14d3175ac924357c291eb767e04a35ad7434b7f1
   languageName: node
   linkType: hard
 
-"@graphiql/plugin-history@npm:^1.0.0":
-  version: 1.0.1
-  resolution: "@graphiql/plugin-history@npm:1.0.1"
+"@graphiql/plugin-history@npm:^1.0.2":
+  version: 1.0.2
+  resolution: "@graphiql/plugin-history@npm:1.0.2"
   dependencies:
     "@graphiql/toolkit": "npm:^1.0.0"
     clsx: "npm:^2.1.1"
     react-compiler-runtime: "npm:^1.0.0"
     zustand: "npm:^5"
   peerDependencies:
-    "@graphiql/react": ^1.0.1
+    "@graphiql/react": ^1.1.0
     react: ^18 || ^19
     react-dom: ^18 || ^19
-  checksum: 10/76d4a68e21160d8bc3a093652f09330dcac722dcd013a1c71d0847c1d6d08f66171e244e9ec71b13e14d3fa2c892dbfc71634a1d3572b14c1845ff8607e0d388
+  checksum: 10/0b7ad06f7160c198b1766c8a1726e1f20119757b9413a1be8cd3b127e278fe90909e6a2c7fe4ea2b6542d120a47110d880f1cd6db5480ae79b7202dcffc48e57
   languageName: node
   linkType: hard
 
-"@graphiql/plugin-query-builder@npm:^1.0.0":
-  version: 1.0.1
-  resolution: "@graphiql/plugin-query-builder@npm:1.0.1"
-  dependencies:
-    react-compiler-runtime: "npm:^1.0.0"
-  peerDependencies:
-    "@graphiql/react": ^1.0.1
-    graphql: ^16.11.0 || ^17.0.0
-    react: ^18 || ^19
-    react-dom: ^18 || ^19
-  checksum: 10/9d4128141d44c458d18294359ff7322cbb992ea80bc8f67dfbf7b39ecced52d66aa3484047765b0171cf21260ad258abcfa8631e47446280d7ce42b5a83fb45f
-  languageName: node
-  linkType: hard
-
-"@graphiql/react@npm:^1.0.2":
+"@graphiql/plugin-query-builder@npm:^1.0.2":
   version: 1.0.2
-  resolution: "@graphiql/react@npm:1.0.2"
+  resolution: "@graphiql/plugin-query-builder@npm:1.0.2"
   dependencies:
-    "@graphiql/toolkit": "npm:^1.0.1"
-    "@radix-ui/react-dialog": "npm:^1.1"
-    "@radix-ui/react-dropdown-menu": "npm:^2.1"
-    "@radix-ui/react-tooltip": "npm:^1.2"
-    "@radix-ui/react-visually-hidden": "npm:^1.2"
-    clsx: "npm:^2.1.1"
-    framer-motion: "npm:^14.8.0"
-    get-value: "npm:^4.1.0"
-    graphql-language-service: "npm:^6.0.1"
-    jsonc-parser: "npm:^3.3.1"
-    markdown-it: "npm:^15.0.3"
-    monaco-editor: "npm:>=0.56.0 <0.58.0"
-    monaco-graphql: "npm:^2.0.1"
-    prettier: "npm:^3.5.3"
     react-compiler-runtime: "npm:^1.0.0"
-    set-value: "npm:^4.1.0"
-    zustand: "npm:^5"
   peerDependencies:
+    "@graphiql/react": ^1.1.0
     graphql: ^16.11.0 || ^17.0.0
     react: ^18 || ^19
     react-dom: ^18 || ^19
-  checksum: 10/6ded349e2057800b30f12c4f072cb661555f7bc6af1b99665e8ec80a2e74271694412fb55a5248f2880c0d6da5c51219e42e85dde8a9c35746acff61fe41a5e0
+  checksum: 10/7084d3f993465c67be60c8fdf9159fa1e584892abbfb366950cd7e474788978371d2eca79dd4fe2e7e1adcd477a9996f186b8ff930d3c0e9fe6568eca949dbaa
   languageName: node
   linkType: hard
 
@@ -1920,7 +1891,7 @@ __metadata:
     "@tanstack/react-query": "npm:^5.108.4"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
-    graphiql: "npm:^6.0.1"
+    graphiql: "npm:^6.1.0"
     graphql: "npm:^17.1.0"
     monaco-editor: "npm:^0.58.0"
     monaco-graphql: "npm:^2.0.1"
@@ -8402,28 +8373,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"framer-motion@npm:^14.8.0":
-  version: 14.9.1
-  resolution: "framer-motion@npm:14.9.1"
-  dependencies:
-    motion-dom: "npm:14.9.1"
-    motion-utils: "npm:14.7.0"
-    tslib: "npm:^2.4.0"
-  peerDependencies:
-    react: ^18.0.0 || ^19.0.0
-    react-dom: ^18.0.0 || ^19.0.0
-    remix: ^3.1.0
-  peerDependenciesMeta:
-    react:
-      optional: true
-    react-dom:
-      optional: true
-    remix:
-      optional: true
-  checksum: 10/e0b07b882922a90c05d8f0b03cdca559fe570b157633f18291431ee33efdc9964cabd15bfc5ce54ed90f9c760e38388d237fd458f9915fca2337d56b372994ba
-  languageName: node
-  linkType: hard
-
 "fs-extra@npm:^9.1.0":
   version: 9.1.0
   resolution: "fs-extra@npm:9.1.0"
@@ -8646,22 +8595,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graphiql@npm:^6.0.1":
-  version: 6.0.1
-  resolution: "graphiql@npm:6.0.1"
+"graphiql@npm:^6.1.0":
+  version: 6.1.0
+  resolution: "graphiql@npm:6.1.0"
   dependencies:
-    "@graphiql/plugin-collections": "npm:^1.0.0"
-    "@graphiql/plugin-doc-explorer": "npm:^1.0.0"
-    "@graphiql/plugin-history": "npm:^1.0.0"
-    "@graphiql/plugin-query-builder": "npm:^1.0.0"
-    "@graphiql/react": "npm:^1.0.2"
+    "@graphiql/plugin-collections": "npm:^1.0.2"
+    "@graphiql/plugin-doc-explorer": "npm:^1.0.2"
+    "@graphiql/plugin-history": "npm:^1.0.2"
+    "@graphiql/plugin-query-builder": "npm:^1.0.2"
+    "@graphiql/react": "npm:^1.1.0"
     clsx: "npm:^2.1.1"
     react-compiler-runtime: "npm:^1.0.0"
   peerDependencies:
     graphql: ^16.11.0 || ^17.0.0
     react: ^18 || ^19
     react-dom: ^18 || ^19
-  checksum: 10/4a41c1b17e8f4a83626dfe055a2b93ca558da64194ed818b29f7719512c86f8563326ea6199f3b7da848cf136d3ee80b3154b239e6b39696ca6de47674ccc01b
+  checksum: 10/b0632a8c6549a578cbb236a37c58d035925b62686fa8812a317ea2adfc513ade16004908c56c1de6209970e7eab0f1f22b2c012dfa5b594f5873335202b5fdfc
   languageName: node
   linkType: hard
 
@@ -10317,16 +10266,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"monaco-editor@npm:>=0.56.0 <0.58.0":
-  version: 0.57.0
-  resolution: "monaco-editor@npm:0.57.0"
-  dependencies:
-    dompurify: "npm:3.4.15"
-    marked: "npm:14.0.0"
-  checksum: 10/190a681cb01c8b862875803ca4fedcd6a945c90c09dad3c8c8932d37b9510ccb82991cab0177b8c98be7deb74d49e4727fb6d43c2fc6ed94f712beb9fb1ccec3
-  languageName: node
-  linkType: hard
-
 "monaco-editor@npm:>=0.56.0 <0.59.0, monaco-editor@npm:^0.58.0":
   version: 0.58.0
   resolution: "monaco-editor@npm:0.58.0"
@@ -10358,15 +10297,6 @@ __metadata:
   dependencies:
     motion-utils: "npm:14.7.0"
   checksum: 10/fdb045a3efb315ec5f9ba29767e6872dd2cb2c9c97ff8910f2ef31adeeca176312b1b8b558014bf285447559e3a431a3612b07c95813b3d69fc19fd639060ff0
-  languageName: node
-  linkType: hard
-
-"motion-dom@npm:14.9.1":
-  version: 14.9.1
-  resolution: "motion-dom@npm:14.9.1"
-  dependencies:
-    motion-utils: "npm:14.7.0"
-  checksum: 10/09c86dad604db12c0ce96e84b195e9a7a60f43a301c3a06eb8f8975c191aaeb3a2a885f6ef010a0886808ae6422ba3bdb30f3b2bedfa3de24e576d8eeb8b55f9
   languageName: node
   linkType: hard
 
@@ -10964,15 +10894,6 @@ __metadata:
   bin:
     prettier: bin/prettier.cjs
   checksum: 10/c8fcdb1d94dcbd1c1b5a3b78b4a40ddc7b449b67859210e1b4ee4892bb50d328842f6b917ae63592bb98fb1e53a067ab27eeb77ef740e807546c00508b312111
-  languageName: node
-  linkType: hard
-
-"prettier@npm:^3.5.3":
-  version: 3.9.5
-  resolution: "prettier@npm:3.9.5"
-  bin:
-    prettier: bin/prettier.cjs
-  checksum: 10/b6587f1582ba653ce5207ee227aff646500e5098646931088f176d1ab090b1f47d5a333f1facd634e9aa7dcb15c45940e2cec13a5962534cf0200617517b67b6
   languageName: node
   linkType: hard
 
