@@ -78,6 +78,21 @@ export const isModified = (info: EnvironmentSettings.InputInfo): boolean =>
   !info.protected && (isChangedFromDefault(info) || info.hasUnsavedChange);
 
 /**
+ * Returns how many environment settings have a saved value that differs from their default. A
+ * protected setting is set by the project, so it isn't counted, as in the Modified filter.
+ */
+export const getChangedFromDefaultCount = ({
+  settings,
+  definition,
+}: EnvironmentSettings.EnvironmentSettings): number =>
+  Object.values(definition).filter(
+    (settingDefinition) =>
+      !settingDefinition.protected &&
+      Object.hasOwn(settings, settingDefinition.name) &&
+      !isEqual(settings[settingDefinition.name], settingDefinition.default)
+  ).length;
+
+/**
  * Returns the values that differ from the saved value of their setting. A setting that was never
  * saved compares against its default.
  */
