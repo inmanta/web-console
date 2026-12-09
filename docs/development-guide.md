@@ -131,7 +131,7 @@ Prefix the keys with the feature's name. A package that also uses the words of u
 An app is a folder in `apps/` that calls `createApp` with the features it ships. Copy `apps/oss`:
 
 - `package.json` with its name, its edition and its features as dependencies; `tsconfig.json` with their references, and an entry in the root `tsconfig.json`.
-- `index.html`, and `src/index.tsx`, which imports `@inmanta/web-console-shell/monaco` and calls `app.render`.
+- `index.html`, and `src/index.ts`, which imports `@inmanta/web-console-shell/monaco` and calls `app.render`.
 - `src/app.ts`: `createApp({ features: [...], shell: {...} })` (see [Composing an app](./notes.md#composing-an-app)).
 - `src/config.js`, the runtime config (e.g. `window.auth`), which the build copies next to the app and loads first.
 - `src/app.test.ts`, which pins the app's feature ids and checks its routes and sidebar.
@@ -160,7 +160,7 @@ export const dutch: LocaleModule = {
 };
 ```
 
-The app registers it and picks its language in `src/index.tsx`, before `app.render`: `registerLocale(dutch)`, then `setLocale("nl")`. Components don't re-render when the language changes, so switching it means reloading the app. There is no language picker yet: the app picks one language when it starts.
+The app registers it and picks its language in `src/index.ts`, before `app.render`: `registerLocale(dutch)`, then `setLocale("nl")`. Components don't re-render when the language changes, so switching it means reloading the app. There is no language picker yet: the app picks one language when it starts.
 
 ## Installing
 

@@ -61,7 +61,7 @@ export const testConfig = (dirs: string[], setupFiles: string[]): ViteUserConfig
         test: {
           name: projectName(dir),
           // The tests of the source, and of a feature's Vite plugin (vite.js)
-          include: [`${dir}/src/**/*.{test,spec}.?(c|m)[jt]s?(x)`, `${dir}/vite.test.ts`],
+          include: [`${dir}/src/**/*.test.?(c|m)[jt]s?(x)`, `${dir}/vite.test.ts`],
         },
       })),
       coverage: {

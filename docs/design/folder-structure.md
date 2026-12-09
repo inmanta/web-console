@@ -64,9 +64,9 @@ packages/
       Slices/ - The user management page
 apps/
   oss/ - The OSS app, with the OSS features only: its Vite config (vite.config.ts) and index.html
-    src/ - Its composition (app.ts: createApp with the features it ships), its entry (index.tsx), config.js and tests
+    src/ - Its composition (app.ts: createApp with the features it ships), its entry (index.ts), config.js and tests
   web-console/ - The ISO app, with every feature: its Vite config (vite.config.ts) and index.html
-    src/ - Its composition (app.ts: createApp with the features it ships and the shell options), its entry (index.tsx), config.js and app-level tests
+    src/ - Its composition (app.ts: createApp with the features it ships and the shell options), its entry (index.ts), config.js and app-level tests
 src/ - Only the global type declarations (typings.d.ts, vite-env.d.ts)
 ```
 
@@ -97,6 +97,20 @@ Names:
 - Route params: `:service` is the service name, `:instanceId` is always the instance uuid, `:instanceDisplayName` its display identity.
 - Props: a `ServiceModel` is `service`, a service name `serviceName`, an instance uuid `instanceId`. Props are camelCase, also when they carry an API field (`webTitle` for `web_title`); API payloads and domain types keep the API's snake_case.
 
+## File names
+
+- A file has the casing of its main export: the export named after the file, else its default export, else its only value export (next to its types).
+  - PascalCase for a component, class, type/interface, namespace-style module, React context or factory with a PascalCase name: `ServiceInstanceForm.tsx`, `PositionTracker.ts`, `ServiceModel.ts`, `PageSize.ts`, `ModalContext.ts`, `PrimaryRouteManager.ts`.
+  - camelCase for a function or value: `words.ts`, `useTicker.ts`, `stateUtils.ts`, `layoutConfig.ts`.
+  - camelCase for a file without a single main export: only types and none named after the file, several exports, or no exports (`agentFilter.ts`, `inlineEditButtons.tsx`, `extensions.ts`).
+- These names stay as they are: `index.ts`, a slice's `Core/Route.ts` and `UI/Page.tsx`, `messages.ts`, `linkedRoutes.ts`, and the files of a `Test/` folder (see [Test fixtures](#test-fixtures)).
+- Folders keep their names; the rule is about files.
+- A test is `<file>.test.ts(x)`, next to the file it tests and named after it.
+- A file is `.tsx` only when it has JSX.
+- Files are UTF-8 without a byte-order mark.
+
+`yarn check-file-names` (run by CI) checks the last three. `scripts/mechanical-renames.js` applies all of them (`node scripts/mechanical-renames.js <spec|tsx|bom|casing>`): it renames the files with `git mv` and updates the imports.
+
 ## List pages
 
 A page that lists entities in a paginated table (agents, compile reports, desired states, facts, parameters, resources, ...) follows one recipe. For a table named `<X>Table`, the page's folder (the slice's `UI/`, or the page's own folder like `ResourcesPage/`) has, directly in it:
@@ -109,7 +123,7 @@ A page that lists entities in a paginated table (agents, compile reports, desire
 
 Other components of the page can go in a `Components/` folder next to them.
 
-The filter type (`Filter`, and `SortKey` when the sort is typed) is defined once, in the web-console core layer's `Domain/` (`Domain/<Entity>Filter.ts`, or the entity's namespace like `Resource.Filter`): the query takes it, and the page and its filter widget import it from there. A filter flag only the page uses (like `disregardDefault`) goes in an extended type next to it (`FilterWithDefaultHandling`).
+The filter type (`Filter`, and `SortKey` when the sort is typed) is defined once, in the web-console core layer's `Domain/` (`Domain/<entity>Filter.ts`, or the entity's namespace like `Resource.Filter`): the query takes it, and the page and its filter widget import it from there. A filter flag only the page uses (like `disregardDefault`) goes in an extended type next to it (`FilterWithDefaultHandling`).
 
 ## Queries
 
