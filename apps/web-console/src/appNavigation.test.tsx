@@ -6,7 +6,7 @@ import { environmentFeature } from "@inmanta/web-console-feature-environment";
 import * as Dashboard from "@inmanta/web-console-feature-environment/Slices/Dashboard/Core/Route";
 import { resourceManagerFeature } from "@inmanta/web-console-feature-resource-manager";
 import * as Agents from "@inmanta/web-console-feature-resource-manager/Slices/Agents/Core/Route";
-import * as Resource from "@inmanta/web-console-feature-resource-manager/Slices/Resource/Core/Route";
+import * as Resources from "@inmanta/web-console-feature-resource-manager/Slices/Resources/Core/Route";
 import { Navigation } from "@inmanta/web-console-shell/Components/Sidebar/Navigation/Navigation";
 // Loads the shell's words (the navigation group labels) into WordsRegistry for this test.
 import type {} from "@inmanta/web-console-shell/messages";
@@ -74,7 +74,7 @@ describe("Navigation", () => {
   });
 
   test("GIVEN Navigation WHEN only some routes are registered THEN only shows links to those routes", () => {
-    setup(undefined, false, [Dashboard.route, Resource.route, Agents.route]);
+    setup(undefined, false, [Dashboard.route, Resources.route, Agents.route]);
 
     const navigation = screen.getByRole("navigation", { name: "Global" });
 

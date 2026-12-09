@@ -1,5 +1,5 @@
 import { FeatureModule } from "@inmanta/web-console-core";
-import * as Notification from "@inmanta/web-console-shell/Slices/Notification/Core/Route";
+import * as NotificationCenter from "@inmanta/web-console-shell/Slices/NotificationCenter/Core/Route";
 import * as Status from "@inmanta/web-console-shell/Slices/Status/Core/Route";
 import { shellMessages } from "./messages";
 
@@ -13,9 +13,9 @@ export const shellFeature: FeatureModule = {
   messages: shellMessages,
   routes: [
     {
-      route: Notification.route,
+      route: NotificationCenter.route,
       page: () =>
-        import("@inmanta/web-console-shell/Slices/Notification/UI/Center").then(
+        import("@inmanta/web-console-shell/Slices/NotificationCenter/UI/Center").then(
           (module) => module.NotificationCenterPage
         ),
     },

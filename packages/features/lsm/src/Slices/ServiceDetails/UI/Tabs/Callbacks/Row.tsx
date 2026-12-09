@@ -67,7 +67,7 @@ export const Row: React.FC<Props> = ({
         <Tr isExpanded={isExpanded}>
           <Td colSpan={numberOfColumns}>
             <ExpandableRowContent>
-              <Details event_types={callback.event_types} />
+              <Details eventTypes={callback.event_types} />
             </ExpandableRowContent>
           </Td>
         </Tr>

@@ -11,11 +11,11 @@ import { Row } from "./Row";
  *
  * @interface Props
  * @property {Callback[]} callbacks - Array of callback objects to be displayed in the table
- * @property {string} service_entity - The entity associated with the callbacks
+ * @property {string} serviceName - The name of the service.
  */
 interface Props {
   callbacks: Callback[];
-  service_entity: string;
+  serviceName: string;
 }
 
 const numberOfColumns = 6;
@@ -28,7 +28,7 @@ const numberOfColumns = 6;
  * @param {Props} props - The component props
  * @returns {React.FC} A React component that renders a table of callbacks
  */
-export const CallbacksTable: React.FC<Props> = ({ callbacks, service_entity }) => {
+export const CallbacksTable: React.FC<Props> = ({ callbacks, serviceName }) => {
   const [isExpanded, onExpansion] = useUrlStateWithExpansion({
     key: "callbacks-expansion",
     route: "Catalog",
@@ -46,7 +46,7 @@ export const CallbacksTable: React.FC<Props> = ({ callbacks, service_entity }) =
           <Th>{words("actions")}</Th>
         </Tr>
       </Thead>
-      <CreateCallbackForm service_entity={service_entity} numberOfColumns={numberOfColumns} />
+      <CreateCallbackForm serviceName={serviceName} numberOfColumns={numberOfColumns} />
       {callbacks.map((cb, rowIndex) => (
         <Row
           rowIndex={rowIndex}

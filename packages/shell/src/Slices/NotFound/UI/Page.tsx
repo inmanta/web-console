@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Button, EmptyState, PageSection, EmptyStateFooter } from "@patternfly/react-core";
+import { ButtonVariant, EmptyState, PageSection, EmptyStateFooter } from "@patternfly/react-core";
 import { ExclamationTriangleIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
@@ -18,8 +18,11 @@ export const Page: React.FC = () => {
         titleText={<>{words("notFound.title")}</>}
       >
         <EmptyStateFooter>
-          <Link pathname={routeManager.getUrl("Dashboard", undefined)}>
-            <Button>{words("notFound.home")}</Button>
+          <Link
+            pathname={routeManager.getUrl("Dashboard", undefined)}
+            buttonVariant={ButtonVariant.primary}
+          >
+            {words("notFound.home")}
           </Link>
         </EmptyStateFooter>
       </EmptyState>

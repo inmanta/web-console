@@ -8,7 +8,7 @@ import { graphql } from "msw/graphql";
 import { defaultAuthContext } from "@inmanta/web-console-core/Auth/AuthContext";
 import type { GetEnvironmentPreviewQuery } from "@inmanta/web-console-core/Domain/GraphQL/generated/graphql";
 import { GraphQLResponseBody } from "@inmanta/web-console-core/Queries/Helpers";
-import { Root } from "@inmanta/web-console-shell/Root";
+import { GlobalSetup } from "@inmanta/web-console-shell/GlobalSetup";
 import { createRootRoutes } from "@inmanta/web-console-shell/RootRoutes";
 import {
   Environment,
@@ -34,7 +34,7 @@ function setup() {
       {
         element: (
           <MockedDependencyProvider features={app.features}>
-            <Root />
+            <GlobalSetup />
           </MockedDependencyProvider>
         ),
         children: createRootRoutes("", app.features),
@@ -135,7 +135,7 @@ describe("Root", () => {
     render(component);
 
     expect(
-      await screen.findByRole("button", { name: "documentation link" }, appHeaderTimeout)
+      await screen.findByRole("link", { name: "documentation link" }, appHeaderTimeout)
     ).toBeVisible();
   });
 

@@ -1,12 +1,13 @@
 import React, { useContext } from "react";
 import { Content } from "@patternfly/react-core";
-import { VersionedServiceInstanceIdentifier, words } from "@inmanta/web-console-core";
+import { words } from "@inmanta/web-console-core";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
 import { useDeleteInstance } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
 import { ConfirmUserActionForm } from "@inmanta/web-console-ui/Components/ConfirmUserActionForm";
+import { InstanceActionTarget } from "./InstanceActionTarget";
 
-interface DeleteModalContentProps extends VersionedServiceInstanceIdentifier {
+interface DeleteModalContentProps extends InstanceActionTarget {
   prompt: string;
 }
 
@@ -14,15 +15,15 @@ interface DeleteModalContentProps extends VersionedServiceInstanceIdentifier {
  * The content of the Delete modal: the prompt, and the buttons that confirm and send the request.
  */
 export const DeleteModalContent: React.FC<DeleteModalContentProps> = ({
-  id,
-  service_entity,
-  version,
+  instanceId,
+  serviceName,
+  instanceVersion,
   prompt,
 }) => {
   const { closeModal } = useContext(ModalContext);
   const { notifyError } = useAppAlert();
 
-  const { mutate, isPending } = useDeleteInstance(id, service_entity, version, {
+  const { mutate, isPending } = useDeleteInstance(instanceId, serviceName, instanceVersion, {
     onSuccess: () => closeModal(),
     onError: (error) => {
       notifyError({

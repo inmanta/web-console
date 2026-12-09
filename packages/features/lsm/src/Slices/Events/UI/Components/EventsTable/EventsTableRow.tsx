@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  ButtonVariant,
   DescriptionList,
   DescriptionListDescription,
   DescriptionListGroup,
@@ -7,9 +8,9 @@ import {
 } from "@patternfly/react-core";
 import { ExpandableRowContent, Tbody, Td, Tr } from "@patternfly/react-table";
 import { EventRow, words } from "@inmanta/web-console-core";
-import { CompileReportLink } from "@inmanta/web-console-feature-lsm/Components/CompileReportLink";
 import { EventIcon } from "@inmanta/web-console-feature-lsm/Components/EventIcon";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
+import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
 
 interface Props {
   index: number;
@@ -76,7 +77,16 @@ export const EventsTableRow: React.FC<Props> = ({
                 </pre>
               </DescriptionListDescription>
             </DescriptionListGroup>
-            {row.idCompileReport && <CompileReportLink compileId={row.idCompileReport} />}
+            {row.idCompileReport && (
+              <RouteLink
+                kind="CompileDetails"
+                params={{ id: row.idCompileReport }}
+                buttonVariant={ButtonVariant.link}
+                isInline
+              >
+                {words("events.details.compileReport")}
+              </RouteLink>
+            )}
           </DescriptionList>
         </ExpandableRowContent>
       </Td>

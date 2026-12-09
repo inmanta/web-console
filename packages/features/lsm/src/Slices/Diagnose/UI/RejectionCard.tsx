@@ -27,7 +27,7 @@ import { EllipsisVIcon } from "@patternfly/react-icons";
 import { CompileError, CompileErrorLocation, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { Rejection } from "@inmanta/web-console-core/Domain/Diagnostics";
-import { Link } from "@inmanta/web-console-ui/Components/Link";
+import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
 import { Traceback } from "./Traceback";
 
 interface Props {
@@ -112,31 +112,23 @@ export const RejectionCard: React.FC<Props> = ({
 }) => {
   const { routeManager } = useContext(DependencyContext);
   const [isOpen, setIsOpen] = useState(false);
-  // The links go to the orchestration engine's pages, so they are only there when the app has it.
+  // The links go to the orchestration engine's pages, so the menu only offers them when the app has it.
   const hasCompileReportLink = routeManager.has("CompileDetails");
   const hasModelVersionLink = Boolean(model_version) && routeManager.has("DesiredStateDetails");
   const dropdownItems: React.ReactNode = (
     <DropdownList>
       {hasCompileReportLink && (
         <DropdownItem key="compileReportLink">
-          <Link
-            pathname={routeManager.getUrl("CompileDetails", {
-              id: compile_id,
-            })}
-          >
+          <RouteLink kind="CompileDetails" params={{ id: compile_id }}>
             {words("diagnose.links.compileReport")}
-          </Link>
+          </RouteLink>
         </DropdownItem>
       )}
       {model_version && hasModelVersionLink ? (
         <DropdownItem key="modelVersionLink">
-          <Link
-            pathname={routeManager.getUrl("DesiredStateDetails", {
-              version: model_version.toString(),
-            })}
-          >
+          <RouteLink kind="DesiredStateDetails" params={{ version: model_version.toString() }}>
             {words("diagnose.links.modelVersionDetails")}
-          </Link>
+          </RouteLink>
         </DropdownItem>
       ) : null}
     </DropdownList>

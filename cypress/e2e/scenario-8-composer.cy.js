@@ -246,7 +246,7 @@ if (isIso && shipsComposer) {
 
       cy.get('[aria-label="InstanceRow-Intro"]', { timeout: 60000 }).should("contain", "pxs-l3out");
 
-      cy.get('[aria-label="instance-details-link"]').first().click();
+      cy.get('a:contains("Show instance")').first().click();
       cy.get('[aria-label="Actions-Toggle"]', { timeout: 20000 }).click();
       cy.contains('[role="menuitem"]', "Edit in Composer").click();
 
@@ -353,7 +353,7 @@ if (isIso && shipsComposer) {
         "pxs-project"
       );
 
-      cy.get('[aria-label="instance-details-link"]').first().click();
+      cy.get('a:contains("Show instance")').first().click();
       cy.get('[aria-label="Actions-Toggle"]', { timeout: 20000 }).click();
       cy.contains('[role="menuitem"]', "Edit in Composer").click();
 

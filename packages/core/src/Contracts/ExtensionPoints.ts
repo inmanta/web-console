@@ -75,7 +75,7 @@ export interface ServiceLinkContext {
  */
 export interface InstanceLinkContext {
   service: string;
-  instance: string;
+  instanceId: string;
 
   /**
    * True when the instance can't be updated, e.g. because it is deleted or its state has no

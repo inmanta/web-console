@@ -15,7 +15,7 @@ const component = (
     <TestMemoryRouter>
       <MockedDependencyProvider features={[lsmFeature]}>
         <ServiceFormPage pageTitle="Form page" ariaLabel="FormPage" serviceName={Service.a.name}>
-          {(serviceEntity) => <p>Form of {serviceEntity.name}</p>}
+          {(service) => <p>Form of {service.name}</p>}
         </ServiceFormPage>
       </MockedDependencyProvider>
     </TestMemoryRouter>

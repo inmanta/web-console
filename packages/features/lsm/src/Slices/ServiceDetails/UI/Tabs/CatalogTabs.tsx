@@ -48,7 +48,7 @@ export const CatalogTabs: React.FunctionComponent<Props> = ({ service }) => {
         <Config serviceName={service.name} />
       </Tab>
       <Tab eventKey="callbacks" title="Callbacks">
-        <CallbacksView service_entity={service.name} />
+        <CallbacksView serviceName={service.name} />
       </Tab>
     </Tabs>
   );

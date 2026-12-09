@@ -10,7 +10,7 @@ interface Props {
   getHeader: (identifier: string) => string;
   serviceName: string;
   instanceId: string;
-  children: (serviceEntity: ServiceModel, instance: ServiceInstanceModel) => React.ReactNode;
+  children: (service: ServiceModel, instance: ServiceInstanceModel) => React.ReactNode;
 }
 
 /**

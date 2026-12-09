@@ -1,5 +1,5 @@
 import React from "react";
-import { Tooltip } from "@patternfly/react-core";
+import { ButtonVariant, Tooltip } from "@patternfly/react-core";
 import { Tbody, Td, Tr } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
 import {
@@ -8,7 +8,8 @@ import {
 } from "@inmanta/web-console-core/Domain/DesiredStateVersion";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
 import { DesiredStateStatusLabel } from "@inmanta/web-console-ui/Components/DesiredStateStatusLabel";
-import { Actions, ResourcesLink } from "./Components";
+import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
+import { Actions } from "./Components";
 
 interface Props {
   row: DesiredStateVersion;
@@ -39,7 +40,13 @@ export const DesiredStatesTableRow: React.FC<Props> = ({ row }) => (
           : null}
       </Td>
       <Td>
-        <ResourcesLink version={row.version} />
+        <RouteLink
+          kind="DesiredStateDetails"
+          params={{ version: row.version.toString() }}
+          buttonVariant={ButtonVariant.link}
+        >
+          {words("desiredState.actions.showResources")}
+        </RouteLink>
       </Td>
       <Td>
         <Actions

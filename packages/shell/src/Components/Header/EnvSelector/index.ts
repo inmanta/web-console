@@ -1,1 +1,1 @@
-export { Provider as EnvSelectorWithProvider } from "./Provider";
+export { EnvSelectorWithQueries } from "./EnvSelectorWithQueries";

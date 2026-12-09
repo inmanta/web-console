@@ -1,1 +1,1 @@
-export { Provider as PageFrame } from "./Provider";
+export { PageFrame } from "./PageFrame";

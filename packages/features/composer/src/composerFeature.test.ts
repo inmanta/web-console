@@ -38,7 +38,7 @@ describe("composerFeature contributions", () => {
 
   it("disables editing when the instance can't be updated", () => {
     const [editInComposer] = composerFeature.contributions?.["instance.actions"] ?? [];
-    const context = { service: "service", instance: "instance" };
+    const context = { service: "service", instanceId: "instanceId" };
 
     expect(editInComposer.isDisabled?.({ ...context, editDisabled: true })).toBe(true);
     expect(editInComposer.isDisabled?.({ ...context, editDisabled: false })).toBe(false);

@@ -17,7 +17,7 @@ function setup() {
     <QueryClientProvider client={testClient}>
       <TestMemoryRouter>
         <MockedDependencyProvider>
-          <CallbacksView service_entity={Service.a.name} />
+          <CallbacksView serviceName={Service.a.name} />
         </MockedDependencyProvider>
       </TestMemoryRouter>
     </QueryClientProvider>

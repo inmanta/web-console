@@ -26,7 +26,7 @@ const setup = (params: Partial<Parameters<typeof useInstanceForm>[0]> = {}, halt
   renderHook(
     () =>
       useInstanceForm({
-        serviceEntity: Service.a,
+        service: Service.a,
         fieldCreator: new FieldCreator(new CreateModifierHandler()),
         failedTitle,
         ...params,
@@ -53,7 +53,7 @@ describe("useInstanceForm", () => {
 
     const { formProps } = result.current;
 
-    expect(formProps.service_entity).toBe(Service.a.name);
+    expect(formProps.serviceName).toBe(Service.a.name);
     expect(formProps.fields.map((field) => field.name)).toEqual(
       new FieldCreator(new CreateModifierHandler()).create(Service.a).map((field) => field.name)
     );
