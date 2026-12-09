@@ -171,7 +171,7 @@ export const formatSettingValue = (value: EnvironmentSettings.Value): string => 
   }
 
   if (value === "") {
-    return words("settings.configuration.notSet");
+    return words("settings.notSet");
   }
 
   return String(value);

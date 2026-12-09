@@ -13,7 +13,6 @@ interface Props {
   value: string;
   options: string[];
   isRequired?: boolean;
-  withLabel?: boolean;
   onCreate: UseMutationResult<CreateProjectResponse, Error, CreateProjectParams>;
   onSelect: (value: string) => void;
 }
@@ -26,7 +25,6 @@ interface Props {
  * @prop {string} value - The value of the input
  * @prop {string[]} options - The options for the input
  * @prop {boolean} isRequired - Whether the input is required
- * @prop {boolean} withLabel - Whether to show the label
  * @prop {UseMutationResult<CreateProjectResponse, Error, CreateProjectParams>} onCreate - The function to call when the input is created
  * @prop {(value: string) => void} onSelect - The function to call when the input is selected
  */
@@ -35,7 +33,6 @@ export const CreatableSelectInput: React.FC<Props> = ({
   value,
   options,
   isRequired,
-  withLabel,
   onCreate,
   onSelect,
 }) => {
@@ -67,35 +64,25 @@ export const CreatableSelectInput: React.FC<Props> = ({
     />
   );
 
-  const inputView = (
-    <SingleTextSelect
-      toggleAriaLabel={`${label}-select-toggle`}
-      selected={value}
-      setSelected={onSelect}
-      hasCreation
-      onCreate={onCreateOption}
-      options={options.map((option) => {
-        return {
-          value: option,
-          children: option,
-          isSelected: option === value,
-        };
-      })}
-    />
-  );
-
-  const fieldView = withLabel ? (
-    <FormGroup fieldId={label} label={label} isRequired={isRequired}>
-      {inputView}
-    </FormGroup>
-  ) : (
-    inputView
-  );
-
   return (
     <>
       {errorView}
-      {fieldView}
+      <FormGroup fieldId={label} label={label} isRequired={isRequired}>
+        <SingleTextSelect
+          toggleAriaLabel={`${label}-select-toggle`}
+          selected={value}
+          setSelected={onSelect}
+          hasCreation
+          onCreate={onCreateOption}
+          options={options.map((option) => {
+            return {
+              value: option,
+              children: option,
+              isSelected: option === value,
+            };
+          })}
+        />
+      </FormGroup>
     </>
   );
 };
