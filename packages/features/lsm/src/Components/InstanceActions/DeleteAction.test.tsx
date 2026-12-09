@@ -13,14 +13,17 @@ vi.mock("@inmanta/web-console-core/Queries/Slices/ServiceInstance", () => ({
 
 const displayIdentity = ServiceInstance.a.service_identity_attribute_value ?? ServiceInstance.a.id;
 
-function setup(
-  {
-    isDisabled = false,
-    webConfirm,
-    onModalOpen,
-  }: { isDisabled?: boolean; webConfirm?: string; onModalOpen?: () => void } = {},
-  halted: boolean = false
-) {
+function setup({
+  isDisabled = false,
+  webConfirm,
+  onModalOpen,
+  halted = false,
+}: {
+  isDisabled?: boolean;
+  webConfirm?: string;
+  onModalOpen?: () => void;
+  halted?: boolean;
+} = {}) {
   renderWithProviders(
     <DeleteAction
       instanceId={ServiceInstance.a.id}
@@ -128,7 +131,7 @@ describe("DeleteAction", () => {
   });
 
   it("Takes environment halted status in account", async () => {
-    setup({}, true);
+    setup({ halted: true });
 
     const item = await screen.findByRole("menuitem", { name: words("delete") });
 

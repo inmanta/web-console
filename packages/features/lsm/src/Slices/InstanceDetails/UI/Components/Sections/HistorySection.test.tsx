@@ -40,7 +40,6 @@ const setup = (hasNextPage: boolean, hasPreviousPage: boolean) => {
   };
 };
 
-//I test that the HistorySection infinite query render functionalities as the component as a whole is being testes in the PAge.test.tsx file
 describe("HistorySection infinite query", () => {
   it("should render", () => {
     setup(false, false);

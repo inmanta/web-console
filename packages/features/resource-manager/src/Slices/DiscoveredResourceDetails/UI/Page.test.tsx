@@ -171,7 +171,6 @@ describe("ResourceDiscoveryDetailsPage", () => {
 
     setup(resourceId);
 
-    // Wait for the component to load and render
     await screen.findByText(mockResourceDetails.discovered_resource_id);
 
     // Check that only managed resource link is present
@@ -198,7 +197,6 @@ describe("ResourceDiscoveryDetailsPage", () => {
 
     setup(resourceId);
 
-    // Wait for the component to load and render
     await screen.findByText(mockResourceDetails.discovered_resource_id);
 
     // Check that only discovery resource link is present
@@ -225,7 +223,6 @@ describe("ResourceDiscoveryDetailsPage", () => {
 
     setup(resourceId);
 
-    // Wait for the component to load and render
     await screen.findByText(mockResourceDetails.discovered_resource_id);
 
     // Check that no resource links are present

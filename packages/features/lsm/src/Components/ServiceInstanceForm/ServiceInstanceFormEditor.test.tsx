@@ -8,7 +8,6 @@
 
 import { act } from "react";
 import "@testing-library/jest-dom";
-import { Route, Routes } from "react-router";
 import { fireEvent, screen } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import {
@@ -34,25 +33,18 @@ const setup = (
   initialStates: string[] = []
 ) => {
   renderWithProviders(
-    <Routes>
-      <Route
-        path="/"
-        element={
-          <ServiceInstanceForm
-            fields={fields}
-            onCancel={vi.fn()}
-            onSubmit={func ?? (vi.fn() as Mock)}
-            isEdit={isEdit}
-            originalAttributes={originalAttributes}
-            serviceName="service_entity"
-            isDirty={false}
-            setIsDirty={vi.fn()}
-            initialStates={initialStates}
-            submitError={null}
-          />
-        }
-      />
-    </Routes>
+    <ServiceInstanceForm
+      fields={fields}
+      onCancel={vi.fn()}
+      onSubmit={func ?? (vi.fn() as Mock)}
+      isEdit={isEdit}
+      originalAttributes={originalAttributes}
+      serviceName="service_entity"
+      isDirty={false}
+      setIsDirty={vi.fn()}
+      initialStates={initialStates}
+      submitError={null}
+    />
   );
 };
 
@@ -82,7 +74,6 @@ it("GIVEN the ServiceInstanceForm WHEN using the JSON Editor THEN View loads wit
     })
   );
 
-  // Start the interception.
   server.listen();
 
   setup([Test.Field.text]);

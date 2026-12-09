@@ -1,5 +1,4 @@
 import "@testing-library/jest-dom";
-import { Route, Routes } from "react-router";
 import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { delay, http, HttpResponse } from "msw";
@@ -43,26 +42,19 @@ const setup = (
   submitError: CustomError | null = null
 ) => {
   renderWithProviders(
-    <Routes>
-      <Route
-        path="/"
-        element={
-          <ServiceInstanceForm
-            fields={fields}
-            onCancel={vi.fn()}
-            onSubmit={func ?? (vi.fn() as Mock)}
-            isEdit={isEdit}
-            originalAttributes={originalAttributes}
-            serviceName="service_entity"
-            isDirty={false}
-            setIsDirty={vi.fn()}
-            initialStates={initialStates}
-            entityAnnotations={entityAnnotations}
-            submitError={submitError}
-          />
-        }
-      />
-    </Routes>
+    <ServiceInstanceForm
+      fields={fields}
+      onCancel={vi.fn()}
+      onSubmit={func ?? (vi.fn() as Mock)}
+      isEdit={isEdit}
+      originalAttributes={originalAttributes}
+      serviceName="service_entity"
+      isDirty={false}
+      setIsDirty={vi.fn()}
+      initialStates={initialStates}
+      entityAnnotations={entityAnnotations}
+      submitError={submitError}
+    />
   );
 };
 

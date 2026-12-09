@@ -76,7 +76,6 @@ describe("MarkdownPreviewer", () => {
   it("should render successfully with all required props", async () => {
     setup();
 
-    // Wait for the content to load and render
     await waitFor(() => {
       // Check if the page title is rendered
       expect(
@@ -95,7 +94,6 @@ describe("MarkdownPreviewer", () => {
   it("should close the hint when the close button is clicked", async () => {
     setup();
 
-    // Wait for the content to load
     await waitFor(() => {
       expect(screen.getByText(words("markdownPreviewer.hint.title"))).toBeVisible();
     });
@@ -118,7 +116,6 @@ describe("MarkdownPreviewer", () => {
 
     setup();
 
-    // Wait for the content to load
     await waitFor(() => {
       // The code editor should be visible
       const codeEditor = screen.getByTestId("code-editor");
@@ -129,7 +126,6 @@ describe("MarkdownPreviewer", () => {
   it("should handle code changes correctly", async () => {
     setup();
 
-    // Wait for the content to load
     await waitFor(() => {
       expect(screen.getByTestId("code-editor")).toBeVisible();
     });

@@ -24,10 +24,11 @@ vi.mock("@inmanta/web-console-core/Queries/Slices/ServiceInstance", () => ({
 
 const displayIdentity = ServiceInstance.a.service_identity_attribute_value ?? ServiceInstance.a.id;
 
-function setup(
-  { onModalOpen, onDestroyed }: { onModalOpen?: () => void; onDestroyed?: () => void } = {},
-  halted: boolean = false
-) {
+function setup({
+  onModalOpen,
+  onDestroyed,
+  halted = false,
+}: { onModalOpen?: () => void; onDestroyed?: () => void; halted?: boolean } = {}) {
   renderWithProviders(
     <DestroyAction
       instanceId={ServiceInstance.a.id}
@@ -101,7 +102,7 @@ describe("DestroyAction", () => {
   });
 
   it("Doesn't take environment halted status in account", async () => {
-    setup({}, true);
+    setup({ halted: true });
 
     expect(
       await screen.findByRole("menuitem", { name: words("inventory.destroyInstance.button") })
