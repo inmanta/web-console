@@ -27,5 +27,3 @@ export const createAgentsTablePresenter = (isHalted: boolean) => {
     createRows: (agents) => agents.map(({ environment: _environment, ...rest }) => rest),
   });
 };
-
-export type AgentsTablePresenter = ReturnType<typeof createAgentsTablePresenter>;

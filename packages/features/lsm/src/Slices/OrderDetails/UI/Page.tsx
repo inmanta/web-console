@@ -9,7 +9,6 @@ import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer";
 import { OrderDetailsHeading } from "./OrderDetailsHeading";
 import { OrderDetailsTable } from "./OrderDetailsTable";
-import { createOrderDetailsTablePresenter } from "./OrderDetailsTablePresenter";
 
 export const Page: React.FC = () => {
   const { orchestratorProvider } = useContext(DependencyContext);
@@ -42,10 +41,7 @@ export const Page: React.FC = () => {
         ) : (
           <div aria-label="OrderDetailsView-Success">
             <OrderDetailsHeading serviceOrder={data} />
-            <OrderDetailsTable
-              rows={data.service_order_items}
-              tablePresenter={createOrderDetailsTablePresenter()}
-            />
+            <OrderDetailsTable orderItems={data.service_order_items} />
           </div>
         )}
       </PageContainer>

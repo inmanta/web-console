@@ -13,7 +13,6 @@ import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer"
 import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
 import { DiscoveredResourcesTable } from "./DiscoveredResourcesTable";
 import { DiscoveredResourcesTableControls } from "./DiscoveredResourcesTableControls";
-import { createDiscoveredResourcesTablePresenter } from "./DiscoveredResourcesTablePresenter";
 import { DiscoveredResourcesFilterWidget } from "./FilterWidget";
 
 /**
@@ -25,7 +24,6 @@ import { DiscoveredResourcesFilterWidget } from "./FilterWidget";
  */
 export const Page: React.FC = () => {
   const { orchestratorProvider } = React.useContext(DependencyContext);
-  const tablePresenter = useMemo(() => createDiscoveredResourcesTablePresenter(), []);
   const [isDrawerExpanded, setIsDrawerExpanded] = useState(false);
   const { currentPage, setCurrentPage, pageSize, setPageSize, sort, setSort, filter, setFilter } =
     usePaginatedTable<Filter, SortKey>({
@@ -100,8 +98,7 @@ export const Page: React.FC = () => {
               <StackItem isFilled style={{ minHeight: 0, height: "100%", overflow: "auto" }}>
                 <DiscoveredResourcesTable
                   aria-label="DiscoveredResourcesView-Success"
-                  rows={tablePresenter.createRows(data.data)}
-                  tablePresenter={tablePresenter}
+                  resources={data.data}
                   sort={sort}
                   setSort={setSort}
                 />

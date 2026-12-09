@@ -25,5 +25,3 @@ export const createVersionResourceTablePresenter = () =>
         id: resource.resource_id,
       })),
   });
-
-export type VersionResourceTablePresenter = ReturnType<typeof createVersionResourceTablePresenter>;

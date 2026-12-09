@@ -26,5 +26,3 @@ export const createResourceHistoryTablePresenter = () =>
         id: `${resource.attribute_hash}-${resource.date}`,
       })),
   });
-
-export type ResourceHistoryTablePresenter = ReturnType<typeof createResourceHistoryTablePresenter>;

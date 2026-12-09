@@ -1,13 +1,13 @@
-import { Parameter, words } from "@inmanta/web-console-core";
-import { createTablePresenter } from "@inmanta/web-console-ui/Presenters";
+import { words } from "@inmanta/web-console-core";
+import { createTableColumns } from "@inmanta/web-console-ui/Presenters";
 
 /**
- * Table presenter for the parameters view. Rows are the parameters unchanged.
+ * The columns of the parameters table, which shows the parameters as they are.
  *
  * @example createParametersTablePresenter().getSortableColumnNames() // ["name", "source", "updated"]
  */
 export const createParametersTablePresenter = () =>
-  createTablePresenter<Parameter, Parameter>({
+  createTableColumns({
     columnHeads: [
       { displayName: words("name"), apiName: "name" },
       { displayName: words("lastUpdated"), apiName: "updated" },
@@ -15,7 +15,4 @@ export const createParametersTablePresenter = () =>
       { displayName: words("value"), apiName: "value" },
     ],
     sortableColumns: ["name", "source", "updated"],
-    createRows: (parameters) => parameters,
   });
-
-export type ParametersTablePresenter = ReturnType<typeof createParametersTablePresenter>;

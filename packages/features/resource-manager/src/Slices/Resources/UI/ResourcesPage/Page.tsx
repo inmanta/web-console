@@ -19,7 +19,6 @@ import { Spinner } from "@inmanta/web-console-ui/Components/Spinner";
 import { ConnectedFilterWidget } from "./FilterWidget";
 import { ResourcesTable } from "./ResourcesTable";
 import { ResourcesTableControls } from "./ResourcesTableControls";
-import { createResourcesTablePresenter } from "./ResourcesTablePresenter";
 
 /**
  * The resources page: a filterable, paginated list of the resources, with their deploy summary and the resource actions.
@@ -27,7 +26,6 @@ import { createResourcesTablePresenter } from "./ResourcesTablePresenter";
  * @returns {React.FC} The resources page.
  */
 export const Page: React.FC = () => {
-  const tablePresenter = useMemo(() => createResourcesTablePresenter(), []);
   const [isDrawerExpanded, setIsDrawerExpanded] = useState(false);
   const { currentPage, setCurrentPage, pageSize, setPageSize, sort, setSort, filter, setFilter } =
     usePaginatedTableWithMultiSort<Resource.FilterWithDefaultHandling, Resource.SortKey>({
@@ -77,11 +75,6 @@ export const Page: React.FC = () => {
       return { ...filter, status: [...current, "isDeploying"] };
     });
   };
-
-  const rows = useMemo(
-    () => tablePresenter.createRows(data?.resources ?? []),
-    [data?.resources, tablePresenter]
-  );
 
   const { resourceActionFilter, instanceLabels: filterInstanceLabels } = useMemo(
     () => mapToResourceActionFilterWithInstanceLabels(filterWithDefaults),
@@ -204,8 +197,7 @@ export const Page: React.FC = () => {
             <StackItem isFilled style={{ minHeight: 0, height: "100%", overflow: "auto" }}>
               <ResourcesTable
                 aria-label="ResourcesPage-Success"
-                rows={rows}
-                tablePresenter={tablePresenter}
+                resources={resources}
                 sort={sort}
                 setSort={setSort}
               />

@@ -1,25 +1,19 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-table";
 import { Sort, Parameter } from "@inmanta/web-console-core";
 import { SortKey } from "@inmanta/web-console-core/Domain/ParameterFilter";
 import { useClassifiedRows } from "@inmanta/web-console-ui/Components/AttributeList";
-import { ParametersTablePresenter } from "./ParametersTablePresenter";
+import { createParametersTablePresenter } from "./ParametersTablePresenter";
 import { ParametersTableRow } from "./ParametersTableRow";
 
 interface Props {
-  tablePresenter: ParametersTablePresenter;
-  rows: Parameter[];
+  parameters: Parameter[];
   sort: Sort.Type<SortKey>;
   setSort: (sort: Sort.Type<SortKey>) => void;
 }
 
-export const ParametersTable: React.FC<Props> = ({
-  tablePresenter,
-  rows,
-  sort,
-  setSort,
-  ...props
-}) => {
+export const ParametersTable: React.FC<Props> = ({ parameters, sort, setSort, ...props }) => {
+  const tablePresenter = useMemo(() => createParametersTablePresenter(), []);
   const onSort: OnSort = (event, index, order) => {
     setSort({
       name: tablePresenter.getColumnNameForIndex(index) as SortKey,
@@ -27,7 +21,7 @@ export const ParametersTable: React.FC<Props> = ({
     });
   };
 
-  const { classifiedRows, hasExpandableRows } = useClassifiedRows(rows);
+  const { classifiedRows, hasExpandableRows } = useClassifiedRows(parameters);
   const numberOfColumns = tablePresenter.getColumnHeads().length + (hasExpandableRows ? 1 : 0);
 
   const heads = tablePresenter.getColumnHeads().map(({ apiName, displayName }, columnIndex) => {

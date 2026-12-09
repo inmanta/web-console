@@ -1,10 +1,9 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { OnSort, Table, Tbody, Td, Th, Thead, Tr } from "@patternfly/react-table";
 import { Sort, words } from "@inmanta/web-console-core";
-import { EventsTablePresenter } from "./EventsTablePresenter";
+import { createEventsTablePresenter, EventsTablePresenter } from "./EventsTablePresenter";
 
 interface Props {
-  tablePresenter: EventsTablePresenter;
   wrapInTd?: boolean;
   "aria-label"?: string;
   sort?: Sort.Type;
@@ -12,13 +11,13 @@ interface Props {
 }
 
 export const EventsTableWrapper: React.FC<React.PropsWithChildren<Props>> = ({
-  tablePresenter,
   wrapInTd,
   children,
   sort,
   setSort,
   ...props
 }) => {
+  const tablePresenter = useMemo(() => createEventsTablePresenter(), []);
   const heads =
     sort && setSort ? (
       <HeadsWithSort sort={sort} setSort={setSort} tablePresenter={tablePresenter} />
@@ -47,11 +46,11 @@ export const EventsTableWrapper: React.FC<React.PropsWithChildren<Props>> = ({
   );
 };
 
-const HeadsWithSort: React.FC<Required<Pick<Props, "setSort" | "sort" | "tablePresenter">>> = ({
-  sort,
-  setSort,
-  tablePresenter,
-}) => {
+interface HeadsWithSortProps extends Required<Pick<Props, "setSort" | "sort">> {
+  tablePresenter: EventsTablePresenter;
+}
+
+const HeadsWithSort: React.FC<HeadsWithSortProps> = ({ sort, setSort, tablePresenter }) => {
   const onSort: OnSort = (event, index, order) => {
     setSort({ name: sort.name, order });
   };

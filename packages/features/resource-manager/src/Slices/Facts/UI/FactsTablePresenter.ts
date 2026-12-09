@@ -1,14 +1,13 @@
 import { words } from "@inmanta/web-console-core";
-import { Fact } from "@inmanta/web-console-core/Domain/Fact";
-import { createTablePresenter } from "@inmanta/web-console-ui/Presenters";
+import { createTableColumns } from "@inmanta/web-console-ui/Presenters";
 
 /**
- * Table presenter for the Facts view. Rows are the facts unchanged.
+ * The columns of the Facts table, which shows the facts as they are.
  *
  * @example createFactsTablePresenter().getSortableColumnNames() // ["name", "resource_id"]
  */
 export const createFactsTablePresenter = () =>
-  createTablePresenter<Fact, Fact>({
+  createTableColumns({
     columnHeads: [
       { displayName: words("name"), apiName: "name" },
       { displayName: words("updated"), apiName: "updated" },
@@ -16,7 +15,4 @@ export const createFactsTablePresenter = () =>
       { displayName: words("resourceId"), apiName: "resource_id" },
     ],
     sortableColumns: ["name", "resource_id"],
-    createRows: (facts) => facts,
   });
-
-export type FactsTablePresenter = ReturnType<typeof createFactsTablePresenter>;

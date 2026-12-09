@@ -1,16 +1,16 @@
-import React from "react";
-import { EventRow, InstanceEvent, RouteKind } from "@inmanta/web-console-core";
+import React, { useMemo } from "react";
+import { InstanceEvent, RouteKind } from "@inmanta/web-console-core";
 import { useUrlStateWithExpansion } from "@inmanta/web-console-core/Common";
-import { TablePresenter } from "@inmanta/web-console-ui/Presenters";
+import { createEventsTablePresenter } from "./EventsTablePresenter";
 import { EventsTableRow } from "./EventsTableRow";
 
 interface Props {
   events: InstanceEvent[];
-  tablePresenter: TablePresenter<InstanceEvent, EventRow>;
   route: RouteKind;
 }
 
-export const EventsTableBody: React.FC<Props> = ({ events, tablePresenter, route }) => {
+export const EventsTableBody: React.FC<Props> = ({ events, route }) => {
+  const tablePresenter = useMemo(() => createEventsTablePresenter(), []);
   const [isExpanded, onExpansion] = useUrlStateWithExpansion({
     route,
   });

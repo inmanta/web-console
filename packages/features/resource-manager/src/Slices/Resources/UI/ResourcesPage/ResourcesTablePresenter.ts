@@ -33,5 +33,3 @@ export const createResourcesTablePresenter = () =>
         id: resource.resourceId,
       })),
   });
-
-export type ResourcesTablePresenter = ReturnType<typeof createResourcesTablePresenter>;

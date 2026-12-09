@@ -1,12 +1,11 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-table";
 import { DesiredStateVersion } from "@inmanta/web-console-core/Domain/DesiredStateVersion";
-import { DesiredStatesTablePresenter } from "./DesiredStatesTablePresenter";
+import { createDesiredStatesTablePresenter } from "./DesiredStatesTablePresenter";
 import { DesiredStatesTableRow } from "./DesiredStatesTableRow";
 
 interface Props {
-  tablePresenter: DesiredStatesTablePresenter;
-  rows: DesiredStateVersion[];
+  versions: DesiredStateVersion[];
   "aria-label": string;
 }
 
@@ -14,12 +13,12 @@ interface Props {
  * The table of the desired state versions.
  *
  * @props {Props} props - The props of the component.
- *  @prop {DesiredStatesTablePresenter} tablePresenter - The presenter that provides the columns.
- *  @prop {DesiredStateVersion[]} rows - The versions.
+ *  @prop {DesiredStateVersion[]} versions - The versions.
  *
  * @returns {React.FC<Props>} The desired states table.
  */
-export const DesiredStatesTable: React.FC<Props> = ({ tablePresenter, rows, ...props }) => {
+export const DesiredStatesTable: React.FC<Props> = ({ versions, ...props }) => {
+  const tablePresenter = useMemo(() => createDesiredStatesTablePresenter(), []);
   const heads = tablePresenter
     .getColumnHeadDisplayNames()
     .map((displayName) => <Th key={displayName}>{displayName}</Th>);
@@ -33,7 +32,7 @@ export const DesiredStatesTable: React.FC<Props> = ({ tablePresenter, rows, ...p
           <Th screenReaderText="Actions" />
         </Tr>
       </Thead>
-      {rows.map((row) => (
+      {versions.map((row) => (
         <DesiredStatesTableRow row={row} key={row.version.toString()} />
       ))}
     </Table>

@@ -1,14 +1,13 @@
 import { words } from "@inmanta/web-console-core";
-import { ServiceOrderItem } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
-import { createTablePresenter } from "@inmanta/web-console-ui/Presenters";
+import { createTableColumns } from "@inmanta/web-console-ui/Presenters";
 
 /**
- * Table presenter for the order details view. Rows are the order items unchanged.
+ * The columns of the order details table, which shows the order items as they are.
  *
  * @example createOrderDetailsTablePresenter().getColumnNameForIndex(0) // "instance"
  */
 export const createOrderDetailsTablePresenter = () =>
-  createTablePresenter<ServiceOrderItem, ServiceOrderItem>({
+  createTableColumns({
     columnHeads: [
       { displayName: words("orders.column.instance"), apiName: "instance" },
       { displayName: words("orders.column.serviceEntity"), apiName: "service_entity" },
@@ -16,7 +15,4 @@ export const createOrderDetailsTablePresenter = () =>
       { displayName: words("status"), apiName: "status" },
     ],
     extraColumns: 1,
-    createRows: (items) => items,
   });
-
-export type OrderDetailsTablePresenter = ReturnType<typeof createOrderDetailsTablePresenter>;

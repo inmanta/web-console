@@ -1,12 +1,11 @@
 import { words } from "@inmanta/web-console-core";
-import { DesiredStateVersion } from "@inmanta/web-console-core/Domain/DesiredStateVersion";
-import { createTablePresenter } from "@inmanta/web-console-ui/Presenters";
+import { createTableColumns } from "@inmanta/web-console-ui/Presenters";
 
 /**
- * Table presenter for the desired states view. Rows are the versions unchanged, and no column is sortable.
+ * The columns of the desired states table, which shows the versions as they are. No column is sortable.
  */
 export const createDesiredStatesTablePresenter = () =>
-  createTablePresenter<DesiredStateVersion, DesiredStateVersion>({
+  createTableColumns({
     columnHeads: [
       { displayName: words("date"), apiName: "date" },
       { displayName: words("version"), apiName: "version" },
@@ -15,7 +14,4 @@ export const createDesiredStatesTablePresenter = () =>
       { displayName: words("desiredState.columns.labels"), apiName: "labels" },
     ],
     extraColumns: 2,
-    createRows: (versions) => versions,
   });
-
-export type DesiredStatesTablePresenter = ReturnType<typeof createDesiredStatesTablePresenter>;

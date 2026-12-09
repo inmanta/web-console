@@ -4,12 +4,10 @@ export interface ColumnHead {
 }
 
 /**
- * The shape every table presenter exposes. Built by createTablePresenter so all
- * tables share one consistent API for columns, sorting and row creation. Context
- * is the extra input createRows needs (void when a table needs none).
+ * The columns of a table: their heads, which ones sort, and how a column index maps to its api name.
+ * Built by createTableColumns, for a table that shows its items as they are.
  */
-export interface TablePresenter<Source, Row, Context = void> {
-  createRows(sourceData: Source[], context: Context): Row[];
+export interface TableColumns {
   getColumnHeads(): readonly ColumnHead[];
   getColumnHeadDisplayNames(): string[];
   getNumberOfColumns(): number;
@@ -19,35 +17,41 @@ export interface TablePresenter<Source, Row, Context = void> {
 }
 
 /**
- * Config for a table presenter: its columns, the row mapper and, optionally, the
- * sortable columns and any extra non-data columns (actions, expand toggles) that
- * still count towards the number of columns.
+ * The columns of a table and how its items become rows. Built by createTablePresenter. Context
+ * is the extra input createRows needs (void when a table needs none).
  */
-interface TablePresenterConfig<Source, Row, Context> {
+export interface TablePresenter<Source, Row, Context = void> extends TableColumns {
+  createRows(sourceData: Source[], context: Context): Row[];
+}
+
+/**
+ * Config for the columns of a table: the column heads and, optionally, the sortable columns and
+ * any extra non-data columns (actions, expand toggles) that still count towards the number of columns.
+ */
+interface TableColumnsConfig {
   columnHeads: readonly ColumnHead[];
-  createRows: (sourceData: Source[], context: Context) => Row[];
   sortableColumns?: string[];
   extraColumns?: number;
 }
 
+interface TablePresenterConfig<Source, Row, Context> extends TableColumnsConfig {
+  createRows: (sourceData: Source[], context: Context) => Row[];
+}
+
 /**
- * Build a table presenter from its column config and row mapper, replacing the
- * old class-based presenters with one shared functional implementation. Context
- * defaults to void; set it when createRows needs more than the source data.
+ * Build the columns of a table that shows its items as they are.
  *
  * @example
- * createTablePresenter<Fact, Fact>({ columnHeads, sortableColumns: ["name"], createRows: (facts) => facts })
+ * createTableColumns({ columnHeads, sortableColumns: ["name"] })
  */
-export function createTablePresenter<Source, Row, Context = void>({
+export function createTableColumns({
   columnHeads,
-  createRows,
   sortableColumns = [],
   extraColumns = 0,
-}: TablePresenterConfig<Source, Row, Context>): TablePresenter<Source, Row, Context> {
+}: TableColumnsConfig): TableColumns {
   const numberOfColumns = columnHeads.length + extraColumns;
 
   return {
-    createRows,
     getColumnHeads: () => columnHeads,
     getColumnHeadDisplayNames: () => columnHeads.map((columnHead) => columnHead.displayName),
     getNumberOfColumns: () => numberOfColumns,
@@ -57,4 +61,18 @@ export function createTablePresenter<Source, Row, Context = void>({
       columnHeads.findIndex((columnHead) => columnHead.apiName === columnName),
     getSortableColumnNames: () => sortableColumns,
   };
+}
+
+/**
+ * Build a table presenter: the columns of a table and the mapper that turns its items into rows.
+ * Context defaults to void; set it when createRows needs more than the source data.
+ *
+ * @example
+ * createTablePresenter<Agent, AgentRow>({ columnHeads, createRows: (agents) => agents.map(toRow) })
+ */
+export function createTablePresenter<Source, Row, Context = void>({
+  createRows,
+  ...columns
+}: TablePresenterConfig<Source, Row, Context>): TablePresenter<Source, Row, Context> {
+  return { ...createTableColumns(columns), createRows };
 }

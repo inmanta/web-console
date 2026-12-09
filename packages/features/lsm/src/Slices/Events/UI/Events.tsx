@@ -4,7 +4,6 @@ import { usePaginatedTable } from "@inmanta/web-console-core/Common";
 import { useGetInstanceEvents } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
 import { Filter } from "@inmanta/web-console-feature-lsm/Slices/Events/Core/Types";
 import {
-  createEventsTablePresenter,
   EventsTableWrapper,
   EventsTableBody,
 } from "@inmanta/web-console-feature-lsm/Slices/Events/UI/Components/EventsTable";
@@ -64,8 +63,6 @@ export const Events: React.FC<Props> = ({ service, instanceId }) => {
     currentPage,
   }).useContinuous();
 
-  const tablePresenter = createEventsTablePresenter();
-
   if (isError) {
     return <ErrorView message={error.message} ariaLabel="EventTable-Error" retry={refetch} />;
   }
@@ -98,13 +95,8 @@ export const Events: React.FC<Props> = ({ service, instanceId }) => {
               onResetFilters={onResetFilters}
             />
           ) : (
-            <EventsTableWrapper
-              tablePresenter={tablePresenter}
-              aria-label="EventTable-Success"
-              sort={sort}
-              setSort={setSort}
-            >
-              <EventsTableBody route="Events" events={data.data} tablePresenter={tablePresenter} />
+            <EventsTableWrapper aria-label="EventTable-Success" sort={sort} setSort={setSort}>
+              <EventsTableBody route="Events" events={data.data} />
             </EventsTableWrapper>
           )}
         </FilterDrawer>
