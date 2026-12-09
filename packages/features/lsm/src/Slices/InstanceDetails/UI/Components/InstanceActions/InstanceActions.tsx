@@ -3,7 +3,6 @@ import {
   Divider,
   Dropdown,
   DropdownGroup,
-  DropdownItem,
   DropdownList,
   MenuToggle,
   MenuToggleElement,
@@ -25,7 +24,7 @@ import {
   DestroyAction,
 } from "@inmanta/web-console-feature-lsm/Components/InstanceActions";
 import { InstanceDetailsContext } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/Core/Context";
-import { Link } from "@inmanta/web-console-ui/Components/Link";
+import { DropdownItemLink } from "@inmanta/web-console-ui/Components/Link";
 import { ExpertStateTransfer, StateAction } from "./Actions";
 
 /**
@@ -141,40 +140,37 @@ export const InstanceActions: React.FC = () => {
       >
         <DropdownList>
           {actions.map(({ id, getLabel, icon: Icon, getUrl, isDisabled }) => (
-            <DropdownItem
+            <DropdownItemLink
               key={id}
               itemId={id}
+              pathname={getUrl(routeManager, context)}
               icon={<Icon />}
               isDisabled={isDisabled?.(context) ?? false}
             >
-              <Link variant="plain" pathname={getUrl(routeManager, context)}>
-                {getLabel()}
-              </Link>
-            </DropdownItem>
+              {getLabel()}
+            </DropdownItemLink>
           ))}
-          <DropdownItem key="Edit" isDisabled={editDisabled} icon={<ToolsIcon />}>
-            <Link
-              variant="plain"
-              pathname={routeManager.getUrl("EditInstance", {
-                service: instance.service_entity,
-                instanceId: instance.id,
-              })}
-              isDisabled={editDisabled}
-            >
-              {words("inventory.editInstance.button")}
-            </Link>
-          </DropdownItem>
-          <DropdownItem key="Duplicate" icon={<CopyIcon />}>
-            <Link
-              variant="plain"
-              pathname={routeManager.getUrl("DuplicateInstance", {
-                service: instance.service_entity,
-                instanceId: instance.id,
-              })}
-            >
-              {words("inventory.duplicateInstance.button")}
-            </Link>
-          </DropdownItem>
+          <DropdownItemLink
+            key="Edit"
+            pathname={routeManager.getUrl("EditInstance", {
+              service: instance.service_entity,
+              instanceId: instance.id,
+            })}
+            icon={<ToolsIcon />}
+            isDisabled={editDisabled}
+          >
+            {words("inventory.editInstance.button")}
+          </DropdownItemLink>
+          <DropdownItemLink
+            key="Duplicate"
+            pathname={routeManager.getUrl("DuplicateInstance", {
+              service: instance.service_entity,
+              instanceId: instance.id,
+            })}
+            icon={<CopyIcon />}
+          >
+            {words("inventory.duplicateInstance.button")}
+          </DropdownItemLink>
           <DeleteAction
             instanceId={instance.id}
             serviceName={instance.service_entity}

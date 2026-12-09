@@ -1,0 +1,85 @@
+import React, { useState } from "react";
+import { useLocation } from "react-router";
+import { Dropdown, DropdownList, MenuToggle } from "@patternfly/react-core";
+import { screen } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
+import { DropdownItemLink } from "./DropdownItemLink";
+
+const Location: React.FC = () => {
+  const { pathname, search } = useLocation();
+
+  return <p data-testid="location">{pathname + search}</p>;
+};
+
+const Menu: React.FC<{ isDisabled?: boolean }> = ({ isDisabled }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      <Dropdown
+        isOpen={isOpen}
+        onOpenChange={setIsOpen}
+        toggle={(ref) => (
+          <MenuToggle ref={ref} onClick={() => setIsOpen(!isOpen)}>
+            Actions
+          </MenuToggle>
+        )}
+      >
+        <DropdownList>
+          <DropdownItemLink pathname="/status">Status</DropdownItemLink>
+          <DropdownItemLink pathname="/settings" isDisabled={isDisabled}>
+            Settings
+          </DropdownItemLink>
+        </DropdownList>
+      </Dropdown>
+      <Location />
+    </>
+  );
+};
+
+describe("DropdownItemLink", () => {
+  test("GIVEN an open menu THEN each item is a link that keeps the current search", async () => {
+    renderWithProviders(<Menu />);
+
+    await userEvent.click(screen.getByRole("button", { name: "Actions" }));
+
+    const status = screen.getByRole("menuitem", { name: "Status" });
+
+    expect(status.tagName).toBe("A");
+    expect(status).toHaveAttribute("href", "/status?env=aaa");
+    expect(screen.getByRole("menuitem", { name: "Settings" })).toHaveAttribute(
+      "href",
+      "/settings?env=aaa"
+    );
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  });
+
+  test("GIVEN an open menu WHEN using the arrow keys and Enter THEN focuses the items and navigates", async () => {
+    renderWithProviders(<Menu />);
+
+    await userEvent.click(screen.getByRole("button", { name: "Actions" }));
+    await userEvent.keyboard("{ArrowDown}");
+
+    expect(screen.getByRole("menuitem", { name: "Status" })).toHaveFocus();
+
+    await userEvent.keyboard("{ArrowDown}");
+
+    expect(screen.getByRole("menuitem", { name: "Settings" })).toHaveFocus();
+
+    await userEvent.keyboard("{Enter}");
+
+    expect(screen.getByTestId("location")).toHaveTextContent("/settings?env=aaa");
+  });
+
+  test("GIVEN isDisabled THEN shows a disabled item without a link", async () => {
+    renderWithProviders(<Menu isDisabled />);
+
+    await userEvent.click(screen.getByRole("button", { name: "Actions" }));
+
+    const settings = screen.getByRole("menuitem", { name: "Settings" });
+
+    expect(settings).toBeDisabled();
+    expect(settings).not.toHaveAttribute("href");
+  });
+});

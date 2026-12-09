@@ -5,7 +5,6 @@ import {
   Dropdown,
   MenuToggleElement,
   DropdownList,
-  DropdownItem,
 } from "@patternfly/react-core";
 import { CopyIcon, EllipsisVIcon, FileMedicalAltIcon, ToolsIcon } from "@patternfly/react-icons";
 import { ParsedNumber, words } from "@inmanta/web-console-core";
@@ -14,7 +13,7 @@ import {
   DeleteAction,
   DestroyAction,
 } from "@inmanta/web-console-feature-lsm/Components/InstanceActions";
-import { Link } from "@inmanta/web-console-ui/Components/Link";
+import { DropdownItemLink } from "@inmanta/web-console-ui/Components/Link";
 
 interface InstanceActionsProps {
   instanceId: string;
@@ -75,62 +74,49 @@ export const RowActions: React.FunctionComponent<InstanceActionsProps> = ({
       popperProps={{ position: "right" }}
     >
       <DropdownList>
-        <Link
-          variant="plain"
+        <DropdownItemLink
+          itemId="diagnose"
           pathname={routeManager.getUrl("Diagnose", {
             service: serviceName,
             instanceId,
           })}
+          icon={<FileMedicalAltIcon />}
           isDisabled={diagnoseDisabled}
         >
-          <DropdownItem
-            itemId="diagnose"
-            isDisabled={diagnoseDisabled}
-            icon={<FileMedicalAltIcon />}
+          {words("inventory.statustab.diagnose")}
+        </DropdownItemLink>
+        {actions.map(({ id, getLabel, icon: Icon, getUrl, isDisabled }) => (
+          <DropdownItemLink
+            key={id}
+            itemId={id}
+            pathname={getUrl(routeManager, context)}
+            icon={<Icon />}
+            isDisabled={isDisabled?.(context) ?? false}
           >
-            {words("inventory.statustab.diagnose")}
-          </DropdownItem>
-        </Link>
-        {actions.map(({ id, getLabel, icon: Icon, getUrl, isDisabled }) => {
-          const disabled = isDisabled?.(context) ?? false;
-
-          return (
-            <Link
-              key={id}
-              variant="plain"
-              pathname={getUrl(routeManager, context)}
-              isDisabled={disabled}
-            >
-              <DropdownItem itemId={id} isDisabled={disabled} icon={<Icon />}>
-                {getLabel()}
-              </DropdownItem>
-            </Link>
-          );
-        })}
-        <Link
-          variant="plain"
+            {getLabel()}
+          </DropdownItemLink>
+        ))}
+        <DropdownItemLink
+          itemId="edit"
           pathname={routeManager.getUrl("EditInstance", {
             service: serviceName,
             instanceId,
           })}
+          icon={<ToolsIcon />}
           isDisabled={editDisabled}
         >
-          <DropdownItem itemId="edit" isDisabled={editDisabled} icon={<ToolsIcon />}>
-            {words("inventory.editInstance.button")}
-          </DropdownItem>
-        </Link>
-
-        <Link
-          variant="plain"
+          {words("inventory.editInstance.button")}
+        </DropdownItemLink>
+        <DropdownItemLink
+          itemId="duplicate"
           pathname={routeManager.getUrl("DuplicateInstance", {
             service: serviceName,
             instanceId,
           })}
+          icon={<CopyIcon />}
         >
-          <DropdownItem itemId="duplicate" icon={<CopyIcon />}>
-            {words("inventory.duplicateInstance.button")}
-          </DropdownItem>
-        </Link>
+          {words("inventory.duplicateInstance.button")}
+        </DropdownItemLink>
 
         <Divider component="li" />
         <DeleteAction

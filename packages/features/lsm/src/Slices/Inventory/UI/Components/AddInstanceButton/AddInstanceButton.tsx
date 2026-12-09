@@ -2,16 +2,18 @@ import React, { useContext, useState } from "react";
 import {
   ButtonVariant,
   Dropdown,
-  DropdownItem,
   DropdownList,
   MenuToggle,
-  MenuToggleAction,
   MenuToggleElement,
 } from "@patternfly/react-core";
 import { PlusIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
 import { DependencyContext, useVisibleLinkActions } from "@inmanta/web-console-core/Dependency";
-import { Link } from "@inmanta/web-console-ui/Components/Link";
+import {
+  DropdownItemLink,
+  Link,
+  MenuToggleActionLink,
+} from "@inmanta/web-console-ui/Components/Link";
 
 interface Props {
   serviceName: string;
@@ -48,18 +50,15 @@ export const AddInstanceButton: React.FC<Props> = ({ serviceName }) => {
       isExpanded={isOpen}
       onClick={onToggleClick}
       splitButtonItems={[
-        <Link
+        <MenuToggleActionLink
           key="main-action"
           pathname={routeManager.getUrl("CreateInstance", {
             service: serviceName,
           })}
-          search={location.search}
-          variant="plain"
+          id="add-instance-button"
         >
-          <MenuToggleAction aria-label="add-instance-button" id="add-instance-button">
-            <PlusIcon /> {words("inventory.addInstance.button")}
-          </MenuToggleAction>
-        </Link>,
+          <PlusIcon /> {words("inventory.addInstance.button")}
+        </MenuToggleActionLink>,
       ]}
       aria-label="AddInstanceToggle"
     />
@@ -91,17 +90,15 @@ export const AddInstanceButton: React.FC<Props> = ({ serviceName }) => {
           const disabled = isDisabled?.(context) ?? false;
 
           return (
-            <Link
-              variant="plain"
+            <DropdownItemLink
               key={id}
+              id={id}
               pathname={getUrl(routeManager, context)}
-              search={location.search}
+              icon={<Icon />}
               isDisabled={disabled}
             >
-              <DropdownItem id={id} icon={<Icon />} isDisabled={disabled}>
-                {getLabel()}
-              </DropdownItem>
-            </Link>
+              {getLabel()}
+            </DropdownItemLink>
           );
         })}
       </DropdownList>

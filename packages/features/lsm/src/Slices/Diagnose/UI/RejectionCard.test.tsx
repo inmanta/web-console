@@ -183,10 +183,26 @@ describe("RejectionCard", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "repair-deploy-dropdown" }));
 
-    expect(screen.getByRole("link", { name: words("diagnose.links.compileReport") })).toBeVisible();
-    expect(
-      screen.getByRole("link", { name: words("diagnose.links.modelVersionDetails") })
-    ).toBeVisible();
+    const compileReport = screen.getByRole("menuitem", {
+      name: words("diagnose.links.compileReport"),
+    });
+    const modelVersion = screen.getByRole("menuitem", {
+      name: words("diagnose.links.modelVersionDetails"),
+    });
+
+    expect(compileReport).toHaveAttribute(
+      "href",
+      "/compilereports/11111111-1111-1111-1111-111111111111?env=aaa"
+    );
+    expect(modelVersion).toHaveAttribute("href", "/desiredstate/3?env=aaa");
+
+    await userEvent.keyboard("{ArrowDown}");
+
+    expect(compileReport).toHaveFocus();
+
+    await userEvent.keyboard("{ArrowDown}");
+
+    expect(modelVersion).toHaveFocus();
   });
 
   it("shows no links without the orchestration engine", () => {

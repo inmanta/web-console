@@ -468,6 +468,39 @@ describe("Page Actions - Success", () => {
     expect(screen.queryByRole("menuitem", { name: "Show in Composer" })).not.toBeInTheDocument();
   });
 
+  it("Normal Instance Actions - edit and duplicate are links, reachable with the arrow keys", async () => {
+    render(setupServiceInstanceDetails(false));
+
+    expect(
+      await screen.findByRole("region", { name: "Instance-Details-Success" })
+    ).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Actions-Toggle" }));
+
+    const edit = screen.getByRole("menuitem", { name: words("inventory.editInstance.button") });
+    const duplicate = screen.getByRole("menuitem", {
+      name: words("inventory.duplicateInstance.button"),
+    });
+
+    expect(edit).toHaveAttribute(
+      "href",
+      expect.stringMatching(/^\/lsm\/catalog\/mobileCore\/inventory\/1d96a1ab\/edit\?env=/)
+    );
+    expect(duplicate).toHaveAttribute(
+      "href",
+      expect.stringMatching(/^\/lsm\/catalog\/mobileCore\/inventory\/1d96a1ab\/duplicate\?env=/)
+    );
+    expect(within(screen.getByRole("menu")).queryByRole("link")).not.toBeInTheDocument();
+
+    await userEvent.keyboard("{ArrowDown}");
+
+    expect(edit).toHaveFocus();
+
+    await userEvent.keyboard("{ArrowDown}");
+
+    expect(duplicate).toHaveFocus();
+  });
+
   it("Normal Instance Actions Enabled - update state action", async () => {
     const component = setupServiceInstanceDetails();
 

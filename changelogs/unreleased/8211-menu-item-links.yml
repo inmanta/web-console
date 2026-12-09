@@ -1,0 +1,6 @@
+description: Menu items that open a page, such as Edit, Duplicate and the Diagnose links, and the "Add instance" split button are real links, so they can open in a new tab.
+issue-nr: 8211
+change-type: patch
+destination-branches: [master, iso9]
+sections:
+  minor-improvement: "{{description}}"

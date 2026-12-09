@@ -14,7 +14,7 @@ import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContex
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
 import { useDeleteService } from "@inmanta/web-console-core/Queries/Slices/Service";
 import { ConfirmUserActionForm } from "@inmanta/web-console-ui/Components/ConfirmUserActionForm";
-import { Link } from "@inmanta/web-console-ui/Components/Link";
+import { DropdownItemLink } from "@inmanta/web-console-ui/Components/Link";
 import { CatalogService } from "./types";
 
 interface Props {
@@ -92,11 +92,11 @@ export const ServiceActions: React.FC<Props> = ({ service, titleId }) => {
         )}
       >
         <DropdownList>
-          <DropdownItem>
-            <Link pathname={routeManager.getUrl("ServiceDetails", { service: serviceName })}>
-              {words("showDetails")}
-            </Link>
-          </DropdownItem>
+          <DropdownItemLink
+            pathname={routeManager.getUrl("ServiceDetails", { service: serviceName })}
+          >
+            {words("showDetails")}
+          </DropdownItemLink>
           <DropdownItem onClick={openModal} aria-label={serviceName + "-deleteButton"}>
             {words("delete")}
           </DropdownItem>

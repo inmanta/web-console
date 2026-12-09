@@ -306,7 +306,7 @@ test("GIVEN CatalogSections WHEN service THEN service details has correct link",
 
   await userEvent.click(screen.getByLabelText("Actions-dropdown"));
 
-  const link = screen.getByRole("link", { name: words("showDetails") });
+  const link = screen.getByRole("menuitem", { name: words("showDetails") });
 
   expect(link).toHaveAttribute("href", `/lsm/catalog/${Service.a.name}/details${search}`);
 
