@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { Dropdown, DropdownList, MenuToggle, MenuToggleElement } from "@patternfly/react-core";
 import { EllipsisVIcon } from "@patternfly/react-icons";
-import { DiscoveredResourceLink } from "@inmanta/web-console-feature-resource-manager/Components/DiscoveredResourceLink";
+import { words } from "@inmanta/web-console-core";
+import { ResourceLink } from "@inmanta/web-console-ui/Components/ResourceLink";
 
 interface Props {
   managedResourceId: string | null;
@@ -46,10 +47,16 @@ export const ActionsDropdown: React.FC<Props> = ({ managedResourceId, discoveryR
     >
       <DropdownList>
         {managedResourceId && (
-          <DiscoveredResourceLink resourceId={managedResourceId} resourceType="managed" />
+          <ResourceLink
+            resourceId={managedResourceId}
+            linkText={words("discoveredResources.showResource.managed")}
+          />
         )}
         {discoveryResourceId && (
-          <DiscoveredResourceLink resourceId={discoveryResourceId} resourceType="discovery" />
+          <ResourceLink
+            resourceId={discoveryResourceId}
+            linkText={words("discoveredResources.showResource.discovery")}
+          />
         )}
       </DropdownList>
     </Dropdown>

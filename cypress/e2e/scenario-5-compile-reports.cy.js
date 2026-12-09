@@ -77,7 +77,7 @@ describe("5 Compile reports", () => {
     });
 
     // click on show details
-    cy.get("button").contains("Show Details").eq(0).click();
+    cy.get("a").contains("Show Details").eq(0).click();
 
     // Expect to be redirected to compile details page
     cy.get("h1").contains("Compile Details").should("to.exist");
@@ -178,7 +178,7 @@ describe("5 Compile reports", () => {
       });
 
       // click on Show Details on top row
-      cy.get("button").contains("Show Details").eq(0).click();
+      cy.get("a").contains("Show Details").eq(0).click();
 
       // Expect to be redirected to compile details page
       cy.get("h1").contains("Compile Details").should("to.exist");
@@ -254,7 +254,7 @@ describe("5 Compile reports", () => {
       });
 
       // Click on Show details on last compile
-      cy.get("button").contains("Show Details").eq(0).click();
+      cy.get("a").contains("Show Details").eq(0).click();
 
       // Expect to be redirected to compile details page
       cy.get("h1").contains("Compile Details").should("to.exist");

@@ -1,6 +1,7 @@
 import React, { useContext, useMemo, useState } from "react";
 import {
   Button,
+  ButtonVariant,
   Content,
   ContentVariants,
   DataList,
@@ -167,10 +168,8 @@ export const ServiceDataListItem: React.FC<Props> = ({
                   </FlexItem>
                 )}
                 <FlexItem>
-                  <Link pathname={inventoryPathname} fitContent>
-                    <Button variant="link" component="span">
-                      {words("catalog.button.inventory")}
-                    </Button>
+                  <Link pathname={inventoryPathname} buttonVariant={ButtonVariant.link} fitContent>
+                    {words("catalog.button.inventory")}
                   </Link>
                 </FlexItem>
               </Flex>

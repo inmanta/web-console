@@ -1,6 +1,6 @@
 import React, { useContext } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
-import { Button, Flex, FlexItem } from "@patternfly/react-core";
+import { useLocation, useNavigate } from "react-router";
+import { ButtonVariant, Flex, FlexItem } from "@patternfly/react-core";
 import { Tbody, Tr, Td } from "@patternfly/react-table";
 import styled from "styled-components";
 import { Row, ServiceModel, words } from "@inmanta/web-console-core";
@@ -9,6 +9,7 @@ import { CopyMultiOptions } from "@inmanta/web-console-feature-lsm/Components/Co
 import { DeploymentProgressBar } from "@inmanta/web-console-feature-lsm/Components/DeploymentProgressBar";
 import { StateLabel } from "@inmanta/web-console-feature-lsm/Components/StateLabel";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
+import { Link } from "@inmanta/web-console-ui/Components/Link";
 import { IdWithCopy } from "./Components";
 import { RowActions } from "./Components/RowActionsMenu/RowActions";
 
@@ -84,14 +85,8 @@ export const InstanceRow: React.FC<Props> = ({
         <Td dataLabel="actions" isActionCell>
           <Flex flexWrap={{ default: "nowrap" }}>
             <FlexItem>
-              <Link
-                aria-label="instance-details-link"
-                to={{
-                  pathname: instanceDetailsPath,
-                  search,
-                }}
-              >
-                <Button variant="link">{words("instanceDetails.button")}</Button>
+              <Link pathname={instanceDetailsPath} buttonVariant={ButtonVariant.link} fitContent>
+                {words("instanceDetails.button")}
               </Link>
             </FlexItem>
             <FlexItem>

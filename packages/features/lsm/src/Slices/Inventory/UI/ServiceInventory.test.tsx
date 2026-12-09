@@ -126,9 +126,7 @@ describe("ServiceInventory", () => {
     expect(
       await screen.findByRole("region", { name: "ServiceInventory-Failed" })
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: words("inventory.addInstance.button") })
-    ).toBeVisible();
+    expect(screen.getByRole("link", { name: words("inventory.addInstance.button") })).toBeVisible();
 
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
 
@@ -279,9 +277,7 @@ describe("ServiceInventory", () => {
     expect(screen.queryByText("Show in Composer")).not.toBeInTheDocument();
 
     expect(screen.queryByRole("button", { name: "AddInstanceToggle" })).not.toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: words("inventory.addInstance.button") })
-    ).toBeVisible();
+    expect(screen.getByRole("link", { name: words("inventory.addInstance.button") })).toBeVisible();
   });
 
   test("GIVEN ServiceInventory WHEN sorting changes AND we are not on the first page THEN we are sent back to the first page", async () => {

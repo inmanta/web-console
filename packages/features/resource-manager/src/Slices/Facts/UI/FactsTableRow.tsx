@@ -1,9 +1,8 @@
-import React, { memo, useContext } from "react";
-import { Button } from "@patternfly/react-core";
+import React, { memo } from "react";
+import { ButtonVariant } from "@patternfly/react-core";
 import { Tbody, Tr, Td } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
 import { ClassifiedAttribute } from "@inmanta/web-console-core/Common";
-import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { Fact } from "@inmanta/web-console-core/Domain/Fact";
 import {
   AttributeExpandTd,
@@ -12,7 +11,7 @@ import {
   useAttributeExpansion,
 } from "@inmanta/web-console-ui/Components/AttributeList";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
-import { Link } from "@inmanta/web-console-ui/Components/Link";
+import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
 
 interface Props {
   row: Pick<Fact, "name" | "updated" | "value" | "resource_id">;
@@ -36,7 +35,6 @@ interface Props {
  */
 export const FactsTableRow: React.FC<Props> = memo(
   ({ row, attribute, rowIndex, numberOfColumns, showExpandColumn }) => {
-    const { routeManager } = useContext(DependencyContext);
     const { isExpandable, isExpanded, toggleExpanded } = useAttributeExpansion(attribute);
 
     return (
@@ -63,15 +61,14 @@ export const FactsTableRow: React.FC<Props> = memo(
             />
           </Td>
           <Td modifier="breakWord" dataLabel={words("resourceId")}>
-            <Link
-              pathname={routeManager.getUrl("ResourceDetails", {
-                resourceId: row.resource_id,
-              })}
+            <RouteLink
+              kind="ResourceDetails"
+              params={{ resourceId: row.resource_id }}
+              buttonVariant={ButtonVariant.link}
+              isInline
             >
-              <Button variant="link" isInline>
-                {row.resource_id}
-              </Button>
-            </Link>
+              {row.resource_id}
+            </RouteLink>
           </Td>
         </Tr>
         {isExpandable && (

@@ -58,7 +58,7 @@ const openRowActions = () => {
  * Goes from the inventory to the details page of the instance, and opens its actions menu.
  */
 const openInstanceActions = () => {
-  cy.get('[aria-label="instance-details-link"]').first().click();
+  cy.get('a:contains("Show instance")').first().click();
   cy.get('[aria-label="Instance-Details-Success"]').should("be.visible");
   cy.get('[aria-label="Actions-Toggle"]').click();
   cy.get('[role="menu"]').should("be.visible");

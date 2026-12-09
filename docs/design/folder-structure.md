@@ -58,7 +58,6 @@ packages/
       Slices/ - The orchestration engine pages
     resource-manager/src/ - The Resource Manager: resources and their details, discovered resources, agents, facts
       index.ts - resourceManagerFeature, its FeatureModule
-      Components/ - The components several resource manager pages use: DiscoveredResourceLink
       Slices/ - The resource manager pages
     user-management/src/ - The user management page: users, their passwords and roles
       index.ts - userManagementFeature, its FeatureModule

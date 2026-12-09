@@ -1,9 +1,8 @@
-import React, { useContext } from "react";
-import { Button } from "@patternfly/react-core";
+import React from "react";
+import { ButtonVariant } from "@patternfly/react-core";
 import { Tbody, Tr, Td } from "@patternfly/react-table";
 import { ParsedNumber, words } from "@inmanta/web-console-core";
-import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { Link } from "@inmanta/web-console-ui/Components/Link";
+import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
 
 export type RowFromVersion = {
   id: string;
@@ -28,8 +27,6 @@ interface Props {
  * @returns {React.FC<Props>} The table row.
  */
 export const VersionResourceTableRow: React.FC<Props> = ({ row, version }) => {
-  const { routeManager } = useContext(DependencyContext);
-
   return (
     <Tbody>
       <Tr aria-label="Resource Table Row">
@@ -44,14 +41,13 @@ export const VersionResourceTableRow: React.FC<Props> = ({ row, version }) => {
         </Td>
         <Td dataLabel={words("requires")}>{row.numberOfDependencies as React.ReactNode}</Td>
         <Td modifier="fitContent" isActionCell>
-          <Link
-            pathname={routeManager.getUrl("DesiredStateResourceDetails", {
-              resourceId: row.id,
-              version,
-            })}
+          <RouteLink
+            kind="DesiredStateResourceDetails"
+            params={{ resourceId: row.id, version }}
+            buttonVariant={ButtonVariant.link}
           >
-            <Button variant="link">{words("showDetails")}</Button>
-          </Link>
+            {words("showDetails")}
+          </RouteLink>
         </Td>
       </Tr>
     </Tbody>

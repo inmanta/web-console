@@ -1,13 +1,12 @@
-import React, { useContext } from "react";
-import { Link } from "react-router";
-import { Button } from "@patternfly/react-core";
+import React from "react";
+import { ButtonVariant } from "@patternfly/react-core";
 import { Tbody, Tr, Td } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
-import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { ServiceOrder } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
 import { OrderProgressBar } from "@inmanta/web-console-feature-lsm/Components/OrderProgressBar";
 import { OrderStatusLabel } from "@inmanta/web-console-feature-lsm/Components/OrderStatusLabel";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
+import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
 
 interface Props {
   row: ServiceOrder;
@@ -20,8 +19,6 @@ interface Props {
  * @returns ReactNode
  */
 export const OrdersTableRow: React.FC<Props> = ({ row }) => {
-  const { routeManager } = useContext(DependencyContext);
-
   return (
     <Tbody>
       <Tr aria-label="ServiceOrderRow">
@@ -41,16 +38,14 @@ export const OrdersTableRow: React.FC<Props> = ({ row }) => {
           {row.description || row.id}
         </Td>
         <Td dataLabel={words("options")} modifier="fitContent" isActionCell>
-          <Link
-            to={{
-              pathname: routeManager.getUrl("OrderDetails", {
-                id: row.id,
-              }),
-              search: location.search,
-            }}
+          <RouteLink
+            kind="OrderDetails"
+            params={{ id: row.id }}
+            buttonVariant={ButtonVariant.link}
+            fitContent
           >
-            <Button variant="link">{words("showDetails")}</Button>
-          </Link>
+            {words("showDetails")}
+          </RouteLink>
         </Td>
       </Tr>
     </Tbody>

@@ -1,5 +1,6 @@
 import React, { useContext, useState } from "react";
 import {
+  ButtonVariant,
   DescriptionList,
   DescriptionListDescription,
   DescriptionListGroup,
@@ -13,11 +14,10 @@ import { ExpandableRowContent, Table, Tbody, Td, Th, Thead, Tr } from "@patternf
 import { InstanceEvent, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
-import { CompileReportLink } from "@inmanta/web-console-feature-lsm/Components/CompileReportLink";
 import { EventIcon } from "@inmanta/web-console-feature-lsm/Components/EventIcon";
 import { DateWithTimeDiffTooltip } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/UI/Components/DateWithTimeDiffTooltip";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
-import { Link } from "@inmanta/web-console-ui/Components/Link";
+import { Link, RouteLink } from "@inmanta/web-console-ui/Components/Link";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { InstanceDetailsContext } from "../../Core/Context";
 import { TabContentWrapper } from "./TabContentWrapper";
@@ -155,7 +155,6 @@ export const EventsTabContent: React.FC<Props> = ({ selectedVersion }) => {
           <Flex>
             <FlexItem align={{ default: "alignRight" }}>
               <Link
-                aria-label="See-all-events"
                 pathname={routeManager.getUrl("Events", {
                   service: instance.service_entity,
                   instanceId: instance.id,
@@ -214,14 +213,17 @@ export const EventsTabContent: React.FC<Props> = ({ selectedVersion }) => {
                   <Td aria-label={`Event-target-${index}`}>{event.destination}</Td>
                   <Td aria-label={`Event-compile-${index}`}>
                     {event.id_compile_report && (
-                      <CompileReportLink
-                        compileId={event.id_compile_report}
-                        label={
-                          isExportReport(event.message)
-                            ? words("export")
-                            : words("instanceDetails.events.validationReport")
-                        }
-                      />
+                      <RouteLink
+                        kind="CompileDetails"
+                        params={{ id: event.id_compile_report }}
+                        buttonVariant={ButtonVariant.link}
+                        isInline
+                        fitContent
+                      >
+                        {isExportReport(event.message)
+                          ? words("export")
+                          : words("instanceDetails.events.validationReport")}
+                      </RouteLink>
                     )}
                   </Td>
                 </Tr>

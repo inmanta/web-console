@@ -1,6 +1,5 @@
 import React, { useContext } from "react";
-import { Link } from "react-router";
-import { Button, Content, Flex, FlexItem, Truncate } from "@patternfly/react-core";
+import { ButtonVariant, Content, Flex, FlexItem, Truncate } from "@patternfly/react-core";
 import { CheckCircleIcon, InfoAltIcon, TimesCircleIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
@@ -8,6 +7,7 @@ import { CompileStatus } from "@inmanta/web-console-core/Domain";
 import { CompileReport } from "@inmanta/web-console-core/Domain/CompileReport";
 import { getStatusFromReport } from "@inmanta/web-console-core/Domain/CompileReport";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
+import { Link } from "@inmanta/web-console-ui/Components/Link";
 import { Spinner } from "@inmanta/web-console-ui/Components/Spinner";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
 import { IconBadge } from "../IconBadge";
@@ -132,13 +132,11 @@ export const LatestCompileReportRow: React.FC<Props> = ({ report }) => {
         )}
         {detailsUrl && (
           <FlexItem>
-            <Link to={{ pathname: detailsUrl, search: location.search }}>
-              <Button variant="link" isInline>
-                {isRunning
-                  ? words("dashboard.compileReports.viewProgress")
-                  : words("dashboard.compileReports.viewReport")}{" "}
-                &gt;
-              </Button>
+            <Link pathname={detailsUrl} buttonVariant={ButtonVariant.link} isInline fitContent>
+              {isRunning
+                ? words("dashboard.compileReports.viewProgress")
+                : words("dashboard.compileReports.viewReport")}{" "}
+              &gt;
             </Link>
           </FlexItem>
         )}

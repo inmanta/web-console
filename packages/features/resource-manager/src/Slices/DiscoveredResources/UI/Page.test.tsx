@@ -107,9 +107,9 @@ describe("DiscoveredResourcesPage", () => {
 
     expect(within(rows[0]).getByTestId("Value")).toHaveTextContent("acisim");
 
-    // Check that action buttons are present
+    // Check that the details link is present
     expect(
-      within(rows[0]).getByRole("button", {
+      within(rows[0]).getByRole("link", {
         name: "Show Details",
       })
     ).toBeVisible();

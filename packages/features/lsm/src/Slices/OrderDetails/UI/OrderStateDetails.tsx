@@ -1,5 +1,4 @@
 import React, { useContext } from "react";
-import { Link } from "react-router";
 import {
   Card,
   CardBody,
@@ -14,6 +13,7 @@ import styled from "styled-components";
 import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { ServiceOrderItemStatus } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
+import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
 
 interface Props {
   state: ServiceOrderItemStatus;
@@ -63,17 +63,14 @@ export const OrderStateDetails: React.FC<Props> = ({ state }) => {
           {compileReportId && (
             <DescriptionListGroup>
               <DescriptionListDescription>
-                <NoWrapLink
-                  target="_blank"
-                  to={{
-                    pathname: routeManager.getUrl("CompileDetails", {
-                      id: compileReportId,
-                    }),
-                    search: location.search,
-                  }}
+                <NoWrapRouteLink
+                  kind="CompileDetails"
+                  params={{ id: compileReportId }}
+                  fitContent
+                  opensInNewTab
                 >
                   {words("orders.row.compilerReport")}
-                </NoWrapLink>
+                </NoWrapRouteLink>
               </DescriptionListDescription>
             </DescriptionListGroup>
           )}
@@ -88,6 +85,6 @@ const PaddedDescriptionList = styled(DescriptionList)`
   padding-right: 1em;
 `;
 
-const NoWrapLink = styled(Link)`
+const NoWrapRouteLink = styled(RouteLink)`
   white-space: nowrap;
 `;
