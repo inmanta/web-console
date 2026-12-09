@@ -17,7 +17,7 @@ interface Props {
  *
  * @props {Props} props - The properties object.
  * @prop {Config} config - The configuration object containing key-value pairs of settings.
- * @prop {string} serviceName - The identifier of the service entity for which the configuration is displayed.
+ * @prop {string} serviceName - The name of the service whose configuration is displayed.
  *
  * @returns {React.FC<Pops>} A rendered list of settings or an empty view message.
  */

@@ -24,7 +24,7 @@ describe("MarkdownContainer", () => {
     const markdownContent = "# Heading\n\n**This is some bold text.**";
     const webTitle = "Container_id";
 
-    render(<MarkdownContainer text={markdownContent} web_title={webTitle} />);
+    render(<MarkdownContainer text={markdownContent} webTitle={webTitle} />);
 
     expect(screen.getByText("Heading")).toBeInTheDocument();
     expect(screen.getByText("This is some bold text.")).toBeInTheDocument();
@@ -34,7 +34,7 @@ describe("MarkdownContainer", () => {
     const markdownContent = "`<script>alert('hello');</script>`";
     const webTitle = "Container_id";
 
-    render(<MarkdownContainer text={markdownContent} web_title={webTitle} />);
+    render(<MarkdownContainer text={markdownContent} webTitle={webTitle} />);
     // assert that the script tag is not rendered in the output
     expect(screen.queryByRole("script")).not.toBeInTheDocument();
   });
@@ -44,7 +44,7 @@ describe("MarkdownContainer", () => {
       "```\nsome code here\nmore code\n```\n\nThis is normal text after the code block.";
     const webTitle = "Container_id";
 
-    render(<MarkdownContainer text={markdownContent} web_title={webTitle} />);
+    render(<MarkdownContainer text={markdownContent} webTitle={webTitle} />);
 
     const container = document.querySelector(".markdown-body");
     expect(container).not.toBeNull();
@@ -72,7 +72,7 @@ describe("MarkdownContainer", () => {
     const markdownContent = "```mermaid\ngraph LR\n    A --> B\n    B --> C\n```";
     const webTitle = "Container_id";
 
-    render(<MarkdownContainer text={markdownContent} web_title={webTitle} />);
+    render(<MarkdownContainer text={markdownContent} webTitle={webTitle} />);
 
     // First, check if the mermaid pre block is created
     // The implementation creates <pre class="mermaid"> blocks
@@ -107,7 +107,7 @@ describe("MarkdownContainer", () => {
     const markdownContent = "```mermaid\ngraph LR\n    A --> B\n```";
     const webTitle = "Container_id";
 
-    render(<MarkdownContainer text={markdownContent} web_title={webTitle} />);
+    render(<MarkdownContainer text={markdownContent} webTitle={webTitle} />);
 
     await waitFor(
       () => {
@@ -151,7 +151,7 @@ describe("MarkdownContainer", () => {
     const markdownContent = "```mermaid\ngraph LR\n    A --> B\n```";
     const webTitle = "Container_id";
 
-    render(<MarkdownContainer text={markdownContent} web_title={webTitle} />);
+    render(<MarkdownContainer text={markdownContent} webTitle={webTitle} />);
 
     // Wait for the async setTimeout to execute and initialize to be called
     await waitFor(
@@ -179,7 +179,7 @@ describe("MarkdownContainer", () => {
     render(
       <MarkdownContainer
         text={markdownContent}
-        web_title={webTitle}
+        webTitle={webTitle}
         onSetStateClick={handleSetStateClick}
       />
     );
@@ -202,7 +202,7 @@ describe("MarkdownContainer", () => {
     render(
       <MarkdownContainer
         text={markdownContent}
-        web_title={webTitle}
+        webTitle={webTitle}
         stateTransferDefaults={{
           setting_start: { displayText: "Push settings", icon: "FaSlidersH", variant: "warning" },
         }}
@@ -224,7 +224,7 @@ describe("MarkdownContainer", () => {
     render(
       <MarkdownContainer
         text={markdownContent}
-        web_title={webTitle}
+        webTitle={webTitle}
         onSetStateClick={handleSetStateClick}
         disableStateTransfer
       />
@@ -268,7 +268,7 @@ describe("MarkdownContainer", () => {
           return Promise.resolve();
         });
 
-      render(<MarkdownContainer text={MERMAID_MD} web_title="test" />);
+      render(<MarkdownContainer text={MERMAID_MD} webTitle="test" />);
 
       await waitFor(() => expect(document.querySelector(".mermaid-toolbar")).toBeInTheDocument(), {
         timeout: 2000,
@@ -289,13 +289,13 @@ describe("MarkdownContainer", () => {
           return Promise.resolve();
         });
 
-      const { rerender } = render(<MarkdownContainer text={MERMAID_MD} web_title="test" />);
+      const { rerender } = render(<MarkdownContainer text={MERMAID_MD} webTitle="test" />);
 
       await waitFor(() => expect(document.querySelector(".mermaid-toolbar")).toBeInTheDocument(), {
         timeout: 2000,
       });
 
-      rerender(<MarkdownContainer text={MERMAID_MD} web_title="test" />);
+      rerender(<MarkdownContainer text={MERMAID_MD} webTitle="test" />);
 
       // Give re-render time to settle, then assert exactly one toolbar.
       await waitFor(() => expect(document.querySelectorAll(".mermaid-toolbar")).toHaveLength(1), {
@@ -316,7 +316,7 @@ describe("MarkdownContainer", () => {
 
       const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
 
-      render(<MarkdownContainer text={MERMAID_MD} web_title="test" />);
+      render(<MarkdownContainer text={MERMAID_MD} webTitle="test" />);
 
       const svgDownloadButton = await screen.findByTitle(
         words("markdownContainer.download.svg.title"),
@@ -360,7 +360,7 @@ describe("MarkdownContainer", () => {
         return mockImage;
       });
 
-      render(<MarkdownContainer text={MERMAID_MD} web_title="test" />);
+      render(<MarkdownContainer text={MERMAID_MD} webTitle="test" />);
 
       const pngDownloadButton = await screen.findByTitle(
         words("markdownContainer.download.png.title"),

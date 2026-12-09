@@ -1,10 +1,10 @@
 import { FeatureModule } from "@inmanta/web-console-core";
 import * as Agents from "@inmanta/web-console-feature-resource-manager/Slices/Agents/Core/Route";
+import * as DiscoveredResourceDetails from "@inmanta/web-console-feature-resource-manager/Slices/DiscoveredResourceDetails/Core/Route";
+import * as DiscoveredResources from "@inmanta/web-console-feature-resource-manager/Slices/DiscoveredResources/Core/Route";
 import * as Facts from "@inmanta/web-console-feature-resource-manager/Slices/Facts/Core/Route";
-import * as Resource from "@inmanta/web-console-feature-resource-manager/Slices/Resource/Core/Route";
 import * as ResourceDetails from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/Core/Route";
-import * as DiscoveredResources from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDiscovery/Core/Route";
-import * as DiscoveredResourceDetails from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDiscoveryDetails/Core/Route";
+import * as Resources from "@inmanta/web-console-feature-resource-manager/Slices/Resources/Core/Route";
 import { resourceManagerMessages } from "./messages";
 
 /**
@@ -25,14 +25,14 @@ export const resourceManagerFeature: FeatureModule = {
     {
       route: DiscoveredResources.route,
       page: () =>
-        import("@inmanta/web-console-feature-resource-manager/Slices/ResourceDiscovery/UI").then(
+        import("@inmanta/web-console-feature-resource-manager/Slices/DiscoveredResources/UI").then(
           (module) => module.DiscoveredResourcesPage
         ),
     },
     {
       route: DiscoveredResourceDetails.route,
       page: () =>
-        import("@inmanta/web-console-feature-resource-manager/Slices/ResourceDiscoveryDetails/UI").then(
+        import("@inmanta/web-console-feature-resource-manager/Slices/DiscoveredResourceDetails/UI").then(
           (module) => module.DiscoveredResourceDetailsPage
         ),
     },
@@ -51,9 +51,9 @@ export const resourceManagerFeature: FeatureModule = {
         ),
     },
     {
-      route: Resource.route,
+      route: Resources.route,
       page: () =>
-        import("@inmanta/web-console-feature-resource-manager/Slices/Resource/UI/ResourcesPage").then(
+        import("@inmanta/web-console-feature-resource-manager/Slices/Resources/UI/ResourcesPage").then(
           (module) => module.ResourcesPage
         ),
     },

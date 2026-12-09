@@ -22,7 +22,7 @@ export interface SetStateClickDetail {
  */
 interface Props {
   text: string; // The Markdown content to be rendered.
-  web_title: string; // The title of the web page to generate a unique Id for the mermaid elements.
+  webTitle: string; // The title of the web page to generate a unique Id for the mermaid elements.
   /**
    * Optional callback that is invoked when a `setState` button
    * rendered by the StateTransfer plugin is clicked.
@@ -44,13 +44,13 @@ interface Props {
  *
  * @param props - The properties of the component.
  *  @prop text - The Markdown content to be rendered.
- *  @prop web_title - The title of the tab. This is used to generate the unique Id's for the mermaid elements.
+ *  @prop webTitle - The title of the tab. This is used to generate the unique Id's for the mermaid elements.
  *  @prop {boolean} isVisible - Optional prop which is needed to work with accordions/collapsibles to show mermaid renders correctly
  * @returns A React component that renders a container for displaying Markdown content.
  */
 export const MarkdownContainer: React.FC<Props> = ({
   text,
-  web_title,
+  webTitle,
   onSetStateClick,
   isVisible = true,
   stateTransferDefaults,
@@ -87,11 +87,11 @@ export const MarkdownContainer: React.FC<Props> = ({
 
     markdownInstance.use(full);
     markdownInstance.use(patternFlyTablePlugin);
-    markdownInstance.use((md) => mermaidPlugin(md, web_title, { theme }));
-    markdownInstance.use((md) => setStatePlugin(md, web_title, { stateTransferDefaults }));
+    markdownInstance.use((md) => mermaidPlugin(md, webTitle, { theme }));
+    markdownInstance.use((md) => setStatePlugin(md, webTitle, { stateTransferDefaults }));
 
     return markdownInstance;
-  }, [web_title, theme, stateTransferDefaults]);
+  }, [webTitle, theme, stateTransferDefaults]);
 
   useEffect(() => {
     if (!isVisible) {

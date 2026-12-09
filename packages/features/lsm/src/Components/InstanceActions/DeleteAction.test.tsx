@@ -31,9 +31,9 @@ function setup(halted: boolean = false) {
         <MockedDependencyProvider env={{ ...EnvironmentDetails.env, halted }}>
           <ModalProvider>
             <DeleteAction
-              id={ServiceInstance.a.id}
-              service_entity={ServiceInstance.a.service_entity}
-              version={ServiceInstance.a.version}
+              instanceId={ServiceInstance.a.id}
+              serviceName={ServiceInstance.a.service_entity}
+              instanceVersion={ServiceInstance.a.version}
               displayIdentity={displayIdentity}
               serviceTitle={Service.EntityAnnotations.valid.web_title}
               isDisabled={isDisabled}

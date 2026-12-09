@@ -19,7 +19,7 @@ import { MultiTextSelect } from "@inmanta/web-console-ui/Components/MultiTextSel
 import { SingleTextSelect } from "@inmanta/web-console-ui/Components/SingleTextSelect";
 
 interface Props {
-  service_entity: string;
+  serviceName: string;
   numberOfColumns: number;
 }
 
@@ -30,12 +30,12 @@ interface Props {
  * of callbacks through the API.
  *
  * @props {Props} props - The props of the component.
- * @prop {string} service_entity  - The entity associated with the callback
+ * @prop {string} serviceName - The name of the service.
  * @prop {number} numberOfColumns - The number of columns in the parent table for proper layout
  *
  * @returns {React.FC<Props>} The rendered Component to create a callback.
  */
-export const CreateCallbackForm: React.FC<Props> = ({ service_entity, numberOfColumns }) => {
+export const CreateCallbackForm: React.FC<Props> = ({ serviceName, numberOfColumns }) => {
   const client = useQueryClient();
   const [url, setUrl] = useState<string | null>(null);
   const [id, setId] = useState<string | null>(null);
@@ -72,7 +72,7 @@ export const CreateCallbackForm: React.FC<Props> = ({ service_entity, numberOfCo
     mutate({
       callback_url: url || "",
       callback_id: id || undefined,
-      service_entity,
+      service_entity: serviceName,
       minimal_log_level: logLevel === null ? undefined : (logLevel as LogLevelString),
       event_types: eventTypes.length <= 0 ? undefined : (eventTypes as EventType[]),
     });

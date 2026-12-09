@@ -1,16 +1,16 @@
 import { FeatureModule } from "@inmanta/web-console-core";
+import * as Catalog from "@inmanta/web-console-feature-lsm/Slices/Catalog/Core/Route";
 import * as CreateInstance from "@inmanta/web-console-feature-lsm/Slices/CreateInstance/Core/Route";
 import * as Diagnose from "@inmanta/web-console-feature-lsm/Slices/Diagnose/Core/Route";
 import * as DuplicateInstance from "@inmanta/web-console-feature-lsm/Slices/DuplicateInstance/Core/Route";
 import * as EditInstance from "@inmanta/web-console-feature-lsm/Slices/EditInstance/Core/Route";
 import * as Events from "@inmanta/web-console-feature-lsm/Slices/Events/Core/Route";
+import * as InstanceDetails from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/Core/Route";
+import * as Inventory from "@inmanta/web-console-feature-lsm/Slices/Inventory/Core/Route";
 import * as MarkdownPreviewer from "@inmanta/web-console-feature-lsm/Slices/MarkdownPreviewer/Core/Route";
 import * as OrderDetails from "@inmanta/web-console-feature-lsm/Slices/OrderDetails/Core/Route";
 import * as Orders from "@inmanta/web-console-feature-lsm/Slices/Orders/Core/Route";
-import * as ServiceCatalog from "@inmanta/web-console-feature-lsm/Slices/ServiceCatalog/Core/Route";
 import * as ServiceDetails from "@inmanta/web-console-feature-lsm/Slices/ServiceDetails/Core/Route";
-import * as InstanceDetails from "@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/Core/Route";
-import * as ServiceInventory from "@inmanta/web-console-feature-lsm/Slices/ServiceInventory/Core/Route";
 import { lsmMessages } from "./messages";
 
 /**
@@ -22,9 +22,9 @@ export const lsmFeature: FeatureModule = {
   messages: lsmMessages,
   routes: [
     {
-      route: ServiceCatalog.route,
+      route: Catalog.route,
       page: () =>
-        import("@inmanta/web-console-feature-lsm/Slices/ServiceCatalog/UI").then(
+        import("@inmanta/web-console-feature-lsm/Slices/Catalog/UI").then(
           (module) => module.ServiceCatalogPage
         ),
     },
@@ -66,14 +66,14 @@ export const lsmFeature: FeatureModule = {
     {
       route: InstanceDetails.route,
       page: () =>
-        import("@inmanta/web-console-feature-lsm/Slices/ServiceInstanceDetails/UI").then(
+        import("@inmanta/web-console-feature-lsm/Slices/InstanceDetails/UI").then(
           (module) => module.ServiceInstanceDetailsPage
         ),
     },
     {
-      route: ServiceInventory.route,
+      route: Inventory.route,
       page: () =>
-        import("@inmanta/web-console-feature-lsm/Slices/ServiceInventory/UI").then(
+        import("@inmanta/web-console-feature-lsm/Slices/Inventory/UI").then(
           (module) => module.ServiceInventoryPage
         ),
     },

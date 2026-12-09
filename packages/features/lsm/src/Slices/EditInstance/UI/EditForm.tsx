@@ -10,7 +10,7 @@ import { useInstanceForm } from "@inmanta/web-console-feature-lsm/Common/useInst
 import { ServiceInstanceForm } from "@inmanta/web-console-feature-lsm/Components/ServiceInstanceForm";
 
 interface Props {
-  serviceEntity: ServiceModel;
+  service: ServiceModel;
   instance: ServiceInstanceModel;
 }
 
@@ -23,14 +23,14 @@ interface Props {
  * Otherwise it submits via PATCH /lsm/v1/service_inventory (diff only).
  *
  * @props {Props} props - The properties for the EditForm component.
- * @prop {ServiceModel} props.serviceEntity - The service entity model containing the service details.
+ * @prop {ServiceModel} props.service - The service entity model containing the service details.
  * @prop {ServiceInstanceModel} props.instance - The service instance model containing the instance details.
  *
  * @returns {React.FC<Props>} A React functional component that renders the edit form.
  */
-export const EditForm: React.FC<Props> = ({ serviceEntity, instance }) => {
+export const EditForm: React.FC<Props> = ({ service, instance }) => {
   const { formProps, onError, redirectToInstance, handleSubmit } = useInstanceForm({
-    serviceEntity,
+    service,
     instance,
     fieldCreator: new FieldCreator(new EditModifierHandler(), true),
     failedTitle: words("inventory.editInstance.failed"),
@@ -38,7 +38,7 @@ export const EditForm: React.FC<Props> = ({ serviceEntity, instance }) => {
 
   const currentAttributes = new AttributeInputConverterImpl().getCurrentAttributes(instance);
 
-  const isStrictEnforcement = serviceEntity.strict_modifier_enforcement ?? false;
+  const isStrictEnforcement = service.strict_modifier_enforcement ?? false;
 
   // "v2" form behavior: form state is initialised with all original attributes so that
   // read-only fields are visible (but disabled), matching the PUT full-attribute payload.
@@ -48,14 +48,14 @@ export const EditForm: React.FC<Props> = ({ serviceEntity, instance }) => {
 
   // Both hooks are always called (React rules of hooks). Only the relevant mutate is used.
   const patch = usePatchAttributes(
-    serviceEntity.name,
+    service.name,
     instance.id,
     Number(instance.version),
     mutationOptions
   );
 
   const put = usePutAttributes(
-    serviceEntity.name,
+    service.name,
     instance.id,
     Number(instance.version),
     mutationOptions
