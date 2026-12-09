@@ -85,12 +85,7 @@ export const InstanceRow: React.FC<Props> = ({
         <Td dataLabel="actions" isActionCell>
           <Flex flexWrap={{ default: "nowrap" }}>
             <FlexItem>
-              <Link
-                aria-label="instance-details-link"
-                pathname={instanceDetailsPath}
-                buttonVariant={ButtonVariant.link}
-                fitContent
-              >
+              <Link pathname={instanceDetailsPath} buttonVariant={ButtonVariant.link} fitContent>
                 {words("instanceDetails.button")}
               </Link>
             </FlexItem>
