@@ -5,7 +5,7 @@ export interface ColumnHead {
 
 /**
  * The columns of a table: their heads, which ones sort, and how a column index maps to its api name.
- * Built by createTableColumns, for a table that shows its items as they are.
+ * Built by createTableColumns.
  */
 export interface TableColumns {
   getColumnHeads(): readonly ColumnHead[];

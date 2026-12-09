@@ -3,10 +3,7 @@ import { ServiceModel, hasAnySetValue, words } from "@inmanta/web-console-core";
 import { usePaginatedTable } from "@inmanta/web-console-core/Common";
 import { useGetInstanceEvents } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
 import { Filter } from "@inmanta/web-console-feature-lsm/Slices/Events/Core/Types";
-import {
-  EventsTableWrapper,
-  EventsTableBody,
-} from "@inmanta/web-console-feature-lsm/Slices/Events/UI/Components/EventsTable";
+import { EventsTable } from "@inmanta/web-console-feature-lsm/Slices/Events/UI/Components/EventsTable";
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { FilterDrawer, countActiveFilters } from "@inmanta/web-console-ui/Components/FilterDrawer";
@@ -95,9 +92,12 @@ export const Events: React.FC<Props> = ({ service, instanceId }) => {
               onResetFilters={onResetFilters}
             />
           ) : (
-            <EventsTableWrapper aria-label="EventTable-Success" sort={sort} setSort={setSort}>
-              <EventsTableBody route="Events" events={data.data} />
-            </EventsTableWrapper>
+            <EventsTable
+              aria-label="EventTable-Success"
+              events={data.data}
+              sort={sort}
+              setSort={setSort}
+            />
           )}
         </FilterDrawer>
       </>

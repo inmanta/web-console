@@ -12,15 +12,7 @@ interface Props {
 }
 
 /**
- * OrdersTable Component
- *
- * The table displays the result from the order-endpoint
- * It provides Sorting on the sortable columns of its presenter.
- *
- * @param orders ServiceOrder[]
- * @param sort Sort.Type<SortKey>
- * @param setSort function
- * @returns ReactNode
+ * The table of the service orders, sortable by creation date.
  */
 export const OrdersTable: React.FC<Props> = ({ orders, sort, setSort, ...props }) => {
   const tablePresenter = useMemo(() => createOrdersTablePresenter(), []);

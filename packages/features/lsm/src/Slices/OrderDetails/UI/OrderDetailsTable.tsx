@@ -11,10 +11,7 @@ interface Props {
 }
 
 /**
- * OrderDetailsTable Component
- *
- * @param orderItems ServiceOrderItem[]
- * @returns ReactNode
+ * The table of the items of a service order, each expandable to its details.
  */
 export const OrderDetailsTable: React.FC<Props> = ({ orderItems, ...props }) => {
   const tablePresenter = useMemo(() => createOrderDetailsTablePresenter(), []);
