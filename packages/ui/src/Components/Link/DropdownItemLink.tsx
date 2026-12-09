@@ -1,18 +1,18 @@
-import React, { forwardRef, useMemo } from "react";
-import { Link as RRLink, LinkProps as RRLinkProps } from "react-router";
+import React from "react";
+import { useHref, useLinkClickHandler } from "react-router";
 import { DropdownItem, DropdownItemProps } from "@patternfly/react-core";
 import { useLinkSearch } from "./useLinkSearch";
 
-interface Props extends Omit<DropdownItemProps, "component" | "to" | "ref"> {
+interface Props extends Omit<DropdownItemProps, "component" | "to" | "onClick" | "ref"> {
   pathname: string;
   search?: string;
   envOnly?: boolean;
 }
 
 /**
- * A dropdown item that is a router link, so the menu item itself has the href and the link role.
- * It keeps the current search, or only the environment with `envOnly`. A disabled item is a
- * disabled menu item without a link.
+ * A dropdown item that is a router link, so the menu item itself is the `<a href>`. It keeps the
+ * current search, or only the environment with `envOnly`. A disabled item is a disabled menu
+ * item without a link.
  *
  * @props {Props} props - The component props, plus those of `DropdownItem`
  *  @prop {string} pathname - The path the link goes to
@@ -28,19 +28,12 @@ export const DropdownItemLink: React.FC<Props> = ({
   ...itemProps
 }) => {
   const search = useLinkSearch(newSearch, envOnly);
-
-  // A stable component per target, so the item isn't remounted, and loses focus, on every render.
-  const component = useMemo(
-    () =>
-      forwardRef<HTMLAnchorElement, Omit<RRLinkProps, "to">>((props, ref) => (
-        <RRLink {...props} ref={ref} to={{ pathname, search }} />
-      )),
-    [pathname, search]
-  );
+  const href = useHref({ pathname, search });
+  const onClick = useLinkClickHandler<HTMLElement>({ pathname, search });
 
   if (isDisabled) {
     return <DropdownItem {...itemProps} isDisabled />;
   }
 
-  return <DropdownItem {...itemProps} component={component} />;
+  return <DropdownItem {...itemProps} to={href} onClick={onClick} />;
 };

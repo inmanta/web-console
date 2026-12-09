@@ -8,7 +8,6 @@ interface Props {
   search?: string;
   envOnly?: boolean;
   id?: string;
-  "aria-label"?: string;
   children?: React.ReactNode;
 }
 
@@ -23,7 +22,6 @@ interface Props {
  *  @prop {string} [search] - The search to use instead of the current one
  *  @prop {boolean} [envOnly] - Keeps only the environment of the current search
  *  @prop {string} [id] - The id of the link
- *  @prop {string} [aria-label] - The accessible name of the link, instead of its content
  *  @prop {React.ReactNode} [children] - The content of the link
  * @returns {React.ReactElement} The link
  */

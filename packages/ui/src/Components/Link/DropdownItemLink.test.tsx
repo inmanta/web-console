@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import { Dropdown, DropdownList, MenuToggle } from "@patternfly/react-core";
 import { screen } from "@testing-library/react";
@@ -7,9 +7,18 @@ import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/rende
 import { DropdownItemLink } from "./DropdownItemLink";
 
 const Location: React.FC = () => {
-  const { pathname, search } = useLocation();
+  const { pathname, search, key } = useLocation();
+  const [locations, setLocations] = useState(0);
 
-  return <p data-testid="location">{pathname + search}</p>;
+  useEffect(() => {
+    setLocations((count) => count + 1);
+  }, [key]);
+
+  return (
+    <p data-testid="location" data-locations={locations}>
+      {pathname + search}
+    </p>
+  );
 };
 
 const Menu: React.FC<{ isDisabled?: boolean }> = ({ isDisabled }) => {
@@ -70,6 +79,21 @@ describe("DropdownItemLink", () => {
     await userEvent.keyboard("{Enter}");
 
     expect(screen.getByTestId("location")).toHaveTextContent("/settings?env=aaa");
+    // The initial location and the one Enter navigated to, once.
+    expect(screen.getByTestId("location")).toHaveAttribute("data-locations", "2");
+  });
+
+  test("GIVEN an open menu WHEN ctrl-clicking an item THEN leaves it to the browser", async () => {
+    const user = userEvent.setup();
+
+    renderWithProviders(<Menu />);
+
+    await user.click(screen.getByRole("button", { name: "Actions" }));
+    await user.keyboard("{Control>}");
+    await user.click(screen.getByRole("menuitem", { name: "Status" }));
+    await user.keyboard("{/Control}");
+
+    expect(screen.getByTestId("location")).toHaveAttribute("data-locations", "1");
   });
 
   test("GIVEN isDisabled THEN shows a disabled item without a link", async () => {
