@@ -11,7 +11,7 @@ import {
   ToggleGroupItem,
 } from "@patternfly/react-core";
 import { EnvironmentSettings, words } from "@inmanta/web-console-core";
-import { getCategoryTitle } from "../helpers";
+import { formatCategoryTitle } from "../helpers";
 import { SettingsFilter } from "../types";
 
 interface Props {
@@ -87,7 +87,7 @@ export const FilterPanel: React.FC<Props> = ({
             componentProps={{ "aria-current": filter.category === category }}
             onClick={() => setFilter({ ...filter, category })}
           >
-            {renderCategoryItem(getCategoryTitle(category), matchingSettings[category].length)}
+            {renderCategoryItem(formatCategoryTitle(category), matchingSettings[category].length)}
           </SimpleListItem>
         ))}
       </SimpleList>

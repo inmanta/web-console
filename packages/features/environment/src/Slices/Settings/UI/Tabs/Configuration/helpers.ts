@@ -1,24 +1,24 @@
 import { EnvironmentSettings, words } from "@inmanta/web-console-core";
 import { isEqual } from "@inmanta/web-console-core/Language/collection";
-import {
-  KnownSettingName,
-  SETTING_CATEGORIES,
-  SettingCategory,
-  ShownSettings,
-  knownSettings,
-} from "./types";
-
-const isKnownSettingName = (name: string): name is KnownSettingName =>
-  Object.hasOwn(knownSettings, name);
-
-const findSettingCategory = (category: string): SettingCategory | undefined =>
-  SETTING_CATEGORIES.find((knownCategory) => knownCategory === category);
+import { SettingGuidance, ShownSettings } from "./types";
 
 /**
- * Returns the readable label of an environment setting, or its name when the frontend has none.
+ * Formats the name of an environment setting as a readable label: underscores become spaces and
+ * the first letter is capitalized.
+ *
+ * @example formatSettingLabel("auto_deploy") // "Auto deploy"
  */
-export const getSettingLabel = (name: string): string =>
-  isKnownSettingName(name) ? words(`settings.configuration.setting.${name}`) : name;
+export const formatSettingLabel = (name: string): string => {
+  const label = name.replaceAll("_", " ");
+
+  return label.charAt(0).toUpperCase() + label.slice(1);
+};
+
+/**
+ * Formats the name of a settings category, which the server sends as the `section` of its
+ * settings, as a readable title.
+ */
+export const formatCategoryTitle = (category: string): string => formatSettingLabel(category);
 
 /**
  * Returns the id of the label of an environment setting's row, which also names its input.
@@ -26,88 +26,16 @@ export const getSettingLabel = (name: string): string =>
 export const getSettingLabelId = (name: string): string => `setting-${name}-label`;
 
 /**
- * Returns the unit text shown after the number input of an environment setting, or null when it
- * has no unit.
+ * Orders settings categories alphabetically.
  */
-export const getSettingUnitText = (name: string): string | null => {
-  const unit = isKnownSettingName(name) ? knownSettings[name].unit : null;
-
-  if (unit === null) {
-    return null;
-  }
-
-  if (unit === "versions") {
-    return words("settings.configuration.unit.versions");
-  }
-
-  return words(`unitInput.durationUnit.${unit}`);
-};
+export const getOrderedCategories = (categories: string[]): string[] => [...categories].sort();
 
 /**
- * Checks whether an environment setting gets a "Use with caution" label.
- */
-export const needsCaution = (name: string): boolean => name === "enable_lsm_expert_mode";
-
-/**
- * Returns the title of a settings category. A category the frontend doesn't know is shown
- * capitalized.
- */
-export const getCategoryTitle = (category: string): string => {
-  const knownCategory = findSettingCategory(category);
-
-  if (knownCategory === undefined) {
-    return category.charAt(0).toUpperCase() + category.slice(1);
-  }
-
-  return words(`settings.configuration.category.${knownCategory}.title`);
-};
-
-/**
- * Returns the one-line description of a settings category, or null for a category the frontend
- * doesn't know.
- */
-export const getCategoryDescription = (category: string): string | null => {
-  const knownCategory = findSettingCategory(category);
-
-  if (knownCategory === undefined) {
-    return null;
-  }
-
-  return words(`settings.configuration.category.${knownCategory}.description`);
-};
-
-/**
- * Orders settings categories: the known categories in their fixed order, then the other
- * categories alphabetically.
- */
-export const getOrderedCategories = (categories: string[]): string[] => {
-  const knownCategories = SETTING_CATEGORIES.filter((knownCategory) =>
-    categories.includes(knownCategory)
-  );
-  const otherCategories = categories
-    .filter((category) => findSettingCategory(category) === undefined)
-    .sort();
-
-  return [...knownCategories, ...otherCategories];
-};
-
-/**
- * Orders the settings of a category: the known settings in the order of `knownSettings`, then
- * the other settings alphabetically by name.
+ * Orders the settings of a category alphabetically by name.
  */
 export const getOrderedSettings = (
   infos: EnvironmentSettings.InputInfo[]
-): EnvironmentSettings.InputInfo[] => {
-  const knownSettingNames = Object.keys(knownSettings);
-  const knownInfos = knownSettingNames.flatMap((name) =>
-    infos.filter((info) => info.name === name)
-  );
-  const otherInfos = infos
-    .filter((info) => !isKnownSettingName(info.name))
-    .sort((a, b) => a.name.localeCompare(b.name));
-
-  return [...knownInfos, ...otherInfos];
-};
+): EnvironmentSettings.InputInfo[] => [...infos].sort((a, b) => a.name.localeCompare(b.name));
 
 /**
  * Checks whether the saved value of an environment setting differs from its default.
@@ -166,7 +94,7 @@ export const matchesSearch = (info: EnvironmentSettings.InputInfo, search: strin
     return true;
   }
 
-  const searchedTexts = [getSettingLabel(info.name), info.name, info.doc];
+  const searchedTexts = [formatSettingLabel(info.name), info.name, info.doc];
 
   return searchedTexts.some((text) => text.toLowerCase().includes(query));
 };
@@ -192,13 +120,10 @@ export const getMatchingSettings = (
 };
 
 /**
- * Formats a value of an environment setting for display: On or Off, the number with its unit,
- * Not set for an empty string, or JSON for a dict.
+ * Formats a value of an environment setting for display: On or Off, Not set for an empty string,
+ * JSON for a dict, or the value itself.
  */
-export const formatSettingValue = (
-  info: EnvironmentSettings.InputInfo,
-  value: EnvironmentSettings.Value
-): string => {
+export const formatSettingValue = (value: EnvironmentSettings.Value): string => {
   if (typeof value === "boolean") {
     return value ? words("settings.configuration.on") : words("settings.configuration.off");
   }
@@ -211,19 +136,12 @@ export const formatSettingValue = (
     return words("settings.configuration.notSet");
   }
 
-  const unitText = getSettingUnitText(info.name);
-
-  if (unitText === null) {
-    return String(value);
-  }
-
-  return words("settings.configuration.valueWithUnit")(String(value), unitText);
+  return String(value);
 };
 
 const SECONDS_PER_MINUTE = 60;
 const SECONDS_PER_HOUR = 60 * SECONDS_PER_MINUTE;
-const HOURS_PER_DAY = 24;
-const SECONDS_PER_DAY = HOURS_PER_DAY * SECONDS_PER_HOUR;
+const SECONDS_PER_DAY = 24 * SECONDS_PER_HOUR;
 
 /**
  * Formats a number of seconds in the largest unit that divides it: days, hours, minutes or
@@ -245,57 +163,11 @@ export const formatSeconds = (seconds: number): string => {
   return words("settings.configuration.duration.seconds")(seconds);
 };
 
-const isWholeSeconds = (text: string): boolean => /^\d+$/.test(text.trim());
-
-const isCronExpression = (text: string): boolean => {
-  const fields = text.trim().split(/\s+/);
-
-  if (fields.length === 1) {
-    return /^@[a-z]+$/.test(fields[0]);
-  }
-
-  return fields.length >= 5 && fields.length <= 7;
-};
-
 /**
- * Checks the deploy and repair intervals against each other: when both are a number of seconds
- * above 0, the deploy interval must be smaller than the repair interval. Returns the error for the
- * interval of the given setting, or null.
+ * Returns why the draft value of an environment setting doesn't fit its type, or null when it
+ * fits. Text formats are left to the server, whose error comes back on save.
  */
-const getIntervalOrderError = (
-  name: string,
-  draftValues: EnvironmentSettings.ValuesMap
-): string | null => {
-  if (name !== "autostart_agent_deploy_interval" && name !== "autostart_agent_repair_interval") {
-    return null;
-  }
-
-  const deployInterval = String(draftValues.autostart_agent_deploy_interval ?? "");
-  const repairInterval = String(draftValues.autostart_agent_repair_interval ?? "");
-
-  if (!isWholeSeconds(deployInterval) || !isWholeSeconds(repairInterval)) {
-    return null;
-  }
-
-  const deploySeconds = Number(deployInterval);
-  const repairSeconds = Number(repairInterval);
-
-  if (deploySeconds === 0 || repairSeconds === 0 || deploySeconds < repairSeconds) {
-    return null;
-  }
-
-  if (name === "autostart_agent_deploy_interval") {
-    return words("settings.configuration.error.deployIntervalNotSmaller")(repairSeconds);
-  }
-
-  return words("settings.configuration.error.repairIntervalNotLarger")(deploySeconds);
-};
-
-/**
- * Returns why the draft value of an environment setting doesn't fit its type or text format, or
- * null when it fits.
- */
-const getValueFormatError = (info: EnvironmentSettings.InputInfo): string | null => {
+export const getSettingValidationError = (info: EnvironmentSettings.InputInfo): string | null => {
   switch (info.type) {
     case "int": {
       const number = Number(info.value);
@@ -307,26 +179,6 @@ const getValueFormatError = (info: EnvironmentSettings.InputInfo): string | null
 
     case "positive_float":
       return Number(info.value) >= 0 ? null : words("settings.configuration.error.number");
-
-    case "str": {
-      const textFormat = isKnownSettingName(info.name) ? knownSettings[info.name].textFormat : null;
-
-      if (textFormat === "cronOrEmpty") {
-        return info.value === "" || isCronExpression(info.value)
-          ? null
-          : words("settings.configuration.error.cronOrEmpty");
-      }
-
-      if (
-        textFormat === "secondsOrCron" &&
-        !isWholeSeconds(info.value) &&
-        !isCronExpression(info.value)
-      ) {
-        return words("settings.configuration.error.secondsOrCron");
-      }
-
-      return null;
-    }
 
     case "dict": {
       const missingKeys = Object.keys(info.default).filter((key) => !(key in info.value));
@@ -342,15 +194,6 @@ const getValueFormatError = (info: EnvironmentSettings.InputInfo): string | null
 };
 
 /**
- * Returns why the draft value of an environment setting can't be saved, or null when it is valid.
- * The deploy and repair intervals are also checked against each other's draft value.
- */
-export const getSettingValidationError = (
-  info: EnvironmentSettings.InputInfo,
-  draftValues: EnvironmentSettings.ValuesMap
-): string | null => getValueFormatError(info) ?? getIntervalOrderError(info.name, draftValues);
-
-/**
  * Returns what an interval value means: no runs for 0, a wait time for a number of seconds, or a
  * schedule for a cron expression.
  */
@@ -358,7 +201,7 @@ const getIntervalHint = (
   intervalKind: "deployInterval" | "repairInterval",
   interval: string
 ): string => {
-  if (!isWholeSeconds(interval)) {
+  if (!/^\d+$/.test(interval.trim())) {
     return words(`settings.configuration.hint.${intervalKind}.schedule`);
   }
 
@@ -370,41 +213,82 @@ const getIntervalHint = (
 };
 
 /**
+ * The guidance of the environment settings that have any, keyed by setting name. A setting the
+ * server renames loses its guidance until this map follows, and never gets the wrong one.
+ */
+const settingGuidance: Record<string, SettingGuidance> = {
+  autostart_agent_deploy_interval: {
+    needsCaution: false,
+    getHint: (info) => getIntervalHint("deployInterval", String(info.value)),
+    getWarning: null,
+    getSaveWarning: null,
+  },
+  autostart_agent_repair_interval: {
+    needsCaution: false,
+    getHint: (info) => getIntervalHint("repairInterval", String(info.value)),
+    getWarning: null,
+    getSaveWarning: null,
+  },
+  auto_full_compile: {
+    needsCaution: false,
+    getHint: (info) =>
+      info.value === ""
+        ? words("settings.configuration.hint.fullCompile.none")
+        : words("settings.configuration.hint.fullCompile.schedule"),
+    getWarning: (info, draftValues) =>
+      info.value !== "" && draftValues.server_compile === false
+        ? words("settings.configuration.warning.fullCompileWithoutServerCompile")
+        : null,
+    getSaveWarning: null,
+  },
+  available_versions_to_keep: {
+    needsCaution: false,
+    getHint: () => words("settings.configuration.hint.versionsToKeep"),
+    getWarning: null,
+    getSaveWarning: null,
+  },
+  enable_lsm_expert_mode: {
+    needsCaution: true,
+    getHint: null,
+    getWarning: (info) =>
+      info.value === true ? words("settings.configuration.warning.expertMode") : null,
+    getSaveWarning: (info) =>
+      info.value === true ? words("settings.configuration.review.warning.expertModeOn") : null,
+  },
+  protected_environment: {
+    needsCaution: false,
+    getHint: null,
+    getWarning: null,
+    getSaveWarning: (info) =>
+      info.value === false ? words("settings.configuration.review.warning.protectionOff") : null,
+  },
+  server_compile: {
+    needsCaution: false,
+    getHint: null,
+    getWarning: null,
+    getSaveWarning: (info) =>
+      info.value === false ? words("settings.configuration.review.warning.serverCompileOff") : null,
+  },
+};
+
+/**
+ * Returns the guidance of an environment setting, or null for a setting without any.
+ */
+const getSettingGuidance = (name: string): SettingGuidance | null =>
+  Object.hasOwn(settingGuidance, name) ? settingGuidance[name] : null;
+
+/**
+ * Checks whether an environment setting gets a "Use with caution" label.
+ */
+export const needsCaution = (name: string): boolean =>
+  getSettingGuidance(name)?.needsCaution ?? false;
+
+/**
  * Returns a short explanation of the draft value of an environment setting, shown under its
  * input, or null for a setting without one.
  */
-export const getSettingHint = (info: EnvironmentSettings.InputInfo): string | null => {
-  switch (info.name) {
-    case "autostart_agent_deploy_interval":
-      return getIntervalHint("deployInterval", String(info.value));
-
-    case "autostart_agent_repair_interval":
-      return getIntervalHint("repairInterval", String(info.value));
-
-    case "auto_full_compile":
-      return info.value === ""
-        ? words("settings.configuration.hint.fullCompile.none")
-        : words("settings.configuration.hint.fullCompile.schedule");
-
-    case "environment_metrics_retention": {
-      const hours = Number(info.value);
-
-      if (hours === 0) {
-        return words("settings.configuration.hint.metricsRetention.disabled");
-      }
-
-      return words("settings.configuration.hint.metricsRetention.duration")(
-        formatSeconds(hours * SECONDS_PER_HOUR)
-      );
-    }
-
-    case "available_versions_to_keep":
-      return words("settings.configuration.hint.versionsToKeep");
-
-    default:
-      return null;
-  }
-};
+export const getSettingHint = (info: EnvironmentSettings.InputInfo): string | null =>
+  getSettingGuidance(info.name)?.getHint?.(info) ?? null;
 
 /**
  * Returns a warning about the draft value of an environment setting, shown under its input, or
@@ -413,44 +297,25 @@ export const getSettingHint = (info: EnvironmentSettings.InputInfo): string | nu
 export const getSettingWarning = (
   info: EnvironmentSettings.InputInfo,
   draftValues: EnvironmentSettings.ValuesMap
-): string | null => {
-  if (
-    info.name === "auto_full_compile" &&
-    info.value !== "" &&
-    draftValues.server_compile === false
-  ) {
-    return words("settings.configuration.warning.fullCompileWithoutServerCompile");
-  }
-
-  if (info.name === "enable_lsm_expert_mode" && info.value === true) {
-    return words("settings.configuration.warning.expertMode");
-  }
-
-  return null;
-};
+): string | null => getSettingGuidance(info.name)?.getWarning?.(info, draftValues) ?? null;
 
 /**
- * Returns the warnings to read before saving the unsaved changes: agents restart, the environment
- * loses its protection, expert mode turns on, or the server stops compiling.
+ * Returns the warnings to read before saving the unsaved changes: agents restart, plus the save
+ * warning of each changed setting that has one.
  */
 export const getSaveWarnings = (unsavedInfos: EnvironmentSettings.InputInfo[]): string[] => {
   const warnings: string[] = [];
-  const findUnsavedInfo = (name: string) => unsavedInfos.find((info) => info.name === name);
 
   if (unsavedInfos.some((info) => info.agent_restart)) {
     warnings.push(words("settings.configuration.review.warning.agentRestart"));
   }
 
-  if (findUnsavedInfo("protected_environment")?.value === false) {
-    warnings.push(words("settings.configuration.review.warning.protectionOff"));
-  }
+  for (const info of unsavedInfos) {
+    const saveWarning = getSettingGuidance(info.name)?.getSaveWarning?.(info) ?? null;
 
-  if (findUnsavedInfo("enable_lsm_expert_mode")?.value === true) {
-    warnings.push(words("settings.configuration.review.warning.expertModeOn"));
-  }
-
-  if (findUnsavedInfo("server_compile")?.value === false) {
-    warnings.push(words("settings.configuration.review.warning.serverCompileOff"));
+    if (saveWarning !== null) {
+      warnings.push(saveWarning);
+    }
   }
 
   return warnings;

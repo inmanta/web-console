@@ -178,46 +178,6 @@ export const environmentMessages = {
   "settings.configuration.shownSettings.modified": (count: number) => `Modified · ${count}`,
   "settings.configuration.categories": "Setting categories",
   "settings.configuration.categories.all": "All categories",
-  "settings.configuration.category.deploy.title": "Deploy",
-  "settings.configuration.category.deploy.description": "How new model versions are released.",
-  "settings.configuration.category.agent.title": "Agents",
-  "settings.configuration.category.agent.description":
-    "When agents start and how often they deploy and repair.",
-  "settings.configuration.category.scheduler.title": "Scheduler",
-  "settings.configuration.category.scheduler.description":
-    "What the orchestrator deploys after an export or a restart.",
-  "settings.configuration.category.compiler.title": "Compiler",
-  "settings.configuration.category.compiler.description":
-    "Server-side compiles and their schedule.",
-  "settings.configuration.category.lsm.title": "Lifecycle Service Manager",
-  "settings.configuration.category.lsm.description":
-    "How LSM compiles updates to service instances.",
-  "settings.configuration.category.storage.title": "Storage & retention",
-  "settings.configuration.category.storage.description":
-    "How long versions, logs, notifications and metrics are kept.",
-  "settings.configuration.category.environment.title": "Protection",
-  "settings.configuration.category.environment.description":
-    "Guards this environment against being cleared or deleted.",
-  "settings.configuration.setting.auto_deploy": "Auto deploy",
-  "settings.configuration.setting.autostart_on_start": "Start agents with the server",
-  "settings.configuration.setting.autostart_agent_deploy_interval": "Deploy interval",
-  "settings.configuration.setting.autostart_agent_repair_interval": "Repair interval",
-  "settings.configuration.setting.redeploy_failed_on_export": "Redeploy failed resources on export",
-  "settings.configuration.setting.reset_deploy_progress_on_start": "Reset deploy progress on start",
-  "settings.configuration.setting.server_compile": "Server compile",
-  "settings.configuration.setting.auto_full_compile": "Scheduled full compile",
-  "settings.configuration.setting.recompile_backoff": "Recompile backoff",
-  "settings.configuration.setting.lsm_partial_compile": "Partial compiles",
-  "settings.configuration.setting.enable_batched_partial_compiles": "Batched partial compiles",
-  "settings.configuration.setting.enable_lsm_transfer_optimization": "Transfer optimization",
-  "settings.configuration.setting.enable_lsm_expert_mode": "Expert mode",
-  "settings.configuration.setting.available_versions_to_keep": "Versions to keep",
-  "settings.configuration.setting.resource_action_logs_retention": "Resource action log retention",
-  "settings.configuration.setting.notification_retention": "Notification retention",
-  "settings.configuration.setting.environment_metrics_retention": "Metrics retention",
-  "settings.configuration.setting.protected_environment": "Protected environment",
-  "settings.configuration.unit.versions": "versions",
-  "settings.configuration.valueWithUnit": (value: string, unit: string) => `${value} ${unit}`,
   "settings.configuration.label.modified": "Modified",
   "settings.configuration.label.agentRestart": "Restarts agents",
   "settings.configuration.label.caution": "Use with caution",
@@ -241,16 +201,9 @@ export const environmentMessages = {
     count === 1 ? "1 second" : `${count} seconds`,
   "settings.configuration.error.wholeNumber": "Enter a whole number of 0 or more.",
   "settings.configuration.error.number": "Enter a number of 0 or more.",
-  "settings.configuration.error.cronOrEmpty":
-    "Enter a cron expression with 5 to 7 fields, or leave empty.",
-  "settings.configuration.error.secondsOrCron": "Enter a number of seconds or a cron expression.",
   "settings.configuration.error.missingDefaultKeys": (keys: string) => `Keep the keys ${keys}.`,
   "settings.configuration.error.dictValues":
     "Enter an object with only text, number or true/false values.",
-  "settings.configuration.error.deployIntervalNotSmaller": (repairSeconds: number) =>
-    `Must be smaller than the repair interval (${repairSeconds} s).`,
-  "settings.configuration.error.repairIntervalNotLarger": (deploySeconds: number) =>
-    `Must be larger than the deploy interval (${deploySeconds} s).`,
   "settings.configuration.hint.deployInterval.disabled": "Scheduled deploy runs are disabled.",
   "settings.configuration.hint.deployInterval.schedule":
     "Global deploy run on this schedule (UTC).",
@@ -263,9 +216,6 @@ export const environmentMessages = {
     `Repairs each resource ${duration} after its last deploy.`,
   "settings.configuration.hint.fullCompile.none": "No scheduled full compile.",
   "settings.configuration.hint.fullCompile.schedule": "Full compile on this schedule (UTC).",
-  "settings.configuration.hint.metricsRetention.disabled": "Automatic cleanup is disabled.",
-  "settings.configuration.hint.metricsRetention.duration": (duration: string) =>
-    `Metrics are kept for ${duration}.`,
   "settings.configuration.hint.versionsToKeep": "Not counting the latest released version.",
   "settings.configuration.warning.fullCompileWithoutServerCompile":
     "No effect while Server compile is off.",
