@@ -1,20 +1,9 @@
-import React from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { renderHook, waitFor } from "@testing-library/react";
+import { waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderHookWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { useFetchFile } from "./useFetchFile";
-
-const wrapper = ({ children }: { children: React.ReactNode }) => {
-  return (
-    <QueryClientProvider client={testClient}>
-      <MockedDependencyProvider>{children}</MockedDependencyProvider>
-    </QueryClientProvider>
-  );
-};
 
 describe("useFetchFile", () => {
   const server = setupTestServer();
@@ -43,7 +32,7 @@ describe("useFetchFile", () => {
       })
     );
 
-    const { result } = renderHook(() => useFetchFile(fileId), { wrapper });
+    const { result } = renderHookWithProviders(() => useFetchFile(fileId));
 
     result.current.mutate();
 
@@ -63,7 +52,7 @@ describe("useFetchFile", () => {
       })
     );
 
-    const { result } = renderHook(() => useFetchFile(fileId), { wrapper });
+    const { result } = renderHookWithProviders(() => useFetchFile(fileId));
 
     result.current.mutate();
 
@@ -81,7 +70,7 @@ describe("useFetchFile", () => {
       })
     );
 
-    const { result } = renderHook(() => useFetchFile(fileId), { wrapper });
+    const { result } = renderHookWithProviders(() => useFetchFile(fileId));
 
     result.current.mutate();
 
@@ -99,7 +88,7 @@ describe("useFetchFile", () => {
       })
     );
 
-    const { result } = renderHook(() => useFetchFile(fileId), { wrapper });
+    const { result } = renderHookWithProviders(() => useFetchFile(fileId));
 
     result.current.mutate();
 
@@ -122,7 +111,7 @@ describe("useFetchFile", () => {
       })
     );
 
-    const { result } = renderHook(() => useFetchFile(specialFileId), { wrapper });
+    const { result } = renderHookWithProviders(() => useFetchFile(specialFileId));
 
     result.current.mutate();
 
@@ -142,7 +131,7 @@ describe("useFetchFile", () => {
       })
     );
 
-    const { result } = renderHook(() => useFetchFile(fileId), { wrapper });
+    const { result } = renderHookWithProviders(() => useFetchFile(fileId));
 
     result.current.mutate();
 

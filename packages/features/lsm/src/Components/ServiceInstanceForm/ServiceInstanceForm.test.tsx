@@ -1,7 +1,5 @@
 import "@testing-library/jest-dom";
-import { Route, Routes } from "react-router";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { delay, http, HttpResponse } from "msw";
 import {
@@ -20,9 +18,7 @@ import {
 import { SUGGESTION_NAMESPACES } from "@inmanta/web-console-core/FormState/Suggestions";
 import { CustomError } from "@inmanta/web-console-core/Queries/Helpers";
 import * as Test from "@inmanta/web-console-test-utils";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { ServiceInstanceForm } from "./ServiceInstanceForm";
 import type { Mock } from "vitest";
@@ -45,36 +41,21 @@ const setup = (
   entityAnnotations: EntityAnnotations | undefined = undefined,
   submitError: CustomError | null = null
 ) => {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter initialEntries={["/?env=aaa"]}>
-        <MockedDependencyProvider>
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <ServiceInstanceForm
-                  fields={fields}
-                  onCancel={vi.fn()}
-                  onSubmit={func ?? (vi.fn() as Mock)}
-                  isEdit={isEdit}
-                  originalAttributes={originalAttributes}
-                  serviceName="service_entity"
-                  isDirty={false}
-                  setIsDirty={vi.fn()}
-                  initialStates={initialStates}
-                  entityAnnotations={entityAnnotations}
-                  submitError={submitError}
-                />
-              }
-            />
-          </Routes>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  renderWithProviders(
+    <ServiceInstanceForm
+      fields={fields}
+      onCancel={vi.fn()}
+      onSubmit={func ?? (vi.fn() as Mock)}
+      isEdit={isEdit}
+      originalAttributes={originalAttributes}
+      serviceName="service_entity"
+      isDirty={false}
+      setIsDirty={vi.fn()}
+      initialStates={initialStates}
+      entityAnnotations={entityAnnotations}
+      submitError={submitError}
+    />
   );
-
-  return { component };
 };
 
 const server = setupTestServer(
@@ -94,9 +75,7 @@ beforeEach(() => server.restoreHandlers());
 afterAll(() => server.close());
 
 test("GIVEN ServiceInstanceForm WHEN passed a TextField THEN shows that field", async () => {
-  const { component } = setup([Test.Field.text]);
-
-  render(component);
+  setup([Test.Field.text]);
 
   expect(
     screen.getByRole("generic", {
@@ -117,9 +96,7 @@ test("GIVEN ServiceInstanceForm WHEN passed a TextField THEN shows that field", 
 });
 
 test("GIVEN ServiceInstanceForm WHEN passed a TextField with suggestions THEN shows that field", async () => {
-  const { component } = setup([Test.Field.textSuggestions]);
-
-  render(component);
+  setup([Test.Field.textSuggestions]);
 
   expect(
     screen.getByRole("generic", {
@@ -161,9 +138,7 @@ test("GIVEN ServiceInstanceForm WHEN passed a TextField with parameter suggestio
     })
   );
 
-  const { component } = setup([Test.Field.textSuggestions2]);
-
-  render(component);
+  setup([Test.Field.textSuggestions2]);
 
   expect(
     screen.getByRole("generic", {
@@ -191,9 +166,7 @@ test("GIVEN ServiceInstanceForm WHEN passed a TextField with parameter suggestio
     })
   );
 
-  const { component } = setup([Test.Field.textSuggestions2]);
-
-  render(component);
+  setup([Test.Field.textSuggestions2]);
 
   expect(
     screen.getByRole("generic", {
@@ -228,9 +201,7 @@ test("GIVEN ServiceInstanceForm WHEN a parameter_name contains ${entity_type} TH
     })
   );
 
-  const { component } = setup([Test.Field.textSuggestionsTemplated]);
-
-  render(component);
+  setup([Test.Field.textSuggestionsTemplated]);
 
   const textBox = screen.getByRole("textbox", {
     name: `TextInput-${Test.Field.textSuggestionsTemplated.name}`,
@@ -245,9 +216,7 @@ test("GIVEN ServiceInstanceForm WHEN a parameter_name contains ${entity_type} TH
 });
 
 test("GIVEN ServiceInstanceForm WHEN a parameter_name contains an unknown ${...} variable THEN a model error is shown and no suggestions appear", async () => {
-  const { component } = setup([Test.Field.textSuggestionsUnknownVariable]);
-
-  render(component);
+  setup([Test.Field.textSuggestionsUnknownVariable]);
 
   expect(
     screen.getByText(
@@ -269,14 +238,12 @@ test("GIVEN ServiceInstanceForm WHEN a parameter_name contains an unknown ${...}
 });
 
 test("GIVEN ServiceInstanceForm WHEN a parameter_name depends on ${instance_id} and there is none (create) THEN no suggestions appear", async () => {
-  const { component } = setup([
+  setup([
     {
       ...Test.Field.textSuggestionsTemplated,
       suggestion: { type: "parameters", parameter_name: "param_name_${instance_id}" },
     },
   ]);
-
-  render(component);
 
   const textBox = screen.getByRole("textbox", {
     name: `TextInput-${Test.Field.textSuggestionsTemplated.name}`,
@@ -300,7 +267,7 @@ test("GIVEN ServiceInstanceForm WHEN the submit was rejected with validation err
       ],
     },
   };
-  const { component } = setup(
+  setup(
     [Test.Field.text, Test.Field.bool],
     undefined,
     false,
@@ -309,8 +276,6 @@ test("GIVEN ServiceInstanceForm WHEN the submit was rejected with validation err
     undefined,
     submitError
   );
-
-  render(component);
 
   const alert = screen.getByTestId("ValidationErrors-Alert");
 
@@ -357,17 +322,7 @@ test("GIVEN ServiceInstanceForm WHEN a validation error is on a list itself THEN
       ],
     },
   };
-  const { component } = setup(
-    [dictListField],
-    undefined,
-    false,
-    undefined,
-    [],
-    undefined,
-    submitError
-  );
-
-  render(component);
+  setup([dictListField], undefined, false, undefined, [], undefined, submitError);
 
   const group = screen.getByRole("group", { name: dictListField.name });
 
@@ -385,9 +340,7 @@ test("GIVEN ServiceInstanceForm WHEN a validation error is on a list itself THEN
 });
 
 test("GIVEN ServiceInstanceForm WHEN passed a BooleanField THEN shows that field", async () => {
-  const { component } = setup([Test.Field.bool]);
-
-  render(component);
+  setup([Test.Field.bool]);
 
   expect(
     screen.getByRole("generic", {
@@ -408,9 +361,7 @@ test("GIVEN ServiceInstanceForm WHEN passed a BooleanField THEN shows that field
 });
 
 test("GIVEN ServiceInstanceForm WHEN passed an EnumField THEN shows that field", async () => {
-  const { component } = setup([Test.Field.enumField]);
-
-  render(component);
+  setup([Test.Field.enumField]);
 
   expect(
     screen.getByRole("generic", {
@@ -434,9 +385,7 @@ test("GIVEN ServiceInstanceForm WHEN passed an EnumField THEN shows that field",
 });
 
 test("GIVEN ServiceInstanceForm WHEN passed an EnumField with more than one value THEN shows that field with default prompt", async () => {
-  const { component } = setup([Test.Field.enumFieldTwoOptions]);
-
-  render(component);
+  setup([Test.Field.enumFieldTwoOptions]);
 
   const field = screen.getByRole("generic", {
     name: `EnumFieldInput-${Test.Field.enumFieldTwoOptions.name}`,
@@ -458,9 +407,7 @@ test("GIVEN ServiceInstanceForm WHEN passed an EnumField with more than one valu
 });
 
 test("GIVEN ServiceInstanceForm WHEN passed an EnumField with only one value THEN shows that field with preselected option", async () => {
-  const { component } = setup([Test.Field.enumFieldSingleOption]);
-
-  render(component);
+  setup([Test.Field.enumFieldSingleOption]);
 
   const field = screen.getByRole("generic", {
     name: `EnumFieldInput-${Test.Field.enumFieldSingleOption.name}`,
@@ -480,9 +427,7 @@ test("GIVEN ServiceInstanceForm WHEN passed an EnumField with only one value THE
 });
 
 test("GIVEN ServiceInstanceForm and a NestedField WHEN clicking the toggle THEN the nested FlatField is shown", async () => {
-  const { component } = setup([Test.Field.nested([Test.Field.text])]);
-
-  render(component);
+  setup([Test.Field.nested([Test.Field.text])]);
 
   const group = screen.getByRole("group", {
     name: "nested_field",
@@ -504,7 +449,7 @@ test("GIVEN ServiceInstanceForm and a NestedField WHEN clicking the toggle THEN 
 });
 test("GIVEN ServiceInstanceForm and a NestedField WHEN rendering optional inputs THEN the form structure is correct", async () => {
   //simplified version of form state that was causing bug on production
-  const { component } = setup([
+  setup([
     {
       kind: "Nested",
       name: "nested_field",
@@ -542,8 +487,6 @@ test("GIVEN ServiceInstanceForm and a NestedField WHEN rendering optional inputs
       ],
     },
   ]);
-
-  render(component);
 
   const group = screen.getByRole("group", {
     name: "nested_field",
@@ -602,7 +545,7 @@ test("GIVEN ServiceInstanceForm with an optional NestedField containing required
   // Regression test: when an optional entity (lower_limit=0) has non-optional attributes,
   // showList was incorrectly initialised to true because get() returned undefined (not null)
   // for a null form-state value, causing `undefined !== null` to evaluate to true.
-  const { component } = setup([
+  setup([
     {
       kind: "Nested",
       name: "bgp",
@@ -632,8 +575,6 @@ test("GIVEN ServiceInstanceForm with an optional NestedField containing required
     },
   ]);
 
-  render(component);
-
   const group = screen.getByRole("group", { name: "bgp" });
   expect(group).toBeVisible();
 
@@ -659,9 +600,7 @@ test("GIVEN ServiceInstanceForm with an optional NestedField containing required
 });
 
 test("GIVEN ServiceInstanceForm and a DictListField WHEN clicking all toggles open THEN the nested FlatField is shown", async () => {
-  const { component } = setup([Test.Field.dictList([Test.Field.text])]);
-
-  render(component);
+  setup([Test.Field.dictList([Test.Field.text])]);
 
   const group = screen.getByRole("group", {
     name: "dict_list_field",
@@ -694,7 +633,7 @@ test("GIVEN ServiceInstanceForm and a DictListField with key attributes WHEN ren
   };
   const [first, , third] = originalAttributes.dict_list_field;
 
-  const { component } = setup(
+  setup(
     [
       {
         ...Test.Field.dictList([Test.Field.text, Test.Field.number]),
@@ -705,8 +644,6 @@ test("GIVEN ServiceInstanceForm and a DictListField with key attributes WHEN ren
     true,
     originalAttributes
   );
-
-  render(component);
 
   const group = screen.getByRole("group", { name: "dict_list_field" });
 
@@ -735,14 +672,12 @@ test("GIVEN ServiceInstanceForm and a nested DictListField WHEN in EDIT mode, ne
     nested_dict_list_field: [{ dict_list_field: [{ text_field_disabled: "a" }] }],
   };
 
-  const { component } = setup(
+  setup(
     [Test.Field.nestedDictList([Test.Field.textDisabled])],
     undefined,
     true,
     originalAttributes
   );
-
-  render(component);
 
   const group = screen.getByRole("group", {
     name: "nested_dict_list_field",
@@ -811,9 +746,7 @@ test("GIVEN ServiceInstanceForm WHEN Deleting an item that isn't the last index,
     ],
   };
 
-  const { component } = setup(fields, undefined, true, originalAttributes);
-
-  render(component);
+  setup(fields, undefined, true, originalAttributes);
 
   const group = screen.getByRole("group", {
     name: "dict_list_field",
@@ -863,9 +796,7 @@ test("GIVEN ServiceInstanceForm WHEN clicking the submit button THEN callback is
   const fields = [Test.Field.text, Test.Field.bool, nestedField, dictListField];
   const submitCb = vi.fn();
 
-  const { component } = setup(fields, submitCb);
-
-  render(component);
+  setup(fields, submitCb);
 
   await userEvent.type(
     screen.getByRole("textbox", { name: `TextInput-${fields[0].name}` }),
@@ -921,12 +852,10 @@ test("GIVEN ServiceInstanceForm WHEN list text is typed and submit is clicked wi
   const listField = { ...Test.Field.text, kind: "TextList" as const, type: "string[]" };
   const value = "pending value";
   const submitCb = vi.fn();
-  const { component } = setup([listField], submitCb);
-
   // Keep the document focused, so a blur between elements isn't read as leaving the window.
   const hasFocus = vi.spyOn(document, "hasFocus").mockReturnValue(true);
 
-  render(component);
+  setup([listField], submitCb);
 
   const group = screen.getByRole("generic", { name: `TextFieldInput-${listField.name}` });
 
@@ -940,9 +869,7 @@ test("GIVEN ServiceInstanceForm WHEN list text is typed and submit is clicked wi
 
 test("GIVEN ServiceInstanceForm WHEN passed a UnitField THEN shows that field and submits the value converted to API units", async () => {
   const submitCb = vi.fn();
-  const { component } = setup([Test.Field.unit], submitCb);
-
-  render(component);
+  setup([Test.Field.unit], submitCb);
 
   const numberInput = screen.getByLabelText(`UnitInput-${Test.Field.unit.name}`);
 
@@ -956,9 +883,7 @@ test("GIVEN ServiceInstanceForm WHEN passed a UnitField THEN shows that field an
 
 test("GIVEN ServiceInstanceForm WHEN a UnitField's unit is switched THEN the same typed digits submit as a different API-unit value", async () => {
   const submitCb = vi.fn();
-  const { component } = setup([Test.Field.unit], submitCb);
-
-  render(component);
+  setup([Test.Field.unit], submitCb);
 
   const numberInput = screen.getByLabelText(`UnitInput-${Test.Field.unit.name}`);
   const unitSelect = screen.getByRole("combobox", { name: "Unit" });
@@ -977,9 +902,7 @@ test.each`
 `(
   "Given ServiceInstanceForm and InputField WHEN updating the input THEN current value is correctly displayed",
   async ({ input, label, newValue }) => {
-    const { component } = setup([input], undefined, false, undefined);
-
-    render(component);
+    setup([input], undefined, false, undefined);
 
     expect(screen.getByLabelText(label)).toHaveValue("");
 
@@ -999,9 +922,7 @@ test.each`
     const originalAttributes = {
       [input.name]: value,
     };
-    const { component } = setup([input], undefined, false, originalAttributes);
-
-    render(component);
+    setup([input], undefined, false, originalAttributes);
 
     expect(screen.getByLabelText(label)).toHaveValue(value);
 
@@ -1016,9 +937,7 @@ test("GIVEN ServiceInstanceForm with initialStates WHEN initialStates are provid
   const fields = [Test.Field.text];
   const initialStates = ["state1", "state2", "state3"];
 
-  const { component } = setup(fields, undefined, false, undefined, initialStates);
-
-  render(component);
+  setup(fields, undefined, false, undefined, initialStates);
 
   // Should show dropdown toggle instead of regular button
   const dropdownToggle = screen.getByLabelText("SubmitDropdownToggle");
@@ -1032,9 +951,7 @@ test("GIVEN ServiceInstanceForm with initialStates WHEN clicking dropdown THEN i
   const fields = [Test.Field.text];
   const initialStates = ["state1", "state2", "state3"];
 
-  const { component } = setup(fields, undefined, false, undefined, initialStates);
-
-  render(component);
+  setup(fields, undefined, false, undefined, initialStates);
 
   const dropdownToggle = screen.getByLabelText("SubmitDropdownToggle");
   await userEvent.click(dropdownToggle);
@@ -1050,9 +967,7 @@ test("GIVEN ServiceInstanceForm with initialStates WHEN clicking initial state o
   const initialStates = ["state1", "state2"];
   const submitCb = vi.fn();
 
-  const { component } = setup(fields, submitCb, false, undefined, initialStates);
-
-  render(component);
+  setup(fields, submitCb, false, undefined, initialStates);
 
   await userEvent.type(
     screen.getByRole("textbox", { name: `TextInput-${fields[0].name}` }),
@@ -1079,9 +994,7 @@ test("GIVEN ServiceInstanceForm with initialStates WHEN clicking main confirm bu
   const initialStates = ["state1", "state2"];
   const submitCb = vi.fn();
 
-  const { component } = setup(fields, submitCb, false, undefined, initialStates);
-
-  render(component);
+  setup(fields, submitCb, false, undefined, initialStates);
 
   await userEvent.type(
     screen.getByRole("textbox", { name: `TextInput-${fields[0].name}` }),
@@ -1103,9 +1016,7 @@ test("GIVEN ServiceInstanceForm with initialStates WHEN clicking main confirm bu
 test("GIVEN ServiceInstanceForm without initialStates WHEN no initialStates provided THEN regular button is shown", async () => {
   const fields = [Test.Field.text];
 
-  const { component } = setup(fields, undefined, false, undefined, []);
-
-  render(component);
+  setup(fields, undefined, false, undefined, []);
 
   // Should show regular button, not dropdown
   const confirmButton = screen.getByRole("button", { name: "submit" });
@@ -1116,9 +1027,7 @@ test("GIVEN ServiceInstanceForm without initialStates WHEN no initialStates prov
 });
 
 test("GIVEN ServiceInstanceForm WHEN the entity has no web_tabs annotation THEN the form renders as a single column without tabs", () => {
-  const { component } = setup([Test.Field.text, Test.Field.number]);
-
-  render(component);
+  setup([Test.Field.text, Test.Field.number]);
 
   expect(screen.queryByRole("tab")).not.toBeInTheDocument();
   // Fields still render (single column), not swallowed by the tab branch.
@@ -1130,16 +1039,7 @@ test("GIVEN ServiceInstanceForm WHEN the entity has a web_tabs catalog THEN fiel
   const assigned = { ...Test.Field.text, tab: network.key };
   const unassigned = Test.Field.number;
 
-  const { component } = setup(
-    [assigned, unassigned],
-    undefined,
-    false,
-    undefined,
-    [],
-    entityAnnotations
-  );
-
-  render(component);
+  setup([assigned, unassigned], undefined, false, undefined, [], entityAnnotations);
 
   const tabs = screen.getAllByRole("tab");
 
@@ -1164,16 +1064,7 @@ test("GIVEN ServiceInstanceForm WHEN a tab holds a single embedded relation THEN
   const { network, entityAnnotations } = Test.Service.FormTabs;
   const relation = { ...Test.Field.dictList([Test.Field.text]), min: 0, tab: network.key };
 
-  const { component } = setup(
-    [Test.Field.number, relation],
-    undefined,
-    false,
-    undefined,
-    [],
-    entityAnnotations
-  );
-
-  render(component);
+  setup([Test.Field.number, relation], undefined, false, undefined, [], entityAnnotations);
 
   await userEvent.click(screen.getByRole("tab", { name: network.label }));
 
@@ -1196,16 +1087,7 @@ test("GIVEN ServiceInstanceForm WHEN a flat relation tab opens on a list that al
   const { network, entityAnnotations } = Test.Service.FormTabs;
   const relation = { ...Test.Field.dictList([Test.Field.text]), min: 2, tab: network.key };
 
-  const { component } = setup(
-    [Test.Field.number, relation],
-    undefined,
-    false,
-    undefined,
-    [],
-    entityAnnotations
-  );
-
-  render(component);
+  setup([Test.Field.number, relation], undefined, false, undefined, [], entityAnnotations);
 
   await userEvent.click(screen.getByRole("tab", { name: network.label }));
 
@@ -1217,16 +1099,7 @@ test("GIVEN ServiceInstanceForm WHEN a tab holds an embedded relation next to an
   const relation = { ...Test.Field.dictList([Test.Field.text]), tab: network.key };
   const sibling = { ...Test.Field.text, tab: network.key };
 
-  const { component } = setup(
-    [relation, sibling],
-    undefined,
-    false,
-    undefined,
-    [],
-    entityAnnotations
-  );
-
-  render(component);
+  setup([relation, sibling], undefined, false, undefined, [], entityAnnotations);
 
   await userEvent.click(screen.getByRole("tab", { name: network.label }));
 
@@ -1239,9 +1112,7 @@ test("GIVEN ServiceInstanceForm WHEN the web_tabs catalog does not have exactly 
     web_tabs: [general, { ...network, default: true }],
   };
 
-  const { component } = setup([Test.Field.text], undefined, false, undefined, [], twoDefaults);
-
-  render(component);
+  setup([Test.Field.text], undefined, false, undefined, [], twoDefaults);
 
   expect(screen.getByTestId("FormTabs-Error")).toHaveTextContent(
     words("inventory.form.tabs.defaultRequired")(2)
@@ -1254,9 +1125,7 @@ test("GIVEN ServiceInstanceForm WHEN a field is assigned to a tab that is not in
   const { entityAnnotations } = Test.Service.FormTabs;
   const assigned = { ...Test.Field.text, tab: "not_in_catalog" };
 
-  const { component } = setup([assigned], undefined, false, undefined, [], entityAnnotations);
-
-  render(component);
+  setup([assigned], undefined, false, undefined, [], entityAnnotations);
 
   expect(screen.getByTestId("FormTabs-Error")).toHaveTextContent(
     words("inventory.form.tabs.unknownKey")(assigned.name, "not_in_catalog")
@@ -1278,9 +1147,7 @@ describe("cascading fields", () => {
   test("GIVEN a field referencing ${form.*} WHEN the source is empty THEN it stays editable and warns, and the warning clears once the source has a value", async () => {
     server.use(http.get("/api/v1/parameter/files_brussels", () => parameter(["uplink-1"])));
 
-    const { component } = setup([site, uplink]);
-
-    render(component);
+    setup([site, uplink]);
 
     const uplinkBox = screen.getByRole("textbox", { name: "TextInput-uplink" });
 
@@ -1316,9 +1183,7 @@ describe("cascading fields", () => {
       })
     );
 
-    const { component } = setup([site, uplink]);
-
-    render(component);
+    setup([site, uplink]);
 
     const siteBox = screen.getByRole("textbox", { name: "TextInput-site" });
     const uplinkBox = screen.getByRole("textbox", { name: "TextInput-uplink" });
@@ -1348,9 +1213,7 @@ describe("cascading fields", () => {
       http.get("/api/v1/parameter/files_antwerp", () => parameter(["uplink-9"]))
     );
 
-    const { component } = setup([site, uplink]);
-
-    render(component);
+    setup([site, uplink]);
 
     const siteBox = screen.getByRole("textbox", { name: "TextInput-site" });
     const uplinkBox = screen.getByRole("textbox", { name: "TextInput-uplink" });
@@ -1385,12 +1248,10 @@ describe("cascading fields", () => {
     const editableSite = { ...site, isDisabled: false };
     const lockedUplink = { ...uplink, isDisabled: true };
 
-    const { component } = setup([editableSite, lockedUplink], undefined, true, {
+    setup([editableSite, lockedUplink], undefined, true, {
       site: "brussels",
       uplink: "uplink-1",
     });
-
-    render(component);
 
     const siteBox = screen.getByRole("textbox", { name: "TextInput-site" });
     const uplinkBox = screen.getByRole("textbox", { name: "TextInput-uplink" });
@@ -1425,12 +1286,10 @@ describe("cascading fields", () => {
 
     // Edit mode seeds a chip (uplink-1) tied to the current source (brussels) without typing into
     // the list input; the field stays editable so its hint is not suppressed.
-    const { component } = setup([site, uplinkList], undefined, true, {
+    setup([site, uplinkList], undefined, true, {
       site: "brussels",
       uplink: ["uplink-1"],
     });
-
-    render(component);
 
     const siteBox = screen.getByRole("textbox", { name: "TextInput-site" });
 
@@ -1455,9 +1314,7 @@ describe("cascading fields", () => {
   test("GIVEN a dependent field WHEN its source is filled but yields no suggestions THEN it stays editable and warns", async () => {
     server.use(http.get("/api/v1/parameter/files_brussels", () => parameter([])));
 
-    const { component } = setup([site, uplink]);
-
-    render(component);
+    setup([site, uplink]);
 
     const uplinkBox = screen.getByRole("textbox", { name: "TextInput-uplink" });
 
@@ -1478,9 +1335,7 @@ describe("cascading fields", () => {
   test("GIVEN an edit form WHEN a field references an attribute the form has no field for THEN its stored value resolves the reference", async () => {
     server.use(http.get("/api/v1/parameter/files_brussels", () => parameter([])));
 
-    const { component } = setup([uplink], undefined, true, { site: "brussels", uplink: "" });
-
-    render(component);
+    setup([uplink], undefined, true, { site: "brussels", uplink: "" });
 
     // The query only runs for `files_brussels` once `${form.site}` resolves to the stored value,
     // and it settles with no options.
@@ -1502,9 +1357,7 @@ describe("cascading fields", () => {
       suggestion: { type: "parameters" as const, parameter_name: "x_${form.a}" },
     };
 
-    const { component } = setup([a, b]);
-
-    render(component);
+    setup([a, b]);
 
     expect(screen.getByTestId("FieldDependencies-Error")).toHaveTextContent(
       words("inventory.form.suggestions.dependencyCycle")("a -> b -> a")

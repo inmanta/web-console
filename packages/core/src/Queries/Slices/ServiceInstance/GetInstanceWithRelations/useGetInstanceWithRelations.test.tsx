@@ -1,11 +1,7 @@
-import React from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { renderHook, waitFor } from "@testing-library/react";
+import { waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { ServiceInstanceModel } from "@inmanta/web-console-core";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderHookWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { testInstance } from "./Test/serviceInstances";
 import { childModel, testService } from "./Test/services";
@@ -57,14 +53,6 @@ export const server = setupTestServer(
   })
 );
 
-const wrapper = ({ children }) => (
-  <TestMemoryRouter>
-    <QueryClientProvider client={testClient}>
-      <MockedDependencyProvider>{children}</MockedDependencyProvider>
-    </QueryClientProvider>
-  </TestMemoryRouter>
-);
-
 describe("useGetInstanceWithRelations", () => {
   // Establish API mocking before all tests.
   beforeAll(() => server.listen());
@@ -74,11 +62,8 @@ describe("useGetInstanceWithRelations", () => {
   // Clean up after the tests are finished.
   afterAll(() => server.close());
   test("if the fetched instance has referenced instance(s), then query will return the given instance with that related instance(s)", async () => {
-    const { result } = renderHook(
-      () => useGetInstanceWithRelations("test_id", false, testService).useOneTime(),
-      {
-        wrapper,
-      }
+    const { result } = renderHookWithProviders(() =>
+      useGetInstanceWithRelations("test_id", false, testService).useOneTime()
     );
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -92,11 +77,8 @@ describe("useGetInstanceWithRelations", () => {
   });
 
   test("if the fetched instance has inter-service relation(s) in the model, then query will return the given instance with that related instance(s)", async () => {
-    const { result } = renderHook(
-      () => useGetInstanceWithRelations("child_id", false, childModel).useOneTime(),
-      {
-        wrapper,
-      }
+    const { result } = renderHookWithProviders(() =>
+      useGetInstanceWithRelations("child_id", false, childModel).useOneTime()
     );
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -155,11 +137,8 @@ describe("useGetInstanceWithRelations", () => {
         });
       })
     );
-    const { result } = renderHook(
-      () => useGetInstanceWithRelations("child_id", false, childModel).useOneTime(),
-      {
-        wrapper,
-      }
+    const { result } = renderHookWithProviders(() =>
+      useGetInstanceWithRelations("child_id", false, childModel).useOneTime()
     );
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -173,11 +152,8 @@ describe("useGetInstanceWithRelations", () => {
   });
 
   test("when instance returned has not referenced instance(s), then the query will return the given instance without interServiceRelations", async () => {
-    const { result } = renderHook(
-      () => useGetInstanceWithRelations("test_mpn_id", false, testService).useOneTime(),
-      {
-        wrapper,
-      }
+    const { result } = renderHookWithProviders(() =>
+      useGetInstanceWithRelations("test_mpn_id", false, testService).useOneTime()
     );
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));

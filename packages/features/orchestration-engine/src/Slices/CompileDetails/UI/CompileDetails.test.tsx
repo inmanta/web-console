@@ -1,12 +1,9 @@
 import { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { configureAxe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import * as Mock from "@inmanta/web-console-feature-orchestration-engine/Slices/CompileDetails/Test/mockData";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { CompileDetails } from "./CompileDetails";
 import { getDuration } from "./CompileStageReportTable";
@@ -18,19 +15,6 @@ const axe = configureAxe({
   },
 });
 
-function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider>
-          <CompileDetails id="123" />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return { component };
-}
 const server = setupTestServer();
 
 describe("CompileDetails", () => {
@@ -51,9 +35,7 @@ describe("CompileDetails", () => {
         );
       })
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(<CompileDetails id="123" />);
 
     expect(screen.getByRole("region", { name: "CompileDetailsView-Loading" })).toBeInTheDocument();
 
@@ -68,9 +50,7 @@ describe("CompileDetails", () => {
         return HttpResponse.json({ data: Mock.compileDetails });
       })
     );
-    const { component } = setup();
-
-    await render(component);
+    renderWithProviders(<CompileDetails id="123" />);
 
     expect(
       await screen.findByRole("region", { name: "CompileDetailsView-Loading" })
@@ -96,9 +76,7 @@ describe("CompileDetails", () => {
         return HttpResponse.json({ data: Mock.failedCompileDetails });
       })
     );
-    const { component } = setup();
-
-    await render(component);
+    renderWithProviders(<CompileDetails id="123" />);
 
     expect(
       await screen.findByRole("generic", {

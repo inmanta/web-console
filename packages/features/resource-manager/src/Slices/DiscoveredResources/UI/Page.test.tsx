@@ -1,44 +1,29 @@
 import { act } from "react";
 import { Page } from "@patternfly/react-core";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import { resourceManagerFeature } from "@inmanta/web-console-feature-resource-manager";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import * as DiscoveredResources from "../Test/mockData";
 import { DiscoveredResourcesPage } from ".";
 
 function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter initialEntries={[""]}>
-        <MockedDependencyProvider features={[resourceManagerFeature]}>
-          <Page>
-            <DiscoveredResourcesPage />
-          </Page>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  renderWithProviders(
+    <Page>
+      <DiscoveredResourcesPage />
+    </Page>,
+    { features: [resourceManagerFeature], initialEntries: [""] }
   );
-
-  return {
-    component,
-  };
 }
 
 describe("DiscoveredResourcesPage", () => {
   const server = setupTestServer();
 
   beforeAll(() => server.listen());
-  afterEach(() => {
-    server.resetHandlers();
-    testClient.clear();
-  });
+  afterEach(() => server.resetHandlers());
   afterAll(() => server.close());
 
   test("GIVEN Discovered Resources page WHEN the request fails THEN the title stays visible", async () => {
@@ -46,9 +31,7 @@ describe("DiscoveredResourcesPage", () => {
       http.get("/api/v2/discovered", () => HttpResponse.json({ message: "error" }, { status: 500 }))
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(screen.getByRole("heading", { level: 1, name: "Discovered Resources" })).toBeVisible();
     expect(
@@ -90,9 +73,7 @@ describe("DiscoveredResourcesPage", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const rows = await screen.findAllByRole("row", {
       name: "DiscoveredResourceRow",

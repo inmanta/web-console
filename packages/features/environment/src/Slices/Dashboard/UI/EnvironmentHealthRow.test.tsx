@@ -1,20 +1,13 @@
 import React from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { graphql } from "msw/graphql";
 import { getFeatureRoutes, RouteFactory, words } from "@inmanta/web-console-core";
 import { environmentFeature } from "@inmanta/web-console-feature-environment";
-import {
-  Environment,
-  MockedDependencyProvider,
-  Project,
-  ServerStatus,
-  stubRoute,
-} from "@inmanta/web-console-test-utils";
+import { Environment, Project, ServerStatus, stubRoute } from "@inmanta/web-console-test-utils";
 import { createGetResourcesResponse } from "@inmanta/web-console-test-utils/Data/Resource";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { EnvironmentHealthRow } from "./EnvironmentHealthRow";
 
@@ -55,15 +48,7 @@ const server = setupTestServer(
 );
 
 const setup = (routes: RouteFactory[]) =>
-  render(
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter initialEntries={["/?env=aaa"]}>
-        <MockedDependencyProvider features={[environmentFeature]} routes={routes}>
-          <EnvironmentHealthRow />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
+  renderWithProviders(<EnvironmentHealthRow />, { features: [environmentFeature], routes });
 
 const columnAction = (title: string) =>
   screen.queryByLabelText(words("dashboard.environmentHealth.viewDetails")(title));

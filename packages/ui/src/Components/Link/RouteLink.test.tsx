@@ -1,21 +1,20 @@
-import { render, screen } from "@testing-library/react";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { stubRoute } from "@inmanta/web-console-test-utils/Inject/stubRoute";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { screen } from "@testing-library/react";
+import { stubRoute } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { RouteLink } from "./RouteLink";
 
 const resourceId = "resource-1";
 
 describe("RouteLink", () => {
   test("GIVEN the route is registered THEN links to its page and keeps the current search", () => {
-    render(
-      <TestMemoryRouter initialEntries={["/?env=aaa&state.Resources.page=2"]}>
-        <MockedDependencyProvider routes={[stubRoute("ResourceDetails")]}>
-          <RouteLink kind="ResourceDetails" params={{ resourceId }}>
-            Details
-          </RouteLink>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
+    renderWithProviders(
+      <RouteLink kind="ResourceDetails" params={{ resourceId }}>
+        Details
+      </RouteLink>,
+      {
+        routes: [stubRoute("ResourceDetails")],
+        initialEntries: ["/?env=aaa&state.Resources.page=2"],
+      }
     );
 
     expect(screen.getByRole("link", { name: "Details" })).toHaveAttribute(
@@ -25,14 +24,14 @@ describe("RouteLink", () => {
   });
 
   test("GIVEN envOnly THEN keeps only the environment of the current search", () => {
-    render(
-      <TestMemoryRouter initialEntries={["/?env=aaa&state.Resources.page=2"]}>
-        <MockedDependencyProvider routes={[stubRoute("ResourceDetails")]}>
-          <RouteLink kind="ResourceDetails" params={{ resourceId }} envOnly>
-            Details
-          </RouteLink>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
+    renderWithProviders(
+      <RouteLink kind="ResourceDetails" params={{ resourceId }} envOnly>
+        Details
+      </RouteLink>,
+      {
+        routes: [stubRoute("ResourceDetails")],
+        initialEntries: ["/?env=aaa&state.Resources.page=2"],
+      }
     );
 
     expect(screen.getByRole("link", { name: "Details" }).getAttribute("href")).toMatch(
@@ -41,14 +40,10 @@ describe("RouteLink", () => {
   });
 
   test("GIVEN the route is not registered THEN shows the children without a link", () => {
-    render(
-      <TestMemoryRouter>
-        <MockedDependencyProvider>
-          <RouteLink kind="ResourceDetails" params={{ resourceId }}>
-            Details
-          </RouteLink>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
+    renderWithProviders(
+      <RouteLink kind="ResourceDetails" params={{ resourceId }}>
+        Details
+      </RouteLink>
     );
 
     expect(screen.getByText("Details")).toBeVisible();

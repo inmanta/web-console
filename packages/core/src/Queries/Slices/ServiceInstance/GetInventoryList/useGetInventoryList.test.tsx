@@ -1,19 +1,10 @@
-import React from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { renderHook, waitFor } from "@testing-library/react";
+import { waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { ServiceInstanceModel } from "@inmanta/web-console-core";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import * as ServiceInstance from "@inmanta/web-console-test-utils/Data/ServiceInstance";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { ServiceInstance } from "@inmanta/web-console-test-utils";
+import { renderHookWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { useGetInventoryList } from "./useGetInventoryList";
-
-const wrapper = ({ children }: { children: React.ReactNode }) => (
-  <QueryClientProvider client={testClient}>
-    <MockedDependencyProvider>{children}</MockedDependencyProvider>
-  </QueryClientProvider>
-);
 
 const createInstances = (service: string, count: number, from = 0): ServiceInstanceModel[] =>
   Array.from({ length: count }, (_, index) => ({
@@ -69,9 +60,9 @@ describe("useGetInventoryList", () => {
 
     server.use(servePages("big-service", all, requests));
 
-    const { result } = renderHook(() => useGetInventoryList(["big-service"]).useOneTime(), {
-      wrapper,
-    });
+    const { result } = renderHookWithProviders(() =>
+      useGetInventoryList(["big-service"]).useOneTime()
+    );
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
@@ -90,9 +81,8 @@ describe("useGetInventoryList", () => {
       servePages("service-b", createInstances("service-b", 2), requests)
     );
 
-    const { result } = renderHook(
-      () => useGetInventoryList(["service-a", "service-b"]).useOneTime(),
-      { wrapper }
+    const { result } = renderHookWithProviders(() =>
+      useGetInventoryList(["service-a", "service-b"]).useOneTime()
     );
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -120,9 +110,9 @@ describe("useGetInventoryList", () => {
       })
     );
 
-    const { result } = renderHook(() => useGetInventoryList(["looping-service"]).useOneTime(), {
-      wrapper,
-    });
+    const { result } = renderHookWithProviders(() =>
+      useGetInventoryList(["looping-service"]).useOneTime()
+    );
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
@@ -140,9 +130,9 @@ describe("useGetInventoryList", () => {
       })
     );
 
-    const { result } = renderHook(() => useGetInventoryList(["plain-service"]).useOneTime(), {
-      wrapper,
-    });
+    const { result } = renderHookWithProviders(() =>
+      useGetInventoryList(["plain-service"]).useOneTime()
+    );
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 

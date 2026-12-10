@@ -1,89 +1,51 @@
-import { QueryClientProvider } from "@tanstack/react-query";
-import { renderHook } from "@testing-library/react";
 import { words } from "@inmanta/web-console-core";
 import { defaultAuthContext } from "@inmanta/web-console-core/Auth/AuthContext";
 import { createCookie, removeCookie } from "@inmanta/web-console-core/Common/CookieHelper";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderHookWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ApiEndpoint, parseJsonResponse, parseRequiredJsonResponse, useFetchHelpers } from ".";
 
 const accessPolicyMessage = "Request is not allowed by the access policy.";
 const proxyErrorPage = "<html><body><h1>502 Bad Gateway</h1></body></html>";
 const graphqlEndpoint: ApiEndpoint = { method: "POST", path: "/api/v2/graphql" };
 
-const setup = () => {
-  const wrapper = ({ children }) => (
-    <QueryClientProvider client={testClient}>
-      <MockedDependencyProvider>{children}</MockedDependencyProvider>
-    </QueryClientProvider>
-  );
-
-  return wrapper;
-};
-
 describe("createHeaders", () => {
   it("should return headers with environment when env is defined", () => {
     const env = "1234abcd";
-    const wrapper = setup();
-
-    const { result } = renderHook(() => useFetchHelpers().createHeaders({ env }), {
-      wrapper,
-    });
+    const { result } = renderHookWithProviders(() => useFetchHelpers().createHeaders({ env }));
 
     expect(result.current.get("X-Inmanta-Tid")).toEqual(env);
   });
 
   it("should return headers with message when message is defined", () => {
-    const wrapper = setup();
-
-    const { result } = renderHook(
-      () => useFetchHelpers().createHeaders({ message: "test-message" }),
-      {
-        wrapper,
-      }
+    const { result } = renderHookWithProviders(() =>
+      useFetchHelpers().createHeaders({ message: "test-message" })
     );
 
     expect(result.current.get("message")).toEqual("test-message");
   });
 
   it("should return headers without environment when env is undefined", () => {
-    const wrapper = setup();
-
-    const { result } = renderHook(() => useFetchHelpers().createHeaders(), {
-      wrapper,
-    });
+    const { result } = renderHookWithProviders(() => useFetchHelpers().createHeaders());
 
     expect(result.current.get("X-Inmanta-Tid")).toEqual(null);
   });
 
   it("should return headers without Authorization Token when authController is disabled", () => {
-    const wrapper = setup();
-
-    const { result } = renderHook(() => useFetchHelpers().createHeaders(), {
-      wrapper,
-    });
+    const { result } = renderHookWithProviders(() => useFetchHelpers().createHeaders());
 
     expect(result.current.get("Authorization")).toEqual(null);
   });
 
   it("should return headers without Authorization Token when authHelper hook return undefined", () => {
-    const wrapper = setup();
-
-    const { result } = renderHook(() => useFetchHelpers().createHeaders(), {
-      wrapper,
-    });
+    const { result } = renderHookWithProviders(() => useFetchHelpers().createHeaders());
 
     expect(result.current.get("Authorization")).toEqual(null);
   });
 
   it("should return headers with Authorization Token when authHelper hook returns the token", () => {
     vi.spyOn(defaultAuthContext, "getToken").mockReturnValue("token");
-    const wrapper = setup();
-
     createCookie("inmanta_user", "token", 1);
-    const { result } = renderHook(() => useFetchHelpers().createHeaders(), {
-      wrapper,
-    });
+    const { result } = renderHookWithProviders(() => useFetchHelpers().createHeaders());
 
     expect(result.current.get("Authorization")).toEqual("Bearer token");
     removeCookie("inmanta_user");
@@ -92,7 +54,7 @@ describe("createHeaders", () => {
 
 describe("handleErrors", () => {
   const renderHandleErrors = () =>
-    renderHook(() => useFetchHelpers().handleErrors, { wrapper: setup() }).result.current;
+    renderHookWithProviders(() => useFetchHelpers().handleErrors).result.current;
 
   it("GIVEN a failed response with a JSON message THEN the error has that message and status", async () => {
     const handleErrors = renderHandleErrors();

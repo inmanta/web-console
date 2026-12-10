@@ -1,12 +1,11 @@
 import { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, cleanup, waitFor } from "@testing-library/react";
+import { screen, cleanup, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
-import { EnvironmentDetails, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { EnvironmentDetails } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { AgentsActionsButton } from "./AgentsActionsButton";
 
@@ -18,15 +17,9 @@ const axe = configureAxe({
 });
 
 function setup(halted: boolean = false, isDisabled: boolean = false) {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <MockedDependencyProvider env={{ ...EnvironmentDetails.env, halted }}>
-        <AgentsActionsButton isDisabled={isDisabled} />
-      </MockedDependencyProvider>
-    </QueryClientProvider>
-  );
-
-  return { component };
+  renderWithProviders(<AgentsActionsButton isDisabled={isDisabled} />, {
+    env: { ...EnvironmentDetails.env, halted },
+  });
 }
 
 async function openDropdown() {
@@ -51,9 +44,7 @@ describe("AgentsActionsButton", () => {
   });
 
   test("Given the dropdown, when the environment is not halted, it shows the pause/resume/venv actions but not the on-resume actions", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await openDropdown();
 
@@ -77,9 +68,7 @@ describe("AgentsActionsButton", () => {
   });
 
   test("Given the dropdown, when the environment is halted, it also shows the on-resume actions", async () => {
-    const { component } = setup(true);
-
-    render(component);
+    setup(true);
 
     await openDropdown();
 
@@ -124,9 +113,7 @@ describe("AgentsActionsButton", () => {
         })
       );
 
-      const { component } = setup(halted);
-
-      render(component);
+      setup(halted);
 
       await openDropdown();
 
@@ -150,9 +137,7 @@ describe("AgentsActionsButton", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await openDropdown();
 
@@ -162,9 +147,7 @@ describe("AgentsActionsButton", () => {
   });
 
   test("Given the environment is halted, then pause/resume are disabled but the on-resume actions and venv removal aren't", async () => {
-    const { component } = setup(true);
-
-    render(component);
+    setup(true);
 
     await openDropdown();
 
@@ -190,9 +173,7 @@ describe("AgentsActionsButton", () => {
   });
 
   test("Given isDisabled is true, then the whole dropdown toggle is disabled", async () => {
-    const { component } = setup(false, true);
-
-    render(component);
+    setup(false, true);
 
     expect(screen.getByRole("button", { name: words("actions") })).toBeDisabled();
 
@@ -204,9 +185,7 @@ describe("AgentsActionsButton", () => {
   });
 
   test("Given the remove all agent venvs action, when clicked, it shows a confirmation modal explaining the asynchronous nature of the action", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await openDropdown();
 
@@ -238,9 +217,7 @@ describe("AgentsActionsButton", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await openDropdown();
 
@@ -270,9 +247,7 @@ describe("AgentsActionsButton", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await openDropdown();
 
@@ -300,9 +275,7 @@ describe("AgentsActionsButton", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await openDropdown();
 

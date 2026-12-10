@@ -1,12 +1,11 @@
 import React from "react";
 import { useLocation } from "react-router";
 import { UsersIcon } from "@patternfly/react-icons";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { FeatureModule, words } from "@inmanta/web-console-core";
 import { AuthContextInterface, defaultAuthContext } from "@inmanta/web-console-core/Auth";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { EnvSelector } from "./EnvSelector";
 
 /**
@@ -53,13 +52,12 @@ const accountItems = (): string[] => {
 };
 
 const setup = (features: FeatureModule[], authHelper: AuthContextInterface) =>
-  render(
-    <TestMemoryRouter initialEntries={["/?env=aaa"]}>
-      <MockedDependencyProvider features={features} authHelper={authHelper}>
-        <EnvSelector items={[]} onSelect={vi.fn()} isOpen setIsOpen={vi.fn()} toggleText="env" />
-        <Location />
-      </MockedDependencyProvider>
-    </TestMemoryRouter>
+  renderWithProviders(
+    <>
+      <EnvSelector items={[]} onSelect={vi.fn()} isOpen setIsOpen={vi.fn()} toggleText="env" />
+      <Location />
+    </>,
+    { features, authHelper }
   );
 
 describe("EnvSelector", () => {

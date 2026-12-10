@@ -1,13 +1,11 @@
 import { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, cleanup, waitFor } from "@testing-library/react";
+import { screen, cleanup, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { defaultAuthContext } from "@inmanta/web-console-core/Auth";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { CatalogActions } from "./CatalogActions";
 
@@ -19,15 +17,7 @@ const axe = configureAxe({
 });
 
 function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <MockedDependencyProvider>
-        <CatalogActions />
-      </MockedDependencyProvider>
-    </QueryClientProvider>
-  );
-
-  return { component };
+  renderWithProviders(<CatalogActions />);
 }
 
 describe("CatalogActions", () => {
@@ -45,9 +35,7 @@ describe("CatalogActions", () => {
   });
 
   test("Given CatalogUpdateButton, when user clicks on button, it should display a modal.", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const button = screen.getByRole("button", {
       name: words("catalog.button.update"),
@@ -73,9 +61,7 @@ describe("CatalogActions", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const button = screen.getByRole("button", {
       name: words("catalog.button.update"),
@@ -99,15 +85,13 @@ describe("CatalogActions", () => {
   });
 
   test("Given CatalogUpdateButton, when user confirms update, it should fire the API call, if success, show a toaster on success and close the modal.", async () => {
-    const { component } = setup();
-
     server.use(
       http.post("/lsm/v1/exporter/export_service_definition", () => {
         return HttpResponse.json({ status: 200 });
       })
     );
 
-    render(component);
+    setup();
 
     await act(async () => {
       const results = await axe(document.body);
@@ -138,9 +122,7 @@ describe("CatalogActions", () => {
         return HttpResponse.json({ message: "Something went wrong" }, { status: 400 });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const button = screen.getByRole("button", {
       name: words("catalog.button.update"),
@@ -158,9 +140,7 @@ describe("CatalogActions", () => {
   });
 
   test("Given API documentation button, it has the right href link.", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const button = screen.getByRole("link", {
       name: "API-Documentation",
@@ -175,9 +155,7 @@ describe("CatalogActions", () => {
   test("Given API documentation button with authenticated user, it should include token in href link.", async () => {
     vi.spyOn(defaultAuthContext, "getToken").mockReturnValue("my-token");
 
-    const { component } = setup();
-
-    render(component);
+    setup();
     const button = screen.getByRole("link", {
       name: "API-Documentation",
     });

@@ -1,11 +1,8 @@
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { delay, http, HttpResponse } from "msw";
 import * as Mock from "@inmanta/web-console-feature-resource-manager/Slices/Facts/Test/mockData";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { FactsTab } from "./FactsTab";
 import { sortFactRows } from "./FactsTable";
@@ -18,19 +15,6 @@ const valueOf = (name: string) => Mock.facts.find((f) => f.name === name)?.value
 const editorShowing = (snippet: string) =>
   screen.getAllByTestId("code-editor-content").find((el) => el.textContent?.includes(snippet));
 
-function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider>
-          <FactsTab resourceId={"abc"} />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return { component };
-}
 describe("FactsTab", () => {
   const server = setupTestServer();
 
@@ -47,9 +31,7 @@ describe("FactsTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(<FactsTab resourceId={"abc"} />);
 
     expect(screen.getByRole("region", { name: "Facts-Loading" })).toBeInTheDocument();
 
@@ -64,9 +46,7 @@ describe("FactsTab", () => {
         return HttpResponse.json(Mock.factsResponse);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(<FactsTab resourceId={"abc"} />);
 
     expect(await screen.findByRole("region", { name: "Facts-Loading" })).toBeInTheDocument();
 
@@ -75,9 +55,7 @@ describe("FactsTab", () => {
 
   test("Given the FactsTab When a fact has a JSON value Then it expands into the formatted editor", async () => {
     server.use(http.get("/api/v2/resource/abc/facts", () => HttpResponse.json(Mock.factsResponse)));
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(<FactsTab resourceId={"abc"} />);
 
     await userEvent.click(await screen.findByRole("button", { name: valueOf("jsonValueFact") }));
 
@@ -88,9 +66,7 @@ describe("FactsTab", () => {
 
   test("Given the FactsTab When a fact has an XML value Then it expands into the formatted editor", async () => {
     server.use(http.get("/api/v2/resource/abc/facts", () => HttpResponse.json(Mock.factsResponse)));
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(<FactsTab resourceId={"abc"} />);
 
     await userEvent.click(await screen.findByRole("button", { name: valueOf("xmlValueFact") }));
 

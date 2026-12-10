@@ -1,21 +1,11 @@
-import React from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { renderHook, waitFor } from "@testing-library/react";
+import { waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { FormSuggestion, words } from "@inmanta/web-console-core";
 import { SUGGESTION_NAMESPACES } from "@inmanta/web-console-core/FormState/Suggestions";
-import { EnvironmentDetails, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { EnvironmentDetails } from "@inmanta/web-console-test-utils";
+import { renderHookWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { useSuggestedValues } from "./useSuggestedValues";
-
-const wrapper = ({ children }: { children: React.ReactNode }) => {
-  return (
-    <QueryClientProvider client={testClient}>
-      <MockedDependencyProvider>{children}</MockedDependencyProvider>
-    </QueryClientProvider>
-  );
-};
 
 const parameters = (parameter_name: string): FormSuggestion => ({
   type: "parameters",
@@ -61,12 +51,10 @@ describe("useSuggestedValues templated parameter names", () => {
   afterAll(() => server.close());
 
   test("GIVEN a templated parameter_name WHEN the context provides the variable THEN the resolved parameter is fetched", async () => {
-    const { result } = renderHook(
-      () =>
-        useSuggestedValues(parameters("files_${entity_type}"), {
-          entity_type: "Connection",
-        }).useOneTime(),
-      { wrapper }
+    const { result } = renderHookWithProviders(() =>
+      useSuggestedValues(parameters("files_${entity_type}"), {
+        entity_type: "Connection",
+      }).useOneTime()
     );
 
     await waitFor(() =>
@@ -77,19 +65,15 @@ describe("useSuggestedValues templated parameter names", () => {
   });
 
   test("GIVEN two different contexts THEN each fetches and caches its own parameter", async () => {
-    const { result: connection } = renderHook(
-      () =>
-        useSuggestedValues(parameters("files_${entity_type}"), {
-          entity_type: "Connection",
-        }).useOneTime(),
-      { wrapper }
+    const { result: connection } = renderHookWithProviders(() =>
+      useSuggestedValues(parameters("files_${entity_type}"), {
+        entity_type: "Connection",
+      }).useOneTime()
     );
-    const { result: router } = renderHook(
-      () =>
-        useSuggestedValues(parameters("files_${entity_type}"), {
-          entity_type: "Router",
-        }).useOneTime(),
-      { wrapper }
+    const { result: router } = renderHookWithProviders(() =>
+      useSuggestedValues(parameters("files_${entity_type}"), {
+        entity_type: "Router",
+      }).useOneTime()
     );
 
     await waitFor(() =>
@@ -107,12 +91,10 @@ describe("useSuggestedValues templated parameter names", () => {
   });
 
   test("GIVEN a name depending on ${instance_id} WHEN the context has no instance id (create form) THEN nothing is fetched and there are no suggestions", async () => {
-    const { result } = renderHook(
-      () =>
-        useSuggestedValues(parameters("files_${instance_id}"), {
-          entity_type: "Connection",
-        }).useOneTime(),
-      { wrapper }
+    const { result } = renderHookWithProviders(() =>
+      useSuggestedValues(parameters("files_${instance_id}"), {
+        entity_type: "Connection",
+      }).useOneTime()
     );
 
     await waitFor(() => expect(result.current.isLoading).toBe(false));
@@ -123,13 +105,11 @@ describe("useSuggestedValues templated parameter names", () => {
   });
 
   test("GIVEN a name depending on ${instance_id} WHEN the context has an instance id (edit form) THEN the resolved parameter is fetched", async () => {
-    const { result } = renderHook(
-      () =>
-        useSuggestedValues(parameters("files_${instance_id}"), {
-          entity_type: "Connection",
-          instance_id: "0fd8d40c",
-        }).useOneTime(),
-      { wrapper }
+    const { result } = renderHookWithProviders(() =>
+      useSuggestedValues(parameters("files_${instance_id}"), {
+        entity_type: "Connection",
+        instance_id: "0fd8d40c",
+      }).useOneTime()
     );
 
     await waitFor(() =>
@@ -141,12 +121,10 @@ describe("useSuggestedValues templated parameter names", () => {
 
   test("GIVEN a substituted value with special characters THEN it is URL-encoded in the request", async () => {
     const identifyingValue = "site A/berlin";
-    const { result } = renderHook(
-      () =>
-        useSuggestedValues(parameters("files_${identifying_attribute}"), {
-          identifying_attribute: identifyingValue,
-        }).useOneTime(),
-      { wrapper }
+    const { result } = renderHookWithProviders(() =>
+      useSuggestedValues(parameters("files_${identifying_attribute}"), {
+        identifying_attribute: identifyingValue,
+      }).useOneTime()
     );
 
     await waitFor(() =>
@@ -161,10 +139,10 @@ describe("useSuggestedValues templated parameter names", () => {
   });
 
   test("GIVEN a source value changing in quick succession THEN only the settled name is fetched (debounced)", async () => {
-    const { rerender } = renderHook(
+    const { rerender } = renderHookWithProviders(
       ({ context }) =>
         useSuggestedValues(parameters("files_${identifying_attribute}"), context).useOneTime(),
-      { wrapper, initialProps: { context: {} as Record<string, string> } }
+      { initialProps: { context: {} as Record<string, string> } }
     );
 
     // Simulate typing into the identifying-attribute field: several updates
@@ -182,12 +160,10 @@ describe("useSuggestedValues templated parameter names", () => {
   });
 
   test("GIVEN an unknown ${...} namespace THEN a model error is surfaced and nothing is fetched", async () => {
-    const { result } = renderHook(
-      () =>
-        useSuggestedValues(parameters("files_${entity_typo}"), {
-          entity_type: "Connection",
-        }).useOneTime(),
-      { wrapper }
+    const { result } = renderHookWithProviders(() =>
+      useSuggestedValues(parameters("files_${entity_typo}"), {
+        entity_type: "Connection",
+      }).useOneTime()
     );
 
     // Reported as a model error (distinct from a query/fetch error), never fetched.
@@ -202,14 +178,12 @@ describe("useSuggestedValues templated parameter names", () => {
   });
 
   test("GIVEN a ${form.*} reference WHEN the form provides the value THEN the resolved parameter is fetched", async () => {
-    const { result } = renderHook(
-      () =>
-        useSuggestedValues(
-          parameters("files_${form.site}"),
-          {},
-          { form: { site: "brussels" }, self: {} }
-        ).useOneTime(),
-      { wrapper }
+    const { result } = renderHookWithProviders(() =>
+      useSuggestedValues(
+        parameters("files_${form.site}"),
+        {},
+        { form: { site: "brussels" }, self: {} }
+      ).useOneTime()
     );
 
     await waitFor(() =>
@@ -221,14 +195,8 @@ describe("useSuggestedValues templated parameter names", () => {
   });
 
   test("GIVEN a ${form.*} reference WHEN the source has no value THEN the dependency is unresolved and nothing is fetched", async () => {
-    const { result } = renderHook(
-      () =>
-        useSuggestedValues(
-          parameters("files_${form.site}"),
-          {},
-          { form: {}, self: {} }
-        ).useOneTime(),
-      { wrapper }
+    const { result } = renderHookWithProviders(() =>
+      useSuggestedValues(parameters("files_${form.site}"), {}, { form: {}, self: {} }).useOneTime()
     );
 
     await waitFor(() => expect(result.current.isLoading).toBe(false));
@@ -274,12 +242,10 @@ describe("useSuggestedValues graphql flavor", () => {
   afterAll(() => server.close());
 
   test("GIVEN label + value projections THEN nodes are projected into { label, value }[]", async () => {
-    const { result } = renderHook(
-      () =>
-        useSuggestedValues(
-          graphql({ root: "environments", label: "candidate_attributes.network_name", value: "id" })
-        ).useOneTime(),
-      { wrapper }
+    const { result } = renderHookWithProviders(() =>
+      useSuggestedValues(
+        graphql({ root: "environments", label: "candidate_attributes.network_name", value: "id" })
+      ).useOneTime()
     );
 
     await waitFor(() =>
@@ -294,9 +260,8 @@ describe("useSuggestedValues graphql flavor", () => {
   });
 
   test("GIVEN a value-only projection THEN a list of values is produced", async () => {
-    const { result } = renderHook(
-      () => useSuggestedValues(graphql({ root: "environments", value: "id" })).useOneTime(),
-      { wrapper }
+    const { result } = renderHookWithProviders(() =>
+      useSuggestedValues(graphql({ root: "environments", value: "id" })).useOneTime()
     );
 
     await waitFor(() =>
@@ -307,17 +272,15 @@ describe("useSuggestedValues graphql flavor", () => {
   });
 
   test("GIVEN a ${...} filter value THEN it is resolved into the sent query", async () => {
-    const { result } = renderHook(
-      () =>
-        useSuggestedValues(
-          graphql({
-            root: "environments",
-            filter: { name: "${entity_type}" },
-            value: "id",
-          }),
-          { entity_type: "network" }
-        ).useOneTime(),
-      { wrapper }
+    const { result } = renderHookWithProviders(() =>
+      useSuggestedValues(
+        graphql({
+          root: "environments",
+          filter: { name: "${entity_type}" },
+          value: "id",
+        }),
+        { entity_type: "network" }
+      ).useOneTime()
     );
 
     await waitFor(() => expect(result.current.data).not.toBeNull());
@@ -325,16 +288,14 @@ describe("useSuggestedValues graphql flavor", () => {
   });
 
   test("GIVEN a ${environment} filter value THEN the active environment UUID is filled in without a caller-supplied value", async () => {
-    const { result } = renderHook(
-      () =>
-        useSuggestedValues(
-          graphql({
-            root: "environments",
-            filter: { environment: "${environment}" },
-            value: "id",
-          })
-        ).useOneTime(),
-      { wrapper }
+    const { result } = renderHookWithProviders(() =>
+      useSuggestedValues(
+        graphql({
+          root: "environments",
+          filter: { environment: "${environment}" },
+          value: "id",
+        })
+      ).useOneTime()
     );
 
     await waitFor(() => expect(result.current.data).not.toBeNull());
@@ -344,12 +305,10 @@ describe("useSuggestedValues graphql flavor", () => {
   });
 
   test("GIVEN a non-navigational projection path THEN a model error is surfaced and nothing is fetched", async () => {
-    const { result } = renderHook(
-      () =>
-        useSuggestedValues(
-          graphql({ root: "environments", label: "endpoints[*].name", value: "id" })
-        ).useOneTime(),
-      { wrapper }
+    const { result } = renderHookWithProviders(() =>
+      useSuggestedValues(
+        graphql({ root: "environments", label: "endpoints[*].name", value: "id" })
+      ).useOneTime()
     );
 
     expect(result.current.modelError).toEqual(
@@ -360,16 +319,14 @@ describe("useSuggestedValues graphql flavor", () => {
   });
 
   test("GIVEN a filter key that isn't a valid GraphQL field name THEN a model error is surfaced and nothing is fetched", async () => {
-    const { result } = renderHook(
-      () =>
-        useSuggestedValues(
-          graphql({
-            root: "environments",
-            filter: { "candidate_attributes.site": "brussels" },
-            value: "id",
-          })
-        ).useOneTime(),
-      { wrapper }
+    const { result } = renderHookWithProviders(() =>
+      useSuggestedValues(
+        graphql({
+          root: "environments",
+          filter: { "candidate_attributes.site": "brussels" },
+          value: "id",
+        })
+      ).useOneTime()
     );
 
     expect(result.current.modelError).toEqual(
@@ -380,17 +337,15 @@ describe("useSuggestedValues graphql flavor", () => {
   });
 
   test("GIVEN a filter depending on ${instance_id} WHEN absent (create form) THEN nothing is fetched", async () => {
-    const { result } = renderHook(
-      () =>
-        useSuggestedValues(
-          graphql({
-            root: "environments",
-            filter: { name: "${instance_id}" },
-            value: "id",
-          }),
-          { entity_type: "network" }
-        ).useOneTime(),
-      { wrapper }
+    const { result } = renderHookWithProviders(() =>
+      useSuggestedValues(
+        graphql({
+          root: "environments",
+          filter: { name: "${instance_id}" },
+          value: "id",
+        }),
+        { entity_type: "network" }
+      ).useOneTime()
     );
 
     await waitFor(() => expect(result.current.isLoading).toBe(false));
@@ -400,23 +355,21 @@ describe("useSuggestedValues graphql flavor", () => {
   });
 
   test("GIVEN a graphql flavor without a query THEN a model error is surfaced", async () => {
-    const { result } = renderHook(() => useSuggestedValues(graphql(undefined)).useOneTime(), {
-      wrapper,
-    });
+    const { result } = renderHookWithProviders(() =>
+      useSuggestedValues(graphql(undefined)).useOneTime()
+    );
 
     expect(result.current.modelError).toEqual(words("inventory.form.suggestions.invalidQuery"));
     expect(sentQueries).toEqual([]);
   });
 
   test("GIVEN a ${form.*} filter reference WHEN the form provides the value THEN it is resolved into the sent query", async () => {
-    const { result } = renderHook(
-      () =>
-        useSuggestedValues(
-          graphql({ root: "environments", filter: { name: "${form.site}" }, value: "id" }),
-          {},
-          { form: { site: "brussels" }, self: {} }
-        ).useOneTime(),
-      { wrapper }
+    const { result } = renderHookWithProviders(() =>
+      useSuggestedValues(
+        graphql({ root: "environments", filter: { name: "${form.site}" }, value: "id" }),
+        {},
+        { form: { site: "brussels" }, self: {} }
+      ).useOneTime()
     );
 
     await waitFor(() => expect(result.current.data).not.toBeNull());
@@ -426,14 +379,12 @@ describe("useSuggestedValues graphql flavor", () => {
   });
 
   test("GIVEN a ${form.*} filter reference WHEN the source has no value THEN the dependency is unresolved and nothing is fetched", async () => {
-    const { result } = renderHook(
-      () =>
-        useSuggestedValues(
-          graphql({ root: "environments", filter: { name: "${form.site}" }, value: "id" }),
-          {},
-          { form: {}, self: {} }
-        ).useOneTime(),
-      { wrapper }
+    const { result } = renderHookWithProviders(() =>
+      useSuggestedValues(
+        graphql({ root: "environments", filter: { name: "${form.site}" }, value: "id" }),
+        {},
+        { form: {}, self: {} }
+      ).useOneTime()
     );
 
     await waitFor(() => expect(result.current.isLoading).toBe(false));
@@ -444,14 +395,12 @@ describe("useSuggestedValues graphql flavor", () => {
   });
 
   test("GIVEN a ${self.*} reference THEN it resolves against the field's own sub-tree, not the form root", async () => {
-    const { result } = renderHook(
-      () =>
-        useSuggestedValues(
-          graphql({ root: "environments", filter: { name: "${self.site}" }, value: "id" }),
-          {},
-          { form: { site: "form-level" }, self: { site: "self-level" } }
-        ).useOneTime(),
-      { wrapper }
+    const { result } = renderHookWithProviders(() =>
+      useSuggestedValues(
+        graphql({ root: "environments", filter: { name: "${self.site}" }, value: "id" }),
+        {},
+        { form: { site: "form-level" }, self: { site: "self-level" } }
+      ).useOneTime()
     );
 
     await waitFor(() => expect(result.current.data).not.toBeNull());
@@ -461,14 +410,14 @@ describe("useSuggestedValues graphql flavor", () => {
   });
 
   test("GIVEN a cascading source changing THEN the query re-runs with the new value (debounced)", async () => {
-    const { rerender } = renderHook(
+    const { rerender } = renderHookWithProviders(
       ({ scopes }) =>
         useSuggestedValues(
           graphql({ root: "environments", filter: { name: "${form.site}" }, value: "id" }),
           {},
           scopes
         ).useOneTime(),
-      { wrapper, initialProps: { scopes: { form: { site: "brussels" }, self: {} } } }
+      { initialProps: { scopes: { form: { site: "brussels" }, self: {} } } }
     );
 
     await waitFor(() => expect(sentQueries).toEqual([expect.stringContaining('name: "brussels"')]));

@@ -1,13 +1,11 @@
 import { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import { orchestrationEngineFeature } from "@inmanta/web-console-feature-orchestration-engine";
-import { MockedDependencyProvider, Resource } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { Resource } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
 
@@ -19,17 +17,7 @@ const axe = configureAxe({
 });
 
 function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider features={[orchestrationEngineFeature]}>
-          <Page version="123" />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return { component };
+  renderWithProviders(<Page version="123" />, { features: [orchestrationEngineFeature] });
 }
 describe("DesiredStateDetails", () => {
   const server = setupTestServer();
@@ -39,7 +27,6 @@ describe("DesiredStateDetails", () => {
   });
   afterEach(() => {
     server.resetHandlers();
-    testClient.clear();
   });
   afterAll(() => {
     server.close();
@@ -51,9 +38,7 @@ describe("DesiredStateDetails", () => {
         return HttpResponse.json(Resource.responseFromVersion);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(screen.getByRole("region", { name: "VersionResourcesTable-Loading" })).toBeVisible();
     expect(screen.getByRole("heading", { level: 1, name: "Details" })).toBeVisible();
@@ -75,9 +60,7 @@ describe("DesiredStateDetails", () => {
         });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await waitFor(() => {
       expect(
@@ -105,9 +88,7 @@ describe("DesiredStateDetails", () => {
         );
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("region", {
@@ -129,9 +110,7 @@ describe("DesiredStateDetails", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("grid", {
@@ -174,9 +153,7 @@ describe("DesiredStateDetails", () => {
         });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
     await screen.findByRole("grid", { name: "VersionResourcesTable-Success" });
     expect(await screen.findAllByLabelText("Resource Table Row")).toHaveLength(6);
 
