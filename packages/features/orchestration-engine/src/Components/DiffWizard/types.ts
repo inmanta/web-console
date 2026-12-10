@@ -1,12 +1,7 @@
 import { ComponentType } from "react";
 import { LabelProps } from "@patternfly/react-core";
-import {
-  CheckSquareIcon,
-  CircleIcon,
-  PlusIcon,
-  QuestionIcon,
-  TrashIcon,
-} from "@patternfly/react-icons";
+import { CheckSquareIcon, PlusIcon, QuestionIcon, TrashIcon } from "@patternfly/react-icons";
+import { VscDiffModified } from "react-icons/vsc";
 import { Diff } from "@inmanta/web-console-core";
 
 export interface Item {
@@ -61,12 +56,12 @@ export const DIFF_STATUS_LABEL_COLORS: Record<Diff.Status, LabelProps["color"]> 
 };
 
 /**
- * The icon of each diff status in its label: a dot for modified, a plus for added, a trash can for
+ * The icon of each diff status in its label: an outlined box with a dot for modified, a plus for added, a trash can for
  * deleted, a question mark for the statuses the diff couldn't be determined for, a checked box for
  * unmodified.
  */
 export const DIFF_STATUS_ICONS: Record<Diff.Status, ComponentType> = {
-  modified: CircleIcon,
+  modified: VscDiffModified,
   added: PlusIcon,
   deleted: TrashIcon,
   agent_down: QuestionIcon,
