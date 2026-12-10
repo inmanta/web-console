@@ -1,15 +1,13 @@
 import React, { act } from "react";
 import { Page } from "@patternfly/react-core";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { HttpResponse, http } from "msw";
 import { ServiceModel, words } from "@inmanta/web-console-core";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
-import { MockedDependencyProvider, Environment, Service } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { Environment, Service } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import {
   aviVirtualIp,
@@ -26,21 +24,12 @@ import { ServiceCatalogPage } from ".";
 const [env1] = Environment.filterable.map((env) => env.id);
 
 function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter initialEntries={["/lsm/catalog?env=" + env1]}>
-        <MockedDependencyProvider features={[lsmFeature]}>
-          <Page>
-            <ServiceCatalogPage />
-          </Page>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  renderWithProviders(
+    <Page>
+      <ServiceCatalogPage />
+    </Page>,
+    { features: [lsmFeature], initialEntries: ["/lsm/catalog?env=" + env1] }
   );
-
-  return {
-    component,
-  };
 }
 
 describe("ServiceCatalog", () => {
@@ -63,9 +52,7 @@ describe("ServiceCatalog", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("region", { name: "ServiceCatalog-Loading" })
@@ -89,9 +76,7 @@ describe("ServiceCatalog", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("generic", { name: "ServiceCatalog-Success" })
@@ -111,9 +96,7 @@ describe("ServiceCatalog", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const networkList = await screen.findByRole("list", {
       name: router.entity_annotations?.web_group,
@@ -136,9 +119,7 @@ describe("ServiceCatalog", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const list = await screen.findByRole("list", { name: words("catalog.title") });
 
@@ -175,9 +156,7 @@ describe("ServiceCatalog", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await screen.findByTestId(linuxVm.name + "-item");
 
@@ -210,9 +189,7 @@ describe("ServiceCatalog", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await screen.findByTestId(linuxVm.name + "-item");
 
@@ -237,9 +214,7 @@ describe("ServiceCatalog", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await screen.findByTestId(linuxVm.name + "-item");
 
@@ -265,9 +240,7 @@ describe("ServiceCatalog", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await screen.findByTestId(linuxVm.name + "-item");
 
@@ -288,9 +261,7 @@ describe("ServiceCatalog", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("generic", { name: "ServiceCatalog-Success" })
@@ -326,9 +297,7 @@ describe("ServiceCatalog", () => {
         })
       );
 
-      const { component } = setup();
-
-      render(component);
+      setup();
 
       await userEvent.click(await screen.findByLabelText("Actions-dropdown"));
       await userEvent.click(screen.getByLabelText(Service.a.name + "-deleteButton"));
@@ -353,9 +322,7 @@ describe("ServiceCatalog", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("generic", { name: "ServiceCatalog-Empty" })

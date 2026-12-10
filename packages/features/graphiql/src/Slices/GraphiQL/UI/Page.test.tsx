@@ -1,12 +1,9 @@
 import React from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { graphiqlFeature } from "@inmanta/web-console-feature-graphiql";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
 
@@ -19,17 +16,10 @@ vi.mock("graphiql", () => ({
 }));
 
 function setup(search = "") {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter initialEntries={[`/graphiql${search}`]}>
-        <MockedDependencyProvider features={[graphiqlFeature]}>
-          <Page />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return { component };
+  renderWithProviders(<Page />, {
+    initialEntries: [`/graphiql${search}`],
+    features: [graphiqlFeature],
+  });
 }
 
 describe("GraphiQL Page", () => {
@@ -42,8 +32,7 @@ describe("GraphiQL Page", () => {
   afterAll(() => server.close());
 
   test("renders the page heading", async () => {
-    const { component } = setup();
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("heading", { name: words("graphiql.title") })
@@ -51,22 +40,19 @@ describe("GraphiQL Page", () => {
   });
 
   test("renders the GraphiQL editor", async () => {
-    const { component } = setup();
-    render(component);
+    setup();
 
     expect(await screen.findByTestId("graphiql-editor")).toBeInTheDocument();
   });
 
   test("GIVEN the page THEN the editor only has the history plugin, not the query builder or collections", async () => {
-    const { component } = setup();
-    render(component);
+    setup();
 
     expect(await screen.findByTestId("graphiql-editor")).toHaveAttribute("data-plugins", "History");
   });
 
   test("renders correctly with an env query param", async () => {
-    const { component } = setup("?env=test-env-id");
-    render(component);
+    setup("?env=test-env-id");
 
     expect(
       await screen.findByRole("heading", { name: words("graphiql.title") })
@@ -81,8 +67,7 @@ describe("GraphiQL Page", () => {
       )
     );
 
-    const { component } = setup();
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("heading", { name: words("graphiql.title") })

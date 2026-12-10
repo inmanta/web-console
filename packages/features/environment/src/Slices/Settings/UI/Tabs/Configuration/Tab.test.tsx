@@ -1,13 +1,11 @@
 import { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
-import { EnvironmentSettings, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { EnvironmentSettings } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Tab } from "./Tab";
 
@@ -19,17 +17,7 @@ const axe = configureAxe({
 });
 
 function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter initialEntries={["/?env=env"]}>
-        <MockedDependencyProvider>
-          <Tab environmentId="env" />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return { component };
+  renderWithProviders(<Tab environmentId="env" />, { initialEntries: ["/?env=env"] });
 }
 describe("ConfigurationTab", () => {
   const server = setupTestServer();
@@ -53,9 +41,7 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const row = await screen.findByRole("row", {
       name: "Row-agent_trigger_method_on_auto_deploy",
@@ -94,9 +80,7 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const row = await screen.findByRole("row", {
       name: "Row-autostart_agent_map",
@@ -131,9 +115,7 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const row = await screen.findByRole("row", {
       name: "Row-agent_trigger_method_on_auto_deploy",
@@ -169,9 +151,7 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const row = await screen.findByRole("row", {
       name: "Row-auto_deploy",
@@ -201,9 +181,7 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const row = await screen.findByRole("row", {
       name: "Row-autostart_agent_deploy_interval",
@@ -229,9 +207,7 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const row = await screen.findByRole("row", {
       name: "Row-recompile_backoff",
@@ -257,9 +233,7 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const row = await screen.findByRole("row", {
       name: "Row-auto_full_compile",
@@ -302,9 +276,7 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const row = await screen.findByRole("row", {
       name: "Row-autostart_agent_map",
@@ -351,9 +323,7 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const row = await screen.findByRole("row", {
       name: "Row-agent_trigger_method_on_auto_deploy",
@@ -397,9 +367,7 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const row = await screen.findByRole("row", {
       name: "Row-auto_deploy",
@@ -441,9 +409,7 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const row = await screen.findByRole("row", {
       name: "Row-autostart_agent_interval",
@@ -489,9 +455,7 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const row = await screen.findByRole("row", {
       name: "Row-recompile_backoff",
@@ -537,9 +501,7 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const row = await screen.findByRole("row", {
       name: "Row-auto_full_compile",
@@ -567,9 +529,7 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const row = await screen.findByRole("row", {
       name: "Row-an_unknown_setting_type",
@@ -600,9 +560,7 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const row = await screen.findByRole("row", {
       name: "Row-auto_deploy",
@@ -644,9 +602,7 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const row = await screen.findByRole("row", {
       name: "Row-auto_deploy",
@@ -682,9 +638,7 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const row = await screen.findByRole("row", {
       name: "Row-auto_deploy",
@@ -733,9 +687,7 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const row = await screen.findByRole("row", {
       name: "Row-autostart_agent_map",

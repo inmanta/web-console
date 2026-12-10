@@ -1,11 +1,9 @@
 import React from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
-import { MockedDependencyProvider, stubRoute } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { stubRoute } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { PageBreadcrumbs } from "./PageBreadcrumbs";
 
 const required = { environmentRole: "Required" } as const;
@@ -26,32 +24,17 @@ const routes = [
   }),
 ];
 
-function setup(initialEntries?: string[]) {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <MockedDependencyProvider routes={routes}>
-        <TestMemoryRouter initialEntries={initialEntries}>
-          <PageBreadcrumbs />
-        </TestMemoryRouter>
-      </MockedDependencyProvider>
-    </QueryClientProvider>
-  );
-
-  return { component };
-}
+const setup = (initialEntries: string[]) =>
+  renderWithProviders(<PageBreadcrumbs />, { routes, initialEntries });
 
 test("GIVEN Breadcrumbs WHEN url is '/' THEN 0 Breadcrumbs are shown", () => {
-  const { component } = setup(["/"]);
-
-  render(component);
+  setup(["/"]);
 
   expect(screen.queryByRole("listitem", { name: "BreadcrumbItem" })).not.toBeInTheDocument();
 });
 
 test("GIVEN Breadcrumbs WHEN url is '/lsm/catalog' THEN plain Catalog Breadcrumb is shown", () => {
-  const { component } = setup(["/lsm/catalog"]);
-
-  render(component);
+  setup(["/lsm/catalog"]);
 
   const crumbs = screen.getAllByRole("listitem", { name: "BreadcrumbItem" });
 
@@ -63,9 +46,7 @@ test("GIVEN Breadcrumbs WHEN url is '/lsm/catalog' THEN plain Catalog Breadcrumb
 });
 
 test("GIVEN Breadcrumbs WHEN url is '/lsm/catalog/service/inventory' THEN linked Catalog Breadcrumb and plain Inventory breadcrumb is shown", () => {
-  const { component } = setup(["/lsm/catalog/service/inventory"]);
-
-  render(component);
+  setup(["/lsm/catalog/service/inventory"]);
   const crumbs = screen.getAllByRole("listitem", { name: "BreadcrumbItem" });
 
   expect(crumbs.length).toEqual(3);
@@ -77,18 +58,14 @@ test("GIVEN Breadcrumbs WHEN url is '/lsm/catalog/service/inventory' THEN linked
 });
 
 test("GIVEN Breadcrumbs on Inventory WHEN url contains env THEN catalog breadcrumb link also contains env", () => {
-  const { component } = setup(["/lsm/catalog/service/inventory?env=env1"]);
-
-  render(component);
+  setup(["/lsm/catalog/service/inventory?env=env1"]);
   const link = screen.getByRole("link", { name: "Service Catalog" });
 
   expect(link).toHaveAttribute("href", "/lsm/catalog?env=env1");
 });
 
 test("GIVEN Breadcrumbs on Inventory WHEN user clicks catalog breadcrumb link THEN only plain catalog breadcrumb is shown", async () => {
-  const { component } = setup(["/lsm/catalog/service/inventory?env=env1"]);
-
-  render(component);
+  setup(["/lsm/catalog/service/inventory?env=env1"]);
   const crumbsBefore = screen.getAllByRole("listitem", {
     name: "BreadcrumbItem",
   });
@@ -112,9 +89,7 @@ test("GIVEN Breadcrumbs on Inventory WHEN user clicks catalog breadcrumb link TH
 });
 
 test("GIVEN Breadcrumbs on Add Instance WHEN user clicks inventory breadcrumb link THEN Add instance breadcrumb is removed", async () => {
-  const { component } = setup(["/lsm/catalog/service/inventory/add?env=env1"]);
-
-  render(component);
+  setup(["/lsm/catalog/service/inventory/add?env=env1"]);
   const crumbsBefore = screen.getAllByRole("listitem", {
     name: "BreadcrumbItem",
   });
@@ -136,8 +111,7 @@ test("GIVEN Breadcrumbs on Add Instance WHEN user clicks inventory breadcrumb li
 
 test("GIVEN Breadcrumbs WHEN service name is encoded THEN decoded label is shown", () => {
   const url = "/lsm/catalog/basic%20service/inventory";
-  const { component } = setup([url]);
-  render(component);
+  setup([url]);
 
   const crumbs = screen.getAllByRole("listitem", { name: "BreadcrumbItem" });
   const [, , inventoryCrumb] = crumbs;
@@ -153,8 +127,7 @@ test("GIVEN Breadcrumbs WHEN navigating to a url built by RouteManager.getUrl fo
   // "Parent 1" would come back out as "Parent%201" in the breadcrumbs instead of "Parent 1".
   const routeManager = PrimaryRouteManager("", routes);
   const url = routeManager.getUrl("Inventory", { service: "Parent 1" });
-  const { component } = setup([url]);
-  render(component);
+  setup([url]);
 
   const crumbs = screen.getAllByRole("listitem", { name: "BreadcrumbItem" });
   const [, , inventoryCrumb] = crumbs;

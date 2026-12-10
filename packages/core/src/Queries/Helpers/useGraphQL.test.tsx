@@ -1,10 +1,7 @@
-import { QueryClientProvider } from "@tanstack/react-query";
-import { renderHook } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { TypedDocumentString } from "@inmanta/web-console-core/Domain/GraphQL/generated/graphql";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderHookWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { GraphQLResponseBody, useGraphQLRequest } from "./useGraphQL";
 
@@ -14,17 +11,11 @@ const environmentsBody: GraphQLResponseBody<typeof environmentsData> = {
   data: { data: environmentsData, errors: null, extensions: {} },
 };
 
-const wrapper = ({ children }) => (
-  <QueryClientProvider client={testClient}>
-    <MockedDependencyProvider>{children}</MockedDependencyProvider>
-  </QueryClientProvider>
-);
-
 const environmentsQuery = new TypedDocumentString<typeof environmentsData, Record<string, never>>(
   "query { environments { edges { node { id } } } }"
 );
 
-const renderExecute = () => renderHook(() => useGraphQLRequest(), { wrapper }).result.current;
+const renderExecute = () => renderHookWithProviders(() => useGraphQLRequest()).result.current;
 
 describe("useGraphQLRequest", () => {
   const server = setupTestServer();

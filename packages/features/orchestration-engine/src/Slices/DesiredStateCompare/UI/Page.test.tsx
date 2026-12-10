@@ -1,7 +1,6 @@
 import { act } from "react";
 import { Route, Routes, useLocation } from "react-router";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { delay, http, HttpResponse } from "msw";
@@ -17,14 +16,9 @@ import {
 } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/Test/resourceListQueries";
 import { mockResourceListViewport } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/Test/resourceListViewport";
 import { getAttributeValueOrId } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/helpers";
-import {
-  MockedDependencyProvider,
-  DesiredStateDiff,
-  stubRoute,
-} from "@inmanta/web-console-test-utils";
+import { DesiredStateDiff, stubRoute } from "@inmanta/web-console-test-utils";
 import * as DesiredStateVersionsMock from "@inmanta/web-console-test-utils/Data/DesiredStateVersions";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { path } from "../Core/Route";
 import { Page } from "./Page";
@@ -134,25 +128,19 @@ const getModelVersionOption = (modelVersion: number | string): HTMLElement => {
 };
 
 function setup(search = `?env=${environment}`) {
-  const component = (
-    <TestMemoryRouter
-      initialEntries={[`/desiredstate/compare/${fromModelVersion}/${toModelVersion}${search}`]}
-    >
-      <QueryClientProvider client={testClient}>
-        <MockedDependencyProvider
-          features={[orchestrationEngineFeature]}
-          routes={[...getFeatureRoutes([orchestrationEngineFeature]), stubRoute("ResourceDetails")]}
-        >
-          <Routes>
-            <Route path={path} element={<Page />} />
-          </Routes>
-          <LocationProbe />
-        </MockedDependencyProvider>
-      </QueryClientProvider>
-    </TestMemoryRouter>
+  renderWithProviders(
+    <>
+      <Routes>
+        <Route path={path} element={<Page />} />
+      </Routes>
+      <LocationProbe />
+    </>,
+    {
+      initialEntries: [`/desiredstate/compare/${fromModelVersion}/${toModelVersion}${search}`],
+      features: [orchestrationEngineFeature],
+      routes: [...getFeatureRoutes([orchestrationEngineFeature]), stubRoute("ResourceDetails")],
+    }
   );
-
-  return { component };
 }
 
 describe("DesiredStateCompare", () => {
@@ -195,9 +183,7 @@ describe("DesiredStateCompare", () => {
   });
 
   test("GIVEN DesiredStateCompare THEN the header shows both model versions in their selects", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await findModelVersionSelect("from", fromModelVersion);
     await findModelVersionSelect("to", toModelVersion);
@@ -217,9 +203,7 @@ describe("DesiredStateCompare", () => {
         return HttpResponse.json({ data, links: { self: url.pathname } });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await findModelVersionSelect("from", fromModelVersion);
     await userEvent.click(await findModelVersionSelect("to", toModelVersion));
@@ -244,9 +228,7 @@ describe("DesiredStateCompare", () => {
         return HttpResponse.json({ data, links: { self: url.pathname } });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await findModelVersionSelect("from", fromModelVersion);
   });
@@ -257,9 +239,7 @@ describe("DesiredStateCompare", () => {
         await delay("infinite");
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await findModelVersionSelect("from", fromModelVersion);
     expect(
@@ -271,9 +251,7 @@ describe("DesiredStateCompare", () => {
   });
 
   test("GIVEN DesiredStateCompare WHEN the From select is opened THEN the model versions from the To version on can't be selected", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(await findModelVersionSelect("from", fromModelVersion));
 
@@ -289,9 +267,7 @@ describe("DesiredStateCompare", () => {
   });
 
   test("GIVEN DesiredStateCompare WHEN the To select is opened THEN the model versions up to the From version can't be selected", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(await findModelVersionSelect("to", toModelVersion));
 
@@ -325,9 +301,7 @@ describe("DesiredStateCompare", () => {
         HttpResponse.json({ data: [modifiedResource, resource] })
       )
     );
-    const { component } = setup(search);
-
-    render(component);
+    setup(search);
 
     await findResourceListRows();
     await userEvent.click(await findModelVersionSelect("from", fromModelVersion));
@@ -357,9 +331,7 @@ describe("DesiredStateCompare", () => {
         return HttpResponse.json({ data: newResources });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await findResourceListRows();
     await userEvent.click(await findModelVersionSelect("from", fromModelVersion));
@@ -383,9 +355,7 @@ describe("DesiredStateCompare", () => {
   });
 
   test("GIVEN DesiredStateCompare THEN the resources show in one group per status, changes first", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await findResourceListRows()).toHaveLength(resourcesShownByDefault.length);
 
@@ -416,9 +386,7 @@ describe("DesiredStateCompare", () => {
   });
 
   test("GIVEN DesiredStateCompare THEN the first resource in the list is selected and its diff header links to its resource details page", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const [firstRow] = await findResourceListRows();
     // The first group is modified, sorted by id.
@@ -449,9 +417,7 @@ describe("DesiredStateCompare", () => {
   });
 
   test("GIVEN DesiredStateCompare WHEN Next, Previous and the arrow keys are used THEN the neighbouring resource in the list is selected", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const rows = await findResourceListRows();
     const previous = screen.getByRole("button", { name: words("previous") });
@@ -494,9 +460,7 @@ describe("DesiredStateCompare", () => {
       env: environment,
       state: { DesiredStateCompare: { resource: resource.resource_id } },
     });
-    const { component } = setup(search);
-
-    render(component);
+    setup(search);
 
     await findResourceListRows();
 
@@ -517,9 +481,7 @@ describe("DesiredStateCompare", () => {
       env: environment,
       state: { DesiredStateCompare: { resource: hiddenResource.resource_id } },
     });
-    const { component } = setup(search);
-
-    render(component);
+    setup(search);
 
     const [firstRow] = await findResourceListRows();
 
@@ -533,11 +495,10 @@ describe("DesiredStateCompare", () => {
   });
 
   test("GIVEN DesiredStateCompare WHEN the statuses are changed in the filter drawer THEN only the resources with a ticked status show", async () => {
-    const { component } = setup();
     const unmodifiedCount = DesiredStateDiff.resources.length - resourcesShownByDefault.length;
     const addedCount = DesiredStateDiff.resources.filter(({ status }) => status === "added").length;
 
-    render(component);
+    setup();
 
     expect(await findResourceListRows()).toHaveLength(resourcesShownByDefault.length);
 
@@ -628,9 +589,7 @@ describe("DesiredStateCompare", () => {
   });
 
   test("GIVEN DesiredStateCompare WHEN File Resource THEN it shows prompt that can fetch file content, and Retry fetches only the file that failed", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await selectResource(DesiredStateDiff.resources[1].resource_id);
 
@@ -678,9 +637,7 @@ describe("DesiredStateCompare", () => {
   });
 
   test("GIVEN DesiredStateCompare WHEN a modified resource is selected THEN its attributes show in a table with both versions and the changed part marked", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const resource = DesiredStateDiff.resources[7];
     const { ip } = resource.attributes;
@@ -717,9 +674,7 @@ describe("DesiredStateCompare", () => {
   });
 
   test("GIVEN DesiredStateCompare WHEN a deleted resource is selected THEN it shows the deleted note and the new version as a striped cell named no value", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const resource = DesiredStateDiff.resources[4];
 
@@ -748,9 +703,7 @@ describe("DesiredStateCompare", () => {
   });
 
   test("GIVEN DesiredStateCompare WHEN a resource with only a long value is selected THEN the value shows as a line diff without column headers", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const resource = DesiredStateDiff.resources[2];
 
@@ -770,9 +723,7 @@ describe("DesiredStateCompare", () => {
   });
 
   test("GIVEN DesiredStateCompare WHEN a resource whose agent is down is selected THEN it shows the agent down note without a table", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const [resource] = DesiredStateDiff.resources.filter(({ status }) => status === "agent_down");
     const agentName = Resource.IdParser.getAgentName(resource.resource_id) ?? "";
@@ -788,9 +739,7 @@ describe("DesiredStateCompare", () => {
   });
 
   test("GIVEN DesiredStateCompare WHEN resource id filters are added THEN only the matching resources show, and Reset to default shows the default resources again", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await findResourceListRows()).toHaveLength(resourcesShownByDefault.length);
 

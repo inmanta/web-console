@@ -1,22 +1,15 @@
 import { act } from "react";
 import { useParams } from "react-router";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { cloneDeep } from "@inmanta/web-console-core/Language/collection";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
-import {
-  getBooleanFieldOption,
-  Service,
-  ServiceInstance,
-  MockedDependencyProvider,
-} from "@inmanta/web-console-test-utils";
+import { getBooleanFieldOption, Service, ServiceInstance } from "@inmanta/web-console-test-utils";
 import { multiNestedEditable } from "@inmanta/web-console-test-utils/Data/Service/EmbeddedEntity";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
 
@@ -69,17 +62,7 @@ const axeLimited = configureAxe({
 });
 
 function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider features={[lsmFeature]}>
-          <Page />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return { component };
+  renderWithProviders(<Page />, { features: [lsmFeature] });
 }
 
 describe("EditInstancePage", () => {
@@ -163,9 +146,7 @@ describe("EditInstancePage", () => {
   test("Edit Instance View shows failed state", async () => {
     mockedUseParams.mockReturnValue({ service: "service_name_b", instanceId: instance });
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(screen.getByRole("region", { name: "EditInstance-Loading" })).toBeInTheDocument();
 
@@ -181,9 +162,7 @@ describe("EditInstancePage", () => {
   test("EditInstance View shows success form", async () => {
     mockedUseParams.mockReturnValue({ service: "service_name_a", instanceId: instance });
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("generic", { name: "EditInstance-Success" })
@@ -207,9 +186,7 @@ describe("EditInstancePage", () => {
   test("Given the EditInstance View When changing a v1 embedded entity Then the correct request is fired", async () => {
     mockedUseParams.mockReturnValue({ service: "service_name_a", instanceId: instance });
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("generic", { name: "EditInstance-Success" })
@@ -244,9 +221,7 @@ describe("EditInstancePage", () => {
   test("Given the EditInstance View When changing a strict-enforcement embedded entity Then the correct PUT request with correct body is fired", async () => {
     mockedUseParams.mockReturnValue({ service: "service_name_d", instanceId: instance });
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("generic", { name: "EditInstance-Success" })
@@ -298,9 +273,7 @@ describe("EditInstancePage", () => {
 
   test("Given the EditInstance View When changing an embedded entity Then the inputs are displayed correctly", async () => {
     mockedUseParams.mockReturnValue({ service: "service_name_all_attrs", instanceId: instance });
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("generic", { name: "EditInstance-Success" })
@@ -511,9 +484,7 @@ describe("EditInstancePage", () => {
 
   test("Given the EditInstance View When adding new nested embedded entity Then the inputs for it are displayed correctly", async () => {
     mockedUseParams.mockReturnValue({ service: "service_name_all_attrs", instanceId: instance });
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("generic", { name: "EditInstance-Success" })
@@ -651,9 +622,7 @@ describe("EditInstancePage", () => {
   test("GIVEN the EditInstance View WHEN changing an embedded entity with nested embedded entities THEN the new fields are enabled", async () => {
     mockedUseParams.mockReturnValue({ service: "service_name_c", instanceId: instance });
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findByLabelText("EditInstance-Success")).toBeInTheDocument();
 

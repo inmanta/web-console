@@ -1,31 +1,17 @@
 import React from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { getShortUuidFromRaw } from "@inmanta/web-console-core";
 import { CallbacksView } from "@inmanta/web-console-feature-lsm/Slices/ServiceDetails/UI/Tabs/Callbacks";
-import { Service, Callback, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { Service, Callback } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 
 const shortenUUID = getShortUuidFromRaw(Callback.list[0].callback_id);
 
 function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider>
-          <CallbacksView serviceName={Service.a.name} />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return {
-    component,
-  };
+  renderWithProviders(<CallbacksView serviceName={Service.a.name} />);
 }
 
 test("GIVEN CallbacksTab WHEN user fills in form and clicks on Add THEN callback is created", async () => {
@@ -41,9 +27,7 @@ test("GIVEN CallbacksTab WHEN user fills in form and clicks on Add THEN callback
     })
   );
   server.listen();
-  const { component } = setup();
-
-  render(component);
+  setup();
 
   expect(await screen.findByRole("grid", { name: "CallbacksTable" })).toBeVisible();
 
@@ -100,9 +84,7 @@ test("GIVEN CallbacksTab WHEN user click on delete and confirms THEN callback is
     })
   );
   server.listen();
-  const { component } = setup();
-
-  render(component);
+  setup();
 
   expect(await screen.findByRole("grid", { name: "CallbacksTable" })).toBeVisible();
 

@@ -1,25 +1,15 @@
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
-import { MockedDependencyProvider, ServiceInstance } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { ServiceInstance } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { InstanceCellButton } from "./InstanceCellButton";
 
 function setup(serviceName: string, id: string) {
   const handleClick = vi.fn();
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider>
-          <InstanceCellButton instanceId={id} serviceName={serviceName} onClick={handleClick} />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  renderWithProviders(
+    <InstanceCellButton instanceId={id} serviceName={serviceName} onClick={handleClick} />
   );
-
-  return { component };
 }
 
 describe("InstanceCellButton", () => {
@@ -56,9 +46,7 @@ describe("InstanceCellButton", () => {
   });
 
   test("Given the InstanceCellButton When an instance has an identity Then it is shown instead of the id", async () => {
-    const { component } = setup("service_name_a", "service_instance_id_a");
-
-    render(component);
+    setup("service_name_a", "service_instance_id_a");
 
     expect(
       await screen.findByText(ServiceInstance.a.service_identity_attribute_value as string)
@@ -66,17 +54,13 @@ describe("InstanceCellButton", () => {
   });
 
   test("Given the InstanceCellButton When an instance doesn't have an identity Then the id is shown", async () => {
-    const { component } = setup("service_name_a", "service_instance_id_b");
-
-    render(component);
+    setup("service_name_a", "service_instance_id_b");
 
     expect(await screen.findByText("service_instance_id_b")).toBeVisible();
   });
 
   test("Given the InstanceCellButton When the instance request fails Then the id is shown", async () => {
-    const { component } = setup("service_name_a", "service_instance_id_c");
-
-    render(component);
+    setup("service_name_a", "service_instance_id_c");
 
     expect(await screen.findByText("service_instance_id_c")).toBeVisible();
   });

@@ -1,15 +1,8 @@
-import { QueryClientProvider } from "@tanstack/react-query";
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { words } from "@inmanta/web-console-core";
-import {
-  Service,
-  ServiceInstance,
-  MockedDependencyProvider,
-  EnvironmentDetails,
-  ModalProvider,
-} from "@inmanta/web-console-test-utils";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { Service, ServiceInstance, EnvironmentDetails } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { DeleteAction } from "./DeleteAction";
 
 const mockedMutate = vi.hoisted(() => vi.fn());
@@ -20,31 +13,30 @@ vi.mock("@inmanta/web-console-core/Queries/Slices/ServiceInstance", () => ({
 
 const displayIdentity = ServiceInstance.a.service_identity_attribute_value ?? ServiceInstance.a.id;
 
-function setup(halted: boolean = false) {
-  return {
-    component: ({
-      isDisabled = false,
-      webConfirm,
-      onModalOpen,
-    }: { isDisabled?: boolean; webConfirm?: string; onModalOpen?: () => void } = {}) => (
-      <QueryClientProvider client={testClient}>
-        <MockedDependencyProvider env={{ ...EnvironmentDetails.env, halted }}>
-          <ModalProvider>
-            <DeleteAction
-              instanceId={ServiceInstance.a.id}
-              serviceName={ServiceInstance.a.service_entity}
-              instanceVersion={ServiceInstance.a.version}
-              displayIdentity={displayIdentity}
-              serviceTitle={Service.EntityAnnotations.valid.web_title}
-              isDisabled={isDisabled}
-              webConfirm={webConfirm}
-              onModalOpen={onModalOpen}
-            />
-          </ModalProvider>
-        </MockedDependencyProvider>
-      </QueryClientProvider>
-    ),
-  };
+function setup({
+  isDisabled = false,
+  webConfirm,
+  onModalOpen,
+  halted = false,
+}: {
+  isDisabled?: boolean;
+  webConfirm?: string;
+  onModalOpen?: () => void;
+  halted?: boolean;
+} = {}) {
+  renderWithProviders(
+    <DeleteAction
+      instanceId={ServiceInstance.a.id}
+      serviceName={ServiceInstance.a.service_entity}
+      instanceVersion={ServiceInstance.a.version}
+      displayIdentity={displayIdentity}
+      serviceTitle={Service.EntityAnnotations.valid.web_title}
+      isDisabled={isDisabled}
+      webConfirm={webConfirm}
+      onModalOpen={onModalOpen}
+    />,
+    { env: { ...EnvironmentDetails.env, halted } }
+  );
 }
 
 describe("DeleteAction", () => {
@@ -53,10 +45,9 @@ describe("DeleteAction", () => {
   });
 
   it("Shows form when clicking on modal button", async () => {
-    const { component } = setup();
     const onModalOpen = vi.fn();
 
-    render(component({ onModalOpen }));
+    setup({ onModalOpen });
     const modalButton = await screen.findByText(words("delete"));
 
     await userEvent.click(modalButton);
@@ -76,9 +67,7 @@ describe("DeleteAction", () => {
   });
 
   it("Shows the web_confirm annotation instead of the default prompt", async () => {
-    const { component } = setup();
-
-    render(component({ webConfirm: "Really delete?" }));
+    setup({ webConfirm: "Really delete?" });
 
     await userEvent.click(await screen.findByText(words("delete")));
 
@@ -94,9 +83,7 @@ describe("DeleteAction", () => {
   });
 
   it("Closes modal when cancelled", async () => {
-    const { component } = setup();
-
-    render(component());
+    setup();
 
     const modalButton = await screen.findByText(words("delete"));
 
@@ -111,9 +98,7 @@ describe("DeleteAction", () => {
   });
 
   it("Sends request when submitted", async () => {
-    const { component } = setup();
-
-    render(component());
+    setup();
 
     const modalButton = await screen.findByText(words("delete"));
 
@@ -127,9 +112,7 @@ describe("DeleteAction", () => {
   });
 
   it("Is disabled when the instance can't be deleted, with a tooltip that keyboard users reach", async () => {
-    const { component } = setup();
-
-    render(component({ isDisabled: true }));
+    setup({ isDisabled: true });
 
     const item = await screen.findByRole("menuitem", { name: words("delete") });
 
@@ -148,9 +131,7 @@ describe("DeleteAction", () => {
   });
 
   it("Takes environment halted status in account", async () => {
-    const { component } = setup(true);
-
-    render(component());
+    setup({ halted: true });
 
     const item = await screen.findByRole("menuitem", { name: words("delete") });
 

@@ -1,14 +1,11 @@
 import { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import * as VersionedResourceDetails from "@inmanta/web-console-feature-orchestration-engine/Slices/DesiredStateResourceDetails/Test/mockData";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import { referenceAttributes } from "@inmanta/web-console-test-utils/Data/References";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { DetailsProvider } from "./DetailsProvider";
 
@@ -18,20 +15,6 @@ const axe = configureAxe({
     region: { enabled: false },
   },
 });
-
-function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider>
-          <DetailsProvider version="123" resourceId="abc" />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return { component };
-}
 
 describe("DetailsProvider", () => {
   const server = setupTestServer(
@@ -49,9 +32,7 @@ describe("DetailsProvider", () => {
   });
 
   test("GIVEN DesiredStateResourceDetails page WHEN api returns details THEN shows details", async () => {
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(<DetailsProvider version="123" resourceId="abc" />);
 
     expect(await screen.findByRole("generic", { name: "ResourceDetails-Success" })).toBeVisible();
     expect(screen.getByText("requires")).toBeVisible();
@@ -71,9 +52,7 @@ describe("DetailsProvider", () => {
         });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(<DetailsProvider version="123" resourceId="abc" />);
 
     expect(
       await screen.findByRole("button", { name: /future::std::ComplianceReport/ })

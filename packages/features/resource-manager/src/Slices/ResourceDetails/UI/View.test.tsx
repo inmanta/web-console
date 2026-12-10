@@ -1,33 +1,24 @@
 import { act } from "react";
 import { Page } from "@patternfly/react-core";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { Resource } from "@inmanta/web-console-core/Domain";
 import * as ResourceDetails from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/Test/resourceDetails";
-import { EnvironmentDetails, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { EnvironmentDetails } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { View } from "./View";
 
 function setup(halted = false) {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider env={{ ...EnvironmentDetails.env, halted }}>
-          <Page>
-            <View id={"abc"} />
-          </Page>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  renderWithProviders(
+    <Page>
+      <View id={"abc"} />
+    </Page>,
+    { env: { ...EnvironmentDetails.env, halted } }
   );
-
-  return { component };
 }
 describe("ResourceDetailsView", () => {
   const server = setupTestServer();
@@ -42,9 +33,7 @@ describe("ResourceDetailsView", () => {
         return HttpResponse.json({ data: ResourceDetails.resourceDetails });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
     expect(screen.getByLabelText("ResourceDetails-Loading")).toBeVisible();
 
     expect(await screen.findByLabelText("ResourceDetails-Success")).toBeVisible();
@@ -64,9 +53,7 @@ describe("ResourceDetailsView", () => {
         });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
     expect(await screen.findByLabelText("ResourceDetails-Success")).toBeVisible();
 
     await userEvent.click(
@@ -90,9 +77,7 @@ describe("ResourceDetailsView", () => {
         return HttpResponse.json({ data: ResourceDetails.resourceDetails });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
     expect(await screen.findByLabelText("ResourceDetails-Success")).toBeVisible();
 
     await userEvent.click(
@@ -115,9 +100,7 @@ describe("ResourceDetailsView", () => {
         return HttpResponse.json({ data: ResourceDetails.resourceDetails });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findByTestId("Status-deployed")).toBeVisible();
 
@@ -142,8 +125,7 @@ describe("ResourceDetailsView", () => {
       })
     );
 
-    const { component } = setup();
-    render(component);
+    setup();
 
     // Wait for the ResourceDetails to load
     await screen.findByLabelText("ResourceDetails-Success");
@@ -176,8 +158,7 @@ describe("ResourceDetailsView", () => {
         )
       );
 
-      const { component } = setup();
-      render(component);
+      setup();
       await screen.findByLabelText("ResourceDetails-Success");
 
       await userEvent.click(
@@ -216,8 +197,7 @@ describe("ResourceDetailsView", () => {
         })
       );
 
-      const { component } = setup();
-      render(component);
+      setup();
       await screen.findByLabelText("ResourceDetails-Success");
 
       await userEvent.click(screen.getByRole("button", { name: deployLabel }));
@@ -249,8 +229,7 @@ describe("ResourceDetailsView", () => {
         })
       );
 
-      const { component } = setup();
-      render(component);
+      setup();
       await screen.findByLabelText("ResourceDetails-Success");
 
       await userEvent.click(
@@ -275,8 +254,7 @@ describe("ResourceDetailsView", () => {
         )
       );
 
-      const { component } = setup(true);
-      render(component);
+      setup(true);
       await screen.findByLabelText("ResourceDetails-Success");
 
       expect(screen.getByRole("button", { name: deployLabel })).toBeDisabled();
@@ -291,8 +269,7 @@ describe("ResourceDetailsView", () => {
         )
       );
 
-      const { component } = setup();
-      render(component);
+      setup();
       await screen.findByLabelText("ResourceDetails-Success");
 
       expect(screen.getByRole("button", { name: deployLabel })).toBeDisabled();

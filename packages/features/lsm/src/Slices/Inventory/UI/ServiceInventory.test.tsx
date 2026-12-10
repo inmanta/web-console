@@ -1,40 +1,24 @@
 import assert from "assert";
 import { act } from "react";
 import { Page } from "@patternfly/react-core";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
-import {
-  Service,
-  ServiceInstance,
-  Pagination,
-  MockedDependencyProvider,
-} from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { Service, ServiceInstance, Pagination } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { ServiceInventory } from "./ServiceInventory";
 
 function setup(service = Service.a, pageSize = "") {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter initialEntries={[`/?env=aaa${pageSize}`]}>
-        <MockedDependencyProvider features={[lsmFeature]}>
-          <Page>
-            <ServiceInventory serviceName={service.name} service={service} />
-          </Page>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  renderWithProviders(
+    <Page>
+      <ServiceInventory serviceName={service.name} service={service} />
+    </Page>,
+    { features: [lsmFeature], initialEntries: [`/?env=aaa${pageSize}`] }
   );
-
-  return {
-    component,
-  };
 }
 
 describe("ServiceInventory", () => {
@@ -64,9 +48,7 @@ describe("ServiceInventory", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("region", { name: "ServiceInventory-Loading" })
@@ -90,9 +72,7 @@ describe("ServiceInventory", () => {
         })
       );
 
-      const { component } = setup(service);
-
-      render(component);
+      setup(service);
 
       expect(await screen.findByText(words("inventory.empty.message")(serviceTitle))).toBeVisible();
       expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
@@ -119,9 +99,7 @@ describe("ServiceInventory", () => {
         });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("region", { name: "ServiceInventory-Failed" })
@@ -176,9 +154,7 @@ describe("ServiceInventory", () => {
         });
       })
     );
-    const { component } = setup(Service.a, "&state.Inventory.pageSize=10");
-
-    render(component);
+    setup(Service.a, "&state.Inventory.pageSize=10");
 
     expect(await screen.findByLabelText("IdCell-a")).toBeInTheDocument();
 
@@ -203,7 +179,7 @@ describe("ServiceInventory", () => {
 
     assert(summary && description);
 
-    render(setup(Service.withInstanceSummary).component);
+    setup(Service.withInstanceSummary);
 
     expect(await screen.findByText(String(summary.total), { selector: "b" })).toBeVisible();
     expect(
@@ -240,7 +216,7 @@ describe("ServiceInventory", () => {
     );
     const labelName = `warning: ${instance_summary.by_label.warning}`;
 
-    render(setup(Service.withInstanceSummary).component);
+    setup(Service.withInstanceSummary);
 
     expect(await screen.findAllByRole("row", { name: "InstanceRow-Intro" })).toHaveLength(2);
 
@@ -266,9 +242,7 @@ describe("ServiceInventory", () => {
       })
     );
 
-    const { component } = setup(Service.a);
-
-    render(component);
+    setup(Service.a);
 
     await userEvent.click(await screen.findByRole("button", { name: "row actions toggle" }));
 
@@ -317,9 +291,7 @@ describe("ServiceInventory", () => {
       })
     );
 
-    const { component } = setup({ ...Service.a, owner: "owner" });
-
-    render(component);
+    setup({ ...Service.a, owner: "owner" });
 
     expect(await screen.findByLabelText("IdCell-a")).toBeInTheDocument();
     const nextPageButton = await screen.findByLabelText("Go to next page");
@@ -367,9 +339,7 @@ describe("ServiceInventory", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findAllByRole("row", { name: "InstanceRow-Intro" })).toHaveLength(2);
 
@@ -404,9 +374,7 @@ describe("ServiceInventory", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findAllByRole("row", { name: "InstanceRow-Intro" })).toHaveLength(2);
 
@@ -437,9 +405,7 @@ describe("ServiceInventory", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findAllByRole("row", { name: "InstanceRow-Intro" })).toHaveLength(2);
 
@@ -469,9 +435,7 @@ describe("ServiceInventory", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findAllByRole("row", { name: "InstanceRow-Intro" })).toHaveLength(2);
 
@@ -530,9 +494,7 @@ describe("ServiceInventory", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findAllByRole("row", { name: "InstanceRow-Intro" })).toHaveLength(4);
 

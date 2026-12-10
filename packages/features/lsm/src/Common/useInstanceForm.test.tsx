@@ -1,14 +1,8 @@
-import React from "react";
-import { act, renderHook, screen } from "@testing-library/react";
+import { act, screen } from "@testing-library/react";
 import { CreateModifierHandler, FieldCreator } from "@inmanta/web-console-core/FormState";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
-import {
-  EnvironmentDetails,
-  MockedDependencyProvider,
-  Service,
-  ServiceInstance,
-} from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { EnvironmentDetails, Service, ServiceInstance } from "@inmanta/web-console-test-utils";
+import { renderHookWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { useInstanceForm } from "./useInstanceForm";
 
 const mockNavigate = vi.hoisted(() => vi.fn());
@@ -23,7 +17,7 @@ const failedTitle = "Submitting failed";
 const instanceUrl = `/lsm/catalog/${Service.a.name}/inventory/${ServiceInstance.a.service_identity_attribute_value}/${ServiceInstance.a.id}/details?env=aaa`;
 
 const setup = (params: Partial<Parameters<typeof useInstanceForm>[0]> = {}, halted = false) =>
-  renderHook(
+  renderHookWithProviders(
     () =>
       useInstanceForm({
         service: Service.a,
@@ -31,18 +25,7 @@ const setup = (params: Partial<Parameters<typeof useInstanceForm>[0]> = {}, halt
         failedTitle,
         ...params,
       }),
-    {
-      wrapper: ({ children }: React.PropsWithChildren) => (
-        <TestMemoryRouter>
-          <MockedDependencyProvider
-            features={[lsmFeature]}
-            env={{ ...EnvironmentDetails.env, halted }}
-          >
-            {children}
-          </MockedDependencyProvider>
-        </TestMemoryRouter>
-      ),
-    }
+    { features: [lsmFeature], env: { ...EnvironmentDetails.env, halted } }
   );
 
 describe("useInstanceForm", () => {

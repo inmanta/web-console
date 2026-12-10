@@ -1,13 +1,10 @@
 import { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { axe } from "jest-axe";
 import { FeatureModule } from "@inmanta/web-console-core";
 import { ShellOptions, ShellOptionsContext } from "@inmanta/web-console-shell/ShellOptions";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { stubRoute } from "@inmanta/web-console-test-utils/Inject/stubRoute";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { stubRoute } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { Navigation } from "./Navigation";
 
 const page = () => Promise.resolve(() => null);
@@ -38,22 +35,17 @@ function setup({
   isCompiling?: boolean;
   initialEntries?: string[];
 } = {}) {
-  return (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter initialEntries={initialEntries}>
-        <MockedDependencyProvider features={[feature]} isCompiling={isCompiling}>
-          <ShellOptionsContext.Provider value={shell}>
-            <Navigation environment={withEnvironment ? "env" : undefined} />
-          </ShellOptionsContext.Provider>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  return renderWithProviders(
+    <ShellOptionsContext.Provider value={shell}>
+      <Navigation environment={withEnvironment ? "env" : undefined} />
+    </ShellOptionsContext.Provider>,
+    { features: [feature], isCompiling, initialEntries }
   );
 }
 
 describe("Navigation", () => {
   test("GIVEN Navigation THEN it is accessible", async () => {
-    const { container } = render(setup());
+    const { container } = setup();
 
     await act(async () => {
       expect(await axe(container)).toHaveNoViolations();
@@ -61,7 +53,7 @@ describe("Navigation", () => {
   });
 
   test("GIVEN the features' entries THEN it shows a group per filled group, in the default order", () => {
-    render(setup());
+    setup();
 
     const navigation = screen.getByRole("navigation", { name: "Global" });
 
@@ -75,17 +67,15 @@ describe("Navigation", () => {
 
   // getGroups' tests cover what each sidebar option does; this one checks that they reach it.
   test("GIVEN the sidebar options of the app THEN it uses them, and an app link opens in a new tab", () => {
-    render(
-      setup({
-        shell: {
-          sidebar: {
-            appLinks: [
-              { group: "environment", label: "Documentation", href: "https://docs.inmanta.com" },
-            ],
-          },
+    setup({
+      shell: {
+        sidebar: {
+          appLinks: [
+            { group: "environment", label: "Documentation", href: "https://docs.inmanta.com" },
+          ],
         },
-      })
-    );
+      },
+    });
 
     const documentation = screen.getByRole("link", { name: "Sidebar-Navigation-Item-External" });
 
@@ -95,18 +85,16 @@ describe("Navigation", () => {
   });
 
   test("GIVEN no environment THEN the feature links are locked but the app links are not", () => {
-    render(
-      setup({
-        withEnvironment: false,
-        shell: {
-          sidebar: {
-            appLinks: [
-              { group: "environment", label: "Documentation", href: "https://docs.inmanta.com" },
-            ],
-          },
+    setup({
+      withEnvironment: false,
+      shell: {
+        sidebar: {
+          appLinks: [
+            { group: "environment", label: "Documentation", href: "https://docs.inmanta.com" },
+          ],
         },
-      })
-    );
+      },
+    });
 
     expect(screen.queryAllByRole("link", { name: "Sidebar-Navigation-Item" })).toHaveLength(0);
     // The feature entries are still shown, but locked: a disabled link that goes nowhere.
@@ -119,7 +107,7 @@ describe("Navigation", () => {
   });
 
   test("GIVEN the current page THEN its link is highlighted", () => {
-    render(setup({ initialEntries: ["/resources"] }));
+    setup({ initialEntries: ["/resources"] });
 
     expect(
       screen.getByRole("link", { name: "Sidebar-Navigation-Item", current: "page" })
@@ -127,7 +115,7 @@ describe("Navigation", () => {
   });
 
   test("GIVEN a compile is running THEN the entry with a status indication shows it", async () => {
-    render(setup({ isCompiling: true }));
+    setup({ isCompiling: true });
 
     expect(await screen.findByLabelText("CompileReportsIndication")).toBeVisible();
   });

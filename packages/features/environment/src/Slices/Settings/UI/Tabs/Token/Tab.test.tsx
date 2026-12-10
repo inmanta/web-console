@@ -1,26 +1,12 @@
 import React from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { DEFAULT_EXPIRY_SECONDS } from "./ExpiryInput";
 import { Tab } from "./Tab";
-
-function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <MockedDependencyProvider>
-        <Tab />
-      </MockedDependencyProvider>
-    </QueryClientProvider>
-  );
-
-  return { component };
-}
 
 describe("Token Tab", () => {
   const server = setupTestServer();
@@ -43,9 +29,7 @@ describe("Token Tab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(<Tab />);
     const generateButton = screen.getByRole("button", {
       name: words("settings.tabs.token.generate"),
     });
@@ -71,9 +55,7 @@ describe("Token Tab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(<Tab />);
 
     // The client types are tucked away in the collapsed advanced section.
     expect(screen.queryByRole("button", { name: "AgentOption" })).toBeNull();
@@ -108,9 +90,7 @@ describe("Token Tab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(<Tab />);
 
     await userEvent.click(
       screen.getByRole("button", { name: words("settings.tabs.token.generate") })
@@ -135,9 +115,7 @@ describe("Token Tab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(<Tab />);
 
     await userEvent.selectOptions(
       screen.getByRole("combobox", { name: words("settings.tabs.token.expiry") }),
@@ -162,9 +140,7 @@ describe("Token Tab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(<Tab />);
 
     await userEvent.selectOptions(
       screen.getByRole("combobox", { name: words("settings.tabs.token.expiry") }),
@@ -197,9 +173,7 @@ describe("Token Tab", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(<Tab />);
 
     await userEvent.selectOptions(
       screen.getByRole("combobox", { name: words("settings.tabs.token.expiry") }),
@@ -213,9 +187,7 @@ describe("Token Tab", () => {
   });
 
   test("GIVEN a custom expiry with an invalid amount THEN generate is disabled until it's fixed", async () => {
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(<Tab />);
 
     const generateButton = screen.getByRole("button", {
       name: words("settings.tabs.token.generate"),
@@ -246,9 +218,7 @@ describe("Token Tab", () => {
         return HttpResponse.json({ message: "wrong params" }, { status: 400 });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(<Tab />);
 
     await userEvent.click(
       screen.getByRole("button", {
@@ -268,9 +238,7 @@ describe("Token Tab", () => {
         return HttpResponse.json({ data: "tokenstring123" });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(<Tab />);
 
     const copyButton = screen.getByRole("button", { name: "Copy to clipboard" });
     const tokenOutput = screen.getByRole("textbox", { name: "TokenOutput" });

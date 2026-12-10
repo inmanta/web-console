@@ -1,13 +1,11 @@
 import { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
-import { Environment, MockedDependencyProvider, Project } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { Environment, Project } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { EnvironmentSettings } from "./EnvironmentSettings";
 
@@ -19,17 +17,9 @@ const axe = configureAxe({
 });
 
 function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider>
-          <EnvironmentSettings environment={Environment.env} projects={Project.list} />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  renderWithProviders(
+    <EnvironmentSettings environment={Environment.env} projects={Project.list} />
   );
-
-  return { component };
 }
 
 describe("EnvironmentSettings", () => {
@@ -40,9 +30,7 @@ describe("EnvironmentSettings", () => {
   afterAll(() => server.close());
 
   test("Given environment settings When clicking on the edit name button Then the input field is shown", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
     expect(await screen.findByTestId("Name-value")).toBeVisible();
 
     await userEvent.click(screen.getByRole("button", { name: "Name-toggle-edit" }));
@@ -69,9 +57,7 @@ describe("EnvironmentSettings", () => {
         return HttpResponse.json({ message: "Invalid environment name" }, { status: 400 });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(screen.getByRole("button", { name: "Name-toggle-edit" }));
 
@@ -101,9 +87,7 @@ describe("EnvironmentSettings", () => {
         return HttpResponse.json({ message: "Invalid call" }, { status: 400 });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(screen.getByRole("button", { name: "Name-toggle-edit" }));
 
@@ -134,9 +118,7 @@ describe("EnvironmentSettings", () => {
         return HttpResponse.json({ message: "Invalid environment name" }, { status: 400 });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(screen.getByRole("button", { name: "Name-toggle-edit" }));
 
@@ -159,9 +141,7 @@ describe("EnvironmentSettings", () => {
   });
 
   test("Given environment settings When clicking on the edit repository settings button Then the input fields are shown", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findByTestId("repo_branch-value")).toBeVisible();
     expect(await screen.findByTestId("repo_url-value")).toBeVisible();
@@ -197,9 +177,7 @@ describe("EnvironmentSettings", () => {
         return HttpResponse.json({ message: "Invalid environment name" }, { status: 400 });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(screen.getByRole("button", { name: "Repository Settings-toggle-edit" }));
 
@@ -238,9 +216,7 @@ describe("EnvironmentSettings", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(screen.getByRole("button", { name: "Repository Settings-toggle-edit" }));
 
@@ -272,9 +248,7 @@ describe("EnvironmentSettings", () => {
         return HttpResponse.json({ message: "Invalid branch" }, { status: 400 });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(screen.getByRole("button", { name: "Repository Settings-toggle-edit" }));
 
@@ -298,9 +272,7 @@ describe("EnvironmentSettings", () => {
   });
 
   test("Given environment settings When clicking on the edit project button Then the select field is shown", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findByTestId("Project Name-value")).toBeVisible();
 
@@ -332,9 +304,7 @@ describe("EnvironmentSettings", () => {
         return HttpResponse.json({ message: "Invalid environment name" }, { status: 400 });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(screen.getByRole("button", { name: "Project Name-toggle-edit" }));
 
@@ -361,9 +331,7 @@ describe("EnvironmentSettings", () => {
   });
 
   test("Given environment settings When canceling a project name edit Then the backend request is not fired", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(screen.getByRole("button", { name: "Project Name-toggle-edit" }));
 
@@ -396,9 +364,7 @@ describe("EnvironmentSettings", () => {
         return HttpResponse.json({ message: "Invalid project id" }, { status: 400 });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(screen.getByRole("button", { name: "Project Name-toggle-edit" }));
 
@@ -425,9 +391,7 @@ describe("EnvironmentSettings", () => {
   });
 
   test("Given environment settings When clicking on the edit description button Then the textarea field is shown", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
     expect(await screen.findByTestId("Description-value")).toBeVisible();
 
     await userEvent.click(screen.getByRole("button", { name: "Description-toggle-edit" }));
@@ -444,9 +408,7 @@ describe("EnvironmentSettings", () => {
   });
 
   test("Given environment settings When clicking on the edit icon button Then the image field is shown", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
     expect(await screen.findByTestId("Icon-value")).toBeVisible();
 
     await userEvent.click(screen.getByRole("button", { name: "Icon-toggle-edit" }));

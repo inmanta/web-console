@@ -8,9 +8,7 @@
 
 import { act } from "react";
 import "@testing-library/jest-dom";
-import { Route, Routes } from "react-router";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import {
   BooleanField,
@@ -22,9 +20,7 @@ import {
   Textarea,
 } from "@inmanta/web-console-core";
 import * as Test from "@inmanta/web-console-test-utils";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { ServiceInstanceForm } from "./ServiceInstanceForm";
 import type { Mock } from "vitest";
@@ -36,35 +32,20 @@ const setup = (
   originalAttributes: InstanceAttributeModel | undefined = undefined,
   initialStates: string[] = []
 ) => {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider>
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <ServiceInstanceForm
-                  fields={fields}
-                  onCancel={vi.fn()}
-                  onSubmit={func ?? (vi.fn() as Mock)}
-                  isEdit={isEdit}
-                  originalAttributes={originalAttributes}
-                  serviceName="service_entity"
-                  isDirty={false}
-                  setIsDirty={vi.fn()}
-                  initialStates={initialStates}
-                  submitError={null}
-                />
-              }
-            />
-          </Routes>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  renderWithProviders(
+    <ServiceInstanceForm
+      fields={fields}
+      onCancel={vi.fn()}
+      onSubmit={func ?? (vi.fn() as Mock)}
+      isEdit={isEdit}
+      originalAttributes={originalAttributes}
+      serviceName="service_entity"
+      isDirty={false}
+      setIsDirty={vi.fn()}
+      initialStates={initialStates}
+      submitError={null}
+    />
   );
-
-  return { component };
 };
 
 it("GIVEN the ServiceInstanceForm WHEN using the JSON Editor THEN View loads without errors", async () => {
@@ -93,12 +74,9 @@ it("GIVEN the ServiceInstanceForm WHEN using the JSON Editor THEN View loads wit
     })
   );
 
-  // Start the interception.
   server.listen();
 
-  const { component } = setup([Test.Field.text]);
-
-  render(component);
+  setup([Test.Field.text]);
 
   expect(
     screen.getByRole("generic", {

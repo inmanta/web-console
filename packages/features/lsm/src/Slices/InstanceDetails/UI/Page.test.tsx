@@ -1,5 +1,5 @@
 import { act } from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { HttpResponse, http } from "msw";
@@ -31,9 +31,7 @@ describe("ServiceInstanceDetailsPage", () => {
     const server = loadingServer;
 
     server.listen();
-    const component = setupServiceInstanceDetails();
-
-    render(component);
+    setupServiceInstanceDetails();
 
     expect(screen.getByRole("region", { name: "Instance-Details-Loading" })).toBeInTheDocument();
 
@@ -56,9 +54,7 @@ describe("ServiceInstanceDetailsPage", () => {
     const server = errorServerInstance;
 
     server.listen();
-    const component = setupServiceInstanceDetails();
-
-    render(component);
+    setupServiceInstanceDetails();
 
     await act(async () => {
       const results = await axe(document.body);
@@ -84,9 +80,7 @@ describe("ServiceInstanceDetailsPage", () => {
     const server = errorServerHistory;
 
     server.listen();
-    const component = setupServiceInstanceDetails();
-
-    render(component);
+    setupServiceInstanceDetails();
 
     expect(screen.getByRole("region", { name: "Instance-Details-Loading" })).toBeInTheDocument();
 
@@ -131,9 +125,7 @@ describe("ServiceInstanceDetailsPage", () => {
       )
     );
     server.listen();
-    const component = setupServiceInstanceDetails();
-
-    render(component);
+    setupServiceInstanceDetails();
 
     expect(
       await screen.findByRole("heading", {
@@ -153,9 +145,7 @@ describe("ServiceInstanceDetailsPage", () => {
     const server = defaultServer;
 
     server.listen();
-    const component = setupServiceInstanceDetails();
-
-    render(component);
+    setupServiceInstanceDetails();
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })
@@ -323,9 +313,7 @@ describe("ServiceInstanceDetailsPage", () => {
     const server = serverWithDocumentation;
 
     server.listen();
-    const component = setupServiceInstanceDetails();
-
-    render(component);
+    setupServiceInstanceDetails();
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })
@@ -531,9 +519,7 @@ describe("ServiceInstanceDetailsPage", () => {
     const server = serverWithDocumentation;
 
     server.listen();
-    const component = setupServiceInstanceDetails();
-
-    render(component);
+    setupServiceInstanceDetails();
 
     await screen.findByRole("region", { name: "Instance-Details-Success" });
 
@@ -558,9 +544,7 @@ describe("ServiceInstanceDetailsPage", () => {
     const server = serverWithMultipleDocumentation;
 
     server.listen();
-    const component = setupServiceInstanceDetails();
-
-    render(component);
+    setupServiceInstanceDetails();
 
     await screen.findByRole("region", { name: "Instance-Details-Success" });
 
@@ -592,9 +576,7 @@ describe("ServiceInstanceDetailsPage", () => {
     const server = serverWithMultipleDocumentation;
 
     server.listen();
-    const component = setupServiceInstanceDetails();
-
-    render(component);
+    setupServiceInstanceDetails();
 
     await screen.findByRole("region", { name: "Instance-Details-Success" });
 
@@ -621,9 +603,7 @@ describe("ServiceInstanceDetailsPage", () => {
     const server = serverWithMultipleDocumentation;
 
     server.listen();
-    const component = setupServiceInstanceDetails();
-
-    render(component);
+    setupServiceInstanceDetails();
 
     await screen.findByRole("region", { name: "Instance-Details-Success" });
 
@@ -751,9 +731,7 @@ describe("sortDocAttributeDescriptors", () => {
     const server = serverWithDocumentation;
 
     server.listen();
-    const component = setupServiceInstanceDetails(true);
-
-    render(component);
+    setupServiceInstanceDetails(true);
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })

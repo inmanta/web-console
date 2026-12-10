@@ -1,33 +1,20 @@
 import { act } from "react";
 import { Page } from "@patternfly/react-core";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
 import * as Parameters from "@inmanta/web-console-feature-orchestration-engine/Slices/Parameters/Test/mockData";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { ParametersPage } from ".";
 
-function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider>
-          <Page>
-            <ParametersPage />
-          </Page>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return { component };
-}
+const component = (
+  <Page>
+    <ParametersPage />
+  </Page>
+);
 
 describe("ParametersPage", () => {
   const server = setupTestServer();
@@ -56,9 +43,7 @@ describe("ParametersPage", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(component);
 
     const initialRows = await screen.findAllByRole("row", {
       name: "Parameters Table Row",
@@ -99,9 +84,7 @@ describe("ParametersPage", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(component);
 
     const initialRows = await screen.findAllByRole("row", {
       name: "Parameters Table Row",
@@ -146,9 +129,7 @@ describe("ParametersPage", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(component);
 
     const initialRows = await screen.findAllByRole("row", {
       name: "Parameters Table Row",
@@ -211,9 +192,7 @@ describe("ParametersPage", () => {
         });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(component);
 
     const initialRows = await screen.findAllByRole("row", {
       name: "Parameters Table Row",
@@ -250,9 +229,7 @@ describe("ParametersPage", () => {
       http.get("/api/v2/parameters", () => HttpResponse.json(Parameters.parametersResponse))
     );
 
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(component);
 
     const longValue =
       Parameters.parametersResponse.data.find((parameter) => parameter.name === "different_param")

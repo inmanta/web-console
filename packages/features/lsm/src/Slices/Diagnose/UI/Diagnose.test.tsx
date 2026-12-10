@@ -1,14 +1,12 @@
 import { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { configureAxe } from "jest-axe";
 import { HttpResponse, http } from "msw";
 import { getFeatureRoutes } from "@inmanta/web-console-core";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
 import { failureAndRejection } from "@inmanta/web-console-feature-lsm/Slices/Diagnose/Test/mockData";
-import { MockedDependencyProvider, Service, stubRoute } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { Service, stubRoute } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Diagnose } from "./Diagnose";
 
@@ -28,22 +26,15 @@ const linkedRoutes = [
 ];
 
 function setup(routes = linkedRoutes) {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider features={[lsmFeature]} routes={routes}>
-          <Diagnose
-            serviceName={Service.a.name}
-            lookBehind="1"
-            instanceId={"4a4a6d14-8cd0-4a16-bc38-4b768eb004e3"}
-            instanceIdentity={"4a4a6d14-8cd0-4a16-bc38-4b768eb004e3"}
-          />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  renderWithProviders(
+    <Diagnose
+      serviceName={Service.a.name}
+      lookBehind="1"
+      instanceId={"4a4a6d14-8cd0-4a16-bc38-4b768eb004e3"}
+      instanceIdentity={"4a4a6d14-8cd0-4a16-bc38-4b768eb004e3"}
+    />,
+    { features: [lsmFeature], routes }
   );
-
-  return { component };
 }
 
 const server = setupTestServer(
@@ -70,9 +61,7 @@ describe("Diagnose", () => {
   afterAll(() => server.close());
 
   test("Diagnose View shows empty table", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(screen.getByRole("region", { name: "Diagnostics-Loading" })).toBeInTheDocument();
 
@@ -102,9 +91,7 @@ describe("Diagnose", () => {
       )
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findByRole("region", { name: "Diagnostics-Error" })).toBeInTheDocument();
 
@@ -124,9 +111,7 @@ describe("Diagnose", () => {
         }
       )
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findByRole("generic", { name: "Diagnostics-Success" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "actions-dropdown" })).toBeInTheDocument();
@@ -148,9 +133,7 @@ describe("Diagnose", () => {
         }
       )
     );
-    const { component } = setup(getFeatureRoutes([lsmFeature]));
-
-    render(component);
+    setup(getFeatureRoutes([lsmFeature]));
 
     expect(await screen.findByRole("generic", { name: "Diagnostics-Success" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "actions-dropdown" })).not.toBeInTheDocument();

@@ -1,11 +1,10 @@
 import React from "react";
 import { useLocation } from "react-router";
 import { CodeIcon } from "@patternfly/react-icons";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { FeatureModule, words } from "@inmanta/web-console-core";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { APIActionsButton } from "./APIActionsButton";
 
 /**
@@ -29,13 +28,12 @@ const Location: React.FC = () => {
 };
 
 const setup = (features: FeatureModule[]) =>
-  render(
-    <TestMemoryRouter initialEntries={["/resources?env=aaa&state.Resources.page=2"]}>
-      <MockedDependencyProvider features={features}>
-        <APIActionsButton />
-        <Location />
-      </MockedDependencyProvider>
-    </TestMemoryRouter>
+  renderWithProviders(
+    <>
+      <APIActionsButton />
+      <Location />
+    </>,
+    { features, initialEntries: ["/resources?env=aaa&state.Resources.page=2"] }
   );
 
 const openMenu = () =>

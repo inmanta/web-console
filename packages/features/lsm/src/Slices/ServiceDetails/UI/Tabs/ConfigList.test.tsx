@@ -1,14 +1,9 @@
 import { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { configureAxe } from "jest-axe";
 import { Config } from "@inmanta/web-console-core";
-import {
-  EnvironmentDetails,
-  MockedDependencyProvider,
-  Service,
-} from "@inmanta/web-console-test-utils";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { EnvironmentDetails, Service } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ConfigList } from "./ConfigList";
 
 const axe = configureAxe({
@@ -18,21 +13,10 @@ const axe = configureAxe({
   },
 });
 
-function setup() {
-  return {
-    component: (config: Config) => (
-      <QueryClientProvider client={testClient}>
-        <MockedDependencyProvider env={EnvironmentDetails.halted}>
-          <ConfigList serviceName={Service.a.name} config={config} />
-        </MockedDependencyProvider>
-      </QueryClientProvider>
-    ),
-  };
-}
+const component = (config: Config) => <ConfigList serviceName={Service.a.name} config={config} />;
 
 it("Config Details takes environment halted status in account", async () => {
-  const { component } = setup();
-  const { rerender } = render(component({}));
+  const { rerender } = renderWithProviders(component({}), { env: EnvironmentDetails.halted });
 
   rerender(component({ enabled: true }));
   expect(await screen.findByRole("switch", { name: "enabled-True" })).toBeDisabled();

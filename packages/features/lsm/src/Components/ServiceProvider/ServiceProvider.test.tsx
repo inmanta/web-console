@@ -1,12 +1,12 @@
 import React from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { act, render, screen } from "@testing-library/react";
+import { act, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { ServiceModel, words } from "@inmanta/web-console-core";
 import { REFETCH_INTERVAL } from "@inmanta/web-console-core/Queries/Helpers";
-import { MockedDependencyProvider, Service } from "@inmanta/web-console-test-utils";
+import { Service } from "@inmanta/web-console-test-utils";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { ServiceProvider } from "./ServiceProvider";
 
@@ -18,15 +18,9 @@ const Dependant: React.FC<{ service: ServiceModel }> = ({ service }) => (
   <div aria-label="Dependant">{service.name}</div>
 );
 
-function setup() {
-  return (
-    <QueryClientProvider client={testClient}>
-      <MockedDependencyProvider>
-        <ServiceProvider serviceName={Service.a.name} Wrapper={Wrapper} Dependant={Dependant} />
-      </MockedDependencyProvider>
-    </QueryClientProvider>
-  );
-}
+const component = (
+  <ServiceProvider serviceName={Service.a.name} Wrapper={Wrapper} Dependant={Dependant} />
+);
 
 describe("ServiceProvider", () => {
   const server = setupTestServer();
@@ -51,7 +45,7 @@ describe("ServiceProvider", () => {
       )
     );
 
-    render(setup());
+    renderWithProviders(component);
 
     expect(await screen.findByRole("region", { name: "ServiceProvider-Failed" })).toBeVisible();
     expect(screen.getByText(errorMessage)).toBeVisible();
@@ -79,7 +73,7 @@ describe("ServiceProvider", () => {
       )
     );
 
-    render(setup());
+    renderWithProviders(component);
 
     expect(await screen.findByLabelText("Dependant")).toHaveTextContent(Service.a.name);
 
