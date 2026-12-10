@@ -14,7 +14,7 @@ import { RouteKindWithId, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { Notification, Body } from "@inmanta/web-console-core/Domain/Notification";
 import { useNavigateTo } from "@inmanta/web-console-core/Routing";
-import { getSeverityForNotification } from "@inmanta/web-console-shell/Slices/NotificationCenter/UI/Utils";
+import { getSeverityForNotification } from "@inmanta/web-console-shell/Slices/NotificationCenter/UI/utils";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
 
 export type OnUpdate = (body: Body) => void;

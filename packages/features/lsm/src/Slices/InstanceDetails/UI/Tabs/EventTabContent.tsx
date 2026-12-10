@@ -13,7 +13,7 @@ import {
 import { ExpandableRowContent, Table, Tbody, Td, Th, Thead, Tr } from "@patternfly/react-table";
 import { InstanceEvent, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
+import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
 import { EventIcon } from "@inmanta/web-console-feature-lsm/Components/EventIcon";
 import { DateWithTimeDiffTooltip } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/UI/Components/DateWithTimeDiffTooltip";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";

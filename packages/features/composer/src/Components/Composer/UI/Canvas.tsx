@@ -14,7 +14,6 @@ import {
 import "@xyflow/react/dist/style.css";
 import styled from "styled-components";
 import { words } from "@inmanta/web-console-core";
-import { ComposerContext } from "../Data/Context";
 import {
   canRemoveConnection,
   checkIfConnectionIsAllowed,
@@ -27,6 +26,7 @@ import {
 } from "../Data/Helpers";
 import { useAddPaletteItem, useLayoutAxis } from "../Data/Hooks";
 import { ServiceEntityShape } from "../Data/ServiceEntityShape";
+import { ComposerContext } from "../Data/context";
 import {
   LEFT_SIDEBAR_WIDTH,
   MAX_ZOOM,

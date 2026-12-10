@@ -7,7 +7,7 @@ import * as ResourceHistory from "@inmanta/web-console-feature-resource-manager/
 import {
   environmentReferences,
   referenceAttributes,
-} from "@inmanta/web-console-test-utils/Data/References";
+} from "@inmanta/web-console-test-utils/Data/references";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { ResourceHistoryView } from "./ResourceHistoryView";

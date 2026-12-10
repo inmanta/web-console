@@ -1,3 +1,3 @@
 export * from "./ServiceEntityShape";
-export * from "./Context";
+export * from "./context";
 export * from "./Helpers";

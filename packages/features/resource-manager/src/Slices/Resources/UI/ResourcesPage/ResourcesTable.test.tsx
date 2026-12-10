@@ -1,7 +1,7 @@
 import React from "react";
 import { screen } from "@testing-library/react";
 import { Resource, Sort } from "@inmanta/web-console-core";
-import * as wordsModule from "@inmanta/web-console-core/I18n/Words";
+import * as wordsModule from "@inmanta/web-console-core/I18n/words";
 import { resourceManagerFeature } from "@inmanta/web-console-feature-resource-manager";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ResourcesTable } from "./ResourcesTable";

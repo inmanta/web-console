@@ -1,3 +1,3 @@
-export * from "./AttributeConverter";
-export * from "./AttributeConverterImpl";
+export * from "./attributeConverter";
+export * from "./attributeConverterImpl";
 export * from "./sanitizeAttributes";

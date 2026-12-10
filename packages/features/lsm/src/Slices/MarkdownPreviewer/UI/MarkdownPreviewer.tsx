@@ -6,7 +6,7 @@ import { words } from "@inmanta/web-console-core";
 import { MarkdownCard } from "@inmanta/web-console-feature-lsm/Components/MarkdownCard";
 import { CodeEditor } from "@inmanta/web-console-ui/Components/CodeEditor";
 import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer";
-import { useDocumentationContent } from "./DocumentationContent";
+import { useDocumentationContent } from "./documentationContent";
 
 interface Props {
   serviceName: string;

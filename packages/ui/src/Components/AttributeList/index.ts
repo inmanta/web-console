@@ -1,4 +1,4 @@
 export * from "./AttributeList";
-export * from "./ExpandableAttributeValue";
+export * from "./expandableAttributeValue";
 export * from "./helpers";
 export * from "./WithSuffix";

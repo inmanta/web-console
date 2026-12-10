@@ -75,6 +75,7 @@ for name in os.listdir(CHANGE_ENTRIES_PATH):
                                 yarn format:check;
                                 yarn tsc;
                                 yarn check-circular-deps;
+                                yarn check-file-names;
                                 yarn build:ci;
                                 yarn check-no-cdn;
                                 yarn check-dist-versions;

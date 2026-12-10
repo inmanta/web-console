@@ -8,7 +8,7 @@ import { words } from "@inmanta/web-console-core";
 import { cloneDeep } from "@inmanta/web-console-core/Language/collection";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
 import { getBooleanFieldOption, Service, ServiceInstance } from "@inmanta/web-console-test-utils";
-import { multiNestedEditable } from "@inmanta/web-console-test-utils/Data/Service/EmbeddedEntity";
+import { multiNestedEditable } from "@inmanta/web-console-test-utils/Data/Service/embeddedEntity";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";

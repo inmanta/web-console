@@ -1,10 +1,10 @@
 import { FormSuggestion } from "@inmanta/web-console-core";
+import { FieldReference } from "./SuggestionVariables";
 import {
   collectSuggestionReferences,
   getUnsupportedFieldPaths,
   resolveFieldReference,
 } from "./fieldReferences";
-import { FieldReference } from "./suggestionVariables";
 
 const ref = (scope: "form" | "self", path: string): FieldReference => ({
   scope,

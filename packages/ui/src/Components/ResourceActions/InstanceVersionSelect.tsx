@@ -1,7 +1,7 @@
 import React, { useContext, useState } from "react";
 import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
+import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
 import {
   VersionSelect,
   VersionSelectNotice,

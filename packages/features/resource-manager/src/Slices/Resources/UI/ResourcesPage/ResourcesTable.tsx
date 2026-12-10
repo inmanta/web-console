@@ -3,8 +3,8 @@ import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-ta
 import { Resource, words } from "@inmanta/web-console-core";
 import { MultiSort } from "@inmanta/web-console-core/Common";
 import { StatusSortMenu } from "./Components";
-import { createResourcesTablePresenter } from "./ResourcesTablePresenter";
 import { ResourcesTableRow } from "./ResourcesTableRow";
+import { createResourcesTablePresenter } from "./resourcesTablePresenter";
 
 interface Props {
   resources: Resource.Resource[];

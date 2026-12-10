@@ -19,11 +19,11 @@ import {
   Point,
   ServiceEntityShape,
 } from "../ServiceEntityShape";
+import { PositionTracker } from "./PositionTracker";
 import { applyLayeredLayout } from "./canvasLayoutUtils";
 import { applyRequiredConnections } from "./createPlaceholderInstance";
 import { RelationsDictionary } from "./createRelationsDictionary";
 import { createEmbeddedEntityShapes, getEmbeddedSetsContext } from "./initializeCanvasFromInstance";
-import { PositionTracker } from "./positionTracker";
 import { getEmbeddedEntityKey, getInterServiceRelationKey, getShapeDimensions } from "./shapeUtils";
 
 /**

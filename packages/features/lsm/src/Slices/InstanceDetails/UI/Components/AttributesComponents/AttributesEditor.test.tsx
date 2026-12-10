@@ -2,7 +2,7 @@ import { UseInfiniteQueryResult, UseQueryResult } from "@tanstack/react-query";
 import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { InstanceAttributeModel, ServiceModel } from "@inmanta/web-console-core";
-import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
+import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
 import { InstanceDetailsContext } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/Core/Context";
 import { AttributeSets } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/UI/Utils";
 import { instanceData } from "../../../Test/mockData";

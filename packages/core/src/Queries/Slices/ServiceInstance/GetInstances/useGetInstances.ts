@@ -9,7 +9,7 @@ import {
 } from "@tanstack/react-query";
 import { Pagination, ServiceInstanceModelWithTargetStates } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { Handlers } from "@inmanta/web-console-core/Domain/Pagination/Pagination";
+import { Handlers } from "@inmanta/web-console-core/Domain/Pagination/pagination";
 import {
   ServiceInstanceInfiniteParams,
   ServiceInstanceParams,

@@ -13,7 +13,6 @@ import {
 } from "@xyflow/react";
 import styled from "styled-components";
 import { words } from "@inmanta/web-console-core";
-import { ComposerContext } from "../Data/Context";
 import {
   canRemoveConnection,
   CardBox,
@@ -22,6 +21,7 @@ import {
   getShapeName,
   LayoutAxis,
 } from "../Data/Helpers";
+import { ComposerContext } from "../Data/context";
 
 export type ConnectionEdgeType = Edge<
   {

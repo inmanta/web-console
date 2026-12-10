@@ -4,7 +4,7 @@ import { getFeatureRoutes } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { NotFoundPage } from "@inmanta/web-console-shell/Slices/NotFound/UI";
 import { createPageManager } from "../createPageManager";
-import { useAppFeatures } from "./AppFeatures";
+import { useAppFeatures } from "./appFeatures";
 
 /**
  * The pages of the features loaded at runtime, with the not-found page for every other url.

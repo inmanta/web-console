@@ -1,6 +1,5 @@
 import { Dispatch, SetStateAction, useMemo } from "react";
 import { ServiceModel } from "@inmanta/web-console-core";
-import { CanvasActions } from "../Context";
 import {
   addConnectionsBetweenShapes,
   canRemoveConnection,
@@ -12,6 +11,7 @@ import {
   revealDirectChildren,
 } from "../Helpers";
 import { ServiceEntityShape } from "../ServiceEntityShape";
+import { CanvasActions } from "../context";
 
 interface UseCanvasActionsParams {
   canvasState: Map<string, ServiceEntityShape>;

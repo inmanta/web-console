@@ -1,4 +1,4 @@
-import { BackendMetricData } from "@inmanta/web-console-core/Domain/Metrics";
+import { BackendMetricData } from "@inmanta/web-console-core/Domain/metrics";
 import { average, deriveNbDatapoints, getTrendSeries } from "./orchestrationEngineMetrics";
 
 const metrics: BackendMetricData = {

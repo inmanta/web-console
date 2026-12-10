@@ -3,7 +3,7 @@ import { useLocation } from "react-router";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { resourceDetailsWithReferences } from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/Test/resourceDetails";
-import { environmentReferences } from "@inmanta/web-console-test-utils/Data/References";
+import { environmentReferences } from "@inmanta/web-console-test-utils/Data/references";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { AttributesTab } from "./AttributesTab";
 

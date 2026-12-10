@@ -17,7 +17,7 @@ import { ServerStatus, StatusLicense, WordKey, words } from "@inmanta/web-consol
 import { useGetServerStatus } from "@inmanta/web-console-core/Queries/Slices/Server";
 import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
-import { deriveOrchestratorHealth } from "../../orchestratorHealth";
+import { deriveOrchestratorHealth } from "../../OrchestratorHealth";
 import { IconBadge } from "../IconBadge";
 
 const datePresenter = new CustomDatePresenter();

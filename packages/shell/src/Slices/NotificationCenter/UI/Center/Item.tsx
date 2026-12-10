@@ -13,7 +13,7 @@ import {
   getColorForVisualSeverity,
   getSeverityForNotification,
   VisualSeverity,
-} from "@inmanta/web-console-shell/Slices/NotificationCenter/UI/Utils";
+} from "@inmanta/web-console-shell/Slices/NotificationCenter/UI/utils";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
 import { ActionList } from "./ActionList";
 

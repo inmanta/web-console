@@ -4,9 +4,9 @@ import { TimesIcon } from "@patternfly/react-icons/dist/esm/icons/times-icon";
 import { TrashIcon } from "@patternfly/react-icons/dist/esm/icons/trash-icon";
 import { UndoIcon } from "@patternfly/react-icons/dist/esm/icons/undo-icon";
 import { words } from "@inmanta/web-console-core";
-import { ComposerContext } from "../Data/Context";
 import { canUndoDelete, getRemoveActions, getShapeName } from "../Data/Helpers";
 import { ServiceEntityShape } from "../Data/ServiceEntityShape";
+import { ComposerContext } from "../Data/context";
 
 interface Props {
   shape: ServiceEntityShape;

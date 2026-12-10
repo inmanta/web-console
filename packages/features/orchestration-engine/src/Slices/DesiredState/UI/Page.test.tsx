@@ -9,7 +9,7 @@ import { SearchHelper } from "@inmanta/web-console-core/Routing";
 import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
 import { orchestrationEngineFeature } from "@inmanta/web-console-feature-orchestration-engine";
 import { EnvironmentDetails } from "@inmanta/web-console-test-utils";
-import * as DesiredStateVersions from "@inmanta/web-console-test-utils/Data/DesiredStateVersions";
+import * as DesiredStateVersions from "@inmanta/web-console-test-utils/Data/desiredStateVersions";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";

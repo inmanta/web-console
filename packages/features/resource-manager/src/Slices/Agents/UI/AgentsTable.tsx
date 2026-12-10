@@ -3,8 +3,8 @@ import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-ta
 import { Sort, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { Agent } from "@inmanta/web-console-core/Domain/Agent";
-import { createAgentsTablePresenter } from "./AgentsTablePresenter";
 import { AgentsTableRow } from "./AgentsTableRow";
+import { createAgentsTablePresenter } from "./agentsTablePresenter";
 
 interface Props {
   agents: Agent[];

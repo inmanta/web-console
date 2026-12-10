@@ -1,5 +1,5 @@
 import { Field, InstanceAttributeModel } from "@inmanta/web-console-core";
-import { AttributeResultConverterImpl } from "./AttributeConverterImpl";
+import { AttributeResultConverterImpl } from "./attributeConverterImpl";
 
 /**
  * Creates a type-correct object based on the fields and form values.

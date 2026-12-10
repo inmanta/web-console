@@ -11,7 +11,7 @@ import { getFeatureRoutes } from "@inmanta/web-console-core";
 import * as Mock from "@inmanta/web-console-shell/Slices/NotificationCenter/Test/mockData";
 import { shellFeature } from "@inmanta/web-console-shell/shellFeature";
 import { MockedDependencyProvider, stubRoute } from "@inmanta/web-console-test-utils";
-import { links, metadata } from "@inmanta/web-console-test-utils/Data/Pagination";
+import { links, metadata } from "@inmanta/web-console-test-utils/Data/pagination";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Drawer } from "./Drawer";

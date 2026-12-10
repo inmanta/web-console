@@ -4,7 +4,7 @@ import { http, HttpResponse } from "msw";
 import { words, getFeatureRoutes } from "@inmanta/web-console-core";
 import { environmentFeature } from "@inmanta/web-console-feature-environment";
 import { stubRoute } from "@inmanta/web-console-test-utils";
-import * as Mock from "@inmanta/web-console-test-utils/Data/CompileReports";
+import * as Mock from "@inmanta/web-console-test-utils/Data/compileReports";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { LatestCompileReportsPanel } from "./LatestCompileReportsPanel";

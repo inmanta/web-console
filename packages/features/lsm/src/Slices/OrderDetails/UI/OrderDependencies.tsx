@@ -7,7 +7,7 @@ import { words } from "@inmanta/web-console-core";
 import {
   ServiceOrderItem,
   ServiceOrderItemDependencies,
-} from "@inmanta/web-console-core/Domain/ServiceOrderModel";
+} from "@inmanta/web-console-core/Domain/serviceOrderModel";
 import { CopyMultiOptions } from "@inmanta/web-console-feature-lsm/Components/CopyMultiOptions";
 import { OrderStatusLabel } from "@inmanta/web-console-feature-lsm/Components/OrderStatusLabel";
 import { TextWithCopy } from "@inmanta/web-console-ui/Components/TextWithCopy";

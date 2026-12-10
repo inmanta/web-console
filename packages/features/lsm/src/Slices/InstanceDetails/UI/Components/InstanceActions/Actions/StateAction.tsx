@@ -3,7 +3,7 @@ import { DropdownGroup, DropdownItem, Menu, MenuContent, MenuList } from "@patte
 import styled, { css } from "styled-components";
 import { words } from "@inmanta/web-console-core";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
-import { StateTarget } from "@inmanta/web-console-feature-lsm/Common/StateUtils";
+import { StateTarget } from "@inmanta/web-console-feature-lsm/Common/stateUtils";
 import { InstanceActionTarget } from "@inmanta/web-console-feature-lsm/Components/InstanceActions";
 import { DynamicFAIcon } from "@inmanta/web-console-ui/Components/FaIcon";
 import { StateTransferModalContent } from "./StateTransferModalContent";

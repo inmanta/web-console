@@ -1,6 +1,6 @@
 import { EventType, ServiceInstanceModel, ServiceModel } from "@inmanta/web-console-core";
-import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
-import { historyData } from "@inmanta/web-console-test-utils/Data/InstanceHistory";
+import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
+import { historyData } from "@inmanta/web-console-test-utils/Data/instanceHistory";
 
 export const instanceData: ServiceInstanceModel = {
   id: "1d96a1ab",

@@ -6,7 +6,7 @@ import { configureAxe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
 import * as Mock from "@inmanta/web-console-shell/Slices/NotificationCenter/Test/mockData";
-import { links, metadata } from "@inmanta/web-console-test-utils/Data/Pagination";
+import { links, metadata } from "@inmanta/web-console-test-utils/Data/pagination";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { NotificationCenterPage } from ".";

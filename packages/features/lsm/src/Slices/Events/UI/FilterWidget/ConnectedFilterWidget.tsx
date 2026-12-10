@@ -1,6 +1,6 @@
 import React, { memo } from "react";
 import { useUrlStateWithFilter } from "@inmanta/web-console-core/Common";
-import { Filter } from "@inmanta/web-console-feature-lsm/Slices/Events/Core/Types";
+import { Filter } from "@inmanta/web-console-feature-lsm/Slices/Events/Core/types";
 import { FilterWidgetComponent } from "./FilterWidgetComponent";
 
 interface Props {

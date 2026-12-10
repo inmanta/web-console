@@ -1,7 +1,7 @@
 import { UseInfiniteQueryResult, UseQueryResult } from "@tanstack/react-query";
 import { screen } from "@testing-library/react";
 import { ServiceInstanceModel, ServiceModel } from "@inmanta/web-console-core";
-import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
+import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
 import { InstanceDetailsContext } from "../../Core/Context";
 import { instanceData } from "../../Test/mockData";
 import {
@@ -27,7 +27,7 @@ const setup = (instance: ServiceInstanceModel) => {
   );
 };
 
-//Note: success view is test in the Page.test.tsx file as we cover there logic for redirecting to the proper tab when changing version
+//Note: success view is test in the Page.test.ts file as we cover there logic for redirecting to the proper tab when changing version
 
 it("should render error view correctly", async () => {
   const server = errorServerInstance;

@@ -14,14 +14,14 @@ import { useGetServerStatus } from "@inmanta/web-console-core/Queries/Slices/Ser
 import { useGetServiceModels } from "@inmanta/web-console-core/Queries/Slices/Service";
 import { useUrlIfRegistered } from "@inmanta/web-console-core/Routing";
 import { EnvironmentIcon } from "@inmanta/web-console-ui/Components/EnvironmentIcon";
+import { deriveAgentsHealth } from "./AgentsHealth";
+import { deriveCompilesHealth } from "./CompilesHealth";
 import { HealthCardGrid } from "./Components/EnvironmentHealth/HealthCardGrid";
 import { HealthColumn } from "./Components/EnvironmentHealth/HealthColumn";
 import { OrchestratorCard } from "./Components/EnvironmentHealth/OrchestratorCard";
-import { deriveAgentsHealth } from "./agentsHealth";
-import { deriveCompilesHealth } from "./compilesHealth";
-import { deriveOrchestratorHealth } from "./orchestratorHealth";
-import { deriveResourcesHealth } from "./resourcesHealth";
-import { aggregateServicesHealth } from "./servicesHealth";
+import { deriveOrchestratorHealth } from "./OrchestratorHealth";
+import { deriveResourcesHealth } from "./ResourcesHealth";
+import { aggregateServicesHealth } from "./ServicesHealth";
 import { useLatestCompileReports } from "./useLatestCompileReports";
 
 // Used for calls that only read metadata.total / a GraphQL summary field / the first row, never

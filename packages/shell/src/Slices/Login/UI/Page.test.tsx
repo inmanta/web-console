@@ -6,7 +6,7 @@ import { axe } from "jest-axe";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { KeycloakAuthConfig, LocalConfig } from "@inmanta/web-console-core/Auth";
-import * as CookieHelper from "@inmanta/web-console-core/Common/CookieHelper";
+import * as CookieHelper from "@inmanta/web-console-core/Common/cookieHelper";
 import { AuthProvider } from "@inmanta/web-console-shell/Auth/AuthProvider";
 import { AuthTestWrapper } from "@inmanta/web-console-test-utils/Inject";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";

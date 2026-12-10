@@ -2,7 +2,7 @@ import { useContext } from "react";
 import { UseMutationOptions, UseMutationResult, useMutation } from "@tanstack/react-query";
 import { ServiceOrderItemRequest } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { ServiceOrder } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
+import { ServiceOrder } from "@inmanta/web-console-core/Domain/serviceOrderModel";
 import { usePost } from "@inmanta/web-console-core/Queries/Helpers";
 
 interface PostResponse {

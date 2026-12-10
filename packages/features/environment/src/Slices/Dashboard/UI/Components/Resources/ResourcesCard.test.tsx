@@ -11,7 +11,7 @@ import { stubRoute } from "@inmanta/web-console-test-utils";
 import {
   createGetResourcesResponse,
   createMockResourceSummary,
-} from "@inmanta/web-console-test-utils/Data/Resource";
+} from "@inmanta/web-console-test-utils/Data/resource";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { ResourcesCard } from "./ResourcesCard";

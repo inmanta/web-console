@@ -5,7 +5,7 @@ import { graphql } from "msw/graphql";
 import { getFeatureRoutes, RouteFactory, words } from "@inmanta/web-console-core";
 import { environmentFeature } from "@inmanta/web-console-feature-environment";
 import { Environment, Project, ServerStatus, stubRoute } from "@inmanta/web-console-test-utils";
-import { createGetResourcesResponse } from "@inmanta/web-console-test-utils/Data/Resource";
+import { createGetResourcesResponse } from "@inmanta/web-console-test-utils/Data/resource";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";

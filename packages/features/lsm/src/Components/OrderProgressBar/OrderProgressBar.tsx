@@ -6,7 +6,7 @@ import {
   t_chart_color_blue_100,
 } from "@patternfly/react-tokens";
 import { words } from "@inmanta/web-console-core";
-import { ServiceOrderItem } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
+import { ServiceOrderItem } from "@inmanta/web-console-core/Domain/serviceOrderModel";
 import { LegendBar, LegendItemDetails } from "@inmanta/web-console-ui/Components/LegendBar";
 
 interface Props {

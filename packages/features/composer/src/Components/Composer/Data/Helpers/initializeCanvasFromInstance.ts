@@ -19,9 +19,9 @@ import {
   ServiceEntityShape,
   ServiceEntityOptions,
 } from "../ServiceEntityShape";
+import { PositionTracker } from "./PositionTracker";
 import { applyLayeredLayout } from "./canvasLayoutUtils";
 import { RelationsDictionary } from "./createRelationsDictionary";
-import { PositionTracker } from "./positionTracker";
 import { getShapeDimensions, getEmbeddedEntityKey, getInterServiceRelationKey } from "./shapeUtils";
 
 /**

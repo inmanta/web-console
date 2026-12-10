@@ -4,7 +4,7 @@ import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import { RouteFactory, getFeatureRoutes, words } from "@inmanta/web-console-core";
-import * as routing from "@inmanta/web-console-core/Routing/Utils";
+import * as routing from "@inmanta/web-console-core/Routing/utils";
 import { environmentFeature } from "@inmanta/web-console-feature-environment";
 import { Environment, Project, stubRoute } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";

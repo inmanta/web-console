@@ -1,1 +1,1 @@
-export * from "./CodeEditorControls";
+export * from "./codeEditorControls";

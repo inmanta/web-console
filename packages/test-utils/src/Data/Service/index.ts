@@ -1,13 +1,13 @@
 import { ServiceModel } from "@inmanta/web-console-core";
-import * as Environment from "@inmanta/web-console-test-utils/Data/Environment";
-import * as Attribute from "./Attribute";
-import * as EmbeddedEntity from "./EmbeddedEntity";
-import * as InstanceSummary from "./InstanceSummary";
-import * as State from "./State";
-import * as Transfer from "./Transfer";
-export * as EntityAnnotations from "./EntityAnnotations";
-export * as FormTabs from "./FormTabs";
-export * as InterServiceRelations from "./InterServiceRelations";
+import * as Environment from "@inmanta/web-console-test-utils/Data/environment";
+import * as Attribute from "./attribute";
+import * as EmbeddedEntity from "./embeddedEntity";
+import * as InstanceSummary from "./instanceSummary";
+import * as State from "./state";
+import * as Transfer from "./transfer";
+export * as EntityAnnotations from "./entityAnnotations";
+export * as FormTabs from "./formTabs";
+export * as InterServiceRelations from "./interServiceRelations";
 
 export const a: ServiceModel = {
   environment: Environment.a.id,

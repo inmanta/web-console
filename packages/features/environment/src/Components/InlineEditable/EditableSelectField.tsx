@@ -6,7 +6,7 @@ import {
 } from "@inmanta/web-console-core/Queries/Slices/Project";
 import { CreatableSelectInput } from "./CreatableSelectInput";
 import { EditableField, FieldProps, StaticViewComponent } from "./EditableField";
-import { InlineValue } from "./InlineFillers";
+import { InlineValue } from "./inlineFillers";
 
 interface Props extends FieldProps {
   options: string[];

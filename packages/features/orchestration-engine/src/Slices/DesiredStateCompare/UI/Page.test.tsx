@@ -17,7 +17,7 @@ import {
 import { mockResourceListViewport } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/Test/resourceListViewport";
 import { getAttributeValueOrId } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/helpers";
 import { DesiredStateDiff, stubRoute } from "@inmanta/web-console-test-utils";
-import * as DesiredStateVersionsMock from "@inmanta/web-console-test-utils/Data/DesiredStateVersions";
+import * as DesiredStateVersionsMock from "@inmanta/web-console-test-utils/Data/desiredStateVersions";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { path } from "../Core/Route";
