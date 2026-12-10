@@ -346,7 +346,7 @@ describe("Environment", () => {
 
     cy.get('[aria-labelledby="settings-operations-title"]')
       .should("contain", `${changedSettingCount} of `)
-      .find("button")
+      .find("a")
       .contains("Review")
       .click();
     cy.get(".pf-v6-c-tabs__list")

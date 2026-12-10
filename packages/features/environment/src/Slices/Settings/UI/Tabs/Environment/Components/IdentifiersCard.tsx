@@ -21,7 +21,8 @@ interface Props {
  * each with a copy button.
  *
  * @props {Props} props - The props of the component.
- *  @prop {FlatEnvironment} environment - The environment, of which only the ids are used.
+ *  @prop {Pick<FlatEnvironment, "id" | "project_id">} environment - The ids of the environment
+ *    and its project.
  * @returns {React.FC<Props>} The Identifiers card.
  */
 export const IdentifiersCard: React.FC<Props> = ({ environment }) => (

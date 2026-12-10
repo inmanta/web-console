@@ -6,7 +6,6 @@ import {
   useGetEnvironmentDetails,
   useHaltOrResumeEnvironment,
 } from "@inmanta/web-console-core/Queries/Slices/Environment";
-import { useHaltOrResumeModal } from "@inmanta/web-console-ui/Utils/useHaltOrResumeModal";
 
 /**
  * A warning above the Settings page title while the environment is halted, with a button to
@@ -17,8 +16,7 @@ import { useHaltOrResumeModal } from "@inmanta/web-console-ui/Utils/useHaltOrRes
 export const HaltedBanner: React.FC = () => {
   const { environmentHandler } = useContext(DependencyContext);
   const { data } = useGetEnvironmentDetails().useOneTime(environmentHandler.useId());
-  const haltOrResumeEnvironment = useHaltOrResumeEnvironment();
-  const triggerHaltOrResumeModal = useHaltOrResumeModal(haltOrResumeEnvironment);
+  const triggerHaltOrResume = useHaltOrResumeEnvironment();
 
   if (!data?.halted) {
     return null;
@@ -31,7 +29,7 @@ export const HaltedBanner: React.FC = () => {
         isInline
         title={words("settings.haltedBanner.title")}
         actionLinks={
-          <AlertActionLink onClick={() => triggerHaltOrResumeModal("resume")}>
+          <AlertActionLink onClick={() => triggerHaltOrResume("resume")}>
             {words("settings.environment.operations.resume")}
           </AlertActionLink>
         }

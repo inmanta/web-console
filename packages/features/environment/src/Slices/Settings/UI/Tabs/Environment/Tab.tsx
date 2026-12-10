@@ -2,31 +2,25 @@ import React, { useContext } from "react";
 import { Grid, GridItem, Stack } from "@patternfly/react-core";
 import { FlatEnvironment, ProjectModel } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import {
-  useGetEnvironmentDetails,
-  useGetEnvironmentSettings,
-} from "@inmanta/web-console-core/Queries/Slices/Environment";
+import { useGetEnvironmentDetails } from "@inmanta/web-console-core/Queries/Slices/Environment";
 import { useGetProjects } from "@inmanta/web-console-core/Queries/Slices/Project";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
-import { getChangedFromDefaultCount } from "../Configuration/helpers";
 import { IdentifiersCard, OperationsCard } from "./Components";
 import { EnvironmentSettings } from "./EnvironmentSettings";
 
 /**
  * The Environment tab of the Settings page: the editable environment fields next to a column
  * with the Operations and Identifiers cards. It shows a loading or error view until the
- * environment, the projects and the environment settings are loaded.
+ * environment and the projects are loaded.
  *
  * @returns {React.FC} The Environment tab.
  */
 export const Tab: React.FC = () => {
   const { environmentHandler } = useContext(DependencyContext);
-  const id = environmentHandler.useId();
   const projectsData = useGetProjects().useOneTime();
-  const envDetailsData = useGetEnvironmentDetails().useOneTime(id);
-  const settingsData = useGetEnvironmentSettings(id).useOneTime();
-  const failedQuery = [envDetailsData, projectsData, settingsData].find((query) => query.isError);
+  const envDetailsData = useGetEnvironmentDetails().useOneTime(environmentHandler.useId());
+  const failedQuery = [envDetailsData, projectsData].find((query) => query.isError);
 
   if (failedQuery) {
     return (
@@ -38,7 +32,7 @@ export const Tab: React.FC = () => {
     );
   }
 
-  if (envDetailsData.isSuccess && projectsData.isSuccess && settingsData.isSuccess) {
+  if (envDetailsData.isSuccess && projectsData.isSuccess) {
     const environment = addProjectName(envDetailsData.data, projectsData.data);
 
     return (
@@ -52,11 +46,7 @@ export const Tab: React.FC = () => {
         </GridItem>
         <GridItem lg={4}>
           <Stack hasGutter>
-            <OperationsCard
-              isHalted={environment.halted}
-              changedFromDefaultCount={getChangedFromDefaultCount(settingsData.data)}
-              settingCount={Object.keys(settingsData.data.definition).length}
-            />
+            <OperationsCard isHalted={environment.halted} />
             <IdentifiersCard environment={environment} />
           </Stack>
         </GridItem>

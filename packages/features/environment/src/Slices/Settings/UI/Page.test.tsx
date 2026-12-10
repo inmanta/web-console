@@ -6,7 +6,7 @@ import { Environment, EnvironmentSettings, Project } from "@inmanta/web-console-
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
-import { getChangedFromDefaultCount, getSettingLabel } from "./Tabs/Configuration/helpers";
+import { getSettingLabel } from "./Tabs/Configuration/helpers";
 
 // getSettingLabel has its own tests on fixed values.
 const autoDeployLabel = getSettingLabel("auto_deploy");
@@ -78,9 +78,6 @@ describe("Settings Page", () => {
     const operationsCard = await screen.findByRole("region", {
       name: words("settings.environment.operations.title"),
     });
-    // getChangedFromDefaultCount has its own tests on the same fixture.
-    const changedCount = getChangedFromDefaultCount(EnvironmentSettings.base);
-    const settingCount = Object.keys(EnvironmentSettings.base.definition).length;
 
     expect(
       within(operationsCard).getByText(words("settings.environment.operations.status.running"))
@@ -91,8 +88,8 @@ describe("Settings Page", () => {
       })
     ).toBeVisible();
     expect(
-      within(operationsCard).getByText(
-        words("settings.environment.operations.changedFromDefault")(changedCount, settingCount)
+      await within(operationsCard).findByText(
+        words("settings.environment.operations.changedFromDefault")(2, 20)
       )
     ).toBeVisible();
 
@@ -105,17 +102,37 @@ describe("Settings Page", () => {
     expect(screen.queryByText(words("settings.haltedBanner.description"))).not.toBeInTheDocument();
   });
 
+  test("GIVEN the settings call fails THEN the Environment tab still shows the environment, and only the Operations card shows the error", async () => {
+    server.use(
+      http.get("/api/v2/environment_settings", () =>
+        HttpResponse.json({ message: "settings unavailable" }, { status: 500 })
+      )
+    );
+    renderWithProviders(<Page />, { initialEntries: ["/?env=env"] });
+
+    const operationsCard = await screen.findByRole("region", {
+      name: words("settings.environment.operations.title"),
+    });
+
+    expect(
+      await within(operationsCard).findByText(words("error.general")("settings unavailable"))
+    ).toBeVisible();
+    const identifiersCard = screen.getByRole("region", {
+      name: words("settings.environment.identifiers.title"),
+    });
+
+    expect(within(identifiersCard).getByText(Environment.env.id)).toBeVisible();
+  });
+
   test("GIVEN the Environment tab WHEN clicking Review THEN the Configuration tab opens on the modified settings", async () => {
     renderWithProviders(<Page />, { initialEntries: ["/?env=env"] });
 
     await userEvent.click(
-      await screen.findByRole("button", { name: words("settings.environment.operations.review") })
+      await screen.findByRole("link", { name: words("settings.environment.operations.review") })
     );
 
     expect(getTab(words("settings.tabs.configuration"))).toHaveAttribute("aria-selected", "true");
-    const modifiedToggleText = words("settings.configuration.shownSettings.modified")(
-      getChangedFromDefaultCount(EnvironmentSettings.base)
-    );
+    const modifiedToggleText = words("settings.configuration.shownSettings.modified")(2);
 
     expect(await screen.findByRole("button", { name: modifiedToggleText })).toHaveAttribute(
       "aria-pressed",
