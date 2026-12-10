@@ -12,6 +12,7 @@ import {
   DescriptionListDescription,
   DescriptionListGroup,
   DescriptionListTerm,
+  Divider,
   Form,
   HelperText,
   HelperTextItem,
@@ -80,60 +81,58 @@ export const RepositoryCard: React.FC<Props> = ({ environment }) => {
           {words("settings.environment.repository.title")}
         </CardTitle>
       </CardHeader>
-      <CardBody>
-        {draft === null ? (
-          <DescriptionList isHorizontal isCompact>
-            <DescriptionListGroup>
-              <DescriptionListTerm>
-                {words("settings.environment.repository.url")}
-              </DescriptionListTerm>
-              <DescriptionListDescription>
-                {environment.repo_url ? (
-                  <TextWithCopy
-                    value={environment.repo_url}
-                    tooltipContent={words("settings.environment.repository.copyUrl")}
-                  >
-                    <code>{environment.repo_url}</code>
-                  </TextWithCopy>
-                ) : (
-                  words("settings.notSet")
-                )}
-              </DescriptionListDescription>
-            </DescriptionListGroup>
-            <DescriptionListGroup>
-              <DescriptionListTerm>
-                {words("settings.environment.repository.branch")}
-              </DescriptionListTerm>
-              <DescriptionListDescription>
-                {environment.repo_branch ? (
-                  <TextWithCopy
-                    value={environment.repo_branch}
-                    tooltipContent={words("settings.environment.repository.copyBranch")}
-                  >
-                    <Label isCompact icon={<RhUiBranchIcon />}>
-                      <code>{environment.repo_branch}</code>
-                    </Label>
-                  </TextWithCopy>
-                ) : (
-                  words("settings.notSet")
-                )}
-              </DescriptionListDescription>
-            </DescriptionListGroup>
-            {repositoryLocation && (
-              <DescriptionListGroup>
-                <DescriptionListTerm>
-                  {words("settings.environment.repository.host")}
-                </DescriptionListTerm>
-                <DescriptionListDescription>
-                  {words("settings.environment.repository.location")(
+      {draft === null ? (
+        <>
+          <CardBody>
+            {renderRow(
+              words("settings.environment.repository.url"),
+              environment.repo_url ? (
+                <TextWithCopy
+                  value={environment.repo_url}
+                  tooltipContent={words("settings.environment.repository.copyUrl")}
+                >
+                  <code>{environment.repo_url}</code>
+                </TextWithCopy>
+              ) : (
+                words("settings.notSet")
+              )
+            )}
+          </CardBody>
+          <Divider />
+          <CardBody>
+            {renderRow(
+              words("settings.environment.repository.branch"),
+              environment.repo_branch ? (
+                <TextWithCopy
+                  value={environment.repo_branch}
+                  tooltipContent={words("settings.environment.repository.copyBranch")}
+                >
+                  <Label isCompact icon={<RhUiBranchIcon />}>
+                    <code>{environment.repo_branch}</code>
+                  </Label>
+                </TextWithCopy>
+              ) : (
+                words("settings.notSet")
+              )
+            )}
+          </CardBody>
+          {repositoryLocation && (
+            <>
+              <Divider />
+              <CardBody>
+                {renderRow(
+                  words("settings.environment.repository.host"),
+                  words("settings.environment.repository.location")(
                     repositoryLocation.host,
                     repositoryLocation.path
-                  )}
-                </DescriptionListDescription>
-              </DescriptionListGroup>
-            )}
-          </DescriptionList>
-        ) : (
+                  )
+                )}
+              </CardBody>
+            </>
+          )}
+        </>
+      ) : (
+        <CardBody>
           <Form onSubmit={(event) => event.preventDefault()}>
             <TextField
               label={words("settings.environment.repository.url")}
@@ -167,8 +166,21 @@ export const RepositoryCard: React.FC<Props> = ({ environment }) => {
               </ActionListGroup>
             </ActionList>
           </Form>
-        )}
-      </CardBody>
+        </CardBody>
+      )}
     </Card>
   );
 };
+
+/**
+ * Renders one row of the repository: a term next to its value, with the same term width in every
+ * row so the values line up.
+ */
+const renderRow = (term: string, description: React.ReactNode): React.ReactNode => (
+  <DescriptionList isHorizontal horizontalTermWidthModifier={{ default: "10ch" }}>
+    <DescriptionListGroup>
+      <DescriptionListTerm>{term}</DescriptionListTerm>
+      <DescriptionListDescription>{description}</DescriptionListDescription>
+    </DescriptionListGroup>
+  </DescriptionList>
+);

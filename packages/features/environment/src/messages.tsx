@@ -118,6 +118,8 @@ export const environmentMessages = {
    */
   "environment.protected.tooltip":
     "This action is not allowed because the environment is protected",
+  "environment.icon.upload": "Upload icon",
+  "environment.icon.remove": "Remove icon",
 
   /**
    * Create environment
