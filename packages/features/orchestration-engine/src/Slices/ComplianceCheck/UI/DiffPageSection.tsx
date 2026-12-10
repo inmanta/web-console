@@ -76,7 +76,10 @@ const DiffView: React.FC<Omit<Props, "report"> & { report: DryRun }> = ({ report
         route="ComplianceCheck"
         fromLabel={words("currentState")}
         toLabel={words("modelVersion")(version)}
-        onlyUnmodifiedView={todo <= 0 ? <CompliantView /> : undefined}
+        onlyUnmodifiedView={
+          // The summary of the diff itself, so a diff from before the last results never reads as done.
+          Number(data.summary.todo) <= 0 ? <CompliantView /> : undefined
+        }
       />
     );
   };

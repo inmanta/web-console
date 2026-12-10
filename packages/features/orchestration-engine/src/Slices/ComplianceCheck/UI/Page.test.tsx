@@ -373,10 +373,9 @@ describe("ComplianceCheck page", () => {
       });
     });
 
-    test("GIVEN a report that still runs with only unmodified resources so far THEN it doesn't say it is compliant", async () => {
+    test("GIVEN a diff from before the last results, while the list already says the run is done, THEN it doesn't say it is compliant yet", async () => {
       server.use(
-        http.get("/api/v2/dryrun/123", () => HttpResponse.json({ data: [Mock.pendingDryRun] })),
-        http.get(`/api/v2/dryrun/123/${Mock.pendingDryRun.id}`, () =>
+        http.get(`/api/v2/dryrun/123/${Mock.filteredDryRun.id}`, () =>
           HttpResponse.json({ data: { summary: Mock.pendingDryRun, diff: unmodifiedOnly } })
         )
       );

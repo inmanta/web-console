@@ -12,7 +12,6 @@ export const CompliantView: React.FC = () => (
   <EmptyState
     headingLevel="h2"
     icon={CheckCircleIcon}
-    status="success"
     titleText={words("desiredState.complianceCheck.compliant.title")}
     aria-label="ComplianceCheck-Compliant"
   >
