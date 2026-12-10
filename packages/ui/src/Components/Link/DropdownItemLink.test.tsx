@@ -40,6 +40,9 @@ const Menu: React.FC<{ isDisabled?: boolean }> = ({ isDisabled }) => {
           <DropdownItemLink pathname="/settings" isDisabled={isDisabled}>
             Settings
           </DropdownItemLink>
+          <DropdownItemLink pathname="/docs" target="_blank">
+            Docs
+          </DropdownItemLink>
         </DropdownList>
       </Dropdown>
       <Location />
@@ -92,6 +95,25 @@ describe("DropdownItemLink", () => {
     await user.keyboard("{Control>}");
     await user.click(screen.getByRole("menuitem", { name: "Status" }));
     await user.keyboard("{/Control}");
+
+    expect(screen.getByTestId("location")).toHaveAttribute("data-locations", "1");
+  });
+
+  test("GIVEN target _blank WHEN clicking the item THEN leaves it to the browser", async () => {
+    renderWithProviders(<Menu />);
+
+    await userEvent.click(screen.getByRole("button", { name: "Actions" }));
+
+    const docs = screen.getByRole("menuitem", { name: "Docs" });
+
+    expect(docs).toHaveAttribute("target", "_blank");
+
+    // Keeps jsdom from loading the page that the browser would open in a new tab.
+    const preventDefault = (event: MouseEvent) => event.preventDefault();
+
+    document.addEventListener("click", preventDefault);
+    await userEvent.click(docs);
+    document.removeEventListener("click", preventDefault);
 
     expect(screen.getByTestId("location")).toHaveAttribute("data-locations", "1");
   });

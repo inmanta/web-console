@@ -482,13 +482,12 @@ describe("Page Actions - Success", () => {
       name: words("inventory.duplicateInstance.button"),
     });
 
-    expect(edit).toHaveAttribute(
-      "href",
-      expect.stringMatching(/^\/lsm\/catalog\/mobileCore\/inventory\/1d96a1ab\/edit\?env=/)
-    );
+    const instanceUrl = `/lsm/catalog/${instanceData.service_entity}/inventory/${instanceData.id}`;
+
+    expect(edit).toHaveAttribute("href", expect.stringContaining(`${instanceUrl}/edit?env=`));
     expect(duplicate).toHaveAttribute(
       "href",
-      expect.stringMatching(/^\/lsm\/catalog\/mobileCore\/inventory\/1d96a1ab\/duplicate\?env=/)
+      expect.stringContaining(`${instanceUrl}/duplicate?env=`)
     );
     expect(within(screen.getByRole("menu")).queryByRole("link")).not.toBeInTheDocument();
 
