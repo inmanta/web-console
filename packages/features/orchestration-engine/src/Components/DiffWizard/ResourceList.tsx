@@ -12,7 +12,7 @@ import {
 import { Range, useVirtualizer } from "@tanstack/react-virtual";
 import styled from "styled-components";
 import { Resource, words } from "@inmanta/web-console-core";
-import { DiffStatusLetterLabel } from "./DiffStatusLetterLabel";
+import { DiffStatusIconLabel } from "./DiffStatusIconLabel";
 import {
   getDrawnResourceListTbodies,
   getDrawnRowIndexes,
@@ -147,7 +147,7 @@ const ResourceListView: React.FC<Props> = ({ groups, listedItems, selectedIndex,
         tabIndex={isSelected ? 0 : -1}
       >
         <Td modifier="fitContent">
-          <DiffStatusLetterLabel status={row.item.status} />
+          <DiffStatusIconLabel status={row.item.status} />
         </Td>
         <Td>
           <ResourceListRowName item={row.item} />

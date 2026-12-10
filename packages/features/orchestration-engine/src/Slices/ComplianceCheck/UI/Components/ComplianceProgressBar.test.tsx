@@ -21,7 +21,7 @@ const getSegmentCount = (id: string): string | null => {
 };
 
 describe("ComplianceProgressBar", () => {
-  it("counts the unmodified resources as compliant, the other checked ones as not, and the rest as not run", () => {
+  it("counts the unmodified resources as compliant, the changed ones as not, and the rest as pending", () => {
     render(
       <ComplianceProgressBar
         total={10}
@@ -36,8 +36,8 @@ describe("ComplianceProgressBar", () => {
     );
 
     expect(getSegmentCount("compliant")).toBe("3");
-    expect(getSegmentCount("nonCompliant")).toBe("2");
-    expect(getSegmentCount("notRun")).toBe("5");
+    expect(getSegmentCount("nonCompliant")).toBe("1");
+    expect(getSegmentCount("pending")).toBe("6");
   });
 
   it("leaves out the segments without resources", () => {
@@ -50,7 +50,7 @@ describe("ComplianceProgressBar", () => {
 
     expect(getSegmentCount("compliant")).toBe("2");
     expect(getSegmentCount("nonCompliant")).toBeNull();
-    expect(getSegmentCount("notRun")).toBeNull();
+    expect(getSegmentCount("pending")).toBeNull();
   });
 
   it("shows a loading placeholder while the resources load", () => {

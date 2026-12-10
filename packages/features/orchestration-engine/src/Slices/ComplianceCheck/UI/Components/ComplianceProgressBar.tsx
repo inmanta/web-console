@@ -14,9 +14,10 @@ interface Props {
 
 /**
  * The compliance progress of a dry run in one bar over all its resources, after the compliance
- * icon, in the colors of the Resources page's compliance bar: the unmodified ones are compliant, the
- * other checked ones are not, and the rest haven't run yet. Each segment shows its count, and its
- * name on hover. A placeholder shows while the resources load.
+ * icon, in the colors of the Resources page's compliance bar: the unmodified ones are compliant,
+ * the added, modified and deleted ones are not, and the rest are pending: not run yet, or run
+ * without a known result (agent down, undefined, skipped for undefined). Each segment shows its
+ * count, and its name on hover. A placeholder shows while the resources load.
  *
  * @props {Props} props - The props of the component
  *  @prop {number} total - The number of resources the dry run covers
@@ -56,10 +57,13 @@ export const ComplianceProgressBar: React.FC<Props> = ({ total, diff }) => (
 );
 
 /**
- * Gets the segments of the bar that have resources: compliant, not compliant and not run yet.
+ * Gets the segments of the bar that have resources: compliant, not compliant and pending.
  */
 const getItems = (total: number, diff: Diff.Resource[]) => {
   const compliantCount = diff.filter(({ status }) => status === "unmodified").length;
+  const nonCompliantCount = diff.filter(({ status }) =>
+    Diff.changedStatuses.includes(status)
+  ).length;
 
   return [
     {
@@ -71,13 +75,13 @@ const getItems = (total: number, diff: Diff.Resource[]) => {
     {
       id: "nonCompliant",
       label: words("desiredState.complianceCheck.progress.nonCompliant"),
-      value: diff.length - compliantCount,
+      value: nonCompliantCount,
       backgroundColor: colorConfig.non_compliant,
     },
     {
-      id: "notRun",
-      label: words("desiredState.complianceCheck.progress.notRun"),
-      value: Math.max(total - diff.length, 0),
+      id: "pending",
+      label: words("desiredState.complianceCheck.progress.pending"),
+      value: Math.max(total - compliantCount - nonCompliantCount, 0),
       backgroundColor: colorConfig.has_update,
     },
   ]

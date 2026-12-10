@@ -730,6 +730,9 @@ describe("ComplianceCheck page", () => {
         words("desiredState.complianceCheck.progress.title")
       );
       const compliantCount = diff.filter(({ status }) => status === "unmodified").length;
+      const nonCompliantCount = diff.filter(({ status }) =>
+        Diff.changedStatuses.includes(status)
+      ).length;
 
       expect(
         within(
@@ -740,10 +743,10 @@ describe("ComplianceCheck page", () => {
         String(compliantCount)
       );
       expect(within(bar).getByLabelText("LegendItem-nonCompliant")).toHaveTextContent(
-        String(diff.length - compliantCount)
+        String(nonCompliantCount)
       );
-      expect(within(bar).getByLabelText("LegendItem-notRun")).toHaveTextContent(
-        String(notRunCount)
+      expect(within(bar).getByLabelText("LegendItem-pending")).toHaveTextContent(
+        String(diff.length + notRunCount - compliantCount - nonCompliantCount)
       );
     });
 

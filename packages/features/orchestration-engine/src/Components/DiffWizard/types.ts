@@ -1,4 +1,12 @@
+import { ComponentType } from "react";
 import { LabelProps } from "@patternfly/react-core";
+import {
+  CheckSquareIcon,
+  CircleIcon,
+  PlusIcon,
+  QuestionIcon,
+  TrashIcon,
+} from "@patternfly/react-icons";
 import { Diff } from "@inmanta/web-console-core";
 
 export interface Item {
@@ -39,17 +47,32 @@ const RESOURCE_LIST_STATUSES: Record<Diff.Status, true> = {
 export const RESOURCE_LIST_STATUS_ORDER = Object.keys(RESOURCE_LIST_STATUSES) as Diff.Status[];
 
 /**
- * The color of the label for each diff status: changes in their status color, the statuses the
- * diff couldn't be determined for in blue, unmodified grey.
+ * The color of the label for each diff status: changes orange, the statuses the diff couldn't be
+ * determined for blue, unmodified green.
  */
 export const DIFF_STATUS_LABEL_COLORS: Record<Diff.Status, LabelProps["color"]> = {
   modified: "orange",
-  added: "green",
-  deleted: "red",
+  added: "orange",
+  deleted: "orange",
   agent_down: "blue",
   undefined: "blue",
   skipped_for_undefined: "blue",
-  unmodified: "grey",
+  unmodified: "green",
+};
+
+/**
+ * The icon of each diff status in its label: a dot for modified, a plus for added, a trash can for
+ * deleted, a question mark for the statuses the diff couldn't be determined for, a checked box for
+ * unmodified.
+ */
+export const DIFF_STATUS_ICONS: Record<Diff.Status, ComponentType> = {
+  modified: CircleIcon,
+  added: PlusIcon,
+  deleted: TrashIcon,
+  agent_down: QuestionIcon,
+  undefined: QuestionIcon,
+  skipped_for_undefined: QuestionIcon,
+  unmodified: CheckSquareIcon,
 };
 
 /**
