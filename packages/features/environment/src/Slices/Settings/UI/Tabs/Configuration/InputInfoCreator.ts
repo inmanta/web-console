@@ -1,5 +1,6 @@
 import { EnvironmentSettings } from "@inmanta/web-console-core";
 import { groupBy, isEqual } from "@inmanta/web-console-core/Language/collection";
+import { getSavedValue } from "./helpers";
 
 type InputType = EnvironmentSettings.InputInfo["type"];
 
@@ -30,7 +31,7 @@ export class InputInfoCreator {
     draftValues: EnvironmentSettings.ValuesMap
   ): EnvironmentSettings.SectionnedInputInfo {
     const inputInfos = Object.values(definitionMap).map((definition) => {
-      const savedValue = settingsMap[definition.name] ?? definition.default;
+      const savedValue = getSavedValue(settingsMap, definition);
       const draftValue = draftValues[definition.name] ?? definition.default;
       const setValue = (value: EnvironmentSettings.Value) =>
         this.setDraftValues({ ...draftValues, [definition.name]: value });
