@@ -33,7 +33,10 @@ export const MenuToggleActionLink: React.FC<Props> = ({ pathname, ...linkProps }
   );
 };
 
+// `&&` outweighs PatternFly's `.pf-v6-c-content a` link style, which page headers inside `Content` get.
 const ActionLink = styled(RRLink)`
-  color: inherit;
-  text-decoration: none;
+  && {
+    color: inherit;
+    text-decoration: none;
+  }
 `;
