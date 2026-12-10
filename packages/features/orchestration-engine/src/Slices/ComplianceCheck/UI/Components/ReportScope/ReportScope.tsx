@@ -11,14 +11,12 @@ import {
 import { Diff, DryRun, words } from "@inmanta/web-console-core";
 import { useGetDesiredStateVersion } from "@inmanta/web-console-core/Queries/Slices/DesiredState";
 import { DesiredStateStatusLabel } from "@inmanta/web-console-ui/Components/DesiredStateStatusLabel";
-import { ComplianceProgressBar } from "../ComplianceProgressBar";
 import { AppliedFilter } from "./AppliedFilter";
 import { countDiff, createReportScopeParts, isKnownInactive } from "./helpers";
 
 interface Props {
   report: DryRun;
   diff: Diff.Resource[] | undefined;
-  hasDiffFailed: boolean;
 }
 
 /**
@@ -34,20 +32,17 @@ interface ScopeCount {
  * Shows what a dry run report covered, between the report picker and its diff. The scope line
  * shows the model version with its lifecycle status, and counts the resources (out of all
  * resources in the model version, for a dry run on a filter), agents and changes, so an empty diff
- * never reads as the whole model being compliant. Below it, a bar shows how many resources are
- * compliant, not compliant or not run yet. A version that isn't active gets a warning. For a
+ * never reads as the whole model being compliant. A version that isn't active gets a warning. For a
  * dry run started on a resource filter, the card expands to show that filter. It starts closed.
  *
  * @props {Props} props - The props of the component
  *  @prop {DryRun} report - The selected dry run report
  *  @prop {Diff.Resource[] | undefined} diff - The resources of the report, undefined while they
  *    load; the agent and change counts show once they are there
- *  @prop {boolean} hasDiffFailed - Whether loading the resources failed, which leaves the
- *    compliance progress out
  *
  * @returns {React.FC<Props>} The scope card
  */
-export const ReportScope: React.FC<Props> = ({ report, diff, hasDiffFailed }) => {
+export const ReportScope: React.FC<Props> = ({ report, diff }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const titleId = useId();
   const modelVersion = Number(report.model);
@@ -118,11 +113,6 @@ export const ReportScope: React.FC<Props> = ({ report, diff, hasDiffFailed }) =>
           ))}
         </Flex>
       </CardHeader>
-      {!hasDiffFailed && (
-        <CardBody>
-          <ComplianceProgressBar total={resourceCount} diff={diff} />
-        </CardBody>
-      )}
       {isInactive && (
         <CardBody>
           <Alert

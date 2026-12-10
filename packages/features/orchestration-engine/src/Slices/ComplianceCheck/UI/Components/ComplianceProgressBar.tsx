@@ -1,6 +1,7 @@
 import React from "react";
-import { Skeleton } from "@patternfly/react-core";
+import { Content, Flex, FlexItem, Popover, Skeleton } from "@patternfly/react-core";
 import { Diff, words } from "@inmanta/web-console-core";
+import { statusGroupIcons } from "@inmanta/web-console-ui/Components/CompoundResourceStatus";
 import { colorConfig } from "@inmanta/web-console-ui/Components/CompoundResourceStatus/config";
 import { LegendBar } from "@inmanta/web-console-ui/Components/LegendBar";
 
@@ -12,10 +13,10 @@ interface Props {
 }
 
 /**
- * The compliance progress of a dry run in one bar over all its resources: the unmodified ones are
- * compliant, the other checked ones are not, and the ones the dry run hasn't reached yet show a
- * loading shimmer. Each segment shows its count, and its name on hover. A placeholder shows while the
- * resources load.
+ * The compliance progress of a dry run in one bar over all its resources, after the compliance
+ * icon, in the colors of the Resources page's compliance bar: the unmodified ones are compliant, the
+ * other checked ones are not, and the rest haven't run yet. Each segment shows its count, and its
+ * name on hover. A placeholder shows while the resources load.
  *
  * @props {Props} props - The props of the component
  *  @prop {number} total - The number of resources the dry run covers
@@ -24,18 +25,43 @@ interface Props {
  *
  * @returns {React.FC<Props>} The compliance progress bar
  */
-export const ComplianceProgressBar: React.FC<Props> = ({ total, diff }) => {
-  if (!diff) {
-    return (
-      <Skeleton
-        height={BAR_ITEM_HEIGHT}
-        screenreaderText={words("desiredState.complianceCheck.progress.loading")}
-      />
-    );
-  }
+export const ComplianceProgressBar: React.FC<Props> = ({ total, diff }) => (
+  <Flex alignItems={{ default: "alignItemsCenter" }}>
+    <FlexItem style={{ display: "inline-flex" }}>
+      <Popover
+        bodyContent={
+          <Content component="p">{words("desiredState.complianceCheck.progress.title")}</Content>
+        }
+        triggerAction="hover"
+        position="left"
+      >
+        {statusGroupIcons.compliance()}
+      </Popover>
+    </FlexItem>
+    <FlexItem flex={{ default: "flex_1" }}>
+      {diff ? (
+        <LegendBar
+          items={getItems(total, diff)}
+          label={words("resources.empty.message")}
+          aria-label={words("desiredState.complianceCheck.progress.title")}
+        />
+      ) : (
+        <Skeleton
+          height={BAR_ITEM_HEIGHT}
+          screenreaderText={words("desiredState.complianceCheck.progress.loading")}
+        />
+      )}
+    </FlexItem>
+  </Flex>
+);
 
+/**
+ * Gets the segments of the bar that have resources: compliant, not compliant and not run yet.
+ */
+const getItems = (total: number, diff: Diff.Resource[]) => {
   const compliantCount = diff.filter(({ status }) => status === "unmodified").length;
-  const items = [
+
+  return [
     {
       id: "compliant",
       label: words("desiredState.complianceCheck.progress.compliant"),
@@ -52,18 +78,9 @@ export const ComplianceProgressBar: React.FC<Props> = ({ total, diff }) => {
       id: "notRun",
       label: words("desiredState.complianceCheck.progress.notRun"),
       value: Math.max(total - diff.length, 0),
-      backgroundColor: "var(--pf-t--global--background--color--primary--default)",
-      isLoading: true,
+      backgroundColor: colorConfig.has_update,
     },
   ]
     .filter(({ value }) => value > 0)
     .map((item) => ({ ...item, height: BAR_ITEM_HEIGHT }));
-
-  return (
-    <LegendBar
-      items={items}
-      label={words("resources.empty.message")}
-      aria-label={words("desiredState.complianceCheck.progress.title")}
-    />
-  );
 };

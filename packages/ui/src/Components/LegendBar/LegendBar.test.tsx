@@ -87,19 +87,3 @@ test("GIVEN LegendBar WHEN items set no height THEN they use the 28px default", 
 
   expect(getComputedStyle(screen.getByLabelText("LegendItem-test")).height).toBe("28px");
 });
-
-test("GIVEN LegendBar WHEN an item is loading THEN it shows a shimmer instead of its color", () => {
-  render(
-    <LegendBar
-      items={[
-        { id: "done", backgroundColor: "black", value: 3, label: "done" },
-        { id: "loading", backgroundColor: "black", value: 2, label: "loading", isLoading: true },
-      ]}
-    />
-  );
-
-  expect(getComputedStyle(screen.getByLabelText("LegendItem-done")).animation).toBe("");
-  expect(getComputedStyle(screen.getByLabelText("LegendItem-loading")).animation).toContain(
-    "infinite"
-  );
-});

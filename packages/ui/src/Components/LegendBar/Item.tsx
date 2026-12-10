@@ -1,6 +1,6 @@
 import React from "react";
 import { Tooltip } from "@patternfly/react-core";
-import styled, { css, keyframes } from "styled-components";
+import styled from "styled-components";
 
 /** Segment height for bars that do not set their own. */
 export const DEFAULT_ITEM_HEIGHT = "28px";
@@ -26,9 +26,6 @@ export interface Props {
 
   /** Hides the in-segment value text, for bars too short to fit it legibly. Default true. */
   showValue?: boolean;
-
-  /** Shows the segment as loading, with the shimmer of a PatternFly skeleton instead of its color. Default false. */
-  isLoading?: boolean;
 }
 
 /**
@@ -46,7 +43,6 @@ export interface Props {
  * @prop {boolean} isActive - Whether the toggle is pressed, unset when the item is not a toggle.
  * @prop {boolean} isDimmed - Whether the item is faded.
  * @prop {boolean} showValue - Whether the value text is rendered inside the segment.
- * @prop {boolean} isLoading - Whether the segment shows a loading shimmer instead of its color.
  * @prop {() => void} onClick - The function to call when the item is clicked.
  */
 export const Item: React.FC<Props> = ({
@@ -61,7 +57,6 @@ export const Item: React.FC<Props> = ({
   isActive,
   isDimmed = false,
   showValue = true,
-  isLoading = false,
 }) => {
   const onKeyDown = (event: React.KeyboardEvent) => {
     if (event.key === "Enter" || event.key === " ") {
@@ -81,7 +76,6 @@ export const Item: React.FC<Props> = ({
         $isEmpty={isEmpty}
         $isActive={isActive}
         $isDimmed={isDimmed}
-        $isLoading={isLoading}
         onClick={onClick ? () => onClick(id) : undefined}
         onKeyDown={onClick ? onKeyDown : undefined}
         role={onClick ? "button" : undefined}
@@ -95,35 +89,6 @@ export const Item: React.FC<Props> = ({
   );
 };
 
-const shimmer = keyframes`
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: -100% 0;
-  }
-`;
-
-/**
- * The shimmer of a PatternFly skeleton, in its colors, as the background of a segment. It stands
- * still for users who prefer reduced motion.
- */
-const loadingStyle = css`
-  background: linear-gradient(
-      90deg,
-      var(--pf-t--global--background--color--primary--default) 25%,
-      var(--pf-t--global--background--color--secondary--hover) 50%,
-      var(--pf-t--global--background--color--primary--default) 75%
-    )
-    0 0 / 200% 100%;
-  color: var(--pf-t--global--text--color--regular);
-  animation: ${shimmer} 3s linear infinite;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-`;
-
 /**
  * Styled container for the legend item.
  *
@@ -135,7 +100,6 @@ const loadingStyle = css`
  * @prop {boolean} $isEmpty - Whether the item is a placeholder with no data.
  * @prop {boolean} $isActive - Whether the item is part of the active filters.
  * @prop {boolean} $isDimmed - Whether the item is faded.
- * @prop {boolean} $isLoading - Whether the item shows a loading shimmer.
  * @prop {() => void} onClick - The function to call when the item is clicked.
  */
 export const Container = styled.div<{
@@ -146,7 +110,6 @@ export const Container = styled.div<{
   $isEmpty?: boolean;
   $isActive?: boolean;
   $isDimmed?: boolean;
-  $isLoading?: boolean;
   onClick?: () => void;
 }>`
   background-color: ${(p) => p.$backgroundColor};
@@ -167,6 +130,4 @@ export const Container = styled.div<{
     outline-offset: -2px;
   }
   user-select: none;
-
-  ${(p) => p.$isLoading && loadingStyle}
 `;

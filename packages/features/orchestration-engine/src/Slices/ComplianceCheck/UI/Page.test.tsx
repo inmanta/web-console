@@ -708,8 +708,12 @@ describe("ComplianceCheck page", () => {
         })
       ).toBeDisabled();
     });
+  });
 
-    test("GIVEN a running report THEN the scope band shows its compliance progress", async () => {
+  describe("Compliance progress", () => {
+    const diff = Mock.reportResponse.data.diff;
+
+    test("GIVEN a running report THEN a bar below the scope shows its compliance progress", async () => {
       const notRunCount = 5;
       const runningReport: DryRun = {
         ...Mock.filteredDryRun,
@@ -722,11 +726,16 @@ describe("ComplianceCheck page", () => {
       );
       setup();
 
-      const bar = await within(await findScope()).findByLabelText(
+      const bar = await screen.findByLabelText(
         words("desiredState.complianceCheck.progress.title")
       );
       const compliantCount = diff.filter(({ status }) => status === "unmodified").length;
 
+      expect(
+        within(
+          screen.getByRole("region", { name: words("desiredState.complianceCheck.scope.title") })
+        ).queryByLabelText(words("desiredState.complianceCheck.progress.title"))
+      ).not.toBeInTheDocument();
       expect(within(bar).getByLabelText("LegendItem-compliant")).toHaveTextContent(
         String(compliantCount)
       );
@@ -738,7 +747,7 @@ describe("ComplianceCheck page", () => {
       );
     });
 
-    test("GIVEN the resources of a report fail to load THEN the scope band leaves the compliance progress out", async () => {
+    test("GIVEN the resources of a report fail to load THEN the compliance progress is left out", async () => {
       server.use(
         http.get(`/api/v2/dryrun/123/${Mock.filteredDryRun.id}`, () =>
           HttpResponse.json({ message: "something went wrong" }, { status: 500 })
@@ -746,14 +755,12 @@ describe("ComplianceCheck page", () => {
       );
       setup();
 
-      const scope = await findScope();
-
       expect(await screen.findByLabelText("DiffPageSection-Error")).toBeVisible();
       expect(
-        within(scope).queryByText(words("desiredState.complianceCheck.progress.loading"))
+        screen.queryByText(words("desiredState.complianceCheck.progress.loading"))
       ).not.toBeInTheDocument();
       expect(
-        within(scope).queryByLabelText(words("desiredState.complianceCheck.progress.title"))
+        screen.queryByLabelText(words("desiredState.complianceCheck.progress.title"))
       ).not.toBeInTheDocument();
     });
   });
