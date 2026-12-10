@@ -14,7 +14,6 @@ import {
   DescriptionListTerm,
   Divider,
   Dropdown,
-  DropdownItem,
   DropdownList,
   ExpandableSection,
   Flex,
@@ -27,7 +26,7 @@ import { EllipsisVIcon } from "@patternfly/react-icons";
 import { CompileError, CompileErrorLocation, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { Rejection } from "@inmanta/web-console-core/Domain/Diagnostics";
-import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
+import { DropdownItemLink } from "@inmanta/web-console-ui/Components/Link";
 import { Traceback } from "./Traceback";
 
 interface Props {
@@ -118,18 +117,22 @@ export const RejectionCard: React.FC<Props> = ({
   const dropdownItems: React.ReactNode = (
     <DropdownList>
       {hasCompileReportLink && (
-        <DropdownItem key="compileReportLink">
-          <RouteLink kind="CompileDetails" params={{ id: compile_id }}>
-            {words("diagnose.links.compileReport")}
-          </RouteLink>
-        </DropdownItem>
+        <DropdownItemLink
+          key="compileReportLink"
+          pathname={routeManager.getUrl("CompileDetails", { id: compile_id })}
+        >
+          {words("diagnose.links.compileReport")}
+        </DropdownItemLink>
       )}
       {model_version && hasModelVersionLink ? (
-        <DropdownItem key="modelVersionLink">
-          <RouteLink kind="DesiredStateDetails" params={{ version: model_version.toString() }}>
-            {words("diagnose.links.modelVersionDetails")}
-          </RouteLink>
-        </DropdownItem>
+        <DropdownItemLink
+          key="modelVersionLink"
+          pathname={routeManager.getUrl("DesiredStateDetails", {
+            version: model_version.toString(),
+          })}
+        >
+          {words("diagnose.links.modelVersionDetails")}
+        </DropdownItemLink>
       ) : null}
     </DropdownList>
   );

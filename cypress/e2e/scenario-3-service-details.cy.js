@@ -18,7 +18,7 @@ if (isIso) {
 
       // Click on kebab menu and select Show Details on basic-service
       cy.get("#basic-service", { timeout: 60000 }).find('[aria-label="Actions-dropdown"]').click();
-      cy.get("button").contains("Show Details").click();
+      cy.get('[role="menuitem"]').contains("Show Details").click();
 
       // Expect to be redirected on Service Details: Basic service
       cy.get("h1").contains("Service Details: Basic service").should("to.exist");
@@ -140,7 +140,7 @@ if (isIso) {
 
       // click on kebab menu on basic-service
       cy.get("#basic-service", { timeout: 60000 }).find('[aria-label="Actions-dropdown"]').click();
-      cy.get("button").contains("Show Details").click();
+      cy.get('[role="menuitem"]').contains("Show Details").click();
 
       // Expect to be redirected on Service Details: Basic service
       cy.get("h1", { timeout: 20000 })
@@ -221,7 +221,7 @@ if (isIso) {
 
       // click on kebab menu on basic-service
       cy.get("#basic-service", { timeout: 60000 }).find('[aria-label="Actions-dropdown"]').click();
-      cy.get("button").contains("Show Details").click();
+      cy.get('[role="menuitem"]').contains("Show Details").click();
 
       // Expect to be redirected on Service Details: Basic service
       cy.get("h1").contains("Service Details: Basic service").should("to.exist");
@@ -242,7 +242,7 @@ if (isIso) {
 
       // Click on kebab menu and select Show Details on basic-service
       cy.get("#basic-service", { timeout: 60000 }).find('[aria-label="Actions-dropdown"]').click();
-      cy.get("button").contains("Show Details").click();
+      cy.get('[role="menuitem"]').contains("Show Details").click();
 
       // Expect to be redirected on Service Details: Basic service
       cy.get("h1", { timeout: 20000 })

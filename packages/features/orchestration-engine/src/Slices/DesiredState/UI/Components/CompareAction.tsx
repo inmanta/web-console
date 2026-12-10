@@ -3,7 +3,7 @@ import { DropdownItem } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { GetDesiredStatesContext } from "@inmanta/web-console-feature-orchestration-engine/Slices/DesiredState/UI/GetDesiredStatesContext";
-import { Link } from "@inmanta/web-console-ui/Components/Link";
+import { DropdownItemLink } from "@inmanta/web-console-ui/Components/Link";
 import { sanitizeFromTo } from "./fromTo";
 
 interface Props {
@@ -50,13 +50,11 @@ const CompareWithSelected: React.FC<CompareWithSelectedProps> = ({
   }
 
   return (
-    <DropdownItem>
-      <Link
-        pathname={routeManager.getUrl("DesiredStateCompare", sanitizeFromTo(selection, version))}
-      >
-        {words("desiredState.compare.action.compareWithSelected")}
-      </Link>
-    </DropdownItem>
+    <DropdownItemLink
+      pathname={routeManager.getUrl("DesiredStateCompare", sanitizeFromTo(selection, version))}
+    >
+      {words("desiredState.compare.action.compareWithSelected")}
+    </DropdownItemLink>
   );
 };
 
@@ -64,14 +62,8 @@ const CompareWithCurrentState: React.FC<{ version: string }> = ({ version }) => 
   const { routeManager } = useContext(DependencyContext);
 
   return (
-    <DropdownItem>
-      <Link
-        pathname={routeManager.getUrl("ComplianceCheck", {
-          version,
-        })}
-      >
-        {words("desiredState.compare.action.compareWithCurrentState")}
-      </Link>
-    </DropdownItem>
+    <DropdownItemLink pathname={routeManager.getUrl("ComplianceCheck", { version })}>
+      {words("desiredState.compare.action.compareWithCurrentState")}
+    </DropdownItemLink>
   );
 };
