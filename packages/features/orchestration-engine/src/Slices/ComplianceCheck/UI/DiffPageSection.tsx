@@ -85,7 +85,7 @@ const DiffView: React.FC<Omit<Props, "report"> & { report: DryRun }> = ({ report
       <Stack hasGutter>
         {/* The scope comes from the report itself, so it stays in place while the diff loads. */}
         <StackItem>
-          <ReportScope report={report} diff={data?.diff} />
+          <ReportScope report={report} diff={data?.diff} hasDiffFailed={isError} />
         </StackItem>
         <StackItem isFilled style={{ minHeight: DIFF_MIN_HEIGHT_BELOW_SCOPE }}>
           {renderDiff()}

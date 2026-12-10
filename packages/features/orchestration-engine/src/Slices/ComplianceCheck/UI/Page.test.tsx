@@ -737,5 +737,24 @@ describe("ComplianceCheck page", () => {
         String(notRunCount)
       );
     });
+
+    test("GIVEN the resources of a report fail to load THEN the scope band leaves the compliance progress out", async () => {
+      server.use(
+        http.get(`/api/v2/dryrun/123/${Mock.filteredDryRun.id}`, () =>
+          HttpResponse.json({ message: "something went wrong" }, { status: 500 })
+        )
+      );
+      setup();
+
+      const scope = await findScope();
+
+      expect(await screen.findByLabelText("DiffPageSection-Error")).toBeVisible();
+      expect(
+        within(scope).queryByText(words("desiredState.complianceCheck.progress.loading"))
+      ).not.toBeInTheDocument();
+      expect(
+        within(scope).queryByLabelText(words("desiredState.complianceCheck.progress.title"))
+      ).not.toBeInTheDocument();
+    });
   });
 });

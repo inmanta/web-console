@@ -110,6 +110,7 @@ export const orchestrationEngineMessages = {
   "desiredState.complianceCheck.progress.compliant": "Compliant",
   "desiredState.complianceCheck.progress.nonCompliant": "Not compliant",
   "desiredState.complianceCheck.progress.notRun": "Not yet run",
+  "desiredState.complianceCheck.progress.loading": "Loading the compliance progress",
   "desiredState.complianceCheck.report.title": "Report",
   "desiredState.complianceCheck.scope.title": "Scope",
   "desiredState.complianceCheck.scope.fullModel": "Full model",

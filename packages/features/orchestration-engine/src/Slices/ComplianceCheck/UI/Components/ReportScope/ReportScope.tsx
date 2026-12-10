@@ -7,7 +7,6 @@ import {
   CardHeader,
   CardTitle,
   Flex,
-  Skeleton,
 } from "@patternfly/react-core";
 import { Diff, DryRun, words } from "@inmanta/web-console-core";
 import { useGetDesiredStateVersion } from "@inmanta/web-console-core/Queries/Slices/DesiredState";
@@ -19,6 +18,7 @@ import { countDiff, createReportScopeParts, isKnownInactive } from "./helpers";
 interface Props {
   report: DryRun;
   diff: Diff.Resource[] | undefined;
+  hasDiffFailed: boolean;
 }
 
 /**
@@ -42,10 +42,12 @@ interface ScopeCount {
  *  @prop {DryRun} report - The selected dry run report
  *  @prop {Diff.Resource[] | undefined} diff - The resources of the report, undefined while they
  *    load; the agent and change counts show once they are there
+ *  @prop {boolean} hasDiffFailed - Whether loading the resources failed, which leaves the
+ *    compliance progress out
  *
  * @returns {React.FC<Props>} The scope card
  */
-export const ReportScope: React.FC<Props> = ({ report, diff }) => {
+export const ReportScope: React.FC<Props> = ({ report, diff, hasDiffFailed }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const titleId = useId();
   const modelVersion = Number(report.model);
@@ -116,16 +118,11 @@ export const ReportScope: React.FC<Props> = ({ report, diff }) => {
           ))}
         </Flex>
       </CardHeader>
-      <CardBody>
-        {diff ? (
+      {!hasDiffFailed && (
+        <CardBody>
           <ComplianceProgressBar total={resourceCount} diff={diff} />
-        ) : (
-          <Skeleton
-            height="20px"
-            screenreaderText={words("desiredState.complianceCheck.progress.title")}
-          />
-        )}
-      </CardBody>
+        </CardBody>
+      )}
       {isInactive && (
         <CardBody>
           <Alert

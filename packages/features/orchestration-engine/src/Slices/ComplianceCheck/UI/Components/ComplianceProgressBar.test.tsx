@@ -52,4 +52,15 @@ describe("ComplianceProgressBar", () => {
     expect(getSegmentCount("nonCompliant")).toBeNull();
     expect(getSegmentCount("notRun")).toBeNull();
   });
+
+  it("shows a loading placeholder while the resources load", () => {
+    render(<ComplianceProgressBar total={2} diff={undefined} />);
+
+    expect(
+      screen.getByText(words("desiredState.complianceCheck.progress.loading"))
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByLabelText(words("desiredState.complianceCheck.progress.title"))
+    ).not.toBeInTheDocument();
+  });
 });
