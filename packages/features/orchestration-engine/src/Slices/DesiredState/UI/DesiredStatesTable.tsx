@@ -1,8 +1,8 @@
 import React, { useMemo } from "react";
 import { Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-table";
 import { DesiredStateVersion } from "@inmanta/web-console-core/Domain/DesiredStateVersion";
-import { createDesiredStatesTablePresenter } from "./DesiredStatesTablePresenter";
 import { DesiredStatesTableRow } from "./DesiredStatesTableRow";
+import { createDesiredStatesTableColumns } from "./desiredStatesTableColumns";
 
 interface Props {
   versions: DesiredStateVersion[];
@@ -18,8 +18,8 @@ interface Props {
  * @returns {React.FC<Props>} The desired states table.
  */
 export const DesiredStatesTable: React.FC<Props> = ({ versions, ...props }) => {
-  const tablePresenter = useMemo(() => createDesiredStatesTablePresenter(), []);
-  const heads = tablePresenter
+  const tableColumns = useMemo(() => createDesiredStatesTableColumns(), []);
+  const heads = tableColumns
     .getColumnHeadDisplayNames()
     .map((displayName) => <Th key={displayName}>{displayName}</Th>);
 

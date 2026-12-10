@@ -5,9 +5,9 @@ import { createTableColumns } from "@inmanta/web-console-ui/Presenters";
  * The columns of the discovered resources table, which shows the resources as they are. No column
  * is sortable yet, as the API does not support it.
  *
- * @example createDiscoveredResourcesTablePresenter().getSortableColumnNames() // []
+ * @example createDiscoveredResourcesTableColumns().getSortableColumnNames() // []
  */
-export const createDiscoveredResourcesTablePresenter = () =>
+export const createDiscoveredResourcesTableColumns = () =>
   createTableColumns({
     columnHeads: [
       { displayName: words("type"), apiName: "type" },

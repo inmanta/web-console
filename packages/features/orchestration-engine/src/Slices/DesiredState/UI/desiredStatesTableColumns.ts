@@ -4,7 +4,7 @@ import { createTableColumns } from "@inmanta/web-console-ui/Presenters";
 /**
  * The columns of the desired states table, which shows the versions as they are. No column is sortable.
  */
-export const createDesiredStatesTablePresenter = () =>
+export const createDesiredStatesTableColumns = () =>
   createTableColumns({
     columnHeads: [
       { displayName: words("date"), apiName: "date" },

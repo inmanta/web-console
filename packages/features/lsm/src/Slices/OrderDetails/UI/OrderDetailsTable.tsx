@@ -4,7 +4,7 @@ import { words } from "@inmanta/web-console-core";
 import { useExpansion } from "@inmanta/web-console-core/Common";
 import { ServiceOrderItem } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
 import { OrderDetailsRow } from "./OrderDetailsRow";
-import { createOrderDetailsTablePresenter } from "./OrderDetailsTablePresenter";
+import { createOrderDetailsTableColumns } from "./orderDetailsTableColumns";
 
 interface Props {
   orderItems: ServiceOrderItem[];
@@ -14,7 +14,7 @@ interface Props {
  * The table of the items of a service order, each expandable to its details.
  */
 export const OrderDetailsTable: React.FC<Props> = ({ orderItems, ...props }) => {
-  const tablePresenter = useMemo(() => createOrderDetailsTablePresenter(), []);
+  const tableColumns = useMemo(() => createOrderDetailsTableColumns(), []);
   const [isExpanded, onExpansion, expand] = useExpansion();
   const rowRefs = useRef<Record<string, HTMLTableRowElement | null>>({});
 
@@ -53,7 +53,7 @@ export const OrderDetailsTable: React.FC<Props> = ({ orderItems, ...props }) => 
     }
   };
 
-  const heads = tablePresenter.getColumnHeads().map(({ apiName, displayName }) => {
+  const heads = tableColumns.getColumnHeads().map(({ apiName, displayName }) => {
     return <Th key={apiName}>{displayName}</Th>;
   });
 
@@ -78,7 +78,7 @@ export const OrderDetailsTable: React.FC<Props> = ({ orderItems, ...props }) => 
             key={row.instance_id}
             isExpanded={isExpanded(row.instance_id)}
             onToggle={toggleInstanceOrderDetailsRow(row.instance_id)}
-            numberOfColumns={tablePresenter.getNumberOfColumns()}
+            numberOfColumns={tableColumns.getNumberOfColumns()}
             rowRef={(element) => {
               rowRefs.current[row.instance_id] = element;
             }}

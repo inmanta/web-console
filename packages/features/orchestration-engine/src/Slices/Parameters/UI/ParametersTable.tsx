@@ -3,8 +3,8 @@ import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-ta
 import { Sort, Parameter } from "@inmanta/web-console-core";
 import { SortKey } from "@inmanta/web-console-core/Domain/ParameterFilter";
 import { useClassifiedRows } from "@inmanta/web-console-ui/Components/AttributeList";
-import { createParametersTablePresenter } from "./ParametersTablePresenter";
 import { ParametersTableRow } from "./ParametersTableRow";
+import { createParametersTableColumns } from "./parametersTableColumns";
 
 interface Props {
   parameters: Parameter[];
@@ -13,23 +13,23 @@ interface Props {
 }
 
 export const ParametersTable: React.FC<Props> = ({ parameters, sort, setSort, ...props }) => {
-  const tablePresenter = useMemo(() => createParametersTablePresenter(), []);
+  const tableColumns = useMemo(() => createParametersTableColumns(), []);
   const onSort: OnSort = (event, index, order) => {
     setSort({
-      name: tablePresenter.getColumnNameForIndex(index) as SortKey,
+      name: tableColumns.getColumnNameForIndex(index) as SortKey,
       order,
     });
   };
 
   const { classifiedRows, hasExpandableRows } = useClassifiedRows(parameters);
-  const numberOfColumns = tablePresenter.getColumnHeads().length + (hasExpandableRows ? 1 : 0);
+  const numberOfColumns = tableColumns.getColumnHeads().length + (hasExpandableRows ? 1 : 0);
 
-  const heads = tablePresenter.getColumnHeads().map(({ apiName, displayName }, columnIndex) => {
-    const sortParams = tablePresenter.getSortableColumnNames().includes(apiName)
+  const heads = tableColumns.getColumnHeads().map(({ apiName, displayName }, columnIndex) => {
+    const sortParams = tableColumns.getSortableColumnNames().includes(apiName)
       ? {
           sort: {
             sortBy: {
-              index: tablePresenter.getIndexForColumnName(sort.name),
+              index: tableColumns.getIndexForColumnName(sort.name),
               direction: sort.order,
             },
             onSort,

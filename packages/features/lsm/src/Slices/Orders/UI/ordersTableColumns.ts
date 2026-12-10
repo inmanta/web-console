@@ -4,9 +4,9 @@ import { createTableColumns } from "@inmanta/web-console-ui/Presenters";
 /**
  * The columns of the orders table, which shows the orders as they are.
  *
- * @example createOrdersTablePresenter().getSortableColumnNames() // ["created_at"]
+ * @example createOrdersTableColumns().getSortableColumnNames() // ["created_at"]
  */
-export const createOrdersTablePresenter = () =>
+export const createOrdersTableColumns = () =>
   createTableColumns({
     columnHeads: [
       { displayName: words("orders.column.created_at"), apiName: "created_at" },

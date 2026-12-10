@@ -4,9 +4,9 @@ import { createTableColumns } from "@inmanta/web-console-ui/Presenters";
 /**
  * The columns of the order details table, which shows the order items as they are.
  *
- * @example createOrderDetailsTablePresenter().getColumnNameForIndex(0) // "instance"
+ * @example createOrderDetailsTableColumns().getColumnNameForIndex(0) // "instance"
  */
-export const createOrderDetailsTablePresenter = () =>
+export const createOrderDetailsTableColumns = () =>
   createTableColumns({
     columnHeads: [
       { displayName: words("orders.column.instance"), apiName: "instance" },

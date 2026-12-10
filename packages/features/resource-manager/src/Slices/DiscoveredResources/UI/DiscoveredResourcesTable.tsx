@@ -3,8 +3,8 @@ import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-ta
 import { Sort, words } from "@inmanta/web-console-core";
 import { SortKey } from "@inmanta/web-console-core/Domain/DiscoveredResourceFilter";
 import { DiscoveredResource } from "@inmanta/web-console-core/Queries/Slices/DiscoveredResources";
-import { createDiscoveredResourcesTablePresenter } from "./DiscoveredResourcesTablePresenter";
 import { DiscoveredResourcesTableRow } from "./DiscoveredResourcesTableRow";
+import { createDiscoveredResourcesTableColumns } from "./discoveredResourcesTableColumns";
 
 interface Props {
   resources: DiscoveredResource[];
@@ -30,20 +30,20 @@ export const DiscoveredResourcesTable: React.FC<Props> = ({
   setSort,
   ...props
 }) => {
-  const tablePresenter = useMemo(() => createDiscoveredResourcesTablePresenter(), []);
+  const tableColumns = useMemo(() => createDiscoveredResourcesTableColumns(), []);
   const onSort: OnSort = (_event, index, order) => {
     setSort({
-      name: tablePresenter.getColumnNameForIndex(index) as SortKey,
+      name: tableColumns.getColumnNameForIndex(index) as SortKey,
       order,
     });
   };
 
-  const heads = tablePresenter.getColumnHeads().map(({ apiName, displayName }, columnIndex) => {
-    const sortParams = tablePresenter.getSortableColumnNames().includes(apiName)
+  const heads = tableColumns.getColumnHeads().map(({ apiName, displayName }, columnIndex) => {
+    const sortParams = tableColumns.getSortableColumnNames().includes(apiName)
       ? {
           sort: {
             sortBy: {
-              index: tablePresenter.getIndexForColumnName(sort.name),
+              index: tableColumns.getIndexForColumnName(sort.name),
               direction: sort.order,
             },
             onSort,

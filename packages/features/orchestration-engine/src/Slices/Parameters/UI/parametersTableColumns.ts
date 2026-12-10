@@ -4,9 +4,9 @@ import { createTableColumns } from "@inmanta/web-console-ui/Presenters";
 /**
  * The columns of the parameters table, which shows the parameters as they are.
  *
- * @example createParametersTablePresenter().getSortableColumnNames() // ["name", "source", "updated"]
+ * @example createParametersTableColumns().getSortableColumnNames() // ["name", "source", "updated"]
  */
-export const createParametersTablePresenter = () =>
+export const createParametersTableColumns = () =>
   createTableColumns({
     columnHeads: [
       { displayName: words("name"), apiName: "name" },

@@ -4,9 +4,9 @@ import { createTableColumns } from "@inmanta/web-console-ui/Presenters";
 /**
  * The columns of the Facts table, which shows the facts as they are.
  *
- * @example createFactsTablePresenter().getSortableColumnNames() // ["name", "resource_id"]
+ * @example createFactsTableColumns().getSortableColumnNames() // ["name", "resource_id"]
  */
-export const createFactsTablePresenter = () =>
+export const createFactsTableColumns = () =>
   createTableColumns({
     columnHeads: [
       { displayName: words("name"), apiName: "name" },
