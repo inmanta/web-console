@@ -13,8 +13,8 @@ interface Props {
 
 /**
  * The compliance progress of a dry run in one bar over all its resources: the unmodified ones are
- * compliant, the other checked ones are not, and the ones the dry run hasn't reached yet haven't
- * run. Each segment shows its count, and its name on hover. A placeholder shows while the
+ * compliant, the other checked ones are not, and the ones the dry run hasn't reached yet show a
+ * loading shimmer. Each segment shows its count, and its name on hover. A placeholder shows while the
  * resources load.
  *
  * @props {Props} props - The props of the component
@@ -52,7 +52,8 @@ export const ComplianceProgressBar: React.FC<Props> = ({ total, diff }) => {
       id: "notRun",
       label: words("desiredState.complianceCheck.progress.notRun"),
       value: Math.max(total - diff.length, 0),
-      backgroundColor: colorConfig.new,
+      backgroundColor: "var(--pf-t--global--background--color--primary--default)",
+      isLoading: true,
     },
   ]
     .filter(({ value }) => value > 0)
