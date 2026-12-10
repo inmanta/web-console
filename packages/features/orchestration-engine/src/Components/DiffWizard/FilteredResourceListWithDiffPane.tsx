@@ -23,12 +23,14 @@ import {
   getDiffStatusCounts,
   getFilteredDiffResources,
   getHiddenByStatusCount,
+  hidesOnlyUnmodified,
 } from "./helpers";
 import { DIFF_FILTER_URL_KEYS, DiffFilter, DiffSideLabels } from "./types";
 
 interface Props extends DiffSideLabels {
   resources: Diff.Resource[] | undefined;
   route: RouteKind;
+  onlyUnmodifiedView?: React.ReactNode;
 }
 
 /**
@@ -42,6 +44,8 @@ interface Props extends DiffSideLabels {
  *  @prop {RouteKind} route - The page whose URL keeps the filters and the selected resource
  *  @prop {string} fromLabel - The display text of the side the diff starts from, e.g. "Current state"
  *  @prop {string} toLabel - The display text of the side the diff goes to, e.g. "v412"
+ *  @prop {React.ReactNode} [onlyUnmodifiedView] - Shows instead of the empty list when the filters
+ *   hide only unmodified resources, so every resource of the diff is unmodified
  *
  * @returns {React.FC<Props>} The filtered resource list with the diff pane
  */
@@ -50,6 +54,7 @@ export const FilteredResourceListWithDiffPane: React.FC<Props> = ({
   route,
   fromLabel,
   toLabel,
+  onlyUnmodifiedView,
 }) => {
   const [isDrawerExpanded, setIsDrawerExpanded] = useState(false);
   const [filter, setFilter] = useUrlStateWithFilter<DiffFilter>({
@@ -71,6 +76,10 @@ export const FilteredResourceListWithDiffPane: React.FC<Props> = ({
   );
   const onCloseDrawer = useCallback(() => setIsDrawerExpanded(false), []);
   const onResetFilters = hasAnySetValue(filter) ? () => setFilter({}) : undefined;
+  const isOnlyUnmodified =
+    onlyUnmodifiedView !== undefined &&
+    items?.length === 0 &&
+    hidesOnlyUnmodified(filterWithDefaults);
 
   return (
     <Stack style={{ height: "100%" }}>
@@ -113,13 +122,17 @@ export const FilteredResourceListWithDiffPane: React.FC<Props> = ({
             />
           }
         >
-          <ResourceListWithDiffPane
-            items={items}
-            route={route}
-            fromLabel={fromLabel}
-            toLabel={toLabel}
-            onResetFilters={onResetFilters}
-          />
+          {isOnlyUnmodified ? (
+            onlyUnmodifiedView
+          ) : (
+            <ResourceListWithDiffPane
+              items={items}
+              route={route}
+              fromLabel={fromLabel}
+              toLabel={toLabel}
+              onResetFilters={onResetFilters}
+            />
+          )}
         </FilterDrawer>
       </StackItem>
     </Stack>

@@ -1,0 +1,5 @@
+description: The Desired State kebab menus no longer offer a dry run, and a finished dry run with only unmodified resources says it is compliant.
+change-type: patch
+destination-branches: [master, iso9]
+sections:
+  minor-improvement: "{{description}}"

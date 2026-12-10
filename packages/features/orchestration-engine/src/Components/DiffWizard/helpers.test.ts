@@ -10,6 +10,7 @@ import {
   getResourceListGroups,
   getResourceListItems,
   getResourceListTableRows,
+  hidesOnlyUnmodified,
 } from "./helpers";
 import { Item } from "./types";
 
@@ -211,5 +212,20 @@ describe("getHiddenByStatusCount", () => {
     ${[]}                                  | ${7}
   `("returns $expected for $selectedStatuses", ({ selectedStatuses, expected }) => {
     expect(getHiddenByStatusCount(statusCounts, selectedStatuses)).toBe(expected);
+  });
+});
+
+describe("hidesOnlyUnmodified", () => {
+  const allButUnmodified = Diff.defaultStatuses;
+
+  test.each`
+    filter                                                            | expected
+    ${{ status: allButUnmodified }}                                   | ${true}
+    ${{ status: [...allButUnmodified, "unmodified"] }}                | ${true}
+    ${{ status: allButUnmodified.filter((s) => s !== "agent_down") }} | ${false}
+    ${{ status: allButUnmodified, type: ["std::File"] }}              | ${false}
+    ${{}}                                                             | ${false}
+  `("returns $expected for $filter", ({ filter, expected }) => {
+    expect(hidesOnlyUnmodified(filter)).toBe(expected);
   });
 });

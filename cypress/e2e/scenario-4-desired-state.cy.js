@@ -372,11 +372,13 @@ describe("Scenario 4 Desired State", () => {
     cy.get('[aria-label="ReportList"]').should("not.exist");
 
     if (isIso) {
-      // The test resources have nothing to change, and the status filter hides unmodified ones.
+      // The test resources have nothing to change, so the dry run is compliant.
       cy.contains("0 resources shown · 2 hidden by status filters", { timeout: 60000 }).should(
         "be.visible"
       );
-      cy.get('[aria-label="ResourceListWithDiffPane-Empty"]').should("be.visible");
+      cy.get('[aria-label="ComplianceCheck-Compliant"]', { timeout: 60000 })
+        .should("be.visible")
+        .and("contain", "This dry-run is compliant");
 
       toggleStatusFilter("Unmodified");
       cy.contains('th[scope="rowgroup"]', "Unmodified").should("contain", "2");
@@ -388,7 +390,7 @@ describe("Scenario 4 Desired State", () => {
 
       toggleStatusFilter("Unmodified");
       getResourceList().should("not.exist");
-      cy.get('[aria-label="ResourceListWithDiffPane-Empty"]').should("be.visible");
+      cy.get('[aria-label="ComplianceCheck-Compliant"]').should("be.visible");
     }
 
     // go back to Home.
