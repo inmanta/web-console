@@ -25,9 +25,9 @@ export const DiffStatusIconLabel: React.FC<{ status: Diff.Status }> = ({ status 
   );
 };
 
-/** Centers the icon on the label's text line, which would otherwise put it on the baseline. */
+/** Centers the icon on the label's text line, which is taller than the icon. */
 const CenteredIcon = styled.span`
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  height: 100%;
+  height: 1lh;
 `;
