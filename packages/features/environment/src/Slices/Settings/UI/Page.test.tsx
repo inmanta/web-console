@@ -6,13 +6,10 @@ import { Environment, EnvironmentSettings, Project } from "@inmanta/web-console-
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
-import { applyDefinitionOverrides } from "./Tabs/Configuration/definitionOverrides";
 import { getSettingLabel } from "./Tabs/Configuration/helpers";
 
-// applyDefinitionOverrides and getSettingLabel have their own tests on fixed values.
-const autoDeployLabel = getSettingLabel(
-  applyDefinitionOverrides(EnvironmentSettings.base.definition).auto_deploy
-);
+// getSettingLabel has its own tests on fixed values.
+const autoDeployLabel = getSettingLabel("auto_deploy");
 
 const renderPage = () =>
   renderWithProviders(<Page />, {

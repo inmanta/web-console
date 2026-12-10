@@ -1,5 +1,6 @@
 import { EnvironmentSettings, words } from "@inmanta/web-console-core";
 import { isEqual } from "@inmanta/web-console-core/Language/collection";
+import { environmentMessages } from "../../../../../messages";
 import { ShownSettings } from "./types";
 
 /**
@@ -21,11 +22,29 @@ export const formatSettingName = (name: string): string => {
 export const formatCategoryTitle = (category: string): string => formatSettingName(category);
 
 /**
- * Returns the readable label of an environment setting: the title from its annotations, or its
- * formatted name when it has none.
+ * Checks whether the environment feature has a message for the key.
  */
-export const getSettingLabel = (definition: EnvironmentSettings.Definition): string =>
-  definition.annotations?.web_title ?? formatSettingName(definition.name);
+const isEnvironmentMessageKey = (key: string): key is keyof typeof environmentMessages =>
+  Object.hasOwn(environmentMessages, key);
+
+/**
+ * Returns the readable label of an environment setting: its message in words when it has one, or
+ * its formatted name otherwise.
+ *
+ * TODO: use the title from the setting definition once
+ * https://github.com/inmanta/inmanta-core/issues/11327 is done.
+ */
+export const getSettingLabel = (name: string): string => {
+  const labelKey = `settings.configuration.setting.${name}`;
+
+  if (!isEnvironmentMessageKey(labelKey)) {
+    return formatSettingName(name);
+  }
+
+  const label = words(labelKey);
+
+  return typeof label === "string" ? label : formatSettingName(name);
+};
 
 /**
  * Returns the id of the label of an environment setting's row, which also names its input.
@@ -93,7 +112,7 @@ export const matchesSearch = (info: EnvironmentSettings.InputInfo, search: strin
     return true;
   }
 
-  const searchedTexts = [getSettingLabel(info), info.name, info.doc];
+  const searchedTexts = [getSettingLabel(info.name), info.name, info.doc];
 
   return searchedTexts.some((text) => text.toLowerCase().includes(query));
 };

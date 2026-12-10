@@ -62,7 +62,7 @@ export const Row: React.FC<React.PropsWithChildren<Props>> = ({
               alignItems={{ default: "alignItemsCenter" }}
             >
               <Title headingLevel="h3" size="md" id={labelId}>
-                {getSettingLabel(info)}
+                {getSettingLabel(info.name)}
               </Title>
               {hasUnsavedChange && (
                 <Label isCompact variant="outline" status="warning">

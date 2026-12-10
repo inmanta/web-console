@@ -37,7 +37,7 @@ export const ReviewChanges: React.FC<Props> = ({ unsavedInfos }) => (
               dataListCells={[
                 <DataListCell key="setting">
                   <Content component="p" id={`review-${info.name}`}>
-                    {getSettingLabel(info)}
+                    {getSettingLabel(info.name)}
                   </Content>
                   <Content component="small">{info.name}</Content>
                 </DataListCell>,

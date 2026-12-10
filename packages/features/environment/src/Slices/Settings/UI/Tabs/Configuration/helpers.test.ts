@@ -52,16 +52,14 @@ describe("formatSettingName and formatCategoryTitle", () => {
 });
 
 describe("getSettingLabel", () => {
-  const autoDeploy = EnvironmentSettings.base.definition.auto_deploy;
-
-  it("returns the title from the annotations", () => {
-    expect(
-      getSettingLabel({ ...autoDeploy, annotations: { web_title: "Deploy automatically" } })
-    ).toBe("Deploy automatically");
+  it("returns the message of a setting that has one", () => {
+    expect(getSettingLabel("autostart_on_start")).toBe(
+      words("settings.configuration.setting.autostart_on_start")
+    );
   });
 
-  it("returns the formatted name of a setting without a title", () => {
-    expect(getSettingLabel(autoDeploy)).toBe("Auto deploy");
+  it("returns the formatted name of a setting without a message", () => {
+    expect(getSettingLabel("push_on_auto_deploy")).toBe("Push on auto deploy");
   });
 });
 
