@@ -1,6 +1,6 @@
 import { EnvironmentSettings, words } from "@inmanta/web-console-core";
 import { isEqual } from "@inmanta/web-console-core/Language/collection";
-import { SettingGuidance, ShownSettings } from "./types";
+import { ShownSettings } from "./types";
 
 /**
  * Formats the name of an environment setting or category as readable text: underscores become
@@ -83,14 +83,6 @@ export const isSettingDict = (value: Record<string, unknown>): value is Environm
   Object.values(value).every((entry) => ["string", "number", "boolean"].includes(typeof entry));
 
 /**
- * Returns the draft value of every environment setting, keyed by setting name.
- */
-export const getDraftValues = (
-  infos: EnvironmentSettings.InputInfo[]
-): EnvironmentSettings.ValuesMap =>
-  Object.fromEntries(infos.map((info) => [info.name, info.value]));
-
-/**
  * Checks whether the label, name or doc of an environment setting contains the search text,
  * ignoring case. An empty search matches every setting.
  */
@@ -146,30 +138,6 @@ export const formatSettingValue = (value: EnvironmentSettings.Value): string => 
   return String(value);
 };
 
-const SECONDS_PER_MINUTE = 60;
-const SECONDS_PER_HOUR = 60 * SECONDS_PER_MINUTE;
-const SECONDS_PER_DAY = 24 * SECONDS_PER_HOUR;
-
-/**
- * Formats a number of seconds in the largest unit that divides it: days, hours, minutes or
- * seconds.
- */
-export const formatSeconds = (seconds: number): string => {
-  if (seconds % SECONDS_PER_DAY === 0) {
-    return words("settings.configuration.duration.days")(seconds / SECONDS_PER_DAY);
-  }
-
-  if (seconds % SECONDS_PER_HOUR === 0) {
-    return words("settings.configuration.duration.hours")(seconds / SECONDS_PER_HOUR);
-  }
-
-  if (seconds % SECONDS_PER_MINUTE === 0) {
-    return words("settings.configuration.duration.minutes")(seconds / SECONDS_PER_MINUTE);
-  }
-
-  return words("settings.configuration.duration.seconds")(seconds);
-};
-
 /**
  * Returns why the draft value of an environment setting doesn't fit its type, or null when it
  * fits.
@@ -198,132 +166,4 @@ export const getSettingValidationError = (info: EnvironmentSettings.InputInfo): 
     default:
       return null;
   }
-};
-
-/**
- * Returns what an interval value means: no runs for 0, a wait time for a number of seconds, or a
- * schedule for a cron expression.
- */
-const getIntervalHint = (
-  intervalKind: "deployInterval" | "repairInterval",
-  interval: string
-): string => {
-  if (!/^\d+$/.test(interval.trim())) {
-    return words(`settings.configuration.hint.${intervalKind}.schedule`);
-  }
-
-  const seconds = Number(interval);
-
-  return seconds === 0
-    ? words(`settings.configuration.hint.${intervalKind}.disabled`)
-    : words(`settings.configuration.hint.${intervalKind}.seconds`)(formatSeconds(seconds));
-};
-
-/**
- * The guidance of the environment settings that have any, keyed by setting name. A setting the
- * server renames loses its guidance until this map follows, and never gets the wrong one.
- */
-const settingGuidance: Record<string, SettingGuidance> = {
-  autostart_agent_deploy_interval: {
-    needsCaution: false,
-    getHint: (info) => getIntervalHint("deployInterval", String(info.value)),
-    getWarning: null,
-    getSaveWarning: null,
-  },
-  autostart_agent_repair_interval: {
-    needsCaution: false,
-    getHint: (info) => getIntervalHint("repairInterval", String(info.value)),
-    getWarning: null,
-    getSaveWarning: null,
-  },
-  auto_full_compile: {
-    needsCaution: false,
-    getHint: (info) =>
-      info.value === ""
-        ? words("settings.configuration.hint.fullCompile.none")
-        : words("settings.configuration.hint.fullCompile.schedule"),
-    getWarning: (info, draftValues) =>
-      info.value !== "" && draftValues.server_compile === false
-        ? words("settings.configuration.warning.fullCompileWithoutServerCompile")
-        : null,
-    getSaveWarning: null,
-  },
-  available_versions_to_keep: {
-    needsCaution: false,
-    getHint: () => words("settings.configuration.hint.versionsToKeep"),
-    getWarning: null,
-    getSaveWarning: null,
-  },
-  enable_lsm_expert_mode: {
-    needsCaution: true,
-    getHint: null,
-    getWarning: (info) =>
-      info.value === true ? words("settings.configuration.warning.expertMode") : null,
-    getSaveWarning: (info) =>
-      info.value === true ? words("settings.configuration.review.warning.expertModeOn") : null,
-  },
-  protected_environment: {
-    needsCaution: false,
-    getHint: null,
-    getWarning: null,
-    getSaveWarning: (info) =>
-      info.value === false ? words("settings.configuration.review.warning.protectionOff") : null,
-  },
-  server_compile: {
-    needsCaution: false,
-    getHint: null,
-    getWarning: null,
-    getSaveWarning: (info) =>
-      info.value === false ? words("settings.configuration.review.warning.serverCompileOff") : null,
-  },
-};
-
-/**
- * Returns the guidance of an environment setting, or null for a setting without any.
- */
-const getSettingGuidance = (name: string): SettingGuidance | null =>
-  Object.hasOwn(settingGuidance, name) ? settingGuidance[name] : null;
-
-/**
- * Checks whether an environment setting gets a "Use with caution" label.
- */
-export const needsCaution = (name: string): boolean =>
-  getSettingGuidance(name)?.needsCaution ?? false;
-
-/**
- * Returns a short explanation of the draft value of an environment setting, shown under its
- * input, or null for a setting without one.
- */
-export const getSettingHint = (info: EnvironmentSettings.InputInfo): string | null =>
-  getSettingGuidance(info.name)?.getHint?.(info) ?? null;
-
-/**
- * Returns a warning about the draft value of an environment setting, shown under its input, or
- * null when there is none.
- */
-export const getSettingWarning = (
-  info: EnvironmentSettings.InputInfo,
-  draftValues: EnvironmentSettings.ValuesMap
-): string | null => getSettingGuidance(info.name)?.getWarning?.(info, draftValues) ?? null;
-
-/**
- * Returns the warnings to read before saving the unsaved changes: agents restart, plus the save
- * warning of each changed setting that has one.
- */
-export const getSaveWarnings = (unsavedInfos: EnvironmentSettings.InputInfo[]): string[] => {
-  const warnings: string[] = [];
-
-  if (unsavedInfos.some((info) => info.agent_restart)) {
-    warnings.push(words("settings.configuration.review.warning.agentRestart"));
-  }
-
-  for (const info of unsavedInfos) {
-    const saveWarning = getSettingGuidance(info.name)?.getSaveWarning?.(info) ?? null;
-
-    if (saveWarning !== null) {
-      warnings.push(saveWarning);
-    }
-  }
-
-  return warnings;
 };

@@ -13,7 +13,7 @@ import {
 } from "@patternfly/react-core";
 import { ArrowRightIcon } from "@patternfly/react-icons";
 import { EnvironmentSettings, words } from "@inmanta/web-console-core";
-import { formatSettingValue, getSaveWarnings, getSettingLabel } from "../helpers";
+import { formatSettingValue, getSettingLabel } from "../helpers";
 
 interface Props {
   unsavedInfos: EnvironmentSettings.InputInfo[];
@@ -21,11 +21,11 @@ interface Props {
 
 /**
  * The content of the review dialog: a row per unsaved change with the saved value struck through
- * and the draft value, followed by the warnings that apply to these changes.
+ * and the draft value, followed by a warning when saving restarts the agents.
  *
  * @props {Props} props - The props of the component.
  *  @prop {InputInfo[]} unsavedInfos - The settings with an unsaved change.
- * @returns {React.FC<Props>} The list of changes and warnings.
+ * @returns {React.FC<Props>} The list of changes.
  */
 export const ReviewChanges: React.FC<Props> = ({ unsavedInfos }) => (
   <Stack hasGutter>
@@ -60,8 +60,13 @@ export const ReviewChanges: React.FC<Props> = ({ unsavedInfos }) => (
         </DataListItem>
       ))}
     </DataList>
-    {getSaveWarnings(unsavedInfos).map((warning) => (
-      <Alert key={warning} variant="warning" isInline isPlain title={warning} />
-    ))}
+    {unsavedInfos.some((info) => info.agent_restart) && (
+      <Alert
+        variant="warning"
+        isInline
+        isPlain
+        title={words("settings.configuration.review.warning.agentRestart")}
+      />
+    )}
   </Stack>
 );

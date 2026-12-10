@@ -1,6 +1,6 @@
 import React from "react";
 import { EnvironmentSettings } from "@inmanta/web-console-core";
-import { getSettingHint, getSettingValidationError, getSettingWarning } from "../helpers";
+import { getSettingValidationError } from "../helpers";
 import { BooleanInput } from "./BooleanInput";
 import { DictInput } from "./DictInput";
 import { EnumInput } from "./EnumInput";
@@ -10,34 +10,25 @@ import { StringInput } from "./StringInput";
 
 interface Props {
   info: EnvironmentSettings.InputInfo;
-  draftValues: EnvironmentSettings.ValuesMap;
   isDisabled: boolean;
 }
 
 /**
- * The row of an environment setting with the input that fits its type, and the hint and warning of
- * its draft value. Only a setting with an unsaved change shows its validation error.
+ * The row of an environment setting with the input that fits its type. Only a setting with an
+ * unsaved change shows its validation error.
  *
  * @props {Props} props - The props of the component.
  *  @prop {InputInfo} info - The setting, with its draft value and handlers.
- *  @prop {ValuesMap} draftValues - The draft value of every setting, which some warnings depend
- *    on.
  *  @prop {boolean} isDisabled - Whether the setting can't be edited, because it is protected or
  *    the unsaved changes are being saved.
  * @returns {React.FC<Props>} The setting row.
  */
-export const InputRow: React.FC<Props> = ({ info, draftValues, isDisabled }) => {
+export const InputRow: React.FC<Props> = ({ info, isDisabled }) => {
   const validationError = info.hasUnsavedChange ? getSettingValidationError(info) : null;
   const isInvalid = validationError !== null;
 
   return (
-    <Row
-      info={info}
-      validationError={validationError}
-      hint={getSettingHint(info)}
-      warning={getSettingWarning(info, draftValues)}
-      isDisabled={isDisabled}
-    >
+    <Row info={info} validationError={validationError} isDisabled={isDisabled}>
       {renderInput(info, isInvalid, isDisabled)}
     </Row>
   );

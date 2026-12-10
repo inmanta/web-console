@@ -4,23 +4,18 @@ import { EnvironmentSettings } from "@inmanta/web-console-test-utils";
 import { InputInfoCreator } from "./InputInfoCreator";
 import {
   formatCategoryTitle,
-  formatSeconds,
   formatSettingName,
   formatSettingValue,
   getMatchingSettings,
   getOrderedCategories,
   getOrderedSettings,
-  getSaveWarnings,
-  getSettingHint,
   getSettingLabel,
   getSettingValidationError,
-  getSettingWarning,
   getUnsavedValues,
   isChangedFromDefault,
   isModified,
   isSettingDict,
   matchesSearch,
-  needsCaution,
 } from "./helpers";
 
 // InputInfoCreator has its own tests; it only turns the fixture into the infos the helpers take.
@@ -67,14 +62,6 @@ describe("getSettingLabel", () => {
 
   it("returns the formatted name of a setting without a title", () => {
     expect(getSettingLabel(autoDeploy)).toBe("Auto deploy");
-  });
-});
-
-describe("needsCaution", () => {
-  it("is true for expert mode only", () => {
-    expect(needsCaution("enable_lsm_expert_mode")).toBe(true);
-    expect(needsCaution("auto_deploy")).toBe(false);
-    expect(needsCaution("push_on_auto_deploy")).toBe(false);
   });
 });
 
@@ -192,15 +179,6 @@ describe("getUnsavedValues", () => {
   });
 });
 
-describe("formatSeconds", () => {
-  it("uses the largest unit that divides the seconds", () => {
-    expect(formatSeconds(86400)).toBe("1 day");
-    expect(formatSeconds(7200)).toBe("2 hours");
-    expect(formatSeconds(600)).toBe("10 minutes");
-    expect(formatSeconds(90)).toBe("90 seconds");
-  });
-});
-
 describe("getSettingValidationError", () => {
   it("accepts whole numbers of 0 or more for an integer setting", () => {
     const retention = "resource_action_logs_retention";
@@ -226,59 +204,6 @@ describe("getSettingValidationError", () => {
 
   it("leaves the format of a text setting to the server", () => {
     expect(getSettingValidationError(getInfo("auto_full_compile", "abc"))).toBeNull();
-  });
-});
-
-describe("getSettingHint", () => {
-  it("explains an interval in seconds, 0 and a cron expression", () => {
-    const deployInterval = "autostart_agent_deploy_interval";
-
-    // formatSeconds has its own tests on fixed values above.
-    expect(getSettingHint(getInfo(deployInterval, 300))).toBe(
-      words("settings.configuration.hint.deployInterval.seconds")(formatSeconds(300))
-    );
-    expect(getSettingHint(getInfo(deployInterval, 0))).toBe(
-      words("settings.configuration.hint.deployInterval.disabled")
-    );
-  });
-
-  it("returns null for a setting without a hint", () => {
-    expect(getSettingHint(getInfo("auto_deploy"))).toBeNull();
-  });
-});
-
-describe("getSettingWarning", () => {
-  it("warns about a scheduled full compile while server compile is off", () => {
-    const fullCompile = getInfo("auto_full_compile", "0 2 * * *");
-
-    expect(getSettingWarning(fullCompile, { server_compile: false })).toBe(
-      words("settings.configuration.warning.fullCompileWithoutServerCompile")
-    );
-    expect(getSettingWarning(fullCompile, { server_compile: true })).toBeNull();
-  });
-});
-
-describe("getSaveWarnings", () => {
-  it("warns about agent restarts and turning off server compile", () => {
-    expect(
-      getSaveWarnings([
-        getInfo("autostart_agent_deploy_splay_time"),
-        getInfo("server_compile", false),
-      ])
-    ).toEqual([
-      words("settings.configuration.review.warning.agentRestart"),
-      words("settings.configuration.review.warning.serverCompileOff"),
-    ]);
-  });
-
-  it("warns about turning off protection", () => {
-    expect(getSaveWarnings([getInfo("protected_environment", false)])).toEqual([
-      words("settings.configuration.review.warning.protectionOff"),
-    ]);
-  });
-
-  it("has no warnings for changes without side effects", () => {
-    expect(getSaveWarnings([getInfo("auto_deploy")])).toEqual([]);
   });
 });
 

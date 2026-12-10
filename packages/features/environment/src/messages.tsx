@@ -198,7 +198,6 @@ export const environmentMessages = {
   "settings.configuration.setting.protected_environment": "Protected environment",
   "settings.configuration.label.modified": "Modified",
   "settings.configuration.label.agentRestart": "Restarts agents",
-  "settings.configuration.label.caution": "Use with caution",
   "settings.configuration.on": "On",
   "settings.configuration.off": "Off",
   "settings.configuration.notSet": "Not set",
@@ -209,36 +208,11 @@ export const environmentMessages = {
   "settings.configuration.label.unsaved": "Unsaved",
   "settings.configuration.savedValue": "Saved value:",
   "settings.configuration.undo": "Undo",
-  "settings.configuration.duration.days": (count: number) =>
-    count === 1 ? "1 day" : `${count} days`,
-  "settings.configuration.duration.hours": (count: number) =>
-    count === 1 ? "1 hour" : `${count} hours`,
-  "settings.configuration.duration.minutes": (count: number) =>
-    count === 1 ? "1 minute" : `${count} minutes`,
-  "settings.configuration.duration.seconds": (count: number) =>
-    count === 1 ? "1 second" : `${count} seconds`,
   "settings.configuration.error.wholeNumber": "Enter a whole number of 0 or more.",
   "settings.configuration.error.number": "Enter a number of 0 or more.",
   "settings.configuration.error.missingDefaultKeys": (keys: string) => `Keep the keys ${keys}.`,
   "settings.configuration.error.dictValues":
     "Enter an object with only text, number or true/false values.",
-  "settings.configuration.hint.deployInterval.disabled": "Scheduled deploy runs are disabled.",
-  "settings.configuration.hint.deployInterval.schedule":
-    "Global deploy run on this schedule (UTC).",
-  "settings.configuration.hint.deployInterval.seconds": (duration: string) =>
-    `Retries a failed resource after ${duration}.`,
-  "settings.configuration.hint.repairInterval.disabled": "Scheduled repair runs are disabled.",
-  "settings.configuration.hint.repairInterval.schedule":
-    "Global repair run on this schedule (UTC).",
-  "settings.configuration.hint.repairInterval.seconds": (duration: string) =>
-    `Repairs each resource ${duration} after its last deploy.`,
-  "settings.configuration.hint.fullCompile.none": "No scheduled full compile.",
-  "settings.configuration.hint.fullCompile.schedule": "Full compile on this schedule (UTC).",
-  "settings.configuration.hint.versionsToKeep": "Not counting the latest released version.",
-  "settings.configuration.warning.fullCompileWithoutServerCompile":
-    "No effect while Server compile is off.",
-  "settings.configuration.warning.expertMode":
-    "Expert mode endpoints bypass many of the server's safety checks.",
   "settings.configuration.unsavedChanges": (count: number) =>
     count === 1 ? "1 unsaved change" : `${count} unsaved changes`,
   "settings.configuration.unsavedChanges.badge": "unsaved changes",
@@ -256,12 +230,6 @@ export const environmentMessages = {
     count === 1 ? "Save 1 change" : `Save ${count} changes`,
   "settings.configuration.review.warning.agentRestart":
     "Saving restarts the agents of this environment.",
-  "settings.configuration.review.warning.protectionOff":
-    "Without protection, anyone with access can clear or delete this environment.",
-  "settings.configuration.review.warning.expertModeOn":
-    "Expert mode bypasses many of the server's safety checks.",
-  "settings.configuration.review.warning.serverCompileOff":
-    "With server compile off, the orchestrator stops compiling this environment's model.",
   "settings.configuration.saved": (count: number) =>
     count === 1 ? "1 setting saved" : `${count} settings saved`,
   "settings.configuration.saveFailure": (label: string, message: string) => `${label}: ${message}`,

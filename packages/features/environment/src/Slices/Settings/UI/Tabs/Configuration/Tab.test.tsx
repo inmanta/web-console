@@ -11,7 +11,7 @@ import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/rende
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Tab } from "./Tab";
 import { applyDefinitionOverrides } from "./definitionOverrides";
-import { formatCategoryTitle, formatSeconds, getSettingLabel } from "./helpers";
+import { formatCategoryTitle, getSettingLabel } from "./helpers";
 
 const axe = configureAxe({
   rules: {
@@ -216,17 +216,6 @@ describe("ConfigurationTab", () => {
         name: words("settings.configuration.resetToDefault"),
       })
     ).not.toBeInTheDocument();
-
-    // formatSeconds has its own tests on fixed values in helpers.test.ts.
-    const deployIntervalRow = await findSettingRow("autostart_agent_deploy_interval");
-
-    expect(
-      within(deployIntervalRow).getByText(
-        words("settings.configuration.hint.deployInterval.seconds")(
-          formatSeconds(Number(EnvironmentSettings.base.settings.autostart_agent_deploy_interval))
-        )
-      )
-    ).toBeVisible();
   });
 
   test("GIVEN ConfigurationTab WHEN a doc is cut off THEN Show more toggles it, and a doc that fits has no toggle", async () => {
@@ -596,6 +585,9 @@ describe("ConfigurationTab", () => {
     expect(
       within(dialog).getByText(words("settings.configuration.off"), { selector: "del" })
     ).toBeVisible();
+    expect(
+      within(dialog).queryByText(words("settings.configuration.review.warning.agentRestart"))
+    ).not.toBeInTheDocument();
 
     await runAxe();
 

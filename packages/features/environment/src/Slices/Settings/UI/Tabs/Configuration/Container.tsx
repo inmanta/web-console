@@ -16,7 +16,6 @@ import { useUrlStateWithFilter } from "@inmanta/web-console-core/Common";
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
 import { CategoryCard, FilterPanel, UnsavedChangesBar } from "./Components";
 import {
-  getDraftValues,
   getMatchingSettings,
   getOrderedCategories,
   getSettingValidationError,
@@ -58,7 +57,6 @@ export const Container: React.FC<Props> = ({
 
   const categories = getOrderedCategories(Object.keys(infos));
   const allSettings = Object.values(infos).flat();
-  const draftValues = getDraftValues(allSettings);
   const matchingSettings = getMatchingSettings(infos, search, shownSettings);
   const isFiltered = search !== "" || shownSettings !== "all" || selectedCategory !== undefined;
   const shownCategories = categories.filter(
@@ -94,7 +92,6 @@ export const Container: React.FC<Props> = ({
                   key={category}
                   category={category}
                   infos={matchingSettings[category]}
-                  draftValues={draftValues}
                   isSaving={isSaving}
                 />
               ))}
