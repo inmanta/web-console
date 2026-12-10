@@ -18,7 +18,6 @@ import {
   getSettingLabelId,
   isChangedFromDefault,
   isModified,
-  needsCaution,
 } from "../helpers";
 import { ProtectedMessage } from "./ProtectedMessage";
 import { SettingDoc } from "./SettingDoc";
@@ -27,22 +26,18 @@ import { ValueWithAction } from "./ValueWithAction";
 interface Props {
   info: EnvironmentSettings.InputInfo;
   validationError: string | null;
-  hint: string | null;
-  warning: string | null;
   isDisabled: boolean;
 }
 
 /**
  * A row of an environment setting in its category card: its readable label, name and doc next to
- * its input. Under the input it shows the validation error or hint and the warning of the draft
- * value. A setting with an unsaved change shows its saved value with Undo; a saved setting that
- * differs from the default shows the default with Reset to default.
+ * its input. Under the input it shows the validation error of the draft value. A setting with an
+ * unsaved change shows its saved value with Undo; a saved setting that differs from the default
+ * shows the default with Reset to default.
  *
  * @props {Props} props - The props of the component.
  *  @prop {InputInfo} info - The setting, with its draft value and handlers.
  *  @prop {string | null} validationError - Why the draft value can't be saved, or null.
- *  @prop {string | null} hint - A short explanation of the draft value, or null.
- *  @prop {string | null} warning - A warning about the draft value, or null.
  *  @prop {boolean} isDisabled - Whether the setting can't be edited, which also disables Undo and
  *    Reset to default.
  *  @prop {ReactNode} children - The input of the setting.
@@ -51,8 +46,6 @@ interface Props {
 export const Row: React.FC<React.PropsWithChildren<Props>> = ({
   info,
   validationError,
-  hint,
-  warning,
   isDisabled,
   children,
 }) => {
@@ -86,11 +79,6 @@ export const Row: React.FC<React.PropsWithChildren<Props>> = ({
                   {words("settings.configuration.label.agentRestart")}
                 </Label>
               )}
-              {needsCaution(info.name) && (
-                <Label isCompact color="yellow">
-                  {words("settings.configuration.label.caution")}
-                </Label>
-              )}
             </Flex>
             <Content component="small">{info.name}</Content>
             <SettingDoc name={info.name} doc={info.doc} labelId={labelId} />
@@ -100,15 +88,9 @@ export const Row: React.FC<React.PropsWithChildren<Props>> = ({
         <GridItem md={5}>
           <Stack hasGutter>
             {children}
-            {(validationError !== null || hint !== null || warning !== null) && (
+            {validationError !== null && (
               <HelperText>
-                {validationError !== null && (
-                  <HelperTextItem variant="error">{validationError}</HelperTextItem>
-                )}
-                {validationError === null && hint !== null && (
-                  <HelperTextItem>{hint}</HelperTextItem>
-                )}
-                {warning !== null && <HelperTextItem variant="warning">{warning}</HelperTextItem>}
+                <HelperTextItem variant="error">{validationError}</HelperTextItem>
               </HelperText>
             )}
             {hasUnsavedChange && (

@@ -7,7 +7,6 @@ import { InputRow } from "./InputRow";
 interface Props {
   category: string;
   infos: EnvironmentSettings.InputInfo[];
-  draftValues: EnvironmentSettings.ValuesMap;
   isSaving: boolean;
 }
 
@@ -17,12 +16,10 @@ interface Props {
  * @props {Props} props - The props of the component.
  *  @prop {string} category - The category, which the server sends as the `section` of its settings.
  *  @prop {InputInfo[]} infos - The settings to show in this category.
- *  @prop {ValuesMap} draftValues - The draft value of every setting, which some warnings depend
- *    on.
  *  @prop {boolean} isSaving - Whether the unsaved changes are being saved, which disables editing.
  * @returns {React.FC<Props>} The category card.
  */
-export const CategoryCard: React.FC<Props> = ({ category, infos, draftValues, isSaving }) => (
+export const CategoryCard: React.FC<Props> = ({ category, infos, isSaving }) => (
   <Card>
     <CardHeader>
       <CardTitle>
@@ -34,7 +31,7 @@ export const CategoryCard: React.FC<Props> = ({ category, infos, draftValues, is
     {getOrderedSettings(infos).map((info) => (
       <React.Fragment key={info.name}>
         <Divider />
-        <InputRow info={info} draftValues={draftValues} isDisabled={info.protected || isSaving} />
+        <InputRow info={info} isDisabled={info.protected || isSaving} />
       </React.Fragment>
     ))}
   </Card>
