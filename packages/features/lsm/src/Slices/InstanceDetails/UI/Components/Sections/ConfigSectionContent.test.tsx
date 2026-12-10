@@ -4,7 +4,7 @@ import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { HttpResponse, http } from "msw";
 import { ServiceModel, VersionedServiceInstanceIdentifier, words } from "@inmanta/web-console-core";
-import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
+import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
 import { Service, ServiceInstance, EnvironmentDetails } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";

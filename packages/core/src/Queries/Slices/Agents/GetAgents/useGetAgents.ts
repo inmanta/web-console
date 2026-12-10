@@ -11,7 +11,7 @@ import { PageSize, Pagination, Sort } from "@inmanta/web-console-core";
 import { CurrentPage } from "@inmanta/web-console-core/Common/UrlState/useUrlStateWithCurrentPage";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { Agent } from "@inmanta/web-console-core/Domain/Agent";
-import { Filter } from "@inmanta/web-console-core/Domain/AgentFilter";
+import { Filter } from "@inmanta/web-console-core/Domain/agentFilter";
 import {
   CustomError,
   REFETCH_INTERVAL,

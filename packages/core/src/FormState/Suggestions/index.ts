@@ -1,10 +1,10 @@
-export { SUGGESTION_NAMESPACES, substituteVariables } from "./suggestionVariables";
+export { SUGGESTION_NAMESPACES, substituteVariables } from "./SuggestionVariables";
 export type {
   SuggestionVariables,
   FieldReference,
   ParsedReference,
   SubstitutionValues,
-} from "./suggestionVariables";
+} from "./SuggestionVariables";
 export {
   collectSuggestionReferences,
   getFieldDependencyNames,

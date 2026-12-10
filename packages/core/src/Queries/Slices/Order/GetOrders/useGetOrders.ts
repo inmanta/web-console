@@ -3,7 +3,7 @@ import { UseQueryResult, keepPreviousData, useQuery } from "@tanstack/react-quer
 import { PageSize, Pagination, Sort } from "@inmanta/web-console-core";
 import { CurrentPage } from "@inmanta/web-console-core/Common/UrlState/useUrlStateWithCurrentPage";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { ServiceOrder, SortKey } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
+import { ServiceOrder, SortKey } from "@inmanta/web-console-core/Domain/serviceOrderModel";
 import {
   CustomError,
   useGet,

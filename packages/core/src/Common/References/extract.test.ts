@@ -2,7 +2,7 @@ import {
   complianceAttributes,
   complianceMutators,
   complianceReferences,
-} from "@inmanta/web-console-test-utils/Data/References";
+} from "@inmanta/web-console-test-utils/Data/references";
 import { extractMutators, extractReferences } from "./extract";
 
 describe("extractReferences / extractMutators", () => {

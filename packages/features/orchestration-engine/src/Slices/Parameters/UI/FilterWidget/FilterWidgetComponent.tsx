@@ -1,7 +1,7 @@
 import React from "react";
 import { Divider, Form, Stack, StackItem } from "@patternfly/react-core";
 import { hasAnySetValue, words } from "@inmanta/web-console-core";
-import { Filter } from "@inmanta/web-console-core/Domain/ParameterFilter";
+import { Filter } from "@inmanta/web-console-core/Domain/parameterFilter";
 import { AddableTextInput } from "@inmanta/web-console-ui/Components/AddableTextInput";
 import {
   ActiveFilterGroup,

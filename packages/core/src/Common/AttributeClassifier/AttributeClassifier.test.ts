@@ -1,7 +1,7 @@
 import {
   classifiedAttributes,
   rawAttributes,
-} from "@inmanta/web-console-test-utils/Data/AttributeClassifier";
+} from "@inmanta/web-console-test-utils/Data/attributeClassifier";
 import { AttributeClassifier } from "./AttributeClassifier";
 
 test("GIVEN AttributeClassifier WHEN provided with a mixed attributes object THEN returns the correct list of ClassifiedAttributes", () => {

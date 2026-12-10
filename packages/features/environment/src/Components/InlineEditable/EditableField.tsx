@@ -7,8 +7,8 @@ import {
   FlexItem,
 } from "@patternfly/react-core";
 import { convertToTitleCase } from "@inmanta/web-console-ui/Utils";
-import { CancelEditButton, EnableEditButton, SubmitEditButton } from "./InlineEditButtons";
-import { InlineEditButtonFiller, InlineLabelItem } from "./InlineFillers";
+import { CancelEditButton, EnableEditButton, SubmitEditButton } from "./inlineEditButtons";
+import { InlineEditButtonFiller, InlineLabelItem } from "./inlineFillers";
 
 export interface FieldProps {
   label: string;

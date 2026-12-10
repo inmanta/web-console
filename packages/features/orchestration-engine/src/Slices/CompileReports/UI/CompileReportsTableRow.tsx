@@ -2,7 +2,7 @@ import React from "react";
 import { ButtonVariant } from "@patternfly/react-core";
 import { Tbody, Td, Tr } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
-import { CompileReportRow } from "@inmanta/web-console-feature-orchestration-engine/Slices/CompileReports/Core/Types";
+import { CompileReportRow } from "@inmanta/web-console-feature-orchestration-engine/Slices/CompileReports/Core/types";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
 import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
 import { CompileStatusLabel } from "./Components";

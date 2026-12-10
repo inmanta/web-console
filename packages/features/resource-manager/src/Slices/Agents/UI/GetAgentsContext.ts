@@ -4,7 +4,7 @@ import {
   CurrentPage,
   initialCurrentPage,
 } from "@inmanta/web-console-core/Common/UrlState/useUrlStateWithCurrentPage";
-import { Filter } from "@inmanta/web-console-core/Domain/AgentFilter";
+import { Filter } from "@inmanta/web-console-core/Domain/agentFilter";
 
 interface GetAgentsProvider {
   filter: Filter;

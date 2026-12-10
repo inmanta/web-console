@@ -167,7 +167,7 @@ export const orchestrationEngineMessages = {
 
 type OrchestrationEngineMessages = typeof orchestrationEngineMessages;
 
-declare module "@inmanta/web-console-core/I18n/Words" {
+declare module "@inmanta/web-console-core/I18n/words" {
   // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   interface WordsRegistry extends OrchestrationEngineMessages {}
 }

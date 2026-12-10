@@ -12,8 +12,8 @@ import { SuggestionVariables } from "@inmanta/web-console-core/FormState/Suggest
 import { set } from "@inmanta/web-console-core/Language/collection";
 import { AppAlert } from "@inmanta/web-console-ui/Components/AppAlert";
 import { FieldInput } from "@inmanta/web-console-ui/Components/FieldInputs";
-import { ComposerContext } from "../Data/Context";
 import { ServiceEntityShape } from "../Data/ServiceEntityShape";
+import { ComposerContext } from "../Data/context";
 
 interface Props {
   activeShape: ServiceEntityShape;

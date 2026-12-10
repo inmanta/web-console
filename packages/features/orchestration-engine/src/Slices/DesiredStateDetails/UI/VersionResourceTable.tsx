@@ -1,8 +1,8 @@
 import React, { useMemo } from "react";
 import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-table";
 import { Resource, Sort, words } from "@inmanta/web-console-core";
-import { createVersionResourceTablePresenter } from "./VersionResourceTablePresenter";
 import { VersionResourceTableRow } from "./VersionResourceTableRow";
+import { createVersionResourceTablePresenter } from "./versionResourceTablePresenter";
 
 interface Props {
   version: string;

@@ -19,7 +19,7 @@ import {
   getTransferForType,
   isTransferDisabled,
   StateTarget,
-} from "@inmanta/web-console-feature-lsm/Common/StateUtils";
+} from "@inmanta/web-console-feature-lsm/Common/stateUtils";
 import {
   DeleteAction,
   DestroyAction,

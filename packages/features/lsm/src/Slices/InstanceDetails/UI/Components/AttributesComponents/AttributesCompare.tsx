@@ -9,7 +9,7 @@ import {
   Content,
 } from "@patternfly/react-core";
 import { InstanceAttributeModel, words } from "@inmanta/web-console-core";
-import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
+import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
 import { SearchSelect } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/UI/Components/SearchSelect";
 import {
   AttributeSets,

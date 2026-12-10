@@ -3,7 +3,7 @@ import { Stack, StackItem } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
 import { usePaginatedTable } from "@inmanta/web-console-core/Common";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { SortKey } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
+import { SortKey } from "@inmanta/web-console-core/Domain/serviceOrderModel";
 import { useGetOrders } from "@inmanta/web-console-core/Queries/Slices/Order";
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";

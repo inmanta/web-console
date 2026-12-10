@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import * as VersionedResourceDetails from "@inmanta/web-console-feature-orchestration-engine/Slices/DesiredStateResourceDetails/Test/mockData";
-import { referenceAttributes } from "@inmanta/web-console-test-utils/Data/References";
+import { referenceAttributes } from "@inmanta/web-console-test-utils/Data/references";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { DetailsProvider } from "./DetailsProvider";

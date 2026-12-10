@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { UseQueryResult, useQuery } from "@tanstack/react-query";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
+import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
 import { CustomError, useGet } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 

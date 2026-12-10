@@ -11,7 +11,7 @@ import {
   environmentReferences,
   factReferences,
   factSourceResourceId,
-} from "@inmanta/web-console-test-utils/Data/References";
+} from "@inmanta/web-console-test-utils/Data/references";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ReferenceNode } from "./ReferenceNode";
 

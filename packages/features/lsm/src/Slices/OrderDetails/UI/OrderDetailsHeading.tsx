@@ -7,7 +7,7 @@ import {
 } from "@patternfly/react-core";
 import styled from "styled-components";
 import { words } from "@inmanta/web-console-core";
-import { ServiceOrder } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
+import { ServiceOrder } from "@inmanta/web-console-core/Domain/serviceOrderModel";
 import { OrderProgressBar } from "@inmanta/web-console-feature-lsm/Components/OrderProgressBar";
 import { OrderStatusLabel } from "@inmanta/web-console-feature-lsm/Components/OrderStatusLabel";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";

@@ -1,6 +1,6 @@
 import { words } from "@inmanta/web-console-core";
 import { defaultAuthContext } from "@inmanta/web-console-core/Auth/AuthContext";
-import { createCookie, removeCookie } from "@inmanta/web-console-core/Common/CookieHelper";
+import { createCookie, removeCookie } from "@inmanta/web-console-core/Common/cookieHelper";
 import { renderHookWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ApiEndpoint, parseJsonResponse, parseRequiredJsonResponse, useFetchHelpers } from ".";
 

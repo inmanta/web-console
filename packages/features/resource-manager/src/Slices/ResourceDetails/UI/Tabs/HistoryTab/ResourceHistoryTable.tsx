@@ -4,7 +4,7 @@ import { Sort, words } from "@inmanta/web-console-core";
 import { useUrlStateWithExpansion } from "@inmanta/web-console-core/Common";
 import { ResourceHistory } from "@inmanta/web-console-core/Domain/ResourceHistory";
 import { ResourceHistoryTableRow } from "./ResourceHistoryTableRow";
-import { createResourceHistoryTablePresenter } from "./TablePresenter";
+import { createResourceHistoryTablePresenter } from "./tablePresenter";
 
 interface Props {
   sort: Sort.Type;

@@ -2,7 +2,7 @@ import { Reference } from "@inmanta/web-console-core/Domain";
 import {
   complianceMutators,
   environmentMutators,
-} from "@inmanta/web-console-test-utils/Data/References";
+} from "@inmanta/web-console-test-utils/Data/references";
 import { collectReplacements } from "./collectReplacements";
 
 describe("collectReplacements", () => {

@@ -4,8 +4,8 @@ import {
   CurrentPage,
   initialCurrentPage,
 } from "@inmanta/web-console-core/Common/UrlState/useUrlStateWithCurrentPage";
-import { FilterWithDefaultHandling } from "@inmanta/web-console-core/Domain/DesiredStateFilter";
-import { CompareSelection } from "./Utils";
+import { FilterWithDefaultHandling } from "@inmanta/web-console-core/Domain/desiredStateFilter";
+import { CompareSelection } from "./utils";
 
 interface GetDesiredStatesProvider {
   filter: FilterWithDefaultHandling;

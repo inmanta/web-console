@@ -23,6 +23,7 @@ import { AttributeValue } from "@inmanta/web-console-ui/Components/AttributeList
 import { ResourceLink } from "@inmanta/web-console-ui/Components/ResourceLink";
 import { HoverRow, HoverRowGroup } from "@inmanta/web-console-ui/Components/RowHoverReveal";
 import { TextWithCopy } from "@inmanta/web-console-ui/Components/TextWithCopy";
+import { ReferenceChip } from "./ReferenceChip";
 import {
   ClassifiedValue,
   factResourceId,
@@ -30,8 +31,7 @@ import {
   kindLabel,
   Unresolved,
   WithKindLabel,
-} from "./ArgumentValueParts";
-import { ReferenceChip } from "./ReferenceChip";
+} from "./argumentValueParts";
 
 interface ReferenceNodeProps {
   referenceId: string;

@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-table";
 import { Sort, Parameter } from "@inmanta/web-console-core";
-import { SortKey } from "@inmanta/web-console-core/Domain/ParameterFilter";
+import { SortKey } from "@inmanta/web-console-core/Domain/parameterFilter";
 import { useClassifiedRows } from "@inmanta/web-console-ui/Components/AttributeList";
 import { ParametersTableRow } from "./ParametersTableRow";
 import { createParametersTableColumns } from "./parametersTableColumns";

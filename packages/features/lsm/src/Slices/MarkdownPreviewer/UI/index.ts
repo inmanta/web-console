@@ -1,3 +1,3 @@
 export { Page as MarkdownPreviewerPage } from "./Page";
 export * from "./MarkdownPreviewer";
-export * from "./DocumentationContent";
+export * from "./documentationContent";

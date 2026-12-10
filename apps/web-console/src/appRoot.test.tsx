@@ -9,7 +9,7 @@ import { defaultAuthContext } from "@inmanta/web-console-core/Auth/AuthContext";
 import type { GetEnvironmentPreviewQuery } from "@inmanta/web-console-core/Domain/GraphQL/generated/graphql";
 import { GraphQLResponseBody } from "@inmanta/web-console-core/Queries/Helpers";
 import { GlobalSetup } from "@inmanta/web-console-shell/GlobalSetup";
-import { createRootRoutes } from "@inmanta/web-console-shell/RootRoutes";
+import { createRootRoutes } from "@inmanta/web-console-shell/rootRoutes";
 import {
   Environment,
   EnvironmentDetails,

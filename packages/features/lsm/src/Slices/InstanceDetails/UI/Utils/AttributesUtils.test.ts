@@ -1,5 +1,5 @@
-import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
-import { historyData } from "@inmanta/web-console-test-utils/Data/InstanceHistory";
+import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
+import { historyData } from "@inmanta/web-console-test-utils/Data/instanceHistory";
 import { instanceData } from "../../Test/mockData";
 import {
   formatTreeRowData,
@@ -7,7 +7,7 @@ import {
   getAvailableAttributesSets,
   sortTreeRows,
   TreeRowData,
-} from "./AttributeUtils";
+} from "./attributeUtils";
 
 const mockServiceModel = {
   name: "TestService",

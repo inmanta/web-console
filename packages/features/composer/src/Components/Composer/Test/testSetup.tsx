@@ -7,10 +7,10 @@ import {
   ServiceOrderItemRequest,
 } from "@inmanta/web-console-core";
 import { Inventories } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
-import { ComposerContext, composerContext, PaletteItem } from "../Data/Context";
 import { createRelationsDictionary } from "../Data/Helpers";
 import { useCanvasActions } from "../Data/Hooks";
 import { ServiceEntityShape } from "../Data/ServiceEntityShape";
+import { ComposerContext, composerContext, PaletteItem } from "../Data/context";
 import { serviceCatalog as defaultCatalog } from "./serviceModels";
 
 interface Props {

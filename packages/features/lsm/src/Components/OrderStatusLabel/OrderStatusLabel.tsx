@@ -4,7 +4,7 @@ import { words } from "@inmanta/web-console-core";
 import {
   ServiceOrderItemState,
   ServiceOrderState,
-} from "@inmanta/web-console-core/Domain/ServiceOrderModel";
+} from "@inmanta/web-console-core/Domain/serviceOrderModel";
 import { Spinner } from "@inmanta/web-console-ui/Components/Spinner";
 
 /**

@@ -2,8 +2,8 @@ import React, { useMemo } from "react";
 import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-table";
 import { Sort, words } from "@inmanta/web-console-core";
 import { CompileReport } from "@inmanta/web-console-core/Domain/CompileReport";
-import { createCompileReportsTablePresenter } from "./CompileReportsTablePresenter";
 import { CompileReportsTableRow } from "./CompileReportsTableRow";
+import { createCompileReportsTablePresenter } from "./compileReportsTablePresenter";
 
 interface Props {
   reports: CompileReport[];

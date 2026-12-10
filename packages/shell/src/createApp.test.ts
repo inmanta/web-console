@@ -1,6 +1,6 @@
 import { act, within } from "@testing-library/react";
 import { FeatureModule } from "@inmanta/web-console-core";
-import * as WordsModule from "@inmanta/web-console-core/I18n/Words";
+import * as WordsModule from "@inmanta/web-console-core/I18n/words";
 import { stubRoute } from "@inmanta/web-console-test-utils/Inject/stubRoute";
 import { createApp, getAuthConfig } from "./createApp";
 import { shellFeature } from "./shellFeature";

@@ -4,9 +4,9 @@ import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { HttpResponse, http } from "msw";
 import { TransferModel, words } from "@inmanta/web-console-core";
-import { StateTarget } from "@inmanta/web-console-feature-lsm/Common/StateUtils";
+import { StateTarget } from "@inmanta/web-console-feature-lsm/Common/stateUtils";
 import { Service } from "@inmanta/web-console-test-utils";
-import { historyData } from "@inmanta/web-console-test-utils/Data/InstanceHistory";
+import { historyData } from "@inmanta/web-console-test-utils/Data/instanceHistory";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
 import { serviceModel } from "../Test/mockData";
 import {

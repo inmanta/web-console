@@ -31,10 +31,10 @@ import {
 import { Inventories } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
 import { InstanceStateLabel } from "@inmanta/web-console-ui/Components/InstanceState";
 import { Spinner } from "@inmanta/web-console-ui/Components/Spinner";
-import { ComposerContext, PaletteItem } from "../Data/Context";
 import { getInstanceIdsOnCanvas, getServiceNames } from "../Data/Helpers";
 import { useAddPaletteItem } from "../Data/Hooks";
 import { EntityShapeType } from "../Data/ServiceEntityShape";
+import { ComposerContext, PaletteItem } from "../Data/context";
 import { LEFT_SIDEBAR_WIDTH, SHAPE_WIDTH } from "../config";
 import { EntityIcon } from "./EntityIcon";
 import { OverflowText } from "./OverflowText";

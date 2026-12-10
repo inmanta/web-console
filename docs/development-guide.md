@@ -104,7 +104,7 @@ contributions: {
 },
 ```
 
-To add an extension point, declare it in `ExtensionPointRegistry` through declaration merging, with the type of what is contributed to it. Declare it in `packages/core/src/Contracts/ExtensionPoints.ts` when other features contribute to it, so they don't have to import its owner; a point only its owner's own code uses can be declared in that feature. The feature or the shell that owns the point renders what is contributed with `useContributions(point)` from `@inmanta/web-console-core/Dependency`, or `useVisibleLinkActions(point)` for links, which leaves out those whose `isVisible` returns false.
+To add an extension point, declare it in `ExtensionPointRegistry` through declaration merging, with the type of what is contributed to it. Declare it in `packages/core/src/Contracts/extensionPoints.ts` when other features contribute to it, so they don't have to import its owner; a point only its owner's own code uses can be declared in that feature. The feature or the shell that owns the point renders what is contributed with `useContributions(point)` from `@inmanta/web-console-core/Dependency`, or `useVisibleLinkActions(point)` for links, which leaves out those whose `isVisible` returns false.
 
 ### Messages
 
@@ -118,7 +118,7 @@ export const myFeatureMessages = {
 
 type MyFeatureMessages = typeof myFeatureMessages;
 
-declare module "@inmanta/web-console-core/I18n/Words" {
+declare module "@inmanta/web-console-core/I18n/words" {
   // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   interface WordsRegistry extends MyFeatureMessages {}
 }
@@ -151,7 +151,7 @@ Then wire it into the repository:
 English is the default language and the fallback for every key another language lacks, so a partial translation never shows a raw key. A language is a `LocaleModule` with the same keys as English. It lives in the app that ships it, e.g. `apps/<app>/src/locales/nl.ts`: the app is the only package that knows all its features.
 
 ```ts
-import type { LocaleModule } from "@inmanta/web-console-core/I18n/Words";
+import type { LocaleModule } from "@inmanta/web-console-core/I18n/words";
 
 export const dutch: LocaleModule = {
   locale: "nl",

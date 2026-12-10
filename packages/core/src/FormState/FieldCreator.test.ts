@@ -6,18 +6,18 @@ import {
   UnitField,
 } from "@inmanta/web-console-core";
 import { Service } from "@inmanta/web-console-test-utils";
-import {
-  InterServiceRelationFields,
-  RelationListFields,
-} from "@inmanta/web-console-test-utils/Data/Field";
 import { InterServiceRelations } from "@inmanta/web-console-test-utils/Data/Service";
-import { attributesList } from "@inmanta/web-console-test-utils/Data/Service/Attribute";
+import { attributesList } from "@inmanta/web-console-test-utils/Data/Service/attribute";
 import {
   editableEmbedded_base,
   editableOptionalEmbedded_base,
   embedded_base,
   optionalEmbedded_base,
-} from "@inmanta/web-console-test-utils/Data/Service/EmbeddedEntity";
+} from "@inmanta/web-console-test-utils/Data/Service/embeddedEntity";
+import {
+  InterServiceRelationFields,
+  RelationListFields,
+} from "@inmanta/web-console-test-utils/Data/field";
 import { FieldCreator } from "./FieldCreator";
 import { CreateModifierHandler, EditModifierHandler } from "./ModifierHandler";
 

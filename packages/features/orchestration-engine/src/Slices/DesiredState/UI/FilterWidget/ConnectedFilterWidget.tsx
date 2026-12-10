@@ -1,7 +1,7 @@
 import React, { memo, useMemo } from "react";
 import { useUrlStateWithFilter } from "@inmanta/web-console-core/Common";
-import { FilterWithDefaultHandling } from "@inmanta/web-console-core/Domain/DesiredStateFilter";
-import { applyFilterDefaults } from "@inmanta/web-console-feature-orchestration-engine/Slices/DesiredState/UI/Utils";
+import { FilterWithDefaultHandling } from "@inmanta/web-console-core/Domain/desiredStateFilter";
+import { applyFilterDefaults } from "@inmanta/web-console-feature-orchestration-engine/Slices/DesiredState/UI/utils";
 import { FilterWidgetComponent } from "./FilterWidgetComponent";
 
 interface Props {

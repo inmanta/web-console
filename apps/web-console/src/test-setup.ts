@@ -1,4 +1,4 @@
-import { Messages, registerMessages } from "@inmanta/web-console-core/I18n/Words";
+import { Messages, registerMessages } from "@inmanta/web-console-core/I18n/words";
 
 /**
  * The test setup of this app, on top of the shared one in `@inmanta/web-console-test-utils`. It

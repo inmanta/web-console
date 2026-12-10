@@ -1,1 +1,1 @@
-export * from "./AttributeUtils";
+export * from "./attributeUtils";

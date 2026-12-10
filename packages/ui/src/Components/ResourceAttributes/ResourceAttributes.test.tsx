@@ -2,11 +2,11 @@ import React from "react";
 import { screen, within } from "@testing-library/react";
 import { words } from "@inmanta/web-console-core";
 import { AttributeClassifier, useExpansion } from "@inmanta/web-console-core/Common";
-import { rawAttributes } from "@inmanta/web-console-test-utils/Data/AttributeClassifier";
+import { rawAttributes } from "@inmanta/web-console-test-utils/Data/attributeClassifier";
 import {
   environmentReferences,
   referenceAttributes,
-} from "@inmanta/web-console-test-utils/Data/References";
+} from "@inmanta/web-console-test-utils/Data/references";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ResourceAttributes } from "./ResourceAttributes";
 

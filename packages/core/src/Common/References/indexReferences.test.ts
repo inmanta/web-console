@@ -1,5 +1,5 @@
 import { Reference } from "@inmanta/web-console-core/Domain";
-import { complianceReferences } from "@inmanta/web-console-test-utils/Data/References";
+import { complianceReferences } from "@inmanta/web-console-test-utils/Data/references";
 import { indexReferences, normalizeArgument, normalizeReference } from "./indexReferences";
 
 describe("normalizeArgument", () => {

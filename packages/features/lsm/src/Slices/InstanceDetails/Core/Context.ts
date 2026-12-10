@@ -1,7 +1,7 @@
 import { createContext } from "react";
 import { UseInfiniteQueryResult, UseQueryResult } from "@tanstack/react-query";
 import { ServiceInstanceModel, ServiceModel } from "@inmanta/web-console-core";
-import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
+import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
 
 /**
  * The InstanceProviderInterface

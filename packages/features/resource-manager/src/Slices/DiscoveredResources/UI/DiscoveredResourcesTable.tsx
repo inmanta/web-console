@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-table";
 import { Sort, words } from "@inmanta/web-console-core";
-import { SortKey } from "@inmanta/web-console-core/Domain/DiscoveredResourceFilter";
+import { SortKey } from "@inmanta/web-console-core/Domain/discoveredResourceFilter";
 import { DiscoveredResource } from "@inmanta/web-console-core/Queries/Slices/DiscoveredResources";
 import { DiscoveredResourcesTableRow } from "./DiscoveredResourcesTableRow";
 import { createDiscoveredResourcesTableColumns } from "./discoveredResourcesTableColumns";

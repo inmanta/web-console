@@ -1,2 +1,2 @@
 export * from "./ResourceStatusLabel";
-export * from "./ColorConfig";
+export * from "./colorConfig";

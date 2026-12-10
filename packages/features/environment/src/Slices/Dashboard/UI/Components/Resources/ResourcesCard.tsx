@@ -17,7 +17,7 @@ import { isObject, Resource, words } from "@inmanta/web-console-core";
 import { useGetResources } from "@inmanta/web-console-core/Queries/Slices/Resource";
 import { SearchHelper, useUrlIfRegistered } from "@inmanta/web-console-core/Routing";
 import { MINIMAL_PAGE } from "../../EnvironmentHealthRow";
-import { deriveResourcesHealth } from "../../resourcesHealth";
+import { deriveResourcesHealth } from "../../ResourcesHealth";
 import { HEALTH_TONE, IconBadge } from "../IconBadge";
 import { ResourceStatusBar } from "./ResourceStatusBar";
 

@@ -1,8 +1,8 @@
 import React from "react";
 import { Divider, Form, FormGroup, Stack, StackItem } from "@patternfly/react-core";
 import { hasAnySetValue, words } from "@inmanta/web-console-core";
-import { FilterWithDefaultHandling } from "@inmanta/web-console-core/Domain/DesiredStateFilter";
 import { DesiredStateVersionStatus } from "@inmanta/web-console-core/Domain/DesiredStateVersion";
+import { FilterWithDefaultHandling } from "@inmanta/web-console-core/Domain/desiredStateFilter";
 import {
   ActiveFilterGroup,
   ActiveFilters,

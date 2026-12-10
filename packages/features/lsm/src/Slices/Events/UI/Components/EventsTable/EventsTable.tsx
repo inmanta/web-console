@@ -2,8 +2,8 @@ import React, { useMemo } from "react";
 import { OnSort, Table, Th, Thead, Tr } from "@patternfly/react-table";
 import { InstanceEvent, Sort, words } from "@inmanta/web-console-core";
 import { useUrlStateWithExpansion } from "@inmanta/web-console-core/Common";
-import { createEventsTablePresenter } from "./EventsTablePresenter";
 import { EventsTableRow } from "./EventsTableRow";
+import { createEventsTablePresenter } from "./eventsTablePresenter";
 
 interface Props {
   events: InstanceEvent[];

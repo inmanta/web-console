@@ -1,5 +1,4 @@
 import { useCallback, useContext } from "react";
-import { ComposerContext, PaletteItem } from "../Context";
 import {
   createInventoryEntityShapes,
   createNewEntityShapes,
@@ -7,6 +6,7 @@ import {
   PositionTracker,
 } from "../Helpers";
 import { Point } from "../ServiceEntityShape";
+import { ComposerContext, PaletteItem } from "../context";
 
 /**
  * Hook that puts an item from the palette on the canvas at a position, or below it where it

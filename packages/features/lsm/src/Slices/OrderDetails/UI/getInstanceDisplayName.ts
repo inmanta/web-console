@@ -1,4 +1,4 @@
-import { ServiceOrderItem } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
+import { ServiceOrderItem } from "@inmanta/web-console-core/Domain/serviceOrderModel";
 
 /**
  * Returns the service identity display name or attribute value for an order item,
