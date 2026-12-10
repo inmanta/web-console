@@ -10,7 +10,6 @@ import { EnvironmentSettings } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Tab } from "./Tab";
-import { applyDefinitionOverrides } from "./definitionOverrides";
 import { formatCategoryTitle, getSettingLabel } from "./helpers";
 
 const axe = configureAxe({
@@ -87,14 +86,10 @@ const createProtectedSettingHandler = (name: string, protectedBy: string) =>
     })
   );
 
-// applyDefinitionOverrides, getSettingLabel and formatCategoryTitle have their own tests on fixed
-// values in definitionOverrides.test.ts and helpers.test.ts.
-const definitionWithOverrides = applyDefinitionOverrides(EnvironmentSettings.base.definition);
-
-const getLabel = (name: string): string => getSettingLabel(definitionWithOverrides[name]);
+// getSettingLabel and formatCategoryTitle have their own tests on fixed values in helpers.test.ts.
 
 const findSettingRow = (name: string): Promise<HTMLElement> =>
-  screen.findByRole("group", { name: getLabel(name) });
+  screen.findByRole("group", { name: getSettingLabel(name) });
 
 const queryShownSettingLabels = () =>
   screen.queryAllByRole("heading", { level: 3 }).map((heading) => heading.textContent);
@@ -199,7 +194,7 @@ describe("ConfigurationTab", () => {
       )
     ).toBeVisible();
     expect(
-      within(autoDeployRow).getByRole("switch", { name: getLabel("auto_deploy") })
+      within(autoDeployRow).getByRole("switch", { name: getSettingLabel("auto_deploy") })
     ).not.toBeChecked();
     expect(queryUnsavedChangesBar()).not.toBeInTheDocument();
 
@@ -227,7 +222,7 @@ describe("ConfigurationTab", () => {
     renderTab();
 
     const row = await findSettingRow("auto_full_compile");
-    const label = getLabel("auto_full_compile");
+    const label = getSettingLabel("auto_full_compile");
     const showMore = await within(row).findByRole("button", {
       name: `${words("settings.configuration.doc.showMore")} ${label}`,
     });
@@ -262,7 +257,7 @@ describe("ConfigurationTab", () => {
       "action log"
     );
 
-    expect(queryShownSettingLabels()).toEqual([getLabel("resource_action_logs_retention")]);
+    expect(queryShownSettingLabels()).toEqual([getSettingLabel("resource_action_logs_retention")]);
 
     const categories = screen.getByRole("list", {
       name: words("settings.configuration.categories"),
@@ -288,7 +283,7 @@ describe("ConfigurationTab", () => {
 
     await userEvent.click(
       within(await findSettingRow("server_compile")).getByRole("switch", {
-        name: getLabel("server_compile"),
+        name: getSettingLabel("server_compile"),
       })
     );
     await userEvent.click(
@@ -298,7 +293,7 @@ describe("ConfigurationTab", () => {
     );
 
     expect(queryShownSettingLabels()).toEqual(
-      ["server_compile", "auto_deploy", "purge_on_delete"].map(getLabel)
+      ["server_compile", "auto_deploy", "purge_on_delete"].map(getSettingLabel)
     );
   });
 
@@ -402,15 +397,17 @@ describe("ConfigurationTab", () => {
       expect(queryUnsavedLabel(row)).not.toBeInTheDocument();
     }
 
-    await userEvent.click(within(boolRow).getByRole("switch", { name: getLabel("auto_deploy") }));
+    await userEvent.click(
+      within(boolRow).getByRole("switch", { name: getSettingLabel("auto_deploy") })
+    );
     await userEvent.type(
       within(intRow).getByRole("spinbutton", {
-        name: getLabel("resource_action_logs_retention"),
+        name: getSettingLabel("resource_action_logs_retention"),
       }),
       "0"
     );
     await userEvent.type(
-      within(floatRow).getByRole("spinbutton", { name: getLabel("recompile_backoff") }),
+      within(floatRow).getByRole("spinbutton", { name: getSettingLabel("recompile_backoff") }),
       "1"
     );
     await userEvent.click(
@@ -420,7 +417,7 @@ describe("ConfigurationTab", () => {
     );
     await userEvent.click(screen.getByRole("option", { name: /push_full_deploy/i }));
     await userEvent.type(
-      within(strRow).getByRole("textbox", { name: getLabel("auto_full_compile") }),
+      within(strRow).getByRole("textbox", { name: getSettingLabel("auto_full_compile") }),
       "0 2 * * *"
     );
 
@@ -442,7 +439,7 @@ describe("ConfigurationTab", () => {
     renderTab();
 
     const row = await findSettingRow("auto_deploy");
-    const toggle = within(row).getByRole("switch", { name: getLabel("auto_deploy") });
+    const toggle = within(row).getByRole("switch", { name: getSettingLabel("auto_deploy") });
 
     await userEvent.click(toggle);
 
@@ -471,10 +468,10 @@ describe("ConfigurationTab", () => {
     renderTab();
 
     const autoDeployToggle = within(await findSettingRow("auto_deploy")).getByRole("switch", {
-      name: getLabel("auto_deploy"),
+      name: getSettingLabel("auto_deploy"),
     });
     const serverCompileToggle = within(await findSettingRow("server_compile")).getByRole("switch", {
-      name: getLabel("server_compile"),
+      name: getSettingLabel("server_compile"),
     });
 
     await userEvent.click(autoDeployToggle);
@@ -499,7 +496,7 @@ describe("ConfigurationTab", () => {
 
     await userEvent.type(
       within(row).getByRole("spinbutton", {
-        name: getLabel("resource_action_logs_retention"),
+        name: getSettingLabel("resource_action_logs_retention"),
       }),
       ".5"
     );
@@ -525,7 +522,7 @@ describe("ConfigurationTab", () => {
 
     const row = await findSettingRow("resource_action_logs_retention");
     const input = within(row).getByRole("spinbutton", {
-      name: getLabel("resource_action_logs_retention"),
+      name: getSettingLabel("resource_action_logs_retention"),
     });
 
     await userEvent.clear(input);
@@ -549,7 +546,7 @@ describe("ConfigurationTab", () => {
 
     await userEvent.type(
       within(numberRow).getByRole("spinbutton", {
-        name: getLabel("resource_action_logs_retention"),
+        name: getSettingLabel("resource_action_logs_retention"),
       }),
       "1"
     );
@@ -570,7 +567,7 @@ describe("ConfigurationTab", () => {
     renderTab();
 
     const row = await findSettingRow("auto_deploy");
-    const toggle = within(row).getByRole("switch", { name: getLabel("auto_deploy") });
+    const toggle = within(row).getByRole("switch", { name: getSettingLabel("auto_deploy") });
 
     await userEvent.click(toggle);
     await userEvent.click(
@@ -581,7 +578,7 @@ describe("ConfigurationTab", () => {
 
     const dialog = await screen.findByRole("dialog");
 
-    expect(within(dialog).getByText(getLabel("auto_deploy"))).toBeVisible();
+    expect(within(dialog).getByText(getSettingLabel("auto_deploy"))).toBeVisible();
     expect(
       within(dialog).getByText(words("settings.configuration.off"), { selector: "del" })
     ).toBeVisible();
@@ -608,7 +605,7 @@ describe("ConfigurationTab", () => {
 
     const deployRow = await findSettingRow("autostart_agent_deploy_interval");
     const deployInput = within(deployRow).getByRole("textbox", {
-      name: getLabel("autostart_agent_deploy_interval"),
+      name: getSettingLabel("autostart_agent_deploy_interval"),
     });
 
     await userEvent.clear(deployInput);
@@ -639,7 +636,7 @@ describe("ConfigurationTab", () => {
     const row = await findSettingRow(agentRestartSetting);
 
     await userEvent.type(
-      within(row).getByRole("spinbutton", { name: getLabel(agentRestartSetting) }),
+      within(row).getByRole("spinbutton", { name: getSettingLabel(agentRestartSetting) }),
       "0"
     );
     await userEvent.click(
@@ -664,10 +661,10 @@ describe("ConfigurationTab", () => {
     const serverCompileRow = await findSettingRow("server_compile");
 
     await userEvent.click(
-      within(autoDeployRow).getByRole("switch", { name: getLabel("auto_deploy") })
+      within(autoDeployRow).getByRole("switch", { name: getSettingLabel("auto_deploy") })
     );
     await userEvent.click(
-      within(serverCompileRow).getByRole("switch", { name: getLabel("server_compile") })
+      within(serverCompileRow).getByRole("switch", { name: getSettingLabel("server_compile") })
     );
     await reviewAndSave(2);
 
@@ -675,7 +672,7 @@ describe("ConfigurationTab", () => {
     expect(
       screen.getByText(
         words("settings.configuration.saveFailure")(
-          getLabel("auto_deploy"),
+          getSettingLabel("auto_deploy"),
           "Invalid value for auto_deploy"
         )
       )
@@ -694,7 +691,7 @@ describe("ConfigurationTab", () => {
     renderTab();
 
     const row = await findSettingRow("auto_deploy");
-    const toggle = within(row).getByRole("switch", { name: getLabel("auto_deploy") });
+    const toggle = within(row).getByRole("switch", { name: getSettingLabel("auto_deploy") });
 
     expect(toggle).not.toBeChecked();
 
@@ -736,7 +733,7 @@ describe("ConfigurationTab", () => {
     renderTab();
 
     const row = await findSettingRow("server_compile");
-    const toggle = within(row).getByRole("switch", { name: getLabel("server_compile") });
+    const toggle = within(row).getByRole("switch", { name: getSettingLabel("server_compile") });
 
     await userEvent.click(toggle);
     await reviewAndSave(1);
@@ -846,7 +843,9 @@ describe("ConfigurationTab", () => {
     expect(
       within(row).queryByText(words("settings.configuration.label.modified"))
     ).not.toBeInTheDocument();
-    expect(within(row).getByRole("switch", { name: getLabel("auto_deploy") })).toBeDisabled();
+    expect(
+      within(row).getByRole("switch", { name: getSettingLabel("auto_deploy") })
+    ).toBeDisabled();
     expect(
       within(row).getByRole("button", { name: words("settings.configuration.resetToDefault") })
     ).toBeDisabled();
@@ -865,7 +864,7 @@ describe("ConfigurationTab", () => {
       within(row).getByText(words("settings.protected.message")("environment.yml"))
     ).toBeVisible();
     expect(
-      within(row).getByRole("spinbutton", { name: getLabel("autostart_agent_interval") })
+      within(row).getByRole("spinbutton", { name: getSettingLabel("autostart_agent_interval") })
     ).toBeDisabled();
 
     await runAxe();
@@ -880,7 +879,7 @@ describe("ConfigurationTab", () => {
 
     expect(within(row).getByText(words("settings.protected.message")("project.yml"))).toBeVisible();
     expect(
-      within(row).getByRole("spinbutton", { name: getLabel("recompile_backoff") })
+      within(row).getByRole("spinbutton", { name: getSettingLabel("recompile_backoff") })
     ).toBeDisabled();
 
     await runAxe();
@@ -895,7 +894,7 @@ describe("ConfigurationTab", () => {
 
     expect(within(row).getByText(words("settings.protected.message")("server.conf"))).toBeVisible();
     expect(
-      within(row).getByRole("textbox", { name: getLabel("auto_full_compile") })
+      within(row).getByRole("textbox", { name: getSettingLabel("auto_full_compile") })
     ).toBeDisabled();
 
     await runAxe();
@@ -908,7 +907,7 @@ describe("ConfigurationTab", () => {
 
     const row = await findSettingRow("an_unknown_setting_type");
     const field = within(row).getByRole("textbox", {
-      name: getLabel("an_unknown_setting_type"),
+      name: getSettingLabel("an_unknown_setting_type"),
     });
 
     expect(field).toBeInTheDocument();
