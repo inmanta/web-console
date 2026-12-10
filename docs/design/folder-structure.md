@@ -109,7 +109,7 @@ Names:
 - A file is `.tsx` only when it has JSX.
 - Files are UTF-8 without a byte-order mark.
 
-`yarn check-file-names` (run by CI) checks the `.test` suffix, `.tsx` only with JSX and the byte-order marks. `scripts/mechanical-renames.js` applies all of them (`node scripts/mechanical-renames.js <spec|tsx|bom|casing>`): it renames the files with `git mv` and updates the imports.
+`yarn check-file-names` (run by CI) checks the `.test` suffix, `.tsx` only with JSX and the byte-order marks.
 
 ## List pages
 
