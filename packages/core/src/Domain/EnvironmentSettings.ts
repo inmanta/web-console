@@ -22,6 +22,15 @@ export type Definition =
   | StrDefinition
   | UnknownDefinition;
 
+/**
+ * The annotations of an environment setting definition, with the same `web_*` keys as the
+ * annotations of service entity attributes.
+ */
+export interface SettingAnnotations {
+  /** Short readable name of the setting. */
+  web_title?: string;
+}
+
 interface BaseDefinition {
   name: string;
   doc: string;
@@ -31,6 +40,12 @@ interface BaseDefinition {
   section: string;
   protected: boolean;
   protected_by: string | null;
+
+  /**
+   * Annotations the server doesn't send yet. Until it does, the Configuration tab adds them for the
+   * settings it knows.
+   */
+  annotations?: SettingAnnotations;
 }
 
 export interface UnknownDefinition extends BaseDefinition {

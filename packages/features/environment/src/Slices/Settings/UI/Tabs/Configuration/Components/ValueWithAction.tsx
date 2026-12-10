@@ -11,7 +11,7 @@ interface Props {
 
 /**
  * A small line under a setting's input with a labeled value and a link button on the same
- * baseline, such as "Default: 336 hours" with Reset to default.
+ * baseline, such as "Default: 336" with Reset to default.
  *
  * @props {Props} props - The props of the component.
  *  @prop {string} label - The text before the value, such as "Default:".

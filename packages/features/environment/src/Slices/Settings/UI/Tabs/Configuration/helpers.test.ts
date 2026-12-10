@@ -5,13 +5,14 @@ import { InputInfoCreator } from "./InputInfoCreator";
 import {
   formatCategoryTitle,
   formatSeconds,
-  formatSettingLabel,
+  formatSettingName,
   formatSettingValue,
   getMatchingSettings,
   getOrderedCategories,
   getOrderedSettings,
   getSaveWarnings,
   getSettingHint,
+  getSettingLabel,
   getSettingValidationError,
   getSettingWarning,
   getUnsavedValues,
@@ -48,10 +49,24 @@ const getInfo = (name: string, draftValue?: Value) => {
   return info;
 };
 
-describe("formatSettingLabel and formatCategoryTitle", () => {
+describe("formatSettingName and formatCategoryTitle", () => {
   it("replace underscores with spaces and capitalize the first letter", () => {
-    expect(formatSettingLabel("auto_deploy")).toBe("Auto deploy");
+    expect(formatSettingName("auto_deploy")).toBe("Auto deploy");
     expect(formatCategoryTitle("storage")).toBe("Storage");
+  });
+});
+
+describe("getSettingLabel", () => {
+  const autoDeploy = EnvironmentSettings.base.definition.auto_deploy;
+
+  it("returns the title from the annotations", () => {
+    expect(
+      getSettingLabel({ ...autoDeploy, annotations: { web_title: "Deploy automatically" } })
+    ).toBe("Deploy automatically");
+  });
+
+  it("returns the formatted name of a setting without a title", () => {
+    expect(getSettingLabel(autoDeploy)).toBe("Auto deploy");
   });
 });
 

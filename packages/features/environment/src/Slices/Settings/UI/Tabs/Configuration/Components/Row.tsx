@@ -13,8 +13,8 @@ import {
 } from "@patternfly/react-core";
 import { EnvironmentSettings, words } from "@inmanta/web-console-core";
 import {
-  formatSettingLabel,
   formatSettingValue,
+  getSettingLabel,
   getSettingLabelId,
   isChangedFromDefault,
   isModified,
@@ -69,7 +69,7 @@ export const Row: React.FC<React.PropsWithChildren<Props>> = ({
               alignItems={{ default: "alignItemsCenter" }}
             >
               <Title headingLevel="h3" size="md" id={labelId}>
-                {formatSettingLabel(info.name)}
+                {getSettingLabel(info)}
               </Title>
               {hasUnsavedChange && (
                 <Label isCompact variant="outline" status="warning">
