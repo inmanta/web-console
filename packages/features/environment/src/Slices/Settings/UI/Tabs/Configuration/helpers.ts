@@ -3,22 +3,29 @@ import { isEqual } from "@inmanta/web-console-core/Language/collection";
 import { SettingGuidance, ShownSettings } from "./types";
 
 /**
- * Formats the name of an environment setting as a readable label: underscores become spaces and
- * the first letter is capitalized.
+ * Formats the name of an environment setting or category as readable text: underscores become
+ * spaces and the first letter is capitalized.
  *
- * @example formatSettingLabel("auto_deploy") // "Auto deploy"
+ * @example formatSettingName("auto_deploy") // "Auto deploy"
  */
-export const formatSettingLabel = (name: string): string => {
-  const label = name.replaceAll("_", " ");
+export const formatSettingName = (name: string): string => {
+  const text = name.replaceAll("_", " ");
 
-  return label.charAt(0).toUpperCase() + label.slice(1);
+  return text.charAt(0).toUpperCase() + text.slice(1);
 };
 
 /**
  * Formats the name of a settings category, which the server sends as the `section` of its
  * settings, as a readable title.
  */
-export const formatCategoryTitle = (category: string): string => formatSettingLabel(category);
+export const formatCategoryTitle = (category: string): string => formatSettingName(category);
+
+/**
+ * Returns the readable label of an environment setting: the title from its annotations, or its
+ * formatted name when it has none.
+ */
+export const getSettingLabel = (definition: EnvironmentSettings.Definition): string =>
+  definition.annotations?.web_title ?? formatSettingName(definition.name);
 
 /**
  * Returns the id of the label of an environment setting's row, which also names its input.
@@ -94,7 +101,7 @@ export const matchesSearch = (info: EnvironmentSettings.InputInfo, search: strin
     return true;
   }
 
-  const searchedTexts = [formatSettingLabel(info.name), info.name, info.doc];
+  const searchedTexts = [getSettingLabel(info), info.name, info.doc];
 
   return searchedTexts.some((text) => text.toLowerCase().includes(query));
 };
@@ -165,7 +172,7 @@ export const formatSeconds = (seconds: number): string => {
 
 /**
  * Returns why the draft value of an environment setting doesn't fit its type, or null when it
- * fits. Text formats are left to the server, whose error comes back on save.
+ * fits.
  */
 export const getSettingValidationError = (info: EnvironmentSettings.InputInfo): string | null => {
   switch (info.type) {

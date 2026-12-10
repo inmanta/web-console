@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { EnvironmentSettings, words } from "@inmanta/web-console-core";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
@@ -11,7 +11,8 @@ import {
 } from "@inmanta/web-console-core/Queries/Slices/Environment";
 import { Container } from "./Container";
 import { InputInfoCreator } from "./InputInfoCreator";
-import { formatSettingLabel, getUnsavedValues } from "./helpers";
+import { applyDefinitionOverrides } from "./definitionOverrides";
+import { getSettingLabel, getUnsavedValues } from "./helpers";
 
 interface Props {
   settings: EnvironmentSettings.EnvironmentSettings;
@@ -25,15 +26,17 @@ interface Props {
  * are refetched once after all changes are saved, not after each one.
  *
  * @props {Props} props - The props of the component.
- *  @prop {EnvironmentSettings} settings - The saved settings and their definitions.
+ *  @prop {EnvironmentSettings} settings - The saved settings and their definitions, which get the
+ *    annotations of the known settings added.
  *  @prop {function} onUnsavedChangeCountChange - Called with the number of unsaved changes when
  *    it changes, and with 0 when the tab closes.
  * @returns {React.FC<Props>} The Configuration tab content.
  */
 export const ConfigurationEditor: React.FC<Props> = ({
-  settings: { settings, definition },
+  settings: { settings, definition: serverDefinition },
   onUnsavedChangeCountChange,
 }) => {
+  const definition = useMemo(() => applyDefinitionOverrides(serverDefinition), [serverDefinition]);
   const [unsavedValues, setUnsavedValues] = useState<EnvironmentSettings.ValuesMap>({});
   const [dictEditErrors, setDictEditErrors] = useState<
     Record<string, EnvironmentSettings.DictEditError>
@@ -96,17 +99,17 @@ export const ConfigurationEditor: React.FC<Props> = ({
     const results = await Promise.allSettled(unsavedInfos.map(saveSetting));
 
     results.forEach((result, index) => {
-      const { name } = unsavedInfos[index];
+      const info = unsavedInfos[index];
 
       if (result.status === "fulfilled") {
-        savedNames.push(name);
+        savedNames.push(info.name);
 
         return;
       }
 
       failures.push(
         words("settings.configuration.saveFailure")(
-          formatSettingLabel(name),
+          getSettingLabel(info),
           result.reason instanceof Error ? result.reason.message : String(result.reason)
         )
       );

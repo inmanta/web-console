@@ -13,7 +13,7 @@ import {
 } from "@patternfly/react-core";
 import { ArrowRightIcon } from "@patternfly/react-icons";
 import { EnvironmentSettings, words } from "@inmanta/web-console-core";
-import { formatSettingLabel, formatSettingValue, getSaveWarnings } from "../helpers";
+import { formatSettingValue, getSaveWarnings, getSettingLabel } from "../helpers";
 
 interface Props {
   unsavedInfos: EnvironmentSettings.InputInfo[];
@@ -37,7 +37,7 @@ export const ReviewChanges: React.FC<Props> = ({ unsavedInfos }) => (
               dataListCells={[
                 <DataListCell key="setting">
                   <Content component="p" id={`review-${info.name}`}>
-                    {formatSettingLabel(info.name)}
+                    {getSettingLabel(info)}
                   </Content>
                   <Content component="small">{info.name}</Content>
                 </DataListCell>,

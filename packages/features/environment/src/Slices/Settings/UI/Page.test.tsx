@@ -6,7 +6,13 @@ import { Environment, EnvironmentSettings, Project } from "@inmanta/web-console-
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
-import { formatSettingLabel } from "./Tabs/Configuration/helpers";
+import { applyDefinitionOverrides } from "./Tabs/Configuration/definitionOverrides";
+import { getSettingLabel } from "./Tabs/Configuration/helpers";
+
+// applyDefinitionOverrides and getSettingLabel have their own tests on fixed values.
+const autoDeployLabel = getSettingLabel(
+  applyDefinitionOverrides(EnvironmentSettings.base.definition).auto_deploy
+);
 
 const renderPage = () =>
   renderWithProviders(<Page />, {
@@ -49,11 +55,9 @@ describe("Settings Page", () => {
 
     renderPage();
 
-    const row = await screen.findByRole("group", { name: formatSettingLabel("auto_deploy") });
+    const row = await screen.findByRole("group", { name: autoDeployLabel });
 
-    await userEvent.click(
-      within(row).getByRole("switch", { name: formatSettingLabel("auto_deploy") })
-    );
+    await userEvent.click(within(row).getByRole("switch", { name: autoDeployLabel }));
 
     const configurationTab = getTab(words("settings.tabs.configuration"));
 
@@ -77,11 +81,9 @@ describe("Settings Page", () => {
 
     renderPage();
 
-    const row = await screen.findByRole("group", { name: formatSettingLabel("auto_deploy") });
+    const row = await screen.findByRole("group", { name: autoDeployLabel });
 
-    await userEvent.click(
-      within(row).getByRole("switch", { name: formatSettingLabel("auto_deploy") })
-    );
+    await userEvent.click(within(row).getByRole("switch", { name: autoDeployLabel }));
     await userEvent.type(
       screen.getByRole("textbox", { name: words("settings.configuration.search") }),
       "auto"
