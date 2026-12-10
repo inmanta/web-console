@@ -3,11 +3,11 @@ import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { http, HttpResponse } from "msw";
+import inmantaLogo from "@images/inmanta-wings.svg";
 import { FlatEnvironment, words } from "@inmanta/web-console-core";
 import { EnvironmentDetails, Project } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { getEnvironmentInitials } from "../helpers";
 import { OverviewCard } from "./OverviewCard";
 
 const axe = configureAxe({
@@ -41,13 +41,15 @@ describe("OverviewCard", () => {
   afterEach(() => server.resetHandlers());
   afterAll(() => server.close());
 
-  test("shows the initials, project, name and description of an environment without icon", async () => {
+  test("shows the Inmanta logo, project, name and description of an environment without icon", async () => {
     setup();
 
     const card = getCard();
 
-    // getEnvironmentInitials has its own tests on fixed names.
-    expect(within(card).getByText(getEnvironmentInitials(environment.name))).toBeVisible();
+    expect(within(card).getByRole("img", { name: "Environment icon" })).toHaveAttribute(
+      "src",
+      inmantaLogo
+    );
     expect(
       within(card).getByText(words("settings.environment.overview.inProject")(Project.a.name))
     ).toBeVisible();

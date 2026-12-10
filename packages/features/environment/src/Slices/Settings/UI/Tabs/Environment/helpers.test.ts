@@ -1,15 +1,4 @@
-import { getEnvironmentInitials, getRepositoryLocation } from "./helpers";
-
-describe("getEnvironmentInitials", () => {
-  it.each`
-    environmentName             | initials
-    ${"product-access_project"} | ${"PA"}
-    ${"dev"}                    | ${"D"}
-    ${"my env  three words"}    | ${"ME"}
-  `("gets $initials from $environmentName", ({ environmentName, initials }) => {
-    expect(getEnvironmentInitials(environmentName)).toBe(initials);
-  });
-});
+import { getRepositoryLocation } from "./helpers";
 
 describe("getRepositoryLocation", () => {
   it.each`

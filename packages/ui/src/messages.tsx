@@ -83,7 +83,6 @@ export const uiMessages = {
   "error.unknown": "Unknown error",
   "error.general": (message: string) => `The following error occured: ${message}`,
   "error.environment.missing": "Environment is missing",
-  "error.image.title": "Invalid image",
   "error.image.unknown": (name: string) => `Something went wrong with file ${name}`,
   "error.image.type": (name: string, type: string) =>
     `File '${name}' is not allowed because of an incorrect file type (${type}). Only jpeg, png, webp and svg images are supported.`,

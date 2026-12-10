@@ -40,7 +40,9 @@ export const IdentifiersCard: React.FC<Props> = ({ environment }) => (
             <TextWithCopy
               value={environment.id}
               tooltipContent={words("settings.environment.identifiers.copyEnvironmentId")}
-            />
+            >
+              <code>{environment.id}</code>
+            </TextWithCopy>
           </DescriptionListDescription>
         </DescriptionListGroup>
         <DescriptionListGroup>
@@ -51,7 +53,9 @@ export const IdentifiersCard: React.FC<Props> = ({ environment }) => (
             <TextWithCopy
               value={environment.project_id}
               tooltipContent={words("settings.environment.identifiers.copyProjectId")}
-            />
+            >
+              <code>{environment.project_id}</code>
+            </TextWithCopy>
           </DescriptionListDescription>
         </DescriptionListGroup>
       </DescriptionList>

@@ -1,16 +1,28 @@
 import React from "react";
-import { Avatar } from "@patternfly/react-core";
+import { Avatar, AvatarProps } from "@patternfly/react-core";
 import fallBackImage from "@images/inmanta-wings.svg";
 
+interface Props {
+  icon?: string;
+  size?: AvatarProps["size"];
+  isBordered?: boolean;
+}
+
 /**
- * The icon of an environment, or the Inmanta logo when the environment has none.
+ * The icon of an environment, or the Inmanta logo when the environment has none. Without a size,
+ * it is drawn at 20px to fit in a menu item.
  *
- * @prop {string} [icon] - The environment's icon. Falls back to the Inmanta logo.
+ * @props {Props} props - The props of the component.
+ *  @prop {string} [icon] - The environment's icon as a data URL. Falls back to the Inmanta logo.
+ *  @prop {AvatarProps["size"]} [size] - The PatternFly avatar size.
+ *  @prop {boolean} [isBordered] - Draws a border around the icon.
  */
-export const EnvironmentIcon: React.FC<{ icon?: string }> = ({ icon }) => (
+export const EnvironmentIcon: React.FC<Props> = ({ icon, size, isBordered }) => (
   <Avatar
     src={icon ?? fallBackImage}
     alt="Environment icon"
-    style={{ height: "20px", width: "20px", display: "block" }}
+    size={size}
+    isBordered={isBordered}
+    style={size ? undefined : { height: "20px", width: "20px", display: "block" }}
   />
 );

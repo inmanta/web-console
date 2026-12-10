@@ -3,7 +3,6 @@ import {
   ActionList,
   ActionListGroup,
   ActionListItem,
-  Avatar,
   Button,
   Card,
   CardBody,
@@ -14,6 +13,7 @@ import {
   FlexItem,
   Form,
   Label,
+  Title,
 } from "@patternfly/react-core";
 import { RhUiEditIcon, RhUiLockIcon } from "@patternfly/react-icons";
 import { FlatEnvironment, ProjectModel, words } from "@inmanta/web-console-core";
@@ -26,7 +26,7 @@ import {
   TextAreaField,
   TextField,
 } from "@inmanta/web-console-feature-environment/Components/FormFields";
-import { getEnvironmentInitials } from "../helpers";
+import { EnvironmentIcon } from "@inmanta/web-console-ui/Components/EnvironmentIcon";
 import { OverviewDraft } from "../types";
 import { useModifyEnvironmentWithAlerts } from "../useModifyEnvironmentWithAlerts";
 
@@ -36,7 +36,7 @@ interface Props {
 }
 
 /**
- * The Overview card of the Environment tab: the icon (or the initials of the name), the name with
+ * The Overview card of the Environment tab: the icon (or the Inmanta logo), the name with
  * a Protected label, and the description. Its Edit button switches the card to a form that saves
  * the icon, name, description and project together.
  *
@@ -91,12 +91,10 @@ export const OverviewCard: React.FC<Props> = ({ environment, projects }) => {
             flexWrap={{ default: "nowrap" }}
             spaceItems={{ default: "spaceItemsLg" }}
           >
-            <Avatar
+            <EnvironmentIcon
               size="lg"
-              color="blue"
-              alt=""
-              src={environment.icon ? ImageHelper.addDataScheme(environment.icon) : undefined}
-              initials={environment.icon ? undefined : getEnvironmentInitials(environment.name)}
+              isBordered
+              icon={environment.icon ? ImageHelper.addDataScheme(environment.icon) : undefined}
             />
             <FlexItem>
               <Content component="small">
@@ -106,7 +104,9 @@ export const OverviewCard: React.FC<Props> = ({ environment, projects }) => {
                 alignItems={{ default: "alignItemsCenter" }}
                 spaceItems={{ default: "spaceItemsSm" }}
               >
-                <CardTitle component="h2">{environment.name}</CardTitle>
+                <Title headingLevel="h2" size="2xl" id="settings-overview-title">
+                  {environment.name}
+                </Title>
                 {isProtected && (
                   <Label icon={<RhUiLockIcon />}>
                     {words("settings.environment.overview.protected")}
