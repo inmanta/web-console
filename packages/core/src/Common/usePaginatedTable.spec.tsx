@@ -6,18 +6,14 @@ interface Filter {
   name?: string[];
 }
 
-/** Starts the router at `/` with the given search. */
-const atUrl = (search = "") => ({ initialEntries: [`/${search}`] });
-
 // ── currentPage auto-reset ───────────────────────────────────────────────────
 
 test("GIVEN usePaginatedTable WHEN mounted with a currentPage cursor in the URL THEN it is kept (issue #7218)", () => {
   const cursor = "start=some_agent";
 
-  const { result } = renderHookWithProviders(
-    () => usePaginatedTable<Filter>({ route: "Agents" }),
-    atUrl(`?state.Agents.currentPage[0]=${cursor}`)
-  );
+  const { result } = renderHookWithProviders(() => usePaginatedTable<Filter>({ route: "Agents" }), {
+    initialEntries: [`/?state.Agents.currentPage[0]=${cursor}`],
+  });
 
   expect(result.current.currentPage.value).toBe(cursor);
 });

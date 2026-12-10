@@ -82,7 +82,7 @@ Each layer only imports the layers below it:
 5. **Add it to the apps that ship it**: `features` in `apps/<app>/src/app.ts`, a `workspace:^` dependency in `apps/<app>/package.json`, a reference in `apps/<app>/tsconfig.json`, and its id in `apps/<app>/src/app.test.ts`. An OSS feature goes in both apps; also add it to the message globs in `apps/oss/src/test-setup.ts`.
    - A feature with a Vite plugin (`<package>/vite`, like GraphiQL's) also adds it to `apps/<app>/vite.config.ts`, to `vitest.config.ts` (and `vitest.config.oss.ts` when it is OSS), and to the root `package.json`'s `devDependencies`, since those configs import it.
    - When the test helpers stub one of its routes (`stubbedRoutes` in test-utils), add the route's declaration to `apps/web-console/src/featureRoutes.ts`, which `appStubRoutes.test.ts` checks them against.
-6. **Test it with its own feature only**: `MockedDependencyProvider` takes `features={[myFeature]}`; a link to another feature's page needs a stub route (see [Features and routes in tests](./notes.md#features-and-routes-in-tests)).
+6. **Test it with its own feature only**: `renderWithProviders(ui, { features: [myFeature] })`; a link to another feature's page needs a stub route (see [Features and routes in tests](./notes.md#features-and-routes-in-tests)).
 
 To load a feature at runtime from a separate build instead of bundling it, like the composer, see [Features loaded at runtime](./notes.md#features-loaded-at-runtime).
 

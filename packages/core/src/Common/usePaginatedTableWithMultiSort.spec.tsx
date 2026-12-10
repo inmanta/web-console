@@ -4,9 +4,6 @@ import { MultiSort } from "@inmanta/web-console-core/Common";
 import { renderHookWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { usePaginatedTableWithMultiSort } from "./usePaginatedTableWithMultiSort";
 
-/** Starts the router at `/` with the given search. */
-const atUrl = (search = "") => ({ initialEntries: [`/${search}`] });
-
 // ── sort parsing ─────────────────────────────────────────────────────────────
 
 test.each`
@@ -22,7 +19,7 @@ test.each`
   ({ search, expectedSort }: { search: string; expectedSort: MultiSort<Resource.SortKey> }) => {
     const { result } = renderHookWithProviders(
       () => usePaginatedTableWithMultiSort<undefined, Resource.SortKey>({ route: "Resources" }),
-      atUrl(search)
+      { initialEntries: [`/${search}`] }
     );
 
     expect(result.current.sort).toEqual(expectedSort);
@@ -51,7 +48,7 @@ test("GIVEN usePaginatedTableWithMultiSort WHEN URL sort param is set THEN URL v
         route: "Resources",
         defaultSort: [{ name: "agent", order: "asc" }],
       }),
-    atUrl("?state.Resources.sort=blocked.desc")
+    { initialEntries: ["/?state.Resources.sort=blocked.desc"] }
   );
 
   expect(result.current.sort).toEqual([{ name: "blocked", order: "desc" }]);
@@ -68,7 +65,7 @@ test.each`
   ({ search, expectedPageSize }: { search: string; expectedPageSize: PageSize.Type }) => {
     const { result } = renderHookWithProviders(
       () => usePaginatedTableWithMultiSort<undefined, Resource.SortKey>({ route: "Resources" }),
-      atUrl(search)
+      { initialEntries: [`/${search}`] }
     );
 
     expect(result.current.pageSize).toEqual(expectedPageSize);
@@ -82,7 +79,7 @@ test("GIVEN usePaginatedTableWithMultiSort WHEN mounted with a currentPage curso
 
   const { result } = renderHookWithProviders(
     () => usePaginatedTableWithMultiSort<undefined, Resource.SortKey>({ route: "Resources" }),
-    atUrl(`?state.Resources.currentPage[0]=${cursor}`)
+    { initialEntries: [`/?state.Resources.currentPage[0]=${cursor}`] }
   );
 
   expect(result.current.currentPage.value).toBe(cursor);

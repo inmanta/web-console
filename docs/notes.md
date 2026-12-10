@@ -118,8 +118,8 @@ The dev server and the tests resolve `composer/feature` to the composer's source
 
 Tests follow the same import boundaries as the code they test (see `eslint.layers.js`), and may also import `@inmanta/web-console-test-utils`. A feature's tests only depend on that feature:
 
-- `MockedDependencyProvider` registers no features by default. Pass the test's own feature, e.g. `features={[lsmFeature]}`.
-- For a link to a page of another feature or of the shell, add a stub route: `routes={[...getFeatureRoutes([lsmFeature]), stubRoute("CompileDetails")]}`. Its path and parent come from `stubbedRoutes` in `test-utils`, which `apps/web-console/src/appStubRoutes.test.ts` checks against the app's routes. Add a route there when a test needs one that isn't listed.
+- `MockedDependencyProvider` registers no features by default. Pass the test's own feature, e.g. `renderWithProviders(ui, { features: [lsmFeature] })`.
+- For a link to a page of another feature or of the shell, add a stub route: `renderWithProviders(ui, { routes: [...getFeatureRoutes([lsmFeature]), stubRoute("CompileDetails")] })`. Its path and parent come from `stubbedRoutes` in `test-utils`, which `apps/web-console/src/appStubRoutes.test.ts` checks against the app's routes. Add a route there when a test needs one that isn't listed.
 - `MockedDependencyProvider`, and so `renderWithProviders`, already provides the modal and alert providers.
 - Mock data that several features use lives in `@inmanta/web-console-test-utils/Data`.
 - A test that needs several features together, like the composer's actions on lsm's pages, is an app-level test next to `apps/web-console/src/app.ts`.
