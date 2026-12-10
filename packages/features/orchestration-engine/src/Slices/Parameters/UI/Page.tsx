@@ -13,7 +13,6 @@ import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationW
 import { ConnectedFilterWidget } from "./FilterWidget";
 import { ParametersTable } from "./ParametersTable";
 import { ParametersTableControls } from "./ParametersTableControls";
-import { createParametersTablePresenter } from "./ParametersTablePresenter";
 
 /**
  * Page component for the Parameters View
@@ -21,7 +20,6 @@ import { createParametersTablePresenter } from "./ParametersTablePresenter";
  * @returns {React.FC} A React component that displays a list of parameters
  */
 export const Page: React.FC = () => {
-  const tablePresenter = useMemo(() => createParametersTablePresenter(), []);
   const [isDrawerExpanded, setIsDrawerExpanded] = useState(false);
   const { currentPage, setCurrentPage, pageSize, setPageSize, sort, setSort, filter, setFilter } =
     usePaginatedTable<Filter, SortKey>({
@@ -86,8 +84,7 @@ export const Page: React.FC = () => {
               <StackItem isFilled style={{ minHeight: 0, height: "100%", overflow: "auto" }}>
                 <ParametersTable
                   aria-label="ParametersView-Success"
-                  rows={tablePresenter.createRows(data.data)}
-                  tablePresenter={tablePresenter}
+                  parameters={data.data}
                   sort={sort}
                   setSort={setSort}
                 />

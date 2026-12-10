@@ -12,7 +12,6 @@ import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer"
 import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
 import { FactsTable } from "./FactsTable";
 import { FactsTableControls } from "./FactsTableControls";
-import { createFactsTablePresenter } from "./FactsTablePresenter";
 import { ConnectedFilterWidget } from "./FilterWidget";
 
 /**
@@ -21,7 +20,6 @@ import { ConnectedFilterWidget } from "./FilterWidget";
  * @returns {React.FC} A React component that displays a list of facts
  */
 export const Page: React.FC = () => {
-  const tablePresenter = useMemo(() => createFactsTablePresenter(), []);
   const [isDrawerExpanded, setIsDrawerExpanded] = useState(false);
   const { currentPage, setCurrentPage, pageSize, setPageSize, filter, setFilter, sort, setSort } =
     usePaginatedTable<Filter, SortKey>({
@@ -85,8 +83,7 @@ export const Page: React.FC = () => {
               <StackItem isFilled style={{ minHeight: 0, height: "100%", overflow: "auto" }}>
                 <FactsTable
                   aria-label="Facts-Success"
-                  rows={tablePresenter.createRows(data.data)}
-                  tablePresenter={tablePresenter}
+                  facts={data.data}
                   sort={sort}
                   setSort={setSort}
                 />

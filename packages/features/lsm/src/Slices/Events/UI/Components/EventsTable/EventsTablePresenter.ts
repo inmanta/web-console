@@ -35,5 +35,3 @@ export const createEventsTablePresenter = () =>
     extraColumns: 1,
     createRows: (events) => events.map(eventToRow),
   });
-
-export type EventsTablePresenter = ReturnType<typeof createEventsTablePresenter>;

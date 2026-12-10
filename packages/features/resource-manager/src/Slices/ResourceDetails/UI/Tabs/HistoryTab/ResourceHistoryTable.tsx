@@ -1,26 +1,20 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-table";
 import { Sort, words } from "@inmanta/web-console-core";
 import { useUrlStateWithExpansion } from "@inmanta/web-console-core/Common";
-import { ResourceHistoryRow } from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/Core/Types";
+import { ResourceHistory } from "@inmanta/web-console-core/Domain/ResourceHistory";
 import { ResourceHistoryTableRow } from "./ResourceHistoryTableRow";
-import { ResourceHistoryTablePresenter } from "./TablePresenter";
+import { createResourceHistoryTablePresenter } from "./TablePresenter";
 
 interface Props {
-  tablePresenter: ResourceHistoryTablePresenter;
   sort: Sort.Type;
   setSort: (sort: Sort.Type) => void;
-  rows: ResourceHistoryRow[];
+  history: ResourceHistory[];
   "aria-label"?: string;
 }
 
-export const ResourceHistoryTable: React.FC<Props> = ({
-  tablePresenter,
-  sort,
-  setSort,
-  rows,
-  ...props
-}) => {
+export const ResourceHistoryTable: React.FC<Props> = ({ sort, setSort, history, ...props }) => {
+  const tablePresenter = useMemo(() => createResourceHistoryTablePresenter(), []);
   const [isExpanded, onExpansion] = useUrlStateWithExpansion({
     route: "ResourceDetails",
     key: "history-expansion",
@@ -59,7 +53,7 @@ export const ResourceHistoryTable: React.FC<Props> = ({
           {heads}
         </Tr>
       </Thead>
-      {rows.map((row, idx) => (
+      {tablePresenter.createRows(history).map((row, idx) => (
         <ResourceHistoryTableRow
           row={row}
           key={row.id}

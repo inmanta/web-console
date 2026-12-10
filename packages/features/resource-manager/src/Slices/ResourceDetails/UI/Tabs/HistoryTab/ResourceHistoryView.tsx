@@ -17,7 +17,6 @@ import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
 import { ResourceHistoryTable } from "./ResourceHistoryTable";
 import { ResourceTemporalData } from "./ResourceTemporalData";
-import { createResourceHistoryTablePresenter } from "./TablePresenter";
 
 interface Props {
   resourceId: string;
@@ -42,9 +41,6 @@ export const ResourceHistoryView: React.FC<Props> = ({ resourceId, details }) =>
     return <ErrorView message={error.message} retry={refetch} ariaLabel="ResourceHistory-Error" />;
   }
   if (isSuccess) {
-    const tablePresenter = createResourceHistoryTablePresenter();
-    const rows = tablePresenter.createRows(data.data);
-
     return (
       <Stack hasGutter>
         <StackItem>
@@ -72,10 +68,9 @@ export const ResourceHistoryView: React.FC<Props> = ({ resourceId, details }) =>
           ) : (
             <ResourceHistoryTable
               aria-label="ResourceHistory-Success"
-              rows={rows}
+              history={data.data}
               sort={sort}
               setSort={setSort}
-              tablePresenter={tablePresenter}
             />
           )}
         </StackItem>

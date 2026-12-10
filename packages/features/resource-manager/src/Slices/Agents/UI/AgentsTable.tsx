@@ -1,18 +1,21 @@
-import React from "react";
+import React, { useContext, useMemo } from "react";
 import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-table";
 import { Sort, words } from "@inmanta/web-console-core";
-import { AgentRow } from "@inmanta/web-console-core/Domain/Agent";
-import { AgentsTablePresenter } from "./AgentsTablePresenter";
+import { DependencyContext } from "@inmanta/web-console-core/Dependency";
+import { Agent } from "@inmanta/web-console-core/Domain/Agent";
+import { createAgentsTablePresenter } from "./AgentsTablePresenter";
 import { AgentsTableRow } from "./AgentsTableRow";
 
 interface Props {
-  tablePresenter: AgentsTablePresenter;
-  rows: AgentRow[];
+  agents: Agent[];
   sort: Sort.Type;
   setSort: (sort: Sort.Type) => void;
 }
 
-export const AgentsTable: React.FC<Props> = ({ tablePresenter, rows, sort, setSort, ...props }) => {
+export const AgentsTable: React.FC<Props> = ({ agents, sort, setSort, ...props }) => {
+  const { environmentHandler } = useContext(DependencyContext);
+  const isHalted = environmentHandler.useIsHalted();
+  const tablePresenter = useMemo(() => createAgentsTablePresenter(isHalted), [isHalted]);
   const onSort: OnSort = (event, index, order) => {
     setSort({
       name: tablePresenter.getColumnNameForIndex(index) as string,
@@ -51,7 +54,7 @@ export const AgentsTable: React.FC<Props> = ({ tablePresenter, rows, sort, setSo
           <Th screenReaderText={words("common.emptyColumnHeader")} />
         </Tr>
       </Thead>
-      {rows.map((row) => (
+      {tablePresenter.createRows(agents).map((row) => (
         <AgentsTableRow row={row} key={row.name} />
       ))}
     </Table>

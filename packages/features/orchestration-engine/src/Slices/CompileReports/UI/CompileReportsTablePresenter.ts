@@ -37,5 +37,3 @@ export const createCompileReportsTablePresenter = (
         status: getStatusFromReport(report),
       })),
   });
-
-export type CompileReportsTablePresenter = ReturnType<typeof createCompileReportsTablePresenter>;

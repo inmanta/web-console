@@ -19,7 +19,7 @@ import { FilterDrawer, countActiveFilters } from "@inmanta/web-console-ui/Compon
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
 import { ConnectedFilterWidget, TableControls } from "./Components";
-import { TableProvider } from "./TableProvider";
+import { InventoryTable } from "./InventoryTable";
 import { Wrapper } from "./Wrapper";
 import { getActiveLabel, getLabelStates } from "./labelFilter";
 
@@ -122,7 +122,7 @@ export const ServiceInventory: React.FunctionComponent<{
           {data.data.length > 0 ? (
             <Stack style={{ flex: "1 1 auto", minHeight: 0, height: "100%" }}>
               <StackItem isFilled style={{ minHeight: 0, height: "100%", overflow: "auto" }}>
-                <TableProvider
+                <InventoryTable
                   aria-label="ServiceInventory-Success"
                   instances={data.data}
                   service={service}

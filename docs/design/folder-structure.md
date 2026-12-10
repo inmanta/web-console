@@ -101,9 +101,9 @@ Names:
 
 A page that lists entities in a paginated table (agents, compile reports, desired states, facts, parameters, resources, ...) follows one recipe. For a table named `<X>Table`, the page's folder (the slice's `UI/`, or the page's own folder like `ResourcesPage/`) has, directly in it:
 
-- `Page.tsx`: keeps the pagination, filter and sort in the url with `usePaginatedTable` (`usePaginatedTableWithMultiSort` for a multi-column sort), calls the query, and renders a `PageContainer` in every state (loading, error, empty, success), so the title is always there. It builds the presenter once (`useMemo`) and passes the table its rows (`tablePresenter.createRows(data)`) and the presenter.
-- `<X>TablePresenter.ts`: `create<X>TablePresenter`, built with `createTablePresenter`: the columns, the sortable ones, and how a response item becomes a row (unchanged when the table shows the items as they are).
-- `<X>Table.tsx`, `<X>TableRow.tsx`: the table and one row.
+- `Page.tsx`: keeps the pagination, filter and sort in the url with `usePaginatedTable` (`usePaginatedTableWithMultiSort` for a multi-column sort), calls the query, and renders a `PageContainer` in every state (loading, error, empty, success), so the title is always there. It passes the table the items of the response (`<FactsTable facts={data.data} sort={sort} setSort={setSort} />`).
+- The columns and the sortable ones: `<x>TableColumns.ts` with `create<X>TableColumns`, built with `createTableColumns`, when the table shows the items as they are (`factsTableColumns.ts`); `<X>TablePresenter.ts` with `create<X>TablePresenter`, built with `createTablePresenter`, when a response item first becomes a row (`createRows`).
+- `<X>Table.tsx`, `<X>TableRow.tsx`: the table and one row. The table builds its columns or presenter once (`useMemo`), and its rows with the presenter's `createRows`.
 - `<X>TableControls.tsx`: the toolbar above the table (pagination, filter toggle). Either way it stays in view while the table scrolls, because the table scrolls in its own area: at the top of the `PageContainer`'s content, or in its `toolbar`, which puts it in the title section, outside the scrolling content (DesiredStateDetails, DiscoveredResources, Resources).
 - `FilterWidget/`: the filter form in the `FilterDrawer`.
 

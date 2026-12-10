@@ -98,5 +98,3 @@ export const createInventoryTablePresenter = (
     shouldUseServiceIdentity: (): boolean => !!serviceIdentity,
   };
 };
-
-export type InventoryTablePresenter = ReturnType<typeof createInventoryTablePresenter>;

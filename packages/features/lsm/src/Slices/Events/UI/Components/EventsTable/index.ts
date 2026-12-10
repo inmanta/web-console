@@ -1,3 +1,1 @@
-export * from "./EventsTableWrapper";
-export * from "./EventsTablePresenter";
-export * from "./EventsTableBody";
+export * from "./EventsTable";
