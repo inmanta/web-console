@@ -105,9 +105,13 @@ function setup({
 test("ServiceInventory shows service identity if it's defined", async () => {
   setup();
 
-  expect(await screen.findByText("Order ID")).toBeVisible();
+  expect(
+    await screen.findByText(Service.withIdentity.service_identity_display_name as string)
+  ).toBeVisible();
 
-  expect(await screen.findByText("instance1")).toBeVisible();
+  expect(
+    await screen.findByText(instance.service_identity_attribute_value as string)
+  ).toBeVisible();
 });
 
 test("ServiceInventory shows sorting buttons for sortable columns", async () => {
