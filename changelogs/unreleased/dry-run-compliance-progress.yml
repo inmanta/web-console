@@ -1,0 +1,5 @@
+description: The Compliance Check page shows a bar with how many resources of the dry run are compliant, not compliant or not run yet.
+change-type: patch
+destination-branches: [master, iso9]
+sections:
+  minor-improvement: "{{description}}"

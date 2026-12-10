@@ -7,10 +7,12 @@ import {
   CardHeader,
   CardTitle,
   Flex,
+  Skeleton,
 } from "@patternfly/react-core";
 import { Diff, DryRun, words } from "@inmanta/web-console-core";
 import { useGetDesiredStateVersion } from "@inmanta/web-console-core/Queries/Slices/DesiredState";
 import { DesiredStateStatusLabel } from "@inmanta/web-console-ui/Components/DesiredStateStatusLabel";
+import { ComplianceProgressBar } from "../ComplianceProgressBar";
 import { AppliedFilter } from "./AppliedFilter";
 import { countDiff, createReportScopeParts, isKnownInactive } from "./helpers";
 
@@ -32,7 +34,8 @@ interface ScopeCount {
  * Shows what a dry run report covered, between the report picker and its diff. The scope line
  * shows the model version with its lifecycle status, and counts the resources (out of all
  * resources in the model version, for a dry run on a filter), agents and changes, so an empty diff
- * never reads as the whole model being compliant. A version that isn't active gets a warning. For a
+ * never reads as the whole model being compliant. Below it, a bar shows how many resources are
+ * compliant, not compliant or not run yet. A version that isn't active gets a warning. For a
  * dry run started on a resource filter, the card expands to show that filter. It starts closed.
  *
  * @props {Props} props - The props of the component
@@ -113,6 +116,16 @@ export const ReportScope: React.FC<Props> = ({ report, diff }) => {
           ))}
         </Flex>
       </CardHeader>
+      <CardBody>
+        {diff ? (
+          <ComplianceProgressBar total={resourceCount} diff={diff} />
+        ) : (
+          <Skeleton
+            height="20px"
+            screenreaderText={words("desiredState.complianceCheck.progress.title")}
+          />
+        )}
+      </CardBody>
       {isInactive && (
         <CardBody>
           <Alert

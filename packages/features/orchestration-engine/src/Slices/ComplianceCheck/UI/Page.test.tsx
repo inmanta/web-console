@@ -708,5 +708,34 @@ describe("ComplianceCheck page", () => {
         })
       ).toBeDisabled();
     });
+
+    test("GIVEN a running report THEN the scope band shows its compliance progress", async () => {
+      const notRunCount = 5;
+      const runningReport: DryRun = {
+        ...Mock.filteredDryRun,
+        total: diff.length + notRunCount,
+        todo: notRunCount,
+      };
+
+      server.use(
+        http.get("/api/v2/dryrun/123", () => HttpResponse.json({ data: [runningReport] }))
+      );
+      setup();
+
+      const bar = await within(await findScope()).findByLabelText(
+        words("desiredState.complianceCheck.progress.title")
+      );
+      const compliantCount = diff.filter(({ status }) => status === "unmodified").length;
+
+      expect(within(bar).getByLabelText("LegendItem-compliant")).toHaveTextContent(
+        String(compliantCount)
+      );
+      expect(within(bar).getByLabelText("LegendItem-nonCompliant")).toHaveTextContent(
+        String(diff.length - compliantCount)
+      );
+      expect(within(bar).getByLabelText("LegendItem-notRun")).toHaveTextContent(
+        String(notRunCount)
+      );
+    });
   });
 });

@@ -106,6 +106,10 @@ export const orchestrationEngineMessages = {
     "The status of this model version is unknown, so this report's scope can't run.",
   "desiredState.complianceCheck.progress": (checked: number, total: number) =>
     `${checked} / ${total}`,
+  "desiredState.complianceCheck.progress.title": "Compliance progress",
+  "desiredState.complianceCheck.progress.compliant": "Compliant",
+  "desiredState.complianceCheck.progress.nonCompliant": "Not compliant",
+  "desiredState.complianceCheck.progress.notRun": "Not yet run",
   "desiredState.complianceCheck.report.title": "Report",
   "desiredState.complianceCheck.scope.title": "Scope",
   "desiredState.complianceCheck.scope.fullModel": "Full model",
