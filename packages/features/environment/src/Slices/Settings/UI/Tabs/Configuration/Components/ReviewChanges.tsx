@@ -13,7 +13,7 @@ import {
 } from "@patternfly/react-core";
 import { ArrowRightIcon } from "@patternfly/react-icons";
 import { EnvironmentSettings, words } from "@inmanta/web-console-core";
-import { formatSettingValue, getSaveWarnings, getSettingLabel } from "../helpers";
+import { formatSettingLabel, formatSettingValue, getSaveWarnings } from "../helpers";
 
 interface Props {
   unsavedInfos: EnvironmentSettings.InputInfo[];
@@ -37,7 +37,7 @@ export const ReviewChanges: React.FC<Props> = ({ unsavedInfos }) => (
               dataListCells={[
                 <DataListCell key="setting">
                   <Content component="p" id={`review-${info.name}`}>
-                    {getSettingLabel(info.name)}
+                    {formatSettingLabel(info.name)}
                   </Content>
                   <Content component="small">{info.name}</Content>
                 </DataListCell>,
@@ -48,10 +48,10 @@ export const ReviewChanges: React.FC<Props> = ({ unsavedInfos }) => (
                     justifyContent={{ default: "justifyContentFlexEnd" }}
                   >
                     <FlexItem>
-                      <del>{formatSettingValue(info, info.savedValue)}</del>
+                      <del>{formatSettingValue(info.savedValue)}</del>
                     </FlexItem>
                     <ArrowRightIcon title={words("settings.configuration.review.changedTo")} />
-                    <FlexItem>{formatSettingValue(info, info.value)}</FlexItem>
+                    <FlexItem>{formatSettingValue(info.value)}</FlexItem>
                   </Flex>
                 </DataListCell>,
               ]}

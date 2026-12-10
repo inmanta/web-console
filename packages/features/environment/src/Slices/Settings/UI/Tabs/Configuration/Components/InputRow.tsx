@@ -20,16 +20,14 @@ interface Props {
  *
  * @props {Props} props - The props of the component.
  *  @prop {InputInfo} info - The setting, with its draft value and handlers.
- *  @prop {ValuesMap} draftValues - The draft value of every setting, which some settings are
- *    validated against.
+ *  @prop {ValuesMap} draftValues - The draft value of every setting, which some warnings depend
+ *    on.
  *  @prop {boolean} isDisabled - Whether the setting can't be edited, because it is protected or
  *    the unsaved changes are being saved.
  * @returns {React.FC<Props>} The setting row.
  */
 export const InputRow: React.FC<Props> = ({ info, draftValues, isDisabled }) => {
-  const validationError = info.hasUnsavedChange
-    ? getSettingValidationError(info, draftValues)
-    : null;
+  const validationError = info.hasUnsavedChange ? getSettingValidationError(info) : null;
   const isInvalid = validationError !== null;
 
   return (

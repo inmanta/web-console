@@ -11,7 +11,7 @@ import {
 } from "@inmanta/web-console-core/Queries/Slices/Environment";
 import { Container } from "./Container";
 import { InputInfoCreator } from "./InputInfoCreator";
-import { getSettingLabel, getUnsavedValues } from "./helpers";
+import { formatSettingLabel, getUnsavedValues } from "./helpers";
 
 interface Props {
   settings: EnvironmentSettings.EnvironmentSettings;
@@ -106,7 +106,7 @@ export const ConfigurationEditor: React.FC<Props> = ({
 
       failures.push(
         words("settings.configuration.saveFailure")(
-          getSettingLabel(name),
+          formatSettingLabel(name),
           result.reason instanceof Error ? result.reason.message : String(result.reason)
         )
       );

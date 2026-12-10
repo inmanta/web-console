@@ -6,7 +6,7 @@ import { Environment, EnvironmentSettings, Project } from "@inmanta/web-console-
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
-import { getSettingLabel } from "./Tabs/Configuration/helpers";
+import { formatSettingLabel } from "./Tabs/Configuration/helpers";
 
 const renderPage = () =>
   renderWithProviders(<Page />, {
@@ -49,10 +49,10 @@ describe("Settings Page", () => {
 
     renderPage();
 
-    const row = await screen.findByRole("group", { name: getSettingLabel("auto_deploy") });
+    const row = await screen.findByRole("group", { name: formatSettingLabel("auto_deploy") });
 
     await userEvent.click(
-      within(row).getByRole("switch", { name: getSettingLabel("auto_deploy") })
+      within(row).getByRole("switch", { name: formatSettingLabel("auto_deploy") })
     );
 
     const configurationTab = getTab(words("settings.tabs.configuration"));
@@ -77,10 +77,10 @@ describe("Settings Page", () => {
 
     renderPage();
 
-    const row = await screen.findByRole("group", { name: getSettingLabel("auto_deploy") });
+    const row = await screen.findByRole("group", { name: formatSettingLabel("auto_deploy") });
 
     await userEvent.click(
-      within(row).getByRole("switch", { name: getSettingLabel("auto_deploy") })
+      within(row).getByRole("switch", { name: formatSettingLabel("auto_deploy") })
     );
     await userEvent.type(
       screen.getByRole("textbox", { name: words("settings.configuration.search") }),

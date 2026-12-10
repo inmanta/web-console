@@ -3,18 +3,15 @@ import type { Value, ValuesMap } from "@inmanta/web-console-core/Domain/Environm
 import { EnvironmentSettings } from "@inmanta/web-console-test-utils";
 import { InputInfoCreator } from "./InputInfoCreator";
 import {
+  formatCategoryTitle,
   formatSeconds,
+  formatSettingLabel,
   formatSettingValue,
-  getCategoryDescription,
-  getCategoryTitle,
-  getDraftValues,
   getMatchingSettings,
   getOrderedCategories,
   getOrderedSettings,
   getSaveWarnings,
   getSettingHint,
-  getSettingLabel,
-  getSettingUnitText,
   getSettingValidationError,
   getSettingWarning,
   getUnsavedValues,
@@ -51,29 +48,10 @@ const getInfo = (name: string, draftValue?: Value) => {
   return info;
 };
 
-describe("getSettingLabel", () => {
-  it("returns the readable label of a known setting", () => {
-    expect(getSettingLabel("auto_deploy")).toBe(
-      words("settings.configuration.setting.auto_deploy")
-    );
-  });
-
-  it("returns the name of a setting without a label", () => {
-    expect(getSettingLabel("push_on_auto_deploy")).toBe("push_on_auto_deploy");
-  });
-});
-
-describe("getSettingUnitText", () => {
-  it("returns the unit of a numeric setting", () => {
-    expect(getSettingUnitText("notification_retention")).toBe(words("unitInput.durationUnit.d"));
-    expect(getSettingUnitText("available_versions_to_keep")).toBe(
-      words("settings.configuration.unit.versions")
-    );
-  });
-
-  it("returns null for a setting without a unit", () => {
-    expect(getSettingUnitText("auto_deploy")).toBeNull();
-    expect(getSettingUnitText("push_on_auto_deploy")).toBeNull();
+describe("formatSettingLabel and formatCategoryTitle", () => {
+  it("replace underscores with spaces and capitalize the first letter", () => {
+    expect(formatSettingLabel("auto_deploy")).toBe("Auto deploy");
+    expect(formatCategoryTitle("storage")).toBe("Storage");
   });
 });
 
@@ -85,45 +63,24 @@ describe("needsCaution", () => {
   });
 });
 
-describe("getCategoryTitle and getCategoryDescription", () => {
-  it("return the title and description of a known category", () => {
-    expect(getCategoryTitle("deploy")).toBe(words("settings.configuration.category.deploy.title"));
-    expect(getCategoryDescription("deploy")).toBe(
-      words("settings.configuration.category.deploy.description")
-    );
-  });
-
-  it("capitalize an unknown category and give it no description", () => {
-    expect(getCategoryTitle("resources")).toBe("Resources");
-    expect(getCategoryDescription("resources")).toBeNull();
-  });
-});
-
 describe("getOrderedCategories", () => {
-  it("lists the known categories in their order, then the other categories alphabetically", () => {
-    expect(getOrderedCategories(["unknown", "storage", "resources", "deploy"])).toEqual([
+  it("lists the categories alphabetically", () => {
+    expect(getOrderedCategories(["storage", "agent", "deploy"])).toEqual([
+      "agent",
       "deploy",
       "storage",
-      "resources",
-      "unknown",
     ]);
   });
 });
 
 describe("getOrderedSettings", () => {
-  it("lists the known settings in their order, then the other settings alphabetically", () => {
-    const settings = [
-      "push_on_auto_deploy",
-      "recompile_backoff",
-      "autostart_splay",
-      "auto_deploy",
-    ].map(getInfo);
+  it("lists the settings alphabetically by name", () => {
+    const settings = ["recompile_backoff", "autostart_splay", "auto_deploy"].map(getInfo);
 
     expect(getOrderedSettings(settings).map((info) => info.name)).toEqual([
       "auto_deploy",
-      "recompile_backoff",
       "autostart_splay",
-      "push_on_auto_deploy",
+      "recompile_backoff",
     ]);
   });
 });
@@ -147,7 +104,7 @@ describe("matchesSearch", () => {
   const autoDeploy = getInfo("auto_deploy");
 
   it("matches the label, the name and the doc, ignoring case", () => {
-    expect(matchesSearch(autoDeploy, getSettingLabel("auto_deploy").toUpperCase())).toBe(true);
+    expect(matchesSearch(autoDeploy, "AUTO DEPLOY")).toBe(true);
     expect(matchesSearch(autoDeploy, "auto_deploy")).toBe(true);
     expect(matchesSearch(autoDeploy, "compiled by the orchestrator")).toBe(true);
   });
@@ -230,16 +187,14 @@ describe("formatSeconds", () => {
 });
 
 describe("getSettingValidationError", () => {
-  const draftValues = getDraftValues(Object.values(infos).flat());
-
   it("accepts whole numbers of 0 or more for an integer setting", () => {
     const retention = "resource_action_logs_retention";
 
-    expect(getSettingValidationError(getInfo(retention, 0), draftValues)).toBeNull();
-    expect(getSettingValidationError(getInfo(retention, 1.5), draftValues)).toBe(
+    expect(getSettingValidationError(getInfo(retention, 0))).toBeNull();
+    expect(getSettingValidationError(getInfo(retention, 1.5))).toBe(
       words("settings.configuration.error.wholeNumber")
     );
-    expect(getSettingValidationError(getInfo(retention, -1), draftValues)).toBe(
+    expect(getSettingValidationError(getInfo(retention, -1))).toBe(
       words("settings.configuration.error.wholeNumber")
     );
   });
@@ -247,63 +202,15 @@ describe("getSettingValidationError", () => {
   it("accepts numbers of 0 or more for a positive float setting", () => {
     const backoff = "recompile_backoff";
 
-    expect(getSettingValidationError(getInfo(backoff, 0.1), draftValues)).toBeNull();
-    expect(getSettingValidationError(getInfo(backoff, 0), draftValues)).toBeNull();
-    expect(getSettingValidationError(getInfo(backoff, -0.1), draftValues)).toBe(
+    expect(getSettingValidationError(getInfo(backoff, 0.1))).toBeNull();
+    expect(getSettingValidationError(getInfo(backoff, 0))).toBeNull();
+    expect(getSettingValidationError(getInfo(backoff, -0.1))).toBe(
       words("settings.configuration.error.number")
     );
   });
 
-  it("accepts a cron expression with 5 to 7 fields, a shortcut, or empty, for the scheduled full compile", () => {
-    const fullCompile = "auto_full_compile";
-    const cronOrEmptyError = words("settings.configuration.error.cronOrEmpty");
-
-    expect(getSettingValidationError(getInfo(fullCompile, ""), draftValues)).toBeNull();
-    expect(getSettingValidationError(getInfo(fullCompile, "0 2 * * *"), draftValues)).toBeNull();
-    expect(getSettingValidationError(getInfo(fullCompile, "@daily"), draftValues)).toBeNull();
-    expect(getSettingValidationError(getInfo(fullCompile, "0 2 *"), draftValues)).toBe(
-      cronOrEmptyError
-    );
-    expect(getSettingValidationError(getInfo(fullCompile, "   "), draftValues)).toBe(
-      cronOrEmptyError
-    );
-  });
-
-  it("accepts a number of seconds or a cron expression for the deploy interval", () => {
-    const deployInterval = "autostart_agent_deploy_interval";
-    const secondsOrCronError = words("settings.configuration.error.secondsOrCron");
-
-    expect(getSettingValidationError(getInfo(deployInterval, "600"), draftValues)).toBeNull();
-    expect(getSettingValidationError(getInfo(deployInterval, "0 2 * * *"), draftValues)).toBeNull();
-    expect(getSettingValidationError(getInfo(deployInterval, "abc"), draftValues)).toBe(
-      secondsOrCronError
-    );
-    expect(getSettingValidationError(getInfo(deployInterval, ""), draftValues)).toBe(
-      secondsOrCronError
-    );
-  });
-
-  it("requires the deploy interval in seconds to be smaller than the repair interval", () => {
-    const deployInterval = getInfo("autostart_agent_deploy_interval");
-    const repairInterval = getInfo("autostart_agent_repair_interval");
-    const invalidDraftValues = {
-      ...draftValues,
-      autostart_agent_deploy_interval: 3600,
-      autostart_agent_repair_interval: 600,
-    };
-
-    expect(getSettingValidationError(deployInterval, invalidDraftValues)).toBe(
-      words("settings.configuration.error.deployIntervalNotSmaller")(600)
-    );
-    expect(getSettingValidationError(repairInterval, invalidDraftValues)).toBe(
-      words("settings.configuration.error.repairIntervalNotLarger")(3600)
-    );
-    expect(
-      getSettingValidationError(deployInterval, {
-        ...invalidDraftValues,
-        autostart_agent_repair_interval: 0,
-      })
-    ).toBeNull();
+  it("leaves the format of a text setting to the server", () => {
+    expect(getSettingValidationError(getInfo("auto_full_compile", "abc"))).toBeNull();
   });
 });
 
@@ -317,17 +224,6 @@ describe("getSettingHint", () => {
     );
     expect(getSettingHint(getInfo(deployInterval, 0))).toBe(
       words("settings.configuration.hint.deployInterval.disabled")
-    );
-  });
-
-  it("explains the metrics retention in days or hours, and 0", () => {
-    const getMetricsRetention = (hours: number) => getInfo("environment_metrics_retention", hours);
-    const duration = words("settings.configuration.hint.metricsRetention.duration");
-
-    expect(getSettingHint(getMetricsRetention(24))).toBe(duration("1 day"));
-    expect(getSettingHint(getMetricsRetention(25))).toBe(duration("25 hours"));
-    expect(getSettingHint(getMetricsRetention(0))).toBe(
-      words("settings.configuration.hint.metricsRetention.disabled")
     );
   });
 
@@ -360,6 +256,12 @@ describe("getSaveWarnings", () => {
     ]);
   });
 
+  it("warns about turning off protection", () => {
+    expect(getSaveWarnings([getInfo("protected_environment", false)])).toEqual([
+      words("settings.configuration.review.warning.protectionOff"),
+    ]);
+  });
+
   it("has no warnings for changes without side effects", () => {
     expect(getSaveWarnings([getInfo("auto_deploy")])).toEqual([]);
   });
@@ -367,30 +269,19 @@ describe("getSaveWarnings", () => {
 
 describe("formatSettingValue", () => {
   it("shows a boolean as On or Off", () => {
-    expect(formatSettingValue(getInfo("auto_deploy"), true)).toBe(
-      words("settings.configuration.on")
-    );
-    expect(formatSettingValue(getInfo("auto_deploy"), false)).toBe(
-      words("settings.configuration.off")
-    );
+    expect(formatSettingValue(true)).toBe(words("settings.configuration.on"));
+    expect(formatSettingValue(false)).toBe(words("settings.configuration.off"));
   });
 
-  it("shows a number with its unit, or alone without one", () => {
-    expect(formatSettingValue(getInfo("resource_action_logs_retention"), 7)).toBe(
-      words("settings.configuration.valueWithUnit")("7", words("unitInput.durationUnit.d"))
-    );
-    expect(formatSettingValue(getInfo("autostart_splay"), 10)).toBe("10");
+  it("shows a number as is", () => {
+    expect(formatSettingValue(10)).toBe("10");
   });
 
   it("shows an empty string as Not set", () => {
-    expect(formatSettingValue(getInfo("auto_full_compile"), "")).toBe(
-      words("settings.configuration.notSet")
-    );
+    expect(formatSettingValue("")).toBe(words("settings.configuration.notSet"));
   });
 
   it("shows a dict as JSON", () => {
-    expect(formatSettingValue(getInfo("autostart_agent_map"), { internal: "local:" })).toBe(
-      JSON.stringify({ internal: "local:" })
-    );
+    expect(formatSettingValue({ internal: "local:" })).toBe(JSON.stringify({ internal: "local:" }));
   });
 });

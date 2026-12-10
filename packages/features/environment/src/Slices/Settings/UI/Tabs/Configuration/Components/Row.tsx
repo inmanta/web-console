@@ -13,8 +13,8 @@ import {
 } from "@patternfly/react-core";
 import { EnvironmentSettings, words } from "@inmanta/web-console-core";
 import {
+  formatSettingLabel,
   formatSettingValue,
-  getSettingLabel,
   getSettingLabelId,
   isChangedFromDefault,
   isModified,
@@ -69,7 +69,7 @@ export const Row: React.FC<React.PropsWithChildren<Props>> = ({
               alignItems={{ default: "alignItemsCenter" }}
             >
               <Title headingLevel="h3" size="md" id={labelId}>
-                {getSettingLabel(info.name)}
+                {formatSettingLabel(info.name)}
               </Title>
               {hasUnsavedChange && (
                 <Label isCompact variant="outline" status="warning">
@@ -114,7 +114,7 @@ export const Row: React.FC<React.PropsWithChildren<Props>> = ({
             {hasUnsavedChange && (
               <ValueWithAction
                 label={words("settings.configuration.savedValue")}
-                value={formatSettingValue(info, info.savedValue)}
+                value={formatSettingValue(info.savedValue)}
                 actionText={words("settings.configuration.undo")}
                 onAction={info.undo}
                 isActionDisabled={isDisabled}
@@ -123,7 +123,7 @@ export const Row: React.FC<React.PropsWithChildren<Props>> = ({
             {!hasUnsavedChange && isChangedFromDefault(info) && (
               <ValueWithAction
                 label={words("settings.configuration.default")}
-                value={formatSettingValue(info, info.default)}
+                value={formatSettingValue(info.default)}
                 actionText={words("settings.configuration.resetToDefault")}
                 onAction={info.reset}
                 isActionDisabled={isDisabled}
