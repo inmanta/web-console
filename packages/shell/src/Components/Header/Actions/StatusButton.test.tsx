@@ -1,24 +1,15 @@
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { shellFeature } from "@inmanta/web-console-shell/shellFeature";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { StatusButton } from "./StatusButton";
 
-function setup() {
-  return (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter initialEntries={["/?env=123"]}>
-        <MockedDependencyProvider features={[shellFeature]}>
-          <StatusButton />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-}
+const setup = () =>
+  renderWithProviders(<StatusButton />, {
+    features: [shellFeature],
+    initialEntries: ["/?env=123"],
+  });
 
 describe("StatusButton", () => {
   const server = setupTestServer();
@@ -34,7 +25,7 @@ describe("StatusButton", () => {
       })
     );
 
-    render(setup());
+    setup();
 
     const icon = await screen.findByLabelText("ServerStatus action");
 
@@ -50,7 +41,7 @@ describe("StatusButton", () => {
       })
     );
 
-    render(setup());
+    setup();
 
     const icon = await screen.findByLabelText("ServerStatus action");
 
@@ -66,7 +57,7 @@ describe("StatusButton", () => {
       })
     );
 
-    render(setup());
+    setup();
 
     const icon = await screen.findByLabelText("ServerStatus action");
 

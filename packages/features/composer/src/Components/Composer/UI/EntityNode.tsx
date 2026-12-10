@@ -11,7 +11,6 @@ import { Handle, Node, NodeProps, Position, useConnectionStore } from "@xyflow/r
 import styled from "styled-components";
 import { words } from "@inmanta/web-console-core";
 import { InstanceStateLabel } from "@inmanta/web-console-ui/Components/InstanceState";
-import { ComposerContext } from "../Data/Context";
 import {
   checkIfConnectionIsAllowed,
   collapseLayers,
@@ -21,6 +20,7 @@ import {
   isReadOnlyShape,
 } from "../Data/Helpers";
 import { ServiceEntityShape } from "../Data/ServiceEntityShape";
+import { ComposerContext } from "../Data/context";
 import { SHAPE_WIDTH } from "../config";
 import { EntityIcon } from "./EntityIcon";
 import { OverflowText, OverflowTooltipPlacement } from "./OverflowText";

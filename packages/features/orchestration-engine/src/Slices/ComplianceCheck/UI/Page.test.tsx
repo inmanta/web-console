@@ -1,7 +1,6 @@
 import { act, useState } from "react";
 import { useLocation } from "react-router";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { HttpResponse, http } from "msw";
@@ -15,15 +14,10 @@ import {
 } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/Test/resourceListQueries";
 import { mockResourceListViewport } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/Test/resourceListViewport";
 import * as Mock from "@inmanta/web-console-feature-orchestration-engine/Slices/ComplianceCheck/Test/mockData";
-import {
-  EnvironmentDetails,
-  MockedDependencyProvider,
-  ServiceInstance,
-  stubRoute,
-} from "@inmanta/web-console-test-utils";
-import * as DesiredStateMock from "@inmanta/web-console-test-utils/Data/DesiredStateVersions";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { EnvironmentDetails, ServiceInstance, stubRoute } from "@inmanta/web-console-test-utils";
+import * as DesiredStateMock from "@inmanta/web-console-test-utils/Data/desiredStateVersions";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
 import { countDiff, createReportScopeParts } from "./Components/ReportScope/helpers";
@@ -99,21 +93,14 @@ const getReportScopeItem = () =>
 function setup(search = "", env = EnvironmentDetails.env, page = <View version="123" />) {
   const datePresenter = new CustomDatePresenter();
 
-  const component = (
-    <TestMemoryRouter initialEntries={[`/?env=${environment}${search}`]}>
-      <QueryClientProvider client={testClient}>
-        <MockedDependencyProvider
-          features={[orchestrationEngineFeature]}
-          routes={[...getFeatureRoutes([orchestrationEngineFeature]), stubRoute("ResourceDetails")]}
-          env={env}
-        >
-          {page}
-        </MockedDependencyProvider>
-      </QueryClientProvider>
-    </TestMemoryRouter>
-  );
+  renderWithProviders(page, {
+    initialEntries: [`/?env=${environment}${search}`],
+    features: [orchestrationEngineFeature],
+    routes: [...getFeatureRoutes([orchestrationEngineFeature]), stubRoute("ResourceDetails")],
+    env,
+  });
 
-  return { component, datePresenter };
+  return { datePresenter };
 }
 
 describe("ComplianceCheck page", () => {
@@ -151,9 +138,7 @@ describe("ComplianceCheck page", () => {
         return HttpResponse.json(Mock.reportResponse);
       })
     );
-    const { component, datePresenter } = setup();
-
-    render(component);
+    const { datePresenter } = setup();
 
     const select = await screen.findByRole("button", { name: "ReportListSelect" });
 
@@ -177,9 +162,7 @@ describe("ComplianceCheck page", () => {
   });
 
   test("GIVEN ComplianceCheck page WHEN a resource is selected THEN its diff header links to its resource details page", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const [{ resource_id: notInitiallySelectedResourceId }] = Mock.reportResponse.data.diff.filter(
       ({ status }) => status === "deleted"
@@ -199,9 +182,7 @@ describe("ComplianceCheck page", () => {
   });
 
   test("GIVEN ComplianceCheck page When a report is selected from the list THEN the user sees the selected dry run report", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await act(async () => {
       const results = await axe(document.body);
@@ -261,11 +242,9 @@ describe("ComplianceCheck page", () => {
       })
     );
     // Starts on an older report, to check that the new one replaces it.
-    const { component, datePresenter } = setup(
+    const { datePresenter } = setup(
       `&state.ComplianceCheck.report=${Mock.dryRunWithoutContext.id}`
     );
-
-    render(component);
 
     const select = await screen.findByRole("button", { name: "ReportListSelect" });
 
@@ -298,9 +277,7 @@ describe("ComplianceCheck page", () => {
   });
 
   test("GIVEN ComplianceCheck page WHEN the Dry run menu opens THEN it offers the full model and the report's scope with their resource counts", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await openDryRunMenu();
 
@@ -335,9 +312,7 @@ describe("ComplianceCheck page", () => {
         return HttpResponse.json({ data: Mock.pendingDryRun.id });
       })
     );
-    const { component } = setup("", EnvironmentDetails.env, <LeavablePage />);
-
-    render(component);
+    setup("", EnvironmentDetails.env, <LeavablePage />);
 
     await userEvent.click(
       await screen.findByRole("button", {
@@ -353,9 +328,7 @@ describe("ComplianceCheck page", () => {
   });
 
   test("GIVEN ComplianceCheck page WHEN a type filter is added in the filter drawer THEN only the report's resources of that type show", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await findResourceListRows()).toHaveLength(resourcesShownByDefault.length);
 
@@ -401,9 +374,7 @@ describe("ComplianceCheck page", () => {
     });
 
     test("GIVEN reports started on a resource filter THEN the picker summarizes each scope", async () => {
-      const { component } = setup();
-
-      render(component);
+      setup();
 
       await userEvent.click(await screen.findByRole("button", { name: "ReportListSelect" }));
 
@@ -435,9 +406,7 @@ describe("ComplianceCheck page", () => {
           })
         )
       );
-      const { component } = setup();
-
-      render(component);
+      setup();
 
       const picker = await screen.findByRole("button", { name: "ReportListSelect" });
 
@@ -446,9 +415,7 @@ describe("ComplianceCheck page", () => {
     });
 
     test("GIVEN a report started on a resource filter THEN the scope band shows what it covered", async () => {
-      const { component } = setup();
-
-      render(component);
+      setup();
 
       const scope = await findScope();
       const modelVersion = modelVersionResponse(DesiredStateVersionStatus.active).data[0];
@@ -495,9 +462,7 @@ describe("ComplianceCheck page", () => {
     });
 
     test("GIVEN a report on the whole model version THEN it shows no applied filter and its scope can't run", async () => {
-      const { component } = setup(`&state.ComplianceCheck.report=${Mock.dryRunWithoutContext.id}`);
-
-      render(component);
+      setup(`&state.ComplianceCheck.report=${Mock.dryRunWithoutContext.id}`);
 
       const scope = await findScope();
 
@@ -532,9 +497,7 @@ describe("ComplianceCheck page", () => {
           })
         )
       );
-      const { component } = setup();
-
-      render(component);
+      setup();
 
       await openDryRunMenu();
 
@@ -549,9 +512,7 @@ describe("ComplianceCheck page", () => {
 
     test("GIVEN no reports THEN the report's scope can't run", async () => {
       server.use(http.get("/api/v2/dryrun/123", () => HttpResponse.json({ data: [] })));
-      const { component } = setup();
-
-      render(component);
+      setup();
 
       await openDryRunMenu();
 
@@ -565,9 +526,7 @@ describe("ComplianceCheck page", () => {
     });
 
     test("WHEN the applied filter switches to JSON THEN it shows the exact resource filter in place", async () => {
-      const { component } = setup();
-
-      render(component);
+      setup();
 
       const scope = await findScope();
 
@@ -613,9 +572,7 @@ describe("ComplianceCheck page", () => {
           });
         })
       );
-      const { component, datePresenter } = setup();
-
-      render(component);
+      const { datePresenter } = setup();
 
       await openDryRunMenu();
       // Enabled once the model version's status is known.
@@ -643,9 +600,7 @@ describe("ComplianceCheck page", () => {
           HttpResponse.json(modelVersionResponse(DesiredStateVersionStatus.retired))
         )
       );
-      const { component } = setup();
-
-      render(component);
+      setup();
 
       const scope = await findScope();
 
@@ -692,9 +647,7 @@ describe("ComplianceCheck page", () => {
           })
         )
       );
-      const { component } = setup();
-
-      render(component);
+      setup();
 
       const scope = await findScope();
 
@@ -721,9 +674,7 @@ describe("ComplianceCheck page", () => {
 
     test("GIVEN the model version's status can't be looked up THEN the report's scope can't run", async () => {
       server.use(http.get("/api/v2/desiredstate", () => HttpResponse.json({ data: [] })));
-      const { component } = setup();
-
-      render(component);
+      setup();
 
       const scope = await findScope();
 
@@ -744,9 +695,7 @@ describe("ComplianceCheck page", () => {
     });
 
     test("GIVEN a halted environment THEN the whole Dry run button is disabled", async () => {
-      const { component } = setup("", { ...EnvironmentDetails.env, halted: true });
-
-      render(component);
+      setup("", { ...EnvironmentDetails.env, halted: true });
 
       await findScope();
 

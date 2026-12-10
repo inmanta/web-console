@@ -1,6 +1,6 @@
 import React, { useContext } from "react";
 import { AuthContext } from "@inmanta/web-console-core/Auth/AuthContext";
-import { MockedDependencyProvider } from "./dependencies";
+import { MockedDependencyProvider } from "./Dependencies";
 
 /**
  * A component that injects dependencies into its children components.

@@ -2,7 +2,7 @@ import { useContext, useEffect } from "react";
 import { registerMessages, words } from "@inmanta/web-console-core";
 import { DependencyContext, getSingletons } from "@inmanta/web-console-core/Dependency";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
-import { useAppFeatures } from "./AppFeatures";
+import { useAppFeatures } from "./appFeatures";
 import { loadRuntimeFeatures } from "./loadRuntimeFeatures";
 
 /**

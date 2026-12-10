@@ -1,70 +1,51 @@
 import { Table, Tbody, Tr } from "@patternfly/react-table";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { TreeTableCellContext } from "@inmanta/web-console-feature-lsm/Components/TreeTable/RowReferenceContext";
-import { MockedDependencyProvider, ServiceInstance } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { ServiceInstance } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { CellWithCopy, MultiLinkCell } from "./CellWithCopy";
 
 function setup(props) {
   const onClickFn = vi.fn();
 
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider>
-          <TreeTableCellContext.Provider value={{ onClick: onClickFn }}>
-            <Table>
-              <Tbody>
-                <Tr>
-                  <CellWithCopy {...props} />
-                </Tr>
-              </Tbody>
-            </Table>
-          </TreeTableCellContext.Provider>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  renderWithProviders(
+    <TreeTableCellContext.Provider value={{ onClick: onClickFn }}>
+      <Table>
+        <Tbody>
+          <Tr>
+            <CellWithCopy {...props} />
+          </Tr>
+        </Tbody>
+      </Table>
+    </TreeTableCellContext.Provider>
   );
 
-  return { component, onClickFn };
+  return { onClickFn };
 }
 
 function setupMultiLinkCell(props: { value: string; serviceName: string }) {
   const onClickFn = vi.fn();
 
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider>
-          <MultiLinkCell {...props} onClick={onClickFn} />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
+  renderWithProviders(<MultiLinkCell {...props} onClick={onClickFn} />);
 
-  return { component, onClickFn };
+  return { onClickFn };
 }
 
 describe("CellWithCopy", () => {
   test("Given CellWithCopy When a cell has a simple value only Then it is shown", async () => {
     const props = { label: "attribute", value: "someValue" };
-    const { component } = setup(props);
-
-    render(component);
+    setup(props);
 
     expect(await screen.findByText(props.value)).toBeVisible();
   });
 
   test("Given CellWithCopy When a cell has on click Then it is rendered as a link", async () => {
     const props = { label: "attribute", value: "someValue", hasRelation: true };
-    const { component, onClickFn } = setup(props);
+    const { onClickFn } = setup(props);
 
-    render(component);
     const cell = await screen.findByText(props.value);
 
     expect(cell).toBeVisible();
@@ -108,9 +89,7 @@ describe("MultiLinkCell", () => {
 
   test("Given MultiLinkCell When a cell has entity and on click Then it is rendered as a link", async () => {
     const props = { value: "someValue", serviceName: "test_service" };
-    const { component, onClickFn } = setupMultiLinkCell(props);
-
-    render(component);
+    const { onClickFn } = setupMultiLinkCell(props);
 
     const cell = await screen.findByText(props.value);
 
@@ -124,9 +103,7 @@ describe("MultiLinkCell", () => {
   test("Given MultiLinkCell When a cell has entity, multiple values and on click Then multiple links are rendered", async () => {
     const [someValue, someOtherValue] = ["someValue", "someOtherValue"];
     const props = { value: "someValue,someOtherValue", serviceName: "test_service" };
-    const { component, onClickFn } = setupMultiLinkCell(props);
-
-    render(component);
+    const { onClickFn } = setupMultiLinkCell(props);
 
     const firstCell = await screen.findByText(someValue);
 

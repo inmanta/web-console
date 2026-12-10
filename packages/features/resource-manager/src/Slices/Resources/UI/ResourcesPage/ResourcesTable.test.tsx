@@ -1,26 +1,19 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
-import { getFeatureRoutes } from "@inmanta/web-console-core";
+import { screen } from "@testing-library/react";
 import { Resource, Sort } from "@inmanta/web-console-core";
-import { DependencyProvider } from "@inmanta/web-console-core/Dependency";
-import * as wordsModule from "@inmanta/web-console-core/I18n/Words";
-import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
+import * as wordsModule from "@inmanta/web-console-core/I18n/words";
 import { resourceManagerFeature } from "@inmanta/web-console-feature-resource-manager";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ResourcesTable } from "./ResourcesTable";
-import { createResourcesTablePresenter } from "./ResourcesTablePresenter";
-import { ResourceRow } from "./ResourcesTableRow";
 
-const routeManager = PrimaryRouteManager("", getFeatureRoutes([resourceManagerFeature]));
-
-function makeRow(id: string): ResourceRow {
+function makeResource(id: string): Resource.Resource {
   return {
-    id,
-    type: "std::File",
+    resourceId: id,
+    resourceType: "std::File",
     agent: "agent1",
-    value: `/tmp/${id}`,
+    resourceIdValue: `/tmp/${id}`,
     requiresLength: 0,
-    status: {
+    state: {
       isDeploying: false,
       isOrphan: false,
       lastHandlerRun: "SUCCESSFUL",
@@ -30,95 +23,53 @@ function makeRow(id: string): ResourceRow {
   };
 }
 
-const tablePresenter = createResourcesTablePresenter();
-
 const defaultSort: Sort.Sort<Resource.SortKey>[] = [{ name: "resource_type", order: "asc" }];
 
-function Wrapper({ children }: { children: React.ReactNode }) {
-  return (
-    <TestMemoryRouter initialEntries={["/"]}>
-      <DependencyProvider dependencies={{ routeManager }}>{children}</DependencyProvider>
-    </TestMemoryRouter>
-  );
-}
+const renderTable = (ui: React.ReactElement) =>
+  renderWithProviders(ui, { features: [resourceManagerFeature], initialEntries: ["/"] });
 
 describe("ResourcesTable", () => {
-  it("renders each row on initial mount", () => {
-    const rows = [makeRow("a"), makeRow("b"), makeRow("c")];
+  it("renders each resource on initial mount", () => {
+    const resources = [makeResource("a"), makeResource("b"), makeResource("c")];
 
-    render(
-      <Wrapper>
-        <ResourcesTable
-          tablePresenter={tablePresenter}
-          rows={rows}
-          sort={defaultSort}
-          setSort={vi.fn()}
-        />
-      </Wrapper>
-    );
+    renderTable(<ResourcesTable resources={resources} sort={defaultSort} setSort={vi.fn()} />);
 
     expect(screen.getByText("/tmp/a")).toBeInTheDocument();
     expect(screen.getByText("/tmp/b")).toBeInTheDocument();
     expect(screen.getByText("/tmp/c")).toBeInTheDocument();
   });
 
-  it("skips re-renders when rows and sort references are stable", () => {
-    const rows = [makeRow("a"), makeRow("b")];
+  it("skips re-renders when resources and sort references are stable", () => {
+    const resources = [makeResource("a"), makeResource("b")];
     const setSort = vi.fn();
     const wordsSpy = vi.spyOn(wordsModule, "words");
 
-    const { rerender } = render(
-      <Wrapper>
-        <ResourcesTable
-          tablePresenter={tablePresenter}
-          rows={rows}
-          sort={defaultSort}
-          setSort={setSort}
-        />
-      </Wrapper>
+    const { rerender } = renderTable(
+      <ResourcesTable resources={resources} sort={defaultSort} setSort={setSort} />
     );
     wordsSpy.mockClear();
 
-    rerender(
-      <Wrapper>
-        <ResourcesTable
-          tablePresenter={tablePresenter}
-          rows={rows}
-          sort={defaultSort}
-          setSort={setSort}
-        />
-      </Wrapper>
-    );
+    rerender(<ResourcesTable resources={resources} sort={defaultSort} setSort={setSort} />);
 
     expect(wordsSpy).not.toHaveBeenCalled();
     wordsSpy.mockRestore();
   });
 
-  it("shows updated rows when the rows array reference changes", () => {
+  it("shows updated resources when the resources array reference changes", () => {
     const setSort = vi.fn();
 
-    const { rerender } = render(
-      <Wrapper>
-        <ResourcesTable
-          tablePresenter={tablePresenter}
-          rows={[makeRow("a")]}
-          sort={defaultSort}
-          setSort={setSort}
-        />
-      </Wrapper>
+    const { rerender } = renderTable(
+      <ResourcesTable resources={[makeResource("a")]} sort={defaultSort} setSort={setSort} />
     );
 
     expect(screen.queryByText("/tmp/b")).not.toBeInTheDocument();
 
     rerender(
-      <Wrapper>
-        <ResourcesTable
-          tablePresenter={tablePresenter}
-          rows={[makeRow("a"), makeRow("b")]}
-          sort={defaultSort}
-          setSort={setSort}
-        />
-      </Wrapper>
+      <ResourcesTable
+        resources={[makeResource("a"), makeResource("b")]}
+        sort={defaultSort}
+        setSort={setSort}
+      />
     );
 
     expect(screen.getByText("/tmp/b")).toBeInTheDocument();

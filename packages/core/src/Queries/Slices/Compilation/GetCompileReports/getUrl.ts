@@ -1,6 +1,6 @@
 import qs from "qs";
 import { CompileStatus, RangeOperator } from "@inmanta/web-console-core";
-import { Filter } from "@inmanta/web-console-core/Domain/CompileReportFilter";
+import { Filter } from "@inmanta/web-console-core/Domain/compileReportFilter";
 import { urlEncodeParams } from "@inmanta/web-console-core/Queries/Helpers";
 import dayjs from "@inmanta/web-console-core/dayjs";
 import { CompileReportsParams } from "./useGetCompileReports";

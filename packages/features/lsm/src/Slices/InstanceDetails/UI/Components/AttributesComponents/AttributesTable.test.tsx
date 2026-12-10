@@ -1,9 +1,9 @@
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { InstanceAttributeModel, ServiceModel } from "@inmanta/web-console-core";
 import { AttributeSets } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/UI/Utils";
 import { instanceData, serviceModel } from "../../../Test/mockData";
-import { SetupWrapper } from "../../../Test/testSetup";
+import { renderWithInstanceDetailsSetup } from "../../../Test/testSetup";
 import { AttributesTable } from "./AttributesTable";
 
 const setup = (
@@ -13,14 +13,12 @@ const setup = (
   },
   customServiceModel: ServiceModel = serviceModel
 ) => {
-  return render(
-    <SetupWrapper expertMode={false}>
-      <AttributesTable
-        dropdownOptions={dropdownOptions}
-        attributeSets={attributeSets}
-        service={customServiceModel}
-      />
-    </SetupWrapper>
+  return renderWithInstanceDetailsSetup(
+    <AttributesTable
+      dropdownOptions={dropdownOptions}
+      attributeSets={attributeSets}
+      service={customServiceModel}
+    />
   );
 };
 
@@ -75,13 +73,11 @@ describe("AttributesTable", () => {
     });
 
     rerender(
-      <SetupWrapper expertMode={false}>
-        <AttributesTable
-          dropdownOptions={["active_attributes"]}
-          attributeSets={{ active_attributes: { name: "active-name" } }}
-          service={serviceModel}
-        />
-      </SetupWrapper>
+      <AttributesTable
+        dropdownOptions={["active_attributes"]}
+        attributeSets={{ active_attributes: { name: "active-name" } }}
+        service={serviceModel}
+      />
     );
 
     expect(screen.getByText("active-name")).toBeVisible();
@@ -97,15 +93,13 @@ describe("AttributesTable", () => {
       dropdownOptions: string[],
       attributeSets: typeof bothSets | Partial<typeof bothSets>
     ) => (
-      <SetupWrapper expertMode={false}>
-        <AttributesTable
-          dropdownOptions={dropdownOptions}
-          attributeSets={attributeSets}
-          service={serviceModel}
-        />
-      </SetupWrapper>
+      <AttributesTable
+        dropdownOptions={dropdownOptions}
+        attributeSets={attributeSets}
+        service={serviceModel}
+      />
     );
-    const { rerender } = render(renderTable(bothOptions, bothSets));
+    const { rerender } = renderWithInstanceDetailsSetup(renderTable(bothOptions, bothSets));
 
     await userEvent.selectOptions(
       screen.getByRole("combobox", { name: /select-attributeset/i }),

@@ -1,25 +1,24 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-table";
 import { Resource, Sort, words } from "@inmanta/web-console-core";
-import { VersionResourceTablePresenter } from "./VersionResourceTablePresenter";
-import { RowFromVersion, VersionResourceTableRow } from "./VersionResourceTableRow";
+import { VersionResourceTableRow } from "./VersionResourceTableRow";
+import { createVersionResourceTablePresenter } from "./versionResourceTablePresenter";
 
 interface Props {
   version: string;
-  rows: RowFromVersion[];
-  tablePresenter: VersionResourceTablePresenter;
+  resources: Resource.FromVersionResource[];
   sort: Sort.Type<Resource.SortKeyFromVersion>;
   setSort: (sort: Sort.Type<Resource.SortKeyFromVersion>) => void;
 }
 
 export const VersionResourceTable: React.FC<Props> = ({
   version,
-  rows,
-  tablePresenter,
+  resources,
   sort,
   setSort,
   ...props
 }) => {
+  const tablePresenter = useMemo(() => createVersionResourceTablePresenter(), []);
   const onSort: OnSort = (_event, index, order) => {
     setSort({
       name: tablePresenter.getColumnNameForIndex(index) as Resource.SortKeyFromVersion,
@@ -59,7 +58,7 @@ export const VersionResourceTable: React.FC<Props> = ({
           <Th modifier="fitContent" screenReaderText={words("common.emptyColumnHeader")} />
         </Tr>
       </Thead>
-      {rows.map((row) => (
+      {tablePresenter.createRows(resources).map((row) => (
         <VersionResourceTableRow row={row} key={row.id} version={version} />
       ))}
     </Table>

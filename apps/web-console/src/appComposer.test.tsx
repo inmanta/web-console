@@ -1,6 +1,5 @@
 import { Page } from "@patternfly/react-core";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { HttpResponse, http } from "msw";
 import { ServiceModel } from "@inmanta/web-console-core";
@@ -9,14 +8,8 @@ import { lsmFeature } from "@inmanta/web-console-feature-lsm";
 import { defaultServer } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/Test/mockServer";
 import { setupServiceInstanceDetails } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/Test/testSetup";
 import { ServiceInventory } from "@inmanta/web-console-feature-lsm/Slices/Inventory/UI/ServiceInventory";
-import {
-  MockedDependencyProvider,
-  Pagination,
-  Service,
-  ServiceInstance,
-} from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { Pagination, Service, ServiceInstance } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 
 /**
@@ -24,16 +17,11 @@ import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTest
  * app-level tests check that they work together.
  */
 function setup(service: ServiceModel = Service.a) {
-  return (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter initialEntries={["/?env=aaa"]}>
-        <MockedDependencyProvider features={[lsmFeature, composerFeature]}>
-          <Page>
-            <ServiceInventory serviceName={service.name} service={service} />
-          </Page>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  renderWithProviders(
+    <Page>
+      <ServiceInventory serviceName={service.name} service={service} />
+    </Page>,
+    { features: [lsmFeature, composerFeature] }
   );
 }
 
@@ -53,7 +41,7 @@ describe("ServiceInventory with the composer", () => {
   afterAll(() => server.close());
 
   test("ServiceInventory shows enabled composer buttons for root instances ", async () => {
-    render(setup(Service.a));
+    setup(Service.a);
 
     await userEvent.click(await screen.findByRole("button", { name: "AddInstanceToggle" }));
 
@@ -71,7 +59,7 @@ describe("ServiceInventory with the composer", () => {
   });
 
   test("ServiceInventory shows only button to display instance in the composer for non-root", async () => {
-    render(setup({ ...Service.a, owner: "owner" }));
+    setup({ ...Service.a, owner: "owner" });
 
     await userEvent.click(await screen.findByRole("button", { name: "AddInstanceToggle" }));
 
@@ -97,7 +85,7 @@ describe("Instance details with the composer", () => {
   afterAll(() => server.close());
 
   test("GIVEN the instance details page WHEN opening its actions THEN the composer's action is one of them", async () => {
-    render(setupServiceInstanceDetails(false, [lsmFeature, composerFeature]));
+    setupServiceInstanceDetails(false, [lsmFeature, composerFeature]);
 
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })

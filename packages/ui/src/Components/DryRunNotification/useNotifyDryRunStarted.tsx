@@ -7,7 +7,7 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { StartedDryRun } from "@inmanta/web-console-core/Domain/DryRun";
 import { useNavigateTo } from "@inmanta/web-console-core/Routing";
-import { createReportSearch } from "@inmanta/web-console-core/Routing/ReportSearch";
+import { createReportSearch } from "@inmanta/web-console-core/Routing/reportSearch";
 
 /**
  * Options of the "Dry run started" toast.

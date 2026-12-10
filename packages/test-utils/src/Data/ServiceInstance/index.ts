@@ -1,7 +1,7 @@
 import { ServiceInstanceModelWithTargetStates } from "@inmanta/web-console-core";
-import * as Environment from "@inmanta/web-console-test-utils/Data/Environment";
 import * as Service from "@inmanta/web-console-test-utils/Data/Service";
-import * as Attributes from "./Attributes";
+import * as Environment from "@inmanta/web-console-test-utils/Data/environment";
+import * as Attributes from "./attributes";
 
 export const a: ServiceInstanceModelWithTargetStates = {
   id: "service_instance_id_a",

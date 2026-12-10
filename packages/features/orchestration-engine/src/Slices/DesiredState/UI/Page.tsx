@@ -4,7 +4,7 @@ import { ParsedNumber, hasAnySetValue, words } from "@inmanta/web-console-core";
 import { usePaginatedTable } from "@inmanta/web-console-core/Common";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
-import { FilterWithDefaultHandling } from "@inmanta/web-console-core/Domain/DesiredStateFilter";
+import { FilterWithDefaultHandling } from "@inmanta/web-console-core/Domain/desiredStateFilter";
 import {
   useDeleteDesiredStateVersion,
   useGetDesiredStates,
@@ -19,10 +19,9 @@ import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer"
 import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
 import { DesiredStatesTable } from "./DesiredStatesTable";
 import { DesiredStatesTableControls } from "./DesiredStatesTableControls";
-import { createDesiredStatesTablePresenter } from "./DesiredStatesTablePresenter";
 import { ConnectedFilterWidget } from "./FilterWidget";
 import { GetDesiredStatesContext } from "./GetDesiredStatesContext";
-import { CompareSelection, applyFilterDefaults } from "./Utils";
+import { CompareSelection, applyFilterDefaults } from "./utils";
 
 /**
  * The Page component that renders the desired state page.
@@ -30,7 +29,6 @@ import { CompareSelection, applyFilterDefaults } from "./Utils";
  * @returns {React.FC} The rendered desired state page.
  */
 export const Page: React.FC = () => {
-  const tablePresenter = useMemo(() => createDesiredStatesTablePresenter(), []);
   const { triggerModal, closeModal } = useContext(ModalContext);
   const deleteVersion = useDeleteDesiredStateVersion();
   const { notifyError } = useAppAlert();
@@ -156,11 +154,7 @@ export const Page: React.FC = () => {
             ) : (
               <Stack hasGutter style={{ flex: "1 1 auto", minHeight: 0, height: "100%" }}>
                 <StackItem isFilled style={{ minHeight: 0, height: "100%", overflow: "auto" }}>
-                  <DesiredStatesTable
-                    aria-label="DesiredStatesView-Success"
-                    rows={tablePresenter.createRows(data.data)}
-                    tablePresenter={tablePresenter}
-                  />
+                  <DesiredStatesTable aria-label="DesiredStatesView-Success" versions={data.data} />
                 </StackItem>
               </Stack>
             )}

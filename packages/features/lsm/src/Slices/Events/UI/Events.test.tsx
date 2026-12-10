@@ -1,14 +1,12 @@
 import { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import { InstanceEvent } from "@inmanta/web-console-core";
 import { REFETCH_INTERVAL } from "@inmanta/web-console-core/Queries/Helpers";
-import { MockedDependencyProvider, Service } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { Service } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Events } from "./Events";
 
@@ -19,19 +17,9 @@ const axe = configureAxe({
   },
 });
 
-function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider>
-          <Events service={Service.a} instanceId={"4a4a6d14-8cd0-4a16-bc38-4b768eb004e3"} />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return { component };
-}
+const component = (
+  <Events service={Service.a} instanceId={"4a4a6d14-8cd0-4a16-bc38-4b768eb004e3"} />
+);
 
 describe("Events Page", () => {
   const data = [
@@ -78,9 +66,7 @@ describe("Events Page", () => {
         }
       )
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(component);
 
     expect(await screen.findByRole("region", { name: "EventTable-Loading" })).toBeInTheDocument();
 
@@ -108,9 +94,7 @@ describe("Events Page", () => {
       )
     );
 
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(component);
 
     expect(await screen.findByRole("region", { name: "EventTable-Error" })).toBeInTheDocument();
 
@@ -134,9 +118,7 @@ describe("Events Page", () => {
         }
       )
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(component);
 
     expect(await screen.findByRole("grid", { name: "EventTable-Success" })).toBeInTheDocument();
 
@@ -171,9 +153,7 @@ describe("Events Page", () => {
         }
       )
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(component);
 
     expect(await screen.findByRole("generic", { name: "EventTable-Empty" })).toBeInTheDocument();
 
@@ -279,9 +259,7 @@ describe("Events Page", () => {
         }
       )
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(component);
 
     expect(await screen.findAllByLabelText("Event table row")).toHaveLength(1);
 

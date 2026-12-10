@@ -2,8 +2,8 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import * as Service from "@inmanta/web-console-test-utils/Data/Service";
-import * as State from "@inmanta/web-console-test-utils/Data/Service/State";
-import * as Transfer from "@inmanta/web-console-test-utils/Data/Service/Transfer";
+import * as State from "@inmanta/web-console-test-utils/Data/Service/state";
+import * as Transfer from "@inmanta/web-console-test-utils/Data/Service/transfer";
 import { LifecycleTable } from "./LifecycleTable";
 
 test("GIVEN LifecycleTable WHEN a transfer targets a state without annotations THEN the raw state name is shown", () => {

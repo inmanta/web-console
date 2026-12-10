@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { createMockResourceSummary } from "@inmanta/web-console-test-utils/Data/Resource";
+import { createMockResourceSummary } from "@inmanta/web-console-test-utils/Data/resource";
 import { CompoundResourceStatus } from "./CompoundResourceStatus";
 
 describe("CompoundResourceStatus", () => {

@@ -1,31 +1,37 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { Table, Thead, Tr, Th, OnSort } from "@patternfly/react-table";
 import {
-  Row,
+  ServiceInstanceModelWithTargetStates,
   ServiceModel,
   Sort,
   resolveEntityAnnotations,
   words,
 } from "@inmanta/web-console-core";
 import { InstanceRow } from "./InstanceRow";
-import { InventoryTablePresenter } from "./Presenters";
+import { createInventoryTablePresenter } from "./Presenters";
 
 interface Props {
-  rows: Row[];
+  instances: ServiceInstanceModelWithTargetStates[];
   service: ServiceModel;
-  tablePresenter: InventoryTablePresenter;
   sort: Sort.Type;
   setSort: (sort: Sort.Type) => void;
 }
 
 export const InventoryTable: React.FC<Props> = ({
-  rows,
+  instances,
   service,
-  tablePresenter,
   sort,
   setSort,
   ...props
 }) => {
+  const tablePresenter = useMemo(
+    () =>
+      createInventoryTablePresenter(
+        service.service_identity,
+        service.service_identity_display_name
+      ),
+    [service]
+  );
   const onSort: OnSort = (_event, index, order) => {
     setSort({
       name: tablePresenter.getColumnNameForIndex(index) as string,
@@ -74,7 +80,7 @@ export const InventoryTable: React.FC<Props> = ({
           <Th screenReaderText={words("common.emptyColumnHeader")} />
         </Tr>
       </Thead>
-      {rows.map((row) => (
+      {tablePresenter.createRows(instances, service).map((row) => (
         <InstanceRow
           key={row.id.full}
           row={row}

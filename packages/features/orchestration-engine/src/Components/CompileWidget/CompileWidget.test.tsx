@@ -1,30 +1,23 @@
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
-import { EnvironmentDetails, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { EnvironmentDetails } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { CompileWidget } from "./CompileWidget";
 
 function setup({ serverCompileEnabled = true } = {}) {
   const afterTrigger = vi.fn();
 
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <MockedDependencyProvider
-        env={{
-          ...EnvironmentDetails.env,
-          settings: { ...EnvironmentDetails.env.settings, server_compile: serverCompileEnabled },
-        }}
-      >
-        <CompileWidget afterTrigger={afterTrigger} />
-      </MockedDependencyProvider>
-    </QueryClientProvider>
-  );
+  renderWithProviders(<CompileWidget afterTrigger={afterTrigger} />, {
+    env: {
+      ...EnvironmentDetails.env,
+      settings: { ...EnvironmentDetails.env.settings, server_compile: serverCompileEnabled },
+    },
+  });
 
-  return { component, afterTrigger };
+  return { afterTrigger };
 }
 const server = setupTestServer(
   http.post("/api/v1/notify/c85c0a64-ed45-4cba-bdc5-703f65a225f7", async () => {
@@ -40,9 +33,7 @@ describe("CompileWidget", () => {
   });
 
   test("GIVEN CompileButton WHEN clicked THEN triggers recompile", async () => {
-    const { component, afterTrigger } = setup();
-
-    render(component);
+    const { afterTrigger } = setup();
 
     const button = screen.getByRole("button", {
       name: "RecompileButton",
@@ -60,9 +51,7 @@ describe("CompileWidget", () => {
   });
 
   test("GIVEN CompileButton WHEN clicked on toggle and clicked on Update & Recompile option THEN triggers recompile with update", async () => {
-    const { component, afterTrigger } = setup();
-
-    render(component);
+    const { afterTrigger } = setup();
 
     const widget = screen.getByRole("button", { name: "RecompileButton" });
 
@@ -91,9 +80,7 @@ describe("CompileWidget", () => {
   });
 
   test("GIVEN CompileButton WHEN clicked on toggle and clicked on Cleanup & Recompile option THEN triggers recompile with reinstall", async () => {
-    const { component, afterTrigger } = setup();
-
-    render(component);
+    const { afterTrigger } = setup();
 
     const widget = screen.getByRole("button", { name: "RecompileButton" });
 
@@ -122,9 +109,7 @@ describe("CompileWidget", () => {
   });
 
   test("GIVEN CompileButton WHEN recompile clicked THEN toast appears", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const button = screen.getByRole("button", { name: "RecompileButton" });
 
@@ -136,11 +121,9 @@ describe("CompileWidget", () => {
   });
 
   test("GIVEN CompileButton WHEN environmentSetting server_compile is disabled THEN button is disabled", async () => {
-    const { component } = setup({
+    setup({
       serverCompileEnabled: false,
     });
-
-    render(component);
 
     const button = screen.getByRole("button", { name: "RecompileButton" });
 
@@ -148,15 +131,13 @@ describe("CompileWidget", () => {
   });
 
   test("GIVEN CompileButton WHEN recompile fails THEN error message is shown", async () => {
-    const { component } = setup();
-
     server.use(
       http.post("/api/v1/notify/c85c0a64-ed45-4cba-bdc5-703f65a225f7", async () => {
         return HttpResponse.error();
       })
     );
 
-    render(component);
+    setup();
 
     const button = screen.getByRole("button", { name: "RecompileButton" });
 

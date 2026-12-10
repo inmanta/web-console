@@ -1,20 +1,13 @@
 import { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import { RouteFactory, getFeatureRoutes, words } from "@inmanta/web-console-core";
-import * as routing from "@inmanta/web-console-core/Routing/Utils";
+import * as routing from "@inmanta/web-console-core/Routing/utils";
 import { environmentFeature } from "@inmanta/web-console-feature-environment";
-import {
-  Environment,
-  MockedDependencyProvider,
-  Project,
-  stubRoute,
-} from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { Environment, Project, stubRoute } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
 
@@ -34,17 +27,7 @@ const linkedRoutes = [
 ];
 
 function setup(routes: RouteFactory[] = linkedRoutes) {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider features={[environmentFeature]} routes={routes}>
-          <Page />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return { component };
+  renderWithProviders(<Page />, { features: [environmentFeature], routes });
 }
 
 describe("CreateEnvironmentForm", () => {
@@ -67,9 +50,7 @@ describe("CreateEnvironmentForm", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findByRole("button", { name: "submit" })).toBeDisabled();
 
@@ -87,9 +68,7 @@ describe("CreateEnvironmentForm", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("button", {
@@ -109,9 +88,7 @@ describe("CreateEnvironmentForm", () => {
         return HttpResponse.json({ data: [] });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const inputProject = await screen.findByRole("combobox", {
       name: "Project Name-select-toggleFilterInput",
@@ -158,9 +135,7 @@ describe("CreateEnvironmentForm", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(
       await screen.findByRole("combobox", {
@@ -212,9 +187,7 @@ describe("CreateEnvironmentForm", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(
       await screen.findByRole("combobox", {
@@ -287,10 +260,8 @@ describe("CreateEnvironmentForm", () => {
       })
     );
 
-    const { component } = setup();
-
     await act(async () => {
-      render(component);
+      setup();
     });
 
     await userEvent.click(
@@ -347,9 +318,7 @@ describe("CreateEnvironmentForm", () => {
       http.put("/api/v2/project", () => HttpResponse.json({ data: newProject }))
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const projectInput = await screen.findByRole("combobox", {
       name: "Project Name-select-toggleFilterInput",
@@ -383,9 +352,7 @@ describe("CreateEnvironmentForm", () => {
         );
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(
       await screen.findByRole("combobox", {
@@ -423,9 +390,7 @@ describe("CreateEnvironmentForm", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     // Input data
     await userEvent.click(
@@ -476,9 +441,7 @@ describe("CreateEnvironmentForm", () => {
         return HttpResponse.json({ message: "wrong params" }, { status: 400 });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(
       await screen.findByRole("combobox", {
@@ -526,9 +489,7 @@ describe("CreateEnvironmentForm", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(
       await screen.findByRole("combobox", {
@@ -583,9 +544,7 @@ describe("CreateEnvironmentForm", () => {
       })
     );
 
-    const { component } = setup(routes);
-
-    render(component);
+    setup(routes);
 
     await userEvent.click(
       await screen.findByRole("combobox", {

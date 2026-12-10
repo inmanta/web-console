@@ -1,9 +1,9 @@
-import React, { useContext, useMemo } from "react";
+import React, { useContext } from "react";
 import { Stack, StackItem } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
 import { usePaginatedTable } from "@inmanta/web-console-core/Common";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { SortKey } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
+import { SortKey } from "@inmanta/web-console-core/Domain/serviceOrderModel";
 import { useGetOrders } from "@inmanta/web-console-core/Queries/Slices/Order";
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
@@ -12,7 +12,6 @@ import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer"
 import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
 import { OrdersTable } from "./OrdersTable";
 import { OrdersTableControls } from "./OrdersTableControls";
-import { createOrdersTablePresenter } from "./OrdersTablePresenter";
 
 /**
  * The orders page: a paginated list of the service orders.
@@ -20,7 +19,6 @@ import { createOrdersTablePresenter } from "./OrdersTablePresenter";
  * @returns {React.FC} The orders page.
  */
 export const Page: React.FC = () => {
-  const tablePresenter = useMemo(() => createOrdersTablePresenter(), []);
   const { orchestratorProvider } = useContext(DependencyContext);
   const { currentPage, setCurrentPage, pageSize, setPageSize, sort, setSort } = usePaginatedTable<
     undefined,
@@ -74,12 +72,7 @@ export const Page: React.FC = () => {
               style={{ minHeight: 0, height: "100%", overflow: "auto" }}
               aria-label="OrdersView-Success"
             >
-              <OrdersTable
-                rows={tablePresenter.createRows(data.data)}
-                tablePresenter={tablePresenter}
-                sort={sort}
-                setSort={setSort}
-              />
+              <OrdersTable orders={data.data} sort={sort} setSort={setSort} />
             </StackItem>
           </Stack>
         )}

@@ -1,41 +1,35 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-table";
 import { Sort, Parameter } from "@inmanta/web-console-core";
-import { SortKey } from "@inmanta/web-console-core/Domain/ParameterFilter";
+import { SortKey } from "@inmanta/web-console-core/Domain/parameterFilter";
 import { useClassifiedRows } from "@inmanta/web-console-ui/Components/AttributeList";
-import { ParametersTablePresenter } from "./ParametersTablePresenter";
 import { ParametersTableRow } from "./ParametersTableRow";
+import { createParametersTableColumns } from "./parametersTableColumns";
 
 interface Props {
-  tablePresenter: ParametersTablePresenter;
-  rows: Parameter[];
+  parameters: Parameter[];
   sort: Sort.Type<SortKey>;
   setSort: (sort: Sort.Type<SortKey>) => void;
 }
 
-export const ParametersTable: React.FC<Props> = ({
-  tablePresenter,
-  rows,
-  sort,
-  setSort,
-  ...props
-}) => {
+export const ParametersTable: React.FC<Props> = ({ parameters, sort, setSort, ...props }) => {
+  const tableColumns = useMemo(() => createParametersTableColumns(), []);
   const onSort: OnSort = (event, index, order) => {
     setSort({
-      name: tablePresenter.getColumnNameForIndex(index) as SortKey,
+      name: tableColumns.getColumnNameForIndex(index) as SortKey,
       order,
     });
   };
 
-  const { classifiedRows, hasExpandableRows } = useClassifiedRows(rows);
-  const numberOfColumns = tablePresenter.getColumnHeads().length + (hasExpandableRows ? 1 : 0);
+  const { classifiedRows, hasExpandableRows } = useClassifiedRows(parameters);
+  const numberOfColumns = tableColumns.getColumnHeads().length + (hasExpandableRows ? 1 : 0);
 
-  const heads = tablePresenter.getColumnHeads().map(({ apiName, displayName }, columnIndex) => {
-    const sortParams = tablePresenter.getSortableColumnNames().includes(apiName)
+  const heads = tableColumns.getColumnHeads().map(({ apiName, displayName }, columnIndex) => {
+    const sortParams = tableColumns.getSortableColumnNames().includes(apiName)
       ? {
           sort: {
             sortBy: {
-              index: tablePresenter.getIndexForColumnName(sort.name),
+              index: tableColumns.getIndexForColumnName(sort.name),
               direction: sort.order,
             },
             onSort,

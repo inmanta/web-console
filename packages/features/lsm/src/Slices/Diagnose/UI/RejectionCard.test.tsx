@@ -1,12 +1,12 @@
 import { act } from "react";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { CompileError, words, getFeatureRoutes } from "@inmanta/web-console-core";
 import { Rejection } from "@inmanta/web-console-core/Domain/Diagnostics";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
-import { MockedDependencyProvider, stubRoute } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { stubRoute } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { formatLocation, RejectionCard } from "./RejectionCard";
 
 const axe = configureAxe({
@@ -64,13 +64,10 @@ const linkedRoutes = [
 ];
 
 function setup(rejection: Rejection, routes = linkedRoutes) {
-  return (
-    <TestMemoryRouter initialEntries={["/?env=aaa"]}>
-      <MockedDependencyProvider features={[lsmFeature]} routes={routes}>
-        <RejectionCard rejection={rejection} />
-      </MockedDependencyProvider>
-    </TestMemoryRouter>
-  );
+  return renderWithProviders(<RejectionCard rejection={rejection} />, {
+    features: [lsmFeature],
+    routes,
+  });
 }
 
 describe("formatLocation", () => {
@@ -94,7 +91,7 @@ describe("formatLocation", () => {
 
 describe("RejectionCard", () => {
   it("shows the instance version and, for a single error, its message directly without needing to expand anything", () => {
-    render(setup(createRejection()));
+    setup(createRejection());
 
     expect(screen.getByText(words("diagnose.rejection.instanceVersion")(4))).toBeVisible();
 
@@ -105,7 +102,7 @@ describe("RejectionCard", () => {
   });
 
   it("shows an 'N errors' badge and every error's message when there is more than one error", () => {
-    render(setup(createRejection({ errors: twoErrors })));
+    setup(createRejection({ errors: twoErrors }));
 
     expect(screen.getByText(words("diagnose.rejection.errorsCount")(2))).toBeVisible();
 
@@ -116,7 +113,7 @@ describe("RejectionCard", () => {
   it("hides the error details behind a 'Show details' toggle, and reveals type/category/location for the right error on expand", async () => {
     const user = userEvent.setup();
 
-    render(setup(createRejection({ errors: twoErrors })));
+    setup(createRejection({ errors: twoErrors }));
 
     expect(screen.queryByText(twoErrors[0].type)).not.toBeVisible();
     expect(screen.queryByText(twoErrors[1].type)).not.toBeVisible();
@@ -151,7 +148,7 @@ describe("RejectionCard", () => {
     const trace =
       'Traceback (most recent call last):\n  raise DoubleSetException("value set twice")';
 
-    render(setup(createRejection({ trace })));
+    setup(createRejection({ trace }));
 
     const traceToggle = screen.getByRole("button", {
       name: words("diagnose.rejection.traceback"),
@@ -171,7 +168,7 @@ describe("RejectionCard", () => {
   });
 
   it("does not show a traceback toggle when there is no trace", () => {
-    render(setup(createRejection({ trace: undefined })));
+    setup(createRejection({ trace: undefined }));
 
     expect(
       screen.queryByRole("button", { name: words("diagnose.rejection.traceback") })
@@ -179,7 +176,7 @@ describe("RejectionCard", () => {
   });
 
   it("links to the compile report and the model version", async () => {
-    render(setup(createRejection()));
+    setup(createRejection());
 
     await userEvent.click(screen.getByRole("button", { name: "repair-deploy-dropdown" }));
 
@@ -206,7 +203,7 @@ describe("RejectionCard", () => {
   });
 
   it("shows no links without the orchestration engine", () => {
-    render(setup(createRejection(), getFeatureRoutes([lsmFeature])));
+    setup(createRejection(), getFeatureRoutes([lsmFeature]));
 
     expect(screen.getByText("value set twice")).toBeVisible();
     expect(
@@ -215,14 +212,11 @@ describe("RejectionCard", () => {
   });
 
   it("has no accessibility violations, with multiple errors and a traceback, details expanded", async () => {
-    const { container } = render(
-      setup(
-        createRejection({
-          errors: twoErrors,
-          trace:
-            'Traceback (most recent call last):\n  raise DoubleSetException("value set twice")',
-        })
-      )
+    const { container } = setup(
+      createRejection({
+        errors: twoErrors,
+        trace: 'Traceback (most recent call last):\n  raise DoubleSetException("value set twice")',
+      })
     );
 
     const user = userEvent.setup();

@@ -1,5 +1,5 @@
 import { isNotUndefined } from "@inmanta/web-console-core/Language";
-import { isValidOperator, Operator } from "./RangeOperator";
+import { isValidOperator, Operator } from "./rangeOperator";
 
 export interface DateRange {
   date: Date;

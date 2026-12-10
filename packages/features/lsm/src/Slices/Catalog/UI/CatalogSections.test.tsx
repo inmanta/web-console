@@ -1,6 +1,5 @@
 import React, { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import {
@@ -11,9 +10,8 @@ import {
 } from "@inmanta/web-console-core";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
 import { getLabelName } from "@inmanta/web-console-feature-lsm/Components/InstanceSummaryLabels";
-import { MockedDependencyProvider, Service } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { Service } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import {
   aviLoadBalancerCluster,
   aviVirtualIp,
@@ -38,23 +36,17 @@ const axe = configureAxe({
 
 const search = "?env=aaa";
 
-const Component = (serviceModels: ServiceModel[]) => {
-  return (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter initialEntries={["/lsm/catalog" + search]}>
-        <MockedDependencyProvider features={[lsmFeature]}>
-          <CatalogSections
-            sections={createCatalogSections(serviceModels)}
-            ownerNamesOfMatchingServices={new Set()}
-          />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+const setup = (serviceModels: ServiceModel[]) =>
+  renderWithProviders(
+    <CatalogSections
+      sections={createCatalogSections(serviceModels)}
+      ownerNamesOfMatchingServices={new Set()}
+    />,
+    { features: [lsmFeature], initialEntries: ["/lsm/catalog" + search] }
   );
-};
 
 test("GIVEN CatalogSections WHEN no service has a group THEN one list without section headings is shown", async () => {
-  render(Component([Service.a, Service.b]));
+  setup([Service.a, Service.b]);
 
   const list = screen.getByRole("list", { name: words("catalog.title") });
 
@@ -72,7 +64,7 @@ test("GIVEN CatalogSections WHEN no service has a group THEN one list without se
 test("GIVEN CatalogSections WHEN services have groups THEN each group gets a heading with its counts", async () => {
   const networkServices = [router, vpn];
 
-  render(Component([linuxVm, firewall, ...networkServices]));
+  setup([linuxVm, firewall, ...networkServices]);
 
   const headings = screen
     .getAllByRole("heading", { level: 2 })
@@ -107,7 +99,7 @@ test("GIVEN CatalogSections WHEN services have groups THEN each group gets a hea
 });
 
 test("GIVEN CatalogSections WHEN an owner is collapsed THEN a not success label counts the non-success instances below it", async () => {
-  render(Component(deploymentTree));
+  setup(deploymentTree);
 
   const getNotSuccessLabels = () =>
     screen.queryAllByRole("group", {
@@ -172,7 +164,7 @@ test("GIVEN CatalogSections WHEN an owner is collapsed THEN a not success label 
 });
 
 test("GIVEN CatalogSections WHEN services own other services THEN they are nested under their owner and collapsed", async () => {
-  render(Component([linuxVm, ...deploymentTree]));
+  setup([linuxVm, ...deploymentTree]);
 
   const list = screen.getByRole("list", { name: words("catalog.title") });
   const getVisibleServiceNames = () =>
@@ -211,7 +203,7 @@ test("GIVEN CatalogSections WHEN services own other services THEN they are neste
 });
 
 test("GIVEN CatalogSections WHEN a service has entity annotations THEN its title, raw name and description are shown", async () => {
-  render(Component([vpn]));
+  setup([vpn]);
 
   const row = screen.getByTestId(vpn.name + "-item");
 
@@ -226,7 +218,7 @@ test("GIVEN CatalogSections WHEN a service has entity annotations THEN its title
 test("GIVEN CatalogSections WHEN some services have a web_icon THEN the others get a fallback icon", async () => {
   const ownerFirewall: ServiceModel = { ...firewall, owned_entities: [linuxVm.name] };
 
-  render(Component([vpn, ownerFirewall, linuxVm]));
+  setup([vpn, ownerFirewall, linuxVm]);
 
   expect(
     within(screen.getByTestId(vpn.name + "-item")).getByTestId(
@@ -242,7 +234,7 @@ test("GIVEN CatalogSections WHEN some services have a web_icon THEN the others g
 });
 
 test("GIVEN CatalogSections WHEN a service has a web_icon THEN its glyph fills the full-height fixed-width box", async () => {
-  render(Component([vpn]));
+  setup([vpn]);
 
   const svg = screen.getByTestId(String(vpn.entity_annotations?.web_icon)).querySelector("svg");
 
@@ -256,14 +248,14 @@ test("GIVEN CatalogSections WHEN a service has a web_icon THEN its glyph fills t
 });
 
 test("GIVEN CatalogSections WHEN no service has a web_icon THEN no row shows an icon", async () => {
-  render(Component([Service.a, Service.b]));
+  setup([Service.a, Service.b]);
 
   expect(screen.queryByTestId(serviceFallbackIconName)).not.toBeInTheDocument();
   expect(screen.queryByTestId(ownerServiceFallbackIconName)).not.toBeInTheDocument();
 });
 
 test("GIVEN CatalogSections WHEN a service has no annotations THEN its name is shown once with its description", async () => {
-  render(Component([Service.a]));
+  setup([Service.a]);
 
   const row = screen.getByTestId(Service.a.name + "-item");
 
@@ -273,7 +265,7 @@ test("GIVEN CatalogSections WHEN a service has no annotations THEN its name is s
 });
 
 test("GIVEN CatalogSections WHEN a service has no instances THEN its row shows no instance summary", async () => {
-  render(Component([linuxVm, loadBalancer, vpn]));
+  setup([linuxVm, loadBalancer, vpn]);
 
   expect(
     within(screen.getByTestId(linuxVm.name + "-item")).queryByLabelText(
@@ -291,7 +283,7 @@ test("GIVEN CatalogSections WHEN a service has no instances THEN its row shows n
 });
 
 test("GIVEN CatalogSections WHEN service THEN service inventory has correct link", async () => {
-  const { container } = render(Component([Service.a]));
+  const { container } = setup([Service.a]);
 
   const row = screen.getByTestId(Service.a.name + "-item");
 
@@ -302,7 +294,7 @@ test("GIVEN CatalogSections WHEN service THEN service inventory has correct link
 });
 
 test("GIVEN CatalogSections WHEN service THEN service details has correct link", async () => {
-  render(Component([Service.a]));
+  setup([Service.a]);
 
   await userEvent.click(screen.getByLabelText("Actions-dropdown"));
 

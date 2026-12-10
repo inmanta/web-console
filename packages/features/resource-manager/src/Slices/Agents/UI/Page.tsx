@@ -1,9 +1,8 @@
-import React, { useCallback, useContext, useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { Stack, StackItem } from "@patternfly/react-core";
 import { hasAnySetValue, words } from "@inmanta/web-console-core";
 import { usePaginatedTable } from "@inmanta/web-console-core/Common";
-import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { Filter } from "@inmanta/web-console-core/Domain/AgentFilter";
+import { Filter } from "@inmanta/web-console-core/Domain/agentFilter";
 import { useGetAgents } from "@inmanta/web-console-core/Queries/Slices/Agents";
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
@@ -13,7 +12,6 @@ import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer"
 import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
 import { AgentsTable } from "./AgentsTable";
 import { AgentsTableControls } from "./AgentsTableControls";
-import { createAgentsTablePresenter } from "./AgentsTablePresenter";
 import { AgentsActionsButton } from "./Components";
 import { ConnectedFilterWidget } from "./FilterWidget";
 import { GetAgentsContext } from "./GetAgentsContext";
@@ -30,9 +28,6 @@ import { GetAgentsContext } from "./GetAgentsContext";
  * @returns {React.FC} The rendered Agents page.
  */
 export const Page: React.FC = () => {
-  const { environmentHandler } = useContext(DependencyContext);
-  const isHalted = environmentHandler.useIsHalted();
-  const tablePresenter = useMemo(() => createAgentsTablePresenter(isHalted), [isHalted]);
   const { currentPage, setCurrentPage, pageSize, setPageSize, filter, setFilter, sort, setSort } =
     usePaginatedTable<Filter>({
       route: "Agents",
@@ -99,8 +94,7 @@ export const Page: React.FC = () => {
                 <StackItem isFilled style={{ minHeight: 0, height: "100%", overflow: "auto" }}>
                   <AgentsTable
                     aria-label="AgentsView-Success"
-                    rows={tablePresenter.createRows(data.data)}
-                    tablePresenter={tablePresenter}
+                    agents={data.data}
                     sort={sort}
                     setSort={setSort}
                   />

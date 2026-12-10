@@ -11,12 +11,12 @@ import {
 import { InstanceAttributeModel, ServiceInstanceModel, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
-import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
+import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
 import { useNavigateTo } from "@inmanta/web-console-core/Routing";
 import {
   getAvailableStateTargets,
   StateTarget,
-} from "@inmanta/web-console-feature-lsm/Common/StateUtils";
+} from "@inmanta/web-console-feature-lsm/Common/stateUtils";
 import { MarkdownCard } from "@inmanta/web-console-feature-lsm/Components/MarkdownCard";
 import { SetStateButtonDefaults } from "@inmanta/web-console-feature-lsm/Components/MarkdownContainer";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";

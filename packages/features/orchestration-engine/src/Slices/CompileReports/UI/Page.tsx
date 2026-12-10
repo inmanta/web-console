@@ -2,7 +2,7 @@ import React, { useCallback, useMemo, useState } from "react";
 import { Stack, StackItem } from "@patternfly/react-core";
 import { hasAnySetValue, words } from "@inmanta/web-console-core";
 import { usePaginatedTable } from "@inmanta/web-console-core/Common";
-import { Filter } from "@inmanta/web-console-core/Domain/CompileReportFilter";
+import { Filter } from "@inmanta/web-console-core/Domain/compileReportFilter";
 import { useGetCompileReports } from "@inmanta/web-console-core/Queries/Slices/Compilation";
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
@@ -12,7 +12,6 @@ import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer"
 import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
 import { CompileReportsTable } from "./CompileReportsTable";
 import { CompileReportsTableControls } from "./CompileReportsTableControls";
-import { createCompileReportsTablePresenter } from "./CompileReportsTablePresenter";
 import { ConnectedFilterWidget } from "./FilterWidget";
 
 /**
@@ -21,7 +20,6 @@ import { ConnectedFilterWidget } from "./FilterWidget";
  * @returns {React.FC} The compile reports page.
  */
 export const Page: React.FC = () => {
-  const tablePresenter = useMemo(() => createCompileReportsTablePresenter(), []);
   const { currentPage, setCurrentPage, pageSize, setPageSize, filter, setFilter, sort, setSort } =
     usePaginatedTable<Filter>({
       route: "CompileReports",
@@ -92,8 +90,7 @@ export const Page: React.FC = () => {
               <StackItem isFilled style={{ minHeight: 0, height: "100%", overflow: "auto" }}>
                 <CompileReportsTable
                   aria-label="CompileReportsView-Success"
-                  rows={tablePresenter.createRows(data.data)}
-                  tablePresenter={tablePresenter}
+                  reports={data.data}
                   sort={sort}
                   setSort={setSort}
                 />

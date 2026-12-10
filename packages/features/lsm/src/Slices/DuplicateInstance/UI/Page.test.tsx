@@ -9,20 +9,14 @@ vi.mock("react-router", async (importOriginal) => {
 });
 
 import { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
-import {
-  MockedDependencyProvider,
-  Service,
-  ServiceInstance,
-} from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { Service, ServiceInstance } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
 
@@ -40,17 +34,7 @@ vi.mock("@inmanta/web-console-core/Queries/Slices/ServiceInstance/PostInstance",
 }));
 
 function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider features={[lsmFeature]}>
-          <Page />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return { component };
+  renderWithProviders(<Page />, { features: [lsmFeature] });
 }
 
 describe("DuplicateInstancePage", () => {
@@ -87,9 +71,7 @@ describe("DuplicateInstancePage", () => {
         }
       )
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("region", { name: "DuplicateInstance-Failed" })
@@ -113,9 +95,7 @@ describe("DuplicateInstancePage", () => {
         }
       )
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("region", { name: "DuplicateInstance-Loading" })
@@ -197,9 +177,7 @@ describe("DuplicateInstancePage", () => {
       )
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("generic", { name: "DuplicateInstance-Success" })
@@ -286,9 +264,7 @@ describe("DuplicateInstancePage", () => {
       )
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("generic", { name: "DuplicateInstance-Success" })
@@ -371,9 +347,7 @@ describe("DuplicateInstancePage", () => {
       )
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(
       await screen.findByRole("generic", { name: "DuplicateInstance-Success" })

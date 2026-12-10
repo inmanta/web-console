@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { ExtensionPointRegistry, isLinkActionVisible, LinkAction } from "@inmanta/web-console-core";
-import { DependencyContext } from "./Dependency";
+import { DependencyContext } from "./dependency";
 
 /**
  * Returns what the features of the app contribute to an extension point, in the order of the

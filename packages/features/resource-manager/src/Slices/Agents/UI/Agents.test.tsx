@@ -1,14 +1,12 @@
 import { act } from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { delay, http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
 import * as AgentsMock from "@inmanta/web-console-feature-resource-manager/Slices/Agents/Test/mockData";
-import { EnvironmentDetails, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { EnvironmentDetails } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
 
@@ -20,17 +18,7 @@ const axe = configureAxe({
 });
 
 function setup(halted: boolean = false) {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider env={{ ...EnvironmentDetails.env, halted }}>
-          <Page />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return { component };
+  renderWithProviders(<Page />, { env: { ...EnvironmentDetails.env, halted } });
 }
 
 describe("Agents", () => {
@@ -61,9 +49,7 @@ describe("Agents", () => {
         });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findByRole("region", { name: "AgentsView-Loading" })).toBeInTheDocument();
 
@@ -87,9 +73,7 @@ describe("Agents", () => {
         return HttpResponse.json({ message: "something went wrong" }, { status: 500 });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findByRole("region", { name: "AgentsView-Error" })).toBeInTheDocument();
 
@@ -109,9 +93,7 @@ describe("Agents", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findByRole("grid", { name: "AgentsView-Success" })).toBeInTheDocument();
 
@@ -138,9 +120,7 @@ describe("Agents", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const initialRows = await screen.findAllByRole("row", {
       name: "Agents Table Row",
@@ -181,9 +161,7 @@ describe("Agents", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const initialRows = await screen.findAllByRole("row", {
       name: "Agents Table Row",
@@ -229,9 +207,7 @@ describe("Agents", () => {
         return HttpResponse.json(data);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(await screen.findByRole("button", { name: /Filters/i }));
 
@@ -281,9 +257,7 @@ describe("Agents", () => {
         return HttpResponse.json(data);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(await screen.findByRole("button", { name: /Filters/i }));
 
@@ -329,9 +303,7 @@ describe("Agents", () => {
         return HttpResponse.json(AgentsMock.agentsResponse);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const rows = await screen.findAllByRole("row", {
       name: "Agents Table Row",
@@ -357,9 +329,7 @@ describe("Agents", () => {
         return HttpResponse.json(AgentsMock.agentsResponse);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const tableHeaders = await screen.findAllByRole("columnheader");
 
@@ -388,9 +358,7 @@ describe("Agents", () => {
         return HttpResponse.json(data);
       })
     );
-    const { component } = setup(true);
-
-    render(component);
+    setup(true);
 
     const onResumeToggle = await screen.findByRole("switch", {
       name: "aws-on-resume-toggle",
@@ -430,9 +398,7 @@ describe("Agents", () => {
       })
     );
 
-    const { component } = setup(true);
-
-    render(component);
+    setup(true);
 
     await act(async () => {
       const results = await axe(document.body);
@@ -465,9 +431,7 @@ describe("Agents", () => {
         return HttpResponse.json(AgentsMock.agentsResponse);
       })
     );
-    const { component } = setup(true);
-
-    render(component);
+    setup(true);
 
     const tableHeaders = await screen.findAllByRole("columnheader");
 
@@ -509,9 +473,7 @@ describe("Agents", () => {
         });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const initialRows = await screen.findAllByRole("row", {
       name: "Agents Table Row",
@@ -543,9 +505,7 @@ describe("Agents", () => {
         return HttpResponse.json(AgentsMock.agentsResponse);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findByRole("button", { name: words("actions") })).toBeVisible();
 
@@ -571,9 +531,7 @@ describe("Agents", () => {
         return HttpResponse.json(data);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(await screen.findByRole("button", { name: words("actions") }));
 

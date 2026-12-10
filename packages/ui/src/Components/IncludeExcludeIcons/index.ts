@@ -1,1 +1,1 @@
-export * from "./IncludeExcludeIcons";
+export * from "./includeExcludeIcons";

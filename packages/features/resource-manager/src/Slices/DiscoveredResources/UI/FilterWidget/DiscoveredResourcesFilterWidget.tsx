@@ -2,7 +2,7 @@ import React, { memo } from "react";
 import { Divider, Form, Stack, StackItem, Title } from "@patternfly/react-core";
 import { hasAnySetValue, words } from "@inmanta/web-console-core";
 import { useUrlStateWithFilter } from "@inmanta/web-console-core/Common";
-import { Filter } from "@inmanta/web-console-core/Domain/DiscoveredResourceFilter";
+import { Filter } from "@inmanta/web-console-core/Domain/discoveredResourceFilter";
 import { AddableTextInput } from "@inmanta/web-console-ui/Components/AddableTextInput";
 import {
   ActiveFilterGroup,

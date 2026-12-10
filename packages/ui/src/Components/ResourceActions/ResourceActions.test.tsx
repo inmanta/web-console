@@ -1,7 +1,6 @@
 import { useLocation } from "react-router";
 import { Page } from "@patternfly/react-core";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import {
@@ -17,15 +16,10 @@ import { StartedDryRun } from "@inmanta/web-console-core/Domain/DryRun";
 import { NonEmptyArray } from "@inmanta/web-console-core/Language";
 import { SearchHelper } from "@inmanta/web-console-core/Routing";
 import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
-import {
-  EnvironmentDetails,
-  MockedDependencyProvider,
-  stubRoute,
-} from "@inmanta/web-console-test-utils";
-import * as DesiredStatesMock from "@inmanta/web-console-test-utils/Data/DesiredStateVersions";
-import { historyData } from "@inmanta/web-console-test-utils/Data/InstanceHistory";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { EnvironmentDetails, stubRoute } from "@inmanta/web-console-test-utils";
+import * as DesiredStatesMock from "@inmanta/web-console-test-utils/Data/desiredStateVersions";
+import { historyData } from "@inmanta/web-console-test-utils/Data/instanceHistory";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
 import { ResourceActionScope } from "./ResourceActionConfirmModal";
@@ -133,24 +127,18 @@ function setup(
     modelVersionSource = ModelVersionSourceImpl,
   }: { registeredRoutes?: RouteFactory[]; modelVersionSource?: ModelVersionSource } = {}
 ) {
-  return (
-    <QueryClientProvider client={testClient}>
-      {/* Starts with page state next to the environment, to check what a link keeps. */}
-      <TestMemoryRouter
-        initialEntries={[`/?env=${EnvironmentDetails.env.id}&state.Resources.pageSize=50`]}
-      >
-        <MockedDependencyProvider
-          env={EnvironmentDetails.env}
-          routes={registeredRoutes}
-          modelVersionSource={modelVersionSource}
-        >
-          <Page>
-            <LocationDisplay />
-            <ResourceActions {...props} />
-          </Page>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  return renderWithProviders(
+    <Page>
+      <LocationDisplay />
+      <ResourceActions {...props} />
+    </Page>,
+    {
+      // Starts with page state next to the environment, to check what a link keeps.
+      initialEntries: [`/?env=${EnvironmentDetails.env.id}&state.Resources.pageSize=50`],
+      env: EnvironmentDetails.env,
+      routes: registeredRoutes,
+      modelVersionSource,
+    }
   );
 }
 
@@ -172,7 +160,7 @@ describe("ResourceActions", () => {
       })
     );
 
-    render(setup());
+    setup();
 
     await userEvent.click(screen.getByRole("button", { name: deployLabel }));
 
@@ -192,7 +180,7 @@ describe("ResourceActions", () => {
       })
     );
 
-    render(setup());
+    setup();
 
     await userEvent.click(screen.getByRole("button", { name: toggleLabel }));
     await userEvent.click(screen.getByRole("menuitem", { name: new RegExp(repairLabel, "i") }));
@@ -211,7 +199,7 @@ describe("ResourceActions", () => {
       })
     );
 
-    render(setup());
+    setup();
 
     await userEvent.click(screen.getByRole("button", { name: toggleLabel }));
     await userEvent.click(screen.getByRole("menuitem", { name: new RegExp(repairLabel, "i") }));
@@ -240,7 +228,7 @@ describe("ResourceActions", () => {
       })
     );
 
-    render(setup({ scopes: filteredScopes, tooltips }));
+    setup({ scopes: filteredScopes, tooltips });
 
     await userEvent.click(screen.getByRole("button", { name: deployLabel }));
 
@@ -267,7 +255,7 @@ describe("ResourceActions", () => {
       })
     );
 
-    render(setup({ scopes: filteredScopes, tooltips }));
+    setup({ scopes: filteredScopes, tooltips });
 
     await userEvent.click(screen.getByRole("button", { name: deployLabel }));
 
@@ -313,7 +301,7 @@ describe("ResourceActions", () => {
       })
     );
 
-    render(setup({ scopes: instanceScopes, tooltips }));
+    setup({ scopes: instanceScopes, tooltips });
 
     await userEvent.click(screen.getByRole("button", { name: deployLabel }));
 
@@ -357,7 +345,7 @@ describe("ResourceActions", () => {
       },
     ];
 
-    render(setup({ scopes: emptyThenFull, tooltips }));
+    setup({ scopes: emptyThenFull, tooltips });
 
     await userEvent.click(screen.getByRole("button", { name: deployLabel }));
 
@@ -400,7 +388,7 @@ describe("ResourceActions", () => {
       },
     ];
 
-    render(setup({ scopes: mixedScopes, tooltips }));
+    setup({ scopes: mixedScopes, tooltips });
 
     await userEvent.click(screen.getByRole("button", { name: deployLabel }));
 
@@ -444,7 +432,7 @@ describe("ResourceActions", () => {
 
     // The filter is passed through unchanged; an orphan filter reaches the backend (which rejects it
     // and surfaces an error toast) rather than being silently rewritten here.
-    render(setup({ scopes: orphanScope, tooltips }));
+    setup({ scopes: orphanScope, tooltips });
 
     await userEvent.click(screen.getByRole("button", { name: deployLabel }));
 
@@ -460,14 +448,14 @@ describe("ResourceActions", () => {
   });
 
   test("WHEN a disabledReason is given THEN the control is disabled", async () => {
-    render(setup({ filter, disabledReason: "nope", tooltips }));
+    setup({ filter, disabledReason: "nope", tooltips });
 
     expect(screen.getByRole("button", { name: toggleLabel })).toBeDisabled();
     expect(screen.getByRole("button", { name: deployLabel })).toBeDisabled();
   });
 
   test("WHEN the actions are hovered THEN they show the tooltips the page passed in", async () => {
-    render(setup());
+    setup();
 
     await userEvent.hover(screen.getByText(deployLabel));
     expect(await screen.findByRole("tooltip")).toHaveTextContent(tooltips.deploy);
@@ -524,7 +512,7 @@ describe("ResourceActions", () => {
     };
 
     test("WHEN Dry run is chosen on a single resource THEN it opens the version field without scopes and dry-runs the filter", async () => {
-      render(setup());
+      setup();
 
       const dialog = await openDryRun();
 
@@ -538,13 +526,11 @@ describe("ResourceActions", () => {
     test("WHEN instance labels are given THEN the dry run stores the labels of the instances its filter names", async () => {
       const instanceFilter: ResourceActionFilter = { isOrphan: false, serviceInstance: ["abc"] };
 
-      render(
-        setup({
-          filter: instanceFilter,
-          instanceLabels: { abc: "cpe-1", def: "cpe-2" },
-          tooltips,
-        })
-      );
+      setup({
+        filter: instanceFilter,
+        instanceLabels: { abc: "cpe-1", def: "cpe-2" },
+        tooltips,
+      });
 
       const dialog = await openDryRun();
 
@@ -559,7 +545,7 @@ describe("ResourceActions", () => {
     });
 
     test("WHEN a dry run starts THEN its toast links to its report", async () => {
-      render(setup());
+      setup();
 
       const dialog = await openDryRun();
 
@@ -598,7 +584,7 @@ describe("ResourceActions", () => {
         })
       );
 
-      render(setup());
+      setup();
 
       const dialog = await openDryRun();
 
@@ -617,7 +603,7 @@ describe("ResourceActions", () => {
     });
 
     test("GIVEN the Compliance Check route is not registered WHEN a dry run starts THEN its toast has no report link", async () => {
-      render(setup({ filter, tooltips }, { registeredRoutes: [] }));
+      setup({ filter, tooltips }, { registeredRoutes: [] });
 
       const dialog = await openDryRun();
 
@@ -632,7 +618,7 @@ describe("ResourceActions", () => {
     });
 
     test("WHEN another model version is selected THEN the dry run runs against that model version", async () => {
-      render(setup({ scopes: filteredScopes, tooltips }));
+      setup({ scopes: filteredScopes, tooltips });
 
       const dialog = await openDryRun();
 
@@ -657,19 +643,17 @@ describe("ResourceActions", () => {
         compliance: { eq: [Resource.COMPLIANCE.non_compliant] },
       };
 
-      render(
-        setup({
-          scopes: [
-            {
-              id: "filtered",
-              title: words("resources.resourceActions.confirm.filtered.title"),
-              filter: statusFilter,
-              count: 3,
-            },
-          ],
-          tooltips,
-        })
-      );
+      setup({
+        scopes: [
+          {
+            id: "filtered",
+            title: words("resources.resourceActions.confirm.filtered.title"),
+            filter: statusFilter,
+            count: 3,
+          },
+        ],
+        tooltips,
+      });
 
       const dialog = await openDryRun();
 
@@ -691,19 +675,17 @@ describe("ResourceActions", () => {
       // be rejected.
       const unsetFilter: ResourceActionFilter = { agent: { eq: ["internal"] } };
 
-      render(
-        setup({
-          scopes: [
-            {
-              id: "filtered",
-              title: words("resources.resourceActions.confirm.filtered.title"),
-              filter: unsetFilter,
-              count: 3,
-            },
-          ],
-          tooltips,
-        })
-      );
+      setup({
+        scopes: [
+          {
+            id: "filtered",
+            title: words("resources.resourceActions.confirm.filtered.title"),
+            filter: unsetFilter,
+            count: 3,
+          },
+        ],
+        tooltips,
+      });
 
       const dialog = await openDryRun();
 
@@ -715,7 +697,7 @@ describe("ResourceActions", () => {
     });
 
     test("WHEN the version select is opened with the keyboard THEN the search box has focus and Down moves to the first version", async () => {
-      render(setup({ scopes: filteredScopes, tooltips }));
+      setup({ scopes: filteredScopes, tooltips });
 
       const dialog = await openDryRun();
 
@@ -730,7 +712,7 @@ describe("ResourceActions", () => {
     });
 
     test("WHEN the list is scrolled to its end THEN the next versions load", async () => {
-      render(setup({ scopes: filteredScopes, tooltips }));
+      setup({ scopes: filteredScopes, tooltips });
 
       const dialog = await openDryRun();
 
@@ -750,16 +732,14 @@ describe("ResourceActions", () => {
     test("WHEN digits of a loaded version are searched THEN the list narrows to it without a lookup", async () => {
       const useModelVersion = vi.fn(ModelVersionSourceImpl.useModelVersion);
 
-      render(
-        setup(
-          { scopes: filteredScopes, tooltips },
-          {
-            modelVersionSource: {
-              ...ModelVersionSourceImpl,
-              useModelVersion,
-            },
-          }
-        )
+      setup(
+        { scopes: filteredScopes, tooltips },
+        {
+          modelVersionSource: {
+            ...ModelVersionSourceImpl,
+            useModelVersion,
+          },
+        }
       );
 
       const dialog = await openDryRun();
@@ -805,7 +785,7 @@ describe("ResourceActions", () => {
       );
       const oldestModelVersion = notLoadedModelVersions[notLoadedModelVersions.length - 1].version;
 
-      render(setup({ scopes: filteredScopes, tooltips }));
+      setup({ scopes: filteredScopes, tooltips });
 
       const dialog = await openDryRun();
 
@@ -821,7 +801,7 @@ describe("ResourceActions", () => {
     test("WHEN a version that isn't loaded is searched THEN it is looked up and can be selected", async () => {
       const oldestModelVersion = notLoadedModelVersions[notLoadedModelVersions.length - 1].version;
 
-      render(setup({ scopes: filteredScopes, tooltips }));
+      setup({ scopes: filteredScopes, tooltips });
 
       const dialog = await openDryRun();
 
@@ -914,7 +894,7 @@ describe("ResourceActions", () => {
       });
 
       const openInstanceDryRun = async () => {
-        render(setup({ scopes: instanceScopes, tooltips, instance, instanceLabels }));
+        setup({ scopes: instanceScopes, tooltips, instance, instanceLabels });
 
         await userEvent.click(screen.getByRole("button", { name: toggleLabel }));
         await userEvent.click(screen.getByRole("menuitem", { name: new RegExp(dryRunLabel, "i") }));

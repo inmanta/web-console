@@ -2,7 +2,7 @@ import React, { useRef, useState } from "react";
 import { Tbody, Td, Tr } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
 import { useExpansion } from "@inmanta/web-console-core/Common";
-import { ResourceHistoryRow } from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/Core/Types";
+import { ResourceHistoryRow } from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/Core/types";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
 import { scrollRowIntoView } from "@inmanta/web-console-ui/Utils";
 import { TabKey, Tabs } from "./Tabs";

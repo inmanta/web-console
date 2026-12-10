@@ -1,0 +1,165 @@
+import { waitFor } from "@testing-library/react";
+import { HttpResponse, http } from "msw";
+import { ServiceInstanceModel } from "@inmanta/web-console-core";
+import { renderHookWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
+import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
+import { testInstance } from "./Test/serviceInstances";
+import { childModel, testService } from "./Test/services";
+import { useGetInstanceWithRelations } from "./useGetInstanceWithRelations";
+
+export const server = setupTestServer(
+  http.get("/lsm/v1/service_inventory", async (params) => {
+    if (params.request.url.match(/test_id/)) {
+      return HttpResponse.json({
+        data: {
+          ...testInstance,
+          id: "test_id",
+          referenced_by: ["test_mpn_id"],
+        },
+      });
+    }
+
+    if (params.request.url.match(/child_id/)) {
+      return HttpResponse.json({
+        data: {
+          id: "child_id",
+          environment: "env",
+          service_entity: "child-service",
+          version: 4,
+          config: {},
+          state: "up",
+          candidate_attributes: null,
+          active_attributes: {
+            name: "child-test",
+            service_id: "123523534623",
+            parent_entity: "test_mpn_id",
+            should_deploy_fail: false,
+          },
+          rollback_attributes: null,
+          created_at: "2023-09-19T14:40:08.999123",
+          last_updated: "2023-09-19T14:40:36.178723",
+          callback: [],
+          deleted: false,
+          deployment_progress: null,
+          service_identity_attribute_value: "child-test",
+          referenced_by: [],
+        },
+      });
+    }
+
+    return HttpResponse.json({
+      data: { ...testInstance, id: "test_mpn_id" },
+    });
+  })
+);
+
+describe("useGetInstanceWithRelations", () => {
+  // Establish API mocking before all tests.
+  beforeAll(() => server.listen());
+  // Reset any request handlers that we may add during the tests,
+  // so they don't affect other tests.
+  afterEach(() => server.resetHandlers());
+  // Clean up after the tests are finished.
+  afterAll(() => server.close());
+  test("if the fetched instance has referenced instance(s), then query will return the given instance with that related instance(s)", async () => {
+    const { result } = renderHookWithProviders(() =>
+      useGetInstanceWithRelations("test_id", false, testService).useOneTime()
+    );
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    expect(result.current.data).toBeDefined();
+    expect(result.current.data?.instance.id).toEqual("test_id");
+    expect(result.current.data?.interServiceRelations).toHaveLength(1);
+    expect((result.current.data?.interServiceRelations as ServiceInstanceModel[])[0].id).toEqual(
+      "test_mpn_id"
+    );
+  });
+
+  test("if the fetched instance has inter-service relation(s) in the model, then query will return the given instance with that related instance(s)", async () => {
+    const { result } = renderHookWithProviders(() =>
+      useGetInstanceWithRelations("child_id", false, childModel).useOneTime()
+    );
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    expect(result.current.data).toBeDefined();
+    expect(result.current.data?.instance.id).toEqual("child_id");
+    expect(result.current.data?.interServiceRelations).toHaveLength(1);
+    expect((result.current.data?.interServiceRelations as ServiceInstanceModel[])[0].id).toEqual(
+      "test_mpn_id"
+    );
+  });
+
+  test("if the fetched instance has inter-service relation(s) in the model, and they are stored in the array in the instance, then query will return the given instance with that related instance(s)", async () => {
+    server.use(
+      http.get("/lsm/v1/service_inventory", async (params) => {
+        if (params.request.url.match(/test_id/)) {
+          return HttpResponse.json({
+            data: {
+              ...testInstance,
+              id: "test_id",
+              referenced_by: ["test_mpn_id"],
+            },
+          });
+        }
+
+        if (params.request.url.match(/child_id/)) {
+          return HttpResponse.json({
+            data: {
+              id: "child_id",
+              environment: "env",
+              service_entity: "child-service",
+              version: 4,
+              config: {},
+              state: "up",
+              candidate_attributes: null,
+              active_attributes: {
+                name: "child-test",
+                service_id: "123523534623",
+                parent_entity: ["test_mpn_id"],
+                should_deploy_fail: false,
+              },
+              rollback_attributes: null,
+              created_at: "2023-09-19T14:40:08.999123",
+              last_updated: "2023-09-19T14:40:36.178723",
+              callback: [],
+              deleted: false,
+              deployment_progress: null,
+              service_identity_attribute_value: "child-test",
+              referenced_by: [],
+            },
+          });
+        }
+
+        return HttpResponse.json({
+          data: { ...testInstance, id: "test_mpn_id" },
+        });
+      })
+    );
+    const { result } = renderHookWithProviders(() =>
+      useGetInstanceWithRelations("child_id", false, childModel).useOneTime()
+    );
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    expect(result.current.data).toBeDefined();
+    expect(result.current.data?.instance.id).toEqual("child_id");
+    expect(result.current.data?.interServiceRelations).toHaveLength(1);
+    expect((result.current.data?.interServiceRelations as ServiceInstanceModel[])[0].id).toEqual(
+      "test_mpn_id"
+    );
+  });
+
+  test("when instance returned has not referenced instance(s), then the query will return the given instance without interServiceRelations", async () => {
+    const { result } = renderHookWithProviders(() =>
+      useGetInstanceWithRelations("test_mpn_id", false, testService).useOneTime()
+    );
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    expect(result.current.data).toBeDefined();
+    expect(result.current.data?.instance.id).toEqual("test_mpn_id");
+    expect(result.current.data?.interServiceRelations).toHaveLength(0);
+  });
+});

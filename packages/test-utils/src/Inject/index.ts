@@ -1,4 +1,3 @@
-export * from "./dependencies";
+export * from "./Dependencies";
 export * from "./AuthTestWrapper";
 export * from "./stubRoute";
-export * from "./uiProviders";

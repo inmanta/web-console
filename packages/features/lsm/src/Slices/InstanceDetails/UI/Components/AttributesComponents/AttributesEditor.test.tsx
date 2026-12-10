@@ -1,12 +1,12 @@
 import { UseInfiniteQueryResult, UseQueryResult } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { InstanceAttributeModel, ServiceModel } from "@inmanta/web-console-core";
-import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
+import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
 import { InstanceDetailsContext } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/Core/Context";
 import { AttributeSets } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/UI/Utils";
 import { instanceData } from "../../../Test/mockData";
-import { SetupWrapper } from "../../../Test/testSetup";
+import { renderWithInstanceDetailsSetup } from "../../../Test/testSetup";
 import { AttributesEditor } from "./AttributesEditor";
 
 // Monaco can't run in happy-dom, so the editor is stubbed to capture the data it receives.
@@ -22,22 +22,20 @@ const setup = (
   dropdownOptions: string[],
   attributeSets: Partial<Record<AttributeSets, InstanceAttributeModel>>
 ) => (
-  <SetupWrapper expertMode={false}>
-    <InstanceDetailsContext.Provider
-      value={{
-        instance: instanceData,
-        logsQuery: {} as UseInfiniteQueryResult<InstanceLog[], Error>,
-        serviceModelQuery: {} as UseQueryResult<ServiceModel, Error>,
-      }}
-    >
-      <AttributesEditor
-        dropdownOptions={dropdownOptions}
-        attributeSets={attributeSets}
-        serviceName={instanceData.service_entity}
-        selectedVersion={String(instanceData.version)}
-      />
-    </InstanceDetailsContext.Provider>
-  </SetupWrapper>
+  <InstanceDetailsContext.Provider
+    value={{
+      instance: instanceData,
+      logsQuery: {} as UseInfiniteQueryResult<InstanceLog[], Error>,
+      serviceModelQuery: {} as UseQueryResult<ServiceModel, Error>,
+    }}
+  >
+    <AttributesEditor
+      dropdownOptions={dropdownOptions}
+      attributeSets={attributeSets}
+      serviceName={instanceData.service_entity}
+      selectedVersion={String(instanceData.version)}
+    />
+  </InstanceDetailsContext.Provider>
 );
 
 describe("AttributesEditor", () => {
@@ -47,7 +45,7 @@ describe("AttributesEditor", () => {
 
   // When switching versions, the previously selected attribute set may not exist in the new version's dropdown.
   it("falls back to first option when selected set is removed from dropdown", async () => {
-    const { rerender } = render(
+    const { rerender } = renderWithInstanceDetailsSetup(
       setup(["active_attributes", "candidate_attributes"], {
         active_attributes: { name: "active-name" },
         candidate_attributes: { name: "candidate-name" },
@@ -70,7 +68,7 @@ describe("AttributesEditor", () => {
       active_attributes: { name: "active-name" },
       candidate_attributes: { name: "candidate-name" },
     };
-    const { rerender } = render(setup(bothOptions, bothSets));
+    const { rerender } = renderWithInstanceDetailsSetup(setup(bothOptions, bothSets));
 
     const select = screen.getByRole("combobox", { name: /select-attributeset/i });
 
@@ -88,7 +86,7 @@ describe("AttributesEditor", () => {
   it("passes the selected attribute set to the editor", async () => {
     const candidate = { name: "candidate-name" };
 
-    render(
+    renderWithInstanceDetailsSetup(
       setup(["active_attributes", "candidate_attributes"], {
         active_attributes: { name: "active-name" },
         candidate_attributes: candidate,

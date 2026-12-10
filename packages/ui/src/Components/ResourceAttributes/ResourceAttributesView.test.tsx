@@ -1,12 +1,9 @@
 import React from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { AttributeClassifier, useExpansion } from "@inmanta/web-console-core/Common";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { referenceAttributes } from "@inmanta/web-console-test-utils/Data/References";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { referenceAttributes } from "@inmanta/web-console-test-utils/Data/references";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ResourceAttributesView } from "./ResourceAttributesView";
 
 const classifier = new AttributeClassifier();
@@ -24,19 +21,8 @@ const View: React.FC = () => {
   );
 };
 
-const renderView = () =>
-  render(
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider>
-          <View />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
 test("the JSON view shows the attributes verbatim, machinery included", async () => {
-  renderView();
+  renderWithProviders(<View />);
 
   await userEvent.click(screen.getByRole("button", { name: "JSON" }));
 
@@ -47,7 +33,7 @@ test("the JSON view shows the attributes verbatim, machinery included", async ()
 });
 
 test("toggling back to Structured restores the structured view", async () => {
-  renderView();
+  renderWithProviders(<View />);
 
   await userEvent.click(screen.getByRole("button", { name: "JSON" }));
   await userEvent.click(screen.getByRole("button", { name: "Structured" }));

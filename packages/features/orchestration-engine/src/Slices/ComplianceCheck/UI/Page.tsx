@@ -14,7 +14,7 @@ import { useUrlStateWithString } from "@inmanta/web-console-core/Common";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { useGetDryRuns } from "@inmanta/web-console-core/Queries/Slices/DryRun";
 import { useRouteParams } from "@inmanta/web-console-core/Routing";
-import { REPORT_URL_STATE_KEY } from "@inmanta/web-console-core/Routing/ReportSearch";
+import { REPORT_URL_STATE_KEY } from "@inmanta/web-console-core/Routing/reportSearch";
 import { SelectReportAction, TriggerDryRunAction } from "./Components";
 import { DiffPageSection } from "./DiffPageSection";
 

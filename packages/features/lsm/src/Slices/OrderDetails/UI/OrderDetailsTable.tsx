@@ -1,24 +1,20 @@
-import React, { useRef } from "react";
+import React, { useMemo, useRef } from "react";
 import { Table, TableVariant, Tbody, Th, Thead, Tr } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
 import { useExpansion } from "@inmanta/web-console-core/Common";
-import { ServiceOrderItem } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
+import { ServiceOrderItem } from "@inmanta/web-console-core/Domain/serviceOrderModel";
 import { OrderDetailsRow } from "./OrderDetailsRow";
-import { OrderDetailsTablePresenter } from "./OrderDetailsTablePresenter";
+import { createOrderDetailsTableColumns } from "./orderDetailsTableColumns";
 
 interface Props {
-  tablePresenter: OrderDetailsTablePresenter;
-  rows: ServiceOrderItem[];
+  orderItems: ServiceOrderItem[];
 }
 
 /**
- * OrderDetailsTable Component
- *
- * @param tablePresenter  OrderDetailsTablePresenter
- * @param rows ServiceOrderItem[]
- * @returns ReactNode
+ * The table of the items of a service order, each expandable to its details.
  */
-export const OrderDetailsTable: React.FC<Props> = ({ tablePresenter, rows, ...props }) => {
+export const OrderDetailsTable: React.FC<Props> = ({ orderItems, ...props }) => {
+  const tableColumns = useMemo(() => createOrderDetailsTableColumns(), []);
   const [isExpanded, onExpansion, expand] = useExpansion();
   const rowRefs = useRef<Record<string, HTMLTableRowElement | null>>({});
 
@@ -57,7 +53,7 @@ export const OrderDetailsTable: React.FC<Props> = ({ tablePresenter, rows, ...pr
     }
   };
 
-  const heads = tablePresenter.getColumnHeads().map(({ apiName, displayName }) => {
+  const heads = tableColumns.getColumnHeads().map(({ apiName, displayName }) => {
     return <Th key={apiName}>{displayName}</Th>;
   });
 
@@ -74,15 +70,15 @@ export const OrderDetailsTable: React.FC<Props> = ({ tablePresenter, rows, ...pr
         </Tr>
       </Thead>
       <Tbody>
-        {rows.map((row, rowIndex) => (
+        {orderItems.map((row, rowIndex) => (
           <OrderDetailsRow
             row={row}
-            orderItems={rows}
+            orderItems={orderItems}
             rowIndex={rowIndex}
             key={row.instance_id}
             isExpanded={isExpanded(row.instance_id)}
             onToggle={toggleInstanceOrderDetailsRow(row.instance_id)}
-            numberOfColumns={tablePresenter.getNumberOfColumns()}
+            numberOfColumns={tableColumns.getNumberOfColumns()}
             rowRef={(element) => {
               rowRefs.current[row.instance_id] = element;
             }}

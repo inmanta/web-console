@@ -1,6 +1,5 @@
 import React, { useState } from "react";
-import { Router } from "react-router";
-import { createMemoryHistory } from "@remix-run/router";
+import { useLocation } from "react-router";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
@@ -13,14 +12,10 @@ import {
 } from "@inmanta/web-console-core/Queries/Slices/Environment";
 import { useGetProjects } from "@inmanta/web-console-core/Queries/Slices/Project";
 import { AuthProvider } from "@inmanta/web-console-shell/Auth/AuthProvider";
-import {
-  AuthTestWrapper,
-  Environment,
-  MockedDependencyProvider,
-  Project,
-} from "@inmanta/web-console-test-utils";
+import { AuthTestWrapper, Environment, Project } from "@inmanta/web-console-test-utils";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import ErrorBoundary from "@inmanta/web-console-ui/Utils/ErrorBoundary";
 import { EnvSelectorWithData as EnvironmentSelector } from "./EnvSelectorWithData";
@@ -50,6 +45,9 @@ const EnvSelectorWrapper = ({
     </EnvSelectorOpenContext.Provider>
   );
 };
+
+/** Shows the current pathname, to assert where the selector navigated to. */
+const PathnameProbe: React.FC = () => <div data-testid="pathname">{useLocation().pathname}</div>;
 
 const setup = (
   onSelectEnvironment: (item: EnvironmentSelectorItem) => void = () => {},
@@ -106,24 +104,20 @@ describe("EnvironmentSelector", () => {
       })
     );
 
-    const history = createMemoryHistory();
-
-    render(
-      <Router location={history.location} navigator={history}>
-        <QueryClientProvider client={testClient}>
-          <MockedDependencyProvider>
-            <EnvSelectorWrapper
-              onSelectEnvironment={() => {
-                return;
-              }}
-            />
-          </MockedDependencyProvider>
-        </QueryClientProvider>
-      </Router>
+    renderWithProviders(
+      <>
+        <EnvSelectorWrapper
+          onSelectEnvironment={() => {
+            return;
+          }}
+        />
+        <PathnameProbe />
+      </>,
+      { initialEntries: ["/"] }
     );
 
     expect(await screen.findByText("Select an environment")).toBeVisible();
-    expect(history.location.pathname).toEqual("/");
+    expect(screen.getByTestId("pathname").textContent).toEqual("/");
   });
 
   test("GIVEN EnvironmentSelector WHEN environments fail to load THEN a dismissible toast is shown instead of a permanent inline alert", async () => {
@@ -132,17 +126,9 @@ describe("EnvironmentSelector", () => {
       http.get("/api/v2/project", async () => HttpResponse.json({ data: Project.filterable }))
     );
 
-    const history = createMemoryHistory();
-
-    render(
-      <Router location={history.location} navigator={history}>
-        <QueryClientProvider client={testClient}>
-          <MockedDependencyProvider>
-            <EnvSelectorWrapper onSelectEnvironment={() => {}} />
-          </MockedDependencyProvider>
-        </QueryClientProvider>
-      </Router>
-    );
+    renderWithProviders(<EnvSelectorWrapper onSelectEnvironment={() => {}} />, {
+      initialEntries: ["/"],
+    });
 
     expect(await screen.findByTestId("ToastAlert")).toBeVisible();
     expect(screen.queryByTestId("AlertError")).not.toBeInTheDocument();
@@ -471,22 +457,7 @@ describe("EnvironmentSelector", () => {
       })
     );
 
-    render(
-      <ErrorBoundary>
-        <TestMemoryRouter initialEntries={["/?env=123"]}>
-          <QueryClientProvider client={testClient}>
-            <AuthProvider config={undefined}>
-              <AuthTestWrapper>
-                <EnvSelectorWrapper
-                  onSelectEnvironment={() => {}}
-                  selectedEnvironment={Environment.previewFilterable[0]}
-                />
-              </AuthTestWrapper>
-            </AuthProvider>
-          </QueryClientProvider>
-        </TestMemoryRouter>
-      </ErrorBoundary>
-    );
+    render(setup());
 
     const toggle = await screen.findByTestId("env-selector-toggle");
 

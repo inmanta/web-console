@@ -4,8 +4,8 @@ import { CurrentPage } from "@inmanta/web-console-core/Common/UrlState/useUrlSta
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { PageSize, Pagination, Sort } from "@inmanta/web-console-core/Domain";
 import { Fact } from "@inmanta/web-console-core/Domain/Fact";
-import { Filter, SortKey } from "@inmanta/web-console-core/Domain/FactFilter";
-import { Handlers, Links } from "@inmanta/web-console-core/Domain/Pagination/Pagination";
+import { Handlers, Links } from "@inmanta/web-console-core/Domain/Pagination/pagination";
+import { Filter, SortKey } from "@inmanta/web-console-core/Domain/factFilter";
 import {
   useGet,
   REFETCH_INTERVAL,

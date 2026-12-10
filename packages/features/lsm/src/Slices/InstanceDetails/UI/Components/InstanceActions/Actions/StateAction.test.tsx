@@ -1,9 +1,9 @@
 import { t_global_text_color_status_warning_default } from "@patternfly/react-tokens";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { TransferModel } from "@inmanta/web-console-core";
-import { StateTarget } from "@inmanta/web-console-feature-lsm/Common/StateUtils";
-import { ModalProvider } from "@inmanta/web-console-test-utils";
+import { StateTarget } from "@inmanta/web-console-feature-lsm/Common/stateUtils";
 import { definePatternFlyToken } from "@inmanta/web-console-test-utils/Utils/definePatternFlyToken";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { StateAction } from "./StateAction";
 
 const baseTransfer: TransferModel = {
@@ -35,18 +35,16 @@ function renderStateAction(
   advancedTargets: StateTarget[] = [],
   onModalOpen = vi.fn()
 ) {
-  return render(
-    <ModalProvider>
-      <StateAction
-        targets={targets}
-        advancedTargets={advancedTargets}
-        instanceId="instance-id"
-        serviceName="testService"
-        instanceVersion={1}
-        displayIdentity="ntels.com"
-        onModalOpen={onModalOpen}
-      />
-    </ModalProvider>
+  return renderWithProviders(
+    <StateAction
+      targets={targets}
+      advancedTargets={advancedTargets}
+      instanceId="instance-id"
+      serviceName="testService"
+      instanceVersion={1}
+      displayIdentity="ntels.com"
+      onModalOpen={onModalOpen}
+    />
   );
 }
 

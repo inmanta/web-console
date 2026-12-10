@@ -45,6 +45,7 @@
     "check-circular-deps": "depcruise src packages apps",
     "check-no-cdn": "node scripts/check-no-cdn.js",
     "check-dist-versions": "node scripts/check-dist-versions.js",
+    "check-file-names": "node scripts/check-file-names.js",
     "codegen": "graphql-codegen",
     "codegen:watch": "graphql-codegen --watch",
     "codegen:schema": "node scripts/fetch-graphql-schema.js",

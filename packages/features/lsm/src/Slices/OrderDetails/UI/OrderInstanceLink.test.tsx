@@ -1,10 +1,9 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { ServiceOrderItem } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
+import { ServiceOrderItem } from "@inmanta/web-console-core/Domain/serviceOrderModel";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { OrderInstanceLink } from "./OrderInstanceLink";
 
 const baseRow: ServiceOrderItem = {
@@ -25,17 +24,11 @@ const baseRow: ServiceOrderItem = {
 };
 
 function setup(row: ServiceOrderItem) {
-  return (
-    <TestMemoryRouter>
-      <MockedDependencyProvider features={[lsmFeature]}>
-        <OrderInstanceLink row={row} />
-      </MockedDependencyProvider>
-    </TestMemoryRouter>
-  );
+  renderWithProviders(<OrderInstanceLink row={row} />, { features: [lsmFeature] });
 }
 
 test("GIVEN OrderInstanceLink WHEN no service identity is set THEN the raw instance_id is shown as a link", () => {
-  render(setup(baseRow));
+  setup(baseRow);
 
   const link = screen.getByRole("link", { name: baseRow.instance_id });
 
@@ -51,7 +44,7 @@ test("GIVEN OrderInstanceLink WHEN only service_identity_display_name is set THE
     status: { ...baseRow.status, service_identity_display_name: "Parent 1" },
   };
 
-  render(setup(row));
+  setup(row);
 
   expect(screen.getByRole("link", { name: row.instance_id })).toBeVisible();
   expect(screen.queryByText("Parent 1")).not.toBeInTheDocument();
@@ -63,7 +56,7 @@ test("GIVEN OrderInstanceLink WHEN only service_identity_attribute_value is set 
     status: { ...baseRow.status, service_identity_attribute_value: "attribute-value" },
   };
 
-  render(setup(row));
+  setup(row);
 
   expect(screen.getByRole("link", { name: "attribute-value" })).toBeVisible();
 });
@@ -78,7 +71,7 @@ test("GIVEN OrderInstanceLink WHEN both service_identity_display_name and servic
     },
   };
 
-  render(setup(row));
+  setup(row);
 
   expect(screen.getByRole("link", { name: "attribute-value" })).toBeVisible();
   expect(screen.queryByText("Display Name")).not.toBeInTheDocument();
@@ -95,7 +88,7 @@ test("GIVEN OrderInstanceLink WHEN a create order item failed before the instanc
     },
   };
 
-  render(setup(row));
+  setup(row);
 
   expect(screen.queryByRole("link", { name: "attribute-value" })).not.toBeInTheDocument();
   expect(screen.getByText("attribute-value")).toBeVisible();
@@ -107,7 +100,7 @@ test("GIVEN OrderInstanceLink WHEN an attribute value is set THEN copy to clipbo
     status: { ...baseRow.status, service_identity_attribute_value: "attribute-value" },
   };
 
-  render(setup(row));
+  setup(row);
 
   await userEvent.click(screen.getByRole("button", { name: "Copy to clipboard" }));
 

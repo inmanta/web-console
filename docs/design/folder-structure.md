@@ -64,9 +64,9 @@ packages/
       Slices/ - The user management page
 apps/
   oss/ - The OSS app, with the OSS features only: its Vite config (vite.config.ts) and index.html
-    src/ - Its composition (app.ts: createApp with the features it ships), its entry (index.tsx), config.js and tests
+    src/ - Its composition (app.ts: createApp with the features it ships), its entry (index.ts), config.js and tests
   web-console/ - The ISO app, with every feature: its Vite config (vite.config.ts) and index.html
-    src/ - Its composition (app.ts: createApp with the features it ships and the shell options), its entry (index.tsx), config.js and app-level tests
+    src/ - Its composition (app.ts: createApp with the features it ships and the shell options), its entry (index.ts), config.js and app-level tests
 src/ - Only the global type declarations (typings.d.ts, vite-env.d.ts)
 ```
 
@@ -97,19 +97,33 @@ Names:
 - Route params: `:service` is the service name, `:instanceId` is always the instance uuid, `:instanceDisplayName` its display identity.
 - Props: a `ServiceModel` is `service`, a service name `serviceName`, an instance uuid `instanceId`. Props are camelCase, also when they carry an API field (`webTitle` for `web_title`); API payloads and domain types keep the API's snake_case.
 
+## File names
+
+- A file has the casing of its main export: the export named after the file, else its default export, else its only value export (next to its types).
+  - PascalCase for a component, class, type/interface, namespace-style module, React context or factory with a PascalCase name: `ServiceInstanceForm.tsx`, `PositionTracker.ts`, `ServiceModel.ts`, `PageSize.ts`, `ModalContext.ts`, `PrimaryRouteManager.ts`.
+  - camelCase for a function or value: `words.ts`, `useTicker.ts`, `stateUtils.ts`, `layoutConfig.ts`.
+  - camelCase for a file without a single main export: only types and none named after the file, several exports, or no exports (`agentFilter.ts`, `inlineEditButtons.tsx`, `extensions.ts`).
+- These names stay as they are: `index.ts`, a slice's `Core/Route.ts` and `UI/Page.tsx`, `messages.ts`, `linkedRoutes.ts`, and the files of a `Test/` folder (see [Test fixtures](#test-fixtures)).
+- Folders keep their names; the rule is about files.
+- A test is `<file>.test.ts(x)`, next to the file it tests and named after it.
+- A file is `.tsx` only when it has JSX.
+- Files are UTF-8 without a byte-order mark.
+
+`yarn check-file-names` (run by CI) checks the `.test` suffix, `.tsx` only with JSX and the byte-order marks.
+
 ## List pages
 
 A page that lists entities in a paginated table (agents, compile reports, desired states, facts, parameters, resources, ...) follows one recipe. For a table named `<X>Table`, the page's folder (the slice's `UI/`, or the page's own folder like `ResourcesPage/`) has, directly in it:
 
-- `Page.tsx`: keeps the pagination, filter and sort in the url with `usePaginatedTable` (`usePaginatedTableWithMultiSort` for a multi-column sort), calls the query, and renders a `PageContainer` in every state (loading, error, empty, success), so the title is always there. It builds the presenter once (`useMemo`) and passes the table its rows (`tablePresenter.createRows(data)`) and the presenter.
-- `<X>TablePresenter.ts`: `create<X>TablePresenter`, built with `createTablePresenter`: the columns, the sortable ones, and how a response item becomes a row (unchanged when the table shows the items as they are).
-- `<X>Table.tsx`, `<X>TableRow.tsx`: the table and one row.
+- `Page.tsx`: keeps the pagination, filter and sort in the url with `usePaginatedTable` (`usePaginatedTableWithMultiSort` for a multi-column sort), calls the query, and renders a `PageContainer` in every state (loading, error, empty, success), so the title is always there. It passes the table the items of the response (`<FactsTable facts={data.data} sort={sort} setSort={setSort} />`).
+- The columns and the sortable ones: `<x>TableColumns.ts` with `create<X>TableColumns`, built with `createTableColumns`, when the table shows the items as they are (`factsTableColumns.ts`); `<x>TablePresenter.ts` with `create<X>TablePresenter`, built with `createTablePresenter`, when a response item first becomes a row (`createRows`).
+- `<X>Table.tsx`, `<X>TableRow.tsx`: the table and one row. The table builds its columns or presenter once (`useMemo`), and its rows with the presenter's `createRows`.
 - `<X>TableControls.tsx`: the toolbar above the table (pagination, filter toggle). Either way it stays in view while the table scrolls, because the table scrolls in its own area: at the top of the `PageContainer`'s content, or in its `toolbar`, which puts it in the title section, outside the scrolling content (DesiredStateDetails, DiscoveredResources, Resources).
 - `FilterWidget/`: the filter form in the `FilterDrawer`.
 
 Other components of the page can go in a `Components/` folder next to them.
 
-The filter type (`Filter`, and `SortKey` when the sort is typed) is defined once, in the web-console core layer's `Domain/` (`Domain/<Entity>Filter.ts`, or the entity's namespace like `Resource.Filter`): the query takes it, and the page and its filter widget import it from there. A filter flag only the page uses (like `disregardDefault`) goes in an extended type next to it (`FilterWithDefaultHandling`).
+The filter type (`Filter`, and `SortKey` when the sort is typed) is defined once, in the web-console core layer's `Domain/` (`Domain/<entity>Filter.ts`, or the entity's namespace like `Resource.Filter`): the query takes it, and the page and its filter widget import it from there. A filter flag only the page uses (like `disregardDefault`) goes in an extended type next to it (`FilterWithDefaultHandling`).
 
 ## Queries
 

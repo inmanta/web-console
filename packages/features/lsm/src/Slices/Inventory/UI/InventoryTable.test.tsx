@@ -1,29 +1,56 @@
 import React from "react";
 import { useLocation } from "react-router";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { words } from "@inmanta/web-console-core";
-import { lsmFeature } from "@inmanta/web-console-feature-lsm";
 import {
-  Row,
-  Service,
-  MockedDependencyProvider,
-  EnvironmentDetails,
-  ModalProvider,
-} from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+  ServiceInstanceModelWithTargetStates,
+  ServiceModel,
+  TransferModel,
+  words,
+} from "@inmanta/web-console-core";
+import { lsmFeature } from "@inmanta/web-console-feature-lsm";
+import { Service, EnvironmentDetails, ServiceInstance } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { InventoryTable } from "./InventoryTable";
-import { createInventoryTablePresenter } from "./Presenters";
 
 const dummySetter = () => {
   return;
 };
 
-const tablePresenterWithIdentity = () => createInventoryTablePresenter("service_id", "Service ID");
+const instance: ServiceInstanceModelWithTargetStates = {
+  ...ServiceInstance.a,
+  service_entity: Service.withIdentity.name,
+  service_identity_attribute_value: "instance1",
+};
+
+const transferFromInstanceState: TransferModel = {
+  source: instance.state,
+  target: "up",
+  error: null,
+  on_update: true,
+  on_delete: true,
+  api_set_state: false,
+  resource_based: false,
+  auto: false,
+  validate: false,
+  config_name: null,
+  description: "update or delete",
+  target_operation: null,
+  error_operation: null,
+};
+
+/**
+ * Builds the service of the table: it has a service identity, and its instance can be updated and
+ * deleted from the instance's state.
+ */
+const serviceWithTransfer = (
+  transfer: TransferModel = transferFromInstanceState
+): ServiceModel => ({
+  ...Service.withIdentity,
+  lifecycle: { ...Service.withIdentity.lifecycle, transfers: [transfer] },
+});
 
 /**
  * Shows the current path and search, to assert where a click navigated to.
@@ -44,58 +71,51 @@ interface SetupOptions {
   /** The urls the router starts with, the last one being the current url. */
   initialEntries?: string[];
 
-  /** The rows of the table. Defaults to `Row.a`. */
-  rows?: (typeof Row.a)[];
+  /** The service of the table. Defaults to `serviceWithTransfer()`. */
+  service?: ServiceModel;
 }
 
 function setup({
   expertMode = false,
   setSortFn = dummySetter,
   initialEntries,
-  rows = [Row.a],
+  service = serviceWithTransfer(),
 }: SetupOptions = {}) {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter initialEntries={initialEntries}>
-        <LocationDisplay />
-        <MockedDependencyProvider
-          features={[lsmFeature]}
-          env={{
-            ...EnvironmentDetails.env,
-            settings: { ...EnvironmentDetails.env.settings, enable_lsm_expert_mode: expertMode },
-          }}
-        >
-          <ModalProvider>
-            <InventoryTable
-              rows={rows}
-              tablePresenter={tablePresenterWithIdentity()}
-              service={Service.withIdentity}
-              setSort={setSortFn}
-              sort={{ name: "created_at", order: "desc" }}
-            />
-          </ModalProvider>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  return renderWithProviders(
+    <>
+      <LocationDisplay />
+      <InventoryTable
+        instances={[instance]}
+        service={service}
+        setSort={setSortFn}
+        sort={{ name: "created_at", order: "desc" }}
+      />
+    </>,
+    {
+      initialEntries,
+      features: [lsmFeature],
+      env: {
+        ...EnvironmentDetails.env,
+        settings: { ...EnvironmentDetails.env.settings, enable_lsm_expert_mode: expertMode },
+      },
+    }
   );
-
-  return component;
 }
 
 test("ServiceInventory shows service identity if it's defined", async () => {
-  const component = setup();
+  setup();
 
-  render(component);
+  expect(
+    await screen.findByText(Service.withIdentity.service_identity_display_name as string)
+  ).toBeVisible();
 
-  expect(await screen.findByText("Service ID")).toBeVisible();
-
-  expect(await screen.findByText("instance1")).toBeVisible();
+  expect(
+    await screen.findByText(instance.service_identity_attribute_value as string)
+  ).toBeVisible();
 });
 
 test("ServiceInventory shows sorting buttons for sortable columns", async () => {
-  const component = setup();
-
-  render(component);
+  setup();
   expect(await screen.findByRole("button", { name: /state/i })).toBeVisible();
   expect(await screen.findByRole("button", { name: /created/i })).toBeVisible();
   expect(await screen.findByRole("button", { name: /updated/i })).toBeVisible();
@@ -104,9 +124,7 @@ test("ServiceInventory shows sorting buttons for sortable columns", async () => 
 
 test("ServiceInventory sets sorting parameters correctly on click", async () => {
   let sort;
-  const component = setup({ setSortFn: (value) => (sort = value) });
-
-  render(component);
+  setup({ setSortFn: (value) => (sort = value) });
   const stateButton = await screen.findByRole("button", { name: /state/i });
 
   expect(stateButton).toBeVisible();
@@ -118,10 +136,10 @@ test("ServiceInventory sets sorting parameters correctly on click", async () => 
 });
 
 describe("Deployment progress bar", () => {
-  const instanceDetailsPath = `/lsm/catalog/${Service.withIdentity.name}/inventory/${Row.a.serviceIdentityValue}/${Row.a.id.full}/details`;
+  const instanceDetailsPath = `/lsm/catalog/${Service.withIdentity.name}/inventory/${instance.service_identity_attribute_value}/${instance.id}/details`;
 
   it("opens the Resources tab of the instance details and keeps the env", async () => {
-    render(setup({ initialEntries: ["/?env=aaa"] }));
+    setup({ initialEntries: ["/?env=aaa"] });
 
     await userEvent.click(await screen.findByLabelText("deploy-progress"));
 
@@ -131,7 +149,7 @@ describe("Deployment progress bar", () => {
   });
 
   it("opens the Resources tab when the url has no search", async () => {
-    render(setup({ initialEntries: ["/"] }));
+    setup({ initialEntries: ["/"] });
 
     await userEvent.click(await screen.findByLabelText("deploy-progress"));
 
@@ -143,9 +161,7 @@ describe("Deployment progress bar", () => {
 
 describe("Actions", () => {
   it("Should have 4 options in total", async () => {
-    const component = setup();
-
-    render(component);
+    setup();
 
     const menuToggle = await screen.findByRole("button", {
       name: "row actions toggle",
@@ -163,7 +179,7 @@ describe("Actions", () => {
   });
 
   it("Moves the focus back to the row's toggle when an action's modal closes", async () => {
-    render(setup());
+    setup();
 
     const toggle = await screen.findByRole("button", { name: "row actions toggle" });
 
@@ -176,7 +192,7 @@ describe("Actions", () => {
   });
 
   it("Offers Destroy in expert mode", async () => {
-    render(setup({ expertMode: true }));
+    setup({ expertMode: true });
 
     await userEvent.click(await screen.findByRole("button", { name: "row actions toggle" }));
 
@@ -199,7 +215,7 @@ describe("Actions", () => {
     afterAll(() => server.close());
 
     it("asks for confirmation, then deletes the instance of the row", async () => {
-      render(setup());
+      setup();
 
       await userEvent.click(await screen.findByRole("button", { name: "row actions toggle" }));
       await userEvent.click(await screen.findByRole("menuitem", { name: words("delete") }));
@@ -209,7 +225,7 @@ describe("Actions", () => {
       expect(
         within(dialog).getByText(
           words("inventory.deleteInstance.header")(
-            Row.a.serviceIdentityValue as string,
+            instance.service_identity_attribute_value as string,
             Service.withIdentity.name
           )
         )
@@ -219,12 +235,17 @@ describe("Actions", () => {
 
       await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
       expect(deletedUrl).toContain(
-        `/lsm/v1/service_inventory/${Service.withIdentity.name}/${Row.a.id.full}?current_version=${Row.a.version}`
+        `/lsm/v1/service_inventory/${Service.withIdentity.name}/${instance.id}?current_version=${instance.version}`
       );
     });
 
     it("shows the on_delete transfer's web_confirm instead of the default prompt", async () => {
-      render(setup({ rows: [{ ...Row.a, deleteWebConfirm: "Really remove this service?" }] }));
+      setup({
+        service: serviceWithTransfer({
+          ...transferFromInstanceState,
+          annotations: { web_confirm: "Really remove this service?" },
+        }),
+      });
 
       await userEvent.click(await screen.findByRole("button", { name: "row actions toggle" }));
       await userEvent.click(await screen.findByRole("menuitem", { name: words("delete") }));
@@ -235,7 +256,7 @@ describe("Actions", () => {
       expect(
         within(dialog).queryByText(
           words("inventory.deleteInstance.header")(
-            Row.a.serviceIdentityValue as string,
+            instance.service_identity_attribute_value as string,
             Service.withIdentity.name
           )
         )

@@ -13,7 +13,6 @@ import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationW
 import { DesiredStateDetailsFilterWidget } from "./FilterWidget";
 import { VersionResourceTable } from "./VersionResourceTable";
 import { VersionResourceTableControls } from "./VersionResourceTableControls";
-import { createVersionResourceTablePresenter } from "./VersionResourceTablePresenter";
 
 /**
  * Reads the version from the route and renders the desired state details page for it.
@@ -35,7 +34,6 @@ export const DesiredStateDetailsPage: React.FC = () => {
  * @returns {React.FC<{ version: string }>} The desired state details page.
  */
 export const Page: React.FC<{ version: string }> = ({ version }) => {
-  const tablePresenter = useMemo(() => createVersionResourceTablePresenter(), []);
   const [isDrawerExpanded, setIsDrawerExpanded] = useState(false);
   const { currentPage, setCurrentPage, pageSize, setPageSize, filter, setFilter, sort, setSort } =
     usePaginatedTable<Resource.FilterFromVersion, Resource.SortKeyFromVersion>({
@@ -113,8 +111,7 @@ export const Page: React.FC<{ version: string }> = ({ version }) => {
                 <VersionResourceTable
                   aria-label="VersionResourcesTable-Success"
                   version={version}
-                  rows={tablePresenter.createRows(data.data)}
-                  tablePresenter={tablePresenter}
+                  resources={data.data}
                   sort={sort}
                   setSort={setSort}
                 />

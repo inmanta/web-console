@@ -14,7 +14,7 @@ import { EnvironmentDetails, Resource } from "@inmanta/web-console-test-utils";
 import {
   createGetResourcesResponse,
   createMockResourceSummary,
-} from "@inmanta/web-console-test-utils/Data/Resource";
+} from "@inmanta/web-console-test-utils/Data/resource";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";

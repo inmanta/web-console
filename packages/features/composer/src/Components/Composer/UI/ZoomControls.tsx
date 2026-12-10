@@ -23,9 +23,9 @@ import { PlusIcon } from "@patternfly/react-icons/dist/esm/icons/plus-icon";
 import { SitemapIcon } from "@patternfly/react-icons/dist/esm/icons/sitemap-icon";
 import { useReactFlow, useViewport } from "@xyflow/react";
 import { words } from "@inmanta/web-console-core";
-import { ComposerContext } from "../Data/Context";
 import { applyLayeredLayout, getShapeName, LayoutDirection } from "../Data/Helpers";
 import { Point } from "../Data/ServiceEntityShape";
+import { ComposerContext } from "../Data/context";
 import {
   MIN_ZOOM,
   MAX_ZOOM,
@@ -34,7 +34,7 @@ import {
   ZOOM_TO_FIT_PADDING,
   ZOOM_TO_FIT_PADDING_BUTTON,
 } from "../config";
-import { ZoomControlsContainer, ZoomControlsStrip } from "./ZoomControls.styles";
+import { ZoomControlsContainer, ZoomControlsStrip } from "./zoomControls.styles";
 
 /**
  * The toolbar under the canvas: arrange the layout, full screen, fit to screen, and zoom.

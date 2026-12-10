@@ -1,31 +1,31 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-table";
 import { Sort } from "@inmanta/web-console-core";
 import { Fact } from "@inmanta/web-console-core/Domain/Fact";
-import { SortKey } from "@inmanta/web-console-core/Domain/FactFilter";
+import { SortKey } from "@inmanta/web-console-core/Domain/factFilter";
 import { useClassifiedRows } from "@inmanta/web-console-ui/Components/AttributeList";
-import { FactsTablePresenter } from "./FactsTablePresenter";
 import { FactsTableRow } from "./FactsTableRow";
+import { createFactsTableColumns } from "./factsTableColumns";
 
 interface Props {
-  rows: Fact[];
-  tablePresenter: FactsTablePresenter;
+  facts: Fact[];
   sort: Sort.Type<SortKey>;
   setSort: (sort: Sort.Type<SortKey>) => void;
 }
 
-export const FactsTable: React.FC<Props> = ({ rows, tablePresenter, sort, setSort, ...props }) => {
+export const FactsTable: React.FC<Props> = ({ facts, sort, setSort, ...props }) => {
+  const tableColumns = useMemo(() => createFactsTableColumns(), []);
   const onSort: OnSort = (_event, index, order) => {
     setSort({
-      name: tablePresenter.getColumnNameForIndex(index) as SortKey,
+      name: tableColumns.getColumnNameForIndex(index) as SortKey,
       order,
     });
   };
-  const activeSortIndex = tablePresenter.getIndexForColumnName(sort.name);
-  const { classifiedRows, hasExpandableRows } = useClassifiedRows(rows);
-  const numberOfColumns = tablePresenter.getNumberOfColumns() + (hasExpandableRows ? 1 : 0);
-  const heads = tablePresenter.getColumnHeads().map(({ apiName, displayName }, columnIndex) => {
-    const hasSort = tablePresenter.getSortableColumnNames().includes(apiName);
+  const activeSortIndex = tableColumns.getIndexForColumnName(sort.name);
+  const { classifiedRows, hasExpandableRows } = useClassifiedRows(facts);
+  const numberOfColumns = tableColumns.getNumberOfColumns() + (hasExpandableRows ? 1 : 0);
+  const heads = tableColumns.getColumnHeads().map(({ apiName, displayName }, columnIndex) => {
+    const hasSort = tableColumns.getSortableColumnNames().includes(apiName);
     const sortParams = hasSort
       ? {
           sort: {

@@ -1,17 +1,11 @@
 import { useLocation } from "react-router";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { EnvironmentPreview } from "@inmanta/web-console-core/Queries/Slices/Environment";
 import { environmentFeature } from "@inmanta/web-console-feature-environment";
-import {
-  Environment,
-  EnvironmentDetails,
-  MockedDependencyProvider,
-} from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { Environment, EnvironmentDetails } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Actions } from "./Actions";
 
@@ -35,28 +29,24 @@ function setup(
   allEnvironments: EnvironmentPreview[] = [],
   environment: { id: string; name: string } = { id: "env", name: "connect" }
 ) {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter initialEntries={[`/?env=${environment.id}`]}>
-        <MockedDependencyProvider
-          features={[environmentFeature]}
-          env={{
-            ...EnvironmentDetails.env,
-            settings: {
-              ...EnvironmentDetails.env.settings,
-              protected_environment: protectedEnvironment,
-            },
-          }}
-          allEnvironments={allEnvironments}
-        >
-          <Actions environment={environment} />
-          <LocationView />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  renderWithProviders(
+    <>
+      <Actions environment={environment} />
+      <LocationView />
+    </>,
+    {
+      initialEntries: [`/?env=${environment.id}`],
+      features: [environmentFeature],
+      env: {
+        ...EnvironmentDetails.env,
+        settings: {
+          ...EnvironmentDetails.env.settings,
+          protected_environment: protectedEnvironment,
+        },
+      },
+      allEnvironments,
+    }
   );
-
-  return { component };
 }
 
 describe("Environment Actions", () => {
@@ -70,9 +60,7 @@ describe("Environment Actions", () => {
   });
 
   test("GIVEN Environment Actions and delete modal WHEN empty or wrong env THEN delete disabled", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(await screen.findByRole("button", { name: "Delete environment" }));
 
@@ -97,9 +85,7 @@ describe("Environment Actions", () => {
   });
 
   test("GIVEN Environment Actions and delete modal WHEN correct env THEN delete enabled", async () => {
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(await screen.findByRole("button", { name: "Delete environment" }));
 
@@ -126,9 +112,7 @@ describe("Environment Actions", () => {
         return HttpResponse.json();
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(await screen.findByRole("button", { name: "Delete environment" }));
 
@@ -150,9 +134,7 @@ describe("Environment Actions", () => {
 
     server.use(http.delete(`/api/v2/environment/${previewA.id}`, () => HttpResponse.json()));
     // Delete previewA while previewB survives; previewA must be filtered out of the navigation target.
-    const { component } = setup(false, [previewA, previewB], previewA);
-
-    render(component);
+    setup(false, [previewA, previewB], previewA);
 
     await userEvent.click(await screen.findByRole("button", { name: "Delete environment" }));
     await userEvent.type(
@@ -172,9 +154,7 @@ describe("Environment Actions", () => {
 
     server.use(http.delete(`/api/v2/environment/${previewA.id}`, () => HttpResponse.json()));
     // previewA is the only environment, so `remaining` is empty and we defer to the Provider (redirectToHome)
-    const { component } = setup(false, [previewA], previewA);
-
-    render(component);
+    setup(false, [previewA], previewA);
 
     await userEvent.click(await screen.findByRole("button", { name: "Delete environment" }));
     await userEvent.type(
@@ -196,9 +176,7 @@ describe("Environment Actions", () => {
         return HttpResponse.json({ message: "error message" }, { status: 400 });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(await screen.findByRole("button", { name: "Delete environment" }));
 
@@ -223,8 +201,7 @@ describe("Environment Actions", () => {
         return HttpResponse.json();
       })
     );
-    const { component } = setup();
-    render(component);
+    setup();
 
     await userEvent.click(await screen.findByRole("button", { name: "Clear environment" }));
 
@@ -241,9 +218,7 @@ describe("Environment Actions", () => {
   });
 
   test("GIVEN Environment Actions WHEN the environment is protected THEN clear and delete are disabled", async () => {
-    const { component } = setup(true);
-
-    render(component);
+    setup(true);
     expect(await screen.findByRole("button", { name: "Clear environment" })).toBeDisabled();
     expect(await screen.findByRole("button", { name: "Delete environment" })).toBeDisabled();
   });

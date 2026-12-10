@@ -1,10 +1,8 @@
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, act } from "@testing-library/react";
+import { screen, waitFor, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import * as useUpdateEnvironmentSettingModule from "@inmanta/web-console-core/Queries/Slices/Environment/UpdateEnvironmentSetting/useUpdateEnvironmentSetting";
-import { EnvironmentDetails, MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { EnvironmentDetails } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ExpertBanner } from "./ExpertBanner";
 
 // Mock useUpdateEnvironmentSetting before the test
@@ -15,22 +13,13 @@ vi.mock(
   })
 );
 
-const setup = (flag: boolean) => {
-  return (
-    <TestMemoryRouter initialEntries={["/?env=aaa"]}>
-      <MockedDependencyProvider
-        env={{
-          ...EnvironmentDetails.env,
-          settings: { ...EnvironmentDetails.env.settings, enable_lsm_expert_mode: flag },
-        }}
-      >
-        <QueryClientProvider client={testClient}>
-          <ExpertBanner />
-        </QueryClientProvider>
-      </MockedDependencyProvider>
-    </TestMemoryRouter>
-  );
-};
+const setup = (flag: boolean) =>
+  renderWithProviders(<ExpertBanner />, {
+    env: {
+      ...EnvironmentDetails.env,
+      settings: { ...EnvironmentDetails.env.settings, enable_lsm_expert_mode: flag },
+    },
+  });
 
 describe("Given ExpertBanner", () => {
   beforeEach(() => {
@@ -60,7 +49,7 @@ describe("Given ExpertBanner", () => {
       mutate: vi.fn(),
     });
 
-    render(setup(true));
+    setup(true);
 
     expect(screen.getByText("LSM expert mode is enabled, proceed with caution.")).toBeVisible();
 
@@ -92,7 +81,7 @@ describe("Given ExpertBanner", () => {
       mutate: mutateSpy,
     });
 
-    render(setup(true));
+    setup(true);
 
     await userEvent.click(screen.getByText("Disable expert mode"));
 
@@ -140,7 +129,7 @@ describe("Given ExpertBanner", () => {
       }
     );
 
-    render(setup(true));
+    setup(true);
 
     await userEvent.click(screen.getByText("Disable expert mode"));
 
@@ -182,7 +171,7 @@ describe("Given ExpertBanner", () => {
       mutate: vi.fn(),
     });
 
-    render(setup(false));
+    setup(false);
 
     expect(screen.queryByText("LSM expert mode is enabled, proceed with caution.")).toBeNull();
   });

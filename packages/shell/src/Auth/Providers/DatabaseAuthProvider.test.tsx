@@ -3,7 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { HttpResponse, http } from "msw";
 import { AuthContext } from "@inmanta/web-console-core/Auth/AuthContext";
-import * as CookieHelper from "@inmanta/web-console-core/Common/CookieHelper";
+import * as CookieHelper from "@inmanta/web-console-core/Common/cookieHelper";
 import { AuthProvider } from "@inmanta/web-console-shell/Auth/AuthProvider";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 

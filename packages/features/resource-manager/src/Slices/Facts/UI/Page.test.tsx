@@ -1,16 +1,13 @@
 import { act } from "react";
 import { Page } from "@patternfly/react-core";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { resourceManagerFeature } from "@inmanta/web-console-feature-resource-manager";
 import * as Mock from "@inmanta/web-console-feature-resource-manager/Slices/Facts/Test/mockData";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { FactsPage } from ".";
 
@@ -25,21 +22,12 @@ const editorShowing = (snippet: string) =>
   screen.getAllByTestId("code-editor-content").find((el) => el.textContent?.includes(snippet));
 
 function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider features={[resourceManagerFeature]}>
-          <Page>
-            <FactsPage />
-          </Page>
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
+  renderWithProviders(
+    <Page>
+      <FactsPage />
+    </Page>,
+    { features: [resourceManagerFeature] }
   );
-
-  return {
-    component,
-  };
 }
 
 describe("FactsPage", () => {
@@ -68,9 +56,7 @@ describe("FactsPage", () => {
         return HttpResponse.json(response);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const rows = await screen.findAllByRole("row", { name: "FactsRow" });
 
@@ -94,9 +80,7 @@ describe("FactsPage", () => {
         return HttpResponse.json(response);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     const resourceIdButton = await screen.findByRole("button", {
       name: words("resourceId"),
@@ -134,9 +118,7 @@ describe("FactsPage", () => {
           return HttpResponse.json(response);
         })
       );
-      const { component } = setup();
-
-      render(component);
+      setup();
 
       expect(await screen.findAllByRole("row", { name: "FactsRow" })).toHaveLength(10);
 
@@ -182,9 +164,7 @@ describe("FactsPage", () => {
       })
     );
 
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findAllByRole("row", { name: "FactsRow" })).toHaveLength(10);
 
@@ -208,9 +188,7 @@ describe("FactsPage", () => {
         return HttpResponse.json(response);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findByRole("button", { name: jsonFactValue })).toBeVisible();
     expect(screen.getAllByRole("button", { name: jsonFactValue })).toHaveLength(1);
@@ -224,9 +202,7 @@ describe("FactsPage", () => {
         return HttpResponse.json(response);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(await screen.findByRole("button", { name: jsonFactValue }));
 
@@ -241,9 +217,7 @@ describe("FactsPage", () => {
         return HttpResponse.json(response);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     expect(await screen.findByRole("button", { name: xmlFactValue })).toBeVisible();
     expect(screen.getAllByRole("button", { name: xmlFactValue })).toHaveLength(1);
@@ -255,9 +229,7 @@ describe("FactsPage", () => {
         return HttpResponse.json(response);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    setup();
 
     await userEvent.click(await screen.findByRole("button", { name: xmlFactValue }));
 

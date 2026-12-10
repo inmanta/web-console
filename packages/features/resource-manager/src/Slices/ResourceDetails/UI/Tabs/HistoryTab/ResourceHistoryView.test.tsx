@@ -1,36 +1,20 @@
 import React from "react";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { HttpResponse, http, delay } from "msw";
 import * as ResourceDetails from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/Test/resourceDetails";
 import * as ResourceHistory from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/Test/resourceHistory";
-import { MockedDependencyProvider } from "@inmanta/web-console-test-utils";
 import {
   environmentReferences,
   referenceAttributes,
-} from "@inmanta/web-console-test-utils/Data/References";
-import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";
-import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+} from "@inmanta/web-console-test-utils/Data/references";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { ResourceHistoryView } from "./ResourceHistoryView";
 
-function setup() {
-  const component = (
-    <QueryClientProvider client={testClient}>
-      <TestMemoryRouter>
-        <MockedDependencyProvider>
-          <ResourceHistoryView
-            resourceId="abc"
-            details={ResourceDetails.resourceDetailsResponse.data}
-          />
-        </MockedDependencyProvider>
-      </TestMemoryRouter>
-    </QueryClientProvider>
-  );
-
-  return { component };
-}
+const component = (
+  <ResourceHistoryView resourceId="abc" details={ResourceDetails.resourceDetailsResponse.data} />
+);
 
 describe("ResourceHistoryView", () => {
   const server = setupTestServer();
@@ -51,9 +35,7 @@ describe("ResourceHistoryView", () => {
         });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(component);
 
     expect(screen.getByRole("region", { name: "ResourceHistory-Loading" })).toBeInTheDocument();
 
@@ -68,9 +50,7 @@ describe("ResourceHistoryView", () => {
         return HttpResponse.json({ message: "error" }, { status: 500 });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(component);
 
     expect(
       await screen.findByRole("region", { name: "ResourceHistory-Error" })
@@ -83,9 +63,7 @@ describe("ResourceHistoryView", () => {
         return HttpResponse.json(ResourceHistory.historyResponse);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(component);
 
     expect(
       await screen.findByRole("grid", { name: "ResourceHistory-Success" })
@@ -105,9 +83,7 @@ describe("ResourceHistoryView", () => {
         return HttpResponse.json(ResourceHistory.historyResponse);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(component);
     const stateButton = await screen.findByRole("button", { name: /date/i });
 
     expect(stateButton).toBeVisible();
@@ -131,9 +107,7 @@ describe("ResourceHistoryView", () => {
         return HttpResponse.json(ResourceHistory.historyResponse);
       })
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(component);
 
     expect(await screen.findByLabelText("ResourceHistory-Success")).toBeVisible();
 
@@ -155,9 +129,7 @@ describe("ResourceHistoryView", () => {
         });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(component);
 
     expect(await screen.findByLabelText("ResourceHistory-Success")).toBeVisible();
 
@@ -205,9 +177,7 @@ describe("ResourceHistoryView", () => {
         });
       })
     );
-    const { component } = setup();
-
-    render(component);
+    renderWithProviders(component);
 
     const rows = await screen.findAllByLabelText("Resource History Table Row");
 

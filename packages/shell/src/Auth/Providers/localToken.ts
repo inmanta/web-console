@@ -2,7 +2,7 @@ import {
   createCookie,
   getCookie,
   removeCookie,
-} from "@inmanta/web-console-core/Common/CookieHelper";
+} from "@inmanta/web-console-core/Common/cookieHelper";
 
 /**
  * Shared storage for a database (local) login session.
