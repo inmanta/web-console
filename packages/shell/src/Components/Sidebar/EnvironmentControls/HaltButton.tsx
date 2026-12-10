@@ -3,7 +3,6 @@ import { Button, Tooltip } from "@patternfly/react-core";
 import { StopIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
 import { useHaltOrResumeEnvironment } from "@inmanta/web-console-core/Queries/Slices/Environment";
-import { useHaltOrResumeModal } from "@inmanta/web-console-ui/Utils/useHaltOrResumeModal";
 
 /**
  * `HaltButton` is a React functional component that renders a button with a tooltip.
@@ -11,8 +10,7 @@ import { useHaltOrResumeModal } from "@inmanta/web-console-ui/Utils/useHaltOrRes
  * @returns {React.FC} A button with a tooltip that asks to confirm halting the environment.
  */
 export const HaltButton: React.FC = () => {
-  const haltOrResumeEnvironment = useHaltOrResumeEnvironment();
-  const triggerHaltOrResumeModal = useHaltOrResumeModal(haltOrResumeEnvironment);
+  const triggerHaltOrResume = useHaltOrResumeEnvironment();
 
   return (
     <>
@@ -21,7 +19,7 @@ export const HaltButton: React.FC = () => {
           variant="stateful"
           state="attention"
           icon={<StopIcon />}
-          onClick={() => triggerHaltOrResumeModal("halt")}
+          onClick={() => triggerHaltOrResume("halt")}
         >
           {words("environment.halt.button")}
         </Button>

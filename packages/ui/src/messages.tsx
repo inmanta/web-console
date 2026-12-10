@@ -9,8 +9,6 @@ export const uiMessages = {
   "dashboard.logout": "Logout",
   collapse: "Collapse",
   expand: "Expand",
-  yes: "Yes",
-  no: "No",
   null: "null",
   loading: "Loading",
   retry: "Retry",
@@ -174,12 +172,6 @@ export const uiMessages = {
   "environment.halt.process": "Halting environment",
   "environment.halt.tooltip": "Operations in this environment are halted",
   "environment.resume.process": "Resuming environment",
-  "environment.halt.title": "Halt environment",
-  "environment.halt.details":
-    "Are you sure you want to initiate an emergency stop and halt all operations in the current environment?",
-  "environment.resume.title": "Resume environment",
-  "environment.resume.details":
-    "Are you sure you want to resume all operations in the current environment?",
 
   "resources.empty.message": "No resources found",
   "resources.filters.resource.type.placeholder": "Resource type...",

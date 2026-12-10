@@ -3,7 +3,6 @@ import { Button, Icon, Tooltip } from "@patternfly/react-core";
 import { PlayIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
 import { useHaltOrResumeEnvironment } from "@inmanta/web-console-core/Queries/Slices/Environment";
-import { useHaltOrResumeModal } from "@inmanta/web-console-ui/Utils/useHaltOrResumeModal";
 
 /**
  * `ResumeButton` is a React functional component that renders a button with a tooltip.
@@ -11,8 +10,7 @@ import { useHaltOrResumeModal } from "@inmanta/web-console-ui/Utils/useHaltOrRes
  * @returns {React.FC} A button with a tooltip that asks to confirm resuming the environment.
  */
 export const ResumeButton: React.FC = () => {
-  const haltOrResumeEnvironment = useHaltOrResumeEnvironment();
-  const triggerHaltOrResumeModal = useHaltOrResumeModal(haltOrResumeEnvironment);
+  const triggerHaltOrResume = useHaltOrResumeEnvironment();
 
   return (
     <>
@@ -24,7 +22,7 @@ export const ResumeButton: React.FC = () => {
             </Icon>
           }
           variant="control"
-          onClick={() => triggerHaltOrResumeModal("resume")}
+          onClick={() => triggerHaltOrResume("resume")}
         >
           {words("environment.resume.button")}
         </Button>
