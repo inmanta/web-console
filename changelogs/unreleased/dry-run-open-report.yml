@@ -1,0 +1,6 @@
+description: |
+  Starting a dry run now opens its report on the Compliance Check page, instead of showing a "Dry run started" notification.
+change-type: patch
+destination-branches: [master, iso9]
+sections:
+  minor-improvement: "{{description}}"

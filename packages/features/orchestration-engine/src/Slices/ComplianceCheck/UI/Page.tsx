@@ -43,6 +43,7 @@ interface Props {
  * This component handles the main functionality of the Compliance Check feature:
  * - Fetches and displays dry run reports for the specified version
  * - Allows selecting different reports, keeping the selected one in the URL so a link can open it
+ * - Starts dry runs, and selects the report of the one it starts
  * - Shows error messages when data fetching fails
  *
  * @props {Props} props - The component props
@@ -59,9 +60,6 @@ export const View: React.FC<Props> = ({ version }) => {
     key: REPORT_URL_STATE_KEY,
     route: "ComplianceCheck",
   });
-  // A new dry run becomes the newest report once the list refreshes. Selecting it when it starts,
-  // rather than once the server answers, keeps a late answer from navigating back to this page.
-  const selectNewestReport = () => setSelectedReportId("");
   const { notifyError } = useAppAlert();
 
   // An id that isn't in the list (a deleted report, or a stale link) also shows the newest report,
@@ -97,7 +95,7 @@ export const View: React.FC<Props> = ({ version }) => {
             <TriggerDryRunAction
               version={version}
               report={selectedReport}
-              onDryRunStart={selectNewestReport}
+              selectReport={setSelectedReportId}
             />
           </Flex>
           <Flex direction={{ default: "column" }} gap={{ default: "gapXs" }}>

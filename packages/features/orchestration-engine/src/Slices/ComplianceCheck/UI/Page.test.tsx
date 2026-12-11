@@ -6,6 +6,7 @@ import { configureAxe } from "jest-axe";
 import { HttpResponse, http } from "msw";
 import { Diff, DryRun, words, getFeatureRoutes } from "@inmanta/web-console-core";
 import { DesiredStateVersionStatus } from "@inmanta/web-console-core/Domain/DesiredStateVersion";
+import { SearchHelper } from "@inmanta/web-console-core/Routing/SearchHelper";
 import { orchestrationEngineFeature } from "@inmanta/web-console-feature-orchestration-engine";
 import {
   findResourceListRows,
@@ -46,20 +47,34 @@ const modelVersionResponse = (status: DesiredStateVersionStatus) => ({
 });
 
 /**
- * The page with a button that leaves it, and the current search, to check what happens after the
- * page is left.
+ * The page with a button that leaves it, and the current location, to check which page and report
+ * a started dry run opens, and what happens after the page is left.
  */
 const LeavablePage: React.FC = () => {
   const [isShown, setIsShown] = useState(true);
-  const { search } = useLocation();
+  const { pathname, search } = useLocation();
 
   return (
     <>
+      <div data-testid="pathname">{pathname}</div>
       <div data-testid="search">{search}</div>
       <button onClick={() => setIsShown(false)}>Leave</button>
       {isShown && <View version="123" />}
     </>
   );
+};
+
+const searchHelper = new SearchHelper();
+
+/**
+ * Gets the id of the report the URL selects, from the search LeavablePage shows.
+ */
+const getSelectedReportId = (): unknown => {
+  const { state } = searchHelper.parse(screen.getByTestId("search").textContent ?? "") as {
+    state?: { ComplianceCheck?: { report?: string } };
+  };
+
+  return state?.ComplianceCheck?.report;
 };
 
 /**
@@ -243,7 +258,9 @@ describe("ComplianceCheck page", () => {
     );
     // Starts on an older report, to check that the new one replaces it.
     const { datePresenter } = setup(
-      `&state.ComplianceCheck.report=${Mock.dryRunWithoutContext.id}`
+      `&state.ComplianceCheck.report=${Mock.dryRunWithoutContext.id}`,
+      EnvironmentDetails.env,
+      <LeavablePage />
     );
 
     const select = await screen.findByRole("button", { name: "ReportListSelect" });
@@ -256,17 +273,10 @@ describe("ComplianceCheck page", () => {
       screen.getByRole("button", { name: words("desiredState.complianceCheck.action.dryRun") })
     );
 
-    await waitFor(() =>
-      expect(select).toHaveTextContent(datePresenter.getFull(Mock.pendingDryRun.date))
-    );
-
-    // The new report is selected on this page, so the toast has no link to it.
-    expect(await screen.findByTestId("ToastAlert")).toHaveTextContent(
-      words("desiredState.complianceCheck.report.started")
-    );
-    expect(
-      screen.queryByRole("button", { name: words("desiredState.complianceCheck.report.view") })
-    ).not.toBeInTheDocument();
+    await waitFor(() => expect(getSelectedReportId()).toBe(Mock.pendingDryRun.id));
+    expect(select).toHaveTextContent(datePresenter.getFull(Mock.pendingDryRun.date));
+    expect(screen.getByTestId("pathname")).toHaveTextContent(/^\/$/);
+    expect(screen.queryByTestId("ToastAlert")).not.toBeInTheDocument();
 
     await userEvent.click(select);
 
@@ -325,6 +335,31 @@ describe("ComplianceCheck page", () => {
     await waitFor(() => expect(testClient.isMutating()).toBe(0));
     // Selecting the report once the dry run is done would set it in the URL, and so navigate back.
     expect(screen.getByTestId("search")).not.toHaveTextContent("report");
+  });
+
+  test("GIVEN ComplianceCheck page WHEN a dry run fails to start THEN it shows the error and keeps the selected report", async () => {
+    server.use(
+      http.post("/api/v2/dryrun/123", () =>
+        HttpResponse.json({ message: "something went wrong" }, { status: 500 })
+      )
+    );
+    setup(
+      `&state.ComplianceCheck.report=${Mock.dryRunWithoutContext.id}`,
+      EnvironmentDetails.env,
+      <LeavablePage />
+    );
+
+    await userEvent.click(
+      await screen.findByRole("button", {
+        name: words("desiredState.complianceCheck.action.dryRun"),
+      })
+    );
+
+    const toast = await screen.findByTestId("ToastAlert");
+
+    expect(toast).toHaveTextContent(words("desiredState.complianceCheck.action.dryRun.failed"));
+    expect(toast).toHaveTextContent("something went wrong");
+    expect(getSelectedReportId()).toBe(Mock.dryRunWithoutContext.id);
   });
 
   test("GIVEN ComplianceCheck page WHEN a type filter is added in the filter drawer THEN only the report's resources of that type show", async () => {
@@ -609,12 +644,10 @@ describe("ComplianceCheck page", () => {
           body = await request.json();
           data = { data: [Mock.pendingDryRun, report] };
 
-          return HttpResponse.json({
-            data: { id: Mock.pendingDryRun.id, model: Mock.pendingDryRun.model },
-          });
+          return HttpResponse.json({ data: { id: Mock.pendingDryRun.id, model: 123 } });
         })
       );
-      const { datePresenter } = setup();
+      const { datePresenter } = setup("", EnvironmentDetails.env, <LeavablePage />);
 
       await openDryRunMenu();
       // Enabled once the model version's status is known.
@@ -624,16 +657,33 @@ describe("ComplianceCheck page", () => {
       await waitFor(() =>
         expect(body).toEqual({ filter: report.resource_filter, context: report.context })
       );
-      await waitFor(() =>
-        expect(screen.getByRole("button", { name: "ReportListSelect" })).toHaveTextContent(
-          datePresenter.getFull(Mock.pendingDryRun.date)
+      await waitFor(() => expect(getSelectedReportId()).toBe(Mock.pendingDryRun.id));
+      expect(screen.getByRole("button", { name: "ReportListSelect" })).toHaveTextContent(
+        datePresenter.getFull(Mock.pendingDryRun.date)
+      );
+      expect(screen.getByTestId("pathname")).toHaveTextContent(/^\/$/);
+      expect(screen.queryByTestId("ToastAlert")).not.toBeInTheDocument();
+    });
+
+    test("GIVEN the server runs the report's scope on another model version WHEN it starts THEN it opens the report on that version's page", async () => {
+      server.use(
+        http.post("/api/v2/dryrun_filtered", () =>
+          HttpResponse.json({ data: { id: Mock.pendingDryRun.id, model: 124 } })
         )
       );
-      const toast = await screen.findByTestId("ToastAlert");
+      setup("", EnvironmentDetails.env, <LeavablePage />);
 
-      expect(toast).toHaveTextContent(words("desiredState.complianceCheck.report.started"));
-      // The new report is selected on this page, so the toast doesn't link to it.
-      expect(toast).not.toHaveTextContent(words("desiredState.complianceCheck.report.view"));
+      await openDryRunMenu();
+      await waitFor(() => expect(getReportScopeItem()).not.toHaveAttribute("aria-disabled"));
+      await userEvent.click(getReportScopeItem());
+
+      await waitFor(() =>
+        expect(screen.getByTestId("pathname")).toHaveTextContent(
+          /^\/desiredstate\/124\/compliancecheck$/
+        )
+      );
+      expect(getSelectedReportId()).toBe(Mock.pendingDryRun.id);
+      expect(screen.queryByTestId("ToastAlert")).not.toBeInTheDocument();
     });
 
     test("GIVEN a report on a version that is no longer active THEN it warns and blocks a scope its filter can't target", async () => {
