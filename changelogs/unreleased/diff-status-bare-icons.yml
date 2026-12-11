@@ -1,5 +1,5 @@
 description: |
-  The diff status icons in the status filter and the resource list are bare solid icons in the status color, without a label around them, and the status group headers of the resource list show them too.
+  The diff status icons are bare icons in the status color, also in the resource list group headers.
 change-type: patch
 destination-branches: [master, iso9]
 sections:

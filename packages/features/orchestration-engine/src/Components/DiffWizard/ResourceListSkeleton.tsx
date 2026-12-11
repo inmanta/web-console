@@ -10,7 +10,7 @@ const ROW_NAME_WIDTHS = ["70%", "55%", "80%", "60%", "75%", "50%", "65%", "72%",
 
 /**
  * The resource list while the diff loads: the same compact table as the list, with a status
- * group header and rows of loading placeholders for the status letter, the name and the type and
+ * group header and rows of loading placeholders for the status icon, the name and the type and
  * agent line.
  *
  * @returns {React.FC} The loading resource list
