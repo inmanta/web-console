@@ -79,6 +79,7 @@ const assertComposer = () => {
 
   openInstanceActions();
   cy.get('[role="menu"]').contains("Edit in Composer").should("be.visible");
+  cy.get('[role="menu"]').contains("Show in Composer").should("be.visible");
   cy.go("back");
   cy.get('[aria-label="InstanceRow-Intro"]').should("have.length", 1);
 
