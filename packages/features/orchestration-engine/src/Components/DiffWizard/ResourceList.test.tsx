@@ -1,8 +1,13 @@
 import { useState } from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import { words } from "@inmanta/web-console-core";
 import { ResourceList } from "./ResourceList";
-import { getResourceListRow, getResourceListRows } from "./Test/resourceListQueries";
+import {
+  getResourceListGroupRows,
+  getResourceListRow,
+  getResourceListRows,
+} from "./Test/resourceListQueries";
 import { mockResourceListViewport } from "./Test/resourceListViewport";
 import { Item } from "./types";
 
@@ -47,5 +52,33 @@ describe("ResourceList", () => {
 
     await waitFor(() => expect(selectedRow).toHaveFocus());
     expect(selectedRow).toHaveAttribute("aria-selected", "true");
+  });
+
+  it("shows the status icon in each status group header", async () => {
+    const unmodifiedItem: Item = {
+      id: "std::File[a,path=/same]",
+      status: "unmodified",
+      entries: [],
+    };
+
+    render(
+      <ResourceList
+        groups={[
+          { status: "added", startIndex: 0, items: [items[0]] },
+          { status: "unmodified", startIndex: 1, items: [unmodifiedItem] },
+        ]}
+        listedItems={[items[0], unmodifiedItem]}
+        selectedIndex={0}
+        onSelect={() => {}}
+      />
+    );
+
+    await screen.findAllByRole("row", { selected: true });
+    const [addedHeader, unmodifiedHeader] = getResourceListGroupRows();
+
+    expect(addedHeader).toHaveTextContent(words("desiredState.compare.status.added"));
+    expect(within(addedHeader).getByTestId("DiffStatusIcon-added")).toBeInTheDocument();
+    expect(unmodifiedHeader).toHaveTextContent(words("desiredState.compare.status.unmodified"));
+    expect(within(unmodifiedHeader).getByTestId("DiffStatusIcon-unmodified")).toBeInTheDocument();
   });
 });
