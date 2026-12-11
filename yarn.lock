@@ -1970,7 +1970,6 @@ __metadata:
     msw: "npm:^3.0.9"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
-    react-icons: "npm:^5.7.0"
     react-router: "npm:^8.5.3"
     styled-components: "npm:^6.7.0"
   languageName: unknown
