@@ -80,7 +80,7 @@ describe("Token Tab", () => {
     await waitFor(() => expect(requestBody).toMatchObject({ client_types: ["agent"] }));
   });
 
-  test("GIVEN the default form WHEN generate is clicked THEN idempotent is not sent", async () => {
+  test("GIVEN the default form WHEN generate is clicked THEN only client_types and the default expire are sent", async () => {
     let requestBody: Record<string, unknown> | null = null;
     server.use(
       http.post("/api/v2/environment_auth", async ({ request }) => {
