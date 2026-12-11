@@ -751,4 +751,62 @@ describe("ComplianceCheck page", () => {
       ).toBeDisabled();
     });
   });
+
+  describe("Compliance progress", () => {
+    const diff = Mock.reportResponse.data.diff;
+
+    test("GIVEN a running report THEN a bar below the scope shows its compliance progress", async () => {
+      const notRunCount = 5;
+      const runningReport: DryRun = {
+        ...Mock.filteredDryRun,
+        total: diff.length + notRunCount,
+        todo: notRunCount,
+      };
+
+      server.use(
+        http.get("/api/v2/dryrun/123", () => HttpResponse.json({ data: [runningReport] }))
+      );
+      setup();
+
+      const bar = await screen.findByLabelText(
+        words("desiredState.complianceCheck.progress.title")
+      );
+      const compliantCount = diff.filter(({ status }) => status === "unmodified").length;
+      const nonCompliantCount = diff.filter(({ status }) =>
+        Diff.changedStatuses.includes(status)
+      ).length;
+
+      expect(
+        within(
+          screen.getByRole("region", { name: words("desiredState.complianceCheck.scope.title") })
+        ).queryByLabelText(words("desiredState.complianceCheck.progress.title"))
+      ).not.toBeInTheDocument();
+      expect(within(bar).getByLabelText("LegendItem-compliant")).toHaveTextContent(
+        String(compliantCount)
+      );
+      expect(within(bar).getByLabelText("LegendItem-nonCompliant")).toHaveTextContent(
+        String(nonCompliantCount)
+      );
+      expect(within(bar).getByLabelText("LegendItem-pending")).toHaveTextContent(
+        String(diff.length + notRunCount - compliantCount - nonCompliantCount)
+      );
+    });
+
+    test("GIVEN the resources of a report fail to load THEN the compliance progress is left out", async () => {
+      server.use(
+        http.get(`/api/v2/dryrun/123/${Mock.filteredDryRun.id}`, () =>
+          HttpResponse.json({ message: "something went wrong" }, { status: 500 })
+        )
+      );
+      setup();
+
+      expect(await screen.findByLabelText("DiffPageSection-Error")).toBeVisible();
+      expect(
+        screen.queryByText(words("desiredState.complianceCheck.progress.loading"))
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByLabelText(words("desiredState.complianceCheck.progress.title"))
+      ).not.toBeInTheDocument();
+    });
+  });
 });

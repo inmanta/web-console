@@ -19,7 +19,7 @@ import {
 } from "@inmanta/web-console-ui/Components/FilterDrawer";
 import { MultiTextSelect } from "@inmanta/web-console-ui/Components/MultiTextSelect";
 import { getResourceIdFilterFields } from "@inmanta/web-console-ui/Utils/ResourceIdFilterFields";
-import { DiffStatusLetterLabel } from "./DiffStatusLetterLabel";
+import { DiffStatusIconLabel } from "./DiffStatusIconLabel";
 import { DiffFilter, RESOURCE_LIST_STATUS_ORDER } from "./types";
 
 interface Props {
@@ -83,7 +83,7 @@ export const DiffFilterWidget: React.FC<Props> = ({ filter, setFilter, statusCou
               toggleAriaLabel={words("status")}
               options={RESOURCE_LIST_STATUS_ORDER.map((status) => ({
                 value: status,
-                icon: <DiffStatusLetterLabel status={status} />,
+                icon: <DiffStatusIconLabel status={status} />,
                 children: words(`desiredState.compare.status.${status}`),
                 description: statusCounts
                   ? words("desiredState.compare.filters.status.resourceCount")(

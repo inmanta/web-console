@@ -68,13 +68,6 @@ export const orchestrationEngineMessages = {
   "desiredState.compare.status.undefined": "Undefined",
   "desiredState.compare.status.skipped_for_undefined": "Skipped for undefined",
   "desiredState.compare.status.unmodified": "Unmodified",
-  "desiredState.compare.statusLetter.modified": "M",
-  "desiredState.compare.statusLetter.added": "A",
-  "desiredState.compare.statusLetter.deleted": "D",
-  "desiredState.compare.statusLetter.agent_down": "!",
-  "desiredState.compare.statusLetter.undefined": "!",
-  "desiredState.compare.statusLetter.skipped_for_undefined": "!",
-  "desiredState.compare.statusLetter.unmodified": "=",
   "desiredState.compare.resource.typeAndAgent": (type: string, agent: string) =>
     `${type} · ${agent}`,
   "desiredState.compare.filters.status.hint":
@@ -109,6 +102,9 @@ export const orchestrationEngineMessages = {
     "Every resource in this report matches its desired state.",
   "desiredState.complianceCheck.progress": (checked: number, total: number) =>
     `${checked} / ${total}`,
+  "desiredState.complianceCheck.progress.title": "Compliance progress",
+  "desiredState.complianceCheck.progress.pending": "Pending",
+  "desiredState.complianceCheck.progress.loading": "Loading the compliance progress",
   "desiredState.complianceCheck.report.title": "Report",
   "desiredState.complianceCheck.scope.title": "Scope",
   "desiredState.complianceCheck.scope.fullModel": "Full model",

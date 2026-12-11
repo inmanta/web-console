@@ -39,17 +39,17 @@ const RESOURCE_LIST_STATUSES: Record<Diff.Status, true> = {
 export const RESOURCE_LIST_STATUS_ORDER = Object.keys(RESOURCE_LIST_STATUSES) as Diff.Status[];
 
 /**
- * The color of the label for each diff status: changes in their status color, the statuses the
- * diff couldn't be determined for in blue, unmodified grey.
+ * The color of the label for each diff status: changes orange, the statuses the diff couldn't be
+ * determined for blue, unmodified green.
  */
 export const DIFF_STATUS_LABEL_COLORS: Record<Diff.Status, LabelProps["color"]> = {
   modified: "orange",
-  added: "green",
-  deleted: "red",
+  added: "orange",
+  deleted: "orange",
   agent_down: "blue",
   undefined: "blue",
   skipped_for_undefined: "blue",
-  unmodified: "grey",
+  unmodified: "green",
 };
 
 /**

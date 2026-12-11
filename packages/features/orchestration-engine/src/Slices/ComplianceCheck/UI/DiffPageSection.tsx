@@ -6,7 +6,7 @@ import * as DiffWizard from "@inmanta/web-console-feature-orchestration-engine/C
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
-import { CompliantView, ReportScope } from "./Components";
+import { ComplianceProgressBar, CompliantView, ReportScope } from "./Components";
 
 /** Keeps the diff usable below a tall expanded scope; the section scrolls down to it. */
 const DIFF_MIN_HEIGHT_BELOW_SCOPE = "50vh";
@@ -91,6 +91,11 @@ const DiffView: React.FC<Omit<Props, "report"> & { report: DryRun }> = ({ report
         <StackItem>
           <ReportScope report={report} diff={data?.diff} />
         </StackItem>
+        {!isError && (
+          <StackItem>
+            <ComplianceProgressBar total={Number(report.total)} diff={data?.diff} />
+          </StackItem>
+        )}
         <StackItem isFilled style={{ minHeight: DIFF_MIN_HEIGHT_BELOW_SCOPE }}>
           {renderDiff()}
         </StackItem>
