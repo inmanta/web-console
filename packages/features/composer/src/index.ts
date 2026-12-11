@@ -16,10 +16,6 @@ import { composerMessages } from "./messages";
 const isComposerEnabled = (orchestratorProvider: OrchestratorProvider) =>
   orchestratorProvider.isComposerEnabled();
 
-/**
- * The composer's links for an instance, the same in the inventory row menu and on the instance
- * details page.
- */
 const instanceActions: LinkAction<InstanceLinkContext>[] = [
   {
     id: "edit-composer",
