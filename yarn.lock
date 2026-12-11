@@ -1775,7 +1775,7 @@ __metadata:
     "@inmanta/web-console-feature-user-management": "workspace:^"
     "@inmanta/web-console-shell": "workspace:^"
     "@inmanta/web-console-test-utils": "workspace:^"
-    "@module-federation/vite": "npm:1.25.3"
+    "@module-federation/vite": "npm:1.25.4"
     "@patternfly/react-core": "npm:^6.7.0"
     "@tanstack/react-query": "npm:^5.108.6"
     "@testing-library/dom": "npm:^10.4.2"
@@ -1831,7 +1831,7 @@ __metadata:
     "@inmanta/web-console-core": "workspace:^"
     "@inmanta/web-console-test-utils": "workspace:^"
     "@inmanta/web-console-ui": "workspace:^"
-    "@module-federation/vite": "npm:1.25.3"
+    "@module-federation/vite": "npm:1.25.4"
     "@patternfly/react-core": "npm:^6.7.0"
     "@patternfly/react-icons": "npm:^6.7.0"
     "@testing-library/dom": "npm:^10.4.2"
@@ -2690,89 +2690,89 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@module-federation/dts-plugin@npm:2.9.5":
-  version: 2.9.5
-  resolution: "@module-federation/dts-plugin@npm:2.9.5"
+"@module-federation/dts-plugin@npm:2.9.7":
+  version: 2.9.7
+  resolution: "@module-federation/dts-plugin@npm:2.9.7"
   dependencies:
-    "@module-federation/error-codes": "npm:2.9.5"
-    "@module-federation/managers": "npm:2.9.5"
-    "@module-federation/sdk": "npm:2.9.5"
-    "@module-federation/third-party-dts-extractor": "npm:2.9.5"
+    "@module-federation/error-codes": "npm:2.9.7"
+    "@module-federation/managers": "npm:2.9.7"
+    "@module-federation/sdk": "npm:2.9.7"
+    "@module-federation/third-party-dts-extractor": "npm:2.9.7"
     adm-zip: "npm:^0.6.1"
     isomorphic-ws: "npm:5.0.0"
     undici: "npm:7.30.1"
-    ws: "npm:8.21.3"
+    ws: "npm:8.23.1"
   peerDependencies:
     typescript: ^4.9.0 || ^5.0.0 || ^6.0.0 || ^7.0.0
     vue-tsc: ">=1.0.24"
   peerDependenciesMeta:
     vue-tsc:
       optional: true
-  checksum: 10/9d651a1d5cd5783c1cff801017086c0333fdb0082ffb156c1fcc6c2c3247ec28491fec5df62085056bac5604eec80c5695dc541efe1f336914d6b7f4eccbfc3e
+  checksum: 10/3678b01a1e66b237020855ccafd2d5af09fa4b2335cc188bc535b75bb030ed823b2be1bf24cde886c6fdfa3aa6f776b901aa5b8b803c996d2f34138e6cb73972
   languageName: node
   linkType: hard
 
-"@module-federation/error-codes@npm:2.9.5":
-  version: 2.9.5
-  resolution: "@module-federation/error-codes@npm:2.9.5"
-  checksum: 10/ba3f642c66c8924dcc96c4a6e52cd93a0a4612c4ff88d01435a5223e193b61123000bb9b10afca6dbf052d68db345173c0dfa6020c801ef743172b13c6dcdc38
+"@module-federation/error-codes@npm:2.9.7":
+  version: 2.9.7
+  resolution: "@module-federation/error-codes@npm:2.9.7"
+  checksum: 10/34f946d0cd1bde8445cf2799b3e4f3064a67fb27271c471241f790a3b93c5dae64147e90cb5a044351855df8bc728f00ca7d6b633fb18d74bbbc55a572a68853
   languageName: node
   linkType: hard
 
-"@module-federation/managers@npm:2.9.5":
-  version: 2.9.5
-  resolution: "@module-federation/managers@npm:2.9.5"
+"@module-federation/managers@npm:2.9.7":
+  version: 2.9.7
+  resolution: "@module-federation/managers@npm:2.9.7"
   dependencies:
-    "@module-federation/sdk": "npm:2.9.5"
-  checksum: 10/3f406375ad4f51c2fdfb2aa8df909a61ef4c69becfc2b6346ad5d8ef789232b2a18718a1357eec7cd9f27fe555eea9c1f8be555d245b463c6b7c8b22353b5c01
+    "@module-federation/sdk": "npm:2.9.7"
+  checksum: 10/dfb1123de1f8fc848981606f4c28701c0d43f89cd397d772dbefca91eb2b5670818578efe72c637bc3409789d033bf000d232deb3082ed15971bfaadd18f3acd
   languageName: node
   linkType: hard
 
-"@module-federation/runtime-core@npm:2.9.5":
-  version: 2.9.5
-  resolution: "@module-federation/runtime-core@npm:2.9.5"
+"@module-federation/runtime-core@npm:2.9.7":
+  version: 2.9.7
+  resolution: "@module-federation/runtime-core@npm:2.9.7"
   dependencies:
-    "@module-federation/error-codes": "npm:2.9.5"
-    "@module-federation/sdk": "npm:2.9.5"
-  checksum: 10/06c005bb348b7409f0590964eaf8ac5afb74cf86ef94bf5339b6076de61ec553f6c6dcde3b57d3433acb5add5886bdb16ecb0dc4417c98c837c1c1a9f30baf73
+    "@module-federation/error-codes": "npm:2.9.7"
+    "@module-federation/sdk": "npm:2.9.7"
+  checksum: 10/9a3656cbe5d8900272b1428b50288b7d4f50df7806ba6a9038c74fca1b93b585d47cbe9487fe2ff6ed231d49030f690af48de485d7d346b1ca81b2b59ea0ceac
   languageName: node
   linkType: hard
 
-"@module-federation/runtime@npm:2.9.5":
-  version: 2.9.5
-  resolution: "@module-federation/runtime@npm:2.9.5"
+"@module-federation/runtime@npm:2.9.7":
+  version: 2.9.7
+  resolution: "@module-federation/runtime@npm:2.9.7"
   dependencies:
-    "@module-federation/error-codes": "npm:2.9.5"
-    "@module-federation/runtime-core": "npm:2.9.5"
-    "@module-federation/sdk": "npm:2.9.5"
-  checksum: 10/434d6cc40fce3f37036ceb3ad2dcfe00454e63698a4c5599ffe76e83984c01e1a584232adba42c4734305cc616b6a01adbdbb1fe15f0816cd1e6f063855fa4c5
+    "@module-federation/error-codes": "npm:2.9.7"
+    "@module-federation/runtime-core": "npm:2.9.7"
+    "@module-federation/sdk": "npm:2.9.7"
+  checksum: 10/a608d5c85b9deca61a24a48d7664f5636c01ab0cb6501ea8f55b087335f8fc5bef3d6a2b740e9217f304aa7514d6a4216cd8db2ac91dde5410875a87fa2e5fbd
   languageName: node
   linkType: hard
 
-"@module-federation/sdk@npm:2.9.5":
-  version: 2.9.5
-  resolution: "@module-federation/sdk@npm:2.9.5"
-  checksum: 10/adf09113643a2ab325e94ac986f6cb2024c878c35307fe821e191bc32dcdb52912bb1fb95e7e05c48141cc0bac3a4cb460b57eb950de77e29d64df419ec69a9d
+"@module-federation/sdk@npm:2.9.7":
+  version: 2.9.7
+  resolution: "@module-federation/sdk@npm:2.9.7"
+  checksum: 10/8f2e5af668af4677d85a816eed7b6eff8c2c27f68be46236cda808a8c086ad4d7d54a351bab86874181d31c5b55dba0d5b87386107a9464c2d47e51605a1492a
   languageName: node
   linkType: hard
 
-"@module-federation/third-party-dts-extractor@npm:2.9.5":
-  version: 2.9.5
-  resolution: "@module-federation/third-party-dts-extractor@npm:2.9.5"
-  checksum: 10/206af995a708e317ec60510322d863879fd3628cc40578cb3aadeb7f70e89779d560b3ac0b1fcd6cb34e0e8c0957d5e9c3a2f5d46bf345e8c7d9b5de7ea392b2
+"@module-federation/third-party-dts-extractor@npm:2.9.7":
+  version: 2.9.7
+  resolution: "@module-federation/third-party-dts-extractor@npm:2.9.7"
+  checksum: 10/bca37fae7883f02140256c59d87002ca4331c323192b1f680d685b557299100b915334bdb87e9834456e173973b8766c2f15a4afd0baeda62ae38134d1024930
   languageName: node
   linkType: hard
 
-"@module-federation/vite@npm:1.25.3":
-  version: 1.25.3
-  resolution: "@module-federation/vite@npm:1.25.3"
+"@module-federation/vite@npm:1.25.4":
+  version: 1.25.4
+  resolution: "@module-federation/vite@npm:1.25.4"
   dependencies:
-    "@module-federation/dts-plugin": "npm:2.9.5"
-    "@module-federation/runtime": "npm:2.9.5"
-    "@module-federation/sdk": "npm:2.9.5"
+    "@module-federation/dts-plugin": "npm:2.9.7"
+    "@module-federation/runtime": "npm:2.9.7"
+    "@module-federation/sdk": "npm:2.9.7"
   peerDependencies:
     vite: ^5.1.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
-  checksum: 10/d8780fca71af4806a4987b939f117a9c1f7a83e504549dcc29f24c09873e81a09bdf1d873abff240097bf5e238aee0572e0732cbf2613af4dab5f2caff7b3145
+  checksum: 10/aa1288b9390b3718cdceba029422c8e94a8ecf8045b30f07576fd1b1230a6732fd630779bac3a8312f30acfba661b6d3c383a0a77f1da3bac156464b7c883d5c
   languageName: node
   linkType: hard
 
@@ -13702,6 +13702,21 @@ __metadata:
   languageName: node
   linkType: hard
 
+"ws@npm:8.23.1, ws@npm:^8.21.0, ws@npm:^8.21.3":
+  version: 8.23.1
+  resolution: "ws@npm:8.23.1"
+  peerDependencies:
+    bufferutil: ^4.0.1
+    utf-8-validate: ">=5.0.2"
+  peerDependenciesMeta:
+    bufferutil:
+      optional: true
+    utf-8-validate:
+      optional: true
+  checksum: 10/298cbfe36403a85d5bba2fc1dbf389c32d30b206450bfebd27ae3d2b3f137d5d67c35615e8cc027391ce7238669f0883bce32c8489c7c2f7fe724c38023d66c2
+  languageName: node
+  linkType: hard
+
 "ws@npm:^7.2.0":
   version: 7.5.14
   resolution: "ws@npm:7.5.14"
@@ -13714,21 +13729,6 @@ __metadata:
     utf-8-validate:
       optional: true
   checksum: 10/d79f6836b0571bea996397339b056425cf4678d4bc39661030ed6f02d39c2581853016cd9c3225847a40a184a1ffde3be10cd6874f1a6dbfe1c4130a690985d1
-  languageName: node
-  linkType: hard
-
-"ws@npm:^8.21.0, ws@npm:^8.21.3, ws@npm:^8.23.1":
-  version: 8.23.1
-  resolution: "ws@npm:8.23.1"
-  peerDependencies:
-    bufferutil: ^4.0.1
-    utf-8-validate: ">=5.0.2"
-  peerDependenciesMeta:
-    bufferutil:
-      optional: true
-    utf-8-validate:
-      optional: true
-  checksum: 10/298cbfe36403a85d5bba2fc1dbf389c32d30b206450bfebd27ae3d2b3f137d5d67c35615e8cc027391ce7238669f0883bce32c8489c7c2f7fe724c38023d66c2
   languageName: node
   linkType: hard
 
