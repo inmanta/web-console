@@ -11,7 +11,7 @@ export const definition: EnvironmentSettings.DefinitionMap = {
     agent_restart: false,
     protected: false,
     protected_by: null,
-    section: "deployment",
+    section: "deploy",
   },
   push_on_auto_deploy: {
     name: "push_on_auto_deploy",
@@ -23,7 +23,7 @@ export const definition: EnvironmentSettings.DefinitionMap = {
     agent_restart: false,
     protected: false,
     protected_by: null,
-    section: "deployment",
+    section: "deploy",
   },
   agent_trigger_method_on_auto_deploy: {
     name: "agent_trigger_method_on_auto_deploy",
@@ -36,7 +36,7 @@ export const definition: EnvironmentSettings.DefinitionMap = {
     allowed_values: ["push_incremental_deploy", "push_full_deploy"],
     protected: false,
     protected_by: null,
-    section: "deployment",
+    section: "deploy",
   },
   environment_agent_trigger_method: {
     name: "environment_agent_trigger_method",
@@ -49,7 +49,7 @@ export const definition: EnvironmentSettings.DefinitionMap = {
     allowed_values: ["push_incremental_deploy", "push_full_deploy"],
     protected: false,
     protected_by: null,
-    section: "deployment",
+    section: "deploy",
   },
   autostart_splay: {
     name: "autostart_splay",
@@ -61,19 +61,19 @@ export const definition: EnvironmentSettings.DefinitionMap = {
     agent_restart: false,
     protected: false,
     protected_by: null,
-    section: "agents",
+    section: "agent",
   },
   autostart_agent_deploy_interval: {
     name: "autostart_agent_deploy_interval",
-    type: "int",
-    default: 600,
+    type: "str",
+    default: "600",
     doc: "The deployment interval of the autostarted agents. See also: :inmanta.config:option:`config.agent-deploy-interval`",
     recompile: false,
     update_model: false,
-    agent_restart: true,
+    agent_restart: false,
     protected: false,
     protected_by: null,
-    section: "agents",
+    section: "agent",
   },
   autostart_agent_deploy_splay_time: {
     name: "autostart_agent_deploy_splay_time",
@@ -85,19 +85,19 @@ export const definition: EnvironmentSettings.DefinitionMap = {
     agent_restart: true,
     protected: false,
     protected_by: null,
-    section: "agents",
+    section: "agent",
   },
   autostart_agent_repair_interval: {
     name: "autostart_agent_repair_interval",
-    type: "int",
-    default: 86400,
+    type: "str",
+    default: "86400",
     doc: "The repair interval of the autostarted agents. See also: :inmanta.config:option:`config.agent-repair-interval`",
     recompile: false,
     update_model: false,
-    agent_restart: true,
+    agent_restart: false,
     protected: false,
     protected_by: null,
-    section: "agents",
+    section: "agent",
   },
   autostart_agent_repair_splay_time: {
     name: "autostart_agent_repair_splay_time",
@@ -109,7 +109,7 @@ export const definition: EnvironmentSettings.DefinitionMap = {
     agent_restart: true,
     protected: false,
     protected_by: null,
-    section: "agents",
+    section: "agent",
   },
   autostart_on_start: {
     name: "autostart_on_start",
@@ -121,7 +121,7 @@ export const definition: EnvironmentSettings.DefinitionMap = {
     agent_restart: false,
     protected: false,
     protected_by: null,
-    section: "agents",
+    section: "agent",
   },
   auto_full_compile: {
     name: "auto_full_compile",
@@ -133,7 +133,7 @@ export const definition: EnvironmentSettings.DefinitionMap = {
     agent_restart: false,
     protected: false,
     protected_by: null,
-    section: "compilation",
+    section: "compiler",
   },
   autostart_agent_map: {
     name: "autostart_agent_map",
@@ -147,7 +147,7 @@ export const definition: EnvironmentSettings.DefinitionMap = {
     agent_restart: true,
     protected: false,
     protected_by: null,
-    section: "agents",
+    section: "agent",
   },
   autostart_agent_interval: {
     name: "autostart_agent_interval",
@@ -159,7 +159,7 @@ export const definition: EnvironmentSettings.DefinitionMap = {
     agent_restart: true,
     protected: false,
     protected_by: null,
-    section: "agents",
+    section: "agent",
   },
   server_compile: {
     name: "server_compile",
@@ -171,7 +171,7 @@ export const definition: EnvironmentSettings.DefinitionMap = {
     agent_restart: false,
     protected: false,
     protected_by: null,
-    section: "compilation",
+    section: "compiler",
   },
   resource_action_logs_retention: {
     name: "resource_action_logs_retention",
@@ -183,7 +183,19 @@ export const definition: EnvironmentSettings.DefinitionMap = {
     agent_restart: false,
     protected: false,
     protected_by: null,
-    section: "maintenance",
+    section: "storage",
+  },
+  environment_metrics_retention: {
+    name: "environment_metrics_retention",
+    type: "int",
+    default: 336,
+    doc: "The number of hours that environment metrics have to be retained before they are cleaned up. Default=336 hours (2 weeks). Set to 0 to disable automatic cleanups.",
+    recompile: false,
+    update_model: false,
+    agent_restart: false,
+    protected: false,
+    protected_by: null,
+    section: "storage",
   },
   purge_on_delete: {
     name: "purge_on_delete",
@@ -207,7 +219,7 @@ export const definition: EnvironmentSettings.DefinitionMap = {
     agent_restart: false,
     protected: false,
     protected_by: null,
-    section: "security",
+    section: "environment",
   },
   recompile_backoff: {
     name: "recompile_backoff",
@@ -219,7 +231,7 @@ export const definition: EnvironmentSettings.DefinitionMap = {
     agent_restart: false,
     protected: false,
     protected_by: null,
-    section: "compilation",
+    section: "compiler",
   },
   an_unknown_setting_type: {
     name: "an_unknown_setting_type",
@@ -249,8 +261,9 @@ export const base: EnvironmentSettings.EnvironmentSettings = {
     protected_environment: false,
     autostart_agent_interval: 600,
     resource_action_logs_retention: 7,
-    autostart_agent_deploy_interval: 600,
-    autostart_agent_repair_interval: 86400,
+    environment_metrics_retention: 336,
+    autostart_agent_deploy_interval: "600",
+    autostart_agent_repair_interval: "86400",
     environment_agent_trigger_method: "push_full_deploy",
     autostart_agent_deploy_splay_time: 10,
     autostart_agent_repair_splay_time: 600,
@@ -258,18 +271,3 @@ export const base: EnvironmentSettings.EnvironmentSettings = {
   },
   definition,
 };
-
-export const auto_deploy = {
-  settings: { auto_deploy: true },
-  definition,
-};
-
-export const autostart_agent_map = (extra: Record<string, string>) => ({
-  settings: {
-    autostart_agent_map: {
-      internal: "local:",
-      ...extra,
-    },
-  },
-  definition,
-});

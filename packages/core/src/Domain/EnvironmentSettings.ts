@@ -70,20 +70,49 @@ export interface StrDefinition extends BaseDefinition {
   default: string;
 }
 
+/**
+ * The values of an environment setting in the draft of the Configuration tab, and the handlers
+ * that change the draft. Saving the draft happens for all settings at once.
+ */
 interface WithHandlers<ValueType extends Value> {
-  initial: ValueType;
+  /** The saved value, or the default when the setting was never saved. */
+  savedValue: ValueType;
+
+  /** The value in the draft. */
   value: ValueType;
+
+  /** Whether the value in the draft differs from the saved value. */
+  hasUnsavedChange: boolean;
+
+  /** Sets the value in the draft. */
   set: (value: ValueType) => void;
-  update: (value: ValueType) => void;
+
+  /** Sets the value in the draft to the default. */
   reset: () => void;
-  isUpdateable: IsUpdateable;
+
+  /** Sets the value in the draft back to the saved value. */
+  undo: () => void;
 }
 
 export type BooleanInputInfo = WithHandlers<boolean> & BooleanDefinition;
 export type IntInputInfo = WithHandlers<ParsedNumber> & IntDefinition;
 export type EnumInputInfo = WithHandlers<string> & EnumDefinition;
 export type StrInputInfo = WithHandlers<string> & StrDefinition;
-export type DictInputInfo = WithHandlers<Dict> & DictDefinition;
+
+/**
+ * Why the JSON editor text of a dict setting can't become its draft value: the text isn't valid
+ * JSON, or it holds values other than text, numbers and true/false.
+ */
+export type DictEditError = "invalidJson" | "disallowedValues";
+
+export type DictInputInfo = WithHandlers<Dict> &
+  DictDefinition & {
+    /** Why the editor text can't become the draft value, or null when it can. */
+    editError: DictEditError | null;
+
+    /** Sets why the editor text can't become the draft value, or null when it can. */
+    setEditError: (editError: DictEditError | null) => void;
+  };
 export type PositiveFloatInputInfo = WithHandlers<ParsedNumber> & PositiveFloatDefinition;
 
 export type InputInfo =
@@ -95,5 +124,3 @@ export type InputInfo =
   | PositiveFloatInputInfo;
 
 export type SectionnedInputInfo = Record<string, InputInfo[]>;
-
-export type IsUpdateable = (info: Pick<InputInfo, "initial" | "value" | "default">) => boolean;

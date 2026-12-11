@@ -1,0 +1,6 @@
+description: The environment settings page is redesigned, with cards on the Environment tab, categories, search and a review before saving on the Configuration tab, and a simpler create form and token registry on the Tokens tab.
+issue-nr: 7945
+change-type: major
+destination-branches: [master]
+sections:
+  feature: "{{description}}"

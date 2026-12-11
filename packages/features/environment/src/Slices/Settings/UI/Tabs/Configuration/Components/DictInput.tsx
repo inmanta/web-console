@@ -1,62 +1,59 @@
-import React, { useState } from "react";
-import { Flex, FlexItem } from "@patternfly/react-core";
-import { EnvironmentSettings } from "@inmanta/web-console-core";
-import {
-  DictEditor,
-  Entry,
-  Dict,
-} from "@inmanta/web-console-feature-environment/Slices/Settings/UI/Components/DictEditor";
-import { Row } from "./Row";
-import { Warning } from "./Warning";
+import React from "react";
+import { DictField, EnvironmentSettings, words } from "@inmanta/web-console-core";
+import { DictFieldInput } from "@inmanta/web-console-ui/Components/FieldInputs/DictFieldInput";
+import { isSettingDict } from "../helpers";
 
 interface Props {
   info: EnvironmentSettings.DictInputInfo;
+  isDisabled: boolean;
 }
 
-export const DictInputWithRow: React.FC<Props> = ({ info }) => {
-  const [newEntry, setNewEntry] = useState<Entry>(["", ""]);
-  const customInfo = {
-    ...info,
-    update: async (value: EnvironmentSettings.DictInputInfo["value"]) => {
-      info.update({
-        ...value,
-        ...getSanitizedNewEntry(newEntry),
-      });
-      setNewEntry(["", ""]);
-    },
-    reset: async () => {
-      await info.reset();
-      setNewEntry(["", ""]);
-    },
-    isUpdateable: () => info.isUpdateable(info) || newEntry[0].length > 0,
+/**
+ * The JSON editor of a dict environment setting. Every edit that parses to an object of text,
+ * number or true/false values becomes the draft value; other text sets the setting's edit error,
+ * which keeps the draft from being saved.
+ *
+ * @props {Props} props - The props of the component.
+ *  @prop {DictInputInfo} info - The setting, with its draft value and handlers.
+ *  @prop {boolean} isDisabled - Whether the setting can't be edited.
+ * @returns {React.FC<Props>} The JSON editor.
+ */
+export const DictInput: React.FC<Props> = ({ info, isDisabled }) => {
+  const field: DictField = {
+    kind: "Dict",
+    name: info.name,
+    isOptional: false,
+    isDisabled,
+    defaultValue: info.default,
+    type: info.type,
   };
-  const isDeleteEntryAllowed = (_value: Dict, key: string) =>
-    !Object.keys(info.default).includes(key);
+
+  const setDraftValue = (value: Record<string, unknown> | null) => {
+    if (value === null || !isSettingDict(value)) {
+      info.setEditError("disallowedValues");
+
+      return;
+    }
+
+    info.setEditError(null);
+    info.set(value);
+  };
 
   return (
-    <Row info={customInfo}>
-      <Flex direction={{ default: "row" }}>
-        <FlexItem grow={{ default: "grow" }}>
-          <DictEditor
-            value={info.value}
-            setValue={info.set}
-            newEntry={newEntry}
-            setNewEntry={setNewEntry}
-            isDeleteEntryAllowed={isDeleteEntryAllowed}
-            isDisabled={info.protected}
-          />
-        </FlexItem>
-
-        <FlexItem style={{ minWidth: "20px" }}>{customInfo.isUpdateable() && <Warning />}</FlexItem>
-      </Flex>
-    </Row>
+    <DictFieldInput
+      field={field}
+      label={null}
+      value={info.value}
+      onChange={setDraftValue}
+      onIsInvalidJsonChange={(isInvalidJson) =>
+        info.setEditError(isInvalidJson ? "invalidJson" : null)
+      }
+      readOnly={isDisabled}
+      validationError={
+        info.editError === "disallowedValues"
+          ? words("settings.configuration.error.dictValues")
+          : undefined
+      }
+    />
   );
-};
-
-const getSanitizedNewEntry = ([key, value]: Entry) => {
-  if (key.length <= 0) {
-    return {};
-  }
-
-  return { [key]: value };
 };

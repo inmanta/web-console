@@ -1,5 +1,5 @@
 import React, { useContext, useRef } from "react";
-import { TabContentBody, Tooltip } from "@patternfly/react-core";
+import { Badge, TabContentBody, Tooltip } from "@patternfly/react-core";
 import { CogIcon, InfoCircleIcon, KeyIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
@@ -18,9 +18,28 @@ export enum TabKey {
 interface Props {
   activeTab: TabKey;
   setActiveTab: (tabKey: TabKey) => void;
+  unsavedChangeCount: number;
+  onUnsavedChangeCountChange: (count: number) => void;
 }
 
-export const Tabs: React.FC<Props> = ({ activeTab, setActiveTab }) => {
+/**
+ * The tabs of the Settings page. The Configuration tab shows a badge with its number of unsaved
+ * changes.
+ *
+ * @props {Props} props - The props of the component.
+ *  @prop {TabKey} activeTab - The open tab.
+ *  @prop {function} setActiveTab - Opens a tab.
+ *  @prop {number} unsavedChangeCount - The number of unsaved changes in the Configuration tab.
+ *  @prop {function} onUnsavedChangeCountChange - Called by the Configuration tab when its number
+ *    of unsaved changes changes.
+ * @returns {React.FC<Props>} The tabs.
+ */
+export const Tabs: React.FC<Props> = ({
+  activeTab,
+  setActiveTab,
+  unsavedChangeCount,
+  onUnsavedChangeCountChange,
+}) => {
   const { authHelper, environmentHandler } = useContext(DependencyContext);
   const tokenTooltipRef = useRef<HTMLElement | undefined>(undefined);
   const selected = environmentHandler.useSelected();
@@ -40,7 +59,7 @@ export const Tabs: React.FC<Props> = ({ activeTab, setActiveTab }) => {
         onChange={setActiveTab}
         tabs={[
           environmentTab(),
-          configurationTab(selected.id),
+          configurationTab(selected.id, unsavedChangeCount, onUnsavedChangeCountChange),
           tokensTab(tokenTabDisabled, tokenTooltipRef),
         ]}
       />
@@ -62,11 +81,25 @@ const environmentTab = (): TabDescriptor<TabKey> => ({
   ),
 });
 
-const configurationTab = (environmentId: string): TabDescriptor<TabKey> => ({
+const configurationTab = (
+  environmentId: string,
+  unsavedChangeCount: number,
+  onUnsavedChangeCountChange: (count: number) => void
+): TabDescriptor<TabKey> => ({
   id: TabKey.Configuration,
   title: words("settings.tabs.configuration"),
   icon: <CogIcon />,
-  view: <ConfigurationTab environmentId={environmentId} />,
+  badge: unsavedChangeCount > 0 && (
+    <Badge screenReaderText={words("settings.configuration.unsavedChanges.badge")}>
+      {unsavedChangeCount}
+    </Badge>
+  ),
+  view: (
+    <ConfigurationTab
+      environmentId={environmentId}
+      onUnsavedChangeCountChange={onUnsavedChangeCountChange}
+    />
+  ),
 });
 
 const tokensTab = (

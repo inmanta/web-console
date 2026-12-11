@@ -104,6 +104,35 @@ describe("DictFieldInput", () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
+  test("reports invalid JSON, and valid JSON again after an external value change", () => {
+    const onIsInvalidJsonChange = vi.fn();
+    const { rerender } = render(
+      <DictFieldInput
+        field={field}
+        value={{}}
+        onChange={vi.fn()}
+        onIsInvalidJsonChange={onIsInvalidJsonChange}
+      />
+    );
+
+    fireEvent.change(screen.getByTestId("code-editor-textarea"), {
+      target: { value: "not valid json" },
+    });
+
+    expect(onIsInvalidJsonChange).toHaveBeenLastCalledWith(true);
+
+    rerender(
+      <DictFieldInput
+        field={field}
+        value={{ key: "value" }}
+        onChange={vi.fn()}
+        onIsInvalidJsonChange={onIsInvalidJsonChange}
+      />
+    );
+
+    expect(onIsInvalidJsonChange).toHaveBeenLastCalledWith(false);
+  });
+
   test("editor is disabled when readOnly is true", () => {
     render(<DictFieldInput field={field} value={defaultValue} onChange={vi.fn()} readOnly />);
 

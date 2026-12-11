@@ -1,13 +1,16 @@
 import { act } from "react";
-import { fireEvent, screen, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { HttpResponse, http } from "msw";
 import { words } from "@inmanta/web-console-core";
+import type { Value, ValuesMap } from "@inmanta/web-console-core/Domain/EnvironmentSettings";
+import { isEqual } from "@inmanta/web-console-core/Language/collection";
 import { EnvironmentSettings } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Tab } from "./Tab";
+import { formatCategoryTitle, getSettingLabel } from "./helpers";
 
 const axe = configureAxe({
   rules: {
@@ -16,9 +19,127 @@ const axe = configureAxe({
   },
 });
 
-function setup() {
-  renderWithProviders(<Tab environmentId="env" />, { initialEntries: ["/?env=env"] });
-}
+const renderTab = (onUnsavedChangeCountChange = vi.fn()) =>
+  renderWithProviders(
+    <Tab environmentId="env" onUnsavedChangeCountChange={onUnsavedChangeCountChange} />,
+    { initialEntries: ["/?env=env"] }
+  );
+
+const createSettingsHandlers = (failingSettingName?: string) => {
+  let settings: ValuesMap = { ...EnvironmentSettings.base.settings };
+  const createFailure = (name: string) =>
+    HttpResponse.json({ message: `Invalid value for ${name}` }, { status: 400 });
+
+  return [
+    http.get("/api/v2/environment_settings", () =>
+      HttpResponse.json({ data: { settings, definition: EnvironmentSettings.base.definition } })
+    ),
+    http.post<{ name: string }, { value: Value }>(
+      "/api/v2/environment_settings/:name",
+      async ({ params, request }) => {
+        const name = String(params.name);
+
+        if (name === failingSettingName) {
+          return createFailure(name);
+        }
+
+        const body = await request.json();
+        // Like the server, store a whole number in text, such as " 600", in its plain form.
+        const storedValue =
+          typeof body.value === "string" && /^\s*\d+\s*$/.test(body.value)
+            ? String(Number(body.value))
+            : body.value;
+        settings = { ...settings, [name]: storedValue };
+
+        return HttpResponse.json();
+      }
+    ),
+    http.delete("/api/v2/environment_settings/:name", ({ params }) => {
+      const name = String(params.name);
+
+      if (name === failingSettingName) {
+        return createFailure(name);
+      }
+
+      const { [name]: _reset, ...otherSettings } = settings;
+      settings = otherSettings;
+
+      return HttpResponse.json();
+    }),
+  ];
+};
+
+const createProtectedSettingHandler = (name: string, protectedBy: string) =>
+  http.get("/api/v2/environment_settings", () =>
+    HttpResponse.json({
+      data: {
+        settings: EnvironmentSettings.base.settings,
+        definition: {
+          ...EnvironmentSettings.base.definition,
+          [name]: {
+            ...EnvironmentSettings.base.definition[name],
+            protected: true,
+            protected_by: protectedBy,
+          },
+        },
+      },
+    })
+  );
+
+// getSettingLabel and formatCategoryTitle have their own tests on fixed values in helpers.test.ts.
+
+const findSettingRow = (name: string): Promise<HTMLElement> =>
+  screen.findByRole("group", { name: getSettingLabel(name) });
+
+const queryShownSettingLabels = () =>
+  screen.queryAllByRole("heading", { level: 3 }).map((heading) => heading.textContent);
+
+const queryUnsavedLabel = (row: HTMLElement) =>
+  within(row).queryByText(words("settings.configuration.label.unsaved"));
+
+const getUnsavedChangesBar = (count: number) =>
+  screen.getByRole("region", { name: words("settings.configuration.unsavedChanges")(count) });
+
+const queryUnsavedChangesBar = () =>
+  screen.queryByRole("button", { name: words("settings.configuration.unsavedChanges.review") });
+
+const reviewAndSave = async (count: number) => {
+  await userEvent.click(
+    within(getUnsavedChangesBar(count)).getByRole("button", {
+      name: words("settings.configuration.unsavedChanges.review"),
+    })
+  );
+
+  const dialog = await screen.findByRole("dialog");
+
+  await userEvent.click(
+    within(dialog).getByRole("button", { name: words("settings.configuration.review.save")(count) })
+  );
+};
+
+const setDictJson = (row: HTMLElement, value: unknown) =>
+  fireEvent.change(within(row).getByTestId("code-editor-textarea"), {
+    target: { value: JSON.stringify(value) },
+  });
+
+const savedAgentMap = (() => {
+  const value = EnvironmentSettings.base.settings.autostart_agent_map;
+
+  if (typeof value !== "object") {
+    throw new Error("The fixture's autostart_agent_map is not a dict");
+  }
+
+  return value;
+})();
+
+const runAxe = async () => {
+  await act(async () => {
+    const results = await axe(document.body);
+
+    expect(results).toHaveNoViolations();
+  });
+};
+
 describe("ConfigurationTab", () => {
   const server = setupTestServer();
 
@@ -30,694 +151,768 @@ describe("ConfigurationTab", () => {
     server.resetHandlers();
   });
 
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   afterAll(() => {
     server.close();
   });
 
-  test("GIVEN ConfigurationTab THEN shows all settings", async () => {
-    server.use(
-      http.get("/api/v2/environment_settings", () => {
-        return HttpResponse.json({ data: EnvironmentSettings.base });
-      })
+  test("GIVEN ConfigurationTab THEN shows a card per category, in alphabetical order", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    await findSettingRow("auto_deploy");
+
+    expect(
+      screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)
+    ).toEqual(
+      ["agent", "compiler", "deploy", "environment", "resources", "storage", "unknown"].map(
+        formatCategoryTitle
+      )
     );
 
-    setup();
+    await runAxe();
+  });
 
-    const row = await screen.findByRole("row", {
-      name: "Row-agent_trigger_method_on_auto_deploy",
+  test("GIVEN ConfigurationTab THEN a setting row shows its label, name, labels, input and hint", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    const autoDeployRow = await findSettingRow("auto_deploy");
+
+    expect(within(autoDeployRow).getByText("auto_deploy")).toBeVisible();
+    expect(
+      within(autoDeployRow).getByText(words("settings.configuration.label.modified"))
+    ).toBeVisible();
+    expect(
+      within(autoDeployRow).getByText(
+        `${words("settings.configuration.default")} ${words("settings.configuration.on")}`
+      )
+    ).toBeVisible();
+    expect(
+      within(autoDeployRow).getByRole("switch", { name: getSettingLabel("auto_deploy") })
+    ).not.toBeChecked();
+    expect(queryUnsavedChangesBar()).not.toBeInTheDocument();
+
+    const agentMapRow = await findSettingRow("autostart_agent_map");
+
+    expect(
+      within(agentMapRow).getByText(words("settings.configuration.label.agentRestart"))
+    ).toBeVisible();
+    expect(
+      within(agentMapRow).queryByText(words("settings.configuration.label.modified"))
+    ).not.toBeInTheDocument();
+    expect(
+      within(agentMapRow).queryByRole("button", {
+        name: words("settings.configuration.resetToDefault"),
+      })
+    ).not.toBeInTheDocument();
+  });
+
+  test("GIVEN ConfigurationTab WHEN a doc is cut off THEN Show more toggles it, and a doc that fits has no toggle", async () => {
+    server.use(...createSettingsHandlers());
+    vi.spyOn(Element.prototype, "scrollHeight", "get").mockImplementation(function (this: Element) {
+      return this.id === "setting-auto_full_compile-doc" ? 100 : 0;
+    });
+
+    renderTab();
+
+    const row = await findSettingRow("auto_full_compile");
+    const label = getSettingLabel("auto_full_compile");
+    const showMore = await within(row).findByRole("button", {
+      name: `${words("settings.configuration.doc.showMore")} ${label}`,
+    });
+
+    expect(showMore).toHaveAttribute("aria-expanded", "false");
+    expect(within(row).getByRole("region", { name: label })).toHaveTextContent(
+      EnvironmentSettings.definition.auto_full_compile.doc
+    );
+
+    await userEvent.click(showMore);
+
+    expect(
+      within(row).getByRole("button", {
+        name: `${words("settings.configuration.doc.showLess")} ${label}`,
+      })
+    ).toHaveAttribute("aria-expanded", "true");
+
+    const retentionRow = await findSettingRow("resource_action_logs_retention");
+
+    expect(within(retentionRow).queryByRole("button", { name: /^Show/ })).not.toBeInTheDocument();
+  });
+
+  test("GIVEN ConfigurationTab WHEN searching THEN shows only the matching settings and counts", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    await findSettingRow("auto_deploy");
+
+    await userEvent.type(
+      screen.getByRole("textbox", { name: words("settings.configuration.search") }),
+      "action log"
+    );
+
+    expect(queryShownSettingLabels()).toEqual([getSettingLabel("resource_action_logs_retention")]);
+
+    const categories = screen.getByRole("list", {
+      name: words("settings.configuration.categories"),
     });
 
     expect(
-      within(row).getByRole("cell", {
-        name: "agent_trigger_method_on_auto_deploy",
-      })
+      within(categories).getByRole("button", { name: `${formatCategoryTitle("storage")} 1` })
     ).toBeVisible();
+    expect(
+      within(categories).getByRole("button", { name: `${formatCategoryTitle("deploy")} 0` })
+    ).toBeVisible();
+  });
+
+  test("GIVEN ConfigurationTab WHEN showing modified settings THEN shows the settings that differ from the default or have an unsaved change", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    const { settings, definition } = EnvironmentSettings.base;
+    const savedModifiedCount = Object.entries(settings).filter(
+      ([name, value]) => !isEqual(value, definition[name].default)
+    ).length;
+
+    await userEvent.click(
+      within(await findSettingRow("server_compile")).getByRole("switch", {
+        name: getSettingLabel("server_compile"),
+      })
+    );
+    await userEvent.click(
+      screen.getByRole("button", {
+        name: words("settings.configuration.shownSettings.modified")(savedModifiedCount + 1),
+      })
+    );
+
+    expect(queryShownSettingLabels()).toEqual(
+      ["server_compile", "auto_deploy", "purge_on_delete"].map(getSettingLabel)
+    );
+  });
+
+  test("GIVEN ConfigurationTab WITH only default values WHEN showing modified settings THEN says no setting is modified and can show all settings", async () => {
+    server.use(
+      http.get("/api/v2/environment_settings", () =>
+        HttpResponse.json({
+          data: { settings: {}, definition: EnvironmentSettings.base.definition },
+        })
+      )
+    );
+
+    renderTab();
+
+    await findSettingRow("auto_deploy");
+
+    await userEvent.click(
+      screen.getByRole("button", {
+        name: words("settings.configuration.shownSettings.modified")(0),
+      })
+    );
+
+    expect(queryShownSettingLabels()).toEqual([]);
+    expect(
+      screen.getByRole("heading", { name: words("settings.configuration.empty.modified.title") })
+    ).toBeVisible();
+    expect(
+      screen.queryByRole("heading", { name: words("empty.filtered.title") })
+    ).not.toBeInTheDocument();
+
+    await userEvent.click(
+      screen.getByRole("button", { name: words("settings.configuration.empty.modified.showAll") })
+    );
+
+    expect(await findSettingRow("auto_deploy")).toBeVisible();
+  });
+
+  test("GIVEN ConfigurationTab WHEN selecting a category THEN shows only its card", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    await findSettingRow("auto_deploy");
+
+    const compilerItem = screen.getByRole("button", {
+      name: new RegExp(`^${formatCategoryTitle("compiler")}`),
+    });
+
+    await userEvent.click(compilerItem);
 
     expect(
-      within(row).getByRole("combobox", {
-        name: "EnumInput-agent_trigger_method_on_auto_deployFilterInput",
+      screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)
+    ).toEqual([formatCategoryTitle("compiler")]);
+    expect(compilerItem).toHaveAttribute("aria-current", "true");
+    expect(
+      screen.getByRole("button", {
+        name: new RegExp(`^${words("settings.configuration.categories.all")}`),
       })
-    ).toBeVisible();
-
-    expect(within(row).getByRole("button", { name: "SaveAction" })).toBeVisible();
-
-    expect(within(row).getByRole("button", { name: "ResetAction" })).toBeVisible();
-
-    await act(async () => {
-      const results = await axe(document.body);
-
-      expect(results).toHaveNoViolations();
-    });
+    ).toHaveAttribute("aria-current", "false");
   });
 
-  test("GIVEN ConfigurationTab WHEN editing a dict field THEN shows warning icon", async () => {
-    server.use(
-      http.get("/api/v2/environment_settings", () => {
-        return HttpResponse.json({ data: EnvironmentSettings.base });
+  test("GIVEN ConfigurationTab WHEN nothing matches THEN resetting the filters shows all settings again", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    await findSettingRow("auto_deploy");
+
+    await userEvent.type(
+      screen.getByRole("textbox", { name: words("settings.configuration.search") }),
+      "no setting has this text"
+    );
+
+    expect(queryShownSettingLabels()).toEqual([]);
+    expect(screen.getByRole("heading", { name: words("empty.filtered.title") })).toBeVisible();
+
+    await userEvent.click(
+      screen.getByRole("button", { name: words("resources.filters.active.resetFilters") })
+    );
+
+    expect(await findSettingRow("auto_deploy")).toBeVisible();
+    expect(
+      screen.getByRole("textbox", { name: words("settings.configuration.search") })
+    ).toHaveValue("");
+  });
+
+  test("GIVEN ConfigurationTab WHEN editing settings of each type THEN each row shows Unsaved and the bar counts the changes", async () => {
+    server.use(...createSettingsHandlers());
+    const onUnsavedChangeCountChange = vi.fn();
+
+    renderTab(onUnsavedChangeCountChange);
+
+    const boolRow = await findSettingRow("auto_deploy");
+    const intRow = await findSettingRow("resource_action_logs_retention");
+    const floatRow = await findSettingRow("recompile_backoff");
+    const enumRow = await findSettingRow("agent_trigger_method_on_auto_deploy");
+    const strRow = await findSettingRow("auto_full_compile");
+    const dictRow = await findSettingRow("autostart_agent_map");
+
+    for (const row of [boolRow, intRow, floatRow, enumRow, strRow, dictRow]) {
+      expect(queryUnsavedLabel(row)).not.toBeInTheDocument();
+    }
+
+    await userEvent.click(
+      within(boolRow).getByRole("switch", { name: getSettingLabel("auto_deploy") })
+    );
+    await userEvent.type(
+      within(intRow).getByRole("spinbutton", {
+        name: getSettingLabel("resource_action_logs_retention"),
       }),
-      http.post("/api/v2/environment_settings/autostart_agent_map", () => {
-        return HttpResponse.json();
-      })
+      "0"
     );
-
-    setup();
-
-    const row = await screen.findByRole("row", {
-      name: "Row-autostart_agent_map",
-    });
-
-    const newEntryRow = within(row).getByRole("row", { name: "Row-newEntry" });
-    const newKeyInput = within(newEntryRow).getByRole("textbox", {
-      name: "editEntryKey",
-    });
-    const newValueInput = within(newEntryRow).getByRole("textbox", {
-      name: /editentryvalue/i,
-    });
-
-    expect(within(row).queryByRole("generic", { name: "Warning" })).not.toBeInTheDocument();
-
-    await userEvent.type(newKeyInput, "testKey");
-    await userEvent.type(newValueInput, "testValue");
-
-    expect(within(row).getByTestId("Warning")).toBeInTheDocument();
-
-    await act(async () => {
-      const results = await axe(document.body);
-
-      expect(results).toHaveNoViolations();
-    });
-  });
-
-  test("GIVEN ConfigurationTab WHEN editing an enum field THEN shows warning icon", async () => {
-    server.use(
-      http.get("/api/v2/environment_settings", () => {
-        return HttpResponse.json({ data: EnvironmentSettings.base });
-      })
+    await userEvent.type(
+      within(floatRow).getByRole("spinbutton", { name: getSettingLabel("recompile_backoff") }),
+      "1"
     );
-
-    setup();
-
-    const row = await screen.findByRole("row", {
-      name: "Row-agent_trigger_method_on_auto_deploy",
-    });
-
     await userEvent.click(
-      within(row).getByRole("combobox", {
-        name: "EnumInput-agent_trigger_method_on_auto_deployFilterInput",
-      })
-    );
-
-    expect(within(row).queryByRole("generic", { name: "Warning" })).not.toBeInTheDocument();
-
-    await userEvent.click(
-      screen.getByRole("option", {
-        name: /push_full_deploy/i,
-      })
-    );
-
-    expect(within(row).getByTestId("Warning")).toBeInTheDocument();
-
-    await act(async () => {
-      const results = await axe(document.body);
-
-      expect(results).toHaveNoViolations();
-    });
-  });
-
-  test("GIVEN ConfigurationTab WHEN editing a boolean field THEN shows warning icon", async () => {
-    server.use(
-      http.get("/api/v2/environment_settings", () => {
-        return HttpResponse.json({ data: EnvironmentSettings.base });
-      })
-    );
-
-    setup();
-
-    const row = await screen.findByRole("row", {
-      name: "Row-auto_deploy",
-    });
-
-    expect(within(row).queryByRole("generic", { name: "Warning" })).not.toBeInTheDocument();
-
-    await userEvent.click(
-      within(row).getByRole<HTMLInputElement>("switch", {
-        name: "Toggle-auto_deploy",
-      })
-    );
-
-    expect(within(row).getByTestId("Warning")).toBeInTheDocument();
-
-    await act(async () => {
-      const results = await axe(document.body);
-
-      expect(results).toHaveNoViolations();
-    });
-  });
-
-  test("GIVEN ConfigurationTab WHEN editing a number field THEN shows warning icon", async () => {
-    server.use(
-      http.get("/api/v2/environment_settings", () => {
-        return HttpResponse.json({ data: EnvironmentSettings.base });
-      })
-    );
-
-    setup();
-
-    const row = await screen.findByRole("row", {
-      name: "Row-autostart_agent_deploy_interval",
-    });
-
-    expect(within(row).queryByRole("generic", { name: "Warning" })).not.toBeInTheDocument();
-
-    await userEvent.click(within(row).getByRole("button", { name: "plus" }));
-
-    expect(within(row).getByTestId("Warning")).toBeInTheDocument();
-
-    await act(async () => {
-      const results = await axe(document.body);
-
-      expect(results).toHaveNoViolations();
-    });
-  });
-
-  test("GIVEN ConfigurationTab WHEN editing a positiveFloat field THEN shows warning icon", async () => {
-    server.use(
-      http.get("/api/v2/environment_settings", () => {
-        return HttpResponse.json({ data: EnvironmentSettings.base });
-      })
-    );
-
-    setup();
-
-    const row = await screen.findByRole("row", {
-      name: "Row-recompile_backoff",
-    });
-
-    expect(within(row).queryByRole("generic", { name: "Warning" })).not.toBeInTheDocument();
-
-    await userEvent.click(within(row).getByRole("button", { name: "plus" }));
-
-    expect(within(row).getByTestId("Warning")).toBeInTheDocument();
-
-    await act(async () => {
-      const results = await axe(document.body);
-
-      expect(results).toHaveNoViolations();
-    });
-  });
-
-  test("GIVEN ConfigurationTab WHEN editing a string field THEN shows warning icon", async () => {
-    server.use(
-      http.get("/api/v2/environment_settings", () => {
-        return HttpResponse.json({ data: EnvironmentSettings.base });
-      })
-    );
-
-    setup();
-
-    const row = await screen.findByRole("row", {
-      name: "Row-auto_full_compile",
-    });
-    const textbox = within(row).getByRole("textbox", {
-      name: "string input",
-    });
-
-    expect(within(row).queryByRole("generic", { name: "Warning" })).not.toBeInTheDocument();
-
-    await userEvent.type(textbox, "testString");
-
-    expect(within(row).getByTestId("Warning")).toBeInTheDocument();
-
-    await act(async () => {
-      const results = await axe(document.body);
-
-      expect(results).toHaveNoViolations();
-    });
-  });
-
-  test("GIVEN ConfigurationTab WITH protected dict setting THEN disables editing", async () => {
-    const overridenDefinition = {
-      ...EnvironmentSettings.base.definition,
-      autostart_agent_map: {
-        ...EnvironmentSettings.base.definition.autostart_agent_map,
-        protected: true,
-        protected_by: "project.yml",
-      },
-    };
-
-    server.use(
-      http.get("/api/v2/environment_settings", () => {
-        return HttpResponse.json({
-          data: {
-            settings: EnvironmentSettings.base.settings,
-            definition: overridenDefinition,
-          },
-        });
-      })
-    );
-
-    setup();
-
-    const row = await screen.findByRole("row", {
-      name: "Row-autostart_agent_map",
-    });
-
-    // Wait for the protected message to appear, indicating the component is properly loaded
-    await screen.findByText("This setting is protected by project.yml, and cannot be changed.");
-
-    const newEntryRow = within(row).getByRole("row", { name: "Row-newEntry" });
-    const newKeyInput = within(newEntryRow).getByRole("textbox", {
-      name: "editEntryKey",
-    });
-    const newValueInput = within(newEntryRow).getByRole("textbox", {
-      name: /editentryvalue/i,
-    });
-
-    expect(newKeyInput).toBeDisabled();
-    expect(newValueInput).toBeDisabled();
-
-    await act(async () => {
-      const results = await axe(document.body);
-
-      expect(results).toHaveNoViolations();
-    });
-  });
-
-  test("GIVEN ConfigurationTab WITH protected enum field THEN disables editing", async () => {
-    const overridenDefinition = {
-      ...EnvironmentSettings.base.definition,
-      agent_trigger_method_on_auto_deploy: {
-        ...EnvironmentSettings.base.definition.agent_trigger_method_on_auto_deploy,
-        protected: true,
-        protected_by: "project.yml",
-      },
-    };
-    server.use(
-      http.get("/api/v2/environment_settings", () => {
-        return HttpResponse.json({
-          data: {
-            settings: EnvironmentSettings.base.settings,
-            definition: overridenDefinition,
-          },
-        });
-      })
-    );
-
-    setup();
-
-    const row = await screen.findByRole("row", {
-      name: "Row-agent_trigger_method_on_auto_deploy",
-    });
-
-    await userEvent.click(
-      within(row).getByRole("combobox", {
+      within(enumRow).getByRole("combobox", {
         name: "EnumInput-agent_trigger_method_on_auto_deployFilterInput",
       })
     );
-
-    // Check that the toggle button (which contains the combobox) is disabled by CSS class
-    const toggle = within(row).getByTestId("EnumInput-agent_trigger_method_on_auto_deploy-toggle");
-    expect(toggle).toHaveClass("pf-m-disabled");
-
-    await act(async () => {
-      const results = await axe(document.body);
-
-      expect(results).toHaveNoViolations();
-    });
-  });
-
-  test("GIVEN ConfigurationTab WITH protected boolean field THEN disables editing", async () => {
-    const overridenDefinition = {
-      ...EnvironmentSettings.base.definition,
-      auto_deploy: {
-        ...EnvironmentSettings.base.definition.auto_deploy,
-        protected: true,
-        protected_by: "config.yml",
-      },
-    };
-
-    server.use(
-      http.get("/api/v2/environment_settings", () => {
-        return HttpResponse.json({
-          data: {
-            settings: EnvironmentSettings.base.settings,
-            definition: overridenDefinition,
-          },
-        });
-      })
+    await userEvent.click(screen.getByRole("option", { name: /push_full_deploy/i }));
+    await userEvent.type(
+      within(strRow).getByRole("textbox", { name: getSettingLabel("auto_full_compile") }),
+      "0 2 * * *"
     );
 
-    setup();
+    setDictJson(dictRow, { ...savedAgentMap, k: "" });
 
-    const row = await screen.findByRole("row", {
-      name: "Row-auto_deploy",
-    });
+    for (const row of [boolRow, intRow, floatRow, enumRow, strRow, dictRow]) {
+      expect(queryUnsavedLabel(row)).toBeVisible();
+    }
 
-    // Wait for the protected message to appear
-    await screen.findByText("This setting is protected by config.yml, and cannot be changed.");
+    expect(getUnsavedChangesBar(6)).toBeVisible();
+    expect(onUnsavedChangeCountChange).toHaveBeenLastCalledWith(6);
 
-    const toggle = within(row).getByRole("switch", {
-      name: "Toggle-auto_deploy",
-    });
-
-    expect(toggle).toBeDisabled();
-
-    await act(async () => {
-      const results = await axe(document.body);
-      expect(results).toHaveNoViolations();
-    });
+    await runAxe();
   });
 
-  test("GIVEN ConfigurationTab WITH protected integer field THEN disables editing", async () => {
-    const overridenDefinition = {
-      ...EnvironmentSettings.base.definition,
-      autostart_agent_interval: {
-        ...EnvironmentSettings.base.definition.autostart_agent_interval,
-        protected: true,
-        protected_by: "environment.yml",
-      },
-    };
+  test("GIVEN an unsaved change WHEN clicking Undo THEN the saved value is back and the bar is gone", async () => {
+    server.use(...createSettingsHandlers());
 
-    server.use(
-      http.get("/api/v2/environment_settings", () => {
-        return HttpResponse.json({
-          data: {
-            settings: EnvironmentSettings.base.settings,
-            definition: overridenDefinition,
-          },
-        });
-      })
-    );
+    renderTab();
 
-    setup();
-
-    const row = await screen.findByRole("row", {
-      name: "Row-autostart_agent_interval",
-    });
-
-    // Wait for the protected message to appear
-    await screen.findByText("This setting is protected by environment.yml, and cannot be changed.");
-
-    const numberInput = within(row).getByRole("spinbutton", {
-      name: "number input",
-    });
-    const minusButton = within(row).getByRole("button", { name: "minus" });
-    const plusButton = within(row).getByRole("button", { name: "plus" });
-
-    expect(numberInput).toBeDisabled();
-    expect(minusButton).toBeDisabled();
-    expect(plusButton).toBeDisabled();
-
-    await act(async () => {
-      const results = await axe(document.body);
-      expect(results).toHaveNoViolations();
-    });
-  });
-
-  test("GIVEN ConfigurationTab WITH protected positive float field THEN disables editing", async () => {
-    const overridenDefinition = {
-      ...EnvironmentSettings.base.definition,
-      recompile_backoff: {
-        ...EnvironmentSettings.base.definition.recompile_backoff,
-        protected: true,
-        protected_by: "project.yml",
-      },
-    };
-
-    server.use(
-      http.get("/api/v2/environment_settings", () => {
-        return HttpResponse.json({
-          data: {
-            settings: EnvironmentSettings.base.settings,
-            definition: overridenDefinition,
-          },
-        });
-      })
-    );
-
-    setup();
-
-    const row = await screen.findByRole("row", {
-      name: "Row-recompile_backoff",
-    });
-
-    // Wait for the protected message to appear
-    await screen.findByText("This setting is protected by project.yml, and cannot be changed.");
-
-    const numberInput = within(row).getByRole("spinbutton", {
-      name: "number input",
-    });
-    const minusButton = within(row).getByRole("button", { name: "minus" });
-    const plusButton = within(row).getByRole("button", { name: "plus" });
-
-    expect(numberInput).toBeDisabled();
-    expect(minusButton).toBeDisabled();
-    expect(plusButton).toBeDisabled();
-
-    await act(async () => {
-      const results = await axe(document.body);
-      expect(results).toHaveNoViolations();
-    });
-  });
-
-  test("GIVEN ConfigurationTab WITH protected string field THEN disables editing", async () => {
-    const overridenDefinition = {
-      ...EnvironmentSettings.base.definition,
-      auto_full_compile: {
-        ...EnvironmentSettings.base.definition.auto_full_compile,
-        protected: true,
-        protected_by: "server.conf",
-      },
-    };
-
-    server.use(
-      http.get("/api/v2/environment_settings", () => {
-        return HttpResponse.json({
-          data: {
-            settings: EnvironmentSettings.base.settings,
-            definition: overridenDefinition,
-          },
-        });
-      })
-    );
-
-    setup();
-
-    const row = await screen.findByRole("row", {
-      name: "Row-auto_full_compile",
-    });
-
-    // Wait for the protected message to appear
-    await screen.findByText("This setting is protected by server.conf, and cannot be changed.");
-
-    const textInput = within(row).getByRole("textbox", {
-      name: "string input",
-    });
-
-    expect(textInput).toBeDisabled();
-
-    await act(async () => {
-      const results = await axe(document.body);
-      expect(results).toHaveNoViolations();
-    });
-  });
-
-  test("ConfigurationTab can display unknown setting types as strings", async () => {
-    server.use(
-      http.get("/api/v2/environment_settings", () => {
-        return HttpResponse.json({ data: EnvironmentSettings.base });
-      })
-    );
-
-    setup();
-
-    const row = await screen.findByRole("row", {
-      name: "Row-an_unknown_setting_type",
-    });
-
-    const field = within(row).getByRole("textbox", { name: "string input" });
-
-    expect(field).toBeInTheDocument();
-    expect(field).toHaveValue("false");
-
-    await act(async () => {
-      const results = await axe(document.body);
-
-      expect(results).toHaveNoViolations();
-    });
-  });
-
-  test("GIVEN ConfigurationTab and boolean input WHEN changing boolean value and saving THEN update is performed", async () => {
-    server.use(
-      http.get("/api/v2/environment_settings", () => {
-        return HttpResponse.json({ data: EnvironmentSettings.base });
-      }),
-      http.post("/api/v2/environment_settings/auto_deploy", () => {
-        return HttpResponse.json();
-      }),
-      http.get("/api/v2/environment_settings/auto_deploy", () => {
-        return HttpResponse.json({ data: EnvironmentSettings.auto_deploy });
-      })
-    );
-
-    setup();
-
-    const row = await screen.findByRole("row", {
-      name: "Row-auto_deploy",
-    });
-
-    const toggle = within(row).getByRole<HTMLInputElement>("switch", {
-      name: "Toggle-auto_deploy",
-    });
-
-    expect(toggle).not.toBeChecked();
+    const row = await findSettingRow("auto_deploy");
+    const toggle = within(row).getByRole("switch", { name: getSettingLabel("auto_deploy") });
 
     await userEvent.click(toggle);
 
     expect(toggle).toBeChecked();
+    expect(
+      within(row).getByText(
+        `${words("settings.configuration.savedValue")} ${words("settings.configuration.off")}`
+      )
+    ).toBeVisible();
+    expect(
+      within(row).queryByText(words("settings.configuration.label.modified"))
+    ).not.toBeInTheDocument();
 
-    await userEvent.click(within(row).getByRole("button", { name: "SaveAction" }), {
-      skipHover: true,
-    });
+    await userEvent.click(
+      within(row).getByRole("button", { name: words("settings.configuration.undo") })
+    );
 
-    fireEvent(document, new Event("settings-update"));
-    expect(await screen.findByText(words("settings.update"))).toBeVisible();
-
-    expect(toggle).toBeChecked();
-
-    await act(async () => {
-      const results = await axe(document.body);
-
-      expect(results).toHaveNoViolations();
-    });
+    expect(toggle).not.toBeChecked();
+    expect(queryUnsavedLabel(row)).not.toBeInTheDocument();
+    expect(queryUnsavedChangesBar()).not.toBeInTheDocument();
   });
 
-  test("GIVEN ConfigurationTab WHEN saving a setting fails THEN an error toast shows the message", async () => {
-    server.use(
-      http.get("/api/v2/environment_settings", () => {
-        return HttpResponse.json({ data: EnvironmentSettings.base });
-      }),
-      http.post("/api/v2/environment_settings/auto_deploy", () => {
-        return HttpResponse.json({ message: "Invalid value for auto_deploy" }, { status: 400 });
+  test("GIVEN unsaved changes WHEN clicking Discard THEN every saved value is back", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    const autoDeployToggle = within(await findSettingRow("auto_deploy")).getByRole("switch", {
+      name: getSettingLabel("auto_deploy"),
+    });
+    const serverCompileToggle = within(await findSettingRow("server_compile")).getByRole("switch", {
+      name: getSettingLabel("server_compile"),
+    });
+
+    await userEvent.click(autoDeployToggle);
+    await userEvent.click(serverCompileToggle);
+    await userEvent.click(
+      within(getUnsavedChangesBar(2)).getByRole("button", {
+        name: words("settings.configuration.unsavedChanges.discard"),
       })
     );
 
-    setup();
+    expect(autoDeployToggle).not.toBeChecked();
+    expect(serverCompileToggle).toBeChecked();
+    expect(queryUnsavedChangesBar()).not.toBeInTheDocument();
+  });
 
-    const row = await screen.findByRole("row", {
-      name: "Row-auto_deploy",
+  test("GIVEN an invalid value WHEN editing THEN the field shows the error and saving is disabled", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    const row = await findSettingRow("resource_action_logs_retention");
+
+    await userEvent.type(
+      within(row).getByRole("spinbutton", {
+        name: getSettingLabel("resource_action_logs_retention"),
+      }),
+      ".5"
+    );
+
+    expect(within(row).getByText(words("settings.configuration.error.wholeNumber"))).toBeVisible();
+
+    const bar = getUnsavedChangesBar(1);
+
+    expect(
+      within(bar).getByText(words("settings.configuration.unsavedChanges.invalid"))
+    ).toBeVisible();
+    expect(
+      within(bar).getByRole("button", {
+        name: words("settings.configuration.unsavedChanges.review"),
+      })
+    ).toBeDisabled();
+  });
+
+  test("GIVEN an emptied number field THEN it stays empty, shows the error and saving is disabled", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    const row = await findSettingRow("resource_action_logs_retention");
+    const input = within(row).getByRole("spinbutton", {
+      name: getSettingLabel("resource_action_logs_retention"),
     });
 
-    await userEvent.click(within(row).getByRole("switch", { name: "Toggle-auto_deploy" }));
-    await userEvent.click(within(row).getByRole("button", { name: "SaveAction" }), {
-      skipHover: true,
+    await userEvent.clear(input);
+
+    expect(input).toHaveValue(null);
+    expect(within(row).getByText(words("settings.configuration.error.wholeNumber"))).toBeVisible();
+    expect(
+      within(getUnsavedChangesBar(1)).getByRole("button", {
+        name: words("settings.configuration.unsavedChanges.review"),
+      })
+    ).toBeDisabled();
+  });
+
+  test("GIVEN a dict with invalid JSON next to a valid change THEN saving is disabled", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    const numberRow = await findSettingRow("resource_action_logs_retention");
+    const dictRow = await findSettingRow("autostart_agent_map");
+
+    await userEvent.type(
+      within(numberRow).getByRole("spinbutton", {
+        name: getSettingLabel("resource_action_logs_retention"),
+      }),
+      "1"
+    );
+    fireEvent.change(within(dictRow).getByTestId("code-editor-textarea"), {
+      target: { value: "{" },
     });
+
+    expect(
+      within(getUnsavedChangesBar(1)).getByRole("button", {
+        name: words("settings.configuration.unsavedChanges.review"),
+      })
+    ).toBeDisabled();
+  });
+
+  test("GIVEN an unsaved change WHEN reviewing and saving THEN the change is saved and the bar is gone", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    const row = await findSettingRow("auto_deploy");
+    const toggle = within(row).getByRole("switch", { name: getSettingLabel("auto_deploy") });
+
+    await userEvent.click(toggle);
+    await userEvent.click(
+      within(getUnsavedChangesBar(1)).getByRole("button", {
+        name: words("settings.configuration.unsavedChanges.review"),
+      })
+    );
+
+    const dialog = await screen.findByRole("dialog");
+
+    expect(within(dialog).getByText(getSettingLabel("auto_deploy"))).toBeVisible();
+    expect(
+      within(dialog).getByText(words("settings.configuration.off"), { selector: "del" })
+    ).toBeVisible();
+    expect(
+      within(dialog).queryByText(words("settings.configuration.review.warning.agentRestart"))
+    ).not.toBeInTheDocument();
+
+    await runAxe();
+
+    await userEvent.click(
+      within(dialog).getByRole("button", { name: words("settings.configuration.review.save")(1) })
+    );
+
+    expect(await screen.findByText(words("settings.configuration.saved")(1))).toBeVisible();
+    expect(toggle).toBeChecked();
+    expect(queryUnsavedLabel(row)).not.toBeInTheDocument();
+    expect(queryUnsavedChangesBar()).not.toBeInTheDocument();
+  });
+
+  test("GIVEN a value the server stores in another form WHEN saving THEN the change is no longer unsaved", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    const deployRow = await findSettingRow("autostart_agent_deploy_interval");
+    const deployInput = within(deployRow).getByRole("textbox", {
+      name: getSettingLabel("autostart_agent_deploy_interval"),
+    });
+
+    await userEvent.clear(deployInput);
+    await userEvent.type(deployInput, " 700");
+    await userEvent.click(
+      within(getUnsavedChangesBar(1)).getByRole("button", {
+        name: words("settings.configuration.unsavedChanges.review"),
+      })
+    );
+    await userEvent.click(
+      within(await screen.findByRole("dialog")).getByRole("button", {
+        name: words("settings.configuration.review.save")(1),
+      })
+    );
+
+    expect(await screen.findByText(words("settings.configuration.saved")(1))).toBeVisible();
+    await waitFor(() => expect(deployInput).toHaveValue("700"));
+    expect(queryUnsavedLabel(deployRow)).not.toBeInTheDocument();
+    expect(queryUnsavedChangesBar()).not.toBeInTheDocument();
+  });
+
+  test("GIVEN a change that restarts agents WHEN reviewing THEN the dialog warns about it", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    const agentRestartSetting = "autostart_agent_deploy_splay_time";
+    const row = await findSettingRow(agentRestartSetting);
+
+    await userEvent.type(
+      within(row).getByRole("spinbutton", { name: getSettingLabel(agentRestartSetting) }),
+      "0"
+    );
+    await userEvent.click(
+      within(getUnsavedChangesBar(1)).getByRole("button", {
+        name: words("settings.configuration.unsavedChanges.review"),
+      })
+    );
+
+    expect(
+      within(await screen.findByRole("dialog")).getByText(
+        words("settings.configuration.review.warning.agentRestart")
+      )
+    ).toBeVisible();
+  });
+
+  test("GIVEN two unsaved changes WHEN one fails to save THEN the failed one stays unsaved and the error toast names it", async () => {
+    server.use(...createSettingsHandlers("auto_deploy"));
+
+    renderTab();
+
+    const autoDeployRow = await findSettingRow("auto_deploy");
+    const serverCompileRow = await findSettingRow("server_compile");
+
+    await userEvent.click(
+      within(autoDeployRow).getByRole("switch", { name: getSettingLabel("auto_deploy") })
+    );
+    await userEvent.click(
+      within(serverCompileRow).getByRole("switch", { name: getSettingLabel("server_compile") })
+    );
+    await reviewAndSave(2);
 
     expect(await screen.findByText(words("settings.update.failed"))).toBeVisible();
-    expect(screen.getByText("Invalid value for auto_deploy")).toBeVisible();
-    expect(screen.queryByText(words("settings.update"))).not.toBeInTheDocument();
+    expect(
+      screen.getByText(
+        words("settings.configuration.saveFailure")(
+          getSettingLabel("auto_deploy"),
+          "Invalid value for auto_deploy"
+        )
+      )
+    ).toBeVisible();
+    expect(screen.getByText(words("settings.configuration.saved")(1))).toBeVisible();
+    expect(
+      await within(serverCompileRow).findByText(words("settings.configuration.label.modified"))
+    ).toBeVisible();
+    expect(queryUnsavedLabel(autoDeployRow)).toBeVisible();
+    expect(getUnsavedChangesBar(1)).toBeVisible();
   });
 
-  test("GIVEN ConfigurationTab and boolean input WHEN clicking reset THEN delete is performed", async () => {
-    let counter = 0;
-    server.use(
-      http.get("/api/v2/environment_settings", () => {
-        if (counter === 0) {
-          return HttpResponse.json({ data: EnvironmentSettings.base });
-        }
+  test("GIVEN a modified setting WHEN resetting to default and saving THEN the setting is reset", async () => {
+    server.use(...createSettingsHandlers());
 
-        return HttpResponse.json({ data: EnvironmentSettings.auto_deploy });
-      }),
-      http.delete("/api/v2/environment_settings/auto_deploy", () => {
-        counter++;
+    renderTab();
 
-        return HttpResponse.json();
-      }),
-      http.get("/api/v2/environment_settings/auto_deploy", () => {
-        return HttpResponse.json({ data: EnvironmentSettings.auto_deploy });
-      })
-    );
-
-    setup();
-
-    const row = await screen.findByRole("row", {
-      name: "Row-auto_deploy",
-    });
-
-    const toggle = within(row).getByRole<HTMLInputElement>("switch", {
-      name: "Toggle-auto_deploy",
-    });
+    const row = await findSettingRow("auto_deploy");
+    const toggle = within(row).getByRole("switch", { name: getSettingLabel("auto_deploy") });
 
     expect(toggle).not.toBeChecked();
 
-    await userEvent.click(within(row).getByRole("button", { name: "ResetAction" }), {
-      skipHover: true,
-    });
-
-    expect(await screen.findByText(words("settings.update"))).toBeVisible();
-
-    const updatedRow = await screen.findByRole("row", {
-      name: "Row-auto_deploy",
-    });
-    expect(
-      within(updatedRow).getByRole<HTMLInputElement>("switch", {
-        name: "Toggle-auto_deploy",
-      })
-    ).toBeChecked();
-
-    await act(async () => {
-      const results = await axe(document.body);
-
-      expect(results).toHaveNoViolations();
-    });
-  });
-
-  test("GIVEN ConfigurationTab and dict input WHEN adding an entry and saving THEN entry is locked in", async () => {
-    server.use(
-      http.get("/api/v2/environment_settings", () => {
-        return HttpResponse.json({ data: EnvironmentSettings.base });
-      }),
-      http.post("/api/v2/environment_settings/autostart_agent_map", () => {
-        return HttpResponse.json();
-      }),
-      http.get("/api/v2/environment_settings/autostart_agent_map", () => {
-        return HttpResponse.json({
-          data: EnvironmentSettings.autostart_agent_map({ testKey: "testValue" }),
-        });
-      })
+    await userEvent.click(
+      within(row).getByRole("button", { name: words("settings.configuration.resetToDefault") })
     );
 
-    setup();
+    expect(toggle).toBeChecked();
+    expect(queryUnsavedLabel(row)).toBeVisible();
 
-    const row = await screen.findByRole("row", {
-      name: "Row-autostart_agent_map",
+    await reviewAndSave(1);
+
+    expect(await screen.findByText(words("settings.configuration.saved")(1))).toBeVisible();
+    await waitFor(() => expect(queryUnsavedLabel(row)).not.toBeInTheDocument());
+    expect(
+      within(row).queryByRole("button", { name: words("settings.configuration.resetToDefault") })
+    ).not.toBeInTheDocument();
+    expect(
+      within(row).queryByText(words("settings.configuration.label.modified"))
+    ).not.toBeInTheDocument();
+    expect(toggle).toBeChecked();
+  });
+
+  test("GIVEN unsaved changes WHEN saving THEN disables the inputs and shows a spinner until the save is done", async () => {
+    let finishSave = () => {};
+    const saveFinished = new Promise<void>((resolve) => {
+      finishSave = resolve;
     });
 
-    const newEntryRow = within(row).getByRole("row", { name: "Row-newEntry" });
-    const newKeyInput = within(newEntryRow).getByRole("textbox", {
-      name: "editEntryKey",
+    server.use(
+      http.post("/api/v2/environment_settings/:name", async () => {
+        await saveFinished;
+
+        return HttpResponse.json();
+      }),
+      ...createSettingsHandlers()
+    );
+
+    renderTab();
+
+    const row = await findSettingRow("server_compile");
+    const toggle = within(row).getByRole("switch", { name: getSettingLabel("server_compile") });
+
+    await userEvent.click(toggle);
+    await reviewAndSave(1);
+
+    expect(toggle).toBeDisabled();
+    expect(within(getUnsavedChangesBar(1)).getByRole("progressbar")).toBeVisible();
+
+    finishSave();
+
+    expect(await screen.findByText(words("settings.configuration.saved")(1))).toBeVisible();
+    expect(toggle).toBeEnabled();
+  });
+
+  test("GIVEN ConfigurationTab and dict input WHEN removing a default key THEN shows an error and blocks saving", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    const row = await findSettingRow("autostart_agent_map");
+    const defaultKeys = Object.keys(
+      EnvironmentSettings.base.definition.autostart_agent_map.default
+    );
+
+    setDictJson(row, { otherKey: "" });
+
+    expect(
+      within(row).getByText(
+        words("settings.configuration.error.missingDefaultKeys")(defaultKeys.join(", "))
+      )
+    ).toBeVisible();
+    expect(
+      within(getUnsavedChangesBar(1)).getByRole("button", {
+        name: words("settings.configuration.unsavedChanges.review"),
+      })
+    ).toBeDisabled();
+  });
+
+  test("GIVEN ConfigurationTab and dict input WHEN entering a value that isn't text, a number or true/false THEN shows an error and keeps the draft", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    const row = await findSettingRow("autostart_agent_map");
+
+    setDictJson(row, { ...savedAgentMap, k: { nested: 1 } });
+
+    expect(within(row).getByText(words("settings.configuration.error.dictValues"))).toBeVisible();
+    expect(queryUnsavedLabel(row)).not.toBeInTheDocument();
+  });
+
+  test("GIVEN ConfigurationTab and dict input WHEN adding an entry and saving THEN the entry is saved", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    const row = await findSettingRow("autostart_agent_map");
+    const value = { ...savedAgentMap, testKey: "testValue" };
+
+    setDictJson(row, value);
+    await reviewAndSave(1);
+
+    expect(await screen.findByText(words("settings.configuration.saved")(1))).toBeVisible();
+    await waitFor(() => expect(queryUnsavedChangesBar()).not.toBeInTheDocument());
+    expect(JSON.parse(within(row).getByTestId("code-editor-content").textContent ?? "")).toEqual(
+      value
+    );
+  });
+
+  test("GIVEN ConfigurationTab WITH protected dict setting THEN disables editing", async () => {
+    server.use(createProtectedSettingHandler("autostart_agent_map", "project.yml"));
+
+    renderTab();
+
+    const row = await findSettingRow("autostart_agent_map");
+
+    expect(within(row).getByText(words("settings.protected.message")("project.yml"))).toBeVisible();
+    expect(within(row).getByTestId("DictInput-autostart_agent_map")).toHaveAttribute(
+      "aria-disabled",
+      "true"
+    );
+    expect(within(row).queryByTestId("code-editor-textarea")).not.toBeInTheDocument();
+
+    await runAxe();
+  });
+
+  test("GIVEN ConfigurationTab WITH protected enum field THEN disables editing", async () => {
+    server.use(createProtectedSettingHandler("agent_trigger_method_on_auto_deploy", "project.yml"));
+
+    renderTab();
+
+    const row = await findSettingRow("agent_trigger_method_on_auto_deploy");
+
+    const toggle = within(row).getByTestId("EnumInput-agent_trigger_method_on_auto_deploy-toggle");
+    expect(toggle).toHaveClass("pf-m-disabled");
+
+    await runAxe();
+  });
+
+  test("GIVEN ConfigurationTab WITH protected boolean field THEN disables editing and resetting and does not count it as modified", async () => {
+    server.use(createProtectedSettingHandler("auto_deploy", "config.yml"));
+
+    renderTab();
+
+    const row = await findSettingRow("auto_deploy");
+
+    expect(within(row).getByText(words("settings.protected.message")("config.yml"))).toBeVisible();
+    expect(
+      within(row).queryByText(words("settings.configuration.label.modified"))
+    ).not.toBeInTheDocument();
+    expect(
+      within(row).getByRole("switch", { name: getSettingLabel("auto_deploy") })
+    ).toBeDisabled();
+    expect(
+      within(row).getByRole("button", { name: words("settings.configuration.resetToDefault") })
+    ).toBeDisabled();
+
+    await runAxe();
+  });
+
+  test("GIVEN ConfigurationTab WITH protected integer field THEN disables editing", async () => {
+    server.use(createProtectedSettingHandler("autostart_agent_interval", "environment.yml"));
+
+    renderTab();
+
+    const row = await findSettingRow("autostart_agent_interval");
+
+    expect(
+      within(row).getByText(words("settings.protected.message")("environment.yml"))
+    ).toBeVisible();
+    expect(
+      within(row).getByRole("spinbutton", { name: getSettingLabel("autostart_agent_interval") })
+    ).toBeDisabled();
+
+    await runAxe();
+  });
+
+  test("GIVEN ConfigurationTab WITH protected positive float field THEN disables editing", async () => {
+    server.use(createProtectedSettingHandler("recompile_backoff", "project.yml"));
+
+    renderTab();
+
+    const row = await findSettingRow("recompile_backoff");
+
+    expect(within(row).getByText(words("settings.protected.message")("project.yml"))).toBeVisible();
+    expect(
+      within(row).getByRole("spinbutton", { name: getSettingLabel("recompile_backoff") })
+    ).toBeDisabled();
+
+    await runAxe();
+  });
+
+  test("GIVEN ConfigurationTab WITH protected string field THEN disables editing", async () => {
+    server.use(createProtectedSettingHandler("auto_full_compile", "server.conf"));
+
+    renderTab();
+
+    const row = await findSettingRow("auto_full_compile");
+
+    expect(within(row).getByText(words("settings.protected.message")("server.conf"))).toBeVisible();
+    expect(
+      within(row).getByRole("textbox", { name: getSettingLabel("auto_full_compile") })
+    ).toBeDisabled();
+
+    await runAxe();
+  });
+
+  test("ConfigurationTab can display unknown setting types as strings", async () => {
+    server.use(...createSettingsHandlers());
+
+    renderTab();
+
+    const row = await findSettingRow("an_unknown_setting_type");
+    const field = within(row).getByRole("textbox", {
+      name: getSettingLabel("an_unknown_setting_type"),
     });
 
-    await userEvent.type(newKeyInput, "testKey");
+    expect(field).toBeInTheDocument();
+    expect(field).toHaveValue("false");
 
-    const newValueInput = within(newEntryRow).getByRole("textbox", {
-      name: "editEntryValue",
-    });
-
-    await userEvent.type(newValueInput, "testValue");
-
-    await userEvent.click(within(row).getByRole("button", { name: "SaveAction" }), {
-      skipHover: true,
-    });
-
-    expect(within(row).getByRole("row", { name: "Row-testKey" })).toBeInTheDocument();
-    expect(newKeyInput).toHaveValue("");
-    expect(newValueInput).toHaveValue("");
-
-    await act(async () => {
-      const results = await axe(document.body);
-
-      expect(results).toHaveNoViolations();
-    });
+    await runAxe();
   });
 });

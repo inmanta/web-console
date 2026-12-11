@@ -1,50 +1,55 @@
 import React from "react";
 import { EnvironmentSettings } from "@inmanta/web-console-core";
+import { getSettingValidationError } from "../helpers";
 import { BooleanInput } from "./BooleanInput";
-import { DictInputWithRow } from "./DictInput";
+import { DictInput } from "./DictInput";
 import { EnumInput } from "./EnumInput";
-import { IntInput } from "./IntInput";
-import { PositiveFloatInput } from "./PositiveFloatInput";
+import { NumberInput } from "./NumberInput";
 import { Row } from "./Row";
 import { StringInput } from "./StringInput";
 
 interface Props {
   info: EnvironmentSettings.InputInfo;
+  isDisabled: boolean;
 }
 
-export const InputRow: React.FC<Props> = ({ info }) => {
+/**
+ * The row of an environment setting with the input that fits its type. Only a setting with an
+ * unsaved change shows its validation error.
+ *
+ * @props {Props} props - The props of the component.
+ *  @prop {InputInfo} info - The setting, with its draft value and handlers.
+ *  @prop {boolean} isDisabled - Whether the setting can't be edited, because it is protected or
+ *    the unsaved changes are being saved.
+ * @returns {React.FC<Props>} The setting row.
+ */
+export const InputRow: React.FC<Props> = ({ info, isDisabled }) => {
+  const validationError = info.hasUnsavedChange ? getSettingValidationError(info) : null;
+  const isInvalid = validationError !== null;
+
+  return (
+    <Row info={info} validationError={validationError} isDisabled={isDisabled}>
+      {renderInput(info, isInvalid, isDisabled)}
+    </Row>
+  );
+};
+
+const renderInput = (
+  info: EnvironmentSettings.InputInfo,
+  isInvalid: boolean,
+  isDisabled: boolean
+): React.ReactNode => {
   switch (info.type) {
     case "bool":
-      return (
-        <Row info={info}>
-          <BooleanInput info={info} />
-        </Row>
-      );
+      return <BooleanInput info={info} isDisabled={isDisabled} />;
     case "int":
-      return (
-        <Row info={info}>
-          <IntInput info={info} />
-        </Row>
-      );
     case "positive_float":
-      return (
-        <Row info={info}>
-          <PositiveFloatInput info={info} />
-        </Row>
-      );
+      return <NumberInput info={info} isInvalid={isInvalid} isDisabled={isDisabled} />;
     case "enum":
-      return (
-        <Row info={info}>
-          <EnumInput info={info} />
-        </Row>
-      );
+      return <EnumInput info={info} isDisabled={isDisabled} />;
     case "dict":
-      return <DictInputWithRow info={info} />;
+      return <DictInput info={info} isDisabled={isDisabled} />;
     case "str":
-      return (
-        <Row info={info}>
-          <StringInput info={info} />
-        </Row>
-      );
+      return <StringInput info={info} isInvalid={isInvalid} isDisabled={isDisabled} />;
   }
 };
