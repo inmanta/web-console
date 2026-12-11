@@ -31,16 +31,19 @@ describe("composerFeature contributions", () => {
     expect(visibleIds("inventory.row.actions", false)).toEqual([]);
   });
 
-  it("offers the read-only view on the instance details when the license doesn't include it", () => {
-    expect(visibleIds("instance.actions", true)).toEqual(["edit-composer"]);
-    expect(visibleIds("instance.actions", false)).toEqual(["show-composer"]);
+  it("offers the composer on the instance details only when the license includes it", () => {
+    expect(visibleIds("instance.actions", true)).toEqual(["edit-composer", "show-composer"]);
+    expect(visibleIds("instance.actions", false)).toEqual([]);
   });
 
-  it("disables editing when the instance can't be updated", () => {
-    const [editInComposer] = composerFeature.contributions?.["instance.actions"] ?? [];
+  it("disables editing but not the read-only view when the instance can't be updated", () => {
+    const [editInComposer, showInComposer] =
+      composerFeature.contributions?.["instance.actions"] ?? [];
     const context = { service: "service", instanceId: "instanceId" };
 
     expect(editInComposer.isDisabled?.({ ...context, editDisabled: true })).toBe(true);
     expect(editInComposer.isDisabled?.({ ...context, editDisabled: false })).toBe(false);
+    expect(showInComposer.isDisabled?.({ ...context, editDisabled: true }) ?? false).toBe(false);
+    expect(showInComposer.isDisabled?.({ ...context, editDisabled: false }) ?? false).toBe(false);
   });
 });
