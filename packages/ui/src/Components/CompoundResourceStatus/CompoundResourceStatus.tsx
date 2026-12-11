@@ -1,10 +1,7 @@
-import { Content, Flex, FlexItem, Popover } from "@patternfly/react-core";
+import { Flex } from "@patternfly/react-core";
 import { Resource, words } from "@inmanta/web-console-core";
-import { LegendBar } from "../LegendBar";
-import { colorConfig, statusGroupIcons, statusMapping, statusPriority } from "./config";
-
-/** Height of every legend bar segment, shared by the empty and filled states so they stay aligned. */
-const BAR_ITEM_HEIGHT = "20px";
+import { StatusGroupBar } from "../StatusGroupBar";
+import { colorConfig, statusMapping, statusPriority } from "./config";
 
 /** Checks whether a status filter value is one of the compound states shown in the bars. */
 const isCompoundStateKey = (status: string): status is Resource.CompoundStateKey =>
@@ -77,7 +74,6 @@ export const CompoundResourceStatus = ({
           value: 0,
           backgroundColor: "var(--pf-t--color--gray--30)",
           isEmpty: true,
-          height: BAR_ITEM_HEIGHT,
           label: words("resources.empty.message"),
         },
       ];
@@ -92,7 +88,6 @@ export const CompoundResourceStatus = ({
         value,
         backgroundColor: colorConfig[status],
         label: statusMapping[status.toUpperCase()],
-        height: BAR_ITEM_HEIGHT,
         isActive: activeStatuses.includes(status),
         isDimmed: hasActiveState && !activeStatuses.includes(status),
         onClick,
@@ -104,26 +99,14 @@ export const CompoundResourceStatus = ({
   return (
     <Flex direction={{ default: "column" }} gap={{ default: "gapSm" }} flex={{ default: "flex_1" }}>
       {compoundStateEntries.map(([key, record]) => (
-        <Flex key={key} flex={{ default: "flex_1" }} alignItems={{ default: "alignItemsCenter" }}>
-          <FlexItem style={{ display: "inline-flex" }}>
-            <Popover
-              bodyContent={
-                <Content component="p">{words(`resources.status.label.${key}`)}</Content>
-              }
-              triggerAction="hover"
-              position="left"
-            >
-              {statusGroupIcons[key]()}
-            </Popover>
-          </FlexItem>
-          <FlexItem flex={{ default: "flex_1" }}>
-            <LegendBar
-              data-testid={`legend-bar-${key}`}
-              items={toLegendBarItems(record)}
-              aria-label={words("resources.compoundStateSummary.title")}
-            />
-          </FlexItem>
-        </Flex>
+        <StatusGroupBar
+          key={key}
+          icon={key}
+          title={words(`resources.status.label.${key}`)}
+          items={toLegendBarItems(record)}
+          data-testid={`legend-bar-${key}`}
+          aria-label={words("resources.compoundStateSummary.title")}
+        />
       ))}
     </Flex>
   );

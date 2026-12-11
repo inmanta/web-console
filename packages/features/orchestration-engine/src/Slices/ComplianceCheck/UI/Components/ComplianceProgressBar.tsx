@@ -1,11 +1,7 @@
 import React from "react";
-import { Content, Flex, FlexItem, Popover, Skeleton } from "@patternfly/react-core";
 import { Diff, words } from "@inmanta/web-console-core";
-import { statusGroupIcons } from "@inmanta/web-console-ui/Components/CompoundResourceStatus";
 import { colorConfig } from "@inmanta/web-console-ui/Components/CompoundResourceStatus/config";
-import { LegendBar } from "@inmanta/web-console-ui/Components/LegendBar";
-
-const BAR_ITEM_HEIGHT = "20px";
+import { StatusGroupBar } from "@inmanta/web-console-ui/Components/StatusGroupBar";
 
 interface Props {
   total: number;
@@ -27,33 +23,14 @@ interface Props {
  * @returns {React.FC<Props>} The compliance progress bar
  */
 export const ComplianceProgressBar: React.FC<Props> = ({ total, diff }) => (
-  <Flex alignItems={{ default: "alignItemsCenter" }}>
-    <FlexItem style={{ display: "inline-flex" }}>
-      <Popover
-        bodyContent={
-          <Content component="p">{words("desiredState.complianceCheck.progress.title")}</Content>
-        }
-        triggerAction="hover"
-        position="left"
-      >
-        {statusGroupIcons.compliance()}
-      </Popover>
-    </FlexItem>
-    <FlexItem flex={{ default: "flex_1" }}>
-      {diff ? (
-        <LegendBar
-          items={getItems(total, diff)}
-          label={words("resources.empty.message")}
-          aria-label={words("desiredState.complianceCheck.progress.title")}
-        />
-      ) : (
-        <Skeleton
-          height={BAR_ITEM_HEIGHT}
-          screenreaderText={words("desiredState.complianceCheck.progress.loading")}
-        />
-      )}
-    </FlexItem>
-  </Flex>
+  <StatusGroupBar
+    icon="compliance"
+    title={words("desiredState.complianceCheck.progress.title")}
+    items={diff && getItems(total, diff)}
+    loadingText={words("desiredState.complianceCheck.progress.loading")}
+    emptyLabel={words("resources.empty.message")}
+    aria-label={words("desiredState.complianceCheck.progress.title")}
+  />
 );
 
 /**
@@ -84,7 +61,5 @@ const getItems = (total: number, diff: Diff.Resource[]) => {
       value: Math.max(total - compliantCount - nonCompliantCount, 0),
       backgroundColor: colorConfig.has_update,
     },
-  ]
-    .filter(({ value }) => value > 0)
-    .map((item) => ({ ...item, height: BAR_ITEM_HEIGHT }));
+  ].filter(({ value }) => value > 0);
 };
