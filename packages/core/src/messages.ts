@@ -6,10 +6,13 @@ export const coreMessages = {
    * General text
    */
   noData: "There is no data available to display.",
+  yes: "Yes",
+  no: "No",
 
   /**
    * Error related text
    */
+  "error.title": "Error",
   "error.authentication": (message: string) => `Authentication error: ${message}`,
   "error.response.unreachable": (status: number) =>
     `The server can't be reached (status ${status}).`,
@@ -19,6 +22,16 @@ export const coreMessages = {
   "error.response.redirected": "Your session may have expired. Reload the page to sign in again.",
   "error.response.endpoint": (message: string, method: string, path: string) =>
     `${message} (${method} ${path})`,
+
+  /**
+   * Environment controls
+   */
+  "environment.halt.title": "Halt environment",
+  "environment.halt.details":
+    "Are you sure you want to initiate an emergency stop and halt all operations in the current environment?",
+  "environment.resume.title": "Resume environment",
+  "environment.resume.details":
+    "Are you sure you want to resume all operations in the current environment?",
 
   /**
    * Inventory related text

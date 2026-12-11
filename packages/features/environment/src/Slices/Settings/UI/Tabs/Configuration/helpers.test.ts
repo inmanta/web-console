@@ -6,6 +6,7 @@ import {
   formatCategoryTitle,
   formatSettingName,
   formatSettingValue,
+  getChangedFromDefaultCount,
   getMatchingSettings,
   getOrderedCategories,
   getOrderedSettings,
@@ -152,6 +153,36 @@ describe("isModified", () => {
 
     expect(isModified(autoDeploy)).toBe(true);
     expect(isModified({ ...autoDeploy, protected: true })).toBe(false);
+  });
+});
+
+describe("getChangedFromDefaultCount", () => {
+  it("counts the settings the Modified filter shows when there are no unsaved changes", () => {
+    const modifiedCount = Object.values(infos).flat().filter(isModified).length;
+
+    expect(getChangedFromDefaultCount(EnvironmentSettings.base)).toBe(modifiedCount);
+  });
+
+  it("doesn't count a protected setting", () => {
+    const { settings, definition } = EnvironmentSettings.base;
+    const withProtectedAutoDeploy = {
+      settings,
+      definition: { ...definition, auto_deploy: { ...definition.auto_deploy, protected: true } },
+    };
+
+    expect(getChangedFromDefaultCount(withProtectedAutoDeploy)).toBe(
+      getChangedFromDefaultCount(EnvironmentSettings.base) - 1
+    );
+  });
+
+  it("doesn't count a setting saved as null, which falls back to its default", () => {
+    const { settings, definition } = EnvironmentSettings.base;
+    const withNullAutoDeploy = { settings: { ...settings, auto_deploy: null }, definition };
+
+    // @ts-expect-error The server can send null, which the settings type leaves out.
+    expect(getChangedFromDefaultCount(withNullAutoDeploy)).toBe(
+      getChangedFromDefaultCount(EnvironmentSettings.base) - 1
+    );
   });
 });
 

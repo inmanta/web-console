@@ -1,45 +1,56 @@
 import React, { useContext } from "react";
+import { Grid, GridItem, Stack } from "@patternfly/react-core";
 import { FlatEnvironment, ProjectModel } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { useGetEnvironmentDetails } from "@inmanta/web-console-core/Queries/Slices/Environment";
 import { useGetProjects } from "@inmanta/web-console-core/Queries/Slices/Project";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
+import { IdentifiersCard, OperationsCard } from "./Components";
 import { EnvironmentSettings } from "./EnvironmentSettings";
 
 /**
- * Environment tab for the Settings page
+ * The Environment tab of the Settings page: the editable environment fields next to a column
+ * with the Operations and Identifiers cards. It shows a loading or error view until the
+ * environment and the projects are loaded.
  *
- * It handles different states of the environment settings and project data (loading, error, success)
- * and renders the appropriate UI for each state.
- *
- * @returns {React.FC} The Environment tab
+ * @returns {React.FC} The Environment tab.
  */
 export const Tab: React.FC = () => {
   const { environmentHandler } = useContext(DependencyContext);
   const projectsData = useGetProjects().useOneTime();
+  const envDetailsData = useGetEnvironmentDetails().useOneTime(environmentHandler.useId());
+  const failedQuery = [envDetailsData, projectsData].find((query) => query.isError);
 
-  const id = environmentHandler.useId();
-
-  const envDetailsData = useGetEnvironmentDetails().useOneTime(id);
-
-  if (envDetailsData.isError || projectsData.isError) {
+  if (failedQuery) {
     return (
       <ErrorView
-        message={envDetailsData.error?.message || projectsData.error?.message || ""}
-        retry={(envDetailsData.isError && envDetailsData.refetch) || projectsData.refetch}
+        message={failedQuery.error?.message ?? ""}
+        retry={failedQuery.refetch}
         ariaLabel="EnvironmentDetails-Error"
       />
     );
   }
 
   if (envDetailsData.isSuccess && projectsData.isSuccess) {
+    const environment = addProjectName(envDetailsData.data, projectsData.data);
+
     return (
-      <EnvironmentSettings
-        environment={addProjectName(envDetailsData.data, projectsData.data)}
-        projects={projectsData.data}
-        aria-label="Environment-Success"
-      />
+      <Grid hasGutter>
+        <GridItem lg={8}>
+          <EnvironmentSettings
+            environment={environment}
+            projects={projectsData.data}
+            aria-label="Environment-Success"
+          />
+        </GridItem>
+        <GridItem lg={4}>
+          <Stack hasGutter>
+            <OperationsCard isHalted={environment.halted} />
+            <IdentifiersCard environment={environment} />
+          </Stack>
+        </GridItem>
+      </Grid>
     );
   }
 

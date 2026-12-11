@@ -4,6 +4,7 @@ import { RouteKind, words } from "@inmanta/web-console-core";
 import { getUrlStateValue, useUrlStateWithString } from "@inmanta/web-console-core/Common";
 import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer";
 import { usePrompt } from "@inmanta/web-console-ui/Utils/usePrompt";
+import { HaltedBanner } from "./HaltedBanner";
 import { TabKey, Tabs } from "./Tabs";
 
 const TAB_URL_STATE: { route: RouteKind; key: string } = { route: "Settings", key: "tab" };
@@ -24,8 +25,9 @@ const isLeavingConfigurationTab: BlockerFunction = ({ currentLocation, nextLocat
 };
 
 /**
- * The Settings page. While the Configuration tab has unsaved changes, leaving the page, the
- * environment or the tab asks to discard them first.
+ * The Settings page, with a banner above its title while the environment is halted. While the
+ * Configuration tab has unsaved changes, leaving the page, the environment or the tab asks to
+ * discard them first.
  *
  * @returns {React.FC} The Settings page.
  */
@@ -43,13 +45,16 @@ export const Page: React.FC = () => {
   );
 
   return (
-    <PageContainer pageTitle={words("settings.title")}>
-      <Tabs
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        unsavedChangeCount={unsavedChangeCount}
-        onUnsavedChangeCountChange={setUnsavedChangeCount}
-      />
-    </PageContainer>
+    <>
+      <HaltedBanner />
+      <PageContainer pageTitle={words("settings.title")}>
+        <Tabs
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+          unsavedChangeCount={unsavedChangeCount}
+          onUnsavedChangeCountChange={setUnsavedChangeCount}
+        />
+      </PageContainer>
+    </>
   );
 };

@@ -1,17 +1,10 @@
 import React, { useContext } from "react";
-import {
-  Button,
-  DescriptionListDescription,
-  DescriptionListGroup,
-  DescriptionListTerm,
-} from "@patternfly/react-core";
+import { Button, DescriptionListDescription, DescriptionListGroup } from "@patternfly/react-core";
 import { TrashAltIcon } from "@patternfly/react-icons";
 import { FlatEnvironment, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
 import { ActionDisabledTooltip } from "@inmanta/web-console-ui/Components/ActionDisabledTooltip";
-import { HoverRowGroup } from "@inmanta/web-console-ui/Components/RowHoverReveal";
-import { TextWithCopy } from "@inmanta/web-console-ui/Components/TextWithCopy";
 import { ConfirmationForm } from "./ConfirmationForm";
 
 export type EnvActions = "delete" | "clear";
@@ -51,15 +44,6 @@ export const Actions: React.FC<Props> = ({ environment }) => {
 
   return (
     <>
-      <HoverRowGroup>
-        <DescriptionListTerm>{words("id")}</DescriptionListTerm>
-        <DescriptionListDescription>
-          <TextWithCopy
-            value={environment.id}
-            tooltipContent={words("settings.tabs.environment.copy")}
-          />
-        </DescriptionListDescription>
-      </HoverRowGroup>
       <DescriptionListGroup>
         <DescriptionListDescription>
           <ActionDisabledTooltip

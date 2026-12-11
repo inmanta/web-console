@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef } from "react";
-import { isObject } from "@inmanta/web-console-core";
+import { isObject, RouteKind } from "@inmanta/web-console-core";
 import { SearchHelper } from "@inmanta/web-console-core/Routing/SearchHelper";
 import { Location, Replace, Update, StateConfig } from "./helpers";
 
@@ -58,24 +58,44 @@ const createPathWithValue = <Data>(
   config: StateConfig<Data>,
   newValue: Data
 ): string => {
-  const parsedSearch = searchHelper.parse(location.search);
-  const state = getKeyOrEmpty(parsedSearch, "state");
-  const routeState = getKeyOrEmpty(state, config.route);
   const serialized = config.equals(newValue, config.default)
     ? undefined
     : config.serialize(newValue);
-  const newSearch = searchHelper.stringify({
-    ...parsedSearch,
-    state: {
-      ...state,
-      [config.route]: {
-        ...routeState,
-        [config.key]: serialized,
-      },
-    },
+  const newSearch = createSearchWithUrlState(location.search, config.route, {
+    [config.key]: serialized,
   });
 
   return `${location.pathname}${newSearch}${location.hash}`;
+};
+
+/**
+ * Creates a search with the given keys set in the URL state of a route. The other keys of that
+ * route, the state of other routes and the other search params stay as they are. A key set to
+ * undefined is left out.
+ *
+ * @example
+ * createSearchWithUrlState("?env=abc", "Settings", { tab: "Configuration" })
+ * // "?env=abc&state.Settings.tab=Configuration"
+ */
+export const createSearchWithUrlState = (
+  search: string,
+  route: RouteKind,
+  routeStateValues: Record<string, unknown>
+): string => {
+  const parsedSearch = searchHelper.parse(search);
+  const state = getKeyOrEmpty(parsedSearch, "state");
+  const routeState = getKeyOrEmpty(state, route);
+
+  return searchHelper.stringify({
+    ...parsedSearch,
+    state: {
+      ...state,
+      [route]: {
+        ...routeState,
+        ...routeStateValues,
+      },
+    },
+  });
 };
 
 /**
