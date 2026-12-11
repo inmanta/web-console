@@ -1,6 +1,9 @@
 import React from "react";
 import { Diff, words } from "@inmanta/web-console-core";
-import { colorConfig } from "@inmanta/web-console-ui/Components/CompoundResourceStatus/config";
+import {
+  colorConfig,
+  statusMapping,
+} from "@inmanta/web-console-ui/Components/CompoundResourceStatus/config";
 import { StatusGroupBar } from "@inmanta/web-console-ui/Components/StatusGroupBar";
 
 interface Props {
@@ -34,7 +37,7 @@ export const ComplianceProgressBar: React.FC<Props> = ({ total, diff }) => (
 );
 
 /**
- * Gets the segments of the bar that have resources: compliant, not compliant and pending.
+ * Gets the segments of the bar that have resources: compliant, non compliant and pending.
  */
 const getItems = (total: number, diff: Diff.Resource[]) => {
   const compliantCount = diff.filter(({ status }) => status === "unmodified").length;
@@ -45,13 +48,13 @@ const getItems = (total: number, diff: Diff.Resource[]) => {
   return [
     {
       id: "compliant",
-      label: words("desiredState.complianceCheck.progress.compliant"),
+      label: statusMapping.COMPLIANT,
       value: compliantCount,
       backgroundColor: colorConfig.compliant,
     },
     {
       id: "nonCompliant",
-      label: words("desiredState.complianceCheck.progress.nonCompliant"),
+      label: statusMapping.NON_COMPLIANT,
       value: nonCompliantCount,
       backgroundColor: colorConfig.non_compliant,
     },

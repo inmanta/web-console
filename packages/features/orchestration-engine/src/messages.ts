@@ -100,8 +100,6 @@ export const orchestrationEngineMessages = {
   "desiredState.complianceCheck.progress": (checked: number, total: number) =>
     `${checked} / ${total}`,
   "desiredState.complianceCheck.progress.title": "Compliance progress",
-  "desiredState.complianceCheck.progress.compliant": "Compliant",
-  "desiredState.complianceCheck.progress.nonCompliant": "Not compliant",
   "desiredState.complianceCheck.progress.pending": "Pending",
   "desiredState.complianceCheck.progress.loading": "Loading the compliance progress",
   "desiredState.complianceCheck.report.title": "Report",
