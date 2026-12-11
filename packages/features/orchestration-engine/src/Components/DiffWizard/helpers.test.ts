@@ -224,7 +224,7 @@ describe("hidesOnlyUnmodified", () => {
     ${{ status: [...allButUnmodified, "unmodified"] }}                | ${true}
     ${{ status: allButUnmodified.filter((s) => s !== "agent_down") }} | ${false}
     ${{ status: allButUnmodified, type: ["std::File"] }}              | ${false}
-    ${{}}                                                             | ${false}
+    ${{ status: [] }}                                                 | ${false}
   `("returns $expected for $filter", ({ filter, expected }) => {
     expect(hidesOnlyUnmodified(filter)).toBe(expected);
   });
