@@ -59,9 +59,9 @@ type Props =
  * deploy_filtered endpoint and Dry run hits dryrun_filtered, so one control serves a single resource,
  * the active filter, a whole environment or a service instance. Dry run always opens the dialog, to
  * select the version to preview against, and once started it opens the dry run's report on the
- * Compliance Check page. A dry run stores the labels of the service instances its filter names, so
- * its report shows them. It disables itself while the environment is halted, and while an action is starting, when the Deploy
- * button shows a spinner in place of its icon.
+ * Compliance Check page, when the app has one. A dry run stores the labels of the service instances
+ * its filter names, so its report shows them. It disables itself while the environment is halted,
+ * and while an action is starting, when the Deploy button shows a spinner in place of its icon.
  *
  * @Props {Props} - The props of the component
  *  @prop {ResourceActionFilter} filter - Deploy and Repair run immediately against this filter (mutually exclusive with scopes)

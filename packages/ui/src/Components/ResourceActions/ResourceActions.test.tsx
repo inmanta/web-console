@@ -108,7 +108,7 @@ const tooltips = {
 const searchHelper = new SearchHelper();
 
 /**
- * Shows the current path and parsed search, to assert where a link navigated to.
+ * Shows the current path and parsed search, to assert where the app navigated to.
  */
 const LocationDisplay: React.FC = () => {
   const { pathname, search } = useLocation();
@@ -118,9 +118,6 @@ const LocationDisplay: React.FC = () => {
   );
 };
 
-/**
- * Gets the location LocationDisplay shows.
- */
 const getLocation = (): unknown => JSON.parse(screen.getByTestId("location").textContent ?? "{}");
 
 const initialLocation = {
@@ -145,7 +142,7 @@ function setup(
       <ResourceActions {...props} />
     </Page>,
     {
-      // Starts with page state next to the environment, to check what a link keeps.
+      // Starts with page state next to the environment, to check what opening the report keeps.
       initialEntries: [`/?env=${initialLocation.env}&state.Resources.pageSize=50`],
       env: EnvironmentDetails.env,
       routes: registeredRoutes,

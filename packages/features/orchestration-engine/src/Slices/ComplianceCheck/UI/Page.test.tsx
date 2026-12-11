@@ -66,9 +66,6 @@ const LeavablePage: React.FC = () => {
 
 const searchHelper = new SearchHelper();
 
-/**
- * Gets the id of the report the URL selects, from the search LeavablePage shows.
- */
 const getSelectedReportId = (): unknown => {
   const { state } = searchHelper.parse(screen.getByTestId("search").textContent ?? "") as {
     state?: { ComplianceCheck?: { report?: string } };
@@ -335,6 +332,43 @@ describe("ComplianceCheck page", () => {
     await waitFor(() => expect(testClient.isMutating()).toBe(0));
     // Selecting the report once the dry run is done would set it in the URL, and so navigate back.
     expect(screen.getByTestId("search")).not.toHaveTextContent("report");
+  });
+
+  test("GIVEN a dry run was started WHEN another report is picked before it is done THEN the picked report stays selected", async () => {
+    let data = Mock.dryRunsResponse;
+    let startDryRun = () => {};
+    const isDryRunStarted = new Promise<void>((resolve) => (startDryRun = resolve));
+
+    server.use(
+      http.get("/api/v2/dryrun/123", () => HttpResponse.json(data)),
+      http.post("/api/v2/dryrun/123", async () => {
+        await isDryRunStarted;
+        data = { data: [Mock.pendingDryRun, ...Mock.dryRuns] };
+
+        return HttpResponse.json({ data: Mock.pendingDryRun.id });
+      })
+    );
+    const { datePresenter } = setup("", EnvironmentDetails.env, <LeavablePage />);
+
+    const select = await screen.findByRole("button", { name: "ReportListSelect" });
+
+    await userEvent.click(
+      screen.getByRole("button", { name: words("desiredState.complianceCheck.action.dryRun") })
+    );
+    await userEvent.click(select);
+    // The newest report is selected, so this picks the next one.
+    await userEvent.click(screen.getAllByRole<HTMLButtonElement>("option")[1]);
+    startDryRun();
+
+    // Enabled again once onSuccess has run; act then renders the navigation it may have started.
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: words("desiredState.complianceCheck.action.dryRun") })
+      ).toBeEnabled()
+    );
+    await act(async () => {});
+    expect(getSelectedReportId()).toBe(Mock.dryRunWithoutContext.id);
+    expect(select).toHaveTextContent(datePresenter.getFull(Mock.dryRunWithoutContext.date));
   });
 
   test("GIVEN ComplianceCheck page WHEN a dry run fails to start THEN it shows the error and keeps the selected report", async () => {

@@ -1,4 +1,4 @@
-import React, { useContext, useMemo, useState } from "react";
+import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
 import {
   Dropdown,
   DropdownList,
@@ -26,6 +26,7 @@ import { createReportScopeDryRunPlan } from "./helpers";
 interface Props {
   version: string;
   report: DryRun | null;
+  selectedReportId: string;
   selectReport: (id: string) => void;
 }
 
@@ -36,17 +37,24 @@ interface Props {
  * report, when the report covers the full model, until the model version's status is known, and
  * when the filter can't target that version. The whole button is disabled while the environment is
  * halted and while a dry run is starting. A started dry run's report gets selected, or opened on
- * the Compliance Check page of its model version when the server ran it on another one. Once the
- * page is left, a dry run that starts later opens nothing.
+ * the Compliance Check page of its model version when the server ran it on another one, unless
+ * another report was picked while it was starting. A dry run still starting when the page is left
+ * opens nothing.
  *
  * @props {Props} props - The component props
  * @prop {string} version - The model version of the page, which all its reports are on
  * @prop {DryRun | null} report - The selected report, null when there is none
+ * @prop {string} selectedReportId - The id of the report the URL selects, empty for the newest
  * @prop {(id: string) => void} selectReport - Selects a report of the page's model version
  *
  * @returns {React.FC<Props>} The Dry run split button
  */
-export const TriggerDryRunAction: React.FC<Props> = ({ version, report, selectReport }) => {
+export const TriggerDryRunAction: React.FC<Props> = ({
+  version,
+  report,
+  selectedReportId,
+  selectReport,
+}) => {
   const [isOpen, setIsOpen] = useState(false);
   const { environmentHandler } = useContext(DependencyContext);
   const isHalted = environmentHandler.useIsHalted();
@@ -59,8 +67,24 @@ export const TriggerDryRunAction: React.FC<Props> = ({ version, report, selectRe
       title: words("desiredState.complianceCheck.action.dryRun.failed"),
       message: error.message,
     });
-  const showDryRun = (dryRun: StartedDryRun) =>
-    dryRun.modelVersion === modelVersion ? selectReport(dryRun.id) : openDryRunReport(dryRun);
+  const selectedReportIdRef = useRef(selectedReportId);
+
+  useEffect(() => {
+    selectedReportIdRef.current = selectedReportId;
+  }, [selectedReportId]);
+
+  // Passed to mutate on click, so it holds the selection of then; the ref holds the current one.
+  const showDryRun = (dryRun: StartedDryRun) => {
+    if (selectedReportIdRef.current !== selectedReportId) {
+      return;
+    }
+
+    if (dryRun.modelVersion === modelVersion) {
+      selectReport(dryRun.id);
+    } else {
+      openDryRunReport(dryRun);
+    }
+  };
 
   const fullModelDryRun = useTriggerDryRun({ onError: notifyDryRunFailed });
   const reportScopeDryRun = useDryRunFiltered({ onError: notifyDryRunFailed });
@@ -106,7 +130,7 @@ export const TriggerDryRunAction: React.FC<Props> = ({ version, report, selectRe
 
   const startFullModelDryRun = () => {
     setIsOpen(false);
-    // Passed to mutate, rather than to the hook, so they don't run once the page is left.
+    // onSuccess goes to mutate, not the hook, so React Query skips it once the page is left.
     fullModelDryRun.mutate(version, { onSuccess: (id) => showDryRun({ id, modelVersion }) });
   };
 
