@@ -75,16 +75,13 @@ const fillCreateEnvForm = ({
     cy.get('[aria-label="Description-input"]').type("Test description");
     cy.get('[aria-label="Repository-input"]').type("repository");
     cy.get('[aria-label="Branch-input"]').type("branch");
-    cy.get("#file-upload-filename").selectFile(
+    cy.get('input[type="file"]').selectFile(
       {
         contents: "@icon",
         fileName: "icon.png",
         mimeType: "image/png",
       },
-      {
-        action: "drag-drop",
-        force: true,
-      }
+      { force: true }
     );
   }
 };
