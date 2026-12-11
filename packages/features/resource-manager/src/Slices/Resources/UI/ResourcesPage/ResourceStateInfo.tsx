@@ -44,6 +44,34 @@ const StatusListItem = ({
   );
 };
 
+/**
+ * When a handler last ran for the resource, or "Never" when none ever did.
+ *
+ * @props {object} props - The props of the component.
+ *  @prop {string | null} [lastHandlerRunAt] - ISO timestamp of the last handler run.
+ *
+ * @returns {React.FC} The list item with the date of the last deploy.
+ */
+const LastDeployedItem = ({ lastHandlerRunAt }: { lastHandlerRunAt?: string | null }) => (
+  <ListItem
+    icon={
+      <Icon size="heading_2xl">
+        <ClockIcon />
+      </Icon>
+    }
+    style={{ alignItems: "flex-end" }}
+  >
+    <Content>
+      {words("resources.popover.lastDeployed")}
+      {lastHandlerRunAt ? (
+        <DateWithTooltip timestamp={lastHandlerRunAt} isFull />
+      ) : (
+        words("resources.popover.neverDeployed")
+      )}
+    </Content>
+  </ListItem>
+);
+
 export const ResourceStateInfo = ({ row }: { row: ResourceRow }) => {
   /** Orphans are not actively a part of the latest intent anymore so limited information is displayed for them. */
   if (row.status.isOrphan) {
@@ -59,19 +87,7 @@ export const ResourceStateInfo = ({ row }: { row: ResourceRow }) => {
         >
           <Content>{words("resources.popover.orphan")}</Content>
         </ListItem>
-        <ListItem
-          icon={
-            <Icon size="heading_2xl">
-              <ClockIcon />
-            </Icon>
-          }
-          style={{ alignItems: "flex-end" }}
-        >
-          <Content>
-            {words("resources.popover.lastDeployed")}
-            <DateWithTooltip timestamp={row.status.lastHandlerRunAt || ""} isFull />
-          </Content>
-        </ListItem>
+        <LastDeployedItem lastHandlerRunAt={row.status.lastHandlerRunAt} />
       </List>
     );
   }
@@ -82,19 +98,7 @@ export const ResourceStateInfo = ({ row }: { row: ResourceRow }) => {
         <StatusListItem key={compoundStateKey} compoundStateKey={compoundStateKey} row={row} />
       ))}
 
-      <ListItem
-        icon={
-          <Icon size="heading_2xl">
-            <ClockIcon />
-          </Icon>
-        }
-        style={{ alignItems: "flex-end" }}
-      >
-        <Content>
-          {words("resources.popover.lastDeployed")}
-          <DateWithTooltip timestamp={row.status.lastHandlerRunAt || ""} isFull />
-        </Content>
-      </ListItem>
+      <LastDeployedItem lastHandlerRunAt={row.status.lastHandlerRunAt} />
 
       <ListItem
         icon={

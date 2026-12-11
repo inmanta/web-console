@@ -109,7 +109,7 @@ export interface ResourceSummary extends CompoundStateSummary {
  * @prop {boolean} isDeploying - Whether or not the resource is currently deploying
  * @prop {boolean} isOrphan - Whether the resource itself is an Orphan.
  * Orphans are resources which are no longer part of the latest intent. Can see them as log/history.
- * @prop {string} lastHandlerRunAt - ISO string with the date from when it was last processed by a handler.
+ * @prop {string | null} [lastHandlerRunAt] - ISO string with the date from when it was last processed by a handler, null when it never was.
  * @prop {LastHandlerRun} lastHandlerRun - The result of the last handler execution (e.g. FAILED, SKIPPED).
  * A handler knows how to translate resources (the abstraction of their attributes intent) into real world state.
  * @prop {Compliance} compliance - Whether the real world matches the latest intent for this resource (e.g. COMPLIANT, HAS_UPDATE).
@@ -119,7 +119,7 @@ export interface ResourceSummary extends CompoundStateSummary {
 export interface ResourceState {
   isDeploying: boolean;
   isOrphan: boolean;
-  lastHandlerRunAt?: string;
+  lastHandlerRunAt?: string | null;
   lastHandlerRun: LastHandlerRunValue;
   compliance: ComplianceValue;
   blocked: BlockedValue;
