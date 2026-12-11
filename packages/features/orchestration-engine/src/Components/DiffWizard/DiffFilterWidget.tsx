@@ -19,7 +19,7 @@ import {
 } from "@inmanta/web-console-ui/Components/FilterDrawer";
 import { MultiTextSelect } from "@inmanta/web-console-ui/Components/MultiTextSelect";
 import { getResourceIdFilterFields } from "@inmanta/web-console-ui/Utils/ResourceIdFilterFields";
-import { DiffStatusIconLabel } from "./DiffStatusIconLabel";
+import { DiffStatusIcon } from "./DiffStatusIcon";
 import { DiffFilter, RESOURCE_LIST_STATUS_ORDER } from "./types";
 
 interface Props {
@@ -39,8 +39,8 @@ const getStatusChipText = (value: string): string => {
 };
 
 /**
- * The filter drawer panel of a diff: a multi select of the statuses with their letter labels and
- * number of resources, the resource id filters, and the active filters. A changed status sets
+ * The filter drawer panel of a diff: a multi select of the statuses with their icons and number of
+ * resources, the resource id filters, and the active filters. A changed status sets
  * disregardDefault, so the default statuses don't come back once they were deselected; Reset to
  * default brings them back.
  *
@@ -83,7 +83,7 @@ export const DiffFilterWidget: React.FC<Props> = ({ filter, setFilter, statusCou
               toggleAriaLabel={words("status")}
               options={RESOURCE_LIST_STATUS_ORDER.map((status) => ({
                 value: status,
-                icon: <DiffStatusIconLabel status={status} />,
+                icon: <DiffStatusIcon status={status} />,
                 children: words(`desiredState.compare.status.${status}`),
                 description: statusCounts
                   ? words("desiredState.compare.filters.status.resourceCount")(

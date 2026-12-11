@@ -12,7 +12,7 @@ import {
 import { Range, useVirtualizer } from "@tanstack/react-virtual";
 import styled from "styled-components";
 import { Resource, words } from "@inmanta/web-console-core";
-import { DiffStatusIconLabel } from "./DiffStatusIconLabel";
+import { DiffStatusIcon } from "./DiffStatusIcon";
 import {
   getDrawnResourceListTbodies,
   getDrawnRowIndexes,
@@ -34,9 +34,9 @@ interface Props {
 
 /**
  * The resources of a diff as a compact table with a row group per status, each headed by its
- * status and count, and the selected resource highlighted. The table scrolls in its own container
- * and only the rows in view are drawn, so a diff of thousands of resources stays fast. The arrow
- * keys select the previous or next resource, and the selected resource scrolls into view.
+ * status icon, name and count, and the selected resource highlighted. The table scrolls in its own
+ * container and only the rows in view are drawn, so a diff of thousands of resources stays fast.
+ * The arrow keys select the previous or next resource, and the selected resource scrolls into view.
  *
  * @props {Props} props - The component props
  *  @prop {ResourceListGroup[]} groups - The resources, grouped by status
@@ -123,6 +123,7 @@ const ResourceListView: React.FC<Props> = ({ groups, listedItems, selectedIndex,
         >
           <Th colSpan={2} scope="rowgroup" isSubheader>
             <Flex gap={{ default: "gapSm" }} alignItems={{ default: "alignItemsCenter" }}>
+              <DiffStatusIcon status={row.status} />
               <FlexItem>{words(`desiredState.compare.status.${row.status}`)}</FlexItem>
               <Badge isRead>{row.resourceCount}</Badge>
             </Flex>
@@ -147,7 +148,7 @@ const ResourceListView: React.FC<Props> = ({ groups, listedItems, selectedIndex,
         tabIndex={isSelected ? 0 : -1}
       >
         <Td modifier="fitContent">
-          <DiffStatusIconLabel status={row.item.status} />
+          <DiffStatusIcon status={row.item.status} />
         </Td>
         <Td>
           <ResourceListRowName item={row.item} />

@@ -1,0 +1,6 @@
+description: |
+  The diff status icons in the status filter and the resource list are bare solid icons in the status color, without a label around them, and the status group headers of the resource list show them too.
+change-type: patch
+destination-branches: [master, iso9]
+sections:
+  minor-improvement: "{{description}}"
