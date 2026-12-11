@@ -19,7 +19,7 @@ import { DeployAgentsAction } from "@inmanta/web-console-core/Domain/Agent";
 import { NonEmptyArray } from "@inmanta/web-console-core/Language";
 import { ActionDisabledTooltip } from "@inmanta/web-console-ui/Components/ActionDisabledTooltip";
 import { ActionMenuItem } from "@inmanta/web-console-ui/Components/ActionMenuItem";
-import { useNotifyDryRunStarted } from "@inmanta/web-console-ui/Components/DryRunNotification";
+import { useOpenDryRunReport } from "@inmanta/web-console-ui/Components/OpenDryRunReport";
 import { Spinner } from "@inmanta/web-console-ui/Components/Spinner";
 import { ResourceActionConfirmModal, ResourceActionScope } from "./ResourceActionConfirmModal";
 import { ResourceActionInstance } from "./types";
@@ -58,11 +58,10 @@ type Props =
  * Deploy is the default action; the caret adds Repair and Dry run. Deploy and Repair hit the
  * deploy_filtered endpoint and Dry run hits dryrun_filtered, so one control serves a single resource,
  * the active filter, a whole environment or a service instance. Dry run always opens the dialog, to
- * select the version to preview against, and its toast links to the dry run's report when the app
- * has the Compliance Check page. A dry run
- * stores the labels of the service instances its filter names, so its report shows them. It
- * disables itself while the environment is halted, and while an action is starting, when the Deploy
- * button shows a spinner in place of its icon.
+ * select the version to preview against, and once started it opens the dry run's report on the
+ * Compliance Check page, when the app has one. A dry run stores the labels of the service instances
+ * its filter names, so its report shows them. It disables itself while the environment is halted,
+ * and while an action is starting, when the Deploy button shows a spinner in place of its icon.
  *
  * @Props {Props} - The props of the component
  *  @prop {ResourceActionFilter} filter - Deploy and Repair run immediately against this filter (mutually exclusive with scopes)
@@ -83,7 +82,7 @@ export const ResourceActions: React.FC<Props> = (props) => {
   const { triggerModal, closeModal } = useContext(ModalContext);
   const isHalted = environmentHandler.useIsHalted();
   const { notifySuccess, notifyError } = useAppAlert();
-  const notifyDryRunStarted = useNotifyDryRunStarted({ hasReportLink: true });
+  const openDryRunReport = useOpenDryRunReport();
 
   const deploy = resourceActionRunner.useDeploy();
   const dryRun = resourceActionRunner.useDryRun();
@@ -136,7 +135,7 @@ export const ResourceActions: React.FC<Props> = (props) => {
       dryRun.mutate(
         { filter: scopeFilter, context: createDryRunContext(scopeFilter, instanceLabels ?? {}) },
         {
-          onSuccess: notifyDryRunStarted,
+          onSuccess: openDryRunReport,
           onError,
         }
       );

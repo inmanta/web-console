@@ -1,4 +1,4 @@
-import React, { useContext, useMemo, useState } from "react";
+import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
 import {
   Dropdown,
   DropdownList,
@@ -13,19 +13,21 @@ import { DryRun, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { DesiredStateVersionStatus } from "@inmanta/web-console-core/Domain/DesiredStateVersion";
+import { StartedDryRun } from "@inmanta/web-console-core/Domain/DryRun";
 import { useGetDesiredStateVersion } from "@inmanta/web-console-core/Queries/Slices/DesiredState";
 import { useTriggerDryRun } from "@inmanta/web-console-core/Queries/Slices/DryRun";
 import { useDryRunFiltered } from "@inmanta/web-console-core/Queries/Slices/Resource";
 import { ActionDisabledTooltip } from "@inmanta/web-console-ui/Components/ActionDisabledTooltip";
 import { ActionMenuItem } from "@inmanta/web-console-ui/Components/ActionMenuItem";
-import { useNotifyDryRunStarted } from "@inmanta/web-console-ui/Components/DryRunNotification";
+import { useOpenDryRunReport } from "@inmanta/web-console-ui/Components/OpenDryRunReport";
 import { createReportScopeParts } from "../ReportScope/helpers";
 import { createReportScopeDryRunPlan } from "./helpers";
 
 interface Props {
   version: string;
   report: DryRun | null;
-  onDryRunStart: () => void;
+  selectedReportId: string;
+  selectReport: (id: string) => void;
 }
 
 /**
@@ -34,37 +36,67 @@ interface Props {
  * filter on its model version, and is disabled, with the reason in a tooltip, when there is no
  * report, when the report covers the full model, until the model version's status is known, and
  * when the filter can't target that version. The whole button is disabled while the environment is
- * halted and while a dry run is starting. A started dry run shows the "Dry run started" toast.
+ * halted and while a dry run is starting. A started dry run's report gets selected, or opened on
+ * the Compliance Check page of its model version when the server ran it on another one, unless
+ * another report was picked while it was starting. A dry run still starting when the page is left
+ * opens nothing.
  *
  * @props {Props} props - The component props
  * @prop {string} version - The model version of the page, which all its reports are on
  * @prop {DryRun | null} report - The selected report, null when there is none
- * @prop {() => void} onDryRunStart - Called when a dry run is started
+ * @prop {string} selectedReportId - The id of the report the URL selects, empty for the newest
+ * @prop {(id: string) => void} selectReport - Selects a report of the page's model version
  *
  * @returns {React.FC<Props>} The Dry run split button
  */
-export const TriggerDryRunAction: React.FC<Props> = ({ version, report, onDryRunStart }) => {
+export const TriggerDryRunAction: React.FC<Props> = ({
+  version,
+  report,
+  selectedReportId,
+  selectReport,
+}) => {
   const [isOpen, setIsOpen] = useState(false);
   const { environmentHandler } = useContext(DependencyContext);
   const isHalted = environmentHandler.useIsHalted();
   const { notifyError } = useAppAlert();
   const modelVersion = Number(version);
   const { data: desiredStateVersion } = useGetDesiredStateVersion(modelVersion);
-  const notifyDryRunStarted = useNotifyDryRunStarted({ hasReportLink: false });
+  const openDryRunReport = useOpenDryRunReport();
   const notifyDryRunFailed = (error: Error) =>
     notifyError({
       title: words("desiredState.complianceCheck.action.dryRun.failed"),
       message: error.message,
     });
+  const selectedReportIdRef = useRef(selectedReportId);
 
-  const fullModelDryRun = useTriggerDryRun({
-    onSuccess: (id) => notifyDryRunStarted({ id, modelVersion }),
-    onError: notifyDryRunFailed,
-  });
-  const reportScopeDryRun = useDryRunFiltered({
-    onSuccess: notifyDryRunStarted,
-    onError: notifyDryRunFailed,
-  });
+  useEffect(() => {
+    selectedReportIdRef.current = selectedReportId;
+  }, [selectedReportId]);
+
+  // Created on click, so it holds the page and the selection of then; the ref holds the current
+  // selection. The router changes the url as soon as the page is left, but keeps the page mounted
+  // while it renders the next one, so the url tells whether the user is still here.
+  const createShowDryRun = () => {
+    const { pathname } = window.location;
+
+    return (dryRun: StartedDryRun) => {
+      if (
+        window.location.pathname !== pathname ||
+        selectedReportIdRef.current !== selectedReportId
+      ) {
+        return;
+      }
+
+      if (dryRun.modelVersion === modelVersion) {
+        selectReport(dryRun.id);
+      } else {
+        openDryRunReport(dryRun);
+      }
+    };
+  };
+
+  const fullModelDryRun = useTriggerDryRun({ onError: notifyDryRunFailed });
+  const reportScopeDryRun = useDryRunFiltered({ onError: notifyDryRunFailed });
 
   const resourceFilter = report?.resource_filter;
   const isReportFiltered = useMemo(
@@ -107,8 +139,10 @@ export const TriggerDryRunAction: React.FC<Props> = ({ version, report, onDryRun
 
   const startFullModelDryRun = () => {
     setIsOpen(false);
-    onDryRunStart();
-    fullModelDryRun.mutate(version);
+    const showDryRun = createShowDryRun();
+
+    // onSuccess goes to mutate, not the hook, so React Query skips it once the page is unmounted.
+    fullModelDryRun.mutate(version, { onSuccess: (id) => showDryRun({ id, modelVersion }) });
   };
 
   const startReportScopeDryRun = () => {
@@ -118,9 +152,11 @@ export const TriggerDryRunAction: React.FC<Props> = ({ version, report, onDryRun
       return;
     }
 
-    onDryRunStart();
     // The report's context goes along as is, so the new report shows the same instance labels.
-    reportScopeDryRun.mutate({ filter: reportScopeDryRunPlan.filter, context: report?.context });
+    reportScopeDryRun.mutate(
+      { filter: reportScopeDryRunPlan.filter, context: report?.context },
+      { onSuccess: createShowDryRun() }
+    );
   };
 
   const toggle = (ref: React.Ref<MenuToggleElement>) => (

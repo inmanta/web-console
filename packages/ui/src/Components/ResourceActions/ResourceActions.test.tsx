@@ -19,6 +19,7 @@ import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRo
 import { EnvironmentDetails, stubRoute } from "@inmanta/web-console-test-utils";
 import * as DesiredStatesMock from "@inmanta/web-console-test-utils/Data/desiredStateVersions";
 import { historyData } from "@inmanta/web-console-test-utils/Data/instanceHistory";
+import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
@@ -107,7 +108,7 @@ const tooltips = {
 const searchHelper = new SearchHelper();
 
 /**
- * Shows the current path and parsed search, to assert where a link navigated to.
+ * Shows the current path and parsed search, to assert where the app navigated to.
  */
 const LocationDisplay: React.FC = () => {
   const { pathname, search } = useLocation();
@@ -117,7 +118,15 @@ const LocationDisplay: React.FC = () => {
   );
 };
 
-// The page the dry-run toast links to, in the orchestration-engine feature.
+const getLocation = (): unknown => JSON.parse(screen.getByTestId("location").textContent ?? "{}");
+
+const initialLocation = {
+  pathname: "/",
+  env: EnvironmentDetails.env.id,
+  state: { Resources: { pageSize: "50" } },
+};
+
+// The page a started dry run opens, in the orchestration-engine feature.
 const complianceCheckRoute = stubRoute("ComplianceCheck");
 
 function setup(
@@ -133,8 +142,8 @@ function setup(
       <ResourceActions {...props} />
     </Page>,
     {
-      // Starts with page state next to the environment, to check what a link keeps.
-      initialEntries: [`/?env=${EnvironmentDetails.env.id}&state.Resources.pageSize=50`],
+      // Starts with page state next to the environment, to check what opening the report keeps.
+      initialEntries: [`/?env=${initialLocation.env}&state.Resources.pageSize=50`],
       env: EnvironmentDetails.env,
       routes: registeredRoutes,
       modelVersionSource,
@@ -544,34 +553,27 @@ describe("ResourceActions", () => {
       );
     });
 
-    test("WHEN a dry run starts THEN its toast links to its report", async () => {
+    test("WHEN a dry run starts THEN it opens its report on the Compliance Check page", async () => {
       setup();
 
       const dialog = await openDryRun();
 
       await userEvent.click(within(dialog).getByRole("button", { name: dryRunLabel }));
 
-      const viewReport = await screen.findByRole("button", {
-        name: words("desiredState.complianceCheck.report.view"),
-      });
-
-      expect(screen.getByTestId("ToastAlert")).toHaveTextContent(
-        words("desiredState.complianceCheck.report.started")
+      // It keeps the environment and drops the state of the page it was started from.
+      await waitFor(() =>
+        expect(getLocation()).toEqual({
+          pathname: PrimaryRouteManager("", [complianceCheckRoute]).getUrl("ComplianceCheck", {
+            version: String(startedDryRun.modelVersion),
+          }),
+          env: EnvironmentDetails.env.id,
+          state: { ComplianceCheck: { report: startedDryRun.id } },
+        })
       );
-
-      await userEvent.click(viewReport);
-
-      // The link keeps the environment and drops the state of the page it was started from.
-      expect(JSON.parse(screen.getByTestId("location").textContent ?? "{}")).toEqual({
-        pathname: PrimaryRouteManager("", [complianceCheckRoute]).getUrl("ComplianceCheck", {
-          version: String(startedDryRun.modelVersion),
-        }),
-        env: EnvironmentDetails.env.id,
-        state: { ComplianceCheck: { report: startedDryRun.id } },
-      });
+      expect(screen.queryByTestId("ToastAlert")).not.toBeInTheDocument();
     });
 
-    test("WHEN a dry run is starting THEN the control shows a spinner until its toast shows", async () => {
+    test("WHEN a dry run is starting THEN the control shows a spinner until it opens its report", async () => {
       let respond: () => void = () => {};
 
       server.use(
@@ -596,25 +598,40 @@ describe("ResourceActions", () => {
 
       act(() => respond());
 
-      expect(await screen.findByTestId("ToastAlert")).toHaveTextContent(
-        words("desiredState.complianceCheck.report.started")
-      );
+      await waitFor(() => expect(getLocation()).toHaveProperty("state.ComplianceCheck.report"));
       expect(screen.queryByRole("progressbar", { name: spinnerLabel })).not.toBeInTheDocument();
     });
 
-    test("GIVEN the Compliance Check route is not registered WHEN a dry run starts THEN its toast has no report link", async () => {
+    test("WHEN a dry run fails to start THEN it shows the error and stays on the page", async () => {
+      server.use(
+        http.post("/api/v2/dryrun_filtered", () =>
+          HttpResponse.json({ message: "dry run refused" }, { status: 500 })
+        )
+      );
+      setup();
+
+      const dialog = await openDryRun();
+
+      await userEvent.click(within(dialog).getByRole("button", { name: dryRunLabel }));
+
+      const toast = await screen.findByTestId("ToastAlert");
+
+      expect(toast).toHaveTextContent(words("resources.resourceActions.failed")(dryRunLabel));
+      expect(toast).toHaveTextContent("dry run refused");
+      expect(getLocation()).toEqual(initialLocation);
+    });
+
+    test("GIVEN the Compliance Check route is not registered WHEN a dry run starts THEN it stays on the page", async () => {
       setup({ filter, tooltips }, { registeredRoutes: [] });
 
       const dialog = await openDryRun();
 
       await userEvent.click(within(dialog).getByRole("button", { name: dryRunLabel }));
 
-      expect(await screen.findByTestId("ToastAlert")).toHaveTextContent(
-        words("desiredState.complianceCheck.report.started")
-      );
-      expect(
-        screen.queryByRole("button", { name: words("desiredState.complianceCheck.report.view") })
-      ).not.toBeInTheDocument();
+      await waitFor(() => expect(body).toBeDefined());
+      await waitFor(() => expect(testClient.isMutating()).toBe(0));
+      expect(getLocation()).toEqual(initialLocation);
+      expect(screen.queryByTestId("ToastAlert")).not.toBeInTheDocument();
     });
 
     test("WHEN another model version is selected THEN the dry run runs against that model version", async () => {
