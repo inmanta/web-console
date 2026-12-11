@@ -73,17 +73,26 @@ export const TriggerDryRunAction: React.FC<Props> = ({
     selectedReportIdRef.current = selectedReportId;
   }, [selectedReportId]);
 
-  // Passed to mutate on click, so it holds the selection of then; the ref holds the current one.
-  const showDryRun = (dryRun: StartedDryRun) => {
-    if (selectedReportIdRef.current !== selectedReportId) {
-      return;
-    }
+  // Created on click, so it holds the page and the selection of then; the ref holds the current
+  // selection. The router changes the url as soon as the page is left, but keeps the page mounted
+  // while it renders the next one, so the url tells whether the user is still here.
+  const createShowDryRun = () => {
+    const { pathname } = window.location;
 
-    if (dryRun.modelVersion === modelVersion) {
-      selectReport(dryRun.id);
-    } else {
-      openDryRunReport(dryRun);
-    }
+    return (dryRun: StartedDryRun) => {
+      if (
+        window.location.pathname !== pathname ||
+        selectedReportIdRef.current !== selectedReportId
+      ) {
+        return;
+      }
+
+      if (dryRun.modelVersion === modelVersion) {
+        selectReport(dryRun.id);
+      } else {
+        openDryRunReport(dryRun);
+      }
+    };
   };
 
   const fullModelDryRun = useTriggerDryRun({ onError: notifyDryRunFailed });
@@ -130,7 +139,9 @@ export const TriggerDryRunAction: React.FC<Props> = ({
 
   const startFullModelDryRun = () => {
     setIsOpen(false);
-    // onSuccess goes to mutate, not the hook, so React Query skips it once the page is left.
+    const showDryRun = createShowDryRun();
+
+    // onSuccess goes to mutate, not the hook, so React Query skips it once the page is unmounted.
     fullModelDryRun.mutate(version, { onSuccess: (id) => showDryRun({ id, modelVersion }) });
   };
 
@@ -144,7 +155,7 @@ export const TriggerDryRunAction: React.FC<Props> = ({
     // The report's context goes along as is, so the new report shows the same instance labels.
     reportScopeDryRun.mutate(
       { filter: reportScopeDryRunPlan.filter, context: report?.context },
-      { onSuccess: showDryRun }
+      { onSuccess: createShowDryRun() }
     );
   };
 

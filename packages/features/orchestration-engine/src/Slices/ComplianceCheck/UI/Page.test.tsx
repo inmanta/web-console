@@ -334,6 +334,39 @@ describe("ComplianceCheck page", () => {
     expect(screen.getByTestId("search")).not.toHaveTextContent("report");
   });
 
+  test("GIVEN a dry run was started WHEN the browser leaves the page while it is still mounted THEN it doesn't navigate back", async () => {
+    let startDryRun = () => {};
+    const isDryRunStarted = new Promise<void>((resolve) => (startDryRun = resolve));
+    const initialUrl = window.location.href;
+
+    server.use(
+      http.post("/api/v2/dryrun/123", async () => {
+        await isDryRunStarted;
+
+        return HttpResponse.json({ data: Mock.pendingDryRun.id });
+      })
+    );
+    setup("", EnvironmentDetails.env, <LeavablePage />);
+
+    await userEvent.click(
+      await screen.findByRole("button", {
+        name: words("desiredState.complianceCheck.action.dryRun"),
+      })
+    );
+    // The router changes the url first, and keeps the page mounted while it renders the next one.
+    window.history.pushState(null, "", "/desiredstate");
+
+    try {
+      startDryRun();
+
+      await waitFor(() => expect(testClient.isMutating()).toBe(0));
+      await act(async () => {});
+      expect(screen.getByTestId("search")).not.toHaveTextContent("report");
+    } finally {
+      window.history.replaceState(null, "", initialUrl);
+    }
+  });
+
   test("GIVEN a dry run was started WHEN another report is picked before it is done THEN the picked report stays selected", async () => {
     let data = Mock.dryRunsResponse;
     let startDryRun = () => {};
