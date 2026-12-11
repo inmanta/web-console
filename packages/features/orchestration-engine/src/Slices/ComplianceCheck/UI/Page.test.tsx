@@ -346,6 +346,48 @@ describe("ComplianceCheck page", () => {
     });
   });
 
+  describe("Compliant report", () => {
+    const unmodifiedOnly = Mock.reportResponse.data.diff.filter(
+      ({ status }) => status === "unmodified"
+    );
+
+    test("GIVEN a finished report with only unmodified resources THEN it says the dry run is compliant", async () => {
+      server.use(
+        http.get(`/api/v2/dryrun/123/${Mock.filteredDryRun.id}`, () =>
+          HttpResponse.json({ data: { summary: Mock.filteredDryRun, diff: unmodifiedOnly } })
+        )
+      );
+      setup();
+
+      expect(
+        await screen.findByRole("heading", {
+          name: words("desiredState.complianceCheck.compliant.title"),
+        })
+      ).toBeVisible();
+      expect(screen.queryByLabelText("ResourceListWithDiffPane-Empty")).not.toBeInTheDocument();
+
+      await act(async () => {
+        const results = await axe(document.body);
+
+        expect(results).toHaveNoViolations();
+      });
+    });
+
+    test("GIVEN a diff from before the last results, while the list already says the run is done, THEN it doesn't say it is compliant yet", async () => {
+      server.use(
+        http.get(`/api/v2/dryrun/123/${Mock.filteredDryRun.id}`, () =>
+          HttpResponse.json({ data: { summary: Mock.pendingDryRun, diff: unmodifiedOnly } })
+        )
+      );
+      setup();
+
+      expect(await screen.findByLabelText("ResourceListWithDiffPane-Empty")).toBeVisible();
+      expect(
+        screen.queryByText(words("desiredState.complianceCheck.compliant.title"))
+      ).not.toBeInTheDocument();
+    });
+  });
+
   describe("Report scope", () => {
     const diff = Mock.reportResponse.data.diff;
     const instance = ServiceInstance.a;

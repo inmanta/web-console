@@ -104,6 +104,9 @@ export const orchestrationEngineMessages = {
     "This report covers the full model.",
   "desiredState.complianceCheck.action.dryRun.reportScope.blockedBy.unknownStatus":
     "The status of this model version is unknown, so this report's scope can't run.",
+  "desiredState.complianceCheck.compliant.title": "This dry-run is compliant",
+  "desiredState.complianceCheck.compliant.message":
+    "Every resource in this report matches its desired state.",
   "desiredState.complianceCheck.progress": (checked: number, total: number) =>
     `${checked} / ${total}`,
   "desiredState.complianceCheck.report.title": "Report",
