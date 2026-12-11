@@ -75,16 +75,13 @@ const fillCreateEnvForm = ({
     cy.get('[aria-label="Description-input"]').type("Test description");
     cy.get('[aria-label="Repository-input"]').type("repository");
     cy.get('[aria-label="Branch-input"]').type("branch");
-    cy.get("#file-upload-filename").selectFile(
+    cy.get('input[type="file"]').selectFile(
       {
         contents: "@icon",
         fileName: "icon.png",
         mimeType: "image/png",
       },
-      {
-        action: "drag-drop",
-        force: true,
-      }
+      { force: true }
     );
   }
 };
@@ -114,7 +111,7 @@ const openSettings = (envName) => {
 
   cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Settings").click();
   cy.url().should("contain", "/console/settings?env=");
-  cy.get('[data-testid="Name-value"]').should("contain", envName);
+  cy.get("#settings-overview-title").should("contain", envName);
 };
 
 const isIso = Cypress.expose("edition") === "iso";
@@ -181,49 +178,29 @@ describe("Environment", () => {
 
     openSettings(testName(3));
 
-    //change Name value
-    cy.get('[aria-label="Name-toggle-edit"]').click();
+    // Edit the name, description and project in the Overview card
+    cy.get('[aria-label="Edit environment"]').click();
     cy.get('[aria-label="Name-input"]').clear();
     cy.get('[aria-label="Name-input"]').type("New Value Name");
-    cy.get('[aria-label="Name-submit-edit"]').click();
-    cy.get('[data-testid="Name-value"]').should("contain", "New Value Name");
-
-    //change Description value
-    cy.wait(1000);
-    cy.get('[aria-label="Description-toggle-edit"]:enabled').click();
     cy.get('[aria-label="Description-input"]').clear();
     cy.get('[aria-label="Description-input"]').type("New Value Description");
-    cy.get('[aria-label="Description-submit-edit"]').click();
-    cy.get('[data-testid="Description-value"]').should("contain", "New Value Description");
-
-    //change Repository Branch value
-    cy.wait(1000);
-    cy.get('[aria-label="Repository Settings-toggle-edit"]:enabled').click();
-
-    //delay is needed to fix error that says that this input is disabled
-    cy.get('[aria-label="repo_branch-input"]').type("New Value Repo Branch");
-    cy.get('[aria-label="Repository Settings-submit-edit"]:enabled').click();
-    cy.get('[data-testid="repo_branch-value"]').should("contain", "New Value Repo Branch");
-
-    //change Repository url value
-    cy.wait(1000);
-    cy.get('[aria-label="Repository Settings-toggle-edit"]:enabled').click();
-
-    //delay is needed to fix error that says that this input is disabled
-    cy.get('[aria-label="repo_url-input"]').type("New Value Repo Url", {
-      delay: 10,
-    });
-    cy.get('[aria-label="Repository Settings-submit-edit"]:enabled').click();
-    cy.get('[data-testid="repo_url-value"]').should("contain", "New Value Repo Url");
-
-    //change Project Name value
-    cy.wait(1000);
-    cy.get('[aria-label="Project Name-toggle-edit"]:enabled').click();
     cy.get('[aria-label="Project Name-select-toggleFilterInput"]').clear();
     cy.get('[aria-label="Project Name-select-toggleFilterInput"]').type("New Value Project Name");
-
     cy.get("button").contains('Create "New Value Project Name"').click();
-    cy.get('[aria-label="Project Name-submit-edit"]').click();
+    // Save is enabled once the projects have refetched with the new project.
+    cy.get("#settings-overview").contains("button", "Save").should("be.enabled").click();
+    cy.get("#settings-overview-title").should("contain", "New Value Name");
+    cy.get("#settings-overview").should("contain", "New Value Description");
+
+    // Edit the URL and branch in the Model repository card
+    cy.get('[aria-label="Edit model repository"]').click();
+    cy.get('[aria-label="URL-input"]').clear();
+    cy.get('[aria-label="URL-input"]').type("New Value Repo Url");
+    cy.get('[aria-label="Branch-input"]').clear();
+    cy.get('[aria-label="Branch-input"]').type("New Value Repo Branch");
+    cy.get("#settings-repository").contains("button", "Save").click();
+    cy.get("#settings-repository").should("contain", "New Value Repo Url");
+    cy.get("#settings-repository").should("contain", "New Value Repo Branch");
 
     openSettings("New Value Name");
     deleteEnv("New Value Name", testProjectName(3));

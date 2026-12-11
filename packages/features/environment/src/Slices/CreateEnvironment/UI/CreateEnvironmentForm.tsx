@@ -11,12 +11,14 @@ import {
 } from "@inmanta/web-console-core/Queries/Slices/Environment";
 import { useCreateProject } from "@inmanta/web-console-core/Queries/Slices/Project";
 import { useNavigateTo } from "@inmanta/web-console-core/Routing";
-import { CreatableSelectInput } from "@inmanta/web-console-feature-environment/Components/InlineEditable";
+import {
+  CreatableSelectInput,
+  ImageField,
+  TextAreaField,
+  TextField,
+} from "@inmanta/web-console-feature-environment/Components/FormFields";
 import { CreateEnvironmentParams } from "@inmanta/web-console-feature-environment/Slices/CreateEnvironment/Core/CreateEnvironmentParams";
 import { AppAlert } from "@inmanta/web-console-ui/Components/AppAlert";
-import { ImageField } from "./ImageField";
-import { TextAreaField } from "./TextAreaField";
-import { TextField } from "./TextField";
 
 interface Props {
   projects: ProjectModel[];
@@ -162,7 +164,6 @@ export const CreateEnvironmentForm: React.FC<Props> = ({ projects, ...props }) =
       )}
       <CreatableSelectInput
         isRequired
-        withLabel
         label={words("createEnv.projectName")}
         value={projectName || ""}
         options={projects.map((project) => project.name)}
