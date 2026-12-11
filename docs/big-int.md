@@ -15,5 +15,5 @@ We do need to parse them correctly when sending the data back to the api.
 
 ## JSON.stringify
 
-The query helpers send request bodies with `JSON.stringify` (`usePost`, `usePut` and the others in `Queries/Helpers/requestHooks.ts`, and `useGraphQL.tsx`), which doesn't support BigInt.
-`@inmanta/web-console-core/Language/Extensions` (imported once by the shell's `createApp`) adds `BigInt.prototype.toJSON`, which writes a BigInt as its decimal string.
+The query helpers send request bodies with `JSON.stringify` (`usePost`, `usePut` and the others in `Queries/Helpers/requestHooks.ts`, and `useGraphQL.ts`), which doesn't support BigInt.
+`@inmanta/web-console-core/Language/extensions` (imported once by the shell's `createApp`) adds `BigInt.prototype.toJSON`, which writes a BigInt as its decimal string.

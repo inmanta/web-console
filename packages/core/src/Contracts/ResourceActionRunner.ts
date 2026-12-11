@@ -1,7 +1,7 @@
 import type { DeployAgentsAction } from "../Domain/Agent";
 import type { DryRunContext, StartedDryRun } from "../Domain/DryRun";
-import type { InstanceLog } from "../Domain/HistoryLog";
 import type { ResourceActionFilter } from "../Domain/ResourceActionFilter";
+import type { InstanceLog } from "../Domain/historyLog";
 import type {
   UseInfiniteQueryResult,
   UseMutationResult,

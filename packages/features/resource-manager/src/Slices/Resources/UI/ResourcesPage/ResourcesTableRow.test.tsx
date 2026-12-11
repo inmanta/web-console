@@ -2,7 +2,7 @@ import React from "react";
 import { render } from "@testing-library/react";
 import { getFeatureRoutes } from "@inmanta/web-console-core";
 import { DependencyProvider } from "@inmanta/web-console-core/Dependency";
-import * as wordsModule from "@inmanta/web-console-core/I18n/Words";
+import * as wordsModule from "@inmanta/web-console-core/I18n/words";
 import { PrimaryRouteManager } from "@inmanta/web-console-core/Routing/PrimaryRouteManager";
 import { resourceManagerFeature } from "@inmanta/web-console-feature-resource-manager";
 import { TestMemoryRouter } from "@inmanta/web-console-test-utils/Utils/TestMemoryRouter";

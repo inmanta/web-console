@@ -15,7 +15,7 @@ import {
 import { mockResourceListViewport } from "@inmanta/web-console-feature-orchestration-engine/Components/DiffWizard/Test/resourceListViewport";
 import * as Mock from "@inmanta/web-console-feature-orchestration-engine/Slices/ComplianceCheck/Test/mockData";
 import { EnvironmentDetails, ServiceInstance, stubRoute } from "@inmanta/web-console-test-utils";
-import * as DesiredStateMock from "@inmanta/web-console-test-utils/Data/DesiredStateVersions";
+import * as DesiredStateMock from "@inmanta/web-console-test-utils/Data/desiredStateVersions";
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
@@ -343,6 +343,48 @@ describe("ComplianceCheck page", () => {
       const results = await axe(document.body);
 
       expect(results).toHaveNoViolations();
+    });
+  });
+
+  describe("Compliant report", () => {
+    const unmodifiedOnly = Mock.reportResponse.data.diff.filter(
+      ({ status }) => status === "unmodified"
+    );
+
+    test("GIVEN a finished report with only unmodified resources THEN it says the dry run is compliant", async () => {
+      server.use(
+        http.get(`/api/v2/dryrun/123/${Mock.filteredDryRun.id}`, () =>
+          HttpResponse.json({ data: { summary: Mock.filteredDryRun, diff: unmodifiedOnly } })
+        )
+      );
+      setup();
+
+      expect(
+        await screen.findByRole("heading", {
+          name: words("desiredState.complianceCheck.compliant.title"),
+        })
+      ).toBeVisible();
+      expect(screen.queryByLabelText("ResourceListWithDiffPane-Empty")).not.toBeInTheDocument();
+
+      await act(async () => {
+        const results = await axe(document.body);
+
+        expect(results).toHaveNoViolations();
+      });
+    });
+
+    test("GIVEN a diff from before the last results, while the list already says the run is done, THEN it doesn't say it is compliant yet", async () => {
+      server.use(
+        http.get(`/api/v2/dryrun/123/${Mock.filteredDryRun.id}`, () =>
+          HttpResponse.json({ data: { summary: Mock.pendingDryRun, diff: unmodifiedOnly } })
+        )
+      );
+      setup();
+
+      expect(await screen.findByLabelText("ResourceListWithDiffPane-Empty")).toBeVisible();
+      expect(
+        screen.queryByText(words("desiredState.complianceCheck.compliant.title"))
+      ).not.toBeInTheDocument();
     });
   });
 

@@ -4,7 +4,7 @@ import { CurrentPage } from "@inmanta/web-console-core/Common/UrlState/useUrlSta
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { Sort, PageSize, Pagination } from "@inmanta/web-console-core/Domain";
 import { CompileReport } from "@inmanta/web-console-core/Domain/CompileReport";
-import { Filter } from "@inmanta/web-console-core/Domain/CompileReportFilter";
+import { Filter } from "@inmanta/web-console-core/Domain/compileReportFilter";
 import {
   CustomError,
   REFETCH_INTERVAL,

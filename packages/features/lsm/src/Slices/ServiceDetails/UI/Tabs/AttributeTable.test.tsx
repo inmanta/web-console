@@ -4,7 +4,7 @@ import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
 import { AttributeModel, ServiceModel } from "@inmanta/web-console-core";
 import { Service } from "@inmanta/web-console-test-utils";
-import { multiNestedEditable } from "@inmanta/web-console-test-utils/Data/Service/EmbeddedEntity";
+import { multiNestedEditable } from "@inmanta/web-console-test-utils/Data/Service/embeddedEntity";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { AttributeTable } from "./AttributeTable";
 

@@ -2,7 +2,7 @@ import React, { useMemo, useRef } from "react";
 import { Table, TableVariant, Tbody, Th, Thead, Tr } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
 import { useExpansion } from "@inmanta/web-console-core/Common";
-import { ServiceOrderItem } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
+import { ServiceOrderItem } from "@inmanta/web-console-core/Domain/serviceOrderModel";
 import { OrderDetailsRow } from "./OrderDetailsRow";
 import { createOrderDetailsTableColumns } from "./orderDetailsTableColumns";
 

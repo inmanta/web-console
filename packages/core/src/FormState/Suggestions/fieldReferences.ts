@@ -1,11 +1,11 @@
 import { FormSuggestion, GraphQLFilterValue, JsonPath } from "@inmanta/web-console-core";
-import { isStringOrNumber } from "./helpers";
 import {
   FieldReference,
   ParsedReference,
   extractReferences,
   isFieldReference,
-} from "./suggestionVariables";
+} from "./SuggestionVariables";
+import { isStringOrNumber } from "./helpers";
 
 /**
  * Cascading field references: the `${form.<path>}` / `${self.<path>}` refs one field's

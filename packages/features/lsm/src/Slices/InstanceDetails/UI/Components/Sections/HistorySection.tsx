@@ -14,7 +14,7 @@ import {
 import { Table, Tbody, Td, Tr } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
 import { useUrlStateWithString } from "@inmanta/web-console-core/Common";
-import { InstanceLog } from "@inmanta/web-console-core/Domain/HistoryLog";
+import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
 import { StateLabel } from "@inmanta/web-console-feature-lsm/Components/StateLabel";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";

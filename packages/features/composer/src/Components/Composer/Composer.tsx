@@ -5,10 +5,10 @@ import {
   InstanceWithRelations,
   useGetInventoryList,
 } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
-import { ComposerContext, composerContext, PaletteItem } from "./Data/Context";
 import { createRelationsDictionary, RelationsDictionary } from "./Data/Helpers";
 import { useCanvasActions, useComposerInitialization, useServiceOrderItems } from "./Data/Hooks";
 import { ServiceEntityShape } from "./Data/ServiceEntityShape";
+import { ComposerContext, composerContext, PaletteItem } from "./Data/context";
 import { ComposerContainer, Canvas, LeftSidebar, RightSidebar } from "./UI";
 
 /**

@@ -3,8 +3,8 @@ import { UseQueryResult, keepPreviousData, useQuery } from "@tanstack/react-quer
 import { PageSize, Pagination } from "@inmanta/web-console-core";
 import { CurrentPage } from "@inmanta/web-console-core/Common/UrlState/useUrlStateWithCurrentPage";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { Filter } from "@inmanta/web-console-core/Domain/DesiredStateFilter";
 import { DesiredStateVersion } from "@inmanta/web-console-core/Domain/DesiredStateVersion";
+import { Filter } from "@inmanta/web-console-core/Domain/desiredStateFilter";
 import {
   CustomError,
   REFETCH_INTERVAL,

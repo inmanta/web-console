@@ -1,10 +1,10 @@
 import React, { forwardRef } from "react";
-import { Link as RRLink, useLocation } from "react-router";
+import { Link as RRLink } from "react-router";
 import { Button, ButtonVariant, Flex, FlexItem } from "@patternfly/react-core";
 import { ExternalLinkAltIcon } from "@patternfly/react-icons";
 import styled from "styled-components";
 import { words } from "@inmanta/web-console-core";
-import { SearchHelper } from "@inmanta/web-console-core/Routing";
+import { useLinkSearch } from "./useLinkSearch";
 
 export interface LinkProps {
   isDisabled?: boolean;
@@ -64,12 +64,7 @@ export const Link: React.FC<LinkProps> = forwardRef<HTMLAnchorElement, LinkProps
     },
     ref
   ) => {
-    const { search: currentSearch } = useLocation();
-    const search = newSearch
-      ? newSearch
-      : envOnly
-        ? new SearchHelper().keepEnvOnly(currentSearch)
-        : currentSearch;
+    const search = useLinkSearch(newSearch, envOnly);
 
     if (isDisabled && !buttonVariant) {
       return <>{children}</>;

@@ -14,7 +14,7 @@ import { CodeIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { Link } from "@inmanta/web-console-ui/Components/Link";
-import { deriveCompilesHealth } from "../../compilesHealth";
+import { deriveCompilesHealth } from "../../CompilesHealth";
 import { useLatestCompileReports } from "../../useLatestCompileReports";
 import { HEALTH_TONE, IconBadge } from "../IconBadge";
 import { LatestCompileReportRow } from "./LatestCompileReportRow";

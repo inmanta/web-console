@@ -15,8 +15,6 @@ import { basePath, importBoundaryZones, testImportBoundaryZones } from "./eslint
 const testFiles = [
   "{src,packages,apps}/**/*.test.ts",
   "{src,packages,apps}/**/*.test.tsx",
-  "{src,packages,apps}/**/*.spec.ts",
-  "{src,packages,apps}/**/*.spec.tsx",
   "packages/test-utils/**/*.{ts,tsx}",
   "{packages,apps}/**/Test/**/*.{ts,tsx}",
 ];
@@ -330,7 +328,7 @@ export default [
     },
   },
   {
-    files: ["**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "**/*.spec.tsx", "cypress/**/*"],
+    files: ["**/*.test.ts", "**/*.test.tsx", "cypress/**/*"],
     rules: {
       "@stylistic/quotes": ["warn", "double", { avoidEscape: true }],
     },

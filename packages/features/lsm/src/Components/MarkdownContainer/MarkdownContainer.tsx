@@ -3,14 +3,14 @@ import hljs from "highlight.js";
 import markdownit from "markdown-it";
 import { full } from "markdown-it-emoji";
 import { useTheme } from "@inmanta/web-console-ui/Components/DarkmodeOption";
-import { renderMermaidBlocks } from "./MermaidHelpers";
-import mermaidPlugin from "./MermaidPlugin";
-import patternFlyTablePlugin from "./PatternFlyTablePlugin";
-import setStatePlugin, { SetStateButtonDefaults } from "./StateTransferPlugin";
+import { renderMermaidBlocks } from "./mermaidHelpers";
+import mermaidPlugin from "./mermaidPlugin";
+import patternFlyTablePlugin from "./patternFlyTablePlugin";
+import setStatePlugin, { SetStateButtonDefaults } from "./stateTransferPlugin";
 import type { MarkdownIt } from "markdown-it";
 import "./styles.css";
 
-export type { SetStateButtonDefaults } from "./StateTransferPlugin";
+export type { SetStateButtonDefaults } from "./stateTransferPlugin";
 
 export interface SetStateClickDetail {
   content: string;

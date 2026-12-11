@@ -203,3 +203,14 @@ export const getHiddenByStatusCount = (
 
   return hiddenCount;
 };
+
+/**
+ * Whether the filter hides nothing but unmodified resources: every other status is ticked and no
+ * resource id filter has values. A diff that shows no resource under such a filter has only
+ * unmodified resources. Expects the filter with its defaults filled in (`getDiffFilterWithDefaults`):
+ * a raw `{}` from the URL means the default statuses.
+ */
+export const hidesOnlyUnmodified = (filter: DiffFilter): boolean =>
+  RESOURCE_LIST_STATUS_ORDER.every(
+    (status) => status === "unmodified" || (filter.status ?? []).includes(status)
+  ) && RESOURCE_ID_FILTER_KEYS.every((key) => (filter[key]?.length ?? 0) === 0);

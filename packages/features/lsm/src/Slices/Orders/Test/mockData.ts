@@ -1,4 +1,4 @@
-import { ServiceOrder } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
+import { ServiceOrder } from "@inmanta/web-console-core/Domain/serviceOrderModel";
 
 const orderData: ServiceOrder[] = [
   {

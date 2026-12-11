@@ -4,7 +4,7 @@ import { ParsedNumber, hasAnySetValue, words } from "@inmanta/web-console-core";
 import { usePaginatedTable } from "@inmanta/web-console-core/Common";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
-import { FilterWithDefaultHandling } from "@inmanta/web-console-core/Domain/DesiredStateFilter";
+import { FilterWithDefaultHandling } from "@inmanta/web-console-core/Domain/desiredStateFilter";
 import {
   useDeleteDesiredStateVersion,
   useGetDesiredStates,
@@ -21,7 +21,7 @@ import { DesiredStatesTable } from "./DesiredStatesTable";
 import { DesiredStatesTableControls } from "./DesiredStatesTableControls";
 import { ConnectedFilterWidget } from "./FilterWidget";
 import { GetDesiredStatesContext } from "./GetDesiredStatesContext";
-import { CompareSelection, applyFilterDefaults } from "./Utils";
+import { CompareSelection, applyFilterDefaults } from "./utils";
 
 /**
  * The Page component that renders the desired state page.

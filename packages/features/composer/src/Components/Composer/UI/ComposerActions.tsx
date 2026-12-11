@@ -4,11 +4,11 @@ import { Button, Flex, FlexItem } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { useAppAlert } from "@inmanta/web-console-core/Dependency/AppAlertContext";
-import { ServiceOrder } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
+import { ServiceOrder } from "@inmanta/web-console-core/Domain/serviceOrderModel";
 import { usePostOrder } from "@inmanta/web-console-core/Queries/Slices/Order";
 import { usePostMetadata } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
-import { ComposerContext } from "../Data/Context";
 import { getShapesCoordinates, getServiceOrderItemsArray } from "../Data/Helpers";
+import { ComposerContext } from "../Data/context";
 
 /**
  * Properties for the ComposerActions component.

@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { OnSort, Table, TableVariant, Th, Thead, Tr } from "@patternfly/react-table";
 import { Sort } from "@inmanta/web-console-core";
 import { Fact } from "@inmanta/web-console-core/Domain/Fact";
-import { SortKey } from "@inmanta/web-console-core/Domain/FactFilter";
+import { SortKey } from "@inmanta/web-console-core/Domain/factFilter";
 import { useClassifiedRows } from "@inmanta/web-console-ui/Components/AttributeList";
 import { FactsTableRow } from "./FactsTableRow";
 import { createFactsTableColumns } from "./factsTableColumns";

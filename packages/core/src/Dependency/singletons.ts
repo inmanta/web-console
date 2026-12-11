@@ -2,7 +2,7 @@ import React from "react";
 import { UNSAFE_NavigationContext } from "react-router";
 import { QueryClientContext } from "@tanstack/react-query";
 import { Singletons } from "@inmanta/web-console-core";
-import { DependencyContext } from "./Dependency";
+import { DependencyContext } from "./dependency";
 
 /**
  * The objects the app and the features it loads at runtime must share, one of each: React, React

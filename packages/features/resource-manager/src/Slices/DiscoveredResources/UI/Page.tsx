@@ -3,7 +3,7 @@ import { Stack, StackItem } from "@patternfly/react-core";
 import { hasAnySetValue, words } from "@inmanta/web-console-core";
 import { usePaginatedTable } from "@inmanta/web-console-core/Common";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { Filter, SortKey } from "@inmanta/web-console-core/Domain/DiscoveredResourceFilter";
+import { Filter, SortKey } from "@inmanta/web-console-core/Domain/discoveredResourceFilter";
 import { useGetDiscoveredResources } from "@inmanta/web-console-core/Queries/Slices/DiscoveredResources";
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";

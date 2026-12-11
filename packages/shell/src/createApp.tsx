@@ -1,5 +1,5 @@
 import "@patternfly/react-core/dist/styles/base.css";
-import "@inmanta/web-console-core/Language/Extensions";
+import "@inmanta/web-console-core/Language/extensions";
 import React from "react";
 import { Flex } from "@patternfly/react-core";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -11,11 +11,11 @@ import ErrorBoundary from "@inmanta/web-console-ui/Utils/ErrorBoundary";
 import { AuthProvider } from "./Auth/AuthProvider";
 import { GlobalSetup } from "./GlobalSetup";
 import { Injector } from "./Injector";
-import { createRootRoutes } from "./RootRoutes";
-import { AppFeaturesProvider, useAppFeatures } from "./RuntimeFeatures/AppFeatures";
 import { RuntimeFeature } from "./RuntimeFeatures/RuntimeFeature";
+import { AppFeaturesProvider, useAppFeatures } from "./RuntimeFeatures/appFeatures";
 import { AuthConfig, ShellOptions, ShellOptionsContext } from "./ShellOptions";
 import { registerAppMessages } from "./registerAppMessages";
+import { createRootRoutes } from "./rootRoutes";
 import { shellFeature } from "./shellFeature";
 
 /**

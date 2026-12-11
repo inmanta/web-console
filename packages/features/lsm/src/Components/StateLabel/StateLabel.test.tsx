@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { ServiceModel } from "@inmanta/web-console-core";
 import * as Service from "@inmanta/web-console-test-utils/Data/Service";
-import * as State from "@inmanta/web-console-test-utils/Data/Service/State";
+import * as State from "@inmanta/web-console-test-utils/Data/Service/state";
 import { StateLabel } from "./StateLabel";
 
 describe("StateLabel", () => {

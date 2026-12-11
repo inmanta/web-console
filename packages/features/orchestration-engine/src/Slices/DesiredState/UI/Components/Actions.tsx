@@ -1,16 +1,9 @@
 import React, { useState } from "react";
-import {
-  Divider,
-  Dropdown,
-  DropdownList,
-  MenuToggle,
-  MenuToggleElement,
-} from "@patternfly/react-core";
+import { Dropdown, DropdownList, MenuToggle, MenuToggleElement } from "@patternfly/react-core";
 import { EllipsisVIcon } from "@patternfly/react-icons";
 import { ParsedNumber } from "@inmanta/web-console-core";
 import { CompareAction } from "./CompareAction";
 import { DeleteAction } from "./DeleteAction";
-import { DryRunAction } from "./DryRunAction";
 import { PromoteAction } from "./PromoteAction";
 
 interface Props {
@@ -46,8 +39,6 @@ export const Actions: React.FC<Props> = ({ version, isPromoteDisabled }) => {
         <DeleteAction version={version} />
         <PromoteAction version={version} isDisabled={isPromoteDisabled} />
         <CompareAction version={Number(version)} />
-        <Divider component="li" />
-        <DryRunAction version={version} />
       </DropdownList>
     </Dropdown>
   );

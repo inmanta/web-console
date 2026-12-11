@@ -10,7 +10,7 @@ import {
 } from "@inmanta/web-console-core";
 import { CurrentPage } from "@inmanta/web-console-core/Common/UrlState/useUrlStateWithCurrentPage";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { Handlers } from "@inmanta/web-console-core/Domain/Pagination/Pagination";
+import { Handlers } from "@inmanta/web-console-core/Domain/Pagination/pagination";
 import {
   CustomError,
   useGet,

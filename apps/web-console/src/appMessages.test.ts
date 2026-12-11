@@ -1,6 +1,6 @@
 // The composer is loaded at runtime, which registers its messages when it loads.
 import { feature as composerFeature } from "composer/feature";
-import * as WordsModule from "@inmanta/web-console-core/I18n/Words";
+import * as WordsModule from "@inmanta/web-console-core/I18n/words";
 import { registerAppMessages } from "@inmanta/web-console-shell/registerAppMessages";
 import { app } from "./app";
 

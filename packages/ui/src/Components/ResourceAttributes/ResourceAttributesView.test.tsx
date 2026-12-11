@@ -2,7 +2,7 @@ import React from "react";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { AttributeClassifier, useExpansion } from "@inmanta/web-console-core/Common";
-import { referenceAttributes } from "@inmanta/web-console-test-utils/Data/References";
+import { referenceAttributes } from "@inmanta/web-console-test-utils/Data/references";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ResourceAttributesView } from "./ResourceAttributesView";
 

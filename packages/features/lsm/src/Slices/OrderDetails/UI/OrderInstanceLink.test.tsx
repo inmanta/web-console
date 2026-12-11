@@ -1,7 +1,7 @@
 import React from "react";
 import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { ServiceOrderItem } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
+import { ServiceOrderItem } from "@inmanta/web-console-core/Domain/serviceOrderModel";
 import { lsmFeature } from "@inmanta/web-console-feature-lsm";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { OrderInstanceLink } from "./OrderInstanceLink";

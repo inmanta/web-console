@@ -5,7 +5,6 @@ import {
   CardHeader,
   CardTitle,
   Dropdown,
-  DropdownItem,
   DropdownList,
   MenuToggle,
   MenuToggleElement,
@@ -14,7 +13,7 @@ import { EllipsisVIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { Failure } from "@inmanta/web-console-core/Domain/Diagnostics";
-import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
+import { DropdownItemLink } from "@inmanta/web-console-ui/Components/Link";
 import { getResourceIdFromResourceVersionId } from "@inmanta/web-console-ui/Utils";
 import { Pre } from "./Pre";
 
@@ -33,24 +32,24 @@ export const FailureCard: React.FC<Props> = ({ resourceId, failure }) => {
   const dropdownItems = (
     <DropdownList>
       {hasResourceDetailsLink && (
-        <DropdownItem key="resourceDetailsLink">
-          <RouteLink
-            kind="ResourceDetails"
-            params={{ resourceId: getResourceIdFromResourceVersionId(resourceId) }}
-          >
-            {words("diagnose.links.resourceDetails")}
-          </RouteLink>
-        </DropdownItem>
+        <DropdownItemLink
+          key="resourceDetailsLink"
+          pathname={routeManager.getUrl("ResourceDetails", {
+            resourceId: getResourceIdFromResourceVersionId(resourceId),
+          })}
+        >
+          {words("diagnose.links.resourceDetails")}
+        </DropdownItemLink>
       )}
       {hasModelVersionLink && (
-        <DropdownItem key="modelVersionLink">
-          <RouteLink
-            kind="DesiredStateDetails"
-            params={{ version: failure.model_version.toString() }}
-          >
-            {words("diagnose.links.modelVersionDetails")}
-          </RouteLink>
-        </DropdownItem>
+        <DropdownItemLink
+          key="modelVersionLink"
+          pathname={routeManager.getUrl("DesiredStateDetails", {
+            version: failure.model_version.toString(),
+          })}
+        >
+          {words("diagnose.links.modelVersionDetails")}
+        </DropdownItemLink>
       )}
     </DropdownList>
   );

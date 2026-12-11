@@ -1,6 +1,6 @@
 import { Details, Status } from "@inmanta/web-console-core/Domain/Resource/Resource";
-import { referenceAttributes } from "@inmanta/web-console-test-utils/Data/References";
-import { id } from "@inmanta/web-console-test-utils/Data/Resource";
+import { referenceAttributes } from "@inmanta/web-console-test-utils/Data/references";
+import { id } from "@inmanta/web-console-test-utils/Data/resource";
 
 export const resourceDetails: Details = {
   resource_id: id,

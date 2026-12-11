@@ -7,9 +7,9 @@ import {
   VERTICAL_SPACING,
 } from "../../config/layoutConfig";
 import { ServiceEntityShape } from "../ServiceEntityShape";
+import { PositionTracker } from "./PositionTracker";
 import { getCanvasConnections } from "./connectionUtils";
 import { getConnectedLayerData } from "./layerUtils";
-import { PositionTracker } from "./positionTracker";
 import { getShapeDimensions } from "./shapeUtils";
 
 /**

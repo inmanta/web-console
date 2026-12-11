@@ -12,8 +12,8 @@ import {
 } from "@patternfly/react-core";
 import { HelpIcon } from "@patternfly/react-icons";
 import { convertToTitleCase } from "@inmanta/web-console-ui/Utils";
-import { CancelEditButton, EnableEditButton, SubmitEditButton } from "./InlineEditButtons";
-import { InlineValue } from "./InlineFillers";
+import { CancelEditButton, EnableEditButton, SubmitEditButton } from "./inlineEditButtons";
+import { InlineValue } from "./inlineFillers";
 
 interface Props {
   groupName: string;

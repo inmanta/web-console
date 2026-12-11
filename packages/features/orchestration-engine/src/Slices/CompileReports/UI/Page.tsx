@@ -2,7 +2,7 @@ import React, { useCallback, useMemo, useState } from "react";
 import { Stack, StackItem } from "@patternfly/react-core";
 import { hasAnySetValue, words } from "@inmanta/web-console-core";
 import { usePaginatedTable } from "@inmanta/web-console-core/Common";
-import { Filter } from "@inmanta/web-console-core/Domain/CompileReportFilter";
+import { Filter } from "@inmanta/web-console-core/Domain/compileReportFilter";
 import { useGetCompileReports } from "@inmanta/web-console-core/Queries/Slices/Compilation";
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";

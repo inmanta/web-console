@@ -11,6 +11,6 @@ export * from "./layerUtils";
 export * from "./addToCanvas";
 export * from "./connectionValidationUtils";
 export * from "./relationsHelpers";
-export * from "./positionTracker";
+export * from "./PositionTracker";
 export * from "./findTopRootInstance";
 export * from "./validationMessages";

@@ -4,7 +4,7 @@ import {
   instanceDataDeleted,
   serviceModel,
 } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/Test/mockData";
-import { getAvailableStateTargets, getExpertStateTargets, isTransferDisabled } from "./StateUtils";
+import { getAvailableStateTargets, getExpertStateTargets, isTransferDisabled } from "./stateUtils";
 
 describe("isTransferDisabled", () => {
   it("should return true when serviceEntity is undefined", () => {

@@ -3,7 +3,7 @@ import { ButtonVariant, Icon, Tooltip } from "@patternfly/react-core";
 import { ExclamationTriangleIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
 import { RouteParams } from "@inmanta/web-console-core/Domain/Route";
-import { ServiceOrderItem } from "@inmanta/web-console-core/Domain/ServiceOrderModel";
+import { ServiceOrderItem } from "@inmanta/web-console-core/Domain/serviceOrderModel";
 import { CopyMultiOptions } from "@inmanta/web-console-feature-lsm/Components/CopyMultiOptions";
 import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
 import { TextWithCopy } from "@inmanta/web-console-ui/Components/TextWithCopy";

@@ -4,7 +4,7 @@ import { words } from "@inmanta/web-console-core";
 import {
   classifiedAttributes,
   rawAttributes,
-} from "@inmanta/web-console-test-utils/Data/AttributeClassifier";
+} from "@inmanta/web-console-test-utils/Data/attributeClassifier";
 import { definePatternFlyToken } from "@inmanta/web-console-test-utils/Utils/definePatternFlyToken";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { AttributeList } from "./AttributeList";

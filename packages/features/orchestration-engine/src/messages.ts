@@ -97,6 +97,9 @@ export const orchestrationEngineMessages = {
     "This report covers the full model.",
   "desiredState.complianceCheck.action.dryRun.reportScope.blockedBy.unknownStatus":
     "The status of this model version is unknown, so this report's scope can't run.",
+  "desiredState.complianceCheck.compliant.title": "This dry-run is compliant",
+  "desiredState.complianceCheck.compliant.message":
+    "Every resource in this report matches its desired state.",
   "desiredState.complianceCheck.progress": (checked: number, total: number) =>
     `${checked} / ${total}`,
   "desiredState.complianceCheck.progress.title": "Compliance progress",
@@ -163,7 +166,7 @@ export const orchestrationEngineMessages = {
 
 type OrchestrationEngineMessages = typeof orchestrationEngineMessages;
 
-declare module "@inmanta/web-console-core/I18n/Words" {
+declare module "@inmanta/web-console-core/I18n/words" {
   // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   interface WordsRegistry extends OrchestrationEngineMessages {}
 }

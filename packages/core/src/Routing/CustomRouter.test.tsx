@@ -4,7 +4,7 @@ import { render, screen } from "@testing-library/react";
 import { stubRoute } from "@inmanta/web-console-test-utils/Inject/stubRoute";
 import CustomRouter from "./CustomRouter";
 import { PrimaryRouteManager } from "./PrimaryRouteManager";
-import { useRouteParams } from "./Utils";
+import { useRouteParams } from "./utils";
 
 const routeManager = PrimaryRouteManager("/console", [stubRoute("ResourceDetails")]);
 const { path: resourceDetailsPath } = routeManager.getRoute("ResourceDetails");

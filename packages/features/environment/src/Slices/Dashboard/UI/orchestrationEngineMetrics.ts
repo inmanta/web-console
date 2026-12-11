@@ -1,4 +1,4 @@
-import { BackendMetricData } from "@inmanta/web-console-core/Domain/Metrics";
+import { BackendMetricData } from "@inmanta/web-console-core/Domain/metrics";
 
 export type OrchestrationEngineTab = "rate" | "time" | "waiting";
 

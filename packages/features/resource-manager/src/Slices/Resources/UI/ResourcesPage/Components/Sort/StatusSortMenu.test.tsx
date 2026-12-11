@@ -4,7 +4,7 @@ import { Resource } from "@inmanta/web-console-core";
 import { MultiSort } from "@inmanta/web-console-core/Common";
 import { StatusSortMenu, reorderSorts } from "./StatusSortMenu";
 
-vi.mock("@inmanta/web-console-core/I18n/Words", () => ({
+vi.mock("@inmanta/web-console-core/I18n/words", () => ({
   words: (key: string) => key,
 }));
 
