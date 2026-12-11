@@ -1,8 +1,8 @@
 import { screen } from "@testing-library/react";
-import { Resource } from "@inmanta/web-console-core";
+import type { Resource } from "@inmanta/web-console-core";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ResourceStateInfo } from "./ResourceStateInfo";
-import { ResourceRow } from "./ResourcesTableRow";
+import type { ResourceRow } from "./ResourcesTableRow";
 
 function makeRow(status: Partial<Resource.ResourceState> = {}): ResourceRow {
   return {
