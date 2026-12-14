@@ -87,7 +87,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
     "cypress": "^16.5.0",
-    "dependency-cruiser": "^18.9.0",
+    "dependency-cruiser": "^18.9.1",
     "dotenv": "^18.0.10",
     "eslint": "^10.2.1",
     "eslint-import-resolver-typescript": "^4.4.6",
