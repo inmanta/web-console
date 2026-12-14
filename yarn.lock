@@ -2164,7 +2164,7 @@ __metadata:
     "@vitest/coverage-v8": "npm:^5.1.2"
     "@vitest/ui": "npm:^5.1.2"
     cypress: "npm:^16.5.0"
-    dependency-cruiser: "npm:^18.9.0"
+    dependency-cruiser: "npm:^18.9.1"
     dotenv: "npm:^18.0.10"
     eslint: "npm:^10.2.1"
     eslint-import-resolver-typescript: "npm:^4.4.6"
@@ -7349,9 +7349,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"dependency-cruiser@npm:^18.9.0":
-  version: 18.9.0
-  resolution: "dependency-cruiser@npm:18.9.0"
+"dependency-cruiser@npm:^18.9.1":
+  version: 18.9.1
+  resolution: "dependency-cruiser@npm:18.9.1"
   dependencies:
     acorn: "npm:8.19.0"
     acorn-jsx: "npm:5.3.2"
@@ -7359,8 +7359,8 @@ __metadata:
     acorn-loose: "npm:8.5.2"
     acorn-walk: "npm:8.3.5"
     commander: "npm:15.1.0"
-    enhanced-resolve: "npm:5.27.0"
-    ignore: "npm:7.0.16"
+    enhanced-resolve: "npm:5.27.2"
+    ignore: "npm:7.0.17"
     interpret: "npm:3.1.1"
     is-installed-globally: "npm:1.0.1"
     json5: "npm:2.2.3"
@@ -7378,7 +7378,7 @@ __metadata:
     depcruise-wrap-stream-in-html: bin/wrap-stream-in-html.mjs
     dependency-cruise: bin/dependency-cruiser.mjs
     dependency-cruiser: bin/dependency-cruiser.mjs
-  checksum: 10/d83dd6f25151b97214503517190f0ace1f4cdbf413817eeb715609f489f9c9c7509dcdf017fdc10163fa45f508b72ff153dc75da5a2fc2e80ee82760d8629eed
+  checksum: 10/2ffaf85bbd628f413dba5ec1008db038f585e5b474d163e2e689b4a9cc8c67828610de0b9ebf2743ae1fd0d6a9917a70995ec3d58e6482212bd8b1517c0a8070
   languageName: node
   linkType: hard
 
@@ -7526,13 +7526,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"enhanced-resolve@npm:5.27.0":
-  version: 5.27.0
-  resolution: "enhanced-resolve@npm:5.27.0"
+"enhanced-resolve@npm:5.27.2":
+  version: 5.27.2
+  resolution: "enhanced-resolve@npm:5.27.2"
   dependencies:
     graceful-fs: "npm:^4.2.4"
     tapable: "npm:^2.3.3"
-  checksum: 10/6822538b18aaba1ee596b7fed3465c31b3ed7b682e03f6870673cf9e83a85ca1279af34c49c8f366cce1d99a5d07cd36ca4dbac413ce23e36880fc0f0996e64f
+  checksum: 10/d439d0410e0654c9372e4be44dcd3ec2f5d0d4393b0dd9c9a26667d1404f8032d1f98731d0290afa08454382b62ad799420f17cb450feca823cbc10f36403545
   languageName: node
   linkType: hard
 
@@ -8878,10 +8878,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ignore@npm:7.0.16":
-  version: 7.0.16
-  resolution: "ignore@npm:7.0.16"
-  checksum: 10/1b7ce35ee1013f39b2b62135ab6ca4355a1b3b5a448f69355b17a62ee65a2fad7b90987f3d1fefefa596dbc8e2e92629c8a5d71648d707cdeb5c6b27a4c57b5f
+"ignore@npm:7.0.17":
+  version: 7.0.17
+  resolution: "ignore@npm:7.0.17"
+  checksum: 10/51f2101fc8fe56f9a12ceb2868b213b34864cc02fc2af17bd3b84486c0410382794fab06281fffc3e7c043d60c9dd1ef290e6489c553e3ae1b08289ca519ac58
   languageName: node
   linkType: hard
 
