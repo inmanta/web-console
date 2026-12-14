@@ -1,16 +1,6 @@
 import React, { useContext, useState } from "react";
-import {
-  ActionGroup,
-  Button,
-  Flex,
-  FlexItem,
-  Form,
-  FormAlert,
-  FormGroup,
-  TextInput,
-} from "@patternfly/react-core";
+import { ActionGroup, Button, Form, FormAlert, FormGroup, TextInput } from "@patternfly/react-core";
 import { useQueryClient } from "@tanstack/react-query";
-import styled from "styled-components";
 import { FlatEnvironment, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
@@ -22,33 +12,34 @@ import {
 } from "@inmanta/web-console-core/Queries/Slices/Environment";
 import { useNavigateTo } from "@inmanta/web-console-core/Routing";
 import { AppAlert } from "@inmanta/web-console-ui/Components/AppAlert";
-import { EnvActions } from "./Actions";
+import { DangerZoneAction } from "../types";
 
 interface Props {
   environment: Pick<FlatEnvironment, "id" | "name">;
-  type: EnvActions;
+  action: DangerZoneAction;
 }
 
 /**
- * ConfirmationForm component. This component renders a confirmation form for deleting or clearing an environment.
+ * The form in the confirmation dialog of the Danger zone card. The confirm button stays disabled
+ * until the name of the environment is typed, and then clears or deletes the environment.
  *
- * @props {Props} props - The component props.
- * @prop {FlatEnvironment} environment - An object that represents the environment. It is a subset of the `FlatEnvironment` type, including only the `id` and `name` properties.
- * @prop {EnvActions} type- The type of action to perform.
- *
- * @returns {React.FC<Props>} - The rendered confirmation form.
+ * @props {Props} props - The props of the component.
+ *  @prop {Pick<FlatEnvironment, "id" | "name">} environment - The environment to clear or delete.
+ *  @prop {DangerZoneAction} action - Whether the form clears or deletes the environment.
+ * @returns {React.FC<Props>} The confirmation form.
  */
-export const ConfirmationForm: React.FC<Props> = ({ environment, type }) => {
+export const ConfirmationForm: React.FC<Props> = ({ environment, action }) => {
   const { closeModal } = useContext(ModalContext);
   const { environmentHandler } = useContext(DependencyContext);
   const navigateTo = useNavigateTo();
   const client = useQueryClient();
   const allEnvironments = environmentHandler.useAll();
 
-  const [candidateEnv, setCandidateEnv] = useState("");
+  const [typedName, setTypedName] = useState("");
   const [errorMessage, setErrorMessage] = useState<null | string>(null);
   const [isBusy, setIsBusy] = useState(false);
-  const validated = environment.name === candidateEnv ? "success" : "default";
+  const isTypedNameMatching = typedName === environment.name;
+  const isConfirmDisabled = !isTypedNameMatching || isBusy;
 
   const redirectToHome = () => navigateTo("Dashboard", undefined, undefined, { replace: true });
 
@@ -95,23 +86,11 @@ export const ConfirmationForm: React.FC<Props> = ({ environment, type }) => {
     },
   });
 
-  /**
-   * Handles the confirmation of the form based on the provided type.
-   *
-   * Sets the component to a busy state, clears any error message, and triggers the delete or clear
-   * mutation. Success and error are handled in the mutation's own `onSuccess`/`onError` callbacks:
-   * success redirects (for delete) and closes the modal, while an error sets the message and clears
-   * the busy state.
-   *
-   * @param {EnvActions} type - The type of operation to perform.
-   *
-   * @returns {Promise<void>} A Promise that resolves when the operation is complete.
-   */
-  const onConfirm = async (type: EnvActions): Promise<void> => {
+  const onConfirm = (): void => {
     setIsBusy(true);
     setErrorMessage(null);
 
-    if (type === "delete") {
+    if (action === "delete") {
       deleteEnv.mutate();
     } else {
       clearEnv.mutate();
@@ -123,11 +102,9 @@ export const ConfirmationForm: React.FC<Props> = ({ environment, type }) => {
       onSubmit={(event) => {
         event.preventDefault();
 
-        if (validated !== "success" || isBusy) {
-          return;
+        if (!isConfirmDisabled) {
+          onConfirm();
         }
-
-        onConfirm(type);
       }}
     >
       {errorMessage && (
@@ -136,47 +113,25 @@ export const ConfirmationForm: React.FC<Props> = ({ environment, type }) => {
         </FormAlert>
       )}
       <FormGroup
-        label={
-          <CustomLabel>
-            {words("settings.tabs.environment.promptInput")(environment.name)}
-          </CustomLabel>
-        }
-        type="text"
-        fieldId="environmentName"
+        label={words("settings.environment.dangerZone.confirm.prompt")(environment.name)}
+        fieldId="danger-zone-environment-name"
       >
         <TextInput
-          id="environmentName"
-          aria-label={`${type} environment check`}
-          value={candidateEnv}
-          validated={validated}
-          onChange={(_event, val) => setCandidateEnv(val)}
+          id="danger-zone-environment-name"
+          value={typedName}
+          validated={isTypedNameMatching ? "success" : "default"}
+          onChange={(_event, value) => setTypedName(value)}
           autoFocus
         />
       </FormGroup>
       <ActionGroup>
-        <Flex flexWrap={{ default: "nowrap" }} gap={{ default: "gapSm" }}>
-          <FlexItem>
-            <Button
-              aria-label={type}
-              key="confirm"
-              variant="danger"
-              onClick={() => onConfirm(type)}
-              isDisabled={validated !== "success" || isBusy}
-            >
-              {words(`settings.tabs.environment.${type}.warning.action`)}
-            </Button>
-          </FlexItem>
-
-          <FlexItem>
-            <Button icon={words("cancel")} key="cancel" variant="plain" onClick={closeModal} />
-          </FlexItem>
-        </Flex>
+        <Button type="submit" variant="danger" isDisabled={isConfirmDisabled}>
+          {words(`settings.environment.dangerZone.${action}.confirm.action`)}
+        </Button>
+        <Button variant="link" onClick={closeModal}>
+          {words("cancel")}
+        </Button>
       </ActionGroup>
     </Form>
   );
 };
-
-//font-weight is set to normal to remove default style for the input label to make only environment name bold
-const CustomLabel = styled.p`
-  font-weight: normal;
-`;

@@ -7,7 +7,7 @@ import { useGetProjects } from "@inmanta/web-console-core/Queries/Slices/Project
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import {
-  Actions,
+  DangerZoneCard,
   IdentifiersCard,
   OperationsCard,
   OverviewCard,
@@ -15,8 +15,8 @@ import {
 } from "./Components";
 
 /**
- * The Environment tab of the Settings page: the Overview and Model repository cards and the
- * clear and delete actions, next to a column with the Operations and Identifiers cards. It shows
+ * The Environment tab of the Settings page: the Overview, Model repository and Danger zone
+ * cards, next to a column with the Operations and Identifiers cards. It shows
  * a loading or error view until the environment and the projects are loaded.
  *
  * @returns {React.FC} The Environment tab.
@@ -46,7 +46,7 @@ export const Tab: React.FC = () => {
           <Stack hasGutter>
             <OverviewCard environment={environment} projects={projectsData.data} />
             <RepositoryCard environment={environment} />
-            <Actions environment={environment} />
+            <DangerZoneCard environment={environment} />
           </Stack>
         </GridItem>
         <GridItem lg={4}>

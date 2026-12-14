@@ -14,6 +14,11 @@ export type OverviewDraft = Required<
 export type RepositoryDraft = Pick<FlatEnvironment, "repo_url" | "repo_branch">;
 
 /**
+ * An action of the Danger zone card: clear the environment or delete it.
+ */
+export type DangerZoneAction = "clear" | "delete";
+
+/**
  * Where a model repository is hosted, read from its URL.
  */
 export interface RepositoryLocation {
