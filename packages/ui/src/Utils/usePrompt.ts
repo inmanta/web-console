@@ -23,9 +23,7 @@ export function usePrompt(message: string, when = true) {
       if (when) {
         event.preventDefault();
 
-        /**returnValue is a legacy feature, and best practice is to trigger the dialog by invoking Event.preventDefault() on the BeforeUnloadEvent object,
-         * while also setting returnValue to support legacy cases. See the beforeunload event reference for detailed up-to-date guidance.
-         */
+        // Legacy browsers show the dialog only when returnValue is set.
         event.returnValue = message;
       }
     };

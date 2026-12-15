@@ -95,7 +95,6 @@ export const FieldInput: React.FC<Props> = ({
   suggestionVariables,
   isFlat = false,
 }) => {
-  // --- Resolve suggestions ---
   // `form` resolves `${form.*}` from the form root; `self` resolves `${self.*}` from this field's
   // own embedded instance (its siblings only).
   const fieldScopes: FieldScopes = {
@@ -106,7 +105,6 @@ export const FieldInput: React.FC<Props> = ({
   const { data, isLoading, error, isFetching, modelError, hasUnresolvedDependency, isRefreshing } =
     formFieldData.useSuggestedValues(suggestions, suggestionVariables, fieldScopes);
 
-  // --- Dependency and loading state ---
   const dependencyNames = useMemo(() => getFieldDependencyNames(suggestions), [suggestions]);
   const dependencyLabel = dependencyNames.join(", ");
   const isCascading = dependencyNames.length > 0;
@@ -117,13 +115,11 @@ export const FieldInput: React.FC<Props> = ({
   const isLocked =
     field.isDisabled && get(originalState, makePath(path, field.name)) !== undefined && !isNew;
 
-  // --- Options offered in the popover ---
   // Keep the previous list while refreshing (keepPreviousData) so the label stays stable, but drop
   // it while a source is unresolved so a stale source's options can't be offered.
   const suggestionsList: SuggestionValue[] | null =
     !isLoading && !error && !hasUnresolvedDependency ? (data ?? null) : null;
 
-  // --- Feedback ---
   // Two non-blocking weights (no red/danger, which would read as a block): warnings (yellow) need
   // attention, hints (neutral) are routine guidance.
 
@@ -147,8 +143,6 @@ export const FieldInput: React.FC<Props> = ({
   const isGroup = field.kind === "Nested" || field.kind === "DictList";
   const validationError = useValidationError(makePath(path, field.name), !isGroup);
 
-  // Warning: broken annotation, then failed fetch, then a kept value no longer among the options
-  // (`notInList` suppressed on a locked field).
   let warningMessage: string | undefined;
   if (modelError) {
     warningMessage = modelError;
@@ -158,7 +152,6 @@ export const FieldInput: React.FC<Props> = ({
     warningMessage = words("inventory.form.suggestions.notInList")(dependencyLabel);
   }
 
-  // Hint: waiting on a source, then a source that returned no options (both suppressed on a locked field).
   let suggestionHint: string | undefined;
   if (isLocked) {
     suggestionHint = undefined;
@@ -168,7 +161,6 @@ export const FieldInput: React.FC<Props> = ({
     suggestionHint = words("inventory.form.suggestions.empty")(dependencyLabel);
   }
 
-  // Hoisted so the warning/hint precedence is shared by both suggestion inputs (Text, TextList).
   const suggestionInputProps = {
     suggestions: suggestionsList,
     warningMessage,
@@ -177,8 +169,6 @@ export const FieldInput: React.FC<Props> = ({
     validationError,
   };
 
-  // Get the controlled value for the field
-  // If the value is an object or an array, it needs to be converted.
   function getControlledValue(value) {
     if (value === null || value === undefined) {
       return "";
@@ -191,7 +181,6 @@ export const FieldInput: React.FC<Props> = ({
     }
   }
 
-  //callback was used to avoid re-render in useEffect used in SelectFormInput
   const getEnumUpdate = useCallback(
     (value) => {
       getUpdate(makePath(path, field.name), value);
@@ -692,34 +681,24 @@ const DictListFieldInput: React.FC<DictListProps> = ({
   /**
    * Returns a handler that removes item `index`, re-indexing the stored added-item paths.
    *
-   * @param {index} number
+   * @param {number} index
    * @returns void
    */
   const getOnDelete = (index: number) => () => {
     const newPaths: string[] = [];
 
-    // Remove the item from the list of unique IDs
     setItemIds(itemIds.filter((_, i) => i !== index));
 
-    /**
-     * We need to update the stored paths after the deleted item,
-     * because paths are dynamically defined and not fixed.
-     * If the user deletes an item preceding the new items,
-     * we want to make sure the path refers to the same entity.
-     */
+    // Shifts the stored paths after the deleted item down by one, so each keeps pointing at its item.
     addedItemsPaths.forEach((addedPath) => {
-      // Extract the index from the path
       const pathIndex = Number(addedPath.slice(-1));
 
       if (pathIndex < index) {
-        // If the path's index is less than the deleted index, keep it unchanged
         newPaths.push(addedPath);
       } else if (pathIndex > index) {
-        // If the path's index is greater than the deleted index, decrement it by 1
         const basePath = addedPath.slice(0, -1);
         newPaths.push(`${basePath}${pathIndex - 1}`);
       }
-      // If pathIndex === index, we don't add it to newPaths since it's being deleted
     });
 
     setAddedItemPaths(newPaths);

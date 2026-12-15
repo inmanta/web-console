@@ -29,7 +29,6 @@ export const useStableFeedback = (
 ): StableFeedback | undefined => {
   const live = toFeedback(warningMessage, hint);
 
-  // Remember the last feedback shown outside a load, so it can bridge the loading gap.
   const previous = useRef<StableFeedback | undefined>(undefined);
 
   useEffect(() => {

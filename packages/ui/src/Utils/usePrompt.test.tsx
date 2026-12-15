@@ -47,7 +47,7 @@ afterEach(() => {
 });
 
 test("GIVEN usePrompt WHEN hook's parameter is equal true and user cancel alert window THEN page doesn't change", async () => {
-  // prompt window isn't reachable through testing library, so I had to mock user input
+  // Stubs confirm, since jsdom has no dialog to answer.
   const prompt = vi.fn(() => false);
   vi.stubGlobal("confirm", prompt);
 
@@ -61,7 +61,7 @@ test("GIVEN usePrompt WHEN hook's parameter is equal true and user cancel alert 
   await userEvent.click(link);
 
   expect(prompt).toHaveBeenCalledTimes(1);
-  expect(screen.getByText("Click")).toBeInTheDocument(); // Still on the same page
+  expect(screen.getByText("Click")).toBeInTheDocument();
 });
 
 test("GIVEN usePrompt WHEN hook's parameter is equal false THEN page is changed", async () => {

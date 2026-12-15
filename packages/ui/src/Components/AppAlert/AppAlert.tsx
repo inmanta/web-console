@@ -12,12 +12,11 @@ export interface AppAlertProps extends AlertProps {
   /** Optional data-testid for alert component */
   testId?: string;
 
-  /* Optional flag to limit the width of the alert to it's content */
+  /** Limits the alert's width to its content. */
   isLimitedWidth?: boolean;
 }
 
 /**
- * AppAlert Component
  * Can render either inline alerts (`isInline=true`) or toast-style alerts (`isInline=false`).
  * @returns React element displaying an alert
  */
@@ -43,7 +42,7 @@ export const AppAlert: React.FC<AppAlertProps> = ({
       style={{
         width: isLimitedWidth ? "fit-content" : undefined,
       }}
-      //Only set these whenever inline, AlertProvider handles these already on it's own
+      // Toasts get their live region from AppAlertProvider's AlertGroup.
       isLiveRegion={isInline}
       {...rest}
     >

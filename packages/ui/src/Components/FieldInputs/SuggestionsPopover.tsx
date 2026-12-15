@@ -28,7 +28,6 @@ interface Props {
  *
  * @component
  * @example
- * // Usage
  * <SuggestionsPopover
  *   suggestions={[{ label: "apple", value: "apple" }, { label: "10 Gbps", value: "10000" }]}
  *   handleSuggestionClick={(value) => console.log(value)}
@@ -80,13 +79,6 @@ export const SuggestionsPopover = forwardRef<NonNullable<HTMLInputElement>, Prop
     const visibleOptions = autocompleteOptions.slice(0, maxVisible);
     const hasMore = autocompleteOptions.length > visibleOptions.length;
 
-    /**
-     * Handles the suggestion click event.
-     *
-     * @param {React.MouseEvent} event - The click event.
-     * @param {SuggestionValue} suggestion - The clicked suggestion.
-     * @returns {void}
-     */
     const handleSuggestionClickInternal = (
       event: React.MouseEvent,
       suggestion: SuggestionValue
@@ -99,12 +91,6 @@ export const SuggestionsPopover = forwardRef<NonNullable<HTMLInputElement>, Prop
       close();
     };
 
-    /**
-     * Handles the click outside event.
-     *
-     * @param {React.MouseEvent} event - The click event.
-     * @returns {void}
-     */
     const handleClickOutside = (event) => {
       if (
         isOpen &&
@@ -117,13 +103,7 @@ export const SuggestionsPopover = forwardRef<NonNullable<HTMLInputElement>, Prop
       }
     };
 
-    /**
-     * Handles the keyboard events for the autocomplete menu.
-     *
-     * @param {React.KeyboardEvent} event - The keyboard event.
-     */
     const handleMenuKeys = (event) => {
-      // If the focus is on the input and the autocomplete menu is open.
       if (
         isOpen &&
         reference.current === event.target &&
@@ -131,7 +111,6 @@ export const SuggestionsPopover = forwardRef<NonNullable<HTMLInputElement>, Prop
         autocompleteRef.current
       ) {
         switch (event.key) {
-          // the up and down arrow keys navigate the autocomplete menu.
           case "ArrowUp":
           case "ArrowDown":
             const firstElement: HTMLButtonElement | null = autocompleteRef.current.querySelector(
@@ -139,14 +118,11 @@ export const SuggestionsPopover = forwardRef<NonNullable<HTMLInputElement>, Prop
             );
 
             firstElement && firstElement.focus();
-            event.preventDefault(); // by default, the up and down arrow keys scroll the window
+            event.preventDefault();
             break;
-          // the escape key will close the menu and return browser focus to the input.
           case "Escape":
             close();
             reference.current && reference.current.focus();
-            // the tab, and enter keys will close the menu, and the tab key will move browser
-            // focus forward one element (by default)
             break;
           case "Enter":
             event.preventDefault();
@@ -158,8 +134,6 @@ export const SuggestionsPopover = forwardRef<NonNullable<HTMLInputElement>, Prop
           default:
             break;
         }
-        // If the focus is already on the autocomplete menu and the autocomplete menu is open.
-        // hitting tab will close the autocomplete and put browser focus back on the search input.
       } else if (
         isOpen &&
         autocompleteRef.current &&

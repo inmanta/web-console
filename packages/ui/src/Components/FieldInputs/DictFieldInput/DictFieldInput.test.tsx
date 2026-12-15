@@ -19,7 +19,6 @@ describe("DictFieldInput", () => {
   test("renders with the correct initial value", () => {
     render(<DictFieldInput field={field} value={defaultValue} onChange={vi.fn()} />);
 
-    // code-editor-content is consistent with what's present in the test setup
     const content = screen.getByTestId("code-editor-content");
     const parsedValue = JSON.parse(content.textContent ?? "{}");
 

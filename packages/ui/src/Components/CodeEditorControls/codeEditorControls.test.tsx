@@ -130,14 +130,11 @@ describe("CodeEditorHeightToggleControl", () => {
   it("should toggle between expand and collapse states", () => {
     const { rerender } = render(<CodeEditorHeightToggleControl {...defaultProps} />);
 
-    // Initially collapsed, should show expand button
     expect(screen.getByTestId("control-Expand")).toBeInTheDocument();
     expect(screen.queryByTestId("control-Collapse")).not.toBeInTheDocument();
 
-    // Rerender with expanded state
     rerender(<CodeEditorHeightToggleControl {...defaultProps} isExpanded={true} />);
 
-    // Now expanded, should show collapse button
     expect(screen.getByTestId("control-Collapse")).toBeInTheDocument();
     expect(screen.queryByTestId("control-Expand")).not.toBeInTheDocument();
   });

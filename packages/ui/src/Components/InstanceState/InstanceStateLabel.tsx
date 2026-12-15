@@ -9,8 +9,6 @@ interface Props extends State {
 }
 
 /**
- * The InstanceStateLabel Component
- *
  * Renders a lifecycle state: `web_label` as the display text (falling back to the
  * raw state name), `web_icon` as the badge icon (in the status color, if any),
  * `web_description` as a hover tooltip (issue #7094). A badge is only shown

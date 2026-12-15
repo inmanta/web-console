@@ -14,8 +14,6 @@ export interface IncludeExcludeSelectProps {
 }
 
 /**
- * The IncludeExcludeSelect component.
- *
  * A dropdown select that renders each option as a row with include/exclude toggle actions.
  * Manages its own open/close state internally.
  *
