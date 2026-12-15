@@ -10,13 +10,16 @@ const ONE_DAY_SECONDS = 24 * ONE_HOUR_SECONDS;
 // The lifetime preselected for a new token.
 export const DEFAULT_EXPIRY_SECONDS = 7 * ONE_DAY_SECONDS;
 
-// The preset lifetimes in seconds, in the order of the select.
-const EXPIRY_PRESETS = [
-  { seconds: ONE_HOUR_SECONDS, label: () => words("settings.tabs.token.expiry.oneHour") },
-  { seconds: ONE_DAY_SECONDS, label: () => words("settings.tabs.token.expiry.oneDay") },
-  { seconds: DEFAULT_EXPIRY_SECONDS, label: () => words("settings.tabs.token.expiry.sevenDays") },
-  { seconds: 30 * ONE_DAY_SECONDS, label: () => words("settings.tabs.token.expiry.thirtyDays") },
-  { seconds: 365 * ONE_DAY_SECONDS, label: () => words("settings.tabs.token.expiry.oneYear") },
+// The preset lifetimes in seconds, in the order of the select, each with the end of its word key.
+const EXPIRY_PRESETS: {
+  seconds: number;
+  wordKey: "oneHour" | "oneDay" | "sevenDays" | "thirtyDays" | "oneYear";
+}[] = [
+  { seconds: ONE_HOUR_SECONDS, wordKey: "oneHour" },
+  { seconds: ONE_DAY_SECONDS, wordKey: "oneDay" },
+  { seconds: DEFAULT_EXPIRY_SECONDS, wordKey: "sevenDays" },
+  { seconds: 30 * ONE_DAY_SECONDS, wordKey: "thirtyDays" },
+  { seconds: 365 * ONE_DAY_SECONDS, wordKey: "oneYear" },
 ];
 
 // The select values of the choices that are not a preset lifetime.
@@ -79,7 +82,7 @@ export const ExpiryInput: React.FC<Props> = ({ onChange, onValidityChange, isDis
               <FormSelectOption
                 key={preset.seconds}
                 value={String(preset.seconds)}
-                label={preset.label()}
+                label={words(`settings.tabs.token.expiry.${preset.wordKey}`)}
               />
             ))}
             <FormSelectOption value={NEVER} label={words("settings.tabs.token.expiry.never")} />
