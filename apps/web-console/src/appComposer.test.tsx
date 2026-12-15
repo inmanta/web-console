@@ -84,7 +84,7 @@ describe("Instance details with the composer", () => {
   afterEach(() => server.resetHandlers());
   afterAll(() => server.close());
 
-  test("GIVEN the instance details page WHEN opening its actions THEN the composer's action is one of them", async () => {
+  test("GIVEN the instance details page WHEN opening its actions THEN the composer's actions are among them", async () => {
     setupServiceInstanceDetails(false, [lsmFeature, composerFeature]);
 
     expect(
@@ -93,7 +93,8 @@ describe("Instance details with the composer", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "Actions-Toggle" }));
 
-    expect(screen.getAllByRole("menuitem")).toHaveLength(6);
+    expect(screen.getAllByRole("menuitem")).toHaveLength(7);
     expect(screen.getByRole("menuitem", { name: "Edit in Composer" })).toBeEnabled();
+    expect(screen.getByRole("menuitem", { name: "Show in Composer" })).toBeEnabled();
   });
 });
