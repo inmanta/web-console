@@ -1,4 +1,4 @@
-description: The Environment tab of the settings page shows Operations and Identifiers cards, and a banner shows when the environment is halted.
+description: The Environment tab of the settings page shows Operations and Identifiers cards.
 issue-nr: 7943
 change-type: patch
 destination-branches: [master]
