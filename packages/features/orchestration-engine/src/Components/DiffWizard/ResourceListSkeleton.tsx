@@ -30,7 +30,7 @@ export const ResourceListSkeleton: React.FC = () => (
       {ROW_NAME_WIDTHS.map((nameWidth, index) => (
         <Tr key={index}>
           <Td modifier="fitContent">
-            <Skeleton fontSize="sm" width="1.5rem" />
+            <Skeleton fontSize="sm" width="1.125rem" />
           </Td>
           <Td>
             {/* As high as the name and the smaller type and agent line of a listed resource. */}
