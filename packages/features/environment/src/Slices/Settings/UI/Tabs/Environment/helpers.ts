@@ -33,7 +33,7 @@ export const getRepositoryLocation = (repositoryUrl: string): RepositoryLocation
     return null;
   }
 
-  return { host: scpLikeMatch[1], path: removeGitSuffix(scpLikeMatch[2]) };
+  return { host: scpLikeMatch[1], path: removeGitSuffix(scpLikeMatch[2].replace(/^\/+/, "")) };
 };
 
 const removeGitSuffix = (path: string): string => path.replace(/\.git$/, "");

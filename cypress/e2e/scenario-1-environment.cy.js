@@ -178,7 +178,6 @@ describe("Environment", () => {
 
     openSettings(testName(3));
 
-    // Edit the name, description and project in the Overview card
     cy.get('[aria-label="Edit environment"]').click();
     cy.get('[aria-label="Name-input"]').clear();
     cy.get('[aria-label="Name-input"]').type("New Value Name");
@@ -187,12 +186,10 @@ describe("Environment", () => {
     cy.get('[aria-label="Project Name-select-toggleFilterInput"]').clear();
     cy.get('[aria-label="Project Name-select-toggleFilterInput"]').type("New Value Project Name");
     cy.get("button").contains('Create "New Value Project Name"').click();
-    // Save is enabled once the projects have refetched with the new project.
     cy.get("#settings-overview").contains("button", "Save").should("be.enabled").click();
     cy.get("#settings-overview-title").should("contain", "New Value Name");
     cy.get("#settings-overview").should("contain", "New Value Description");
 
-    // Edit the URL and branch in the Model repository card
     cy.get('[aria-label="Edit model repository"]').click();
     cy.get('[aria-label="URL-input"]').clear();
     cy.get('[aria-label="URL-input"]').type("New Value Repo Url");

@@ -130,7 +130,6 @@ describe("OverviewCard", () => {
 
   test("saves the id of another selected project", async () => {
     const requestBodies: unknown[] = [];
-    const otherProject = Project.list.find((project) => project.id !== environment.project_id);
 
     server.use(
       http.post(`/api/v2/environment/${environment.id}`, async ({ request }) => {
@@ -150,12 +149,12 @@ describe("OverviewCard", () => {
     });
 
     await userEvent.clear(projectInput);
-    await userEvent.type(projectInput, otherProject?.name ?? "");
-    await userEvent.click(await screen.findByRole("option", { name: otherProject?.name }));
+    await userEvent.type(projectInput, Project.b.name);
+    await userEvent.click(await screen.findByRole("option", { name: Project.b.name }));
     await userEvent.click(screen.getByRole("button", { name: words("save") }));
 
     expect(await screen.findByText(words("settings.update"))).toBeVisible();
-    expect(requestBodies).toEqual([expect.objectContaining({ project_id: otherProject?.id })]);
+    expect(requestBodies).toEqual([expect.objectContaining({ project_id: Project.b.id })]);
   });
 
   test("disables Save and shows an error when the name is empty", async () => {
@@ -167,6 +166,20 @@ describe("OverviewCard", () => {
     await userEvent.clear(screen.getByRole("textbox", { name: `${words("name")}-input` }));
 
     expect(screen.getByText(words("settings.environment.overview.nameRequired"))).toBeVisible();
+    expect(screen.getByRole("button", { name: words("save") })).toBeDisabled();
+  });
+
+  test("disables Save and shows an error when the project is cleared", async () => {
+    setup();
+
+    await userEvent.click(
+      screen.getByRole("button", { name: words("settings.environment.overview.edit") })
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Clear input value" }));
+
+    expect(
+      await screen.findByText(words("settings.environment.overview.projectRequired"))
+    ).toBeVisible();
     expect(screen.getByRole("button", { name: words("save") })).toBeDisabled();
   });
 

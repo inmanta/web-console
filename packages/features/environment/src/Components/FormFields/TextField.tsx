@@ -16,8 +16,6 @@ interface Props {
   value: string;
   onChange: (value: string) => void;
   tooltip?: string;
-
-  /** Shown below the input, which is then marked as invalid. */
   errorMessage?: string;
 }
 
@@ -31,7 +29,7 @@ interface Props {
  *  @prop {string} value - The value of the input.
  *  @prop {(value: string) => void} onChange - Called with the new value of the input.
  *  @prop {string} [tooltip] - The help text in the tooltip next to the label.
- *  @prop {string} [errorMessage] - The error shown below the input.
+ *  @prop {string} [errorMessage] - The error shown below the input, which is then marked invalid.
  * @returns {React.FC<Props>} The text field.
  */
 export const TextField: React.FC<Props> = ({

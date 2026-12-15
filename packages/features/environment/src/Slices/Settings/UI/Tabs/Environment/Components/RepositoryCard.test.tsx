@@ -7,7 +7,6 @@ import { FlatEnvironment, words } from "@inmanta/web-console-core";
 import { EnvironmentDetails } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { getRepositoryLocation } from "../helpers";
 import { RepositoryCard } from "./RepositoryCard";
 
 const axe = configureAxe({
@@ -45,16 +44,14 @@ describe("RepositoryCard", () => {
     renderWithProviders(<RepositoryCard environment={environment} />);
 
     const card = getCard();
-    // getRepositoryLocation has its own tests on fixed URLs.
-    const repositoryLocation = getRepositoryLocation(environment.repo_url);
 
     expect(within(card).getByText(environment.repo_url)).toBeVisible();
     expect(within(card).getByText(environment.repo_branch)).toBeVisible();
     expect(
       within(card).getByText(
-        words("settings.environment.repository.location")(
-          repositoryLocation?.host ?? "",
-          repositoryLocation?.path ?? ""
+        words("settings.environment.repository.locationValue")(
+          "code.inmanta.com",
+          "inmanta-infra/project"
         )
       )
     ).toBeVisible();
@@ -73,7 +70,7 @@ describe("RepositoryCard", () => {
 
     expect(within(getCard()).getAllByText(words("settings.notSet"))).toHaveLength(2);
     expect(
-      within(getCard()).queryByText(words("settings.environment.repository.host"))
+      within(getCard()).queryByText(words("settings.environment.repository.location"))
     ).not.toBeInTheDocument();
   });
 

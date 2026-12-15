@@ -14,8 +14,9 @@ interface Props {
  *
  * @props {Props} props - The props of the component.
  *  @prop {string} [icon] - The environment's icon as a data URL. Falls back to the Inmanta logo.
- *  @prop {AvatarProps["size"]} [size] - The PatternFly avatar size.
- *  @prop {boolean} [isBordered] - Draws a border around the icon.
+ *  @prop {AvatarProps["size"]} [size] - The PatternFly avatar size. Without it the icon is 20px.
+ *  @prop {boolean} [isBordered] - Whether the avatar has a border around the icon.
+ * @returns {React.FC<Props>} The environment icon.
  */
 export const EnvironmentIcon: React.FC<Props> = ({ icon, size, isBordered }) => (
   <Avatar

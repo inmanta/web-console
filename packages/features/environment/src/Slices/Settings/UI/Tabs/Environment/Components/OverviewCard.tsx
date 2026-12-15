@@ -1,17 +1,11 @@
-import React, { useCallback, useContext, useState } from "react";
+import React, { useContext, useState } from "react";
 import {
-  ActionList,
-  ActionListGroup,
-  ActionListItem,
   Button,
   Card,
-  CardBody,
   CardHeader,
-  CardTitle,
   Content,
   Flex,
   FlexItem,
-  Form,
   Label,
   Title,
 } from "@patternfly/react-core";
@@ -19,16 +13,8 @@ import { RhUiEditIcon, RhUiLockIcon } from "@patternfly/react-icons";
 import { FlatEnvironment, ProjectModel, words } from "@inmanta/web-console-core";
 import { ImageHelper } from "@inmanta/web-console-core/Common";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { useCreateProject } from "@inmanta/web-console-core/Queries/Slices/Project";
-import {
-  CreatableSelectInput,
-  ImageField,
-  TextAreaField,
-  TextField,
-} from "@inmanta/web-console-feature-environment/Components/FormFields";
 import { EnvironmentIcon } from "@inmanta/web-console-ui/Components/EnvironmentIcon";
-import { OverviewDraft } from "../types";
-import { useModifyEnvironmentWithAlerts } from "../useModifyEnvironmentWithAlerts";
+import { OverviewEditForm } from "./OverviewEditForm";
 
 interface Props {
   environment: FlatEnvironment;
@@ -36,9 +22,9 @@ interface Props {
 }
 
 /**
- * The Overview card of the Environment tab: the icon (or the Inmanta logo), the name with
- * a Protected label, and the description. Its Edit button switches the card to a form that saves
- * the icon, name, description and project together.
+ * The Overview card of the Environment tab: the icon (or the Inmanta logo), the project, the name
+ * (with a Protected label when the environment is protected) and the description. Its Edit button
+ * switches the card to the Edit form.
  *
  * @props {Props} props - The props of the component.
  *  @prop {FlatEnvironment} environment - The environment to show and edit.
@@ -48,30 +34,17 @@ interface Props {
 export const OverviewCard: React.FC<Props> = ({ environment, projects }) => {
   const { environmentHandler } = useContext(DependencyContext);
   const isProtected = environmentHandler.useIsProtectedEnvironment();
-  const modifyEnvironment = useModifyEnvironmentWithAlerts(environment.id);
-  const createProject = useCreateProject();
-  // null while the card shows the environment instead of the Edit form.
-  const [draft, setDraft] = useState<OverviewDraft | null>(null);
+  const [isEditing, setIsEditing] = useState(false);
 
-  // Stable, because CreatableSelectInput calls it from an effect after it creates a project.
-  const setDraftProjectName = useCallback(
-    (projectName: string) => setDraft((draft) => draft && { ...draft, projectName }),
-    []
-  );
-
-  const startEditing = () => {
-    createProject.reset();
-    setDraft({
-      name: environment.name,
-      description: environment.description || "",
-      icon: environment.icon || "",
-      projectName: environment.projectName,
-    });
-  };
-
-  if (draft === null) {
-    return (
-      <Card id="settings-overview" component="section" aria-labelledby="settings-overview-title">
+  return (
+    <Card id="settings-overview" component="section" aria-labelledby="settings-overview-title">
+      {isEditing ? (
+        <OverviewEditForm
+          environment={environment}
+          projects={projects}
+          onClose={() => setIsEditing(false)}
+        />
+      ) : (
         <CardHeader
           actions={{
             actions: (
@@ -79,7 +52,7 @@ export const OverviewCard: React.FC<Props> = ({ environment, projects }) => {
                 variant="secondary"
                 icon={<RhUiEditIcon />}
                 aria-label={words("settings.environment.overview.edit")}
-                onClick={startEditing}
+                onClick={() => setIsEditing(true)}
               >
                 {words("edit")}
               </Button>
@@ -123,84 +96,7 @@ export const OverviewCard: React.FC<Props> = ({ environment, projects }) => {
             </FlexItem>
           </Flex>
         </CardHeader>
-      </Card>
-    );
-  }
-
-  const isNameEmpty = draft.name.trim() === "";
-  const selectedProject = projects.find((project) => project.name === draft.projectName);
-
-  const save = () => {
-    if (isNameEmpty || !selectedProject) {
-      return;
-    }
-
-    modifyEnvironment.mutate(
-      {
-        name: draft.name.trim(),
-        description: draft.description,
-        icon: draft.icon,
-        project_id: selectedProject.id,
-      },
-      { onSuccess: () => setDraft(null) }
-    );
-  };
-
-  return (
-    <Card id="settings-overview" component="section" aria-labelledby="settings-overview-title">
-      <CardHeader>
-        <CardTitle component="h2">{words("settings.environment.overview.edit")}</CardTitle>
-      </CardHeader>
-      <CardBody>
-        <Form onSubmit={(event) => event.preventDefault()}>
-          <ImageField
-            label={words("settings.environment.overview.icon")}
-            value={draft.icon}
-            onChange={(icon) => setDraft({ ...draft, icon })}
-          />
-          <CreatableSelectInput
-            isRequired
-            label={words("settings.environment.overview.project")}
-            value={draft.projectName}
-            options={projects.map((project) => project.name)}
-            onCreate={createProject}
-            onSelect={setDraftProjectName}
-          />
-          <TextField
-            isRequired
-            label={words("name")}
-            value={draft.name}
-            onChange={(name) => setDraft({ ...draft, name })}
-            errorMessage={
-              isNameEmpty ? words("settings.environment.overview.nameRequired") : undefined
-            }
-          />
-          <TextAreaField
-            label={words("description")}
-            value={draft.description}
-            onChange={(_event, description) => setDraft({ ...draft, description })}
-          />
-          <ActionList>
-            <ActionListGroup>
-              <ActionListItem>
-                <Button
-                  variant="primary"
-                  onClick={save}
-                  isDisabled={isNameEmpty || !selectedProject}
-                  isLoading={modifyEnvironment.isPending}
-                >
-                  {words("save")}
-                </Button>
-              </ActionListItem>
-              <ActionListItem>
-                <Button variant="link" onClick={() => setDraft(null)}>
-                  {words("cancel")}
-                </Button>
-              </ActionListItem>
-            </ActionListGroup>
-          </ActionList>
-        </Form>
-      </CardBody>
+      )}
     </Card>
   );
 };

@@ -146,14 +146,16 @@ export const environmentMessages = {
   "settings.environment.overview.inProject": (projectName: string) => `Project: ${projectName}`,
   "settings.environment.overview.noDescription": "No description",
   "settings.environment.overview.nameRequired": "A name is required.",
+  "settings.environment.overview.projectRequired": "A project is required.",
   "settings.environment.repository.title": "Model repository",
   "settings.environment.repository.description":
     "Where the orchestrator fetches the configuration model from when it compiles.",
   "settings.environment.repository.edit": "Edit model repository",
   "settings.environment.repository.url": "URL",
   "settings.environment.repository.branch": "Branch",
-  "settings.environment.repository.host": "Host",
-  "settings.environment.repository.location": (host: string, path: string) => `${host} · ${path}`,
+  "settings.environment.repository.location": "Location",
+  "settings.environment.repository.locationValue": (host: string, path: string) =>
+    `${host} · ${path}`,
   "settings.environment.repository.copyUrl": "Copy repository URL",
   "settings.environment.repository.copyBranch": "Copy branch name",
   "settings.environment.repository.nextCompile": "Changes take effect at the next compile.",

@@ -29,7 +29,7 @@ const ACCEPTED_IMAGE_TYPES = "image/png,image/jpeg,image/webp,image/svg+xml";
  *  @prop {string} label - The label of the field.
  *  @prop {boolean} [isRequired] - Whether the field is required.
  *  @prop {string} value - The icon as a data URL without the "data:" scheme, or "" for none.
- *  @prop {function} onChange - Called with the new icon, without the "data:" scheme, or "".
+ *  @prop {(value: string) => void} onChange - Called with the new icon, without the "data:" scheme, or "".
  * @returns {React.FC<Props>} The icon field.
  */
 export const ImageField: React.FC<Props> = ({ label, isRequired, value, onChange }) => {
