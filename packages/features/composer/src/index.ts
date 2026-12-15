@@ -16,23 +16,25 @@ import { composerMessages } from "./messages";
 const isComposerEnabled = (orchestratorProvider: OrchestratorProvider) =>
   orchestratorProvider.isComposerEnabled();
 
-const editInComposer: LinkAction<InstanceLinkContext> = {
-  id: "edit-composer",
-  getLabel: () => words("instanceComposer.editButton"),
-  icon: ToolsIcon,
-  getUrl: (routeManager, { service, instanceId }) =>
-    routeManager.getUrl("InstanceComposerEditor", { service, instanceId }),
-  isVisible: isComposerEnabled,
-  isDisabled: ({ editDisabled }) => editDisabled,
-};
-
-const showInComposer: LinkAction<InstanceLinkContext> = {
-  id: "show-composer",
-  getLabel: () => words("instanceComposer.showButton"),
-  icon: EyeIcon,
-  getUrl: (routeManager, { service, instanceId }) =>
-    routeManager.getUrl("InstanceComposerViewer", { service, instanceId }),
-};
+const instanceActions: LinkAction<InstanceLinkContext>[] = [
+  {
+    id: "edit-composer",
+    getLabel: () => words("instanceComposer.editButton"),
+    icon: ToolsIcon,
+    getUrl: (routeManager, { service, instanceId }) =>
+      routeManager.getUrl("InstanceComposerEditor", { service, instanceId }),
+    isVisible: isComposerEnabled,
+    isDisabled: ({ editDisabled }) => editDisabled,
+  },
+  {
+    id: "show-composer",
+    getLabel: () => words("instanceComposer.showButton"),
+    icon: EyeIcon,
+    getUrl: (routeManager, { service, instanceId }) =>
+      routeManager.getUrl("InstanceComposerViewer", { service, instanceId }),
+    isVisible: isComposerEnabled,
+  },
+];
 
 /**
  * The Instance Composer. Its pages pull in the canvas libraries, so they are not preloaded: they are only
@@ -77,17 +79,7 @@ export const composerFeature: FeatureModule = {
         isVisible: isComposerEnabled,
       },
     ],
-    "inventory.row.actions": [editInComposer, { ...showInComposer, isVisible: isComposerEnabled }],
-    // Without the composer license, the details page still offers the read-only view.
-    "instance.actions": [
-      editInComposer,
-      {
-        ...showInComposer,
-        isVisible: (orchestratorProvider) => !isComposerEnabled(orchestratorProvider),
-        // Kept from before the extension points: the read-only view is disabled whenever the
-        // instance can't be updated, unlike the one in the inventory row menu.
-        isDisabled: ({ editDisabled }) => editDisabled,
-      },
-    ],
+    "inventory.row.actions": instanceActions,
+    "instance.actions": instanceActions,
   },
 };

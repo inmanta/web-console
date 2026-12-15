@@ -56,7 +56,6 @@ export const Tab: React.FC = () => {
     setIsBusy(true);
     mutate({
       client_types: clientTypes,
-      idempotent: false,
       ...(expire !== null ? { expire } : {}),
     });
 

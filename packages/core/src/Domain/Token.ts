@@ -4,14 +4,8 @@ export interface TokenInfo {
   client_types: ClientType[];
 
   /**
-   * When false, the generated token is registered in the token registry and can be individually
-   * revoked. When true (the default), the token is reproducible and stateless (not revocable).
-   */
-  idempotent?: boolean;
-
-  /**
    * The lifetime of the token in seconds. When not set, the server's signing configuration governs
-   * the expiry. Only valid for non-idempotent (revocable) tokens.
+   * the expiry.
    */
   expire?: number;
 }

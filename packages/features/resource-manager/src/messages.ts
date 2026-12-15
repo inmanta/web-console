@@ -30,6 +30,7 @@ export const resourceManagerMessages = {
   "resources.popover.title": "Resource State Summary",
   "resources.popover.deploying": "Deploying",
   "resources.popover.lastDeployed": "Last deployed: ",
+  "resources.popover.neverDeployed": "Never",
   "resources.popover.orphan": "Orphan",
   "resources.popover.requirement": "Requirement",
   "resources.popover.requirements": "Requirements",

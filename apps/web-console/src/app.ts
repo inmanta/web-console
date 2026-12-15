@@ -24,7 +24,7 @@ export const app = createApp({
     {
       id: "composer",
       // Loaded whenever it is installed, also without the licence: its pages then say that it
-      // isn't licensed, and it adds the read-only "Show in Composer" action.
+      // isn't licensed.
       // A build loads the composer's separate build through the manifest it writes; the dev
       // server serves its source as `composer/feature`, see vite.config.ts.
       load: () =>

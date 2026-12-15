@@ -80,7 +80,7 @@ describe("Token Tab", () => {
     await waitFor(() => expect(requestBody).toMatchObject({ client_types: ["agent"] }));
   });
 
-  test("GIVEN the default form WHEN generate is clicked THEN idempotent is false", async () => {
+  test("GIVEN the default form WHEN generate is clicked THEN only client_types and the default expire are sent", async () => {
     let requestBody: Record<string, unknown> | null = null;
     server.use(
       http.post("/api/v2/environment_auth", async ({ request }) => {
@@ -99,7 +99,6 @@ describe("Token Tab", () => {
     await waitFor(() =>
       expect(requestBody).toEqual({
         client_types: ["api"],
-        idempotent: false,
         expire: DEFAULT_EXPIRY_SECONDS,
       })
     );
@@ -125,9 +124,7 @@ describe("Token Tab", () => {
       screen.getByRole("button", { name: words("settings.tabs.token.generate") })
     );
 
-    await waitFor(() =>
-      expect(requestBody).toEqual({ client_types: ["api"], idempotent: false, expire: 3600 })
-    );
+    await waitFor(() => expect(requestBody).toEqual({ client_types: ["api"], expire: 3600 }));
   });
 
   test("GIVEN a custom expiry WHEN generate is clicked THEN the computed expire is sent", async () => {
@@ -158,9 +155,7 @@ describe("Token Tab", () => {
       screen.getByRole("button", { name: words("settings.tabs.token.generate") })
     );
 
-    await waitFor(() =>
-      expect(requestBody).toEqual({ client_types: ["api"], idempotent: false, expire: 12 * 3600 })
-    );
+    await waitFor(() => expect(requestBody).toEqual({ client_types: ["api"], expire: 12 * 3600 }));
   });
 
   test("GIVEN a custom expiry without a valid amount WHEN generate is clicked THEN expire is not sent", async () => {
@@ -183,7 +178,7 @@ describe("Token Tab", () => {
       screen.getByRole("button", { name: words("settings.tabs.token.generate") })
     );
 
-    await waitFor(() => expect(requestBody).toEqual({ client_types: ["api"], idempotent: false }));
+    await waitFor(() => expect(requestBody).toEqual({ client_types: ["api"] }));
   });
 
   test("GIVEN a custom expiry with an invalid amount THEN generate is disabled until it's fixed", async () => {
