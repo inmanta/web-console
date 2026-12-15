@@ -414,7 +414,6 @@ describe("ServiceInstanceDetailsPage", () => {
       })
     ).toHaveTextContent(/start/i);
 
-    // the timestamps show seconds and milliseconds
     expect(
       screen.getByRole("cell", {
         name: /event\-date\-0/i,
