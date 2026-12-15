@@ -51,7 +51,6 @@ const DiffView: React.FC<Omit<Props, "report"> & { report: DryRun }> = ({ report
   const isReportLoading = isLoading || isPlaceholderData;
   const isSkeletonShown = useIsLoadingIndicatorShown(isReportLoading, LOADING_INDICATOR_TIMING);
   const shownReport = isSkeletonShown ? undefined : data;
-  // The previous report, kept while the selected one loads, shows its own scope and progress.
   const shownDryRun = shownReport && isPlaceholderData ? shownReport.summary : report;
 
   useEffect(() => {
