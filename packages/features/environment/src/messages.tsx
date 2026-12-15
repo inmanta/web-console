@@ -142,8 +142,6 @@ export const environmentMessages = {
   "settings.environment.identifiers.projectId": "Project ID",
   "settings.environment.identifiers.copyEnvironmentId": "Copy environment ID",
   "settings.environment.identifiers.copyProjectId": "Copy project ID",
-  "settings.haltedBanner.title": "This environment is halted.",
-  "settings.haltedBanner.description": "All operations in it are paused until it is resumed.",
   "settings.tabs.environment.delete": "Delete environment",
   "settings.tabs.environment.clear": "Clear environment",
   "settings.tabs.environment.confirm.title": "Are you absolutely sure?",

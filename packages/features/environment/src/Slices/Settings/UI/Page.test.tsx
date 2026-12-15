@@ -99,7 +99,6 @@ describe("Settings Page", () => {
 
     expect(within(identifiersCard).getByText(Environment.env.id)).toBeVisible();
     expect(within(identifiersCard).getByText(Environment.env.project_id)).toBeVisible();
-    expect(screen.queryByText(words("settings.haltedBanner.description"))).not.toBeInTheDocument();
   });
 
   test("GIVEN the settings call fails THEN the Environment tab still shows the environment, and only the Operations card shows the error", async () => {
@@ -140,7 +139,7 @@ describe("Settings Page", () => {
     );
   });
 
-  test("GIVEN a halted environment THEN the page shows the halted banner, and Resume asks to confirm", async () => {
+  test("GIVEN a halted environment THEN the Operations card shows it, and Resume asks to confirm", async () => {
     server.use(
       http.get("/api/v2/environment/:id", () =>
         HttpResponse.json({ data: { ...Environment.env, halted: true } })
@@ -149,28 +148,21 @@ describe("Settings Page", () => {
 
     renderWithProviders(<Page />, { initialEntries: ["/?env=env"] });
 
-    const banner = await screen.findByText(words("settings.haltedBanner.description"));
     const operationsCard = await screen.findByRole("region", {
       name: words("settings.environment.operations.title"),
     });
 
-    expect(banner).toBeVisible();
     expect(
-      within(operationsCard).getByText(words("settings.environment.operations.status.halted"))
+      await within(operationsCard).findByText(
+        words("settings.environment.operations.status.halted")
+      )
     ).toBeVisible();
-    expect(
+
+    await userEvent.click(
       within(operationsCard).getByRole("button", {
         name: words("settings.environment.operations.resume"),
       })
-    ).toBeVisible();
-
-    const bannerResumeButtons = screen
-      .getAllByRole("button", { name: words("settings.environment.operations.resume") })
-      .filter((button) => !operationsCard.contains(button));
-
-    expect(bannerResumeButtons).toHaveLength(1);
-
-    await userEvent.click(bannerResumeButtons[0]);
+    );
 
     expect(await screen.findByText(words("environment.resume.details"))).toBeVisible();
   });
