@@ -13,11 +13,9 @@ import {
 
 import "jest-axe/extend-expect";
 
-// Define mocks using vi.hoisted to ensure they're available during hoisting
 const logViewerMock = vi.hoisted(() => ({
   LogViewer: ({ data, toolbar, onScroll, _hasLineNumbers = false, _scrollToRow }) => {
     const handleScroll = (event) => {
-      // Use the custom event detail if available, otherwise use default value
       const scrollOffsetToBottom = event?.detail?.scrollOffsetToBottom ?? 100;
       onScroll?.({ scrollOffsetToBottom });
     };
@@ -102,34 +100,31 @@ const codeEditorMock = vi.hoisted(() => ({
 // it the bundled copy, so editors load without fetching the loader script from the CDN.
 loader.config({ monaco });
 
-// Fix timezone to Europe/Brussels for all tests so date-related assertions are deterministic.
 vi.spyOn(dayjs.tz, "guess").mockReturnValue("Europe/Brussels");
 
-// Mock window.matchMedia
 Object.defineProperty(window, "matchMedia", {
   writable: true,
   value: vi.fn().mockImplementation((query) => ({
     matches: query === "(prefers-color-scheme: light)",
     media: query,
     onchange: null,
-    addListener: vi.fn(), // deprecated
-    removeListener: vi.fn(), // deprecated
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
     dispatchEvent: vi.fn(),
   })),
 });
 
-// happy-dom's default stylesheet lacks two browser rules: spans get no display instead of inline,
-// and [hidden] elements stay displayed. Accessible names and axe checks rely on both.
+// Adds two browser rules that happy-dom's default stylesheet lacks: spans display inline, and
+// [hidden] elements are not displayed. Accessible names and axe checks rely on both.
 const userAgentStyles = document.createElement("style");
 
 userAgentStyles.textContent = "span { display: inline; } [hidden] { display: none; }";
 document.head.append(userAgentStyles);
 
-// msw intercepts requests below happy-dom's fetch, so this only answers the requests sent while no
-// test server listens, such as a query retry after a test file's server closed. Without it, they
-// would reach a real server on localhost.
+// Fails the requests sent while no test server listens, such as a query retry after a test file's
+// server closed, so they don't reach a real server on localhost.
 window.happyDOM.settings.fetch.interceptor = {
   beforeAsyncRequest: async ({ request, window }) => {
     if (isTestServerListening() || !request.url.startsWith("http")) {
@@ -145,10 +140,8 @@ window.happyDOM.settings.fetch.interceptor = {
 // Runs after the test file's own afterAll, which closes its test server.
 afterAll(() => stopFallbackServer());
 
-// Every test starts with an empty cache in the shared query client, like the app on page load.
 afterEach(() => testClient.clear());
 
-// A request without a mock fails the test that sent it.
 afterEach(() => {
   const unmockedRequests = takeUnmockedRequests();
 
@@ -159,7 +152,6 @@ afterEach(() => {
   }
 });
 
-// Set window size for tests
 Object.defineProperty(window, "innerWidth", {
   writable: true,
   value: 1300,
@@ -170,17 +162,13 @@ Object.defineProperty(window, "innerHeight", {
   value: 800,
 });
 
-// Set test timeout
 vi.setConfig({ testTimeout: 25000 });
 
-// Collect console warnings and errors
 const consoleIssues: Array<{ type: "warn" | "error"; message: string }> = [];
 
-// Store original console methods
 const originalWarn = console.warn;
 const originalError = console.error;
 
-// Helper function to format console args
 const formatConsoleArgs = (args: unknown[]) => {
   return args
     .map((arg) => {
@@ -197,7 +185,6 @@ const formatConsoleArgs = (args: unknown[]) => {
     .join(" ");
 };
 
-// Setup console spies
 vi.spyOn(console, "warn").mockImplementation((...args) => {
   consoleIssues.push({
     type: "warn",
@@ -214,13 +201,10 @@ vi.spyOn(console, "error").mockImplementation((...args) => {
   originalError.apply(console, args);
 });
 
-// Mock @patternfly/react-log-viewer
 vi.mock("@patternfly/react-log-viewer", () => logViewerMock);
 
-// Mock @patternfly/react-code-editor
 vi.mock("@patternfly/react-code-editor", () => codeEditorMock);
 
-// Mock mermaid
 vi.mock("mermaid", () => ({
   default: {
     initialize: vi.fn(),

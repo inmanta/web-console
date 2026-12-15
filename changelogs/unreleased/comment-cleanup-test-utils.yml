@@ -1,0 +1,4 @@
+description: Remove comments in the test-utils package that repeat the code, and reword the rest to say what the code does.
+change-type: patch
+destination-branches: [master, iso9]
+sections: {}
