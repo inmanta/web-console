@@ -136,6 +136,8 @@ function setup(
     modelVersionSource = ModelVersionSourceImpl,
   }: { registeredRoutes?: RouteFactory[]; modelVersionSource?: ModelVersionSource } = {}
 ) {
+  const { pathname, ...search } = initialLocation;
+
   return renderWithProviders(
     <Page>
       <LocationDisplay />
@@ -143,7 +145,7 @@ function setup(
     </Page>,
     {
       // Starts with page state next to the environment, to check what opening the report keeps.
-      initialEntries: [`/?env=${initialLocation.env}&state.Resources.pageSize=50`],
+      initialEntries: [`${pathname}${searchHelper.stringify(search)}`],
       env: EnvironmentDetails.env,
       routes: registeredRoutes,
       modelVersionSource,

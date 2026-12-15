@@ -66,13 +66,8 @@ const LeavablePage: React.FC = () => {
 
 const searchHelper = new SearchHelper();
 
-const getSelectedReportId = (): unknown => {
-  const { state } = searchHelper.parse(screen.getByTestId("search").textContent ?? "") as {
-    state?: { ComplianceCheck?: { report?: string } };
-  };
-
-  return state?.ComplianceCheck?.report;
-};
+const getSearch = (): Record<string, unknown> =>
+  searchHelper.parse(screen.getByTestId("search").textContent ?? "");
 
 /**
  * Opens the menu of the Dry run split button, once it is enabled.
@@ -270,7 +265,9 @@ describe("ComplianceCheck page", () => {
       screen.getByRole("button", { name: words("desiredState.complianceCheck.action.dryRun") })
     );
 
-    await waitFor(() => expect(getSelectedReportId()).toBe(Mock.pendingDryRun.id));
+    await waitFor(() =>
+      expect(getSearch()).toHaveProperty("state.ComplianceCheck.report", Mock.pendingDryRun.id)
+    );
     expect(select).toHaveTextContent(datePresenter.getFull(Mock.pendingDryRun.date));
     expect(screen.getByTestId("pathname")).toHaveTextContent(/^\/$/);
     expect(screen.queryByTestId("ToastAlert")).not.toBeInTheDocument();
@@ -400,7 +397,10 @@ describe("ComplianceCheck page", () => {
       ).toBeEnabled()
     );
     await act(async () => {});
-    expect(getSelectedReportId()).toBe(Mock.dryRunWithoutContext.id);
+    expect(getSearch()).toHaveProperty(
+      "state.ComplianceCheck.report",
+      Mock.dryRunWithoutContext.id
+    );
     expect(select).toHaveTextContent(datePresenter.getFull(Mock.dryRunWithoutContext.date));
   });
 
@@ -426,7 +426,10 @@ describe("ComplianceCheck page", () => {
 
     expect(toast).toHaveTextContent(words("desiredState.complianceCheck.action.dryRun.failed"));
     expect(toast).toHaveTextContent("something went wrong");
-    expect(getSelectedReportId()).toBe(Mock.dryRunWithoutContext.id);
+    expect(getSearch()).toHaveProperty(
+      "state.ComplianceCheck.report",
+      Mock.dryRunWithoutContext.id
+    );
   });
 
   test("GIVEN ComplianceCheck page WHEN a type filter is added in the filter drawer THEN only the report's resources of that type show", async () => {
@@ -724,7 +727,9 @@ describe("ComplianceCheck page", () => {
       await waitFor(() =>
         expect(body).toEqual({ filter: report.resource_filter, context: report.context })
       );
-      await waitFor(() => expect(getSelectedReportId()).toBe(Mock.pendingDryRun.id));
+      await waitFor(() =>
+        expect(getSearch()).toHaveProperty("state.ComplianceCheck.report", Mock.pendingDryRun.id)
+      );
       expect(screen.getByRole("button", { name: "ReportListSelect" })).toHaveTextContent(
         datePresenter.getFull(Mock.pendingDryRun.date)
       );
@@ -749,7 +754,7 @@ describe("ComplianceCheck page", () => {
           /^\/desiredstate\/124\/compliancecheck$/
         )
       );
-      expect(getSelectedReportId()).toBe(Mock.pendingDryRun.id);
+      expect(getSearch()).toHaveProperty("state.ComplianceCheck.report", Mock.pendingDryRun.id);
       expect(screen.queryByTestId("ToastAlert")).not.toBeInTheDocument();
     });
 
