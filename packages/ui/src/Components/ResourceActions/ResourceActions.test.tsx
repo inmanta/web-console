@@ -634,6 +634,39 @@ describe("ResourceActions", () => {
       expect(screen.queryByTestId("ToastAlert")).not.toBeInTheDocument();
     });
 
+    test("GIVEN a dry run was started WHEN the browser leaves the page while it is still mounted THEN it doesn't open the report", async () => {
+      let respond = () => {};
+      const isResponded = new Promise<void>((resolve) => (respond = resolve));
+      const initialUrl = window.location.href;
+
+      server.use(
+        http.post("/api/v2/dryrun_filtered", async () => {
+          await isResponded;
+
+          return HttpResponse.json({
+            data: { id: startedDryRun.id, model: startedDryRun.modelVersion },
+          });
+        })
+      );
+      setup();
+
+      const dialog = await openDryRun();
+
+      await userEvent.click(within(dialog).getByRole("button", { name: dryRunLabel }));
+      // The router changes the url first, and keeps the page mounted while it renders the next one.
+      window.history.pushState(null, "", "/desiredstate");
+
+      try {
+        respond();
+
+        await waitFor(() => expect(testClient.isMutating()).toBe(0));
+        await act(async () => {});
+        expect(getLocation()).toEqual(initialLocation);
+      } finally {
+        window.history.replaceState(null, "", initialUrl);
+      }
+    });
+
     test("WHEN another model version is selected THEN the dry run runs against that model version", async () => {
       setup({ scopes: filteredScopes, tooltips });
 

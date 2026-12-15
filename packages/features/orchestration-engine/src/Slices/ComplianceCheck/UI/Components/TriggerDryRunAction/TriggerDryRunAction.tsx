@@ -61,7 +61,7 @@ export const TriggerDryRunAction: React.FC<Props> = ({
   const { notifyError } = useAppAlert();
   const modelVersion = Number(version);
   const { data: desiredStateVersion } = useGetDesiredStateVersion(modelVersion);
-  const openDryRunReport = useOpenDryRunReport();
+  const createOpenDryRunReport = useOpenDryRunReport({ modelVersion, selectReport });
   const notifyDryRunFailed = (error: Error) =>
     notifyError({
       title: words("desiredState.complianceCheck.action.dryRun.failed"),
@@ -74,22 +74,12 @@ export const TriggerDryRunAction: React.FC<Props> = ({
   }, [selectedReportId]);
 
   // Created on click, so it holds the page and the selection of then; the ref holds the current
-  // selection. The router changes the url as soon as the page is left, but keeps the page mounted
-  // while it renders the next one, so the url tells whether the user is still here.
-  const createShowDryRun = () => {
-    const { pathname } = window.location;
+  // selection.
+  const createShowDryRunReport = () => {
+    const openDryRunReport = createOpenDryRunReport();
 
     return (dryRun: StartedDryRun) => {
-      if (
-        window.location.pathname !== pathname ||
-        selectedReportIdRef.current !== selectedReportId
-      ) {
-        return;
-      }
-
-      if (dryRun.modelVersion === modelVersion) {
-        selectReport(dryRun.id);
-      } else {
+      if (selectedReportIdRef.current === selectedReportId) {
         openDryRunReport(dryRun);
       }
     };
@@ -139,10 +129,10 @@ export const TriggerDryRunAction: React.FC<Props> = ({
 
   const startFullModelDryRun = () => {
     setIsOpen(false);
-    const showDryRun = createShowDryRun();
+    const showDryRunReport = createShowDryRunReport();
 
     // onSuccess goes to mutate, not the hook, so React Query skips it once the page is unmounted.
-    fullModelDryRun.mutate(version, { onSuccess: (id) => showDryRun({ id, modelVersion }) });
+    fullModelDryRun.mutate(version, { onSuccess: (id) => showDryRunReport({ id, modelVersion }) });
   };
 
   const startReportScopeDryRun = () => {
@@ -155,7 +145,7 @@ export const TriggerDryRunAction: React.FC<Props> = ({
     // The report's context goes along as is, so the new report shows the same instance labels.
     reportScopeDryRun.mutate(
       { filter: reportScopeDryRunPlan.filter, context: report?.context },
-      { onSuccess: createShowDryRun() }
+      { onSuccess: createShowDryRunReport() }
     );
   };
 
