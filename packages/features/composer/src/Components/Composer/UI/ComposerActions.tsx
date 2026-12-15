@@ -23,11 +23,8 @@ interface Props {
 }
 
 /**
- * ComposerActions component
- *
- * This component represents the actions for the Composer.
- * It contains controls to cancel creating or editing instance or sending serviceOrderItems to the backend.
- * Also, it shows feedback notification to the user.
+ * The actions of the Composer: cancel creating or editing an instance, or send the
+ * serviceOrderItems to the backend, with feedback notifications to the user.
  *
  * @props {Props} props - The properties passed to the component.
  * @prop {string} props.serviceName - The name of the service.
@@ -83,7 +80,8 @@ export const ComposerActions: React.FC<Props> = ({ serviceName, editable }) => {
       },
     }));
 
-    // Temporary workaround to update coordinates in metadata, as currently order endpoint don't handle metadata in the updates.
+    // Writes the coordinates to the instance metadata separately: the order endpoint doesn't take
+    // metadata in updates.
     if (serviceInstance) {
       metadataMutation.mutate({
         service_entity: mainService?.name || "",

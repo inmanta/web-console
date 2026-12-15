@@ -11,10 +11,8 @@ import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTest
 import { InstanceDetailsContext } from "../../../Core/Context";
 import { ConfigSectionContent } from "./ConfigSectionContent";
 
-// Mock the instance config hooks from @inmanta/web-console-core/Queries/Slices/ServiceInstance
 const mockMutate = vi.fn();
 
-// Create mutable data that can be updated by mutations
 let mockConfigData = {
   auto_creating: false,
   auto_designed: false,
@@ -22,7 +20,6 @@ let mockConfigData = {
   auto_update_inprogress: false,
 };
 
-// Add a subscription mechanism to simulate refetch
 let refetchSubscribers: (() => void)[] = [];
 function subscribeRefetch(cb: () => void) {
   refetchSubscribers.push(cb);
@@ -35,13 +32,11 @@ vi.mock("@inmanta/web-console-core/Queries/Slices/ServiceInstance", () => ({
   useGetInstanceConfig: () => ({
     useOneTime: () => {
       const [_, setRerender] = useState({});
-      // Subscribe to refetch so we can force rerender
       useEffect(() => {
         const cb = () => setRerender({});
         subscribeRefetch(cb);
 
         return () => {
-          // Remove on unmount
           refetchSubscribers = refetchSubscribers.filter((f) => f !== cb);
         };
       }, []);
@@ -106,14 +101,12 @@ describe("ConfigSectionContent", () => {
   });
 
   beforeEach(() => {
-    // Reset mock data to initial state
     mockConfigData = {
       auto_creating: false,
       auto_designed: false,
       auto_update_designed: false,
       auto_update_inprogress: false,
     };
-    // Clear mock function calls
     mockMutate.mockClear();
   });
 

@@ -59,7 +59,6 @@ export class CatalogAttributeHelper implements AttributeHelper {
       });
     }
 
-    //sorting of the attributes moved to helpers to avoid sorting issues - check issue #5030 for example
     return Object.keys(entries)
       .sort()
       .reduce((acc, key) => {

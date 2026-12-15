@@ -131,7 +131,6 @@ export const ServiceInstanceForm: React.FC<Props> = ({
   const [formState, setFormState] = useState(
     getFormState(fields, apiVersion, originalAttributes, isEdit)
   );
-  //originalState is created to make possible to differentiate newly created attributes to keep track on which inputs should be disabled
   const [originalState] = useState(getFormState(fields, apiVersion, originalAttributes, isEdit));
 
   const [shouldPerformCancel, setShouldCancel] = useState(false);
@@ -139,15 +138,13 @@ export const ServiceInstanceForm: React.FC<Props> = ({
   const [isEditorValid, setIsEditorValid] = useState(true);
   const [isSubmitDropdownOpen, setIsSubmitDropdownOpen] = useState(false);
 
-  // An "error" resolution surfaces the model error and falls back to the
-  // single-column layout so the form stays usable.
   const formTabs = useMemo(
     () => resolveFormTabs(entityAnnotations, fields),
     [entityAnnotations, fields]
   );
 
-  // The edit form only has fields for the attributes it can change. The inputs also get the stored
-  // values of the others (e.g. `rw` attributes), so `${form.*}` references in suggestions can read them.
+  // Merges the stored attributes into the edit form's inputs, so `${form.*}` references in
+  // suggestions can read attributes the form has no field for (e.g. `rw` attributes).
   const instanceAttributes = useMemo(
     () => (isEdit && originalAttributes ? originalAttributes : {}),
     [isEdit, originalAttributes]
@@ -157,25 +154,20 @@ export const ServiceInstanceForm: React.FC<Props> = ({
     [isEdit, instanceAttributes, formState]
   );
 
-  // Cascading fields: a reference to a non-existent field or a dependency cycle
-  // is a model error surfaced to the developer, not an infinite loop or a silently
-  // stuck control. Derived purely from the schema, so it is stable across value edits.
   const dependencyErrors = useMemo(
     () => resolveFieldDependencies(fields, instanceAttributes).errors,
     [fields, instanceAttributes]
   );
   const [activeTab, setActiveTab] = useState(formTabs.kind === "tabs" ? formTabs.defaultKey : "");
 
-  // The validation errors of the last submit. Editing an attribute (or a list or group holding it)
-  // hides its validation error: the value it was about is gone, and list indices may have shifted.
-  // `editedPaths` holds the paths edited since the last submit.
+  // Editing a path hides its submit validation errors: the value they were about is gone, and
+  // list indices may have shifted.
   const submitValidationErrors = useMemo(
     () => (submitError ? getAttributeValidationErrors(submitError) : []),
     [submitError]
   );
   const [editedPaths, setEditedPaths] = useState<string[]>([]);
 
-  // The JSON editor reports the whole state, so its edits are found by comparing with this one.
   const formStateRef = useRef(formState);
 
   useEffect(() => {
@@ -198,9 +190,6 @@ export const ServiceInstanceForm: React.FC<Props> = ({
     [submitValidationErrors, editedPaths]
   );
 
-  // Values that resolve `${...}` variables in a suggestion's parameter name.
-  // `identifyingAttributeName` is the name of the identifying attribute; its value
-  // is read live from the form state. instance_id is absent on a create form ("no value").
   const suggestionVariables: SuggestionVariables = useMemo(() => {
     const identifyingAttributeValue = identifyingAttributeName
       ? formState[identifyingAttributeName]
@@ -265,12 +254,6 @@ export const ServiceInstanceForm: React.FC<Props> = ({
     [isDirty, setIsDirty, addEditedPaths]
   );
 
-  /**
-   * Prevents the default submit behavior of a form event.
-   *
-   * @param {React.FormEvent} event - The React form event.
-   * @returns {void}
-   */
   const preventDefault = (event: React.FormEvent) => {
     event.preventDefault();
   };
@@ -279,7 +262,6 @@ export const ServiceInstanceForm: React.FC<Props> = ({
     setIsSubmitDropdownOpen(value);
   };
 
-  // The try catch is there to make certain the provided string is parsable to JSON before setting the formstate.
   const onEditorChange = useCallback(
     (value: string, isValid: boolean) => {
       try {
@@ -295,11 +277,6 @@ export const ServiceInstanceForm: React.FC<Props> = ({
     [setFormState, setIsEditorValid, addEditedPaths]
   );
 
-  /**
-   * Submits the current form state and resets the dirty flag.
-   *
-   * @returns {void}
-   */
   const onConfirm = () => {
     setEditedPaths([]);
     onSubmit(formState, (value: boolean) => setIsDirty(value));
@@ -389,8 +366,6 @@ export const ServiceInstanceForm: React.FC<Props> = ({
               }
             >
               <Flex direction={{ default: "column" }} gap={{ default: "gapLg" }}>
-                {/* A tab holding one embedded relation is that relation's group, so it
-                    renders flat: no expandable to open before the sub-form shows. */}
                 {tabFields.map((field) => fieldToInput(field, isSingleRelationTab(tabFields)))}
               </Flex>
             </Tab>
@@ -417,7 +392,6 @@ export const ServiceInstanceForm: React.FC<Props> = ({
         />
       )}
 
-      {/* While the JSON editor lists its own schema errors, those cover the same values. */}
       {validationErrors.length > 0 && (isForm || isEditorValid) && (
         <AppAlert
           title={words("inventory.form.validationErrors.title")(validationErrors.length)}

@@ -84,7 +84,6 @@ export const ServiceInstanceDetails: React.FC<Props> = ({
       </PageContainer>
     </InstanceDetailsContext.Provider>
   ) : (
-    // fallback errorView in case we get an empty data set.
     <PageContainer pageTitle={pageTitle}>
       <ErrorView
         ariaLabel="Instance-Details-Error"
@@ -119,8 +118,6 @@ export const Page: React.FC = () => {
     }
   }, [selectedVersion, initialVersion]);
 
-  //if the initial version is -1, return null,
-  //  it is done to avoid passing empty string to the InfiniteQuery before the version is set from the url, otherwise we would get inadequate data at initial load, and only after the update the correct one.
   if (initialVersion === "-1") {
     return null;
   }

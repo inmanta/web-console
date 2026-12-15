@@ -18,8 +18,6 @@ export const OrderDetailsTable: React.FC<Props> = ({ orderItems, ...props }) => 
   const [isExpanded, onExpansion, expand] = useExpansion();
   const rowRefs = useRef<Record<string, HTMLTableRowElement | null>>({});
 
-  // Row content re-renders on expansion, but the row itself stays mounted, so the ref is
-  // already available to scroll to (and, when needed, focus) in the same tick.
   const scrollInstanceOrderDetailsRowIntoView = (
     instanceId: string,
     { focus }: { focus: boolean }
@@ -40,9 +38,6 @@ export const OrderDetailsTable: React.FC<Props> = ({ orderItems, ...props }) => 
     scrollInstanceOrderDetailsRowIntoView(instanceId, { focus: true });
   };
 
-  // Only scroll when a row transitions from collapsed to expanded: its newly revealed content
-  // (dependencies, config, ...) can extend well below the fold. Focus is left alone here, since
-  // the toggle button the user just clicked already has it.
   const toggleInstanceOrderDetailsRow = (instanceId: string) => () => {
     const wasExpanded = isExpanded(instanceId);
 

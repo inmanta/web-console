@@ -127,14 +127,11 @@ describe("ResourceDetailsView", () => {
 
     setup();
 
-    // Wait for the ResourceDetails to load
     await screen.findByLabelText("ResourceDetails-Success");
 
-    // Find and click the download button
     const downloadButton = await screen.findByRole("button", { name: words("resources.file.get") });
     await userEvent.click(downloadButton);
 
-    // Wait for the code viewer with content to load
     const codeEditor = await screen.findByText(fileContent);
     expect(codeEditor).toBeVisible();
   });
@@ -143,7 +140,6 @@ describe("ResourceDetailsView", () => {
     const deployLabel = words("resources.compoundStateSummary.deploy");
     const repairLabel = words("resources.compoundStateSummary.repair");
 
-    // A single resource is a filter of one, pinned to its identity on the latest released intent.
     const expectedFilter = {
       isOrphan: false,
       resourceType: { eq: [ResourceDetails.resourceDetails.resource_type] },
@@ -209,7 +205,6 @@ describe("ResourceDetailsView", () => {
         })
       );
 
-      // The user gets confirmation the action was accepted.
       expect(
         await screen.findByText(words("resources.resourceActions.triggered")(deployLabel))
       ).toBeVisible();

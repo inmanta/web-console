@@ -195,7 +195,6 @@ export class ServiceEntityShape {
     this.isMarkedForDeletion = false;
     this.isHidden = false;
     this.parentIds = new Set<string>();
-    // An estimate until the canvas has measured the card
     this.size = {
       width: SHAPE_WIDTH,
       height: SHAPE_HEADER_HEIGHT + Math.max(1, this.getKeyAttributes().length) * SHAPE_ROW_HEIGHT,
@@ -208,7 +207,6 @@ export class ServiceEntityShape {
       initializationOptions.isNew ? [] : Object.values(interServiceRelations).flat()
     );
 
-    // add all existing inter-service relations and embedded entities to the connections map
     Object.entries(interServiceRelations).forEach(([relationType, relationId]) => {
       this.connections.set(relationType, relationId);
     });
@@ -357,7 +355,6 @@ export class ServiceEntityShape {
     }
 
     const { serviceModel } = source;
-    // The name of the attribute that identifies the instance (the model's `service_identity`).
     const identifyingAttributeName =
       "service_identity" in serviceModel ? serviceModel.service_identity : undefined;
     const identifyingAttributeValue = identifyingAttributeName
@@ -650,7 +647,6 @@ export class ServiceEntityShape {
       return false;
     }
 
-    // An embedded entity goes in one attribute of its type, which needs room of its own
     if (
       targetEntity.entityType === "embedded" &&
       this.getEmbeddedAttributesOfType(relationType).length > 0
@@ -667,7 +663,6 @@ export class ServiceEntityShape {
       canvasState
     );
 
-    // Check if adding this connection would exceed the upper limit
     if (rules.upper_limit !== undefined && rules.upper_limit !== null) {
       if (existingConnections.length >= rules.upper_limit) {
         return false;
@@ -709,18 +704,12 @@ export class ServiceEntityShape {
       required: number;
     }> = [];
 
-    // Embedded entities can never be standalone - they must always have at least one connection.
-    // When an embedded entity is standalone, we want to show which parent entities (core, embedded,
-    // or inter-service relations) it is allowed to belong to.
     if (this.entityType === "embedded") {
       const totalConnections = Array.from(this.connections.keys()).reduce(
         (sum, relationType) => sum + this.getCountedConnections(relationType, canvasState).length,
         0
       );
       if (totalConnections === 0) {
-        // Use the relationsDictionary to find all valid parents for this embedded entity.
-        // In createRelationsDictionary, embedded entities are keyed by `entity.type || entity.name`,
-        // which matches getEntityName() for embedded shapes.
         const relationsForEmbedded = this.getAllowedRelations();
 
         const interServiceTargets = new Set(
@@ -731,7 +720,6 @@ export class ServiceEntityShape {
             : []
         );
 
-        // Do not report declared inter-service targets as missing "parent" relations.
         const parents = Object.entries(relationsForEmbedded ?? {}).filter(
           ([parentName]) => !interServiceTargets.has(parentName.toLowerCase())
         );
@@ -747,7 +735,6 @@ export class ServiceEntityShape {
           });
         });
 
-        // None of its parents requires it, but it still needs one of them.
         if (requiredParents.length === 0) {
           const parentNames = parents.map(([parentName]) => parentName).join(" or ");
 
@@ -762,7 +749,6 @@ export class ServiceEntityShape {
       }
     }
 
-    // Check embedded entities
     if ("embedded_entities" in this.serviceModel) {
       const embeddedIdsByAttribute = this.getEmbeddedIdsByAttribute(canvasState);
 
@@ -778,7 +764,6 @@ export class ServiceEntityShape {
       }
     }
 
-    // Check inter-service relations
     if ("inter_service_relations" in this.serviceModel) {
       for (const relation of this.serviceModel.inter_service_relations) {
         const missingConnection = getInterServiceRelationMissingConnections(
@@ -820,7 +805,6 @@ export class ServiceEntityShape {
    * deferring any deeper semantic validation to the backend (as with the regular instance forms).
    */
   validateAttributes(): void {
-    // Some shapes (e.g. relation-only) might not have attributes to validate
     if (!("attributes" in this.serviceModel) || !this.serviceModel.attributes) {
       this.hasAttributeValidationErrors = false;
 
@@ -832,14 +816,11 @@ export class ServiceEntityShape {
       const fieldCreator = new FieldCreator(new CreateModifierHandler(), isInEditMode);
       const fields: Field[] = fieldCreator.attributesToFields(this.serviceModel.attributes);
 
-      // Run through the sanitizer to ensure the current attributes are structurally sound
-      // We always validate against the sanitized attributes, as those are what the form works with
       const sanitized = sanitizeAttributes(
         fields,
         this.sanitizedAttrs ?? this.instanceAttributes ?? {}
       );
 
-      // Helper: determine if a value should be considered "empty" for validation purposes
       const isEmptyValue = (value: unknown): boolean => {
         if (value === null || value === undefined) {
           return true;
@@ -857,7 +838,6 @@ export class ServiceEntityShape {
         return false;
       };
 
-      // Only check top-level required fields; nested/dict-list details are handled by the full form
       const hasMissingRequiredValues = fields.some((field) => {
         if (field.isOptional) {
           return false;
@@ -871,7 +851,6 @@ export class ServiceEntityShape {
           case "Textarea":
           case "Unit":
             return isEmptyValue(value);
-          // false is a value: only a required boolean without one is missing
           case "Boolean":
             return value === null || value === undefined;
           default:
@@ -881,18 +860,14 @@ export class ServiceEntityShape {
 
       this.hasAttributeValidationErrors = hasMissingRequiredValues;
     } catch {
-      // If anything goes wrong while building fields or sanitizing, mark the shape as invalid.
-      // Detailed error handling / messaging can be added later if needed.
       this.hasAttributeValidationErrors = true;
     }
   }
 
   updateAttributes(attributes: InstanceAttributeModel) {
-    // Create a new object to ensure we're not sharing references
     this.instanceAttributes = { ...attributes };
     this.sanitizedAttrs = structuredClone(attributes);
 
-    // Re-run attribute validation whenever attributes change
     this.validateAttributes();
   }
 
@@ -900,7 +875,6 @@ export class ServiceEntityShape {
     const keyAttributes = this.serviceModel.key_attributes
       ? [...this.serviceModel.key_attributes]
       : [];
-    // We also want to add the service_identity if it exists (Embedded Entities don't have it)
     if ("service_identity" in this.serviceModel && this.serviceModel.service_identity) {
       keyAttributes.push(this.serviceModel.service_identity);
     }
@@ -1003,12 +977,10 @@ export class ServiceEntityShape {
         });
       });
 
-      // Always set the relation attribute if there are valid connections, otherwise remove it to clear stale connections
       if (relationIds.length > 0) {
         processedAttributes[relation.name] =
           relation.upper_limit === 1 ? relationIds[0] : relationIds;
       } else {
-        // Remove the relation if there are no valid connections
         delete processedAttributes[relation.name];
       }
     });
@@ -1044,7 +1016,6 @@ export class ServiceEntityShape {
       isCreating
     );
 
-    // Process nested embedded entities
     const attributesWithEmbedded = this.processEmbeddedEntities(
       embeddedShape,
       attributesWithRelations,
@@ -1052,13 +1023,11 @@ export class ServiceEntityShape {
       isCreating
     );
 
-    // Filter to only include allowed keys from the embedded entity's service model (excludes system fields like "id")
     const filteredAttributes = this.filterAllowedAttributes(
       embeddedShape.serviceModel,
       attributesWithEmbedded
     );
 
-    // Sanitize attributes to convert empty strings to null (same as normal form page)
     const isInEditMode = !isCreating;
     const fieldCreator = new FieldCreator(new CreateModifierHandler(), isInEditMode);
     const fields = fieldCreator.create({
@@ -1078,12 +1047,10 @@ export class ServiceEntityShape {
    * @returns The order item, or null for an embedded entity
    */
   getOrderItem(canvasState: Map<string, ServiceEntityShape>): ServiceOrderItemRequest | null {
-    // Only include Core and Relation types (embedded entities are nested in their parent's attributes)
     if (this.entityType !== "core" && this.entityType !== "relation") {
       return null;
     }
 
-    // An instance staged to be deleted only orders its delete; its attributes don't matter
     if (this.isMarkedForDeletion) {
       return {
         instance_id: String(this.id),
@@ -1108,7 +1075,6 @@ export class ServiceEntityShape {
       );
     }
 
-    // Process inter_service_relations
     const attributesWithRelations = this.processInterServiceRelations(
       this,
       attributes,
@@ -1116,7 +1082,6 @@ export class ServiceEntityShape {
       isCreating
     );
 
-    // Process embedded entities
     const attributesWithEmbedded = this.processEmbeddedEntities(
       this,
       attributesWithRelations,
@@ -1124,13 +1089,11 @@ export class ServiceEntityShape {
       isCreating
     );
 
-    // Filter to only include allowed keys from the service model (excludes system fields like "id")
     const filteredAttributes = this.filterAllowedAttributes(
       this.serviceModel,
       attributesWithEmbedded
     );
 
-    // Sanitize attributes to convert empty strings to null (same as normal form page)
     const isInEditMode = !isCreating;
     const fieldCreator = new FieldCreator(new CreateModifierHandler(), isInEditMode);
     const fields = fieldCreator.create({

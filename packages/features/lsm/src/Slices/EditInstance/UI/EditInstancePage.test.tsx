@@ -13,7 +13,6 @@ import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/rende
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
 
-// Mock usePatch and usePut before the test
 const mockPatchFn = vi.fn();
 const mockPutFn = vi.fn();
 vi.mock("@inmanta/web-console-core/Queries/Helpers/requestHooks", async (importActual) => {
@@ -45,14 +44,6 @@ const axe = configureAxe({
   },
 });
 
-/**
- * @note This configuration for the two last tests cases.
- * Because of redundant data with same id, we need to disable the duplicate-id-aria rule.
- * The fields are already tested in the previous tests.
- * The id's and aria-labels are set using the field name.
- *
- * Todo: Remove this configuration when the test data is updated.
- */
 const axeLimited = configureAxe({
   rules: {
     // disable landmark rules when testing isolated components.
@@ -279,7 +270,6 @@ describe("EditInstancePage", () => {
       await screen.findByRole("generic", { name: "EditInstance-Success" })
     ).toBeInTheDocument();
 
-    //check if direct attributes are correctly displayed
     expect(screen.queryByText("string")).not.toBeInTheDocument();
     expect(screen.queryByText("editableString")).toBeEnabled();
 
@@ -310,7 +300,6 @@ describe("EditInstancePage", () => {
     expect(screen.queryByText("dict?")).not.toBeInTheDocument();
     expect(screen.queryByText("editableDict?")).toBeEnabled();
 
-    //check if embedded entities buttons are correctly displayed
     const embedded_base = screen.getByLabelText("DictListFieldInput-embedded_base");
     const editableEmbedded_base = screen.getByLabelText("DictListFieldInput-editableEmbedded_base");
     const optionalEmbedded_base = screen.getByLabelText("DictListFieldInput-optionalEmbedded_base");
@@ -346,7 +335,6 @@ describe("EditInstancePage", () => {
       })
     ).toBeEnabled();
 
-    //check if direct attributes for embedded entities are correctly displayed
     await userEvent.click(within(embedded_base).getByRole("button", { name: "#1" }));
 
     expect(within(embedded_base).queryByDisplayValue("string")).toBeDisabled();
@@ -403,8 +391,6 @@ describe("EditInstancePage", () => {
     expect(within(embedded_base).getByTestId("DictInput-editableDict?")).not.toHaveAttribute(
       "aria-disabled"
     );
-
-    //check controls of nested entities
 
     const nested_embedded_base = within(embedded_base).getByLabelText(
       "DictListFieldInput-embedded_base.0.embedded"
@@ -489,7 +475,6 @@ describe("EditInstancePage", () => {
     expect(
       await screen.findByRole("generic", { name: "EditInstance-Success" })
     ).toBeInTheDocument();
-    //add new entity an verify if all are enabled
     const editableOptionalEmbedded_base = screen.getByLabelText(
       "DictListFieldInput-editableOptionalEmbedded_base"
     );
@@ -506,7 +491,6 @@ describe("EditInstancePage", () => {
       "DictListFieldInputItem-editableOptionalEmbedded_base.1"
     );
 
-    //check if direct attributes are correctly displayed
     expect(within(addedOptionalEmbedded).queryByText("string")).toBeEnabled();
     expect(within(addedOptionalEmbedded).queryByText("editableString")).toBeEnabled();
 
@@ -656,7 +640,6 @@ describe("EditInstancePage", () => {
 
     await userEvent.click(within(deep_nested_group).getByRole("button", { name: "#1" }));
 
-    // expect all fields in deep_nested_group to be enabled
     const deep_nested_group_fields = within(deep_nested_group).getAllByRole("textbox");
 
     deep_nested_group_fields.forEach((field) => {

@@ -23,14 +23,12 @@ const mockUser: UserInfo = {
   },
 };
 
-// Test wrapper to simulate parent state update
 function TestWrapper({ initialUser }: { initialUser: UserInfo }) {
   const [user, setUser] = React.useState(initialUser);
 
   return (
     <Page>
       <NestedUserRoleTable {...user} />
-      {/* Expose a way to update user state for the test */}
       <button
         data-testid="simulate-parent-update"
         onClick={() => {
@@ -94,19 +92,15 @@ describe("NestedUserRoleTable (with MSW)", () => {
     const editDropdowns = await screen.findAllByLabelText("role-selector");
     fireEvent.click(editDropdowns[0]);
 
-    // Find the menuitem for 'admin' in the dropdown
     const menuItems = await screen.findAllByRole("menuitem");
     const adminMenuItem = menuItems.find((item) => item.textContent?.includes("admin"));
     expect(adminMenuItem).toBeDefined();
 
-    // Find the checkbox inside the menuitem and click it
     const checkbox = within(adminMenuItem!).getByRole("checkbox");
     fireEvent.click(checkbox);
 
-    // Simulate parent update after mutation
     fireEvent.click(screen.getByTestId("simulate-parent-update"));
 
-    // there should now be a label with the role besides the dropdown
     expect(screen.getByTestId("role-label-admin")).toBeInTheDocument();
     await waitFor(() => expect(addedRole).toEqual({ role: "admin", environment: "env1" }));
   });
@@ -124,20 +118,16 @@ describe("NestedUserRoleTable (with MSW)", () => {
     );
     renderWithProviders(<TestWrapper initialUser={mockUser} />);
     const editButtons = await screen.findAllByLabelText("role-selector");
-    fireEvent.click(editButtons[0]); // env1
+    fireEvent.click(editButtons[0]);
 
-    // Find the menuitem for 'admin' in the dropdown
     const menuItems = await screen.findAllByRole("menuitem");
     const adminMenuItem = menuItems.find((item) => item.textContent?.includes("admin"));
     expect(adminMenuItem).toBeDefined();
 
-    // Find the checkbox inside the menuitem and click it
     const checkbox = within(adminMenuItem!).getByRole("checkbox");
     fireEvent.click(checkbox);
 
-    // Simulate parent update after mutation
     fireEvent.click(screen.getByTestId("simulate-parent-update"));
-    // Wait for the parent state to update and the label to disappear
     await waitFor(() => expect(screen.queryByTestId("role-label-admin")).not.toBeInTheDocument());
     await waitFor(() => expect(removedRole).toBe("admin"));
   });
@@ -153,11 +143,9 @@ describe("NestedUserRoleTable (with MSW)", () => {
 
     renderWithProviders(<TestWrapper initialUser={{ ...mockUser, roles: { env1: [] } }} />);
     const editDropdowns = await screen.findAllByLabelText("role-selector");
-    fireEvent.click(editDropdowns[1]); // env2
-    // Find the menuitem for 'admin' in the dropdown
+    fireEvent.click(editDropdowns[1]);
     const adminMenuItem = await screen.findByRole("menuitem", { name: /admin/i });
     expect(adminMenuItem).toBeDefined();
-    // Find the checkbox inside the menuitem and click it
     const checkbox = within(adminMenuItem).getByRole("checkbox");
     fireEvent.click(checkbox);
 
@@ -177,13 +165,11 @@ describe("NestedUserRoleTable (with MSW)", () => {
     );
     renderWithProviders(<NestedUserRoleTable {...mockUser} />);
     const editDropdowns = await screen.findAllByLabelText("role-selector");
-    fireEvent.click(editDropdowns[0]); // env1
-    // Find the menuitem for 'admin' in the dropdown
+    fireEvent.click(editDropdowns[0]);
     const menuItems = await screen.findAllByRole("menuitem");
     const adminMenuItem = menuItems.find((item) => item.textContent?.includes("admin"));
     expect(adminMenuItem).toBeDefined();
 
-    // Find the checkbox inside the menuitem and click it
     const checkbox = within(adminMenuItem!).getByRole("checkbox");
     fireEvent.click(checkbox);
 

@@ -171,7 +171,6 @@ describe("Actions", () => {
 
     const options = await screen.findAllByRole("menuitem");
 
-    // The composer adds two more; see appInventoryComposer.test.tsx.
     expect(options).toHaveLength(4);
     expect(
       screen.queryByRole("menuitem", { name: words("inventory.destroyInstance.button") })

@@ -282,7 +282,6 @@ describe("ConfigurationTab", () => {
       name: "Row-autostart_agent_map",
     });
 
-    // Wait for the protected message to appear, indicating the component is properly loaded
     await screen.findByText("This setting is protected by project.yml, and cannot be changed.");
 
     const newEntryRow = within(row).getByRole("row", { name: "Row-newEntry" });
@@ -335,7 +334,6 @@ describe("ConfigurationTab", () => {
       })
     );
 
-    // Check that the toggle button (which contains the combobox) is disabled by CSS class
     const toggle = within(row).getByTestId("EnumInput-agent_trigger_method_on_auto_deploy-toggle");
     expect(toggle).toHaveClass("pf-m-disabled");
 
@@ -373,7 +371,6 @@ describe("ConfigurationTab", () => {
       name: "Row-auto_deploy",
     });
 
-    // Wait for the protected message to appear
     await screen.findByText("This setting is protected by config.yml, and cannot be changed.");
 
     const toggle = within(row).getByRole("switch", {
@@ -415,7 +412,6 @@ describe("ConfigurationTab", () => {
       name: "Row-autostart_agent_interval",
     });
 
-    // Wait for the protected message to appear
     await screen.findByText("This setting is protected by environment.yml, and cannot be changed.");
 
     const numberInput = within(row).getByRole("spinbutton", {
@@ -461,7 +457,6 @@ describe("ConfigurationTab", () => {
       name: "Row-recompile_backoff",
     });
 
-    // Wait for the protected message to appear
     await screen.findByText("This setting is protected by project.yml, and cannot be changed.");
 
     const numberInput = within(row).getByRole("spinbutton", {
@@ -507,7 +502,6 @@ describe("ConfigurationTab", () => {
       name: "Row-auto_full_compile",
     });
 
-    // Wait for the protected message to appear
     await screen.findByText("This setting is protected by server.conf, and cannot be changed.");
 
     const textInput = within(row).getByRole("textbox", {

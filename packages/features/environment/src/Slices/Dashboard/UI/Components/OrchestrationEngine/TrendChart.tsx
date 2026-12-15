@@ -63,9 +63,6 @@ export const TrendChart: React.FC<Props> = ({
   }, []);
 
   const domainMax = max === 0 ? 1 : max;
-  // The chart's plotted range extends 10% past the real max so a peak at the max value has
-  // headroom above it instead of touching the top edge - the y-axis tick still labels the real
-  // max (formatValue(max)), only the domain the line is drawn against is taller.
   const yAxisDomainMax = domainMax * 1.1;
   const lastIndex = Math.max(data.length - 1, 0);
   const chartData: Datum[] = data.map((value, index) => ({

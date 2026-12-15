@@ -32,7 +32,6 @@ export const FactsTable: React.FC<Props> = ({ facts }) => {
     setRows(updatedRows);
   };
 
-  // Ensure that the table is updated with new facts
   useEffect(() => {
     setRows(sortFactRows(facts, sort.name, sort.order));
   }, [facts, sort]);
@@ -88,7 +87,6 @@ function columnNameToIndex(columnName: string): number {
 
 export function sortFactRows(rows: FactRow[], columnName: string, direction: Order): FactRow[] {
   return [...rows].sort((a: FactRow, b: FactRow) => {
-    // sort by date
     if (columnName === "updated") {
       const aDate = coalesceDateToMin(a[columnName]);
       const bDate = coalesceDateToMin(b[columnName]);

@@ -125,15 +125,12 @@ test("GIVEN AttributeTable WHEN passed embedded attributes THEN expendable rows 
     embedded_entities: multiNestedEditable,
   });
 
-  //default embedded entity
   expect(await screen.findByRole("row", { name: "Row-bandwidth" })).toBeVisible();
 
-  //scenario to expand and hide one child
   const toggleButton = within(await screen.findByRole("row", { name: "Row-embedded" })).getByRole(
     "button"
   );
 
-  //show embedded entity
   await userEvent.click(toggleButton);
 
   const row = await screen.findByRole("row", {
@@ -141,7 +138,6 @@ test("GIVEN AttributeTable WHEN passed embedded attributes THEN expendable rows 
   });
 
   expect(row).toBeVisible();
-  //collapse embedded entity
   await userEvent.click(toggleButton);
 
   expect(row).not.toBeVisible();

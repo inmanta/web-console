@@ -74,7 +74,6 @@ describe("AttributesCard", () => {
 
     render(component);
 
-    // Check that basic attributes are displayed
     expect(screen.getByText("name")).toBeVisible();
     expect(screen.getByText("acisim")).toBeVisible();
     expect(screen.getByText("path")).toBeVisible();
@@ -82,7 +81,7 @@ describe("AttributesCard", () => {
     expect(screen.getByText("cpu_num")).toBeVisible();
     expect(screen.getByText("12")).toBeVisible();
     expect(screen.getByText("power_on")).toBeVisible();
-    expect(screen.getAllByText("false")).toHaveLength(2); // power_on and auto_start are both false
+    expect(screen.getAllByText("false")).toHaveLength(2);
     expect(screen.getByText("memory_mb")).toBeVisible();
     expect(screen.getByText("32768")).toBeVisible();
   });
@@ -92,7 +91,6 @@ describe("AttributesCard", () => {
 
     render(component);
 
-    // Check that array attributes are displayed
     expect(screen.getByText("ports")).toBeVisible();
     expect(screen.getByText("datastore_paths")).toBeVisible();
   });
@@ -102,11 +100,8 @@ describe("AttributesCard", () => {
 
     render(component);
 
-    // Check that nested object attributes are displayed
     expect(screen.getByText("config")).toBeVisible();
 
-    // The JSON content is rendered in a code editor, so we need to look for it within the code editor
-    // Find the code editor that contains the config JSON (not the array ones)
     const codeEditors = screen.getAllByTestId("code-editor-content");
     const configCodeEditor = codeEditors.find(
       (editor) =>
@@ -126,11 +121,8 @@ describe("AttributesCard", () => {
 
     render(component);
 
-    // Check that XML attributes are displayed
     expect(screen.getByText("xml_config")).toBeVisible();
 
-    // The XML content is rendered in a code editor, so we need to look for it within the code editor
-    // Find the code editor that contains the XML content
     const codeEditors = screen.getAllByTestId("code-editor-content");
     const xmlCodeEditor = codeEditors.find((editor) =>
       editor.textContent?.includes('<?xml version="1.0"?>')
@@ -163,13 +155,10 @@ describe("AttributesCard", () => {
 
     render(component);
 
-    // The card should still be rendered even with empty values
-    // Look for the card by its class
     const card = document.querySelector(".pf-v6-c-card");
     expect(card).toBeVisible();
 
-    // The description list should be empty but still present
-    // When empty, the dl element doesn't have a list role, so we look for it directly
+    // Queries the dl directly: it has no list role while empty.
     const descriptionList = document.querySelector("dl.pf-v6-c-description-list");
     expect(descriptionList).toBeVisible();
   });

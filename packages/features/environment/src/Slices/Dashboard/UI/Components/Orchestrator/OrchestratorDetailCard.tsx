@@ -24,8 +24,8 @@ const datePresenter = new CustomDatePresenter();
 
 interface LicenseValidity {
   expiry?: string;
-  // undefined when no expiry data is present at all (e.g. non-licensed editions) - only a
-  // known-false value counts as an actual problem for severity purposes.
+  // Undefined when the server reports no expiry (e.g. non-licensed editions); only false is a
+  // problem.
   isValid?: boolean;
 }
 
@@ -131,9 +131,8 @@ export const OrchestratorDetailCard: React.FC = () => {
     <Card isFullHeight>
       <CardHeader
         actions={{
-          // Default false applies a negative margin calibrated for a plain-text CardTitle;
-          // ours is taller (icon + title + subtitle), so that offset would misalign the action
-          // against it.
+          // Drops PatternFly's negative offset, calibrated for a plain-text CardTitle; this title
+          // also has an icon and a subtitle.
           hasNoOffset: true,
           actions: (
             <Label color={SEVERITY_LABEL_COLOR[severity]} isCompact>

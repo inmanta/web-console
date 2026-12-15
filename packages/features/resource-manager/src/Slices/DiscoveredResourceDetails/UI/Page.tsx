@@ -11,8 +11,10 @@ import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer"
 import { ResourceLink } from "@inmanta/web-console-ui/Components/ResourceLink";
 import { AttributesCard } from "./AttributesCard";
 
-// The wrapper is purely meant to extract the logic from the routing,
-// which cannot be tested reliably in test-environments.
+/**
+ * Reads the resource id from the route and renders the Page, so tests can render Page without
+ * routing.
+ */
 export const PageWrapper: React.FC = () => {
   const { resourceId } = useRouteParams<"DiscoveredResourceDetails">();
 

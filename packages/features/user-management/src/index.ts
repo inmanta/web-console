@@ -27,8 +27,8 @@ export const userManagementFeature: FeatureModule = {
         getLabel: () => words("userManagement.title"),
         icon: UsersIcon,
         getUrl: (routeManager) => routeManager.getUrl("UserManagement", undefined),
-        // Only for a database session (database auth, or the OIDC/JWT local login fallback).
-        // Other auth methods have external user and role management.
+        // Shows only for a database session (database auth, or the OIDC/JWT local login fallback):
+        // other auth methods manage users and roles externally.
         isVisible: (_orchestratorProvider, authHelper) =>
           !authHelper.isDisabled() && authHelper.isDatabaseSession(),
       },

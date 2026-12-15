@@ -34,11 +34,6 @@ function LocationDisplay() {
   return <div data-testid="location">{JSON.stringify(searchHelper.parse(location.search))}</div>;
 }
 
-// Each stat tile is tagged with its (unique) tone as a data-testid - the label text alone isn't
-// a safe query target, since a bar's legend row (e.g. "Failed 1") also normalizes its own direct
-// text node to exactly "Failed", colliding with the "Failed" stat tile's label. Asserting both
-// the label and the value from within the tagged tile means a mixed-up tone/label/value mapping
-// actually fails here, not just "some tile somewhere shows this number".
 function expectStatTile(
   tone: "brand" | "success" | "danger" | "warning",
   label: string,
@@ -73,14 +68,8 @@ describe("ResourcesCard", () => {
     expect(screen.getByText(words("dashboard.resourceManager.title"))).toBeVisible();
     expect(screen.getByText(words("dashboard.resourceManager.subtitle"))).toBeVisible();
 
-    // compliance: compliant 3, has_update 1, non_compliant 1, undefined 1 - wait for the
-    // resourceSummary fetch to resolve before asserting on data-dependent content.
     expect(await screen.findByText("3")).toBeVisible();
 
-    // Each tile's value is checked against its own tone+label - isDeploying.true 1,
-    // lastHandlerRun.successful 2, lastHandlerRun.failed 1, compliance.non_compliant 1 -
-    // instead of just asserting some "1" exists somewhere, which wouldn't catch a tile showing
-    // the wrong count.
     expectStatTile("brand", words("dashboard.resourceManager.deployingNow"), "1");
     expectStatTile("success", words("dashboard.resourceManager.deployedOk"), "2");
     expectStatTile("danger", words("dashboard.resourceManager.failed"), "1");
@@ -95,7 +84,6 @@ describe("ResourcesCard", () => {
     setup();
 
     expect(await screen.findAllByLabelText("LegendItem-empty")).toHaveLength(3);
-    // the legend row (color dot + count per status) is suppressed too, not just the bar itself
     expect(screen.queryByText("Compliant")).not.toBeInTheDocument();
   });
 
@@ -114,8 +102,6 @@ describe("ResourcesCard", () => {
     });
   });
 
-  // "failed" above exercises the Deploy result bar; this exercises a different bar (Blocked) to
-  // confirm the click-to-navigate wiring isn't specific to one ResourceStatusBar instance.
   it("navigates with the clicked status for a different bar (Blocked) too", async () => {
     respondWith(createMockResourceSummary());
 
@@ -136,9 +122,6 @@ describe("ResourcesCard", () => {
 
     setup();
 
-    // The icon renders on first paint with its pre-fetch fallback tone (success), so the
-    // assertion has to wait for the query to resolve and the tone to update, rather than just
-    // for the element to exist (findByTestId would resolve on the very first, pre-data render).
     await waitFor(() =>
       expect(screen.getByTestId("resource-manager-title-icon")).toHaveAttribute(
         "data-tone",
@@ -156,9 +139,6 @@ describe("ResourcesCard", () => {
 
     setup();
 
-    // The pre-fetch fallback tone is *also* success, so a bare wait on the tone would pass even
-    // if the query never resolved. Gate on the resolved tile value first to prove the fixture was
-    // actually read, then assert the tone.
     await within(screen.getByTestId("stat-tile-success")).findByText("3");
 
     expect(screen.getByTestId("resource-manager-title-icon")).toHaveAttribute(

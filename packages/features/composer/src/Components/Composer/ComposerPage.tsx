@@ -59,16 +59,14 @@ const ComposerPageContent: React.FC<Props> = ({ serviceName, instanceId, editabl
   const serviceModelsQuery = useGetServiceModels().useOneTime();
   const mainService = serviceModelsQuery.data?.find((service) => service.name === serviceName);
 
-  // The viewer also shows the instances that refer to this one; the editor doesn't, like the
-  // instance form. The query only runs with an instance id and the service.
   const instanceQuery = useGetInstanceWithRelations(
     instanceId ?? "",
     !editable,
     mainService
   ).useOneTimeNoRefetch();
 
-  // A load error only shows while there is no data yet: a failed refetch (e.g. the error view's
-  // retry or an invalidation) keeps the canvas and the user's changes.
+  // Shows a load error only while there is no data yet, so a failed refetch (the error view's
+  // retry, an invalidation) keeps the canvas and the user's changes.
   const catalog = serviceModelsQuery.data;
   const instance = instanceId ? instanceQuery.data : undefined;
 

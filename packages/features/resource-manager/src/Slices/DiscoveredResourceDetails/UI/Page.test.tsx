@@ -10,7 +10,6 @@ import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/rende
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page as ResourceDiscoveryDetailsPage } from "./Page";
 
-// Mock data for individual resource details
 const mockResourceDetails = {
   discovered_resource_id: "vcenter::VirtualMachine[lab,name=acisim]",
   discovery_resource_id: "vcenter::VirtualMachine[lab,name=acisim]",
@@ -143,7 +142,6 @@ describe("ResourceDiscoveryDetailsPage", () => {
 
     expect(await screen.findByText(mockResourceDetails.discovered_resource_id)).toBeVisible();
 
-    // Check that both resource links are present
     expect(
       screen.getByRole("link", { name: words("discoveredResources.showResource.managed") })
     ).toBeVisible();
@@ -151,8 +149,7 @@ describe("ResourceDiscoveryDetailsPage", () => {
       screen.getByRole("link", { name: words("discoveredResources.showResource.discovery") })
     ).toBeVisible();
 
-    // Check that AttributesCard is rendered
-    expect(screen.getByText("name")).toBeVisible(); // This should be in the attributes card
+    expect(screen.getByText("name")).toBeVisible();
     expect(screen.getByText("acisim")).toBeVisible();
 
     await act(async () => {
@@ -173,7 +170,6 @@ describe("ResourceDiscoveryDetailsPage", () => {
 
     await screen.findByText(mockResourceDetails.discovered_resource_id);
 
-    // Check that only managed resource link is present
     expect(
       screen.getByRole("link", { name: words("discoveredResources.showResource.managed") })
     ).toBeVisible();
@@ -199,7 +195,6 @@ describe("ResourceDiscoveryDetailsPage", () => {
 
     await screen.findByText(mockResourceDetails.discovered_resource_id);
 
-    // Check that only discovery resource link is present
     expect(
       screen.queryByRole("link", { name: words("discoveredResources.showResource.managed") })
     ).not.toBeInTheDocument();
@@ -225,7 +220,6 @@ describe("ResourceDiscoveryDetailsPage", () => {
 
     await screen.findByText(mockResourceDetails.discovered_resource_id);
 
-    // Check that no resource links are present
     expect(
       screen.queryByRole("link", { name: words("discoveredResources.showResource.managed") })
     ).not.toBeInTheDocument();

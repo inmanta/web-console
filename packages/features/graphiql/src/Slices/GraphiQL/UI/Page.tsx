@@ -15,11 +15,6 @@ import { registerGraphQLWorker } from "./graphqlWorker";
 
 registerGraphQLWorker();
 
-// ?inline tells Vite to give us the CSS as a plain string instead of injecting
-// it as a global stylesheet. We inject it ourselves (wrapped in @layer so its
-// bundled copy of Monaco CSS has lower cascade priority than the app's own
-// Monaco styles) and remove it on unmount so it never bleeds into other routes.
-
 const DEFAULT_QUERY = `{
   environments {
     edges {
@@ -86,9 +81,8 @@ export const Page: React.FC = () => {
           defaultEditorToolsVisibility="headers"
           isHeadersEditorEnabled
           defaultQuery={DEFAULT_QUERY}
-          // Only the query history, as before: GraphiQL 6 also turns on the query builder and the
-          // saved-operation collections by default. Collections live in localStorage, shared by every
-          // environment in the browser. Whether we want them is evaluated separately.
+          // Enables only the history plugin: GraphiQL 6 also enables the query builder and the
+          // saved-operation collections, which live in localStorage shared by every environment.
           plugins={[HISTORY_PLUGIN]}
         />
       </EditorContainer>
@@ -114,6 +108,5 @@ const GraphiQLGlobalStyle = createGlobalStyle`
 `;
 
 const EditorContainer = styled.div`
-  /* Offset accounts for the app top navigation bar, page title bar, and surrounding padding. */
   height: calc(100vh - 240px);
 `;

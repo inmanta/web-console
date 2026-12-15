@@ -10,9 +10,6 @@ import { OrchestrationEngineCard } from "./OrchestrationEngineCard";
 
 const server = setupTestServer();
 
-// The card fires two /api/v2/compilereport requests (total in range, failed in range) that only
-// differ by the `filter.success=false` param the failed-only query adds - branching on that lets
-// one handler serve both with distinct totals.
 function respondWith(totalCompiles: number, totalFailed: number) {
   server.use(
     http.get("/api/v2/metrics", () => HttpResponse.json({ data: mockedMetrics })),
@@ -33,8 +30,6 @@ function respondWith(totalCompiles: number, totalFailed: number) {
   );
 }
 
-// Each stat tile renders immediately with a "0"/"—" fallback before its query resolves, so the
-// value must be awaited rather than asserted on synchronously (unlike the always-present label).
 async function expectStat(testId: string, value: string, label: string): Promise<void> {
   const stat = within(screen.getByTestId(`orchestration-engine-stat-${testId}`));
 
@@ -57,8 +52,6 @@ describe("OrchestrationEngineCard", () => {
 
     await expectStat("compiles", "142", words("dashboard.orchestrationEngine.stats.compiles"));
     await expectStat("failed", "3", words("dashboard.orchestrationEngine.stats.failed"));
-    // Averages are derived from mockedMetrics's orchestrator.compile_time/compile_waiting_time
-    // series (mean of all 14 datapoints, kept to 2 decimal places rather than rounded).
     await expectStat(
       "avg-compile",
       "13.22s",
@@ -76,8 +69,6 @@ describe("OrchestrationEngineCard", () => {
 
     renderWithProviders(<OrchestrationEngineCard />);
 
-    // Asserted synchronously, right after render and before MSW's (async) responses land, so
-    // this exercises the pre-data fallback state rather than the loaded one.
     expect(
       within(screen.getByTestId("orchestration-engine-stat-compiles")).getByText("0")
     ).toBeVisible();
@@ -148,9 +139,6 @@ describe("OrchestrationEngineCard", () => {
 
     renderWithProviders(<OrchestrationEngineCard />);
 
-    // The pre-fetch fallback tone is *also* success, so a bare wait on the tone would pass even
-    // if the query never resolved. Gate on the resolved compiles count first (its fallback is
-    // "0", so seeing "142" proves the fixture was actually read), then assert the tone.
     await expectStat("compiles", "142", words("dashboard.orchestrationEngine.stats.compiles"));
 
     expect(screen.getByTestId("orchestration-engine-title-icon")).toHaveAttribute(
@@ -164,9 +152,6 @@ describe("OrchestrationEngineCard", () => {
 
     renderWithProviders(<OrchestrationEngineCard />);
 
-    // The icon renders on first paint with its pre-fetch fallback tone (success), so the
-    // assertion has to wait for the query to resolve and the tone to update, rather than just
-    // for the element to exist (findByTestId would resolve on the very first, pre-data render).
     await waitFor(() =>
       expect(screen.getByTestId("orchestration-engine-title-icon")).toHaveAttribute(
         "data-tone",

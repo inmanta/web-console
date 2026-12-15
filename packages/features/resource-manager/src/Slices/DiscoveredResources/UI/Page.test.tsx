@@ -46,12 +46,10 @@ describe("DiscoveredResourcesPage", () => {
       http.get("/api/v2/discovered", () => {
         callCount += 1;
 
-        // First call: return full dataset
         if (callCount === 1) {
           return HttpResponse.json(DiscoveredResources.discoveredResourcesResponse);
         }
 
-        // Subsequent calls (e.g., after applying a filter): return a filtered subset
         const filtered = DiscoveredResources.discoveredResourcesResponse.data.filter((item) => {
           const value = (item.values as { name?: string }).name ?? "";
 
@@ -81,21 +79,18 @@ describe("DiscoveredResourcesPage", () => {
 
     expect(rows).toHaveLength(17);
 
-    // Check that the first row shows parsed resource ID components
     expect(within(rows[0]).getByTestId("Type")).toHaveTextContent("VirtualMachine");
 
     expect(within(rows[0]).getByTestId("Agent")).toHaveTextContent("lab");
 
     expect(within(rows[0]).getByTestId("Value")).toHaveTextContent("acisim");
 
-    // Check that the details link is present
     expect(
       within(rows[0]).getByRole("link", {
         name: "Show Details",
       })
     ).toBeVisible();
 
-    // Open the filter drawer and apply a value filter
     const user = userEvent.setup();
 
     await user.click(screen.getByRole("button", { name: /filters/i }));
@@ -109,7 +104,6 @@ describe("DiscoveredResourcesPage", () => {
     });
     expect(filteredRows).toHaveLength(2);
 
-    // Check the filtered results contain expected values
     const firstValue = within(filteredRows[0]).getByTestId("Value");
     const secondValue = within(filteredRows[1]).getByTestId("Value");
     expect(firstValue.textContent + secondValue.textContent).toMatch(/ubuntu/i);

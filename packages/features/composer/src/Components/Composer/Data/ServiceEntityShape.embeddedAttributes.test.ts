@@ -232,7 +232,6 @@ describe("ServiceEntityShape with two embedded attributes of one type", () => {
       canvasState.set(card.id, card);
     };
 
-    // Created for port_b, which is locked: it goes in port_c, the attribute with room.
     const second = createCard("second", portB, parent.relationsDictionary);
 
     expect(parent.validateConnection(second, canvasState)).toBe(true);
@@ -245,7 +244,6 @@ describe("ServiceEntityShape with two embedded attributes of one type", () => {
       port_c: ["second"],
     });
 
-    // Only port_b, locked, has room left.
     expect(
       parent.validateConnection(createCard("third", portA, parent.relationsDictionary), canvasState)
     ).toBe(false);

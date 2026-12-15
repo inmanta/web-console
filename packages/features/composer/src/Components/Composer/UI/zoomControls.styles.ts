@@ -5,7 +5,6 @@ export const ZoomControlsContainer = styled.div`
   pointer-events: auto;
   max-width: 100%;
   display: flex;
-  // A last resort on a very narrow canvas, rather than running under the sidebars.
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
@@ -15,10 +14,6 @@ export const ZoomControlsContainer = styled.div`
   border-radius: var(--pf-t--global--border--radius--pill);
   filter: drop-shadow(0.05rem 0.2rem 0.2rem var(--pf-t--global--box-shadow--color--100));
 
-  // Every control is a square icon button's height, through PatternFly's own sizing: the block
-  // padding leaves exactly the control size around one line of text, whatever the variant. The
-  // Arrange menu toggle keeps its inline padding for its text; the icon buttons have none and
-  // centre their icon, so they are as wide as they are high (the button's minimum width).
   --toolbar-control--size: var(--pf-t--global--spacer--xl);
   --toolbar-control--padding-block: calc((var(--toolbar-control--size) - 1lh) / 2);
 
@@ -42,8 +37,8 @@ export const ZoomControlsContainer = styled.div`
     background: var(--pf-t--global--border--color--default);
   }
 
-  // PatternFly's slider leaves room above and below its rail for ticks and labels; the toolbar
-  // shows neither, so the slider fits in the height of a control.
+  // Fits the slider in the height of a control: PatternFly's slider leaves room above and below
+  // its rail for ticks and labels, which the toolbar doesn't show.
   .zoom-slider {
     --pf-v6-c-slider__rail--PaddingBlockStart: var(--pf-t--global--spacer--sm);
     --pf-v6-c-slider__rail--PaddingBlockEnd: var(--pf-t--global--spacer--sm);
@@ -80,15 +75,12 @@ export const ZoomControlsStrip = styled.div`
   container: zoom-strip / inline-size;
   z-index: 10;
 
-  // Narrower than the whole toolbar (about 30.5rem): no slider; the buttons still zoom.
   @container zoom-strip (max-width: 31rem) {
     .zoom-slider {
       display: none;
     }
   }
 
-  // Narrower than that (about 23rem): no dividers, only the Arrange icon (the toggle keeps its
-  // name), and less padding. The zoom percentage stays, as the only sign of the zoom level.
   @container zoom-strip (max-width: 23.5rem) {
     .arrange-label,
     .toolbar-divider {
@@ -100,7 +92,6 @@ export const ZoomControlsStrip = styled.div`
     }
   }
 
-  // Too narrow even for that (about 17rem): no zoom percentage either.
   @container zoom-strip (max-width: 17.5rem) {
     .zoom-percentage {
       display: none;

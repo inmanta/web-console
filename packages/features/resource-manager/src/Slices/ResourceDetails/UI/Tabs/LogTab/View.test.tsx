@@ -105,7 +105,6 @@ describe("ResourceLogsView", () => {
 
     expect(updatedRows).toHaveLength(1);
 
-    //sort on the second page
     await userEvent.click(screen.getByText("Timestamp"));
 
     const initialRows = await screen.findAllByRole("rowgroup", {

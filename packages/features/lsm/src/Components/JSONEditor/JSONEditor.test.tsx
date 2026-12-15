@@ -18,8 +18,6 @@ interface CodeEditorMockProps {
   editorProps: { onValidate: (markers: (typeof marker)[]) => void };
 }
 
-// The global code editor mock drops editorProps, so this one hands buttons to the test that call
-// onValidate the way Monaco does.
 vi.mock("@inmanta/web-console-ui/Components/CodeEditor", () => ({
   CodeEditor: ({ code, onChange, editorProps }: CodeEditorMockProps) => (
     <>

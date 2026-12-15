@@ -110,7 +110,6 @@ describe("ActiveFiltersSection", () => {
     await userEvent.click(screen.getByRole("button", { name: /close l2Connect/i }));
     expect(handlers.removeServiceEntityChip).toHaveBeenCalledWith("l2Connect");
 
-    // The chip shows the resolved name, not the id, but removal carries the stored id|name value.
     expect(screen.queryByText("e0f1b3d2-0000-0000-0000-000000000000")).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: /close demo-cpe-ring/i }));
     expect(handlers.removeServiceInstanceChip).toHaveBeenCalledWith(instanceValue);

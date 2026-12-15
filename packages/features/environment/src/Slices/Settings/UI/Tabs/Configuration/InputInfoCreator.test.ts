@@ -8,7 +8,6 @@ describe("InputInfoCreator", () => {
   let mockReset: Mock;
   let inputInfoCreator: InputInfoCreator;
 
-  // Helper function to create common definition structure
   const createDefinition = (
     name: string,
     type: string,
@@ -81,7 +80,6 @@ describe("InputInfoCreator", () => {
   });
 
   describe("definitionToInputInfo", () => {
-    // Helper to test input info creation with different types
     const testInputInfoCreation = (
       type: string,
       defaultValue: EnvironmentSettings.Value | EnvironmentSettings.Dict,
@@ -175,15 +173,12 @@ describe("InputInfoCreator", () => {
     });
 
     it("should handle set, update, and reset operations", async () => {
-      // Test set handler
       inputInfo.set(true);
       expect(mockSetValues).toHaveBeenCalledWith({ auto_deploy: true });
 
-      // Test update handler
       await inputInfo.update(true);
       expect(mockUpdate).toHaveBeenCalledWith("auto_deploy", true);
 
-      // Test reset when initial !== default
       inputInfo.reset();
       expect(mockReset).toHaveBeenCalledWith("auto_deploy");
     });
@@ -191,9 +186,9 @@ describe("InputInfoCreator", () => {
     it("should call setValue with default when initial equals default", () => {
       const definition = createDefinition("test_setting", "bool", false);
       const result = inputInfoCreator.create(
-        { test_setting: false }, // initial === default
+        { test_setting: false },
         { test_setting: definition },
-        { test_setting: true } // value !== default
+        { test_setting: true }
       );
       const resetInputInfo = result.test[0] as EnvironmentSettings.BooleanInputInfo;
 
@@ -205,7 +200,6 @@ describe("InputInfoCreator", () => {
       expect(inputInfo.isUpdateable({ initial: true, value: false, default: false })).toBe(true);
       expect(inputInfo.isUpdateable({ initial: true, value: true, default: false })).toBe(false);
 
-      // Complex object comparison
       const initial = { a: 1, b: 2 };
       expect(inputInfo.isUpdateable({ initial, value: { a: 1, b: 2 }, default: {} })).toBe(false);
       expect(inputInfo.isUpdateable({ initial, value: { a: 1, b: 3 }, default: {} })).toBe(true);
@@ -231,7 +225,7 @@ describe("InputInfoCreator", () => {
       const inputInfo = result.deployment[0] as EnvironmentSettings.BooleanInputInfo;
 
       expect(inputInfo.initial).toBeUndefined();
-      expect(inputInfo.value).toBe(false); // Should use default
+      expect(inputInfo.value).toBe(false);
     });
   });
 });

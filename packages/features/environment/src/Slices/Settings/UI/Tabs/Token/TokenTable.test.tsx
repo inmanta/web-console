@@ -67,9 +67,7 @@ describe("TokenTable", () => {
 
     const revokedRow = screen.getByLabelText("token-row-bbb");
     expect(within(revokedRow).getByText(words("settings.tabs.token.status.revoked"))).toBeVisible();
-    // The revocation moment is shown for revoked tokens.
     expect(within(revokedRow).getByText(datePresenter.getFull(revokedAt))).toBeVisible();
-    // An already-revoked token cannot be revoked again.
     expect(within(revokedRow).getByRole("button", { name: "revoke-bbb" })).toBeDisabled();
   });
 
@@ -90,7 +88,6 @@ describe("TokenTable", () => {
     renderWithProviders(<TokenTable />);
 
     await userEvent.click(await screen.findByRole("button", { name: "revoke-ccc" }));
-    // Confirm in the modal.
     await userEvent.click(await screen.findByRole("button", { name: "confirm-revoke" }));
 
     await waitFor(() => expect(revokedJti).toBe("ccc"));
@@ -116,7 +113,6 @@ describe("TokenTable", () => {
     await userEvent.click(await screen.findByRole("button", { name: "revoke-ddd" }));
     await userEvent.click(await screen.findByRole("button", { name: words("cancel") }));
 
-    // The row is still there and no delete was issued.
     expect(screen.getByLabelText("token-row-ddd")).toBeVisible();
     expect(deleteCalled).toBe(false);
   });

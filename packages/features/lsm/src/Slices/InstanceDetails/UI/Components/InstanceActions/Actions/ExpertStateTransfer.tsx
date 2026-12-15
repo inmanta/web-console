@@ -144,9 +144,6 @@ const ModalContent: React.FC<ModalContentProps> = ({
     setSelectedOperation(value);
   };
 
-  /**
-   * Sends the request to force the instance into the target state.
-   */
   const onSubmitForceState = (): void => {
     mutate({
       message: message,

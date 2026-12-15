@@ -17,12 +17,10 @@ export interface SetStateClickDetail {
   targetState: string;
 }
 
-/**
- * Props for the MarkdownContainer component.
- */
 interface Props {
-  text: string; // The Markdown content to be rendered.
-  webTitle: string; // The title of the web page to generate a unique Id for the mermaid elements.
+  text: string;
+  webTitle: string;
+
   /**
    * Optional callback that is invoked when a `setState` button
    * rendered by the StateTransfer plugin is clicked.
@@ -61,16 +59,12 @@ export const MarkdownContainer: React.FC<Props> = ({
   const lastProcessedText = useRef<string>("");
   const lastProcessedMd = useRef<MarkdownIt | undefined>(undefined);
 
-  // Memoize the markdown-it instance to prevent it from changing on every render
-  // This prevents the useEffect dependency array from changing unnecessarily
   const md = useMemo(() => {
     const markdownInstance = new markdownit({
       html: true,
       breaks: true,
       linkify: true,
       typographer: true,
-      // Enable syntax highlighting for fenced code blocks using highlight.js.
-      // See: https://github.com/markdown-it/markdown-it#syntax-highlighting
       highlight: (str, lang) => {
         if (lang && hljs.getLanguage(lang)) {
           try {
@@ -80,7 +74,7 @@ export const MarkdownContainer: React.FC<Props> = ({
           }
         }
 
-        // Use external default escaping
+        // An empty string makes markdown-it apply its default escaping.
         return "";
       },
     });
@@ -104,19 +98,14 @@ export const MarkdownContainer: React.FC<Props> = ({
       return;
     }
 
-    // Render markdown to HTML string (includes <pre class="mermaid"> blocks)
     const result = md.render(text);
 
-    // Also re-render when `md` changes (e.g. stateTransferDefaults updated) - otherwise
-    // newly-resolved defaults wouldn't reach the DOM when `text` itself is unchanged.
     if (text !== lastProcessedText.current || md !== lastProcessedMd.current) {
       lastProcessedText.current = text;
       lastProcessedMd.current = md;
       container.innerHTML = result;
     }
 
-    // Not gated on the innerHTML update above, so toggling disableStateTransfer alone
-    // (e.g. switching instance version) still takes effect.
     container
       .querySelectorAll<HTMLButtonElement>(".pf-v6-c-button[data-setstate-content]")
       .forEach((button) => {
@@ -137,7 +126,6 @@ export const MarkdownContainer: React.FC<Props> = ({
 
       const isZoomed = diagram.classList.contains("zoomed");
 
-      // Remove zoomed class from all other images
       container.querySelectorAll<HTMLElement>(".mermaid-diagram.zoomed").forEach((el) => {
         if (el !== diagram) {
           el.classList.remove("zoomed");
@@ -151,7 +139,6 @@ export const MarkdownContainer: React.FC<Props> = ({
       if (isZoomed) {
         diagram.classList.remove("zoomed");
         document.body.style.overflow = "";
-        // Reset SVG preserveAspectRatio when unzooming
         const svg = diagram.querySelector("svg");
         if (svg) {
           svg.removeAttribute("preserveAspectRatio");
@@ -159,7 +146,6 @@ export const MarkdownContainer: React.FC<Props> = ({
       } else {
         diagram.classList.add("zoomed");
         document.body.style.overflow = "hidden";
-        // Set preserveAspectRatio on SVG to maintain aspect ratio while scaling
         const svg = diagram.querySelector("svg");
         if (svg) {
           svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
@@ -210,7 +196,6 @@ export const MarkdownContainer: React.FC<Props> = ({
       const content = button.getAttribute("data-setstate-content") || "";
       const targetState = button.getAttribute("data-setstate-target") || "";
 
-      // Notify React consumers via callback when provided.
       if (onSetStateClick) {
         onSetStateClick({ content, targetState });
       }
@@ -244,13 +229,11 @@ export const MarkdownContainer: React.FC<Props> = ({
       });
     });
 
-    // Start observing the container for added nodes
     observer.observe(container, {
       childList: true,
       subtree: true,
     });
 
-    // Add initial event listeners
     container
       .querySelectorAll<HTMLElement>('.mermaid-diagram[data-zoomable="true"]')
       .forEach((diagram) => {
@@ -266,8 +249,6 @@ export const MarkdownContainer: React.FC<Props> = ({
     document.addEventListener("click", handleDocumentClick);
     document.addEventListener("keydown", handleKeyDown);
 
-    // Render Mermaid diagrams after the markdown HTML is in the DOM.
-    // Use a timeout to ensure the innerHTML has been applied.
     const renderTimeout = setTimeout(() => {
       renderMermaidBlocks(container, handleImageClick);
     }, 0);

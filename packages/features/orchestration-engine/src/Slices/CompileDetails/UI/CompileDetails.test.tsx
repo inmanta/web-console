@@ -97,17 +97,14 @@ describe("CompileDetails", () => {
     const started = "2023-01-01T10:00:00.000Z";
     const completed = "2023-01-01T10:00:30.000Z";
 
-    // Test with completed time
     expect(getDuration(started, completed)).toBe("30");
 
-    // Test with no completed time (should use current time)
     const now = new Date("2023-01-01T10:00:45.000Z");
     vi.useFakeTimers();
     vi.setSystemTime(now);
     expect(getDuration(started)).toBe("45");
     vi.useRealTimers();
 
-    // Test duration less than 1 second
     const startedRecent = "2023-01-01T10:00:00.000Z";
     const completedRecent = "2023-01-01T10:00:00.500Z";
     expect(getDuration(startedRecent, completedRecent)).toBe("0");

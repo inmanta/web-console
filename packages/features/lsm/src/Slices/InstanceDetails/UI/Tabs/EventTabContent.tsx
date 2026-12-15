@@ -87,7 +87,7 @@ export const EventsTabContent: React.FC<Props> = ({ selectedVersion }) => {
     (log: InstanceLog) => String(log.version) === selectedVersion
   )[0];
 
-  // When we make an update to the instance, like changing the state, it can briefly happen we don't yet have logs for the version.
+  // Shows the loading view while a just-updated version has no logs yet.
   if (!selectedVersionLogs) {
     return (
       <TabContentWrapper id="events">
@@ -98,12 +98,6 @@ export const EventsTabContent: React.FC<Props> = ({ selectedVersion }) => {
 
   const events: InstanceEvent[] = selectedVersionLogs.events;
 
-  /**
-   * Check to verify if an event row id is already expanded or not.
-   *
-   * @param {string} eventId - the event id
-   * @returns {boolean}
-   */
   const isExpanded = (eventId: string): boolean => expanded.includes(eventId);
 
   /**
@@ -140,7 +134,6 @@ export const EventsTabContent: React.FC<Props> = ({ selectedVersion }) => {
    * @returns {string} the timestamp that comes after the current one, or the current timestamp if there is no next index available.
    */
   const getNextTimestamp = (index: number): string => {
-    // We want the time difference between each row/timestamp. If we are on the last row, then there is no new row to compare against.
     if (index === events.length - 1) {
       return events[index].timestamp;
     }

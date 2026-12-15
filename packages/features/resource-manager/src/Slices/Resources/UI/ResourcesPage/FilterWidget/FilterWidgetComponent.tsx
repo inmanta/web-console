@@ -42,8 +42,6 @@ export const FilterWidgetComponent: React.FC<FilterWidgetComponentProps> = ({
     setFilter
   );
 
-  // Status changes must also set disregardDefault (it suppresses the default !orphaned view),
-  // passed as the actions' patch argument.
   const handleStatusChange = (statuses: string[]) => {
     setStrings("status", statuses, { disregardDefault: true });
   };

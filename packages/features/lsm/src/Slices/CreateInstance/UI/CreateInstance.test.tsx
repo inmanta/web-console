@@ -17,7 +17,6 @@ const axe = configureAxe({
   },
 });
 
-// Mock usePost before the test
 const postMock = vi.fn();
 vi.mock("@inmanta/web-console-core/Queries/Helpers/requestHooks", async (importActual) => {
   const actual =
@@ -154,7 +153,6 @@ describe("CreateInstance", () => {
     );
     setup(Service.withRelationsOnly);
 
-    // await for the relation input be rendered, named by the web_title of the related service
     await screen.findByPlaceholderText(
       words("common.serviceInstance.relations")(Service.EntityAnnotations.valid.web_title)
     );
@@ -200,7 +198,6 @@ describe("CreateInstance", () => {
       expect(results).toHaveNoViolations();
     });
 
-    //check if direct attributes have correct default value
     expect(screen.queryByLabelText("TextInput-string")).toHaveValue("default_string");
     expect(screen.queryByLabelText("TextInput-editableString")).toHaveValue("default_string");
     expect(screen.queryByLabelText("TextInput-string?")).toHaveValue("default_string");
@@ -235,12 +232,9 @@ describe("CreateInstance", () => {
     expect(getDictValue("DictInput-dict?")).toEqual({ default: "value" });
     expect(getDictValue("DictInput-editableDict?")).toEqual({ default: "value" });
 
-    //check if embedded entities buttons are correctly displayed
     const embedded_base = screen.getByLabelText("DictListFieldInput-embedded_base");
 
     await userEvent.click(screen.getByRole("button", { name: "embedded_base" }));
-
-    //check if direct attributes for embedded entities have correct default values
 
     await userEvent.click(within(embedded_base).getByRole("button", { name: "#1" }));
 
@@ -324,11 +318,9 @@ describe("CreateInstance", () => {
     const bandwidthField = screen.getByText("bandwidth");
     await userEvent.type(bandwidthField, "2");
 
-    // Should show dropdown instead of regular button
     const dropdownToggle = screen.getByLabelText("SubmitDropdownToggle");
     expect(dropdownToggle).toBeVisible();
 
-    // Click on an initial state option
     await userEvent.click(dropdownToggle);
     const stateOption = screen.getByLabelText("Initial-State-Option-state2");
     await userEvent.click(stateOption);

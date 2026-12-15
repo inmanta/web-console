@@ -19,8 +19,6 @@ import { OrderDependencies } from "./OrderDependencies";
 import { OrderInstanceLink } from "./OrderInstanceLink";
 import { OrderStateDetails } from "./OrderStateDetails";
 
-// Same JSON pretty-printer the AttributeClassifier uses console-wide, so config
-// and attribute payloads render with identical formatting everywhere.
 const jsonFormatter = new JsonFormatter();
 
 interface Props {

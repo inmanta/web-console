@@ -21,12 +21,11 @@ it("LookBackSlider calls callback with adequate value on apply", async () => {
 
   expect(screen.getByLabelText("LookBack-Slider")).toBeInTheDocument();
 
-  //test slider change
   await userEvent.click(screen.getByRole("slider"));
 
-  await userEvent.type(screen.getByRole("slider"), "{arrowRight}"); // to simulate changing slider, I think that's cleaner approach as patternfly slider is not actual input
+  await userEvent.type(screen.getByRole("slider"), "{arrowRight}");
 
-  await userEvent.type(screen.getByRole("slider"), "{arrowRight}"); // to simulate changing slider, I think that's cleaner approach as patternfly slider is not actual input
+  await userEvent.type(screen.getByRole("slider"), "{arrowRight}");
 
   await userEvent.click(screen.getByText("Apply"));
 
@@ -34,7 +33,6 @@ it("LookBackSlider calls callback with adequate value on apply", async () => {
   expect(screen.getByLabelText("Slider value input")).toHaveValue(3);
   expect(screen.getByLabelText("Value")).toHaveValue(3);
 
-  // test input change
   await userEvent.type(
     screen.getByLabelText("Slider value input"),
     "{selectall}{backspace}4{enter}"
@@ -47,7 +45,6 @@ it("LookBackSlider calls callback with adequate value on apply", async () => {
 
   expect(callback).toHaveBeenCalledWith(4);
 
-  //test passing value below min to the input
   await userEvent.type(
     screen.getByLabelText("Slider value input"),
     "{selectall}{backspace}0{enter}"
@@ -59,7 +56,6 @@ it("LookBackSlider calls callback with adequate value on apply", async () => {
 
   expect(callback).toHaveBeenCalledWith(1);
 
-  //test passing value above max to the input
   await userEvent.type(
     screen.getByLabelText("Slider value input"),
     "{selectall}{backspace}5{enter}"

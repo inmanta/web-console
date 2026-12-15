@@ -48,7 +48,6 @@ const DiffView: React.FC<Omit<Props, "report"> & { report: DryRun }> = ({ report
   );
 
   useEffect(() => {
-    // keep the refetching until there are still resources to check
     if (todo <= 0 && isLoading) {
       return;
     }
@@ -77,7 +76,7 @@ const DiffView: React.FC<Omit<Props, "report"> & { report: DryRun }> = ({ report
         fromLabel={words("currentState")}
         toLabel={words("modelVersion")(version)}
         onlyUnmodifiedView={
-          // The summary of the diff itself, so a diff from before the last results never reads as done.
+          // Reads todo from this diff's own summary, so an older diff never shows as compliant.
           Number(data.summary.todo) <= 0 ? <CompliantView /> : undefined
         }
       />
@@ -87,7 +86,6 @@ const DiffView: React.FC<Omit<Props, "report"> & { report: DryRun }> = ({ report
   return (
     <DiffWizard.ScrollingPageSection>
       <Stack hasGutter>
-        {/* The scope comes from the report itself, so it stays in place while the diff loads. */}
         <StackItem>
           <ReportScope report={report} diff={data?.diff} />
         </StackItem>

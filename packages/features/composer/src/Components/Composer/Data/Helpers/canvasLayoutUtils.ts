@@ -58,12 +58,10 @@ export const applyAutoLayoutToEmbeddedEntities = (
   const shapes = Array.from(canvasState.values());
   const embeddedEntities = shapes.filter((shape) => shape.entityType === "embedded");
 
-  // If there are no embedded entities, nothing to do
   if (embeddedEntities.length === 0) {
     return;
   }
 
-  // Create a position tracker and populate it with all existing shape positions
   const positionTracker = new PositionTracker(VERTICAL_SPACING, SHAPE_WIDTH, SHAPE_MIN_HEIGHT);
   shapes.forEach((shape) => {
     if (shape.entityType !== "embedded") {
@@ -73,7 +71,6 @@ export const applyAutoLayoutToEmbeddedEntities = (
     }
   });
 
-  // Group the embedded entities by the non-embedded shape that connects to them
   const embeddedByParent = new Map<string, ServiceEntityShape[]>();
   const connections = getCanvasConnections(canvasState);
 
@@ -93,7 +90,6 @@ export const applyAutoLayoutToEmbeddedEntities = (
     ]);
   });
 
-  // Position embedded entities relative to their parents
   embeddedByParent.forEach((embeddedList, parentId) => {
     const parent = canvasState.get(parentId);
     if (!parent) {
@@ -103,10 +99,8 @@ export const applyAutoLayoutToEmbeddedEntities = (
     const parentPos = parent.getPosition();
     const offsetX = parentPos.x + HORIZONTAL_SPACING;
 
-    // Sort embedded entities by their current Y position to maintain relative order
     embeddedList.sort((a, b) => a.getPosition().y - b.getPosition().y);
 
-    // Position each embedded entity, stacking them vertically
     embeddedList.forEach((embeddedEntity, index) => {
       const startY = parentPos.y + index * VERTICAL_SPACING;
       const finalY = positionTracker.findNextYPosition(
@@ -171,8 +165,8 @@ export const applyLayeredLayout = (
 
   dagre.layout(graph);
 
-  // dagre places the node centres from the origin. Keep the arranged block where it was:
-  // anchored on the root, or on the top-left corner of the shapes it arranged.
+  // Moves the arranged block back to the root, or to the top-left corner of the shapes it
+  // arranged: dagre places the node centres from the origin.
   const topLeft = (positions: Array<{ x: number; y: number }>) => ({
     x: Math.min(...positions.map(({ x }) => x)),
     y: Math.min(...positions.map(({ y }) => y)),

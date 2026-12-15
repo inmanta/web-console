@@ -182,7 +182,6 @@ describe("ComplianceCheck page", () => {
     });
     const href = link.getAttribute("href") ?? "";
 
-    // The link points at the resource details page for this resource, keeping the environment.
     expect(href).toMatch(/^\/resources\//);
     expect(decodeURIComponent(href)).toContain(notInitiallySelectedResourceId);
     expect(href).toContain(`env=${environment}`);
@@ -196,9 +195,7 @@ describe("ComplianceCheck page", () => {
 
       expect(results).toHaveNoViolations();
     });
-    // The first dryrun is selected by default
 
-    // Also verify that the option shows the selected icon
     const select = screen.getByRole("button", { name: "ReportListSelect" });
 
     await userEvent.click(select);
@@ -208,20 +205,16 @@ describe("ComplianceCheck page", () => {
     expect(options).toHaveLength(3);
     expect(options[0]).toHaveAttribute("aria-selected", "true");
 
-    // Select a different report
     await userEvent.click(options[1]);
 
-    // Verify that it's selected
     await userEvent.click(select);
 
     expect(screen.getAllByRole<HTMLButtonElement>("option")[1]).toHaveAttribute(
       "aria-selected",
       "true"
     );
-    // Go back to the first one
     await userEvent.click(screen.getAllByRole<HTMLButtonElement>("option")[0]);
 
-    // Verify that it's selected
     await userEvent.click(select);
 
     expect(screen.getAllByRole<HTMLButtonElement>("option")[0]).toHaveAttribute(
@@ -248,7 +241,6 @@ describe("ComplianceCheck page", () => {
         return HttpResponse.json({ data: Mock.pendingDryRun.id });
       })
     );
-    // Starts on an older report, to check that the new one replaces it.
     const { datePresenter } = setup(
       `&state.ComplianceCheck.report=${Mock.dryRunWithoutContext.id}`,
       EnvironmentDetails.env,
@@ -327,7 +319,6 @@ describe("ComplianceCheck page", () => {
     startDryRun();
 
     await waitFor(() => expect(testClient.isMutating()).toBe(0));
-    // Selecting the report once the dry run is done would set it in the URL, and so navigate back.
     expect(screen.getByTestId("search")).not.toHaveTextContent("report");
   });
 
@@ -386,11 +377,9 @@ describe("ComplianceCheck page", () => {
       screen.getByRole("button", { name: words("desiredState.complianceCheck.action.dryRun") })
     );
     await userEvent.click(select);
-    // The newest report is selected, so this picks the next one.
     await userEvent.click(screen.getAllByRole<HTMLButtonElement>("option")[1]);
     startDryRun();
 
-    // Enabled again once onSuccess has run; act then renders the navigation it may have started.
     await waitFor(() =>
       expect(
         screen.getByRole("button", { name: words("desiredState.complianceCheck.action.dryRun") })
@@ -525,8 +514,6 @@ describe("ComplianceCheck page", () => {
 
       await userEvent.click(await screen.findByRole("button", { name: "ReportListSelect" }));
 
-      // Instances show by the labels stored with each report. createReportScopeParts is tested in
-      // helpers.test.ts; this checks that each option shows its own scope label.
       const scopeLabels = Mock.dryRuns.map((report) => createReportScopeParts(report).label);
       const options = screen.getAllByRole("option");
 
@@ -586,7 +573,6 @@ describe("ComplianceCheck page", () => {
         screen.queryByText(words("desiredState.complianceCheck.scope.notActive"))
       ).not.toBeInTheDocument();
 
-      // The applied filter starts closed and opens with the card, with the status apart.
       expect(
         within(scope).queryByText(words("desiredState.complianceCheck.scope.row.agent"))
       ).not.toBeInTheDocument();
@@ -699,7 +685,6 @@ describe("ComplianceCheck page", () => {
       const report: DryRun = {
         ...Mock.filteredDryRun,
         resource_filter: { ...Mock.filteredDryRun.resource_filter, serviceInstance: [instance.id] },
-        // A key another client stored, which "This report's scope" keeps.
         context: {
           web_instance_labels: { [instance.id]: Mock.filteredInstanceLabel },
           other_client_key: "kept",
@@ -720,7 +705,6 @@ describe("ComplianceCheck page", () => {
       const { datePresenter } = setup("", EnvironmentDetails.env, <LeavablePage />);
 
       await openDryRunMenu();
-      // Enabled once the model version's status is known.
       await waitFor(() => expect(getReportScopeItem()).not.toHaveAttribute("aria-disabled"));
       await userEvent.click(getReportScopeItem());
 
@@ -790,7 +774,6 @@ describe("ComplianceCheck page", () => {
 
       await userEvent.hover(getReportScopeItem());
 
-      // Mock.filteredDryRun's filter has a status condition, which can't target an older model version.
       expect(await screen.findByRole("tooltip")).toHaveTextContent(
         words("resources.resourceActions.confirm.version.blockedBy.statusFilter")
       );
@@ -830,7 +813,6 @@ describe("ComplianceCheck page", () => {
           words("desiredState.complianceCheck.scope.filter.more").replace("${remaining}", "1")
         )
       ).toBeVisible();
-      // The owned flag isn't one of the collapsed values, so it is always shown.
       expect(
         within(scope).getByText(words("desiredState.complianceCheck.scope.value.owned"))
       ).toBeVisible();

@@ -179,12 +179,10 @@ describe("ServiceEntityShape order item serialization", () => {
 
     relationShape.isMarkedForDeletion = true;
 
-    // The deploy deletes the instance, so the parent's update doesn't reference it any more
     expect(parentShape.getOrderItem(canvasState)?.attributes?.database ?? null).toBeNull();
   });
 
   it("keeps a relation to an instance that isn't on the canvas", () => {
-    // Such as an instance one level further than the composer loads, or one taken off the canvas
     const relation = createMockInterServiceRelation("database", "DatabaseService");
     const parentShape = new ServiceEntityShape({
       id: "core-1",

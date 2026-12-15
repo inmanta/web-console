@@ -89,9 +89,8 @@ export const FilterWidgetComponent: React.FC<Props> = ({ filter, setFilter, stat
     setFilter
   );
 
-  // The two attribute-set filters are shown as one include/exclude control: an included set
-  // (plain label) means "not empty", an excluded set ("!label") means "empty". This mirrors the
-  // include/exclude pattern used for statuses on the Resources page.
+  // Shows the two attribute-set filters as one include/exclude control: an included set means
+  // "not empty", an excluded set ("!label") means "empty".
   const attributeSetSelected = [
     ...(filter.attributeSetNotEmpty ?? []).map((set) => prettyAttributeSet(set)),
     ...(filter.attributeSetEmpty ?? []).map((set) => invertFilter(prettyAttributeSet(set))),

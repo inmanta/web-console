@@ -46,7 +46,6 @@ export class InputInfoCreator {
 
     const groupedBySection = groupBy(inputInfos, "section");
 
-    // Return an object with sections sorted alphabetically
     return Object.keys(groupedBySection)
       .sort()
       .reduce((sortedSections, sectionName) => {

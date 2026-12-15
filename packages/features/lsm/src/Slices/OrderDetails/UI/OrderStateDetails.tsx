@@ -33,7 +33,6 @@ interface Props {
  */
 export const OrderStateDetails: React.FC<Props> = ({ state }) => {
   const { routeManager } = useContext(DependencyContext);
-  // The compile report is a page of the orchestration engine, only there when the app has it.
   const compileReportId = routeManager.has("CompileDetails") ? state.validation_compile_id : null;
 
   if (!state.failure_type && !state.reason && !compileReportId) {

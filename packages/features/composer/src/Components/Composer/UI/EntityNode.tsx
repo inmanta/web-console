@@ -53,7 +53,7 @@ export type EntityNodeType = Node<EntityNodeData, "entity">;
  */
 export const EntityNode: React.FC<NodeProps<EntityNodeType>> = ({ id, data, selected }) => {
   const { canvasState, relationsDictionary, canvasActions, editable } = useContext(ComposerContext);
-  // Only the id of the card a link is dragged from: a wider selection would re-render
+  // Selects only the id of the card a link is dragged from: a wider selection would re-render
   // every card on each pointer move.
   const linkSourceId = useConnectionStore((state) =>
     state.connection.inProgress ? state.connection.fromNode.id : null
@@ -65,13 +65,10 @@ export const EntityNode: React.FC<NodeProps<EntityNodeType>> = ({ id, data, sele
   const cardRef = useRef<HTMLDivElement>(null);
   const { shape, validationMessages, hiddenCount, hasLayers, connectionCount } = data;
   const displayName = shape.getDisplayName();
-  // Test ids go by a service's technical name, so tests don't depend on the model's titles.
   const testName = shape.getTechnicalName() ?? displayName;
   const identity = shape.getIdentity();
-  // The identity is the card's title, so it isn't listed again below it.
   const attributes = shape.getDisplayAttributes().filter(({ name }) => name !== identity?.name);
   const isReadOnly = isReadOnlyShape(shape);
-  // Only offered when the model lets the entity be linked at all; read-only cards keep it.
   const canLink = editable && (isReadOnly || shape.canHaveConnections());
   const hasActions = hasLayers || canLink;
 
@@ -109,10 +106,7 @@ export const EntityNode: React.FC<NodeProps<EntityNodeType>> = ({ id, data, sele
   };
 
   const messagesId = `entity-${id}-problems`;
-  // A card staged to be deleted only orders its delete, so its problems don't show
   const showsProblems = validationMessages.length > 0 && !shape.isMarkedForDeletion;
-  // Tooltips sit above or below the whole card so they never cover the card's content; a
-  // selected card has its toolbar above it, so there they go below.
   const tooltipPlacement: OverflowTooltipPlacement = {
     anchorRef: cardRef,
     position: selected ? "bottom" : "top",
@@ -122,7 +116,6 @@ export const EntityNode: React.FC<NodeProps<EntityNodeType>> = ({ id, data, sele
     tooltipPlacement,
     onTooltipVisibleChange: setIsTextTooltipVisible,
   };
-  // The problems take the same place as a cut-short text's tooltip, so they make way for it.
   const showMessages =
     showsProblems && !linkSourceId && !isTextTooltipVisible && (isHovered || isIssuesFocused);
 
@@ -204,7 +197,6 @@ export const EntityNode: React.FC<NodeProps<EntityNodeType>> = ({ id, data, sele
               text={kindText}
               {...textTooltipProps}
             />
-            {/* Named by its identity; an entity without one goes by its type. */}
             <OverflowText
               className={`title ${identity && !identity.value ? "is-placeholder" : ""}`}
               text={titleText}
@@ -233,7 +225,6 @@ export const EntityNode: React.FC<NodeProps<EntityNodeType>> = ({ id, data, sele
                 onFocus={() => setIsIssuesFocused(true)}
                 onBlur={() => setIsIssuesFocused(false)}
                 onKeyDown={(event) => {
-                  // Escape hides the list, without unselecting the card
                   if (event.key === "Escape" && showMessages) {
                     event.stopPropagation();
                     setIsIssuesFocused(false);
@@ -294,8 +285,8 @@ export const EntityNode: React.FC<NodeProps<EntityNodeType>> = ({ id, data, sele
             </span>
           </footer>
         )}
-        {/* React Flow only draws a line from a card with a source handle; the link action is
-            one only in the editor, so every card has this one for the lines to start from. */}
+        {/* Gives every card a source handle: React Flow only draws a line from a card that has
+            one, and the link action is one only in the editor. */}
         <Handle
           type="source"
           position={Position.Right}
@@ -316,7 +307,6 @@ export const EntityNode: React.FC<NodeProps<EntityNodeType>> = ({ id, data, sele
               <li key={message}>{message}</li>
             ))}
           </ul>
-          {/* The button is described by the list above, so the tooltip adds no description */}
           <Tooltip
             triggerRef={cardRef}
             trigger="manual"
@@ -344,8 +334,6 @@ const NodeWrapper = styled.div`
     --entity-ring: var(--pf-t--global--border--color--status--danger--default);
   }
 
-  // Staged to be deleted: a danger ring, with the attributes faded but the header readable,
-  // so the user sees what the deploy will delete and can still undo it.
   &.is-marked-for-deletion {
     --entity-ring: var(--pf-t--global--border--color--status--danger--default);
 
@@ -366,9 +354,6 @@ const NodeWrapper = styled.div`
     opacity: 0.45;
   }
 
-  // Collapsed layers: the cards hidden below are tucked under this one like a stack, each a
-  // little narrower and further down. They are drawn behind the card, so the card keeps its
-  // own ring, shadow and clipped corners.
   &.is-collapsed {
     isolation: isolate;
 
@@ -421,7 +406,6 @@ const Card = styled.div`
     box-shadow 150ms ease,
     transform 150ms ease;
 
-  // The type's colour runs down the left edge.
   &::before {
     content: "";
     position: absolute;
@@ -568,8 +552,6 @@ const Card = styled.div`
     pointer-events: none;
   }
 
-  // The whole card is the drop target of a link, but only while a link is dragged,
-  // so it doesn't get in the way of clicking and moving the card.
   .entity-target-handle {
     position: absolute;
     inset: 0;
@@ -595,8 +577,8 @@ const Toolbar = styled.div`
   box-shadow: var(--pf-t--global--box-shadow--md);
   cursor: default;
 
-  // The link action is the handle a link is dragged from, so it can't be a PF button: it is
-  // sized like the plain buttons next to it.
+  // Sizes the link handle like the plain buttons next to it: it is the React Flow handle a link
+  // is dragged from, so it can't be a PF button.
   .link-handle {
     position: static;
     transform: none;

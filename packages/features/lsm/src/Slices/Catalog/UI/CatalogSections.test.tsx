@@ -121,7 +121,6 @@ test("GIVEN CatalogSections WHEN an owner is collapsed THEN a not success label 
 
   expect(deploymentNotSuccessLabel).toBeVisible();
   expect(clusterNotSuccessLabel).not.toBeVisible();
-  // Each count follows the accessible name of its label icon.
   expect(deploymentNotSuccessLabel.textContent).toBe(
     `${getLabelName("danger")}${dnsRecordFailedCount + virtualIpFailedCount}` +
       `${getLabelName("info")}${creatingCount}` +

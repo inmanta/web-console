@@ -268,7 +268,6 @@ describe("Events Page", () => {
 
     expect(await screen.findAllByLabelText("Event table row")).toHaveLength(2);
 
-    //sort on the second page
     await userEvent.click(screen.getByText("Date"));
 
     expect(await screen.findAllByLabelText("Event table row")).toHaveLength(1);
