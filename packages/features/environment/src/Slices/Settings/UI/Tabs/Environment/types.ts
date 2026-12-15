@@ -14,7 +14,8 @@ export type OverviewDraft = Required<
 export type RepositoryDraft = Pick<FlatEnvironment, "repo_url" | "repo_branch">;
 
 /**
- * An action of the Danger zone card: clear the environment or delete it.
+ * An action of the Danger zone card. It picks the mutation the confirmation form runs and the
+ * word keys of the card row, the button and the confirmation dialog.
  */
 export type DangerZoneAction = "clear" | "delete";
 

@@ -3,6 +3,7 @@ import { useLocation } from "react-router";
 import {
   Alert,
   Button,
+  ButtonProps,
   ButtonVariant,
   Card,
   CardBody,
@@ -22,9 +23,7 @@ import { FlatEnvironment, words } from "@inmanta/web-console-core";
 import { createSearchWithUrlState } from "@inmanta/web-console-core/Common";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
-import { useGetEnvironmentSettings } from "@inmanta/web-console-core/Queries/Slices/Environment";
 import { Link } from "@inmanta/web-console-ui/Components/Link";
-import { SettingsFilter } from "../../Configuration/types";
 import { TabKey } from "../../types";
 import { DangerZoneAction } from "../types";
 import { ConfirmationForm } from "./ConfirmationForm";
@@ -47,31 +46,49 @@ export const DangerZoneCard: React.FC<Props> = ({ environment }) => {
   const { triggerModal } = useContext(ModalContext);
   const { environmentHandler } = useContext(DependencyContext);
   const isProtected = environmentHandler.useIsProtectedEnvironment();
-  const settingsData = useGetEnvironmentSettings(environmentHandler.useId()).useOneTime();
-
-  const protectionSettingsFilter: SettingsFilter = {
-    category: settingsData.data?.definition.protected_environment?.section,
-  };
 
   const openConfirmation = (action: DangerZoneAction): void => {
     triggerModal({
       title: words(`settings.environment.dangerZone.${action}.confirm.title`)(environment.name),
+      iconVariant: "danger",
       description: words(`settings.environment.dangerZone.${action}.confirm.description`),
       content: <ConfirmationForm environment={environment} action={action} />,
     });
   };
 
-  const renderActionDescription = (action: DangerZoneAction): React.ReactNode => (
-    <DescriptionList>
-      <DescriptionListGroup>
-        <DescriptionListTerm>
-          {words(`settings.environment.dangerZone.${action}.title`)}
-        </DescriptionListTerm>
-        <DescriptionListDescription>
-          {words(`settings.environment.dangerZone.${action}.description`)}
-        </DescriptionListDescription>
-      </DescriptionListGroup>
-    </DescriptionList>
+  const renderAction = (
+    action: DangerZoneAction,
+    buttonProps: Pick<ButtonProps, "variant" | "isDanger">
+  ): React.ReactNode => (
+    <CardBody>
+      <Flex
+        justifyContent={{ default: "justifyContentSpaceBetween" }}
+        alignItems={{ default: "alignItemsCenter" }}
+        flexWrap={{ default: "nowrap" }}
+      >
+        <FlexItem flex={{ default: "flex_1" }}>
+          <DescriptionList>
+            <DescriptionListGroup>
+              <DescriptionListTerm>
+                {words(`settings.environment.dangerZone.${action}.title`)}
+              </DescriptionListTerm>
+              <DescriptionListDescription>
+                {words(`settings.environment.dangerZone.${action}.description`)}
+              </DescriptionListDescription>
+            </DescriptionListGroup>
+          </DescriptionList>
+        </FlexItem>
+        <FlexItem>
+          <Button
+            {...buttonProps}
+            isDisabled={isProtected}
+            onClick={() => openConfirmation(action)}
+          >
+            {words(`settings.environment.dangerZone.${action}.action`)}
+          </Button>
+        </FlexItem>
+      </Flex>
+    </CardBody>
   );
 
   return (
@@ -97,7 +114,7 @@ export const DangerZoneCard: React.FC<Props> = ({ environment }) => {
                 pathname={pathname}
                 search={createSearchWithUrlState(search, "Settings", {
                   tab: TabKey.Configuration,
-                  filter: protectionSettingsFilter,
+                  filter: { search: "protected_environment" },
                 })}
                 buttonVariant={ButtonVariant.link}
                 isInline
@@ -109,44 +126,9 @@ export const DangerZoneCard: React.FC<Props> = ({ environment }) => {
           />
         </CardBody>
       )}
-      <CardBody>
-        <Flex
-          justifyContent={{ default: "justifyContentSpaceBetween" }}
-          alignItems={{ default: "alignItemsCenter" }}
-          flexWrap={{ default: "nowrap" }}
-        >
-          <FlexItem flex={{ default: "flex_1" }}>{renderActionDescription("clear")}</FlexItem>
-          <FlexItem>
-            <Button
-              variant="secondary"
-              isDanger
-              isDisabled={isProtected}
-              onClick={() => openConfirmation("clear")}
-            >
-              {words("settings.environment.dangerZone.clear.action")}
-            </Button>
-          </FlexItem>
-        </Flex>
-      </CardBody>
+      {renderAction("clear", { variant: "secondary", isDanger: true })}
       <Divider />
-      <CardBody>
-        <Flex
-          justifyContent={{ default: "justifyContentSpaceBetween" }}
-          alignItems={{ default: "alignItemsCenter" }}
-          flexWrap={{ default: "nowrap" }}
-        >
-          <FlexItem flex={{ default: "flex_1" }}>{renderActionDescription("delete")}</FlexItem>
-          <FlexItem>
-            <Button
-              variant="danger"
-              isDisabled={isProtected}
-              onClick={() => openConfirmation("delete")}
-            >
-              {words("settings.environment.dangerZone.delete.action")}
-            </Button>
-          </FlexItem>
-        </Flex>
-      </CardBody>
+      {renderAction("delete", { variant: "danger" })}
     </DangerCard>
   );
 };

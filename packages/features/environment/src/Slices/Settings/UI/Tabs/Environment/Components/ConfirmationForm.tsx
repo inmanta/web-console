@@ -102,7 +102,7 @@ export const ConfirmationForm: React.FC<Props> = ({ environment, action }) => {
       onSubmit={(event) => {
         event.preventDefault();
 
-        if (!isConfirmDisabled) {
+        if (!isBusy) {
           onConfirm();
         }
       }}

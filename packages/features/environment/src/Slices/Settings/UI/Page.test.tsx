@@ -139,7 +139,7 @@ describe("Settings Page", () => {
     );
   });
 
-  test("GIVEN a protected environment WHEN clicking Protection settings THEN the Configuration tab opens on the category of the protection setting", async () => {
+  test("GIVEN a protected environment WHEN clicking Protection settings THEN the Configuration tab opens on the protection setting", async () => {
     renderWithProviders(<Page />, {
       initialEntries: ["/?env=env"],
       env: {

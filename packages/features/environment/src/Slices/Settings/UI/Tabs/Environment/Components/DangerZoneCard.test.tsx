@@ -91,11 +91,9 @@ describe("DangerZoneCard", () => {
 
     const { dialog, input, confirmButton } = await openConfirmation("delete");
 
-    expect(
-      within(dialog).getByRole("heading", {
-        name: words("settings.environment.dangerZone.delete.confirm.title")(Environment.env.name),
-      })
-    ).toBeVisible();
+    expect(within(dialog).getByRole("heading")).toHaveTextContent(
+      words("settings.environment.dangerZone.delete.confirm.title")(Environment.env.name)
+    );
     expect(input).toHaveFocus();
     expect(confirmButton).toBeDisabled();
 
@@ -132,7 +130,6 @@ describe("DangerZoneCard", () => {
     const { previewA, previewB } = Environment;
 
     server.use(http.delete(`/api/v2/environment/${previewA.id}`, () => HttpResponse.json()));
-    // Delete previewA while previewB survives; previewA must be filtered out of the navigation target.
     setup(false, [previewA, previewB], previewA);
 
     const { input, confirmButton } = await openConfirmation("delete");
@@ -150,7 +147,6 @@ describe("DangerZoneCard", () => {
     const { previewA } = Environment;
 
     server.use(http.delete(`/api/v2/environment/${previewA.id}`, () => HttpResponse.json()));
-    // previewA is the only environment, so `remaining` is empty and we defer to the Provider (redirectToHome)
     setup(false, [previewA], previewA);
 
     const { input, confirmButton } = await openConfirmation("delete");
@@ -161,7 +157,6 @@ describe("DangerZoneCard", () => {
     await waitFor(() =>
       expect(screen.getByTestId("location-pathname")).toHaveTextContent("/dashboard")
     );
-    // No surviving env to select, so the current search is preserved rather than pointing at one.
     expect(screen.getByTestId("location-search")).toHaveTextContent(`?env=${previewA.id}`);
   });
 
@@ -196,11 +191,9 @@ describe("DangerZoneCard", () => {
 
     const { dialog, input, confirmButton } = await openConfirmation("clear");
 
-    expect(
-      within(dialog).getByRole("heading", {
-        name: words("settings.environment.dangerZone.clear.confirm.title")(Environment.env.name),
-      })
-    ).toBeVisible();
+    expect(within(dialog).getByRole("heading")).toHaveTextContent(
+      words("settings.environment.dangerZone.clear.confirm.title")(Environment.env.name)
+    );
 
     await userEvent.type(input, Environment.env.name);
     await userEvent.click(confirmButton);

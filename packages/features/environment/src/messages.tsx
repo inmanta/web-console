@@ -185,7 +185,7 @@ export const environmentMessages = {
   "settings.environment.dangerZone.clear.confirm.title": (environmentName: string) =>
     `Clear ${environmentName}?`,
   "settings.environment.dangerZone.clear.confirm.description":
-    "All data in this environment is removed. The environment and its settings stay.",
+    "This can't be undone. Everything in this environment is removed and it goes back to its initial state. Only its configuration settings are kept.",
   "settings.environment.dangerZone.clear.confirm.action": "Clear environment",
   "settings.environment.dangerZone.delete.title": "Delete environment",
   "settings.environment.dangerZone.delete.description":
@@ -194,7 +194,7 @@ export const environmentMessages = {
   "settings.environment.dangerZone.delete.confirm.title": (environmentName: string) =>
     `Delete ${environmentName}?`,
   "settings.environment.dangerZone.delete.confirm.description":
-    "The environment and all of its data are deleted permanently.",
+    "This can't be undone. The environment and all of its data are deleted permanently.",
   "settings.environment.dangerZone.delete.confirm.action": "Delete environment",
   "settings.environment.dangerZone.confirm.prompt": (environmentName: string) => (
     <>
