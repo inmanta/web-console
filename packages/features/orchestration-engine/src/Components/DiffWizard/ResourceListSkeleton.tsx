@@ -10,7 +10,7 @@ const ROW_NAME_WIDTHS = ["70%", "55%", "80%", "60%", "75%", "50%", "65%", "72%",
 
 /**
  * The resource list while the diff loads: the same compact table as the list, with a status
- * group header and rows of loading placeholders for the status letter, the name and the type and
+ * group header and rows of loading placeholders for the status icon, the name and the type and
  * agent line.
  *
  * @returns {React.FC} The loading resource list
@@ -30,7 +30,7 @@ export const ResourceListSkeleton: React.FC = () => (
       {ROW_NAME_WIDTHS.map((nameWidth, index) => (
         <Tr key={index}>
           <Td modifier="fitContent">
-            <Skeleton fontSize="sm" width="1.5rem" />
+            <Skeleton fontSize="sm" width="1.125rem" />
           </Td>
           <Td>
             {/* As high as the name and the smaller type and agent line of a listed resource. */}

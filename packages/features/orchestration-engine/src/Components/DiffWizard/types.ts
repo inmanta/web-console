@@ -1,4 +1,3 @@
-import { LabelProps } from "@patternfly/react-core";
 import { Diff } from "@inmanta/web-console-core";
 
 export interface Item {
@@ -38,11 +37,14 @@ const RESOURCE_LIST_STATUSES: Record<Diff.Status, true> = {
 /** The order of the status groups in the resource list, changes first. */
 export const RESOURCE_LIST_STATUS_ORDER = Object.keys(RESOURCE_LIST_STATUSES) as Diff.Status[];
 
+/** The colors of the diff statuses, one of the PatternFly label colors. */
+export type DiffStatusColorGroup = "orange" | "blue" | "green";
+
 /**
- * The color of the label for each diff status: changes orange, the statuses the diff couldn't be
- * determined for blue, unmodified green.
+ * The color of each diff status, for its icon and label: changes orange, the statuses the diff
+ * couldn't be determined for blue, unmodified green.
  */
-export const DIFF_STATUS_LABEL_COLORS: Record<Diff.Status, LabelProps["color"]> = {
+export const DIFF_STATUS_COLOR_GROUPS: Record<Diff.Status, DiffStatusColorGroup> = {
   modified: "orange",
   added: "orange",
   deleted: "orange",
