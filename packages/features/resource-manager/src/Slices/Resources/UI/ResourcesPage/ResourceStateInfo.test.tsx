@@ -1,5 +1,5 @@
 import { screen } from "@testing-library/react";
-import type { Resource } from "@inmanta/web-console-core";
+import { type Resource, words } from "@inmanta/web-console-core";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ResourceStateInfo } from "./ResourceStateInfo";
 import type { ResourceRow } from "./ResourcesTableRow";
@@ -23,12 +23,17 @@ function makeRow(status: Partial<Resource.ResourceState> = {}): ResourceRow {
   };
 }
 
+const lastDeployed = words("resources.popover.lastDeployed");
+const never = words("resources.popover.neverDeployed");
+
 describe("ResourceStateInfo", () => {
   it("shows the date of the last deploy", () => {
     renderWithProviders(<ResourceStateInfo row={makeRow()} />);
 
-    expect(screen.getByText(/Last deployed:/)).toHaveTextContent(/2026\/04\/17/);
-    expect(screen.queryByText(/Never/)).not.toBeInTheDocument();
+    expect(screen.getByText(lastDeployed.trim(), { exact: false })).toHaveTextContent(
+      /2026\/04\/17/
+    );
+    expect(screen.queryByText(never)).not.toBeInTheDocument();
   });
 
   it.each([null, undefined])(
@@ -38,7 +43,9 @@ describe("ResourceStateInfo", () => {
         <ResourceStateInfo row={makeRow({ lastHandlerRun: "NEW", lastHandlerRunAt })} />
       );
 
-      expect(screen.getByText(/Last deployed:/)).toHaveTextContent("Last deployed: Never");
+      expect(screen.getByText(lastDeployed.trim(), { exact: false })).toHaveTextContent(
+        lastDeployed + never
+      );
       expect(screen.queryByText(/Invalid Date/)).not.toBeInTheDocument();
     }
   );
@@ -49,7 +56,9 @@ describe("ResourceStateInfo", () => {
     );
 
     expect(screen.getByText("Orphan")).toBeVisible();
-    expect(screen.getByText(/Last deployed:/)).toHaveTextContent("Last deployed: Never");
+    expect(screen.getByText(lastDeployed.trim(), { exact: false })).toHaveTextContent(
+      lastDeployed + never
+    );
     expect(screen.queryByText(/Invalid Date/)).not.toBeInTheDocument();
   });
 });
