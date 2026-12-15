@@ -1,28 +1,29 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Flex, FlexItem, FormGroup, FormSelect, FormSelectOption } from "@patternfly/react-core";
-import styled from "styled-components";
 import { words } from "@inmanta/web-console-core";
 import { resolveUnitConfig } from "@inmanta/web-console-core/Domain/Unit";
 import { UnitFormInput } from "@inmanta/web-console-ui/Components/UnitInput";
 
 const ONE_HOUR_SECONDS = 60 * 60;
 const ONE_DAY_SECONDS = 24 * ONE_HOUR_SECONDS;
-const THIRTY_DAYS_SECONDS = 30 * ONE_DAY_SECONDS;
-const ONE_YEAR_SECONDS = 365 * ONE_DAY_SECONDS;
 
-// The default preselected lifetime for newly created tokens.
+// The lifetime preselected for a new token.
 export const DEFAULT_EXPIRY_SECONDS = 7 * ONE_DAY_SECONDS;
 
-// Preset token lifetimes in seconds; the empty option means no explicit expiry.
-const EXPIRY_OPTIONS: { seconds: number; label: string }[] = [
-  { seconds: ONE_HOUR_SECONDS, label: "1 hour" },
-  { seconds: ONE_DAY_SECONDS, label: "1 day" },
-  { seconds: DEFAULT_EXPIRY_SECONDS, label: "7 days" },
-  { seconds: THIRTY_DAYS_SECONDS, label: "30 days" },
-  { seconds: ONE_YEAR_SECONDS, label: "1 year" },
+// The preset lifetimes in seconds, in the order of the select.
+const EXPIRY_PRESETS = [
+  { seconds: ONE_HOUR_SECONDS, label: () => words("settings.tabs.token.expiry.oneHour") },
+  { seconds: ONE_DAY_SECONDS, label: () => words("settings.tabs.token.expiry.oneDay") },
+  { seconds: DEFAULT_EXPIRY_SECONDS, label: () => words("settings.tabs.token.expiry.sevenDays") },
+  { seconds: 30 * ONE_DAY_SECONDS, label: () => words("settings.tabs.token.expiry.thirtyDays") },
+  { seconds: 365 * ONE_DAY_SECONDS, label: () => words("settings.tabs.token.expiry.oneYear") },
 ];
 
-// Custom-entry unit config: a plain duration in seconds, displayed in days by default.
+// The select values of the choices that are not a preset lifetime.
+const NEVER = "";
+const CUSTOM = "custom";
+
+// A duration in seconds, shown in days until the user picks another unit.
 const CUSTOM_CONFIG_RESULT = resolveUnitConfig({ web_unit: "s", web_unit_display: "d" }, "int");
 
 if (!CUSTOM_CONFIG_RESULT.ok) {
@@ -38,82 +39,68 @@ interface Props {
 }
 
 /**
- * Labeled expiry editor for the create-token form: preset lifetimes plus a custom amount + unit entry.
- * Emits the effective lifetime in seconds through onChange, or null when no (valid) expiry is set.
- * Reports through onValidityChange whether the custom entry currently has a validation error, so
- * the caller can gate submission on it — a blank custom entry is valid (it just means "never").
+ * The Expires after field of the create-token form: preset lifetimes, Never, and a custom amount
+ * with a unit. The custom amount starts blank each time Custom is picked, and a blank amount is
+ * invalid: Never is the choice for a token that never expires.
  *
+ * @props {Props} props - The props of the component.
+ *  @prop {function} onChange - Called with the lifetime in seconds, or null when the token
+ *    never expires or the custom amount is blank or invalid.
+ *  @prop {function} onValidityChange - Called with false while the custom amount is blank or
+ *    invalid, and with true once it is valid or another choice is picked.
+ *  @prop {boolean} isDisabled - Whether the inputs are disabled.
  * @returns {React.FC<Props>} The expiry input.
  */
 export const ExpiryInput: React.FC<Props> = ({ onChange, onValidityChange, isDisabled }) => {
   const [choice, setChoice] = useState(String(DEFAULT_EXPIRY_SECONDS));
-  const [customValue, setCustomValue] = useState<number | bigint | null>(null);
-  const [isCustomValid, setIsCustomValid] = useState(true);
 
-  const isValid = choice !== "custom" || isCustomValid;
-
-  useEffect(() => {
-    onValidityChange(isValid);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isValid]);
-
-  const selectPreset = (value: string) => {
+  const selectChoice = (value: string) => {
     setChoice(value);
-    onChange(value === "" || value === "custom" ? null : Number(value));
+    onChange(value === NEVER || value === CUSTOM ? null : Number(value));
+    onValidityChange(value !== CUSTOM);
   };
 
-  const selectCustom = (value: number | bigint | null) => {
-    setCustomValue(value);
-    onChange(value === null ? null : Number(value));
+  const changeCustomAmount = (seconds: number | bigint | null) => {
+    onChange(seconds === null ? null : Number(seconds));
+    onValidityChange(seconds !== null);
   };
 
   return (
-    <StyledFormGroup label={words("settings.tabs.token.expiry")} fieldId="token-expiry">
-      <Flex gap={{ default: "gapSm" }} flexWrap={{ default: "nowrap" }}>
-        <FlexItem>
+    <Flex alignItems={{ default: "alignItemsFlexStart" }}>
+      <FlexItem>
+        <FormGroup label={words("settings.tabs.token.expiry")} fieldId="token-expiry">
           <FormSelect
             id="token-expiry"
             value={choice}
-            onChange={(_event, value) => selectPreset(value)}
+            onChange={(_event, value) => selectChoice(value)}
             isDisabled={isDisabled}
           >
-            <FormSelectOption value="" label={words("settings.tabs.token.expiry.never")} />
-            {EXPIRY_OPTIONS.map((option) => (
+            {EXPIRY_PRESETS.map((preset) => (
               <FormSelectOption
-                key={option.seconds}
-                value={String(option.seconds)}
-                label={option.label}
+                key={preset.seconds}
+                value={String(preset.seconds)}
+                label={preset.label()}
               />
             ))}
-            <FormSelectOption value="custom" label={words("settings.tabs.token.expiry.custom")} />
+            <FormSelectOption value={NEVER} label={words("settings.tabs.token.expiry.never")} />
+            <FormSelectOption value={CUSTOM} label={words("settings.tabs.token.expiry.custom")} />
           </FormSelect>
+        </FormGroup>
+      </FlexItem>
+      {choice === CUSTOM && (
+        <FlexItem>
+          <UnitFormInput
+            attributeName="token-expiry-custom"
+            label={words("settings.tabs.token.expiry.customLifetime")}
+            attributeValue={null}
+            isOptional={false}
+            config={CUSTOM_CONFIG}
+            bounds={{ gt: 0 }}
+            shouldBeDisabled={isDisabled}
+            handleInputChange={changeCustomAmount}
+          />
         </FlexItem>
-        {choice === "custom" && (
-          <UnlabeledFlexItem>
-            <UnitFormInput
-              attributeName="token-expiry-custom"
-              label=""
-              attributeValue={customValue}
-              isOptional
-              config={CUSTOM_CONFIG}
-              bounds={{ gt: 0 }}
-              shouldBeDisabled={isDisabled}
-              handleInputChange={(value) => selectCustom(value)}
-              onValidityChange={setIsCustomValid}
-            />
-          </UnlabeledFlexItem>
-        )}
-      </Flex>
-    </StyledFormGroup>
+      )}
+    </Flex>
   );
 };
-
-const StyledFormGroup = styled(FormGroup)`
-  --pf-v6-c-form--m-horizontal__group-label--md--GridColumnWidth: 16rem;
-`;
-
-// UnitFormInput renders its own (unused, label="") FormGroup, which otherwise inherits the
-// horizontal-form label-column width above and reserves that as blank space before its control.
-const UnlabeledFlexItem = styled(FlexItem)`
-  --pf-v6-c-form--m-horizontal__group-label--md--GridColumnWidth: 0px;
-`;
