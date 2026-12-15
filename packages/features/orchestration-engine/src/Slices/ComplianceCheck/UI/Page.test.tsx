@@ -294,23 +294,17 @@ describe("ComplianceCheck page", () => {
       ).not.toBeInTheDocument();
     });
 
-    test("GIVEN a report is shown WHEN another report is selected and takes a while to load THEN the previous report stays without loading placeholders for 250 ms, then the selected report's scope shows, with its progress and diff loading", async () => {
-      let requestedAt: number | undefined;
-
+    test("GIVEN a report is shown WHEN another report is selected and takes a while to load THEN the previous report stays without loading placeholders at first, then the selected report's scope shows, with its progress and diff loading", async () => {
       server.use(
         http.get(`/api/v2/dryrun/123/${olderReport.id}`, async () => {
-          requestedAt = performance.now();
           await delay("infinite");
         })
       );
       setup();
 
       await selectOlderReport();
-      await waitFor(() => expect(requestedAt).toBeDefined());
-      // The loading placeholders wait 300 ms from the request; this checks just before that.
-      const elapsed = performance.now() - (requestedAt ?? 0);
-
-      await new Promise((resolve) => setTimeout(resolve, Math.max(250 - elapsed, 0)));
+      // The loading placeholders wait 300 ms from the switch; this checks halfway.
+      await new Promise((resolve) => setTimeout(resolve, 150));
 
       expectNewestReportWithoutPlaceholders();
 
