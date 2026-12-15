@@ -27,21 +27,6 @@ import {
   projectNodes,
 } from "./graphqlSuggestions";
 
-/**
- * The suggestions hook: one entry point (`useSuggestedValues`) that turns a field's suggestion
- * annotation into a normalized `{ label, value }[]`, across all three flavors:
- *
- *   literal      values inline from the annotation (no fetch)
- *   parameters   fetch `/api/v1/parameter/<name>` (REST); the name may carry ${...} refs
- *   graphql      build + run a GraphQL query, project each node into label/value
- *
- * Before any fetch it resolves the suggestion's ${...} references (context vars + cascading
- * ${form.*}/${self.*}); the resolved name/query is the React Query key, an unresolvable ref
- * disables the fetch, an unresolved field dependency sets `hasUnresolvedDependency` (the field
- * stays editable, we only surface a hint), and a broken annotation surfaces as `modelError`
- * (never fetched).
- */
-
 interface ResponseData {
   parameter?: { metadata?: { values?: unknown } };
 }
@@ -142,15 +127,12 @@ export const useSuggestedValues = (
   const { environmentHandler } = useContext(DependencyContext);
   const env = environmentHandler.useId();
   const get = useGet(env)<ResponseData>;
-  // Fill `${environment}` with the active env UUID (FE-supplied, not form-derived);
-  // it overrides any caller value so an author can scope roots like `resources`
-  // without knowing the id.
+  // Overrides any caller `environment` with the active environment id, so an author can
+  // scope roots like `resources` without knowing the id.
   const resolvedVariables: SuggestionVariables = { ...suggestionVariables, environment: env };
 
-  // The `${...}` references a suggestion declares are structural: they change only with the
-  // annotation, never with the form's values. Memoize them so this parsing runs once per
-  // suggestion instead of on every keystroke across every field. Kept before the early returns
-  // below so the hook order stays stable.
+  // Parses the references once per suggestion: they change only with the annotation, not on
+  // every keystroke.
   const references = useMemo(() => collectSuggestionReferences(suggestions), [suggestions]);
 
   if (!suggestions) {
@@ -170,7 +152,6 @@ export const useSuggestedValues = (
   if (suggestions.type === "literal") {
     return {
       useOneTime: () => {
-        // Static for the field's lifetime; memoize once for a stable reference.
         const data = useMemo(() => normalizeSuggestions(suggestions.values), []);
 
         return {
@@ -211,9 +192,6 @@ export const useSuggestedValues = (
 
     const unsupportedPaths = getUnsupportedPaths(graphqlQuery);
     const invalidFilterKeys = getInvalidFilterKeys(graphqlQuery);
-    // Broken annotations (unknown/unsupported reference, non-navigational projection,
-    // filter key that isn't a valid GraphQL field name) are model errors: reported
-    // separately and never fetched.
     const modelError =
       referenceError ??
       (unsupportedPaths.length > 0
@@ -225,14 +203,12 @@ export const useSuggestedValues = (
     return {
       useOneTime: () => {
         const queryString = buildSuggestionQuery(graphqlQuery, substitution);
-        // Debounce so a filter fed by a typed field re-queries on settle rather
-        // than on every keystroke; the resolved query is the cache key.
         const debouncedQuery = useDebounce(queryString, 500);
         const execute = useGraphQLRequest();
 
         const query = useQuery({
           queryKey: getGraphQLSuggestionsKey.single(graphqlQuery.root, [debouncedQuery, env]),
-          // The query is built from the model's annotations at runtime, so codegen can't type its result.
+          // Runs the runtime-built query untyped: codegen only types static documents.
           queryFn: () =>
             execute(
               new TypedDocumentString<Record<string, unknown>, Record<string, never>>(
@@ -241,23 +217,15 @@ export const useSuggestedValues = (
             ),
           select: (data) =>
             normalizeSuggestions(projectNodes(extractNodes(data, graphqlQuery.root), graphqlQuery)),
-          // Gate with `enabled` (not an early return) so hook order stays stable. A
-          // reference the form cannot provide yet (a create-form `${instance_id}`, or a
-          // cascading source without a value) disables the query.
           enabled: isResolvable && !modelError,
-          // Keep the previous source's options while the new ones load, so the shown label
-          // doesn't flash to its raw value between a source change and the refreshed list.
+          // Keeps the previous source's options while the new ones load, so the shown label
+          // doesn't flash to its raw value.
           placeholderData: keepPreviousData,
-          // The resolved query string is the freshness boundary: identical query = identical
-          // result for the form's lifetime. Marking it fresh stops a background refetch when a
-          // second field subscribes to the same key, which would otherwise toggle `isFetching`
-          // on the shared cache entry and flash every field sharing that query.
+          // Keeps results fresh for the form's lifetime: a refetch on a second subscriber would
+          // toggle the shared `isFetching` and flash every field on this query.
           staleTime: Infinity,
         });
 
-        // A source change has not reached the query until the debounce settles: during that
-        // window the resolved query differs from the one being fetched, so its cached data is
-        // stale. Combined with the query's own `isFetching`, this is the field's "busy" window.
         const isRefreshing = queryString !== debouncedQuery;
 
         return { ...query, modelError, hasUnresolvedDependency, isRefreshing };
@@ -271,9 +239,6 @@ export const useSuggestedValues = (
   return {
     useOneTime: () => {
       const resolvedName = isResolvable ? substituteVariables(parameterName, substitution) : "";
-      // Debounce values typed into a field (`${identifying_attribute}`, a cascading
-      // source) so they re-query on settle; the seeded first value keeps static names
-      // instant.
       const debouncedName = useDebounce(resolvedName, 500);
 
       const query = useQuery({
@@ -281,19 +246,14 @@ export const useSuggestedValues = (
         queryFn: () => get(`/api/v1/parameter/${debouncedName}`),
         select: (data) => normalizeSuggestions(data.parameter?.metadata?.values),
         enabled: debouncedName !== "",
-        // Keep the previous source's options while the new ones load, so the shown label
-        // doesn't flash to its raw value between a source change and the refreshed list.
+        // Keeps the previous source's options while the new ones load, so the shown label
+        // doesn't flash to its raw value.
         placeholderData: keepPreviousData,
-        // The resolved parameter name is the freshness boundary: identical name = identical
-        // result for the form's lifetime. Marking it fresh stops a background refetch when a
-        // second field subscribes to the same key, which would otherwise toggle `isFetching`
-        // on the shared cache entry and flash every field sharing that query.
+        // Keeps results fresh for the form's lifetime: a refetch on a second subscriber would
+        // toggle the shared `isFetching` and flash every field on this query.
         staleTime: Infinity,
       });
 
-      // A source change has not reached the query until the debounce settles: during that
-      // window the resolved name differs from the one being fetched, so its cached data is
-      // stale. Combined with the query's own `isFetching`, this is the field's "busy" window.
       const isRefreshing = resolvedName !== debouncedName;
 
       return { ...query, modelError, hasUnresolvedDependency, isRefreshing };

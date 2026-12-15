@@ -68,9 +68,8 @@ describe("resolveUnitField", () => {
   });
 
   test("GIVEN a confloat-shaped validation_parameters (validation_type not modeled) WHEN resolved THEN bounds are still extracted", () => {
-    // `pydantic.confloat` isn't a validation_type the AttributeValidation union models at all
-    // (see resolveUnitField.ts's comment) — cast past the union to simulate what the backend can
-    // still send at runtime.
+    // The AttributeValidation union doesn't model `pydantic.confloat`; the cast simulates what the
+    // backend can still send.
     const confloatAttribute = {
       ...attribute({ type: "float" }),
       attribute_annotations: { web_presentation: "unit", web_unit: "B" },

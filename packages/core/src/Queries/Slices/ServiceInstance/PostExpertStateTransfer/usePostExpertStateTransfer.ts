@@ -11,9 +11,6 @@ import { usePost } from "@inmanta/web-console-core/Queries/Helpers";
 import { getInstanceKey } from "../GetInstance";
 import { getInstanceLogsKey } from "../GetInstanceLogs";
 
-/**
- * Required attributes to construct the post request to force update the state of an instance in Expert mode
- */
 interface PostExpertStateTransfer {
   message: string;
   current_version: ParsedNumber;

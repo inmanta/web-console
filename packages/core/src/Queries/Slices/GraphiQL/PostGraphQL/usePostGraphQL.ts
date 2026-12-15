@@ -50,8 +50,7 @@ export const usePostGraphQL = (
       const headers = createHeaders({ env });
       headers.set("Content-Type", "application/json");
 
-      // GraphiQL passes variables as a raw JSON string from the editor.
-      // graphql-core expects a dict, not a string — parse it here.
+      // Parses the editor's raw JSON variables string: graphql-core expects an object.
       const parsedVariables =
         typeof variables === "string"
           ? variables.trim()

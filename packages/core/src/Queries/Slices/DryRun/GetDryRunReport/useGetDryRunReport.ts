@@ -5,16 +5,10 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { useGet } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * Report interface for the dry run report API response
- */
 interface Response {
   data: DryRunReport;
 }
 
-/**
- * Return signature of the useGetDryRunReport React Query hook
- */
 interface GetDryRunReport {
   useOneTime: (version: string, reportId: string) => UseQueryResult<DryRunReport, Error>;
 }

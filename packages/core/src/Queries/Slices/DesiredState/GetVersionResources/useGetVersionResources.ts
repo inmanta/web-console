@@ -12,18 +12,12 @@ import {
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 import { getVersionResourcesUrl } from "./getVersionResourcesUrl";
 
-/**
- * Interface for the API response containing the resources data
- */
 interface Result {
   data: Resource.FromVersionResource[];
   links: Pagination.Links;
   metadata: Pagination.Metadata;
 }
 
-/**
- * interface of Data that the useGetVersionResources React Query returns if successful
- */
 interface QueryResponse extends Result {
   handlers: Pagination.Handlers;
 }
@@ -39,9 +33,6 @@ export interface GetVersionResourcesParams {
   currentPage: CurrentPage;
 }
 
-/**
- * Return signature of the useGetVersionResources React Query hook
- */
 interface GetVersionResources {
   useContinuous: () => UseQueryResult<QueryResponse, Error>;
 }

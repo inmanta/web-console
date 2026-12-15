@@ -1,8 +1,7 @@
 type Value = "1" | "5" | "20" | "50" | "100" | "250";
 
-// User-facing page-size pickers (PaginationWidget) source their options from this list only, so
-// adding "1"/"5" to Value/listOfValues below (for count-only/latest-few queries that don't need a
-// real page of results) doesn't add them as selectable options anywhere in the app.
+// The sizes the page-size pickers (PaginationWidget) offer. "1" and "5" in Value are left out:
+// only count-only and latest-few queries use them.
 export const PaginationPageSizes = [
   { title: "20", value: 20 },
   { title: "50", value: 50 },

@@ -3,9 +3,6 @@ import { Environment } from "@inmanta/web-console-core";
 import { REFETCH_INTERVAL, useGetWithoutEnv } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * Return Signature of the useGetEnvironments React Query
- */
 interface GetEnvironments {
   useOneTime: (hasDetails?: boolean) => UseQueryResult<Environment[], Error>;
   useContinuous: (hasDetails?: boolean) => UseQueryResult<Environment[], Error>;

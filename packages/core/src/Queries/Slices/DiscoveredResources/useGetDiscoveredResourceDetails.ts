@@ -5,16 +5,10 @@ import { useGet, REFETCH_INTERVAL } from "@inmanta/web-console-core/Queries/Help
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 import type { DiscoveredResource } from "./useGetDiscoveredResources";
 
-/**
- * DiscoveredResource interface for the resource details API response
- */
 interface Response {
   data: DiscoveredResource;
 }
 
-/**
- * Return signature of the useGetDiscoveredResourceDetails React Query hook
- */
 interface GetDiscoveredResourceDetails {
   useContinuous: (id: string) => UseQueryResult<DiscoveredResource, Error>;
 }

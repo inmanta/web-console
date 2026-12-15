@@ -21,9 +21,6 @@ export interface GetResourceHistoryParams {
   };
 }
 
-/**
- * Interface for the raw API response body containing history data and pagination info
- */
 interface ResponseBody {
   data: ResourceHistory[];
   links: Pagination.Links;
@@ -37,9 +34,6 @@ export interface ResourceHistoryResponse extends ResponseBody {
   handlers: Pagination.Handlers;
 }
 
-/**
- * Return signature of the useGetResourceHistory React Query hook
- */
 interface GetResourceHistory {
   useOneTime: () => UseQueryResult<ResourceHistoryResponse, Error>;
 }

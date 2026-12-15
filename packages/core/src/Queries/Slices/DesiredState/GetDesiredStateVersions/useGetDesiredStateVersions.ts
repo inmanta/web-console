@@ -6,9 +6,6 @@ import { DesiredStateVersion } from "@inmanta/web-console-core/Domain/DesiredSta
 import { useGet } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * The response of the desired state endpoint.
- */
 interface Response {
   data: DesiredStateVersion[];
   links: Pagination.Links;
@@ -34,7 +31,7 @@ export const useGetDesiredStateVersions = (): UseInfiniteQueryResult<
     initialPageParam: `limit=${PageSize.initial.value}&sort=version.desc`,
     getNextPageParam: (lastPage) => lastPage.links.next?.split("?")[1],
     select: (data) => data.pages.flatMap((page) => page.data),
-    // A refetch reloads every loaded page, so it doesn't happen on each return to the window.
+    // Skips the refetch on window focus: a refetch reloads every loaded page.
     refetchOnWindowFocus: false,
   });
 };

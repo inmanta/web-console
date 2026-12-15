@@ -55,7 +55,6 @@ export class AttributeInputConverterImpl implements AttributeInputConverter {
     } else if (inputType === "bool") {
       return null;
     } else {
-      // Use empty string for the empty state when it's not a boolean, for booleans it's handled differently
       return "";
     }
   }
@@ -129,7 +128,6 @@ export class AttributeResultConverterImpl implements AttributeResultConverter {
         parsedValue = JSON.parse(value);
       }
     } catch (_error) {
-      // Let the backend validate for now
       parsedValue = value;
     }
 
@@ -167,12 +165,12 @@ export class AttributeResultConverterImpl implements AttributeResultConverter {
       return attributesAfterChanges;
     }
 
-    // Make sure that we include values of nested embedded entities when checking the difference if only a part of them has changed
-    // Otherwise a partial update might not be valid or might remove previously set nested attributes
+    // Merges into the original attributes, so a nested embedded entity with one changed attribute is
+    // sent whole: a partial nested update may be invalid or drop the nested attributes it leaves out.
     const richDiff = cloneDeep(originalAttributes);
 
     merge(richDiff, attributesAfterChanges);
-    // Don't include changes from undefined to null, but allow setting a value explicitly to null
+    // Leaves out attributes that go from undefined to null; a set value changed to null is kept.
     const changedAttributeNames = Object.keys(richDiff).filter(
       (attributeName) =>
         !(originalAttributes[attributeName] === undefined && richDiff[attributeName] === null) &&

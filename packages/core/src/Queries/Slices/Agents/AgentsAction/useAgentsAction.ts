@@ -15,9 +15,6 @@ import { getAgentKey } from "../GetAgents/useGetAgents";
 export type AgentsBulkAction =
   "pause" | "unpause" | "keep_paused_on_resume" | "unpause_on_resume" | "remove_all_agent_venvs";
 
-/**
- * Interface for the bulk agents action parameters
- */
 interface AgentsActionParams {
   action: AgentsBulkAction;
 }

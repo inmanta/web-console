@@ -15,9 +15,8 @@ interface UsePaginatedTableOptions<TFilter = undefined, TSort extends string = s
 }
 
 /**
- * Note: sort and filter URL state is purely reactive — no params are written
- * to the URL unless setSort/setFilter are explicitly called by the consumer.
- * Unused return values have no side effects.
+ * Reads the page, page size, filter and sort of a paginated table from the URL state. Writes
+ * nothing to the URL until the consumer calls a setter.
  */
 export function usePaginatedTable<TFilter = undefined, TSort extends string = string>({
   route,
@@ -37,8 +36,8 @@ export function usePaginatedTable<TFilter = undefined, TSort extends string = st
     route,
   });
 
-  // Reset to page 1 only when sort or filter actually changes, not on mount.
-  // This keeps your page when you come back to it (e.g. the browser back button).
+  // Resets to page 1 when sort or filter changes, not on mount, so a page survives coming back
+  // to it (e.g. the browser back button).
   const previous = useRef({ sort, filter });
 
   useEffect(() => {

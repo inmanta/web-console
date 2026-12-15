@@ -67,9 +67,7 @@ describe("useGetInventoryList", () => {
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
     expect(result.current.data?.["big-service"]).toHaveLength(1001);
-    // The one instance on the second page
     expect(result.current.data?.["big-service"][1000].id).toBe("big-service-1000");
-    // The second request is the whole query of links.next
     expect(requests).toEqual(["limit=1000", createNextQuery(1000, 1000, "big-service-999")]);
   });
 
@@ -92,7 +90,6 @@ describe("useGetInventoryList", () => {
       "service-b-0",
       "service-b-1",
     ]);
-    // Two pages for service-a, one for service-b
     expect(requests).toHaveLength(3);
   });
 

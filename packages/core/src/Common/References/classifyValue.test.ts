@@ -10,7 +10,6 @@ describe("classifyValue", () => {
   });
 
   test("keeps keys the default classifier drops, like version", () => {
-    // the point of includeAllKeys: a default classifier ignores `version`
     expect(classifyValue("version", "v3")).toEqual({
       kind: "SingleLine",
       key: "version",

@@ -3,9 +3,6 @@ import { ServerStatus } from "@inmanta/web-console-core";
 import { REFETCH_INTERVAL, useGetWithoutEnv } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * Return Signature of the useGetServerStatus React Query
- */
 interface GetServerStatus {
   useOneTime: () => UseQueryResult<ServerStatus, Error>;
   useContinuous: () => UseQueryResult<ServerStatus, Error>;

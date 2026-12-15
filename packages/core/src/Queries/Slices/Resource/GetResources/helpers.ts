@@ -165,9 +165,9 @@ export function mapSort(sort: MultiSort<Resource.SortKey>): StrawberryOrder[] {
  * "beforeCount" is purely for metadata offset calculation.
  */
 export function parseCurrentPage(currentPage: CurrentPage): {
-  after: string | undefined; // GraphQL forward cursor
-  before: string | undefined; // GraphQL backward cursor
-  beforeCount: number; // metadata offset (how many items precede current page)
+  after: string | undefined;
+  before: string | undefined;
+  beforeCount: number;
 } {
   if (!currentPage.value) {
     return { after: undefined, before: undefined, beforeCount: 0 };

@@ -12,7 +12,6 @@ export const tryParseJSON = (value: unknown) => {
 
     return JSON.parse(JSON.stringify(value));
   } catch (_error) {
-    // If the value is not a valid JSON string, return the original value
     return value;
   }
 };

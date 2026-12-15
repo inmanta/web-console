@@ -24,8 +24,7 @@ export function useUrlStateHandler<Data>(
 
   const currentValue = typeof parsedValue !== "undefined" ? parsedValue : config.default;
 
-  // Stabilize the reference — if the value is deeply equal to what we had last render.
-  // Reuse the previous object so we can get a stable reference.
+  // Keeps the previous object while the value is deeply equal, so the reference stays stable.
   const stableRef = useRef<Data>(currentValue);
   if (!config.equals(stableRef.current, currentValue)) {
     stableRef.current = currentValue;

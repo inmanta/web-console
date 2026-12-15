@@ -182,7 +182,7 @@ export const useFetchHelpers = () => {
   /**
    * Retrieves the headers object to be used in API requests.
    *
-   * @param env - The environment identifier.
+   * @param options - The environment identifier and the message to include in the headers.
    * @returns The headers object.
    */
   function createHeaders(options?: { env?: string; message?: string }) {

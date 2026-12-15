@@ -15,12 +15,6 @@ import {
  * rather than a static query string. Two languages meet - `filter` keys are camelCase GraphQL fields
  * (sent to the server); `label`/`value` are jsonpath projections into each returned node
  * (evaluated client-side).
- *
- *   buildSuggestionQuery   query decl + resolved ${...} values -> a GraphQL query string
- *   extractNodes           GraphQL response -> the Relay connection's nodes ([] on any bad shape)
- *   projectNodes           nodes -> raw {label,value} suggestions (jsonpath, drops non-scalars)
- *   getInvalidFilterKeys   query decl -> filter keys that aren't valid GraphQL names (model error)
- *   getUnsupportedPaths    query decl -> label/value paths we can't evaluate (model error)
  */
 
 /** A valid GraphQL name; a `filter` key is emitted as one, so it must match. */
@@ -41,7 +35,7 @@ const serializeFilterValue = (value: GraphQLFilterValue, variables: Substitution
     return "null";
   }
   if (typeof value === "string") {
-    // identity encoder: JSON.stringify escapes it as a GraphQL literal below
+    // Substitutes raw values; JSON.stringify escapes the result as a GraphQL literal.
     return JSON.stringify(substituteVariables(value, variables, (raw) => raw));
   }
   if (typeof value === "number" || typeof value === "boolean") {
@@ -83,8 +77,7 @@ export const buildSuggestionQuery = (
   variables: SubstitutionValues
 ): string => {
   const filterEntries = Object.entries(query.filter ?? {});
-  // Omit the argument list entirely when there is no filter: `root()` is invalid
-  // GraphQL. Paging/ordering are left to the author's query, not imposed here.
+  // Omits the argument list without a filter: `root()` is invalid GraphQL.
   const args =
     filterEntries.length > 0
       ? `(filter: {${filterEntries

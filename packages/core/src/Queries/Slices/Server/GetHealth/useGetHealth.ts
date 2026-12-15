@@ -4,9 +4,6 @@ import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers
 import { useFetchHelpers } from "@inmanta/web-console-core/Queries/Helpers/useFetchHelpers";
 import { PrimaryBaseUrlManager } from "@inmanta/web-console-core/Routing";
 
-/**
- * Return Signature of the useGetHealth React Query
- */
 interface GetHealth {
   useContinuous: () => UseQueryResult<boolean, Error>;
 }

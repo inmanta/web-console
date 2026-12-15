@@ -31,7 +31,6 @@ export const useFetchFile = (fileId: string) => {
       }
 
       if (typeof data.content !== "undefined") {
-        // decode base64 string
         try {
           return window.atob(data.content);
         } catch (_e) {

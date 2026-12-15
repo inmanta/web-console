@@ -4,8 +4,6 @@ import { MultiSort } from "@inmanta/web-console-core/Common";
 import { renderHookWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { usePaginatedTableWithMultiSort } from "./usePaginatedTableWithMultiSort";
 
-// ── sort parsing ─────────────────────────────────────────────────────────────
-
 test.each`
   search                                                  | searchText                        | expectedSort                                                                   | valueText
   ${""}                                                   | ${"empty"}                        | ${[]}                                                                          | ${"default empty"}
@@ -25,8 +23,6 @@ test.each`
     expect(result.current.sort).toEqual(expectedSort);
   }
 );
-
-// ── defaultSort ──────────────────────────────────────────────────────────────
 
 test("GIVEN usePaginatedTableWithMultiSort WHEN no URL sort param THEN returns defaultSort", () => {
   const defaultSort: MultiSort<Resource.SortKey> = [{ name: "agent", order: "asc" }];
@@ -54,8 +50,6 @@ test("GIVEN usePaginatedTableWithMultiSort WHEN URL sort param is set THEN URL v
   expect(result.current.sort).toEqual([{ name: "blocked", order: "desc" }]);
 });
 
-// ── pageSize ─────────────────────────────────────────────────────────────────
-
 test.each`
   search                            | searchText | expectedPageSize        | valueText
   ${""}                             | ${"empty"} | ${PageSize.from("100")} | ${"100 (Resources default)"}
@@ -71,8 +65,6 @@ test.each`
     expect(result.current.pageSize).toEqual(expectedPageSize);
   }
 );
-
-// ── currentPage auto-reset ───────────────────────────────────────────────────
 
 test("GIVEN usePaginatedTableWithMultiSort WHEN mounted with a currentPage cursor in the URL THEN it is kept (issue #7218)", () => {
   const cursor = "start=some_resource";

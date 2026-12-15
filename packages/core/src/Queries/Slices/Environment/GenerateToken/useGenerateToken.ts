@@ -4,9 +4,6 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { TokenInfo } from "@inmanta/web-console-core/Domain";
 import { usePost } from "@inmanta/web-console-core/Queries/Helpers";
 
-/**
- * Interface for the response from the generate token mutation.
- */
 interface Response {
   data: string;
 }

@@ -240,7 +240,6 @@ export class FieldCreator {
       };
     }
 
-    // WORKAROUND TO ADD SUPPORT FOR TEXTAREA
     if (
       (attribute.type === "string" || attribute.type === "string?") &&
       (attribute.validation_type === "pydantic.constr" ||

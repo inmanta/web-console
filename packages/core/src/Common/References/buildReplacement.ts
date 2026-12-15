@@ -1,9 +1,7 @@
 import { Reference } from "@inmanta/web-console-core/Domain";
 
-// Destinations (and mjson keys) are jsonpath, but the console only reads the first
-// segment: the attribute a replacement targets and whether it is the whole attribute.
-// So it parses that narrow emitted subset rather than taking a jsonpath dependency.
-// Emitted-subset spec: References epic #7354.
+// Parses only the first segment of a destination (or mjson key): the attribute it targets and
+// whether it is the whole attribute. Emitted-subset spec: References epic #7354.
 
 const isIdentChar = (char: string): boolean => /[A-Za-z0-9_]/.test(char);
 
@@ -30,13 +28,13 @@ const firstSegment = (path: string): { key: string; whole: boolean } | undefined
     const end = path.indexOf("]");
 
     if (end < 2 || !/^[0-9]+$/.test(path.slice(1, end))) {
-      return undefined; // non-integer index (e.g. `[*]`) or missing `]`
+      return undefined;
     }
     key = path.slice(0, end + 1);
     i = end + 1;
   } else {
     if (path[0] === ".") {
-      i = 1; // legacy leading dot
+      i = 1;
     }
     const start = i;
 
