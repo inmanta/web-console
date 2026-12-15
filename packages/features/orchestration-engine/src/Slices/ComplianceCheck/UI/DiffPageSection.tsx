@@ -105,7 +105,6 @@ const DiffView: React.FC<Omit<Props, "report"> & { report: DryRun }> = ({ report
   return (
     <DiffWizard.ScrollingPageSection>
       <Stack hasGutter>
-        {/* The scope comes from the report itself, so it stays in place while the diff loads. */}
         <StackItem>
           <ReportScope report={shownDryRun} diff={shownReport?.diff} />
         </StackItem>
