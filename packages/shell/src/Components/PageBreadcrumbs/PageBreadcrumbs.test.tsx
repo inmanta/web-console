@@ -122,9 +122,8 @@ test("GIVEN Breadcrumbs WHEN service name is encoded THEN decoded label is shown
 });
 
 test("GIVEN Breadcrumbs WHEN navigating to a url built by RouteManager.getUrl for a value containing a space THEN the label is not double encoded", () => {
-  // Regression test: getUrl used to encodeURIComponent params before handing them to
-  // react-router's generatePath, which encodes them again internally. A value like
-  // "Parent 1" would come back out as "Parent%201" in the breadcrumbs instead of "Parent 1".
+  // react-router's generatePath encodes the params itself; encoding them before would show
+  // "Parent 1" as "Parent%201".
   const routeManager = PrimaryRouteManager("", routes);
   const url = routeManager.getUrl("Inventory", { service: "Parent 1" });
   setup([url]);

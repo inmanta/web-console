@@ -34,7 +34,7 @@ export const GlobalSetup: React.FC = () => {
   // Fetch the other pages in the background, so they open without a loading view.
   useEffect(() => pageManager.preloadPages(), [pageManager]);
 
-  // This is done because the StyledComponents package is not fully compatible with React 18 typing definitions.
+  // styled-components' types are not compatible with React 18's.
   // https://github.com/styled-components/styled-components/issues/3738
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const GlobalStyleProxy: any = GlobalStyles;

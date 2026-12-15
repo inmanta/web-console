@@ -56,9 +56,7 @@ export const DatabaseAuthProvider: React.FC<React.PropsWithChildren> = ({ childr
   }, [navigate, basePathname, clearSession]);
 
   const login = (): void => {
-    // The login function is called when we also get a 401 error.
-    // This means that the user is not authenticated and
-    // we need to clear the cookies to avoid lingering cookies that are invalid.
+    // Also runs on a 401, so it clears the invalid session cookies first.
     clearSession();
     navigate(`${basePathname}/login`);
   };
@@ -94,7 +92,6 @@ export const DatabaseAuthProvider: React.FC<React.PropsWithChildren> = ({ childr
         localStorage.setItem(SESSION_EXPIRY_KEY, String(expiryMs));
         armRenewal(expiryMs);
       } else {
-        // A session without an expiry does not need renewal.
         localStorage.removeItem(SESSION_EXPIRY_KEY);
         armRenewal(null);
       }
@@ -169,7 +166,6 @@ export const DatabaseAuthProvider: React.FC<React.PropsWithChildren> = ({ childr
     }
   }, [user, logout, armRenewal]);
 
-  // Clear any pending renewal when the provider unmounts.
   useEffect(() => clearRenewalTimer, [clearRenewalTimer]);
 
   const isDisabled = () => !getToken();

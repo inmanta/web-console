@@ -22,13 +22,7 @@ export const LicenseBanner: React.FC = () => {
 };
 
 /**
- * cert_valid_until
- * entitlement_valid_until
- *
- * Will calculate the time difference in days between today and the arg date.
- * If the return value is negative, this means the date is expired.
- * @param validUntilDate
- * @returns number
+ * Returns the number of days from today until validUntilDate, negative once it has expired.
  */
 const checkExpiration = (validUntilDate: string) => {
   const today = new Date();
@@ -40,11 +34,8 @@ const checkExpiration = (validUntilDate: string) => {
 };
 
 /**
- *
- * @param entitlementDate
- * @param certificateDate
- * @returns either a message containing the amount of days the certificate has expired,
- * or either null if not expired.
+ * Returns the banner message when the certificate has expired or expires within 15 days, or the
+ * entitlement has expired; otherwise null.
  */
 const getExpirationMessage = (entitlementDate, certificateDate) => {
   if (!entitlementDate || !certificateDate) {

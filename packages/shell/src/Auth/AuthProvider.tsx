@@ -42,9 +42,8 @@ interface Props {
  *     by a PKCE code verifier). Tokens never appear in the URL. Refresh
  *     tokens enable silent renewal without user interaction.
  *
- * Why not unify them? oidc-client-ts explicitly dropped implicit flow
- * support (OAuth 2.1 compliance), so it cannot be used as a drop-in
- * replacement for the legacy Keycloak implicit-flow path.
+ * The two stay separate: oidc-client-ts dropped implicit flow support
+ * (OAuth 2.1), so it cannot replace the legacy Keycloak implicit-flow path.
  */
 export const AuthProvider: React.FC<React.PropsWithChildren<Props>> = ({ children, config }) => {
   switch (config?.method) {

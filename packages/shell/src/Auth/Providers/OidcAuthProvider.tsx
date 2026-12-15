@@ -154,7 +154,6 @@ const OidcInnerProvider: React.FC<React.PropsWithChildren<InnerProps>> = ({
     );
   }
 
-  // Authenticated through the IdP, or holding a local fallback session: render the app.
   if (auth.isAuthenticated || hasLocalSession()) {
     return <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>;
   }
@@ -165,8 +164,6 @@ const OidcInnerProvider: React.FC<React.PropsWithChildren<InnerProps>> = ({
     return <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>;
   }
 
-  // Identity provider first: as long as the IdP has not errored, redirect to it just like
-  // a normal OIDC login.
   if (!auth.error) {
     auth.signinRedirect();
 
@@ -177,8 +174,6 @@ const OidcInnerProvider: React.FC<React.PropsWithChildren<InnerProps>> = ({
     );
   }
 
-  // The IdP failed to authenticate the user. Offer the database login as a backup when it
-  // is enabled; otherwise show the error as before.
   if (localFallback) {
     return (
       <OidcFallbackChooser

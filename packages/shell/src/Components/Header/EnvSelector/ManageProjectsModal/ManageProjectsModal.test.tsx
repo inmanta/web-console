@@ -17,7 +17,7 @@ describe("ManageProjectsModal", () => {
   test("GIVEN ManageProjectsModal WHEN data is loading THEN spinner is shown", () => {
     server.use(
       http.get("/api/v2/project", async () => {
-        await new Promise(() => {}); // never resolves
+        await new Promise(() => {});
       })
     );
 

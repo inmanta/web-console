@@ -95,8 +95,8 @@ export const createApp = ({ features, runtimeFeatures = [], shell = {} }: AppOpt
 
       registerAppMessages(appFeatures);
 
-      // We don't want to retry requests, especially in the continuous queries, there it would could result in infinite loop if the request takes longer than the interval.
-      // Fail fast is the better option here, especially as we display functionality to refetch the data.
+      // No retries: a continuous query whose request outlasts its interval would retry forever.
+      // The pages offer a refetch instead.
       const queryClient = new QueryClient({
         defaultOptions: {
           queries: {

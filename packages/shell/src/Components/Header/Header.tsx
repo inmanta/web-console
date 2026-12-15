@@ -22,13 +22,6 @@ import { DocumentationLinks } from "./Actions/DocumentationLinks";
 import { StatusButton } from "./Actions/StatusButton";
 import { EnvSelectorWithQueries } from "./EnvSelector";
 
-/**
- * Properties for the Header component.
- *
- * @interface
- * @prop {boolean} noEnv - A flag indicating whether there is no environment selected.
- * @prop {function} onNotificationsToggle - A function to be called when the notifications badge is clicked.
- */
 interface Props {
   noEnv: boolean;
   onNotificationsToggle(): void;
@@ -36,8 +29,6 @@ interface Props {
 
 /**
  * Header component of the application.
- *
- * This component is responsible for rendering the header of the application.
  *
  * @component
  * @props {Props} props - The properties that define the behavior of the header.
@@ -101,9 +92,7 @@ export const Header: React.FC<Props> = ({ noEnv, onNotificationsToggle }) => {
 };
 
 /**
- * We keep the svg locally to have it within the scope of the css variables.
- * When being computed to a data:url, it loses the scope of the css variables.
- * @returns {React.FC} The rendered LogoImage component.
+ * Inlines the svg so it stays within the scope of the css variables; a data: url loses that scope.
  */
 const LogoImage: React.FC = () => (
   <svg width="285" height="50" viewBox="0 0 285 50" fill="none" xmlns="http://www.w3.org/2000/svg">
