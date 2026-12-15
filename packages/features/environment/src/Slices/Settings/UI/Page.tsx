@@ -24,9 +24,8 @@ const isLeavingConfigurationTab: BlockerFunction = ({ currentLocation, nextLocat
 };
 
 /**
- * The Settings page, with a banner above its title while the environment is halted. While the
- * Configuration tab has unsaved changes, leaving the page, the environment or the tab asks to
- * discard them first.
+ * The Settings page. While the Configuration tab has unsaved changes, leaving the page, the
+ * environment or the tab asks to discard them first.
  *
  * @returns {React.FC} The Settings page.
  */
