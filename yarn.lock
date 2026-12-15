@@ -1746,7 +1746,7 @@ __metadata:
     "@inmanta/web-console-feature-user-management": "workspace:^"
     "@inmanta/web-console-shell": "workspace:^"
     "@inmanta/web-console-test-utils": "workspace:^"
-    "@module-federation/vite": "npm:1.25.4"
+    "@module-federation/vite": "npm:1.26.0"
     "@patternfly/react-core": "npm:^6.7.0"
     "@tanstack/react-query": "npm:^5.108.6"
     "@testing-library/dom": "npm:^10.4.2"
@@ -1802,7 +1802,7 @@ __metadata:
     "@inmanta/web-console-core": "workspace:^"
     "@inmanta/web-console-test-utils": "workspace:^"
     "@inmanta/web-console-ui": "workspace:^"
-    "@module-federation/vite": "npm:1.25.4"
+    "@module-federation/vite": "npm:1.26.0"
     "@patternfly/react-core": "npm:^6.7.0"
     "@patternfly/react-icons": "npm:^6.7.0"
     "@testing-library/dom": "npm:^10.4.2"
@@ -2734,16 +2734,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@module-federation/vite@npm:1.25.4":
-  version: 1.25.4
-  resolution: "@module-federation/vite@npm:1.25.4"
+"@module-federation/vite@npm:1.26.0":
+  version: 1.26.0
+  resolution: "@module-federation/vite@npm:1.26.0"
   dependencies:
     "@module-federation/dts-plugin": "npm:2.9.7"
     "@module-federation/runtime": "npm:2.9.7"
     "@module-federation/sdk": "npm:2.9.7"
   peerDependencies:
     vite: ^5.1.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
-  checksum: 10/aa1288b9390b3718cdceba029422c8e94a8ecf8045b30f07576fd1b1230a6732fd630779bac3a8312f30acfba661b6d3c383a0a77f1da3bac156464b7c883d5c
+  checksum: 10/a93e351591189bbdd03fad13610e27db74ec4af30d650cf6708db7eb17c5375f48ff25b9f518fe85082d788e34ba74ad215ccb3745d884b6176486cbe3f87cd2
   languageName: node
   linkType: hard
 
