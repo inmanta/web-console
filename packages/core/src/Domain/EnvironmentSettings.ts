@@ -107,10 +107,9 @@ export type DictEditError = "invalidJson" | "disallowedValues";
 
 export type DictInputInfo = WithHandlers<Dict> &
   DictDefinition & {
-    /** Why the editor text can't become the draft value, or null when it can. */
+    /** Why the JSON typed in the dict editor can't be saved, or null when it can. */
     editError: DictEditError | null;
 
-    /** Sets why the editor text can't become the draft value, or null when it can. */
     setEditError: (editError: DictEditError | null) => void;
   };
 export type PositiveFloatInputInfo = WithHandlers<ParsedNumber> & PositiveFloatDefinition;
