@@ -4,7 +4,6 @@ import { RouteKind, words } from "@inmanta/web-console-core";
 import { getUrlStateValue, useUrlStateWithString } from "@inmanta/web-console-core/Common";
 import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer";
 import { usePrompt } from "@inmanta/web-console-ui/Utils/usePrompt";
-import { HaltedBanner } from "./HaltedBanner";
 import { TabKey, Tabs } from "./Tabs";
 
 const TAB_URL_STATE: { route: RouteKind; key: string } = { route: "Settings", key: "tab" };
@@ -45,16 +44,13 @@ export const Page: React.FC = () => {
   );
 
   return (
-    <>
-      <HaltedBanner />
-      <PageContainer pageTitle={words("settings.title")}>
-        <Tabs
-          activeTab={activeTab}
-          setActiveTab={setActiveTab}
-          unsavedChangeCount={unsavedChangeCount}
-          onUnsavedChangeCountChange={setUnsavedChangeCount}
-        />
-      </PageContainer>
-    </>
+    <PageContainer pageTitle={words("settings.title")}>
+      <Tabs
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        unsavedChangeCount={unsavedChangeCount}
+        onUnsavedChangeCountChange={setUnsavedChangeCount}
+      />
+    </PageContainer>
   );
 };
