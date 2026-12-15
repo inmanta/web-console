@@ -414,17 +414,17 @@ describe("ServiceInstanceDetailsPage", () => {
       })
     ).toHaveTextContent(/start/i);
 
-    // the timestamps should be up to three fractions seconds
+    // the timestamps show seconds and milliseconds
     expect(
       screen.getByRole("cell", {
         name: /event\-date\-0/i,
       })
-    ).toHaveTextContent(/2022\/09\/02 13:56:856/i);
+    ).toHaveTextContent(/2022\/09\/02 13:56:06\.856/i);
     expect(
       screen.getByRole("cell", {
         name: /event\-date\-1/i,
       })
-    ).toHaveTextContent(/2022\/09\/02 13:56:840/i);
+    ).toHaveTextContent(/2022\/09\/02 13:56:06\.840/i);
 
     // expect that there are no compile reports available for these rows
     expect(
