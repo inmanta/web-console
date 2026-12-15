@@ -1783,7 +1783,7 @@ __metadata:
     jsonpathly: "npm:^4.0.0"
     keycloak-js: "npm:^26.2.5"
     msw: "npm:^3.0.9"
-    qs: "npm:^6.17.0"
+    qs: "npm:^6.17.2"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.3"
