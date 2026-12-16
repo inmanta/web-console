@@ -35,8 +35,7 @@ interface Props {
 }
 
 /**
- * The implementation mostly follows the suggested implementation from PF5.
- * Except that the selected state is handled at a higher level in our case.
+ * Follows PatternFly's typeahead select example, with the selected state owned by the parent.
  * Typed text stays while the menu is open, so several similar options can be picked, and is dropped when it closes.
  *
  * @param selected string[] of selected elements
@@ -107,7 +106,6 @@ export const MultiTextSelect: React.FC<Props> = ({
 
     if (isOpen) {
       if (key === "ArrowUp") {
-        // When no index is set or at the first index, focus to the last, otherwise decrement focus index
         if (focusedItemIndex === null || focusedItemIndex === 0) {
           indexToFocus = selectOptions.length - 1;
         } else {
@@ -116,7 +114,6 @@ export const MultiTextSelect: React.FC<Props> = ({
       }
 
       if (key === "ArrowDown") {
-        // When no index is set or at the last index, focus to the first, otherwise increment focus index
         if (focusedItemIndex === null || focusedItemIndex === selectOptions.length - 1) {
           indexToFocus = 0;
         } else {
@@ -137,7 +134,6 @@ export const MultiTextSelect: React.FC<Props> = ({
     const focusedItem = focusedItemIndex ? enabledMenuItems[focusedItemIndex] : firstMenuItem;
 
     switch (event.key) {
-      // Select the first available option
       case "Enter":
         if (!isOpen) {
           setIsOpen((prevIsOpen) => !prevIsOpen);

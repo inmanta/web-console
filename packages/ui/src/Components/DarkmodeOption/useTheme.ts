@@ -35,8 +35,6 @@ export const getThemePreference = (): Theme => {
 };
 
 const loadHighlightTheme = (theme: Theme): void => {
-  // Dynamically import the appropriate highlight.js theme.
-  // We intentionally don't await these imports: they load CSS side effects.
   if (theme === "dark") {
     void import("highlight.js/styles/github-dark-dimmed.css");
   } else {
@@ -55,7 +53,6 @@ const loadHighlightTheme = (theme: Theme): void => {
  */
 export const setThemePreference = (theme: Theme): void => {
   localStorage.setItem(STORAGE_KEY, theme);
-  // Stable, framework-agnostic signal — observed by useTheme's MutationObserver.
   document.documentElement.setAttribute(THEME_ATTR, theme);
   // PatternFly requires its own class on <html> to apply dark styles.
   document.documentElement.classList.remove(PF_DARK_CLASS, PF_LIGHT_CLASS);
@@ -95,8 +92,6 @@ export const useTheme = (): {
 
   const setTheme = useCallback((theme: Theme): void => {
     setThemePreference(theme);
-    // The MutationObserver above picks up the data-theme change and updates
-    // isDark automatically — no manual setState needed here.
   }, []);
 
   return { isDark, theme: isDark ? "dark" : "light", setTheme };

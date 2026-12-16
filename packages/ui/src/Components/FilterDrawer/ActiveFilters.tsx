@@ -20,8 +20,6 @@ interface ActiveFiltersProps {
 }
 
 /**
- * The ActiveFilters component.
- *
  * Shared shell for the "Active filters" section of a filter drawer: a header with a
  * reset/clear link, followed by either the chip groups (passed as children, typically
  * ActiveFilterGroup entries) or an empty state. Renders as a StackItem so it slots

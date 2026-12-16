@@ -12,8 +12,6 @@ export interface IncludeExcludeOptionProps {
 }
 
 /**
- * The IncludeExcludeOption component.
- *
  * Renders a compact table row with toggle controls to include or exclude a single status value.
  *
  * @Props {IncludeExcludeOptionProps} - Component props.

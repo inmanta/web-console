@@ -9,13 +9,13 @@ export const convertToTitleCase = (rawString: string) => {
     .toLowerCase()
     .replace(/[-_]+(.)/g, (_, char) => {
       return " " + char;
-    }) // replace underscore or hyphens into white space and avoid multiple white spaces
-    .replace(/[-_]/g, "") // remove any trailing underscores and hyphens
+    })
+    .replace(/[-_]/g, "")
     .split(" ")
     .map((word) => {
       return word.length ? word.replace(word[0], word[0].toUpperCase()) : word;
     })
     .join(" ");
 
-  return transformedString.trimStart().trimEnd(); // trim start and end of string from trailing white spaces
+  return transformedString.trimStart().trimEnd();
 };

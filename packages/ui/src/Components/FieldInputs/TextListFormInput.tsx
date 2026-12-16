@@ -22,9 +22,6 @@ import { SuggestionsPopover } from "./SuggestionsPopover";
 import { resolveLabel, resolveValue } from "./suggestionResolvers";
 import { useStableFeedback } from "./useStableFeedback";
 
-/**
- * Props for the TextListFormInput component.
- */
 interface Props {
   attributeName: string;
   attributeValue: string[];
@@ -85,10 +82,6 @@ export const TextListFormInput: React.FC<Props> = ({
   const menuRef = useRef<HTMLDivElement>(null);
   const hasSuggestions = !!(suggestions && suggestions.length > 0);
 
-  /**
-   * Callback for removing a chip from the chip selections.
-   * @param chipToDelete - The chip value to be removed.
-   */
   const deleteChip = (chipToDelete: string) => {
     const newChips = currentChips.filter((chip) => !Object.is(chip, chipToDelete));
 
@@ -96,13 +89,6 @@ export const TextListFormInput: React.FC<Props> = ({
     handleInputChange(newChips, null);
   };
 
-  /**
-   * Handles the change event of the input element.
-   * @param _event - The form event.
-   * @param value - The new value of the input element.
-   *
-   * @returns {void}
-   */
   const handleChangeInput = (_event: React.FormEvent<HTMLInputElement>, value: string) => {
     setInputValue(value);
   };
@@ -138,14 +124,11 @@ export const TextListFormInput: React.FC<Props> = ({
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter") {
-      // Enter commits the pending text and keeps the field focused so more chips
-      // can be added;
+      // preventDefault keeps the surrounding form from submitting.
       event.preventDefault();
       addChip();
     } else if (event.key === "Tab") {
-      // Tab commits any pending text as well, but must NOT preventDefault: doing so
-      // trapped keyboard focus on the field and blocked tab navigation to the next
-      // input.
+      // No preventDefault, so Tab still moves focus to the next input.
       addChip();
     }
   };
@@ -155,8 +138,7 @@ export const TextListFormInput: React.FC<Props> = ({
    * Moving between the input and the menu doesn't count as leaving.
    */
   const handleBlur = (event: React.FocusEvent<HTMLElement>) => {
-    // Arrowing into the suggestions is still editing this field: the picked suggestion replaces
-    // the typed filter, so committing that filter as a chip would be wrong.
+    // Moving into the suggestions still edits this field, so the typed filter isn't committed.
     if (
       event.relatedTarget === inputRef.current ||
       menuRef.current?.contains(event.relatedTarget)
@@ -180,15 +162,10 @@ export const TextListFormInput: React.FC<Props> = ({
   };
 
   useEffect(() => {
-    // Fully controlled by the stored value: syncing on every change (not only a non-empty one)
-    // keeps the chips in step when the value is cleared or replaced from outside, instead of
-    // leaving stale ones displayed. The stored value can momentarily be a non-array (e.g. a
-    // cleared scalar), so guard it.
+    // Guards against a momentary non-array value, such as a cleared scalar.
     setCurrentChips(Array.isArray(attributeValue) ? attributeValue : []);
   }, [attributeValue]);
 
-  // One feedback slot: a warning wins over a hint, and the last one is held across a refresh so it
-  // swaps in place instead of blanking out and shifting the layout while new data loads.
   const feedback = useStableFeedback(warningMessage, hint, loading);
 
   return (

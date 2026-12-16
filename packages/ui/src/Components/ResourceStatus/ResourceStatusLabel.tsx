@@ -9,7 +9,6 @@ interface Props {
 
 const nonStatus: LabelProps["color"][] = ["grey", "purple"];
 
-// type guard function that checks if a value is a valid LabelProps["color"]
 const isColor = (value): value is LabelProps["color"] => {
   return nonStatus.includes(value);
 };

@@ -75,11 +75,8 @@ describe("TextListInputField", () => {
 
     await userEvent.type(input, "test");
 
-    // Tab commits the typed text as a chip...
     const notPrevented = fireEvent.keyDown(input, { key: "Tab" });
 
-    // ...but does not call preventDefault, so the browser is free to move focus
-    // to the next input instead of the navigation getting stuck on this field.
     expect(notPrevented).toBe(true);
     expect(handleInputChange).toHaveBeenCalledWith(["value1", "test"], null);
   });
@@ -99,7 +96,6 @@ describe("TextListInputField", () => {
 
     const input = screen.getByRole("textbox");
 
-    // With nothing typed, Tab neither adds a chip nor blocks the default focus move.
     const notPrevented = fireEvent.keyDown(input, { key: "Tab" });
 
     expect(notPrevented).toBe(true);
@@ -123,7 +119,6 @@ describe("TextListInputField", () => {
 
     await userEvent.type(input, "test");
 
-    // Enter commits the chip and preventDefault keeps the surrounding form from submitting.
     const notPrevented = fireEvent.keyDown(input, { key: "Enter" });
 
     expect(notPrevented).toBe(false);
@@ -342,17 +337,14 @@ describe("TextListInputField", () => {
       fireEvent.focus(input);
     });
 
-    // The dropdown shows the label, not the raw value.
     expect(screen.getByText(suggestions[0].label)).toBeInTheDocument();
     expect(screen.queryByText(suggestions[0].value)).not.toBeInTheDocument();
 
-    // Selecting puts the label into the input...
     await act(async () => {
       fireEvent.click(screen.getByText(suggestions[0].label));
     });
     expect(input).toHaveValue(suggestions[0].label);
 
-    // ...and adding it stores the value, while the chip still shows the label.
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "Add" }));
     });
@@ -386,7 +378,6 @@ describe("TextListInputField", () => {
     await userEvent.type(input, "10 Gbps");
     await userEvent.click(screen.getByRole("button", { name: "Add" }));
 
-    // Typed label links to the value behind it, just like picking it from the list.
     expect(handleInputChange).toHaveBeenCalledWith(["10000"], null);
 
     const chips = screen.getAllByRole("listitem");
