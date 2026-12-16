@@ -6,14 +6,19 @@ import { ConfigurationEditor } from "./ConfigurationEditor";
 
 interface Props {
   environmentId: string;
+  onUnsavedChangeCountChange: (count: number) => void;
 }
 
 /**
- * Configuration tab for the Settings page
+ * The Configuration tab of the Settings page: the environment settings, edited as a draft.
  *
- * @returns {React.FC} The Configuration tab
+ * @props {Props} props - The props of the component.
+ *  @prop {string} environmentId - The id of the environment.
+ *  @prop {function} onUnsavedChangeCountChange - Called with the number of unsaved changes when
+ *    it changes, and with 0 when the tab closes.
+ * @returns {React.FC<Props>} The Configuration tab.
  */
-export const Tab: React.FC<Props> = ({ environmentId }) => {
+export const Tab: React.FC<Props> = ({ environmentId, onUnsavedChangeCountChange }) => {
   const { data, isSuccess, isError, error, refetch } =
     useGetEnvironmentSettings(environmentId).useOneTime();
 
@@ -24,7 +29,13 @@ export const Tab: React.FC<Props> = ({ environmentId }) => {
   }
 
   if (isSuccess) {
-    return <ConfigurationEditor settings={data} />;
+    return (
+      <ConfigurationEditor
+        key={environmentId}
+        settings={data}
+        onUnsavedChangeCountChange={onUnsavedChangeCountChange}
+      />
+    );
   }
 
   return <LoadingView ariaLabel="EnvironmentSettings-Loading" />;

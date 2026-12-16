@@ -1,6 +1,12 @@
 import environmentHelpers from "../support/environmentHelpers.js";
 
-const { clearEnvironment, forceUpdateEnvironment, selectEnvironment } = environmentHelpers;
+const {
+  clearEnvironment,
+  forceUpdateEnvironment,
+  selectEnvironment,
+  getSettingRow,
+  saveSettingChanges,
+} = environmentHelpers;
 
 const isIso = Cypress.expose("edition") === "iso";
 
@@ -52,10 +58,8 @@ if (isIso) {
       cy.get("button").contains("Configuration").click();
 
       // Change enable_lsm_expert_mode
-      cy.get('[aria-label="Row-enable_lsm_expert_mode"]').find(".pf-v6-c-switch").click();
-      cy.get('[data-testid="Warning"]').should("exist");
-      cy.get('[aria-label="Row-enable_lsm_expert_mode"]').find('[aria-label="SaveAction"]').click();
-      cy.get('[data-testid="Warning"]').should("not.exist");
+      getSettingRow("enable_lsm_expert_mode").find(".pf-v6-c-switch").click();
+      saveSettingChanges(1);
       cy.get("[id='expert-mode-banner']")
         .should("exist")
         .and("contain", "LSM expert mode is enabled, proceed with caution.");
@@ -239,7 +243,6 @@ if (isIso) {
 
       // At the end turn expert mode off through the banner
       cy.get("button").contains("Disable").click();
-      cy.get('[data-testid="Warning"]').should("not.exist");
       cy.get("[id='expert-mode-banner']").should("not.exist");
     });
   });
