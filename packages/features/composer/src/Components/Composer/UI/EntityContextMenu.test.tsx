@@ -94,7 +94,6 @@ describe("EntityContextMenu", () => {
   it("removes the embedded entities with their parent, however the link was drawn", async () => {
     const [parent, settings] = newServiceShapes(parentService);
 
-    // Linked from the embedded card to its parent: only the parent's connections hold it
     settings.parentIds.clear();
     expect(parent.connections.get(settings.getEntityType())).toEqual([settings.id]);
 
@@ -116,7 +115,6 @@ describe("EntityContextMenu", () => {
     setup(shapes);
     await openMenu("entity-child-service");
 
-    // An existing instance offers both: taking it off the canvas, and deleting it
     expect(
       screen.getByRole("menuitem", {
         name: new RegExp(words("instanceComposer.contextMenu.remove")),
@@ -129,13 +127,11 @@ describe("EntityContextMenu", () => {
       })
     );
 
-    // The card stays on the canvas, marked, so the delete can be undone
     const card = screen.getByTestId("entity-child-service");
 
     expect(card).toHaveAttribute("data-marked-for-deletion", "true");
     expect(within(card).getByText(words("instanceComposer.card.markedForDeletion"))).toBeVisible();
 
-    // The menu of a marked card only offers to undo the delete
     await openMenu("entity-child-service");
 
     expect(
@@ -170,11 +166,9 @@ describe("EntityContextMenu", () => {
       })
     );
 
-    // The instance leaves the canvas together with its embedded entities
     expect(screen.queryByTestId("entity-parent-service")).not.toBeInTheDocument();
     expect(screen.queryByTestId("entity-settings")).not.toBeInTheDocument();
 
-    // The instance itself is kept: the inventory offers it again
     await userEvent.click(
       screen.getByRole("tab", { name: words("instanceComposer.palette.tab.inventory") })
     );
@@ -198,13 +192,11 @@ describe("EntityContextMenu", () => {
       })
     );
 
-    // The embedded entities are deleted with the instance, so they are marked with it
     expect(screen.getByTestId("entity-settings")).toHaveAttribute(
       "data-marked-for-deletion",
       "true"
     );
 
-    // The instance is still on the canvas, so the inventory says so
     await userEvent.click(
       screen.getByRole("tab", { name: words("instanceComposer.palette.tab.inventory") })
     );
@@ -284,7 +276,6 @@ describe("EntityContextMenu", () => {
 
       expect(screen.queryByTestId("entity-child-service")).not.toBeInTheDocument();
 
-      // Nothing is selected any more, so Backspace removes nothing
       await userEvent.keyboard("{Backspace}");
       expect(screen.getByTestId("entity-parent-service")).toBeVisible();
     });
@@ -296,7 +287,6 @@ describe("EntityContextMenu", () => {
       await focusCard("entity-child-service");
       await userEvent.keyboard("{Delete}");
 
-      // Not removed right away: the user chooses what taking it off means
       expect(screen.getByTestId("entity-child-service")).toBeVisible();
       expect(await screen.findByRole("menu")).toBeVisible();
       expect(

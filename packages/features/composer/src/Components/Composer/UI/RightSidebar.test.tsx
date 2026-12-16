@@ -17,8 +17,6 @@ import { RightSidebar } from "./RightSidebar";
 
 defineReactFlowTestObjects();
 
-// The form's fields read the environment and the suggestions queries, so the sidebar
-// renders with the test dependencies and query client.
 const setup = (
   shapes: ServiceEntityShape[],
   options: { editable?: boolean; activeShapeId?: string } = {}
@@ -54,12 +52,10 @@ describe("RightSidebar", () => {
   it("offers both attribute sets, with the form only on the candidate set", async () => {
     setup(bothSetsShapes());
 
-    // The editable set is the default, as a form
     expect(candidateToggle()).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByTestId("entity-form")).toBeInTheDocument();
     expect(screen.getByDisplayValue("eu-draft")).toBeInTheDocument();
 
-    // The active set can only be viewed
     await userEvent.click(activeToggle());
 
     expect(screen.queryByTestId("entity-form")).not.toBeInTheDocument();
@@ -69,7 +65,6 @@ describe("RightSidebar", () => {
 
     expect(within(details).getByText("eu")).toBeVisible();
 
-    // And back
     await userEvent.click(candidateToggle());
 
     expect(screen.getByTestId("entity-form")).toBeInTheDocument();
@@ -120,12 +115,10 @@ describe("RightSidebar", () => {
 
     setup(shapes, { activeShapeId: settings?.id });
 
-    // The candidate slice is the form
     expect(screen.getByDisplayValue("100")).toBeInTheDocument();
 
     await userEvent.click(activeToggle());
 
-    // The active slice, matched by the key attributes, can only be viewed
     expect(within(screen.getByTestId("entity-details")).getByText("9000")).toBeVisible();
   });
 
@@ -160,7 +153,6 @@ describe("RightSidebar", () => {
     await userEvent.click(activeToggle());
 
     expect(within(screen.getByTestId("entity-details")).getByText("eu")).toBeVisible();
-    // The viewer edits nothing, so neither set says it is read-only
     expect(screen.queryByText(words("instanceComposer.sets.readOnly"))).not.toBeInTheDocument();
   });
 

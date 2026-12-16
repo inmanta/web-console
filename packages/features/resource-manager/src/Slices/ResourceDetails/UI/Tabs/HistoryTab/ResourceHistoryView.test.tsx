@@ -191,7 +191,6 @@ describe("ResourceHistoryView", () => {
 
     expect(updatedRows).toHaveLength(1);
 
-    //sort on the second page
     await userEvent.click(screen.getByRole("button", { name: "Date" }));
 
     const updatedRows1 = await screen.findAllByLabelText("Resource History Table Row");

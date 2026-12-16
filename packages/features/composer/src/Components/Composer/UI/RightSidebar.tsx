@@ -38,8 +38,8 @@ import { entityColors } from "./entityColors";
  */
 export const RightSidebar: React.FC = () => {
   const { mainService, activeShape, editable } = useContext(ComposerContext);
-  // The set being viewed, remembered with whose it is: a new selection starts back on its
-  // editable set (null), without a render of the previous card's choice in between.
+  // Stores the viewed set with the shape it belongs to, so a new selection starts on its editable
+  // set (null) without first rendering the previous card's choice.
   const [viewedSetState, setViewedSetState] = useState<{
     shapeId: string | null;
     set: AttributeSetName | null;
@@ -116,11 +116,7 @@ export const RightSidebar: React.FC = () => {
       {activeShape && editable && showsEditableSet && (
         <EntityForm
           activeShape={activeShape}
-          isDisabled={
-            isReadOnlyShape(activeShape) ||
-            // Editing an instance staged to be deleted would be lost with it
-            activeShape.isMarkedForDeletion
-          }
+          isDisabled={isReadOnlyShape(activeShape) || activeShape.isMarkedForDeletion}
         />
       )}
       {activeShape && editable && !showsEditableSet && selectedSet && (
@@ -154,7 +150,6 @@ export const RightSidebar: React.FC = () => {
   );
 };
 
-// Every attribute of the model is shown, so none is left out as framework metadata
 const classifier = new AttributeClassifier({ includeAllKeys: true });
 
 /**

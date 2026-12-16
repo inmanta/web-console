@@ -21,17 +21,13 @@ vi.mock("react-router", async (importOriginal) => {
 describe("Page Actions - Success", () => {
   const server = defaultServer;
 
-  // Establish API mocking before all tests.
   beforeAll(() => server.listen());
 
-  // Reset any request handlers that we may add during the tests,
-  // so they don't affect other tests.
   afterEach(() => {
     server.resetHandlers();
     vi.clearAllMocks();
   });
 
-  // Clean up after the tests are finished.
   afterAll(() => server.close());
 
   it("Deploy actions - deploys the instance's resources through deploy_filtered", async () => {
@@ -51,8 +47,6 @@ describe("Page Actions - Success", () => {
       await screen.findByRole("region", { name: "Instance-Details-Success" })
     ).toBeInTheDocument();
 
-    // The Deploy split button sits beside the Actions menu. It stays disabled until the service
-    // catalog settles, so the confirm dialog always offers the full scope set.
     const deployButton = screen.getByRole("button", {
       name: words("resources.compoundStateSummary.deploy"),
     });
@@ -105,7 +99,6 @@ describe("Page Actions - Success", () => {
 
     const dialog = await screen.findByRole("dialog");
 
-    // The catalog declares an owned entity, so the dialog offers the wider "owned services" scope.
     await userEvent.click(
       within(dialog).getByRole("radio", {
         name: new RegExp(words("resources.resourceActions.confirm.owned.title"), "i"),
@@ -142,8 +135,6 @@ describe("Page Actions - Success", () => {
       await screen.findByRole("region", { name: "Instance-Details-Success" })
     ).toBeInTheDocument();
 
-    // The service type owns nothing and the instance reports an explicit zero total, so there is
-    // genuinely nothing to act on.
     await waitFor(() =>
       expect(
         screen.getByRole("button", { name: words("resources.compoundStateSummary.deploy") })
@@ -152,8 +143,6 @@ describe("Page Actions - Success", () => {
   });
 
   it("Deploy actions - offers the instance scope without a count when deployment progress is unknown", async () => {
-    // deployment_progress null means the count is unknown, not that there are zero resources, so
-    // the action stays available and the dialog offers the instance scope with no count.
     server.use(
       http.get("/lsm/v1/service_inventory/mobileCore/1d96a1ab", () =>
         HttpResponse.json({ data: { ...instanceData, deployment_progress: null } })
@@ -179,7 +168,6 @@ describe("Page Actions - Success", () => {
         name: new RegExp(words("resources.resourceActions.confirm.instance.title"), "i"),
       })
     ).toBeVisible();
-    // The total is unknown, so no "N resources" count line is shown.
     expect(within(dialog).queryByText(/\d+ resource/i)).not.toBeInTheDocument();
   });
 
@@ -196,8 +184,6 @@ describe("Page Actions - Success", () => {
       await screen.findByRole("region", { name: "Instance-Details-Success" })
     ).toBeInTheDocument();
 
-    // Without the catalog the deploy scope can't be resolved, so the action is disabled rather than
-    // silently offering only the instance scope and hiding that a wider one might exist.
     await waitFor(() =>
       expect(
         screen.getByRole("button", { name: words("resources.compoundStateSummary.deploy") })
@@ -218,7 +204,6 @@ describe("Page Actions - Success", () => {
       await screen.findByRole("region", { name: "Instance-Details-Success" })
     ).toBeInTheDocument();
 
-    // The instance still has resources, but a deleted instance can't be deployed or repaired.
     await waitFor(() =>
       expect(
         screen.getByRole("button", { name: words("resources.compoundStateSummary.deploy") })
@@ -227,7 +212,6 @@ describe("Page Actions - Success", () => {
   });
 
   it("Deploy actions - keeps the split button disabled while the service catalog is loading", async () => {
-    // The catalog never answers, so serviceModelQuery stays pending for the whole test.
     server.use(http.get("/lsm/v1/service_catalog/mobileCore", () => new Promise(() => {})));
 
     setupServiceInstanceDetails();
@@ -236,8 +220,6 @@ describe("Page Actions - Success", () => {
       await screen.findByRole("region", { name: "Instance-Details-Success" })
     ).toBeInTheDocument();
 
-    // The scope set can't be built until the catalog settles, so the button stays disabled.
-    // (The happy path - it enables once the catalog is present - is covered by the deploy test above.)
     await waitFor(() =>
       expect(
         screen.getByRole("button", { name: words("resources.compoundStateSummary.deploy") })
@@ -256,14 +238,12 @@ describe("Page Actions - Success", () => {
       await screen.findByRole("region", { name: "Instance-Details-Success" })
     ).toBeInTheDocument();
 
-    // expect to find the expert actions dropdown
     const expertDropdown = screen.getByRole("button", {
       name: "Expert-Actions-Toggle",
     });
 
     await userEvent.click(expertDropdown);
 
-    // expect 21 menu items (1 for the destroy action, and 20 others for state options)
     expect(screen.getAllByRole("menuitem")).toHaveLength(21);
 
     const stateUp = screen.getByRole("menuitem", { name: "up" });
@@ -303,7 +283,6 @@ describe("Page Actions - Success", () => {
       await screen.findByRole("region", { name: "Instance-Details-Success" })
     ).toBeInTheDocument();
 
-    // expect to find the expert actions dropdown
     const expertDropdown = screen.getByRole("button", {
       name: "Expert-Actions-Toggle",
     });
@@ -347,7 +326,6 @@ describe("Page Actions - Success", () => {
     expect(
       await screen.findByRole("region", { name: "Instance-Details-Success" })
     ).toBeInTheDocument();
-    // the page title shows the web_title once the service model is loaded
     expect(
       await screen.findByRole("heading", {
         level: 1,
@@ -379,17 +357,13 @@ describe("Page Actions - Success", () => {
       name: "Expert-Actions-Toggle",
     });
 
-    // opening the dropdown expands the toggle
     await userEvent.click(expertDropdown);
     expect(expertDropdown).toHaveAttribute("aria-expanded", "true");
 
-    // selecting a state target opens the modal and must collapse the toggle,
-    // so it does not stay highlighted behind the modal
     await userEvent.click(screen.getByRole("menuitem", { name: "up" }));
     expect(screen.getByRole("dialog")).toBeVisible();
     expect(expertDropdown).toHaveAttribute("aria-expanded", "false");
 
-    // the same must hold for the destroy action
     await userEvent.click(screen.getByRole("button", { name: /no/i }));
     await userEvent.click(expertDropdown);
     expect(expertDropdown).toHaveAttribute("aria-expanded", "true");
@@ -412,7 +386,6 @@ describe("Page Actions - Success", () => {
 
     expect(screen.queryByRole("button", { name: /expert actions/i })).not.toBeInTheDocument();
 
-    // expect to find action dropdown
     const actionDropdown = screen.getByRole("button", {
       name: "Actions-Toggle",
     });
@@ -421,17 +394,14 @@ describe("Page Actions - Success", () => {
 
     const actions = screen.getAllByRole("menuitem");
 
-    // Without the composer, which adds one more.
     expect(actions).toHaveLength(5);
 
     actions.forEach((action) => {
       expect(action).toBeEnabled();
     });
 
-    // delete instance
     await userEvent.click(screen.getByRole("menuitem", { name: words("delete") }));
 
-    // the on_delete transfer carries a web_confirm annotation, which replaces the default prompt
     expect(
       screen.getByText(/delete this service and all its resources\? this cannot be undone\.?/i)
     ).toBeVisible();
@@ -507,7 +477,6 @@ describe("Page Actions - Success", () => {
 
     expect(screen.queryByRole("button", { name: /expert actions/i })).not.toBeInTheDocument();
 
-    // expect to find action dropdown
     const actionDropdown = screen.getByRole("button", {
       name: "Actions-Toggle",
     });
@@ -518,14 +487,12 @@ describe("Page Actions - Success", () => {
       name: /update_start/i,
     });
 
-    // update state instance
     await userEvent.click(updateStartState);
 
     const confirmButton = screen.getByRole("button", {
       name: /yes/i,
     });
 
-    // the on_update transfer carries a web_confirm annotation, which replaces the default prompt
     expect(
       screen.getByText(/apply the updated attributes to the running service\?/i)
     ).toBeVisible();
@@ -545,19 +512,15 @@ describe("Page Actions - Success", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "Actions-Toggle" }));
 
-    // web_button_label overrides the raw target-state name ("setting_start"), and
-    // the transfer's web_icon is rendered on the item
     const pushSettings = screen.getByRole("menuitem", { name: "Push settings" });
 
     expect(pushSettings).toBeVisible();
     expect(pushSettings).toContainElement(screen.getByTestId("FaSlidersH"));
 
-    // web_button_variant: "warning" does not apply the danger styling reserved for "danger"
     expect(pushSettings.closest("li")).not.toHaveClass("pf-m-danger");
 
     await userEvent.click(pushSettings);
 
-    // the transfer's own web_confirm annotation still replaces the default prompt
     expect(screen.getByText(/push the current settings to the running service\?/i)).toBeVisible();
 
     await userEvent.click(screen.getByRole("button", { name: /no/i }));
@@ -609,7 +572,6 @@ describe("Page Actions - Success", () => {
 
     await userEvent.click(actionDropdown);
 
-    // decluttered: not shown directly in the primary Set-state group
     expect(
       screen.queryByRole("menuitem", { name: "Enter maintenance mode" })
     ).not.toBeInTheDocument();
@@ -621,14 +583,12 @@ describe("Page Actions - Success", () => {
     await userEvent.click(advancedToggle);
 
     expect(advancedToggle).toHaveAttribute("aria-expanded", "true");
-    // opening the flyout is not a state transfer, so the outer dropdown stays open
     expect(actionDropdown).toHaveAttribute("aria-expanded", "true");
 
     const maintenanceItem = screen.getByRole("menuitem", { name: "Enter maintenance mode" });
 
     await userEvent.click(maintenanceItem);
 
-    // reachable and still triggers the same confirm modal as any other state transfer
     expect(screen.getByRole("dialog")).toBeVisible();
     expect(actionDropdown).toHaveAttribute("aria-expanded", "false");
 
@@ -657,12 +617,10 @@ describe("Page Actions - Success", () => {
     await userEvent.click(screen.getByRole("button", { name: "Actions-Toggle" }));
     await userEvent.click(screen.getByRole("menuitem", { name: /update_start/i }));
 
-    // the message field is prefilled with the default console message
     const messageField = screen.getByLabelText("state-transfer-message-input");
 
     expect(messageField).toHaveValue(words("instanceDetails.API.message.update")(null));
 
-    // the user replaces it with a custom message
     await userEvent.clear(messageField);
     await userEvent.type(messageField, "Custom transfer reason");
 
@@ -708,7 +666,6 @@ describe("Page Actions - Success", () => {
 
     await userEvent.click(screen.getByRole("button", { name: /yes/i }));
 
-    // well within the polling interval, so the new requests come from the invalidation
     await waitFor(() => expect(instanceRequests).toBeGreaterThan(instanceRequestsBefore));
     await waitFor(() => expect(logRequests).toBeGreaterThan(logRequestsBefore));
   });
@@ -736,12 +693,10 @@ describe("Page Actions - Success", () => {
     await userEvent.click(screen.getByRole("button", { name: "Expert-Actions-Toggle" }));
     await userEvent.click(screen.getByRole("menuitem", { name: "up" }));
 
-    // the message field is prefilled with the default console message
     const messageField = screen.getByLabelText("expert-state-transfer-message-input");
 
     expect(messageField).toHaveValue(words("instanceDetails.API.message.update")(null));
 
-    // the user provides a custom message and selects an operation
     await userEvent.clear(messageField);
     await userEvent.type(messageField, "Forcing back up");
 
@@ -763,17 +718,13 @@ describe("Page Actions - Success", () => {
 describe("Page Actions - Failed", () => {
   const server = serverFailedActions;
 
-  // Establish API mocking before all tests.
   beforeAll(() => server.listen());
 
-  // Reset any request handlers that we may add during the tests,
-  // so they don't affect other tests.
   afterEach(() => {
     server.resetHandlers();
     vi.clearAllMocks();
   });
 
-  // Clean up after the tests are finished.
   afterAll(() => server.close());
 
   it("Expert actions - Force State", async () => {
@@ -787,14 +738,12 @@ describe("Page Actions - Failed", () => {
       await screen.findByRole("region", { name: "Instance-Details-Success" })
     ).toBeInTheDocument();
 
-    // expect to find the expert actions dropdown
     const expertDropdown = screen.getByRole("button", {
       name: "Expert-Actions-Toggle",
     });
 
     await userEvent.click(expertDropdown);
 
-    // expect 21 menu items (1 for the destroy action, and 20 others for state options)
     expect(screen.getAllByRole("menuitem")).toHaveLength(21);
 
     const stateUp = screen.getByRole("menuitem", { name: "up" });
@@ -836,7 +785,6 @@ describe("Page Actions - Failed", () => {
       await screen.findByRole("region", { name: "Instance-Details-Success" })
     ).toBeInTheDocument();
 
-    // expect to find the expert actions dropdown
     const expertDropdown = screen.getByRole("button", {
       name: "Expert-Actions-Toggle",
     });
@@ -876,7 +824,6 @@ describe("Page Actions - Failed", () => {
 
     expect(screen.queryByRole("button", { name: /expert actions/i })).not.toBeInTheDocument();
 
-    // expect to find action dropdown
     const actionDropdown = screen.getByRole("button", {
       name: "Actions-Toggle",
     });
@@ -885,17 +832,14 @@ describe("Page Actions - Failed", () => {
 
     const actions = screen.getAllByRole("menuitem");
 
-    // Without the composer, which adds one more.
     expect(actions).toHaveLength(5);
 
     actions.forEach((action) => {
       expect(action).toBeEnabled();
     });
 
-    // delete instance
     await userEvent.click(screen.getByRole("menuitem", { name: words("delete") }));
 
-    // the on_delete transfer carries a web_confirm annotation, which replaces the default prompt
     expect(
       screen.getByText(/delete this service and all its resources\? this cannot be undone\.?/i)
     ).toBeVisible();
@@ -926,7 +870,6 @@ describe("Page Actions - Failed", () => {
 
     expect(screen.queryByRole("button", { name: /expert actions/i })).not.toBeInTheDocument();
 
-    // expect to find action dropdown
     const actionDropdown = screen.getByRole("button", {
       name: "Actions-Toggle",
     });
@@ -937,14 +880,12 @@ describe("Page Actions - Failed", () => {
       name: /update_start/i,
     });
 
-    // update state instance
     await userEvent.click(updateStartState);
 
     const confirmButton = screen.getByRole("button", {
       name: /yes/i,
     });
 
-    // the on_update transfer carries a web_confirm annotation, which replaces the default prompt
     expect(
       screen.getByText(/apply the updated attributes to the running service\?/i)
     ).toBeVisible();

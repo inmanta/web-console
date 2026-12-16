@@ -6,7 +6,6 @@ import { getCanvasConnections } from "./connectionUtils";
 import { RelationsDictionary } from "./createRelationsDictionary";
 import { initializeCanvasFromInstance } from "./initializeCanvasFromInstance";
 
-// Mock the layout so the tests see the initial positions
 vi.mock("./canvasLayoutUtils", () => ({
   applyLayeredLayout: vi.fn(),
 }));
@@ -208,7 +207,6 @@ describe("initializeCanvasFromInstance", () => {
 
     const result = initializeCanvasFromInstance(instanceData, serviceCatalog, relationsDictionary);
 
-    // The layout is mocked, so this is the position before the layered layout runs
     expect(result.get("instance-1")?.getPosition()).toEqual({ x: 100, y: 100 });
   });
 
@@ -248,7 +246,6 @@ describe("initializeCanvasFromInstance", () => {
     const embeddedId = [...result.values()].find((shape) => shape.entityType === "embedded")?.id;
     expect(embeddedId).toBeDefined();
 
-    // The edges follow from the connections, pointing from the parent to the child
     const connections = getCanvasConnections(result);
     expect(connections).toHaveLength(2);
     expect(connections).toEqual(
@@ -272,10 +269,6 @@ describe("initializeCanvasFromInstance", () => {
   });
 
   it("should include all embedded entities of the same type in the root shape connections", () => {
-    // Regression: two embedded entity fields sharing the same type ("Port") but different names
-    // ("port_a" / "port_b") produced identical connection keys via `entity.type || entity.name`.
-    // The old code used `connections.set(key, ids)` which silently overwrote the first batch,
-    // leaving only the second batch in the root shape's connections map.
     const createPortEntity = (name: string) => ({
       name,
       type: "Port",
@@ -303,7 +296,6 @@ describe("initializeCanvasFromInstance", () => {
 
     const result = initializeCanvasFromInstance(instanceData, serviceCatalog, {});
 
-    // 1 root + 2 embedded shapes
     expect(result.size).toBe(3);
 
     const rootShape = result.get("instance-1");
@@ -315,7 +307,6 @@ describe("initializeCanvasFromInstance", () => {
 
     expect(embeddedIds).toHaveLength(2);
 
-    // Root shape must reference BOTH embedded shapes under the shared connection key "Port"
     const portConnections = rootShape!.connections.get("Port");
     expect(portConnections).toHaveLength(2);
     expect(portConnections).toContain(embeddedIds[0]);
@@ -348,7 +339,6 @@ describe("initializeCanvasFromInstance", () => {
 
     const result = initializeCanvasFromInstance(instanceData, serviceCatalog, relationsDictionary);
 
-    // Should still create the main shape, but not embedded entities
     expect(result.size).toBe(1);
   });
 
@@ -499,7 +489,6 @@ describe("initializeCanvasFromInstance", () => {
       embedded_entities: [portEntity],
     });
     const instance = createMockInstance("instance-1", "TestService", {
-      // The candidate set lists the ports in another order than the active set
       candidate_attributes: {
         ports: [
           { name: "beta", vlan: 20 },
@@ -546,7 +535,6 @@ describe("initializeCanvasFromInstance", () => {
       embedded_entities: [portEntity],
     });
     const instance = createMockInstance("instance-1", "TestService", {
-      // "new-port" only exists in the candidate set; the active set holds another port
       candidate_attributes: { ports: [{ name: "new-port" }] },
       active_attributes: { ports: [{ name: "old-port", vlan: 5 }] },
     });

@@ -31,13 +31,8 @@ const STAT_TONE_COLOR = {
 } as const;
 
 /**
- * Builds a Resources-page URL pre-filtered by a single compound state, preserving the current
- * `env` (and any other) query params. There's no existing cross-page "navigate with filter"
- * helper - the Resources page's own bar-segment clicks only ever update its own local URL state
- * (see CompoundResourceStatus) - so this mirrors useUrlStateWithFilter's `state.<route>.filter`
- * shape by hand. Also keeps the Resources page's own default `!orphaned` filter, which otherwise
- * only applies when `filter.status` is unset (see Page.tsx's `filterWithDefaults`) - since we're
- * setting `status` explicitly, that default wouldn't kick in on its own.
+ * Builds a Resources-page URL filtered by one compound state, keeping the current query params
+ * and the Resources page's default `!orphaned` status.
  */
 const buildFilteredResourcesUrl = (
   resourcesUrl: string,
@@ -68,7 +63,6 @@ const buildFilteredResourcesUrl = (
  */
 export const ResourcesCard: React.FC = () => {
   const navigate = useNavigate();
-  // The resources page belongs to the resource manager; without it the bar isn't clickable.
   const resourcesUrl = useUrlIfRegistered("Resources", undefined);
 
   const { data } = useGetResources({ ...MINIMAL_PAGE, filter: {}, sort: [] }).useContinuous();
@@ -200,12 +194,8 @@ export const ResourcesCard: React.FC = () => {
   );
 };
 
-// min-height (not aspect-ratio) keeps the tile roughly square at typical widths while
-// guaranteeing it grows taller instead of clipping its number+label - aspect-ratio ties height
-// strictly to width, so a tile narrowed by a wide sibling card could end up shorter than its own
-// content needs. height: 100% then fills the row's alignItemsStretch-computed height, so a tile
-// with a longer, wrapping label (e.g. "Non-compliant") doesn't leave its one-line siblings
-// shorter and misaligned.
+// Uses min-height, not aspect-ratio, so a narrowed tile grows taller instead of clipping its
+// number and label.
 const StatTile = styled.div`
   display: flex;
   flex-direction: column;

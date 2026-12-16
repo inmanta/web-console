@@ -121,7 +121,6 @@ describe("ServiceEntityShape.canHaveConnections", () => {
     const childShape = createShape(catalog, child);
     const parentShape = createShape(catalog, parent);
 
-    // The relation allows one parent, which is already linked
     childShape.addConnection(parentShape.id, "parent");
     parentShape.addConnection(childShape.id, "child");
 

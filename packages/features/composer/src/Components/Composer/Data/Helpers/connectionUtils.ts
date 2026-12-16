@@ -56,7 +56,6 @@ export const getCanvasConnections = (
 
 /**
  * Updates connections between two shapes (adds connections to both).
- * This consolidates the connection update logic used in multiple places.
  *
  * @param sourceShape - The source shape
  * @param targetShape - The target shape
@@ -70,13 +69,11 @@ export const addConnectionsBetweenShapes = (
 
   sourceShape.addConnection(String(targetShape.id), sourceRelationKey);
   targetShape.addConnection(String(sourceShape.id), targetRelationKey);
-  // sourceShape is the connection source (parent); record it as a known parent of targetShape
   targetShape.parentIds.add(String(sourceShape.id));
 };
 
 /**
  * Removes connections between two shapes (removes from both).
- * This consolidates the connection removal logic used in multiple places.
  *
  * @param sourceShape - The source shape
  * @param targetShape - The target shape

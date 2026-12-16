@@ -50,14 +50,11 @@ export const canvasStateToServiceOrderItems = (
 
 /**
  * Transforms a service order item for update actions by converting attributes to edits format.
- * This matches the old ComposerCanvas behavior where update actions use edits instead of attributes.
  *
  * @param {ServiceOrderItemRequest} item - The service order item to transform
  * @returns {ServiceOrderItemRequest} The transformed service order item
  */
 const transformUpdateItem = (item: ServiceOrderItemRequest): ServiceOrderItemRequest => {
-  // For update actions, convert attributes to edits format
-  // Note: Embedded entities are nested in parent attributes, so they don't appear as separate items
   if (item.action === "update" && item.attributes && !item.edits) {
     const { attributes, ...rest } = item;
 

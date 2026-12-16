@@ -67,8 +67,6 @@ export const getTransferForType = (
     return undefined;
   }
 
-  // If the action is allowed, there is a corresponding transfer in the lifecycle,
-  // where the source state is the current state
   return serviceEntity.lifecycle.transfers.find(
     (transfer: TransferModel) => transfer.source === instance.state && transfer[transferType]
   );
@@ -107,7 +105,6 @@ export const getAvailableStateTargets = (
     return [];
   }
 
-  // filter out the possible transfer objects that have the same source as current state.
   const possibleStatesTransfers = serviceEntity.lifecycle.transfers.filter(
     (transfer: TransferModel) => transfer.source === currentState && transfer.api_set_state
   );
@@ -137,19 +134,13 @@ export const getExpertStateTargets = (serviceEntity?: ServiceModel): string[] =>
     return [];
   }
 
-  // filter out the possible transfer objects that have the same source as current state.
   const possibleStatesTransfers = serviceEntity.lifecycle.transfers;
 
-  /**
-   * The list contains a list of all possible transfers. A transfer consists of a state and a possible future targetState.
-   * A state can have mutliple targets, these will have multiple entries in the list of transfers.
-   */
   const possibleTargets = possibleStatesTransfers.map((transfer: TransferModel) => transfer.target);
   const possibleErrorTargets = possibleStatesTransfers
     .map((transfer: TransferModel) => transfer.error)
     .filter((error) => error !== null);
 
-  // Combine both into a Set to remove duplicates and sort them
   const combinedTargets = new Set([...possibleTargets, ...possibleErrorTargets]);
   const sortedArrayOfTargets: string[] = Array.from(combinedTargets).sort();
 

@@ -45,7 +45,6 @@ describe("ComposerActions", () => {
           return HttpResponse.json({});
         }
       ),
-      // The order itself isn't what this test is about; a failed order doesn't navigate away.
       http.post("/lsm/v2/order", () => HttpResponse.json({ message: "no" }, { status: 500 }))
     );
 

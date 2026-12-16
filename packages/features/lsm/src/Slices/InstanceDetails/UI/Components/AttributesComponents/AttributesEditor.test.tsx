@@ -9,7 +9,7 @@ import { instanceData } from "../../../Test/mockData";
 import { renderWithInstanceDetailsSetup } from "../../../Test/testSetup";
 import { AttributesEditor } from "./AttributesEditor";
 
-// Monaco can't run in happy-dom, so the editor is stubbed to capture the data it receives.
+// Stubs the editor to capture the data it receives: Monaco can't run in happy-dom.
 const { JSONEditorMock } = vi.hoisted(() => ({
   JSONEditorMock: vi.fn(({ data }: { data: string }) => <pre>{data}</pre>),
 }));
@@ -43,7 +43,6 @@ describe("AttributesEditor", () => {
     JSONEditorMock.mockClear();
   });
 
-  // When switching versions, the previously selected attribute set may not exist in the new version's dropdown.
   it("falls back to first option when selected set is removed from dropdown", async () => {
     const { rerender } = renderWithInstanceDetailsSetup(
       setup(["active_attributes", "candidate_attributes"], {

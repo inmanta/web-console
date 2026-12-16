@@ -157,14 +157,12 @@ describe("DesiredStateDetails", () => {
     await screen.findByRole("grid", { name: "VersionResourcesTable-Success" });
     expect(await screen.findAllByLabelText("Resource Table Row")).toHaveLength(6);
 
-    //go to next page
     await user.click(screen.getByLabelText("Go to next page"));
 
     await waitFor(() => {
       expect(screen.getAllByLabelText("Resource Table Row")).toHaveLength(4);
     });
 
-    //sort on the second page
     await user.click(screen.getByRole("button", { name: "Type" }));
 
     await waitFor(() => {

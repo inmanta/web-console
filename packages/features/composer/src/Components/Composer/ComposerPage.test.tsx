@@ -102,7 +102,6 @@ describe("ComposerPage", () => {
     expect(await screen.findByTestId("palette-group-parent-service")).toBeVisible();
     expect(screen.getByText(words("instanceComposer.title"))).toBeVisible();
 
-    // Longer than the poll interval of the queries
     await act(() => vi.advanceTimersByTimeAsync(6000));
 
     expect(requests.catalog).toBe(1);
@@ -148,7 +147,6 @@ describe("ComposerPage", () => {
 
     expect(await screen.findByText(words("instanceComposer.title.view"))).toBeVisible();
     expect(await screen.findByText("leaf-1")).toBeVisible();
-    // The instance, then the child that refers to it
     expect(requests.instance).toHaveLength(2);
     expect(requests.instance[0]).toContain("include_referenced_by=true");
   });

@@ -47,7 +47,6 @@ export const getEmbeddedSetsContext = (
     ? undefined
     : {
         editableSet: attributeSets.candidate ? "candidate" : "active",
-        // Only there to view when the composer works on the candidate set
         activeData: attributeSets.candidate
           ? attributeSets.active?.[embeddedEntity.name]
           : undefined,
@@ -108,7 +107,6 @@ const matchActiveEntries = (
       return activeByKey.get(key);
     }
 
-    // Positions line up with the raw data, so a gap on one side doesn't shift the rest
     const positional = activeEntries[index];
 
     return isRecord(positional) ? positional : undefined;
@@ -192,7 +190,6 @@ export const createEmbeddedEntityShapes = (
       return;
     }
 
-    // Skip read-only embedded entities
     if (embeddedEntity.modifier === "r") {
       return;
     }
@@ -217,8 +214,6 @@ export const createEmbeddedEntityShapes = (
             ]);
           }
 
-          // If the cached shape already has a position, keep it
-          // Otherwise, find a new position for it
           const existingPosition = positionTracker.getPosition(cachedId);
           if (!existingPosition) {
             const parentPos = parentShape.getPosition();
@@ -314,7 +309,6 @@ export const createEmbeddedEntityShapes = (
 
     const shape = new ServiceEntityShape(shapeOptions);
 
-    // Find a non-overlapping position for this shape
     const parentPos = parentShape.getPosition();
     const startY = parentPos.y + index * VERTICAL_SPACING;
     const finalY = positionTracker.findNextYPosition(
@@ -326,7 +320,6 @@ export const createEmbeddedEntityShapes = (
 
     shape.setPosition(offsetX, finalY);
 
-    // Get the actual bounding box to reserve the correct space
     const { width: bboxWidth, height: bboxHeight } = getShapeDimensions(shape);
     positionTracker.reserve(embeddedId, offsetX, finalY, bboxWidth, bboxHeight);
 
@@ -434,11 +427,9 @@ export const initializeCanvasFromInstance = (
       shapeY = 100 + radius * Math.sin((angle * Math.PI) / 180);
     }
 
-    // Ensure the main instance doesn't overlap with existing shapes
     const finalY = positionTracker.findNextYPosition(shapeX, SHAPE_WIDTH, SHAPE_MIN_HEIGHT, shapeY);
     shape.setPosition(shapeX, finalY);
 
-    // Reserve the position for the main instance
     const { width: bboxWidth, height: bboxHeight } = getShapeDimensions(shape);
     positionTracker.reserve(instance.id, shapeX, finalY, bboxWidth, bboxHeight);
 

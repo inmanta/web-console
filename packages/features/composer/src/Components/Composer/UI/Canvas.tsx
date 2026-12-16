@@ -94,21 +94,17 @@ export const Canvas: React.FC = () => {
   const { layoutAxis, onCardDragged } = useLayoutAxis(canvasState);
   const [hoveredEdgeId, setHoveredEdgeId] = useState<string | null>(null);
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null);
-  // Read out by screen readers; a new selection clears it
   const [announcement, setAnnouncement] = useState("");
 
   useEffect(() => setAnnouncement(""), [selectedEdgeId, activeShape]);
   const ariaLabelConfig = useMemo(getAriaLabelConfig, []);
   const [contextMenu, setContextMenu] = useState<{ shapeId: string; x: number; y: number }>();
-  // The card data of the current shapes (deriveCardData)
   const cardDataRef = useRef<{
     canvasState: Map<string, ServiceEntityShape>;
     data: EntityNodeData[];
   }>(null);
 
-  // Rebuild the cards whenever the shapes or the selection change. Only a change of the shapes
-  // derives their data again. React Flow keeps the size it measured on the previous card, so it
-  // is carried over.
+  // Carries over each card's `measured` size: React Flow keeps it on the previous node.
   useEffect(() => {
     if (cardDataRef.current?.canvasState !== canvasState) {
       cardDataRef.current = { canvasState, data: deriveCardData(canvasState) };
@@ -195,9 +191,8 @@ export const Canvas: React.FC = () => {
         }
       });
 
-      // Selection follows the active shape: selecting a card with the keyboard (Enter or Space on
-      // a focused card) selects its shape, and Escape unselects it. Clicks are handled by
-      // onNodeClick and onPaneClick. Removing goes through getRemoveActions (onKeyDown).
+      // Maps React Flow's select changes (Enter, Space or Escape on a focused card) to the active
+      // shape and drops its remove changes: removing goes through getRemoveActions (onKeyDown).
       const selections = changes.filter((change) => change.type === "select");
       const selected = selections.filter((change) => change.selected).pop();
 
@@ -217,7 +212,6 @@ export const Canvas: React.FC = () => {
     [canvasState, activeShape, setActiveShape, onCardDragged]
   );
 
-  // One selection at a time: a card or a connection line
   const selectEdge = useCallback(
     (edgeId: string) => {
       setSelectedEdgeId(edgeId);
@@ -226,8 +220,8 @@ export const Canvas: React.FC = () => {
     [setActiveShape]
   );
 
-  // A connection line is selected by a click (onEdgeClick) or, when focused, with Enter or Space,
-  // which React Flow reports here. Escape unselects it.
+  // Handles React Flow's select changes on a focused connection line: Enter or Space selects it,
+  // Escape unselects it.
   const onEdgesChange = useCallback(
     (changeset: EdgeChangeset<ConnectionEdgeType>) => {
       const selections = changeset.getByType("select");
@@ -329,7 +323,7 @@ export const Canvas: React.FC = () => {
     if (canRemoveConnection(source, target, canvasState, relationsDictionary, serviceCatalog)) {
       removeConnection(source, target);
     } else {
-      // Cleared first, so pressing Delete again announces the same message again
+      // Clears the announcement first, so pressing Delete again reads the same message out again
       const message = words("instanceComposer.connection.cannotRemove")(
         getShapeName(source),
         getShapeName(target)
@@ -376,11 +370,9 @@ export const Canvas: React.FC = () => {
       serviceInstance?.id ?? null
     );
 
-    // Only a new shape is removed right away; an existing instance opens the menu to choose.
     if (canRemoveFromCanvas && !canDelete) {
       canvasActions.removeShape(activeShape);
       setActiveShape(null);
-      // Keep the focus in the canvas, where it was on the removed card
       wrapperRef.current?.focus();
 
       return;
@@ -469,7 +461,6 @@ export const Canvas: React.FC = () => {
           zoomable
         />
       </ReactFlow>
-      {/* Says why Delete didn't remove the selected relation */}
       <span className="screen-reader-only" role="status">
         {announcement}
       </span>
@@ -513,16 +504,14 @@ const CanvasContainer = styled.div`
   }
 
   position: relative;
-  // Leave room for both flanking sidebars so the canvas never runs under them.
   width: calc(100% - ${LEFT_SIDEBAR_WIDTH + RIGHT_SIDEBAR_WIDTH}px);
   height: 100%;
 
-  // Only focused when the focused card is removed, to keep the focus in the canvas
+  // Hides the outline: the wrapper is only focused from code, after the focused card is removed.
   &:focus {
     outline: none;
   }
 
-  // The left sidebar is hidden in view mode, so only reserve the right sidebar.
   &.view_mode {
     width: calc(100% - ${RIGHT_SIDEBAR_WIDTH}px);
   }
@@ -538,7 +527,6 @@ const CanvasContainer = styled.div`
     font-family: var(--pf-t--global--font--family--body);
   }
 
-  // While a link is dragged, every card is a drop target.
   .react-flow.is-connecting .entity-target-handle {
     pointer-events: all;
   }

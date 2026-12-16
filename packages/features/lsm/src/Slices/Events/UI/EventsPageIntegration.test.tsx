@@ -8,7 +8,6 @@ import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/rende
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Events } from "./Events";
 
-/** Test with the whole events page rendered */
 describe("Given the Events Page", () => {
   const server = setupTestServer();
 
@@ -119,7 +118,7 @@ describe("Given the Events Page", () => {
 
     expect(rowsAfter).toHaveLength(3);
 
-    // The chips are hidden in small windows, so resize it
+    // Widens the window: PatternFly hides the filter chips in small windows.
     window.innerWidth = 1200;
     await act(async () => {
       window.dispatchEvent(new Event("resize"));
@@ -177,7 +176,7 @@ describe("Given the Events Page", () => {
 
       expect(rowsAfter).toHaveLength(3);
 
-      // The chips are hidden in small windows, so resize it
+      // Widens the window: PatternFly hides the filter chips in small windows.
       window = Object.assign(window, { innerWidth: 1200 });
       await act(async () => {
         window.dispatchEvent(new Event("resize"));

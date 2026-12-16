@@ -53,7 +53,6 @@ export const AttributesCompare: React.FC<Props> = ({ instanceLogs, selectedVersi
   const [rightSelectedSet, setRightSelectedSet] = useState<AttributeSets>("candidate_attributes");
 
   const availableVersions: SelectOptionProps[] = useMemo(() => {
-    // Width of the longest version, so every timestamp starts at the same place.
     const versionColWidth = instanceLogs.length
       ? Math.max(...instanceLogs.map(({ version }) => String(version).length))
       : 0;
@@ -79,8 +78,6 @@ export const AttributesCompare: React.FC<Props> = ({ instanceLogs, selectedVersi
 
       setRightAttributesSets(availableSets);
 
-      // When the version changes, it can happen that the selectedSet isn't available in the dropdown.
-      // In that case, we want to fall back to the first option available.
       const setKeys = Object.keys(availableSets) as AttributeSets[];
 
       if (!setKeys.includes(rightSelectedSet)) {
@@ -95,8 +92,6 @@ export const AttributesCompare: React.FC<Props> = ({ instanceLogs, selectedVersi
 
       setLeftAttributesSets(availableSets);
 
-      // When the version changes, it can happen that the selectedSet isn't available in the dropdown.
-      // In that case, we want to fall back to the first option available.
       const setKeys = Object.keys(availableSets) as AttributeSets[];
 
       if (!setKeys.includes(leftSelectedSet)) {

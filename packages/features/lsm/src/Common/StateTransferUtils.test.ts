@@ -53,7 +53,6 @@ describe("getAvailableStateTargets", () => {
 
     const result = getAvailableStateTargets("up", serviceEntity);
 
-    // "setting_start" (the web_button_* example transfer, issue #7093) sorts before "update_start"
     expect(result.map((stateTarget) => stateTarget.target)).toEqual([
       "setting_start",
       "update_start",

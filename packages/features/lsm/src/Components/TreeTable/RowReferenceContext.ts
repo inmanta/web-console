@@ -6,7 +6,6 @@ interface TreeTableCell {
 
 export const TreeTableCellContext = createContext<TreeTableCell>({
   onClick: () => {
-    // Default to no-op
     return;
   },
 });

@@ -7,24 +7,15 @@ import type {} from "@inmanta/web-console-ui/messages";
  * The English messages of the Lifecycle Service Manager.
  */
 export const lsmMessages = {
-  /**
-   * General text
-   */
   "load.previous": "Load previous",
   "load.next": "Load next",
 
-  /**
-   * Generic labels reused across views (column headers, tabs, field labels)
-   */
   options: "Options",
   attributes: "Attributes",
   events: "Events",
   showMore: "Show more",
   showLess: "Show less",
 
-  /**
-   * Inventory related text
-   */
   "id.copy": "Copy full service instance id to clipboard",
   "serviceIdentity.copy": "Copy identifier to clipboard",
   "inventory.title": (serviceTitle: string) => `Service Inventory: ${serviceTitle}`,
@@ -88,9 +79,6 @@ export const lsmMessages = {
   "serviceDetails.title": (serviceTitle: string) => `Service Details: ${serviceTitle}`,
   "inventory.test.creating": "creating",
 
-  /**
-   * Service Instance Details text
-   */
   "instanceDetails.button": "Show instance",
   "instanceDetails.page.title": (serviceTitle: string, instance: string) =>
     `${serviceTitle}: ${instance}`,
@@ -141,16 +129,10 @@ export const lsmMessages = {
   "instanceDetails.events.validationReport": "Validation",
   "instanceDetails.events.seeAll": "See all events",
 
-  /**
-   * Config related text
-   */
   "config.reset": "Reset",
   "config.reset.description": "Reset to service defaults",
   "config.empty": "No settings found",
 
-  /**
-   * Events related text
-   */
   "events.empty.title": "No events found",
   "events.empty.body": "No events could be found for this instance and the specified filters",
   "events.title": "Service Instance Events",
@@ -160,9 +142,6 @@ export const lsmMessages = {
   "events.filters.eventType.placeholder": "Select an Event Type...",
   "events.filters.version.placeholder": "Filter by version...",
 
-  /**
-   * Diagnose related text
-   */
   "diagnose.action": "Apply",
   "diagnose.empty": (instanceId: string) => `No errors were found for instance ${instanceId}`,
   "diagnose.failure.title": "Deployment failure",
@@ -185,9 +164,6 @@ export const lsmMessages = {
   "diagnose.slider.description":
     "The slider determines how many lifecycle versions to look back when diagnosing failures.",
 
-  /**
-   * Orders related text
-   */
   "orders.title": "Orders Overview",
   "orders.route.label": "Orders",
   "ordersDetails.title": "Order Details",
@@ -215,9 +191,6 @@ export const lsmMessages = {
   "orders.disabled":
     "Your licence doesn't give you access to the Orders Feature, please contact support for more details.",
 
-  /**
-   * Catalog related text
-   */
   "catalog.title": "Service Catalog",
   "catalog.empty.message": "No services found",
   "catalog.summary.empty": "No instance summary found",
@@ -252,9 +225,6 @@ export const lsmMessages = {
   "catalog.callbacks.eventTypes": "Event Types",
   "catalog.callbacks.uuid.copy": "Copy full callback id to clipboard",
 
-  /**
-   * Latest released resource view
-   */
   "resources.resourceActions.dryRun.tooltip.instance":
     "Preview what deploying the resources in the chosen scope of this service instance would change, against the version you select. Nothing is deployed.",
   "resources.resourceActions.deploy.tooltip.instance":
@@ -270,9 +240,6 @@ export const lsmMessages = {
   "resources.resourceActions.catalog.error":
     "The service catalog couldn't be loaded, so the deploy scope is unavailable.",
 
-  /**
-   * Markdown Previewer related text
-   */
   "markdownPreviewer.hint.title": "Preview Only",
   "markdownPreviewer.hint.body":
     "This editor is for preview purposes only. Changes made here will not be saved into the service attributes.",
