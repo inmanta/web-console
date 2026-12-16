@@ -83,7 +83,7 @@ export const Container: React.FC<Props> = ({
             modifiedSettingCount={modifiedSettingCount}
           />
         </SidebarPanel>
-        {/* PatternFly aligns the content to the top from md up, which would keep the empty state from centering. */}
+        {/* Stretches the content so the empty state centers; PatternFly aligns it to the top from md up. */}
         <SidebarContent style={{ alignSelf: "stretch" }}>
           {shownCategories.length > 0 && (
             <Stack hasGutter>

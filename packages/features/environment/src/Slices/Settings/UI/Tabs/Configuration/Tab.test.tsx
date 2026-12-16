@@ -86,8 +86,6 @@ const createProtectedSettingHandler = (name: string, protectedBy: string) =>
     })
   );
 
-// getSettingLabel and formatCategoryTitle have their own tests on fixed values in helpers.test.ts.
-
 const findSettingRow = (name: string): Promise<HTMLElement> =>
   screen.findByRole("group", { name: getSettingLabel(name) });
 

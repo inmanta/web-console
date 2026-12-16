@@ -116,8 +116,8 @@ export const ConfigurationEditor: React.FC<Props> = ({
       queryClient.refetchQueries({ queryKey: getEnvironmentSettingsKey.root() }),
       queryClient.refetchQueries({ queryKey: GetEnvironmentPreviewKey.root() }),
     ]);
-    // The server can store a value in another form, such as " 600" as "600", so a saved setting
-    // leaves the draft even when its value differs from the stored one.
+    // Removes saved settings from the draft by name, not by value: the server can store " 600" as
+    // "600".
     setUnsavedValues((current) =>
       Object.fromEntries(Object.entries(current).filter(([name]) => !savedNames.includes(name)))
     );

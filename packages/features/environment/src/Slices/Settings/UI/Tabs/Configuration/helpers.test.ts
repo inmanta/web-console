@@ -19,7 +19,6 @@ import {
   matchesSearch,
 } from "./helpers";
 
-// InputInfoCreator has its own tests; it only turns the fixture into the infos the helpers take.
 const createInfos = (draftValues: ValuesMap = EnvironmentSettings.base.settings) =>
   new InputInfoCreator(vi.fn(), {}, vi.fn()).create(
     EnvironmentSettings.base.settings,
