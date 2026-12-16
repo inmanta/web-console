@@ -43,7 +43,6 @@ export const AppAlertProvider: React.FC<PropsWithChildren> = ({ children }) => {
           <AppAlertComponent
             key={id}
             component="div"
-            //custom but can be overwritten
             timeout={8000}
             onClose={() => remove(id)}
             onTimeout={() => remove(id)}

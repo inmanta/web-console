@@ -372,7 +372,6 @@ describe("ResourceActions", () => {
     ).toBeChecked();
     expect(confirm).toBeEnabled();
 
-    // Picking the empty scope blocks confirming (an empty deploy).
     await userEvent.click(
       within(dialog).getByRole("radio", {
         name: new RegExp(words("resources.resourceActions.confirm.filtered.title"), "i"),
@@ -405,12 +404,10 @@ describe("ResourceActions", () => {
 
     const dialog = await screen.findByRole("dialog");
 
-    // The preselected scope excludes orphans, so the note does not apply.
     expect(
       within(dialog).queryByText(words("resources.resourceActions.confirm.orphanNote"))
     ).not.toBeInTheDocument();
 
-    // Selecting a scope whose filter can match orphans surfaces the note.
     await userEvent.click(
       within(dialog).getByRole("radio", {
         name: new RegExp(words("resources.resourceActions.confirm.environment.title"), "i"),
@@ -516,7 +513,6 @@ describe("ResourceActions", () => {
 
       const dialog = await screen.findByRole("dialog");
 
-      // The version select shows the active model version once the model versions are loaded.
       expect(await within(dialog).findByText(modelVersionLabel(activeModelVersion))).toBeVisible();
 
       return dialog;
@@ -953,7 +949,6 @@ describe("ResourceActions", () => {
 
         const dialog = await screen.findByRole("dialog");
 
-        // The version select shows the newest instance version once the history is loaded.
         expect(
           await within(dialog).findByText(instanceVersionLabel(newestInstanceVersion))
         ).toBeVisible();

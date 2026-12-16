@@ -21,8 +21,6 @@ interface Props {
 }
 
 /**
- * The IntRangeFilter component.
- *
  * The integer sibling of TimestampRangeFilter: a drawer-friendly "from / to" numeric-range
  * input. It owns the two number inputs and their local state, parses/validates the entered
  * value, and on apply replaces any existing entry for that operator in the current value,

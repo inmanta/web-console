@@ -51,9 +51,7 @@ export const OptionalToggleGroup = <T extends string | boolean>({
       : [...selected.filter((status) => !optionValues.includes(status)), value];
     onChange(next);
 
-    // This is essentially a workaround for Patternfly's internal behaviour of the ToggleGroup.
-    // We don't want a button to stay active/focused after deselect.
-    // Can possibly be removed in future versions of Patternfly whenever they address this.
+    // Blurs the deselected button: PatternFly's ToggleGroup keeps it focused and looking active.
     if (isSelected && target instanceof HTMLElement) {
       target.blur();
     }

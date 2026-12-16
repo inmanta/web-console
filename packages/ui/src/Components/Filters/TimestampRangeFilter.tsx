@@ -13,8 +13,6 @@ interface Props {
 }
 
 /**
- * The TimestampRangeFilter component.
- *
  * A drawer-friendly "from / to" date-range filter input. Composes two TimestampPickers,
  * each with its own Apply button that commits that end of the range independently. Applying a
  * value replaces any existing entry for the same operator in the current value and emits the

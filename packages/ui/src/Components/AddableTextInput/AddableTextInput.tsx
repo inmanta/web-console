@@ -23,8 +23,6 @@ export interface AddableTextInputProps {
 }
 
 /**
- * The AddableTextInput component.
- *
  * Provides a text input paired with a control button to append values to a filter category.
  * Shared building block for the filter drawers; all display text is supplied through props.
  *

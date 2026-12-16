@@ -23,8 +23,8 @@ interface HeightToggleProps {
  * @props {CopyControlProps} props - The props of the component.
  *  @prop {string} value - The code content
  *
- * @note We can't use the default copy control from the codeEditor component,
- * because it uses navigator.clipboard which is not available on http, only on secure origins.
+ * @note Replaces the CodeEditor's own copy control, which uses navigator.clipboard: that only
+ * exists on secure origins, not on http.
  *
  * @returns {React.FC<CopyControlProps>} A React Component that provides the copy control for the CodeEditor.
  */
@@ -42,8 +42,6 @@ export const CodeEditorCopyControl: React.FC<CopyControlProps> = ({ value }) => 
 };
 
 /**
- * The CodeEditorRawCopyControl Component
- *
  * Copies the raw, un-prettified string value rather than the formatted code the
  * editor displays. Used for JSON attributes, whose stored value is a compact
  * single-line string that the console pretty-prints for readability.

@@ -1,6 +1,4 @@
 /**
- * countActiveFilters.
- *
  * Counts the number of active filter values in a filter object.
  * Array values contribute their length; any other truthy value counts as one.
  * The disregardDefault flag only marks that the default filter was changed, so it doesn't count.

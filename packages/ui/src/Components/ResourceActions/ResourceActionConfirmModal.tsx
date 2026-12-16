@@ -189,7 +189,6 @@ export const ResourceActionConfirmModal: React.FC<Props> = ({
     <Form onSubmit={(event) => event.preventDefault()}>
       {showScopes &&
         (showVersionField ? (
-          // Next to the version field, the scope gets a label of its own.
           <FormGroup
             label={words("resources.resourceActions.confirm.scope.title")}
             role="radiogroup"
