@@ -126,6 +126,7 @@ export const ZoomControls: React.FC = () => {
               isExpanded={isArrangeOpen}
               onClick={() => setIsArrangeOpen(!isArrangeOpen)}
               data-testid="arrange-toggle"
+              // Keeps the name when the label hides on a narrow canvas.
               aria-label={words("instanceComposer.arrange")}
             >
               <span className="arrange-label">{words("instanceComposer.arrange")}</span>

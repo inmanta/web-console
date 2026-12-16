@@ -54,8 +54,10 @@ export const ConfirmationForm: React.FC<Props> = ({ environment, type }) => {
 
   const deleteEnv = useDeleteEnvironment(environment.id, {
     onSuccess: async () => {
+      // Resets without awaiting: the env selectors show loading instead of the deleted env.
       client.resetQueries({ queryKey: getEnvironmentsKey.root() });
 
+      // Waits for the refetch so PageFrame sees the emptied list before the redirect.
       await client.refetchQueries({ queryKey: GetEnvironmentPreviewKey.root() });
 
       closeModal();

@@ -336,6 +336,7 @@ describe("MarkdownContainer", () => {
 
       const mockImage = { onload: null as ((e: Event) => void) | null, src: "" };
 
+      // A regular function, not an arrow: `new Image()` needs a constructor.
       vi.stubGlobal("Image", function () {
         return mockImage;
       });

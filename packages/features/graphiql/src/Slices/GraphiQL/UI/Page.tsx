@@ -108,5 +108,6 @@ const GraphiQLGlobalStyle = createGlobalStyle`
 `;
 
 const EditorContainer = styled.div`
+  /* Subtracts the masthead, the page title bar and the surrounding padding. */
   height: calc(100vh - 240px);
 `;

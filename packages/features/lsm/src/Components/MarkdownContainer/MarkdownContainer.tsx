@@ -251,6 +251,7 @@ export const MarkdownContainer: React.FC<Props> = ({
     document.addEventListener("click", handleDocumentClick);
     document.addEventListener("keydown", handleKeyDown);
 
+    // Defers the Mermaid render to the next task, so a re-run of this effect cancels it first.
     const renderTimeout = setTimeout(() => {
       renderMermaidBlocks(container, handleImageClick);
     }, 0);

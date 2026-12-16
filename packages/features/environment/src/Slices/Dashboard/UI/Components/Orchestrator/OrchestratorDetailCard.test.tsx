@@ -25,6 +25,7 @@ function respondWith(data: ServerStatusType) {
   server.use(http.get("/api/v1/serverstatus", () => HttpResponse.json({ data })));
 }
 
+// withLsm's license dates are in the past: this swaps in a future one.
 const withValidLicense: ServerStatusType = {
   ...ServerStatus.withLsm,
   slices: ServerStatus.withLsm.slices.map((slice) =>

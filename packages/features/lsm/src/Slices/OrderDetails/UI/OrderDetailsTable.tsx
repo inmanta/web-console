@@ -18,6 +18,7 @@ export const OrderDetailsTable: React.FC<Props> = ({ orderItems, ...props }) => 
   const [isExpanded, onExpansion, expand] = useExpansion();
   const rowRefs = useRef<Record<string, HTMLTableRowElement | null>>({});
 
+  // Scrolls in the same tick as expand(): the row itself stays mounted, so its ref is already set.
   const scrollInstanceOrderDetailsRowIntoView = (
     instanceId: string,
     { focus }: { focus: boolean }

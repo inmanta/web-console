@@ -393,6 +393,7 @@ export const ServiceInstanceForm: React.FC<Props> = ({
         />
       )}
 
+      {/* Hides while the JSON editor lists its own schema errors for the same values. */}
       {validationErrors.length > 0 && (isForm || isEditorValid) && (
         <AppAlert
           title={words("inventory.form.validationErrors.title")(validationErrors.length)}

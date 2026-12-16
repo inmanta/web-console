@@ -41,6 +41,8 @@ export const Page: React.FC = () => {
 
   const filterWithDefaults = useMemo(() => applyFilterDefaults(filter), [filter]);
 
+  // Leaves out disregardDefault: a reset brings the default status back, so only a user-set
+  // filter makes a reset useful.
   const { disregardDefault: _disregardDefault, ...userFilter } = filter;
   const onResetFilters = hasAnySetValue(userFilter) ? () => setFilter({}) : undefined;
 
