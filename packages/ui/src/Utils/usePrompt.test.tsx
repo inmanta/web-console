@@ -47,7 +47,7 @@ afterEach(() => {
 });
 
 test("GIVEN usePrompt WHEN hook's parameter is equal true and user cancel alert window THEN page doesn't change", async () => {
-  // Stubs confirm, since jsdom has no dialog to answer.
+  // Stubs confirm, since the test environment has no dialog to answer.
   const prompt = vi.fn(() => false);
   vi.stubGlobal("confirm", prompt);
 

@@ -11,7 +11,7 @@ interface Props extends State {
 /**
  * Renders a lifecycle state: `web_label` as the display text (falling back to the
  * raw state name), `web_icon` as the badge icon (in the status color, if any),
- * `web_description` as a hover tooltip (issue #7094). A badge is only shown
+ * `web_description` as a hover tooltip. A badge is only shown
  * when there is a status color or a state annotation to present; otherwise the raw
  * name is rendered as plain text.
  */

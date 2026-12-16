@@ -118,6 +118,7 @@ export const SuggestionsPopover = forwardRef<NonNullable<HTMLInputElement>, Prop
             );
 
             firstElement && firstElement.focus();
+            // Keeps the arrow keys from scrolling the page.
             event.preventDefault();
             break;
           case "Escape":
@@ -129,6 +130,7 @@ export const SuggestionsPopover = forwardRef<NonNullable<HTMLInputElement>, Prop
             close();
             break;
           case "Tab":
+            // No preventDefault, so Tab still moves focus to the next input.
             close();
             break;
           default:
