@@ -107,8 +107,6 @@ export const environmentMessages = {
   "dashboard.orchestrationEngine.range.last30Days": "Last 30 days",
   "dashboard.orchestrationEngine.refresh": "Refresh",
 
-  "environment.protected.tooltip":
-    "This action is not allowed because the environment is protected",
   "environment.icon.upload": "Upload icon",
   "environment.icon.remove": "Remove icon",
 
@@ -161,32 +159,33 @@ export const environmentMessages = {
   "settings.environment.identifiers.projectId": "Project ID",
   "settings.environment.identifiers.copyEnvironmentId": "Copy environment ID",
   "settings.environment.identifiers.copyProjectId": "Copy project ID",
-  "settings.tabs.environment.delete": "Delete environment",
-  "settings.tabs.environment.clear": "Clear environment",
-  "settings.tabs.environment.confirm.title": "Are you absolutely sure?",
-  "settings.tabs.environment.delete.confirmation": (environment: string) => (
+  "settings.environment.dangerZone.title": "Danger zone",
+  "settings.environment.dangerZone.protected":
+    "This environment is protected, so it can't be cleared or deleted.",
+  "settings.environment.dangerZone.protectionSettings": "Protection settings",
+  "settings.environment.dangerZone.clear.title": "Clear environment",
+  "settings.environment.dangerZone.clear.description":
+    "Remove all data from this environment while keeping the environment and its settings.",
+  "settings.environment.dangerZone.clear.action": "Clear",
+  "settings.environment.dangerZone.clear.confirm.title": (environmentName: string) =>
+    `Clear ${environmentName}?`,
+  "settings.environment.dangerZone.clear.confirm.description":
+    "This can't be undone. Everything in this environment is removed and it goes back to its initial state. Only its configuration settings are kept.",
+  "settings.environment.dangerZone.clear.confirm.action": "Clear environment",
+  "settings.environment.dangerZone.delete.title": "Delete environment",
+  "settings.environment.dangerZone.delete.description":
+    "Permanently delete this environment and everything in it.",
+  "settings.environment.dangerZone.delete.action": "Delete",
+  "settings.environment.dangerZone.delete.confirm.title": (environmentName: string) =>
+    `Delete ${environmentName}?`,
+  "settings.environment.dangerZone.delete.confirm.description":
+    "This can't be undone. The environment and all of its data are deleted permanently.",
+  "settings.environment.dangerZone.delete.confirm.action": "Delete environment",
+  "settings.environment.dangerZone.confirm.prompt": (environmentName: string) => (
     <>
-      This action cannot be undone. This will permanently delete the <b>{environment}</b>{" "}
-      environment.
+      Type <code>{environmentName}</code> to confirm
     </>
   ),
-  "settings.tabs.environment.clear.confirmation": (environment: string) => (
-    <>
-      This action cannot be undone. This will permanently remove everything from the{" "}
-      <b>{environment}</b> environment and reset it to its initial state.
-      <br />
-      Only the <b>configuration options</b> will be preserved in their current state.
-    </>
-  ),
-  "settings.tabs.environment.promptInput": (environment: string) => (
-    <>
-      Please type <b>{environment}</b> to confirm
-    </>
-  ),
-  "settings.tabs.environment.delete.warning.action":
-    "I understand the consequences, delete this environment",
-  "settings.tabs.environment.clear.warning.action":
-    "I understand the consequences, clear this environment",
   "settings.tabs.configuration": "Configuration",
   "settings.configuration.search": "Search settings",
   "settings.configuration.empty": "This environment has no settings.",

@@ -6,9 +6,9 @@ import { Environment, EnvironmentSettings, Project } from "@inmanta/web-console-
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
-import { getSettingLabel } from "./Tabs/Configuration/helpers";
+import { formatCategoryTitle, getSettingLabel } from "./Tabs/Configuration/helpers";
 
-// getSettingLabel has its own tests on fixed values.
+// getSettingLabel and formatCategoryTitle have their own tests on fixed values.
 const autoDeployLabel = getSettingLabel("auto_deploy");
 
 const renderPage = () =>
@@ -137,6 +137,32 @@ describe("Settings Page", () => {
       "aria-pressed",
       "true"
     );
+  });
+
+  test("GIVEN a protected environment WHEN clicking Protection settings THEN the Configuration tab opens on the protection setting", async () => {
+    renderWithProviders(<Page />, {
+      initialEntries: ["/?env=env"],
+      env: {
+        ...Environment.env,
+        settings: { ...Environment.env.settings, protected_environment: true },
+      },
+    });
+
+    await userEvent.click(
+      await screen.findByRole("link", {
+        name: words("settings.environment.dangerZone.protectionSettings"),
+      })
+    );
+
+    expect(getTab(words("settings.tabs.configuration"))).toHaveAttribute("aria-selected", "true");
+    await screen.findByRole("group", {
+      name: getSettingLabel("protected_environment"),
+    });
+    expect(
+      screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)
+    ).toEqual([
+      formatCategoryTitle(EnvironmentSettings.base.definition.protected_environment.section),
+    ]);
   });
 
   test("GIVEN a halted environment THEN the Operations card shows it, and Resume asks to confirm", async () => {

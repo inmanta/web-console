@@ -91,11 +91,11 @@ const fillCreateEnvForm = ({
  * @param {*} name - string
  */
 const deleteEnv = (name) => {
-  cy.get("button").contains("Delete environment").click();
-  cy.get('[aria-label="delete"]').should("be.disabled");
+  cy.get("#settings-danger-zone").contains("button", "Delete").click();
+  cy.get('[role="dialog"]').contains("button", "Delete environment").should("be.disabled");
 
-  cy.get('[aria-label="delete environment check"]').type(name);
-  cy.get('[aria-label="delete"]').click();
+  cy.get("#danger-zone-environment-name").type(name);
+  cy.get('[role="dialog"]').contains("button", "Delete environment").click();
 
   cy.get('[data-testid="env-selector-toggle"]').click();
   cy.contains('[role="menuitem"]', getDefaultEnvName()).should("be.visible");
@@ -218,8 +218,8 @@ describe("Environment", () => {
       openSettings("test");
 
       // Cancel Clear Env and expect nothing to change
-      cy.get("button").contains("Clear environment").click();
-      cy.get("button").contains("Cancel").click();
+      cy.get("#settings-danger-zone").contains("button", "Clear").click();
+      cy.get('[role="dialog"]').contains("button", "Cancel").click();
       cy.visit("/console/");
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
@@ -232,9 +232,9 @@ describe("Environment", () => {
       openSettings("test");
 
       // Clear Env
-      cy.get("button").contains("Clear environment").click();
-      cy.get('[aria-label="clear environment check"]').type("test");
-      cy.get("button").contains("I understand the consequences, clear this environment").click();
+      cy.get("#settings-danger-zone").contains("button", "Clear").click();
+      cy.get("#danger-zone-environment-name").type("test");
+      cy.get('[role="dialog"]').contains("button", "Clear environment").click();
       cy.visit("/console/");
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();

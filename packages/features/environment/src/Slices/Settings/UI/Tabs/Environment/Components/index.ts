@@ -1,4 +1,4 @@
-export * from "./Actions";
+export * from "./DangerZoneCard";
 export * from "./IdentifiersCard";
 export * from "./OperationsCard";
 export * from "./OverviewCard";
