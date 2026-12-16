@@ -64,6 +64,14 @@ export const getOrderedSettings = (
 ): EnvironmentSettings.InputInfo[] => [...infos].sort((a, b) => a.name.localeCompare(b.name));
 
 /**
+ * Returns the saved value of an environment setting, or its default when it was never saved.
+ */
+export const getSavedValue = (
+  settings: EnvironmentSettings.ValuesMap,
+  definition: EnvironmentSettings.Definition
+): EnvironmentSettings.Value => settings[definition.name] ?? definition.default;
+
+/**
  * Checks whether the saved value of an environment setting differs from its default.
  */
 export const isChangedFromDefault = (info: EnvironmentSettings.InputInfo): boolean =>
@@ -78,6 +86,20 @@ export const isModified = (info: EnvironmentSettings.InputInfo): boolean =>
   !info.protected && (isChangedFromDefault(info) || info.hasUnsavedChange);
 
 /**
+ * Returns how many environment settings have a saved value that differs from their default. A
+ * protected setting is set by the project, so it isn't counted, as in the Modified filter.
+ */
+export const getChangedFromDefaultCount = ({
+  settings,
+  definition,
+}: EnvironmentSettings.EnvironmentSettings): number =>
+  Object.values(definition).filter(
+    (settingDefinition) =>
+      !settingDefinition.protected &&
+      !isEqual(getSavedValue(settings, settingDefinition), settingDefinition.default)
+  ).length;
+
+/**
  * Returns the values that differ from the saved value of their setting. A setting that was never
  * saved compares against its default.
  */
@@ -87,11 +109,9 @@ export const getUnsavedValues = (
   definition: EnvironmentSettings.DefinitionMap
 ): EnvironmentSettings.ValuesMap =>
   Object.fromEntries(
-    Object.entries(values).filter(([name, value]) => {
-      const savedValue = Object.hasOwn(settings, name) ? settings[name] : definition[name].default;
-
-      return !isEqual(value, savedValue);
-    })
+    Object.entries(values).filter(
+      ([name, value]) => !isEqual(value, getSavedValue(settings, definition[name]))
+    )
   );
 
 /**

@@ -9,8 +9,6 @@ export const uiMessages = {
   "dashboard.logout": "Logout",
   collapse: "Collapse",
   expand: "Expand",
-  yes: "Yes",
-  no: "No",
   null: "null",
   loading: "Loading",
   retry: "Retry",
@@ -70,7 +68,6 @@ export const uiMessages = {
   "versionSelect.lookupError": (version: string) => `Version ${version} couldn't be looked up.`,
 
   error: "Something went wrong",
-  "error.title": "Error",
   "error.unknown": "Unknown error",
   "error.general": (message: string) => `The following error occured: ${message}`,
   "error.environment.missing": "Environment is missing",

@@ -342,6 +342,21 @@ describe("Environment", () => {
     saveSettingChanges(1);
 
     cy.get(".pf-v6-c-tabs__list").find("button").contains("Environment").click();
+    const changedSettingCount = switchedSettings.length + Object.keys(typedValues).length;
+
+    cy.get('[aria-labelledby="settings-operations-title"]')
+      .should("contain", `${changedSettingCount} of `)
+      .find("a")
+      .contains("Review")
+      .click();
+    cy.get(".pf-v6-c-tabs__list")
+      .find("button")
+      .contains("Configuration")
+      .closest('[role="tab"]')
+      .should("have.attr", "aria-selected", "true");
+    cy.contains("button", "Modified").should("have.attr", "aria-pressed", "true");
+
+    cy.get(".pf-v6-c-tabs__list").find("button").contains("Environment").click();
     deleteEnv(testName(6), testProjectName(6));
   });
 
