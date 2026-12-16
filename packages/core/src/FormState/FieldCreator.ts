@@ -240,6 +240,7 @@ export class FieldCreator {
       };
     }
 
+    // No textarea annotation exists: a constr longer than 255 renders as a textarea.
     if (
       (attribute.type === "string" || attribute.type === "string?") &&
       (attribute.validation_type === "pydantic.constr" ||

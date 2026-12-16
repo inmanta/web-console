@@ -33,6 +33,7 @@ const firstSegment = (path: string): { key: string; whole: boolean } | undefined
     key = path.slice(0, end + 1);
     i = end + 1;
   } else {
+    // Accepts the legacy leading dot.
     if (path[0] === ".") {
       i = 1;
     }

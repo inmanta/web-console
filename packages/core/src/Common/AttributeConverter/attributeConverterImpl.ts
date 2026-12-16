@@ -128,6 +128,7 @@ export class AttributeResultConverterImpl implements AttributeResultConverter {
         parsedValue = JSON.parse(value);
       }
     } catch (_error) {
+      // Sends the raw value; the backend validates it.
       parsedValue = value;
     }
 

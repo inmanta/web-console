@@ -226,6 +226,7 @@ export const useSuggestedValues = (
           staleTime: Infinity,
         });
 
+        // True while the debounce lags the input: the data is still the previous query's.
         const isRefreshing = queryString !== debouncedQuery;
 
         return { ...query, modelError, hasUnresolvedDependency, isRefreshing };
@@ -254,6 +255,7 @@ export const useSuggestedValues = (
         staleTime: Infinity,
       });
 
+      // True while the debounce lags the input: the data is still the previous query's.
       const isRefreshing = resolvedName !== debouncedName;
 
       return { ...query, modelError, hasUnresolvedDependency, isRefreshing };

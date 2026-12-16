@@ -134,6 +134,7 @@ export const useGetInstanceWithRelations = (
       const attributesToFetch = getAllRelationNames(serviceModel);
       const uniqueAttributes = [...new Set(attributesToFetch)];
       const allEmbedded = getAllEmbeddedEntityNames(serviceModel);
+      // Ignores rollback_attributes.
       const attributes = instance.active_attributes || instance.candidate_attributes || {};
 
       serviceIds = getInterServiceRelationIds(attributes, uniqueAttributes, allEmbedded);
