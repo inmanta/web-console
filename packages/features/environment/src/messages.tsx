@@ -283,7 +283,7 @@ export const environmentMessages = {
   "settings.tabs.token.expiry.thirtyDays": "30 days",
   "settings.tabs.token.expiry.oneYear": "1 year",
   "settings.tabs.token.expiry.never": "Never",
-  "settings.tabs.token.expiry.custom": "Custom…",
+  "settings.tabs.token.expiry.custom": "Custom",
   "settings.tabs.token.expiry.customLifetime": "Custom lifetime",
   "settings.tabs.token.clientTypes": "Client types",
   "settings.tabs.token.clientTypes.summary": (selectedLabels: string[]) =>
