@@ -15,6 +15,7 @@ export function prepBody(
   initial_state?: string
 ): { attributes: InstanceAttributeModel; initial_state?: string } {
   const parsedAttributes = sanitizeAttributes(fields, attributes);
+  // Leaves unset optional attributes out on creation instead of sending null.
   const attributesWithoutNulls = Object.entries(parsedAttributes).reduce(
     (obj, [k, v]) => (v === null ? obj : ((obj[k] = v), obj)),
     {}

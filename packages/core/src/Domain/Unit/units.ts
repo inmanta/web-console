@@ -98,7 +98,10 @@ export function factorOf(kind: UnitKind, code: string): number | undefined {
   return table.metric![code] ?? table.iec![code];
 }
 
-/** The unit's scale family, or `undefined` if `code` doesn't belong to `kind`. */
+/**
+ * The unit's scale family, or `undefined` if `code` doesn't belong to `kind` or the kind has no
+ * scale families (duration).
+ */
 export function familyOf(kind: UnitKind, code: string): UnitFamily | undefined {
   const table = CATALOGUE[kind];
 

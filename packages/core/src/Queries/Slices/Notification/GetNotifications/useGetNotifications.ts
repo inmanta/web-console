@@ -59,7 +59,7 @@ interface GetNotifications {
  * React Query hook for fetching notifications.
  *
  * @param {GetNotificationsParams} params - Parameters for fetching notifications
- * @returns {UseQueryResult} A query result containing notifications data or an error
+ * @returns {GetNotifications} An object with `useContinuous`, which polls the notifications
  */
 export const useGetNotifications = (params: GetNotificationsParams): GetNotifications => {
   const { environmentHandler } = useContext(DependencyContext);
