@@ -38,11 +38,9 @@ describe("Login", () => {
   it("login page is properly rendered with PatternFly components", async () => {
     render(setup({ method: "database" }));
 
-    // Check for PatternFly LoginPage elements
     expect(screen.getByText(words("login.title"))).toBeInTheDocument();
     expect(screen.getByText(words("login.subtitle"))).toBeInTheDocument();
 
-    // Check for form elements
     expect(screen.getByRole("textbox", { name: "Username" })).toBeInTheDocument();
     expect(document.getElementById("pf-login-password-id")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Log in" })).toBeInTheDocument();

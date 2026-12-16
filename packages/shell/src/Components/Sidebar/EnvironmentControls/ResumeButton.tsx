@@ -36,14 +36,8 @@ export const ResumeButton: React.FC = () => {
   });
 
   /**
-   * Handles the toggling of the modal.
-   *
-   * This function triggers a modal with a title, details, and actions.
-   * The actions include a confirmation button and a cancel button.
-   * The confirmation button dispatches a "resume-event", which opens the blocking modal, and triggers the resume environment command.
-   * The cancel button closes the modal.
-   *
-   * @returns {void}
+   * Opens the confirmation modal. Confirming dispatches a "resume-event", which opens the blocking
+   * modal, and runs the resume environment command.
    */
   const handleModalToggle = (): void => {
     triggerModal({

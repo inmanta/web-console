@@ -25,7 +25,6 @@ interface Props {
  * @prop {EnvironmentPreview} selectedEnvironment - Currently selected environment (if any)
  * @returns {React.FC<Props>} A dropdown component for environment selection with appropriate state handling
  */
-
 export const EnvSelectorWithData: React.FC<Props> = ({
   environments,
   projects,
@@ -86,12 +85,6 @@ export const EnvSelectorWithData: React.FC<Props> = ({
   return <Dropdown toggle={() => <Spinner />} aria-label="EnvSelector-Loading"></Dropdown>;
 };
 
-/**
- * Converts a FlatEnvironment object to an EnvironmentSelectorItem object.
- *
- * @param {FlatEnvironment} environment - The FlatEnvironment object to convert
- * @returns {EnvironmentSelectorItem} The converted EnvironmentSelectorItem object
- */
 const environmentToSelector = ({
   id,
   project_id: projectId,

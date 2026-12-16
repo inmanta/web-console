@@ -147,17 +147,14 @@ describe("Navigation", () => {
       name: "Sidebar-Navigation-Item",
     });
 
-    // no lsm
     expect(
       within(navigation).queryByRole("region", {
         name: words("navigation.lifecycleServiceManager"),
       })
     ).not.toBeInTheDocument();
 
-    // no orderView
     expect(links.find((item) => item.textContent === "Orders")).toBeUndefined();
 
-    // no resourceDiscovery
     expect(links.find((item) => item.textContent === "Discovered Resources")).toBeUndefined();
   });
 
@@ -179,17 +176,14 @@ describe("Navigation", () => {
       name: "Sidebar-Navigation-Item",
     });
 
-    // lsm
     expect(
       within(navigation).getByRole("region", {
         name: words("navigation.lifecycleServiceManager"),
       })
     ).toBeInTheDocument();
 
-    // has orderView
     expect(links.find((item) => item.textContent === "Orders")).toBeInTheDocument();
 
-    // has resourceDiscovery
     expect(links.find((item) => item.textContent === "Discovered Resources")).toBeInTheDocument();
   });
 
@@ -203,7 +197,6 @@ describe("Navigation", () => {
 
     const link = links.find((item) => item.textContent === "Service Catalog");
 
-    // Check for aria-current attribute which indicates active state
     expect(link).toHaveAttribute("aria-current", "page");
   });
 

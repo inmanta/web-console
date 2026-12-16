@@ -13,7 +13,6 @@ export const AuthenticatedOutlet: React.FC = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    //instead of navigating to login page, we trigger login flow which can vary based on the auth provider
     if (!authHelper.getToken()) {
       authHelper.login();
     }
