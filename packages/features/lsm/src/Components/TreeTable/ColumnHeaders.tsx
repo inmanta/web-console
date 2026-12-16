@@ -37,7 +37,7 @@ export const ColumnHeaders: React.FC<Props> = ({ columns }) => {
 interface SingleHeaderProps {
   column: string;
   width: number;
-  isExpanded: boolean; // Expands in the horizaontal direction (stretching/shrinking the width's content)
+  isExpanded: boolean;
   onClick: () => void;
 }
 

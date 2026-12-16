@@ -7,13 +7,9 @@ import type {} from "@inmanta/web-console-ui/messages";
  * The English messages of the orchestration engine feature.
  */
 export const orchestrationEngineMessages = {
-  /**
-   * Generic labels reused across views (column headers, tabs, field labels)
-   */
   currentState: "Current state",
   attribute: "Attribute",
 
-  /** Compile report related text */
   "compileReports.title": "Compile Reports",
   "compileReports.empty.message": "No compile reports found",
   "compileReports.columns.requested": "Requested",
@@ -23,7 +19,6 @@ export const orchestrationEngineMessages = {
   "compileReports.filters.test.success": "success",
   "compileReports.tests.filters.result.inProgress": "in progress",
 
-  /** Compile details related text */
   "compileDetails.title": "Compile Details",
   "compileDetails.status.update": "Update",
   "compileDetails.status.trigger": "Trigger",
@@ -31,7 +26,6 @@ export const orchestrationEngineMessages = {
   "compileDetails.errors.title": "Errors",
   "compileDetails.stages.title": "Stages",
 
-  /** Desired State */
   "desiredState.title": "Desired State",
   "desiredState.empty.message": "No desired state versions found",
   "desiredState.columns.resources": "Number of resources",
@@ -45,7 +39,6 @@ export const orchestrationEngineMessages = {
   "desiredState.deleteVersion.header": (version: ParsedNumber) =>
     `Are you sure you want to delete version ${version}?`,
 
-  /** Desired State Details */
   "desiredState.resourceDetails.title": "Resource Details",
   "desiredState.compare.title": "Compare",
   "desiredState.compare.versionSeparator": "to",
@@ -156,7 +149,6 @@ export const orchestrationEngineMessages = {
   "desiredState.test.skippedCandidate": "skipped_candidate",
   "desiredState.test.candidate": "candidate",
 
-  /** Parameters */
   "parameters.title": "Parameters",
   "parameters.empty.message": "No parameters found",
   "parameters.columns.source": "Source",

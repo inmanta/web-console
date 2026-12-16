@@ -292,9 +292,8 @@ export const LeftSidebar: React.FC = () => {
     [serviceInventories, serviceCatalog, canvasState]
   );
 
-  // A failed fetch leaves the last inventory, which may be out of date, so the error replaces it.
+  // Shows the error instead of the last inventory, which a failed fetch leaves out of date.
   const showsInventoryError = activeTab === "inventory" && inventoriesError !== null;
-  // Until the first inventory arrives; a later fetch keeps showing the last one.
   const showsInventoryLoading =
     activeTab === "inventory" &&
     !showsInventoryError &&
@@ -369,7 +368,6 @@ export const LeftSidebar: React.FC = () => {
           title={<TabTitleText>{words("instanceComposer.palette.tab.inventory")}</TabTitleText>}
         />
       </Tabs>
-      {/* Both tabs show this panel; its content follows the selected tab */}
       <div
         className="palette-panel"
         id={PANEL_ID}
@@ -561,7 +559,6 @@ const PaletteRowText: React.FC<{ row: PaletteRow }> = ({ row }) => (
   </span>
 );
 
-/** The app's spinner, sized for the extra small empty state, like LoadingView's icon. */
 const InventoryLoadingIcon = () => <Spinner size={32} />;
 
 /** The ids PatternFly builds the tabs' ids from, and the panel they control. */
@@ -658,7 +655,6 @@ const Sidebar = styled.aside`
     }
   }
 
-  // The icon tile in the colours of the entity's kind, like on the cards (entityColors)
   .palette-row-icon {
     flex: none;
     display: grid;
@@ -692,8 +688,8 @@ const Sidebar = styled.aside`
     flex: none;
   }
 
-  // Every row has an add button, so it stays subtle until it is pointed at or focused, like the
-  // copy icons. These are PatternFly's own button variables: check them on a PatternFly major.
+  // Keeps the add button subtle until it is pointed at or focused, like the copy icons. These are
+  // PatternFly's own button variables: check them on a PatternFly major.
   .palette-row-add {
     --pf-v6-c-button--m-plain__icon--Color: var(--pf-t--global--icon--color--subtle);
     --pf-v6-c-button--hover__icon--Color: var(--pf-t--global--icon--color--regular);
@@ -721,7 +717,6 @@ const Sidebar = styled.aside`
     font-size: var(--pf-t--global--font--size--body--sm);
   }
 
-  // A state label stays its own size instead of stretching to the row's width.
   .palette-row-state {
     align-self: flex-start;
     margin-top: var(--pf-t--global--spacer--xs);

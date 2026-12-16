@@ -35,7 +35,6 @@ export const MarkdownPreviewer: React.FC<Props> = ({
   const [showHint, setShowHint] = useState(true);
   const [markdownContent, setMarkdownContent] = useState(initialCode);
 
-  // Update local state when initial code changes
   useEffect(() => {
     setMarkdownContent(initialCode);
   }, [initialCode]);

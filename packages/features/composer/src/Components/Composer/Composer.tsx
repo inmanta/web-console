@@ -57,7 +57,6 @@ export const Composer: React.FC<Props> = ({
     if (isInventoryRequested) {
       void refetchInventoryQuery();
     } else {
-      // Enabling the query fetches it.
       setIsInventoryRequested(true);
     }
   }, [isInventoryRequested, refetchInventoryQuery]);
@@ -77,12 +76,10 @@ export const Composer: React.FC<Props> = ({
     serviceCatalog,
   });
 
-  // Use service order items hook for derivation and validation
   const { serviceOrderItems, hasValidationErrors } = useServiceOrderItems({
     canvasState,
   });
 
-  // The active shape is looked up by id, so it drops out once it leaves the canvas.
   const activeShape = (activeShapeId && canvasState.get(activeShapeId)) || null;
   const setActiveShape = useCallback(
     (shape: ServiceEntityShape | null) => setActiveShapeId(shape ? shape.id : null),

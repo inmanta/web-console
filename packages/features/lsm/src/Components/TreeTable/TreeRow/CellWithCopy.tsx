@@ -28,7 +28,6 @@ export const CellWithCopy: React.FC<Props> = ({ label, value, className, hasRela
   const [wrapWithPopover, setWrapWithPopover] = useState(false);
   const { onClick } = useContext(TreeTableCellContext);
   const onMouseEnter = (event: MouseEvent<HTMLTableCellElement>) => {
-    // Check if overflown
     if (event.currentTarget.offsetWidth < event.currentTarget.scrollWidth) {
       setWrapWithPopover(true);
     } else {
@@ -69,20 +68,10 @@ const StyledPopoverBody = styled.div`
   white-space: pre-wrap;
 `;
 
-/**
- * This function formats the value.
- * @param value - The value to format.
- * @returns The formatted value.
- */
 function formatValue(value: string): string {
   return isJson(value) ? JSON.stringify(JSON.parse(value), null, 2) : value;
 }
 
-/**
- * This function checks if the value is a JSON object.
- * @param value - The value to check.
- * @returns True if the value is a JSON object, false otherwise.
- */
 function isJson(value: string): boolean {
   try {
     JSON.parse(value);
@@ -93,21 +82,10 @@ function isJson(value: string): boolean {
   return true;
 }
 
-/**
- * This function checks if the value should render a link.
- * @param value - The value to check.
- * @param hasRelation - Whether the value has a relation.
- * @returns True if the value should render a link, false otherwise.
- */
 function shouldRenderLink(value: string, hasRelation?: boolean): boolean {
   return !!(hasRelation && value.length > 0 && value !== "{}");
 }
 
-/**
- * This function splits the value into a list of IDs.
- * @param value - The value to split.
- * @returns A list of IDs.
- */
 function splitValue(value: unknown): string[] {
   if (typeof value !== "string") {
     return [String(value)];
@@ -116,11 +94,6 @@ function splitValue(value: unknown): string[] {
   return value.split(",").map((val) => val.trim());
 }
 
-/**
- * This function checks if the value is a comma-separated list of IDs.
- * @param value - The value to check.
- * @returns True if the value is a comma-separated list of IDs, false otherwise.
- */
 function isValueOfMultipleIds(value: unknown): boolean {
   return typeof value === "string" && splitValue(value).length > 0;
 }

@@ -48,7 +48,6 @@ export const ServiceFilterForm: React.FC<ServiceFilterFormProps> = ({
 
   const { data: serviceModels, isLoading: isLoadingModels } = useGetServiceModels().useOneTime();
 
-  // Only query instances once the entity input holds a known entity
   const isEntitySelected = (serviceModels ?? []).some((model) => model.name === entitySearch);
 
   const {
@@ -67,8 +66,8 @@ export const ServiceFilterForm: React.FC<ServiceFilterFormProps> = ({
     { enabled: isEntitySelected }
   );
 
-  // Unlike instanceOptions, entityOptions intentionally keeps already-added entities selectable: the
-  // entity field both adds entities to the filter and selects one to look up its instances.
+  // Keeps already-added entities selectable, unlike instanceOptions: the entity field also selects
+  // the entity whose instances are looked up.
   const entityOptions = useMemo<AddableSelectOption[]>(
     () =>
       (serviceModels ?? [])

@@ -8,7 +8,6 @@ export const TONE_COLOR: Record<IconTone, string> = {
   danger: "var(--pf-t--global--icon--color--status--danger--default)",
   info: "var(--pf-t--global--icon--color--status--info--default)",
   warning: "var(--pf-t--global--icon--color--status--warning--default)",
-  // The same blue used by links elsewhere in this UI (Button variant="link", e.g. "View report >").
   brand: "var(--pf-t--global--icon--color--brand--default)",
 };
 

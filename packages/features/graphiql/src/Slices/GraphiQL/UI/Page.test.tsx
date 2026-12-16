@@ -7,7 +7,6 @@ import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/rende
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
 
-// Stub out the heavy GraphiQL editor — we only test the page shell here.
 vi.mock("graphiql", () => ({
   HISTORY_PLUGIN: { title: "History" },
   GraphiQL: ({ plugins }: { plugins: { title: string }[] }) => (

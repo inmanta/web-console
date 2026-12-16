@@ -30,7 +30,6 @@ export const Tab: React.FC = () => {
     onError: (error) => setError(error.message),
     onSuccess: (data) => {
       setToken(data.data);
-      // A revocable token was added to the registry: refresh the list.
       client.invalidateQueries({ queryKey: getTokensKey.root() });
     },
   });

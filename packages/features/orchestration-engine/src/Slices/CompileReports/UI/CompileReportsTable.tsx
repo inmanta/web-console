@@ -16,7 +16,6 @@ export const CompileReportsTable: React.FC<Props> = ({ reports, sort, setSort, .
   const onSort: OnSort = (event, index, order) => {
     setSort({ ...sort, order });
   };
-  // The compile reports table is only sortable by one column
   const heads = tablePresenter.getColumnHeadDisplayNames().map((column, columnIndex) => {
     const sortParams =
       columnIndex == 0

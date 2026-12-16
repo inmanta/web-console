@@ -26,10 +26,6 @@ const axe = configureAxe({
   },
 });
 
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
-
 interface GqlVariables {
   filter?: {
     environment?: string;
@@ -48,10 +44,6 @@ interface GqlVariables {
 }
 
 type ResourceData = (typeof Resource.response)["data"];
-
-// ---------------------------------------------------------------------------
-// GraphQL response helpers
-// ---------------------------------------------------------------------------
 
 function toGqlResponse(
   data: ResourceData,
@@ -74,16 +66,13 @@ const BASE_DATA = Resource.response.data;
 const ALL_EDGES = BASE_DATA.resources.edges;
 const TOTAL_COUNT = Number(BASE_DATA.resources.totalCount);
 
-/** Full response — all resources, default summary */
 const gqlFull = toGqlResponse(BASE_DATA, TOTAL_COUNT);
 
-/** Sliced to first 3 edges, same total count */
 const gqlFirst3 = toGqlResponse(
   { ...BASE_DATA, resources: { ...BASE_DATA.resources, edges: ALL_EDGES.slice(0, 3) } },
   TOTAL_COUNT
 );
 
-/** Updated summary (compliant goes 3 → 4) used for auto-update / next-page tests */
 const gqlUpdatedSummary = toGqlResponse({
   ...BASE_DATA,
   resourceSummary: createMockResourceSummary({
@@ -92,7 +81,6 @@ const gqlUpdatedSummary = toGqlResponse({
   }),
 });
 
-/** Cursor-paginated first page — 3 edges, next page available */
 function gqlFirstPage(endCursor = "fake-cursor") {
   return toGqlResponse(
     { ...BASE_DATA, resources: { ...BASE_DATA.resources, edges: ALL_EDGES.slice(0, 3) } },
@@ -103,14 +91,9 @@ function gqlFirstPage(endCursor = "fake-cursor") {
 
 const agentsMock = http.get("/api/v2/agents", () => HttpResponse.json(agentsResponse));
 
-// The service filter tab lists the services of the catalog.
 const serviceCatalogMock = http.get("/lsm/v1/service_catalog", () =>
   HttpResponse.json({ data: [] })
 );
-
-// ---------------------------------------------------------------------------
-// Test setup
-// ---------------------------------------------------------------------------
 
 function setup(entries?: string[], halted = false) {
   return renderWithProviders(<Page />, {
@@ -118,10 +101,6 @@ function setup(entries?: string[], halted = false) {
     env: { ...EnvironmentDetails.env, halted },
   });
 }
-
-// ---------------------------------------------------------------------------
-// Interaction helpers
-// ---------------------------------------------------------------------------
 
 async function openFiltersDrawer() {
   const button = await screen.findByRole("button", { name: /Filters/ });
@@ -131,9 +110,6 @@ async function openFiltersDrawer() {
   }
 }
 
-// Applies a Resource-tab filter by placeholder. The agent field is a typeahead, so free-text
-// values (agents not in the catalog) are entered through its text-input toggle; type and value are
-// plain text inputs.
 async function applyResourceFilter(placeholderText: string, value: string) {
   if (placeholderText === words("resources.filters.resource.agent.placeholder")) {
     await userEvent.click(
@@ -147,10 +123,6 @@ async function applyResourceFilter(placeholderText: string, value: string) {
   await userEvent.type(input, `${value}{enter}`);
 }
 
-// ---------------------------------------------------------------------------
-// Tests
-// ---------------------------------------------------------------------------
-
 describe("ResourcesPage", () => {
   const server = setupTestServer();
   const queryLink = graphql.link("/api/v2/graphql");
@@ -162,8 +134,6 @@ describe("ResourcesPage", () => {
   beforeEach(() => {
     server.use(agentsMock, serviceCatalogMock);
   });
-
-  // --- Loading states ---
 
   test("shows loading state then empty table", async () => {
     server.use(
@@ -256,8 +226,6 @@ describe("ResourcesPage", () => {
       expect(results).toHaveNoViolations();
     });
   });
-
-  // --- Sorting ---
 
   test("shows sorting buttons for sortable columns", async () => {
     server.use(queryLink.query("GetResources", () => HttpResponse.json({ data: gqlFull })));
@@ -377,8 +345,6 @@ describe("ResourcesPage", () => {
     expect(rowsAfterAgentFilter).toHaveLength(3);
   });
 
-  // --- Filters ---
-
   test("filters by all three fields combined", async () => {
     const agentValue = "agent2";
     const typeValue = "std::File";
@@ -386,7 +352,6 @@ describe("ResourcesPage", () => {
 
     server.use(
       queryLink.query("GetResources", ({ variables }: { variables: GqlVariables }) => {
-        //This is for now until we rework the filtering part where we don't have to manually pass %
         const hasAgent = (variables.filter?.agent?.contains ?? []).some(
           (v) => v.replace(/%/g, "") === agentValue
         );
@@ -439,18 +404,15 @@ describe("ResourcesPage", () => {
 
     setup();
 
-    // Default !orphaned filter is active — only non-orphaned resources shown
     const rows = await screen.findAllByLabelText("Resource Table Row");
     expect(rows).toHaveLength(3);
 
     await openFiltersDrawer();
 
-    // Remove the !orphaned chip, which disables the orphaned default and shows all resources
     await userEvent.click(screen.getByLabelText("Close !orphaned"));
     const rowsWithoutOrphanFilter = await screen.findAllByLabelText("Resource Table Row");
     expect(rowsWithoutOrphanFilter).toHaveLength(6);
 
-    // Reset Filters should restore the !orphaned default
     const resetFiltersButton = await screen.findByRole("button", {
       name: words("resources.filters.active.resetFilters"),
     });
@@ -474,7 +436,6 @@ describe("ResourcesPage", () => {
 
     await openFiltersDrawer();
 
-    // Default filter (orphaned excluded) counts as 1
     expect(screen.getByRole("button", { name: /^\d*\s*Filters$/ })).toHaveTextContent("1");
 
     await applyResourceFilter(words("resources.filters.resource.agent.placeholder"), "agent2");
@@ -503,8 +464,6 @@ describe("ResourcesPage", () => {
     expect(screen.getByRole("option", { name: "aws" })).toBeInTheDocument();
     expect(screen.getByRole("option", { name: "bru-23-r321" })).toBeInTheDocument();
   });
-
-  // --- Summary bar & toolbar ---
 
   test("shows deploy summary bar", async () => {
     server.use(queryLink.query("GetResources", () => HttpResponse.json({ data: gqlFull })));
@@ -565,11 +524,9 @@ describe("ResourcesPage", () => {
 
     await screen.findByRole("grid", { name: "ResourcesPage-Success" });
 
-    // First click adds the isDeploying filter
     await userEvent.click(within(screen.getByTestId("deploying-label")).getByRole("button"));
     await waitFor(() => expect(lastVariables?.filter?.isDeploying).toBe(true));
 
-    // Second click removes it again
     await userEvent.click(within(screen.getByTestId("deploying-label")).getByRole("button"));
     await waitFor(() => expect(lastVariables?.filter?.isDeploying).toBeUndefined());
   });
@@ -593,7 +550,6 @@ describe("ResourcesPage", () => {
 
     expect(getSegment()).toHaveAttribute("aria-pressed", "false");
 
-    // First click adds the compliant filter and marks the segment
     await userEvent.click(getSegment());
     await waitFor(() =>
       expect(lastVariables?.filter?.compliance).toEqual(
@@ -602,7 +558,6 @@ describe("ResourcesPage", () => {
     );
     expect(getSegment()).toHaveAttribute("aria-pressed", "true");
 
-    // Second click removes it again
     await userEvent.click(getSegment());
     await waitFor(() => expect(lastVariables?.filter?.compliance).toBeUndefined());
     expect(getSegment()).toHaveAttribute("aria-pressed", "false");
@@ -708,12 +663,10 @@ describe("ResourcesPage", () => {
     });
     expect(compliantLegendItem).toHaveAttribute("data-value", "3");
 
-    // Refetch the query
     await act(async () => {
       await testClient.refetchQueries();
     });
 
-    // Wait for the DOM to reflect the updated value
     await waitFor(() => {
       expect(compliantLegendItem).toHaveAttribute("data-value", "4");
     });
@@ -723,8 +676,6 @@ describe("ResourcesPage", () => {
       expect(results).toHaveNoViolations();
     });
   });
-
-  // --- Deploy actions ---
 
   test("deploy confirms against the filtered scope and fires a filtered deploy", async () => {
     let body: unknown = {};

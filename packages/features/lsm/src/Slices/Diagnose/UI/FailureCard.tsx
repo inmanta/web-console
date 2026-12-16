@@ -25,8 +25,6 @@ interface Props {
 export const FailureCard: React.FC<Props> = ({ resourceId, failure }) => {
   const { routeManager } = useContext(DependencyContext);
   const [isOpen, setIsOpen] = useState(false);
-  // The links go to pages of the resource manager and the orchestration engine, so the menu only
-  // offers each when the app has that feature.
   const hasResourceDetailsLink = routeManager.has("ResourceDetails");
   const hasModelVersionLink = routeManager.has("DesiredStateDetails");
   const dropdownItems = (

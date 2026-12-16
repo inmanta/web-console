@@ -54,22 +54,16 @@ export const ConfirmationForm: React.FC<Props> = ({ environment, type }) => {
 
   const deleteEnv = useDeleteEnvironment(environment.id, {
     onSuccess: async () => {
-      // reset removes the cache so the header env selector / user management list show a loading
-      // state instead of briefly rendering the deleted env. Fire-and-forget: neither drives the redirect.
+      // Resets without awaiting: the env selectors show loading instead of the deleted env.
       client.resetQueries({ queryKey: getEnvironmentsKey.root() });
 
-      // Refresh the preview list (feeds the header env preview and PageFrame) so the deleted
-      // env is gone app-wide. Awaited so the empty-list fallback below reaches PageFrame only after
-      // the list has emptied. Note: allEnvironments here is the render snapshot and is NOT refreshed by
-      // this await; the filter below drops the deleted env, which is what makes `remaining` correct.
+      // Waits for the refetch so PageFrame sees the emptied list before the redirect.
       await client.refetchQueries({ queryKey: GetEnvironmentPreviewKey.root() });
 
       closeModal();
 
-      // Navigate straight to a surviving env instead of the neutral Dashboard URL, so we skip the
-      // Provider's missing-env bounce that would otherwise flash a blank Dashboard. When no envs are
-      // left, fall back to the Provider (redirectToHome) so its "no environments" toast still fires.
-      // Both replace the history entry so Back doesn't return to the deleted env's URL.
+      // Filters the render snapshot: the await above doesn't refresh allEnvironments.
+      // Opens a surviving env to skip the Provider's missing-env bounce; with none, the Provider toasts.
       const remaining = allEnvironments.filter((env) => env.id !== environment.id);
 
       if (remaining.length > 0) {
@@ -176,7 +170,6 @@ export const ConfirmationForm: React.FC<Props> = ({ environment, type }) => {
   );
 };
 
-//font-weight is set to normal to remove default style for the input label to make only environment name bold
 const CustomLabel = styled.p`
   font-weight: normal;
 `;

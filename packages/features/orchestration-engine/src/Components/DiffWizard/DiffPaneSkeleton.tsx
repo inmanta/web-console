@@ -12,9 +12,6 @@ import { AngleLeftIcon, AngleRightIcon } from "@patternfly/react-icons";
 import { Table, Tbody, Td, Tr } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
 
-/**
- * The number of placeholder rows under the header of the loading diff pane.
- */
 const ATTRIBUTE_ROW_COUNT = 4;
 
 /**
@@ -44,7 +41,6 @@ export const DiffPaneSkeleton: React.FC = () => (
             <Skeleton fontSize="lg" width="50%" />
           </FlexItem>
         </Flex>
-        {/* As high as the line with the full id and the link to the resource. */}
         <Skeleton height="20px" width="70%" />
       </Flex>
       <DrawerActions>

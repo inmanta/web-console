@@ -6,15 +6,9 @@ import type {} from "@inmanta/web-console-ui/messages";
  * The English messages of the user management page.
  */
 export const userManagementMessages = {
-  /**
-   * General text
-   */
   success: "Success",
   "success.title": "Success",
 
-  /**
-   * User Management
-   */
   "userManagement.title": "User Management",
   "userManagement.changePassword": "Change Password",
   "userManagement.changePassword.placeholder": "New Password...",

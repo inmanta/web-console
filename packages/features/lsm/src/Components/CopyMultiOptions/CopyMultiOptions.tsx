@@ -44,21 +44,15 @@ export const CopyMultiOptions: React.FC<Props> = ({
   const tooltipText = copied ? words("copy.feedback") : tooltipContent || words("copy");
 
   const onToggleClick = (event: React.MouseEvent) => {
-    // Prevent triggering click handlers on ancestor elements, e.g. a clickable table row.
     event.stopPropagation();
     setIsOpen(!isOpen);
   };
 
-  /**
-   * Handles the selection of an option and copies it to the clipboard.
-   */
   const onSelect = (
     event: React.MouseEvent<Element, MouseEvent> | undefined,
     value: string | number | undefined
   ) => {
-    // Prevent triggering click handlers on ancestor elements, e.g. a clickable table row.
     event?.stopPropagation();
-    // copy value to clipboard
     copy(String(value));
     setCopied(true);
     setTimeout(() => {
@@ -67,12 +61,6 @@ export const CopyMultiOptions: React.FC<Props> = ({
     }, 1000);
   };
 
-  /**
-   * Renders the toggle button.
-   *
-   * @param {React.Ref<MenuToggleElement>} toggleRef - The reference to the toggle button.
-   * @returns {React.ReactElement} The rendered toggle button.
-   */
   const toggle = (toggleRef: React.Ref<MenuToggleElement>) => (
     <MenuToggle
       onClick={onToggleClick}

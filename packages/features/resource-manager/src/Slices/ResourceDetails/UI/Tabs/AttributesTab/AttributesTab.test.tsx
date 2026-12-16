@@ -7,7 +7,6 @@ import { environmentReferences } from "@inmanta/web-console-test-utils/Data/refe
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { AttributesTab } from "./AttributesTab";
 
-// Prints the current URL so a test can read the expansion state back out of it.
 const LocationDisplay: React.FC = () => {
   const location = useLocation();
 

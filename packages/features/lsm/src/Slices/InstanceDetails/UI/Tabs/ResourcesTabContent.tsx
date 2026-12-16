@@ -38,7 +38,7 @@ export const ResourcesTabContent: React.FC = () => {
   }
 
   if (isError) {
-    // If the error is because of the version, we don't want to show the error view, and fall back to the loading view as the process of updating version is still ongoing
+    // Keeps the loading view on a 409: the version update is still ongoing.
     if (error.status !== 409) {
       return (
         <TabContent role="tabpanel" id={"Resources-content"}>

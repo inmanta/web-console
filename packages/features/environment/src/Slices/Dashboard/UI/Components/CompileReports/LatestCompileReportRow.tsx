@@ -51,7 +51,6 @@ export const LatestCompileReportRow: React.FC<Props> = ({ report }) => {
   const status = getStatusFromReport(report);
   const isInProgress = status === CompileStatus.inprogress;
   const isRunning = isInProgress || status === CompileStatus.queued;
-  // The compile report is a page of the orchestration engine, only linked when the app has it.
   const detailsUrl = routeManager.has("CompileDetails")
     ? routeManager.getUrl("CompileDetails", { id: report.id })
     : undefined;

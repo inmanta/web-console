@@ -95,7 +95,6 @@ describe("checkIfConnectionIsAllowed", () => {
     );
 
     expect(result).toBe(false);
-    // The "already connected" check short-circuits before validation
     expect(validateSpy).not.toHaveBeenCalled();
   });
 

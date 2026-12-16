@@ -22,7 +22,6 @@ export const ResourceHistoryTable: React.FC<Props> = ({ sort, setSort, history, 
   const onSort: OnSort = (event, index, order) => {
     setSort({ ...sort, order });
   };
-  // The resource history table is only sortable by one column
   const heads = tablePresenter.getColumnHeadDisplayNames().map((column, columnIndex) => {
     const sortParams =
       columnIndex == 0

@@ -195,7 +195,7 @@ describe("Agents", () => {
   });
 
   test("Given the Agents view with filters, When pausing an agent, then the correct request is fired", async () => {
-    const data = JSON.parse(JSON.stringify(AgentsMock.agentsResponse)); //copy the object to avoid mutation overflow to others places
+    const data = JSON.parse(JSON.stringify(AgentsMock.agentsResponse));
     server.use(
       http.post("/api/v2/agent/aws/pause", () => {
         data.data[0].status = "paused";
@@ -219,7 +219,6 @@ describe("Agents", () => {
       name: "Agents Table Row",
     });
 
-    //assert the pause state is set to up
     const upState = await within(rows[0]).findByText("up");
     expect(upState).toBeVisible();
 
@@ -233,7 +232,6 @@ describe("Agents", () => {
       name: "Agents Table Row",
     });
 
-    //assert the pause state is updated to paused
     const pausedState = await within(updatedRows[0]).findByText("paused");
     expect(pausedState).toBeVisible();
 
@@ -245,7 +243,7 @@ describe("Agents", () => {
   });
 
   test("Given the Agents view with filters, When unpausing an agent, then the correct request is fired", async () => {
-    const data = JSON.parse(JSON.stringify(AgentsMock.agentsResponse)); //copy the object to avoid mutation overflow to others places
+    const data = JSON.parse(JSON.stringify(AgentsMock.agentsResponse));
     server.use(
       http.post("/api/v2/agent/bru-23-r321/unpause", () => {
         data.data[1].status = "up";
@@ -269,7 +267,6 @@ describe("Agents", () => {
       name: "Agents Table Row",
     });
 
-    //assert the pause state is set to paused
     const pausedState = await within(rows[1]).findByText("paused");
     expect(pausedState).toBeVisible();
 
@@ -283,7 +280,6 @@ describe("Agents", () => {
       name: "Agents Table Row",
     });
 
-    //assert the pause state is updated to up
     const upState = await within(updatedRows[1]).findByText("up");
     expect(upState).toBeVisible();
 
@@ -347,7 +343,7 @@ describe("Agents", () => {
   });
 
   test("Given the Agents view with the environment halted, When setting keep_paused_on_resume on an agent, Then the correct request is fired", async () => {
-    const data = JSON.parse(JSON.stringify(AgentsMock.agentsResponse)); //copy the object to avoid mutation overflow to others places
+    const data = JSON.parse(JSON.stringify(AgentsMock.agentsResponse));
     server.use(
       http.post("/api/v2/agent/aws/keep_paused_on_resume", () => {
         data.data[0].keep_paused_on_resume = true;
@@ -386,7 +382,7 @@ describe("Agents", () => {
   });
 
   test("Given the Agents view with the environment halted, When setting unpause_on_resume on an agent, Then the correct request is fired", async () => {
-    const data = JSON.parse(JSON.stringify(AgentsMock.agentsResponse)); //copy the object to avoid mutation overflow to others places
+    const data = JSON.parse(JSON.stringify(AgentsMock.agentsResponse));
     server.use(
       http.post("/api/v2/agent/ecx/unpause_on_resume", () => {
         data.data[3].unpause_on_resume = true;
@@ -489,7 +485,6 @@ describe("Agents", () => {
 
     expect(updatedRows).toHaveLength(3);
 
-    //sort on the second page
     await userEvent.click(screen.getByRole("button", { name: "Name" }));
 
     const updatedRows2 = await screen.findAllByRole("row", {

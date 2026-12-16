@@ -66,7 +66,6 @@ describe("AddableSelectInput", () => {
     fireEvent.focus(input);
     fireEvent.click(screen.getByText("Name One"));
 
-    // The input shows the human-readable label, not the underlying value.
     expect(input.value).toBe("Name One");
 
     fireEvent.click(screen.getByTestId("add-button"));

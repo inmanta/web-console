@@ -7,10 +7,6 @@ import { TextWithCopy } from "@inmanta/web-console-ui/Components/TextWithCopy";
 import { DeleteButton } from "./DeleteButton";
 import { Details } from "./Details";
 
-/**
- * Props interface for the Row component
- *
- */
 interface Props {
   callback: Callback;
   rowIndex: number;

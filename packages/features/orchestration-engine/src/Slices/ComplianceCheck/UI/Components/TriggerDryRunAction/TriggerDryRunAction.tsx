@@ -73,8 +73,7 @@ export const TriggerDryRunAction: React.FC<Props> = ({
     selectedReportIdRef.current = selectedReportId;
   }, [selectedReportId]);
 
-  // Created on click, so it holds the page and the selection of then; the ref holds the current
-  // selection.
+  // Created on click, so it holds that click's page and selection; the ref holds the current one.
   const createShowDryRunReport = () => {
     const openDryRunReport = createOpenDryRunReport();
 
@@ -142,7 +141,6 @@ export const TriggerDryRunAction: React.FC<Props> = ({
       return;
     }
 
-    // The report's context goes along as is, so the new report shows the same instance labels.
     reportScopeDryRun.mutate(
       { filter: reportScopeDryRunPlan.filter, context: report?.context },
       { onSuccess: createShowDryRunReport() }

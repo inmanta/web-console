@@ -50,7 +50,8 @@ export const AttributesEditor: React.FC<Props> = ({
 
   const [selectedSet, setSelectedSet] = useState(dropdownOptions[0]);
 
-  // The selected set can be missing from the selected version. Show the first option then, but keep the choice for when it is available again.
+  // Falls back to the first option while the selected set is missing from the selected version,
+  // but keeps the choice for when it is available again.
   const activeSet = dropdownOptions.includes(selectedSet) ? selectedSet : dropdownOptions[0];
   const editorDataOriginal = JSON.stringify(attributeSets[activeSet], null, 2);
 
@@ -58,25 +59,10 @@ export const AttributesEditor: React.FC<Props> = ({
   const [isEditorValid, setIsEditorValid] = useState<boolean>(true);
   const [editorState, setEditorState] = useState<string>(editorDataOriginal);
 
-  /**
-   * Handles the change of the selected attribute Set.
-   *
-   * @param {React.FormEvent<HTMLSelectElement>} _event
-   * @param {string} value
-   */
   const onSetSelectionChange = (_event: React.FormEvent<HTMLSelectElement>, value: string) => {
     setSelectedSet(value);
   };
 
-  /**
-   * useCallback hook onEditorUpdate
-   * The method is used in a UseEffect dependency, and would cause too many rerenders if not wrapped in a useCallback hook.
-   *
-   * Try-catch to set the editorState with the updated data
-   *
-   * @param {string} value - the JSON editor stringified value
-   * @param {boolean} isValid - whether the editor contains known errors or not
-   */
   const onEditorUpdate = useCallback(
     (value: string, isValid: boolean) => {
       try {
@@ -154,11 +140,6 @@ interface ModalContentProps {
   editorState: string;
 }
 
-/**
- * The ModalContent Component
- *
- * @returns {React.FC} A React Component displaying the Modal Content
- */
 const ModalContent: React.FC<ModalContentProps> = ({ instance, selectedSet, editorState }) => {
   const { authHelper } = useContext(DependencyContext);
   const { notifyError, notifySuccess } = useAppAlert();
@@ -179,9 +160,6 @@ const ModalContent: React.FC<ModalContentProps> = ({ instance, selectedSet, edit
     },
   });
 
-  /**
-   * onConfirm async method sending the patch request to Expert edit the attributes
-   */
   const onConfirm = async (): Promise<void> => {
     const message = words("instanceDetails.API.message.update")(username);
 
