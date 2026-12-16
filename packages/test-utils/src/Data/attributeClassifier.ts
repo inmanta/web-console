@@ -31,8 +31,7 @@ export const rawAttributes = {
   requires: "std::testmodule",
 };
 
-// JSON/XML values are derived from the shared formatters (never hardcoded) so the
-// expectations track the formatters' indentation instead of breaking when it changes.
+// Derives JSON/XML values from the shared formatters, so they follow the formatters' indentation.
 export const classifiedAttributes: ClassifiedAttribute[] = [
   { kind: "SingleLine", key: "a", value: "123" },
   { kind: "SingleLine", key: "aa", value: "false" },
