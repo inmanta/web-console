@@ -1,4 +1,7 @@
-export type ClientType = "api" | "agent" | "compiler";
+/**
+ * The client types a token can be created for.
+ */
+export type ClientType = "api" | "compiler";
 
 export interface TokenInfo {
   client_types: ClientType[];

@@ -8,7 +8,6 @@ import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTest
 import { Page } from "./Page";
 import { formatCategoryTitle, getSettingLabel } from "./Tabs/Configuration/helpers";
 
-// getSettingLabel and formatCategoryTitle have their own tests on fixed values.
 const autoDeployLabel = getSettingLabel("auto_deploy");
 
 const renderPage = () =>

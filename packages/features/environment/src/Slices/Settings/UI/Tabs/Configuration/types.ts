@@ -1,6 +1,6 @@
 /**
- * Which settings the Configuration tab shows: all of them, or only the modified ones, whose saved
- * value differs from the default or that have an unsaved change.
+ * The settings the Configuration tab shows: all of them, or only the modified ones (saved value
+ * differs from the default, or an unsaved change).
  */
 export type ShownSettings = "all" | "modified";
 

@@ -37,7 +37,7 @@ interface Props {
  *
  * @props {Props} props - The props of the component.
  *  @prop {InputInfo} info - The setting, with its draft value and handlers.
- *  @prop {string | null} validationError - Why the draft value can't be saved, or null.
+ *  @prop {string | null} validationError - The error that blocks saving the draft value, or null.
  *  @prop {boolean} isDisabled - Whether the setting can't be edited, which also disables Undo and
  *    Reset to default.
  *  @prop {ReactNode} children - The input of the setting.

@@ -21,9 +21,6 @@ export const formatSettingName = (name: string): string => {
  */
 export const formatCategoryTitle = (category: string): string => formatSettingName(category);
 
-/**
- * Checks whether the environment feature has a message for the key.
- */
 const isEnvironmentMessageKey = (key: string): key is keyof typeof environmentMessages =>
   Object.hasOwn(environmentMessages, key);
 
@@ -178,8 +175,8 @@ export const formatSettingValue = (value: EnvironmentSettings.Value): string => 
 };
 
 /**
- * Returns why the draft value of an environment setting doesn't fit its type, or null when it
- * fits.
+ * Returns the error that blocks saving the draft value of an environment setting, or null when
+ * there is none.
  */
 export const getSettingValidationError = (info: EnvironmentSettings.InputInfo): string | null => {
   switch (info.type) {

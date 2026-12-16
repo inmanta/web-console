@@ -16,12 +16,8 @@ interface Props {
  * The doc of an environment setting, clamped to 2 lines, with a Show more toggle when the clamp
  * cuts off text.
  *
- * PatternFly's truncate section covers only half of this in each mode:
- * - With its built-in toggle, it hides the toggle when the text fits, but it names the doc region
- *   after the toggle. Repeated per setting, that fails the accessibility check.
- * - Detached, the region can be named by the setting's label, but PatternFly never hides the
- *   toggle, so Show more would show on docs that fit.
- * So the section is detached, and the resize observer below hides the toggle when the text fits.
+ * Detaches PatternFly's toggle so the setting's label names the doc region; the resize observer
+ * below hides the toggle when the text fits, since PatternFly never hides a detached toggle.
  *
  * @props {Props} props - The props of the component.
  *  @prop {string} name - The name of the setting.
