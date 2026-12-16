@@ -1,0 +1,5 @@
+change-type: patch
+description: 'Build(deps-dev): bump cypress from 16.5.0 to 16.5.1'
+destination-branches:
+- master
+sections: {}
