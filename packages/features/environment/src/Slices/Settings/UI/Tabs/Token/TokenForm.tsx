@@ -10,7 +10,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@patternfly/react-core";
-import { CodeIcon, KeyIcon, RobotIcon } from "@patternfly/react-icons";
+import { CodeIcon, KeyIcon } from "@patternfly/react-icons";
 import styled from "styled-components";
 import { ClientType, words } from "@inmanta/web-console-core";
 import { AppAlert } from "@inmanta/web-console-ui/Components/AppAlert";
@@ -27,8 +27,7 @@ interface AdvancedSectionProps {
 
 /**
  * Collapsed-by-default section for the rarely-needed knobs: the client types embedded in the token.
- * Tokens are api-only by default; agent and compiler only matter for externally hosted agents and
- * remote compilers.
+ * Tokens are api-only by default; compiler only matters for remote compilers.
  */
 const AdvancedSection: React.FC<AdvancedSectionProps> = ({
   toggleText,
@@ -52,14 +51,6 @@ const AdvancedSection: React.FC<AdvancedSectionProps> = ({
             aria-label="ApiOption"
             isSelected={isClientTypeSelected("api")}
             onChange={(_event, selected) => getClientTypeSelector("api")(selected)}
-            isDisabled={isBusy}
-          />
-          <ToggleGroupItem
-            icon={<RobotIcon />}
-            text={words("settings.tabs.token.clientTypes.agent")}
-            aria-label="AgentOption"
-            isSelected={isClientTypeSelected("agent")}
-            onChange={(_event, selected) => getClientTypeSelector("agent")(selected)}
             isDisabled={isBusy}
           />
           <ToggleGroupItem
