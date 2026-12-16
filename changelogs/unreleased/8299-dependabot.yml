@@ -1,0 +1,5 @@
+change-type: patch
+description: 'Build(deps-dev): bump @types/node from 26.6.11 to 26.6.12'
+destination-branches:
+- master
+sections: {}
