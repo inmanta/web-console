@@ -90,9 +90,6 @@ export const nestedEditable: AttributeModel[] = [
   },
 ];
 
-//By default all attributes created below have rw modifier
-
-// String Attributes
 const string: AttributeModel = {
   name: "string",
   type: "string",
@@ -117,7 +114,6 @@ const editableOptionalString: AttributeModel = {
   modifier: "rw+",
 };
 
-//Boolean Attributes
 const boolean: AttributeModel = {
   name: "bool",
   type: "bool",
@@ -142,7 +138,6 @@ const editableOptionalBoolean: AttributeModel = {
   modifier: "rw+",
 };
 
-//TextList Attributes
 const textList: AttributeModel = {
   name: "string[]",
   type: "string[]",
@@ -167,7 +162,6 @@ const editableOptionalTextList: AttributeModel = {
   modifier: "rw+",
 };
 
-//Enum Attributes
 const enumAttr: AttributeModel = {
   name: "enum",
   type: "string",
@@ -197,8 +191,6 @@ const editableOptionalEnum: AttributeModel = {
   name: "editableEnum?",
   modifier: "rw+",
 };
-
-//Dict attributes
 
 const dict: AttributeModel = {
   name: "dict",
