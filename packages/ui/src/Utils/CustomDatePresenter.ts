@@ -30,7 +30,7 @@ export class CustomDatePresenter implements DatePresenter {
   }
 
   getTime(timestamp: string): string {
-    return this.format(timestamp, "HH:mm:SSS");
+    return this.format(timestamp, "HH:mm:ss.SSS");
   }
 
   private getRelative(timestamp: string): string {
