@@ -174,7 +174,7 @@ export const environmentMessages = {
   "settings.tabs.token.description":
     "Generate an authentication token for this environment. By default, generated tokens will provide API access.",
   "settings.tabs.token.description.details":
-    "Most tokens only need API access. The agent and compiler types are only required for connecting an externally hosted agent or a remote compiler to this environment.",
+    "Most tokens only need API access. The compiler type is only required for connecting a remote compiler to this environment.",
   "settings.tabs.token.generate": "Generate",
   "settings.tabs.token.expiry": "Expires after",
   "settings.tabs.token.expiry.never": "Never",
@@ -182,7 +182,6 @@ export const environmentMessages = {
   "settings.tabs.token.advanced": "Advanced options",
   "settings.tabs.token.clientTypes": "Client types",
   "settings.tabs.token.clientTypes.api": "API",
-  "settings.tabs.token.clientTypes.agent": "Agent",
   "settings.tabs.token.clientTypes.compiler": "Compiler",
   "settings.tabs.token.registered.title": "Registered tokens",
   "settings.tabs.token.empty": "No revocable tokens have been created for this environment.",

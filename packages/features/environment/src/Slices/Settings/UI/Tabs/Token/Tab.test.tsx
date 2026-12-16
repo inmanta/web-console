@@ -45,7 +45,7 @@ describe("Token Tab", () => {
     );
   });
 
-  test("GIVEN the advanced section WHEN agent is selected instead of api THEN an agent token is requested", async () => {
+  test("GIVEN the advanced section WHEN compiler is selected instead of api THEN a compiler token is requested", async () => {
     let requestBody: Record<string, unknown> | null = null;
     server.use(
       http.post("/api/v2/environment_auth", async ({ request }) => {
@@ -58,18 +58,18 @@ describe("Token Tab", () => {
     renderWithProviders(<Tab />);
 
     // The client types are tucked away in the collapsed advanced section.
-    expect(screen.queryByRole("button", { name: "AgentOption" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "CompilerOption" })).toBeNull();
     await userEvent.click(
       screen.getByRole("button", { name: words("settings.tabs.token.advanced") })
     );
 
-    // api is preselected; switch the token to agent-only.
+    // api is preselected; switch the token to compiler-only.
     expect(screen.getByRole("button", { name: "ApiOption" })).toHaveAttribute(
       "aria-pressed",
       "true"
     );
     await userEvent.click(screen.getByRole("button", { name: "ApiOption" }));
-    await userEvent.click(screen.getByRole("button", { name: "AgentOption" }));
+    await userEvent.click(screen.getByRole("button", { name: "CompilerOption" }));
 
     await userEvent.click(
       screen.getByRole("button", {
@@ -77,7 +77,7 @@ describe("Token Tab", () => {
       })
     );
 
-    await waitFor(() => expect(requestBody).toMatchObject({ client_types: ["agent"] }));
+    await waitFor(() => expect(requestBody).toMatchObject({ client_types: ["compiler"] }));
   });
 
   test("GIVEN the default form WHEN generate is clicked THEN only client_types and the default expire are sent", async () => {
