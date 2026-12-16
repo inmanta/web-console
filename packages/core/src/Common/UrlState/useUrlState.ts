@@ -14,10 +14,7 @@ export function useUrlStateHandler<Data>(
   location: Location,
   replace: Replace
 ): [Data, Update<Data>] {
-  const parsedSearch = searchHelper.parse(location.search);
-  const state = getKeyOrEmpty(parsedSearch, "state");
-  const routeState = getKeyOrEmpty(state, config.route);
-  const candidateValue = routeState[config.key];
+  const candidateValue = getUrlStateValue(location.search, config);
 
   const parsedValue =
     typeof candidateValue !== "undefined" ? config.parse(candidateValue) : candidateValue;
@@ -79,6 +76,19 @@ const createPathWithValue = <Data>(
   });
 
   return `${location.pathname}${newSearch}${location.hash}`;
+};
+
+/**
+ * Returns the unparsed value of a key in the URL state of a route, read from a location search,
+ * or undefined when it is not set.
+ */
+export const getUrlStateValue = (
+  search: string,
+  { route, key }: Pick<StateConfig<unknown>, "route" | "key">
+): unknown => {
+  const state = getKeyOrEmpty(searchHelper.parse(search), "state");
+
+  return getKeyOrEmpty(state, route)[key];
 };
 
 const getKeyOrEmpty = (obj: Record<string, unknown>, key: string) => {

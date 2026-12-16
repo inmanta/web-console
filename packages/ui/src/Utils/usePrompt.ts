@@ -1,20 +1,28 @@
 import { useCallback, useEffect } from "react";
-import { useBlocker } from "react-router";
+import { BlockerFunction, useBlocker } from "react-router";
+
+const promptOnEveryNavigation: BlockerFunction = () => true;
 
 /**
- * Prompts the user with an Alert before they leave the current screen.
- *
- * @param  message
- * @param  when
+ * While `when` is true, asks the user to confirm `message` before they leave the current screen.
+ * `shouldPrompt` picks the navigations that ask, such as only a pathname change; by default every
+ * navigation asks.
  */
-export function usePrompt(message: string, when = true) {
-  const blocker = useCallback(() => {
-    if (when) {
-      return !window.confirm(message);
-    }
+export function usePrompt(
+  message: string,
+  when = true,
+  shouldPrompt: BlockerFunction = promptOnEveryNavigation
+) {
+  const blocker: BlockerFunction = useCallback(
+    (navigation) => {
+      if (when && shouldPrompt(navigation)) {
+        return !window.confirm(message);
+      }
 
-    return false;
-  }, [message, when]);
+      return false;
+    },
+    [message, when, shouldPrompt]
+  );
 
   useBlocker(blocker);
 
