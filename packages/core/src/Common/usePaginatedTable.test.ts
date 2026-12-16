@@ -6,8 +6,6 @@ interface Filter {
   name?: string[];
 }
 
-// ── currentPage auto-reset ───────────────────────────────────────────────────
-
 test("GIVEN usePaginatedTable WHEN mounted with a currentPage cursor in the URL THEN it is kept (issue #7218)", () => {
   const cursor = "start=some_agent";
 

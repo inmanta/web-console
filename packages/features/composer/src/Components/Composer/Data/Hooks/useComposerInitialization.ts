@@ -40,11 +40,9 @@ export const useComposerInitialization = ({
   useEffect(() => {
     const initializationKey = `${mainService.name}:${instance?.instance.id ?? "new"}`;
     if (initializationKeyRef.current === initializationKey) {
-      // Already initialized for this instance; avoid clearing user changes
       return;
     }
 
-    // The instance to edit or view, or a placeholder for a new one
     const dataToUse = instance ?? createPlaceholderInstance(mainService, serviceCatalog);
 
     const initializedEntities = initializeCanvasFromInstance(
@@ -53,17 +51,14 @@ export const useComposerInitialization = ({
       relationsDictionary
     );
 
-    // Apply coordinates from metadata if available, otherwise keep the default layout
     const metadataCoordinates = dataToUse.instance.metadata?.coordinates;
     if (metadataCoordinates) {
       try {
         const parsedMetadata = JSON.parse(metadataCoordinates);
         if (parsedMetadata.version === "v2" && parsedMetadata.data) {
-          // Apply saved coordinates from metadata (overrides manual positioning)
-          // This only applies to core and relation entities, not embedded entities
           applyCoordinatesFromMetadata(initializedEntities, parsedMetadata.data);
-          // Embedded entities can't be targeted by ids since they don't have any persistent ids,
-          // so they go next to their parents.
+          // Lays out embedded entities next to their parents: they have no persistent ids to save
+          // coordinates under.
           applyAutoLayoutToEmbeddedEntities(initializedEntities);
         }
       } catch (error) {

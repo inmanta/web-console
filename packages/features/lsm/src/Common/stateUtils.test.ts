@@ -6,7 +6,6 @@ import {
 } from "@inmanta/web-console-core";
 import { getAvailableStateTargets, getExpertStateTargets, isTransferDisabled } from "./stateUtils";
 
-// Helper to create transfer objects with minimal properties
 const createTransfer = (
   source: string,
   target: string,
@@ -28,7 +27,6 @@ const createTransfer = (
   ...options,
 });
 
-// Helper to create a state object with minimal properties
 const createState = (name: string, options: Partial<StateModel> = {}): StateModel => ({
   name,
   export_resources: false,
@@ -37,7 +35,6 @@ const createState = (name: string, options: Partial<StateModel> = {}): StateMode
   ...options,
 });
 
-// Helper to create service model with transfers
 const createServiceModel = (
   transfers: TransferModel[] = [],
   states: StateModel[] = []
@@ -53,7 +50,6 @@ const createServiceModel = (
   owned_entities: [],
 });
 
-// Helper to create instance in specific state
 const createInstance = (state: string): ServiceInstanceModel => ({
   id: "test-instance",
   environment: "test-env",
@@ -76,7 +72,6 @@ const createInstance = (state: string): ServiceInstanceModel => ({
   transfer_context: "stable",
 });
 
-// mocked Transfers
 const mockTransfers = [
   createTransfer("up", "update_start", { on_update: true, api_set_state: true }),
   createTransfer("up", "deleting", { on_delete: true }),
@@ -120,7 +115,6 @@ describe("StateUtils", () => {
   });
 
   describe("getAvailableStateTargets", () => {
-    // helper to compare the returned StateTarget[] against the expected target names
     const targetsOf = (result: ReturnType<typeof getAvailableStateTargets>) =>
       result.map((stateTarget) => stateTarget.target);
 

@@ -10,7 +10,6 @@ export class PrimaryBaseUrlManager implements BaseUrlManager {
 
   getBasePathname(): string {
     const { anchor } = this;
-    // Normalize the pathname by removing trailing slash
     const normalizedPathname = this.pathname.replace(/\/$/, "");
 
     if (!normalizedPathname.includes(anchor)) {

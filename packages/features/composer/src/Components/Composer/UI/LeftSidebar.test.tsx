@@ -127,7 +127,6 @@ describe("LeftSidebar", () => {
       .getAllByTestId(/^palette-item-/)
       .map((row) => row.getAttribute("data-testid"));
 
-    // Within the group the services follow their web_order, each with its embedded entities
     expect(rows).toEqual([
       "palette-item-parent-service",
       "palette-item-settings",
@@ -139,13 +138,11 @@ describe("LeftSidebar", () => {
 
     expect(within(other).getByTestId("palette-item-standalone-service")).toBeInTheDocument();
     expect(screen.getByText(words("instanceComposer.palette.otherServices"))).toBeVisible();
-    // The groups follow their services' lowest web_order, and the ungrouped services come last
     expect(network.compareDocumentPosition(admin)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(admin.compareDocumentPosition(other)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
   it("names and sorts the services by their web_title like the catalog, and finds them by their technical name too", async () => {
-    // By title, the parent service comes first; by technical name and in the inventory, the child
     setup({
       serviceCatalog: [
         { ...childService, entity_annotations: { web_title: "Zone link" } },
@@ -210,7 +207,6 @@ describe("LeftSidebar", () => {
 
     const network = screen.getByTestId("palette-group-Network");
 
-    // Both services' instances in one group, each naming its service; no group per service
     expect(within(network).getByTestId("palette-item-edge-1")).toHaveTextContent("edge-1Edge");
     expect(within(network).getByTestId("palette-item-leaf-1")).toHaveTextContent("leaf-1Leaf");
     expect(screen.queryByTestId("palette-group-parent-service")).not.toBeInTheDocument();
@@ -287,7 +283,6 @@ describe("LeftSidebar", () => {
       screen.getByRole("button", { name: words("instanceComposer.palette.add")("leaf-1") })
     );
 
-    // The instance, the instance it relates to, and that one's embedded entity
     expect(await screen.findByTestId("entity-child-service")).toBeVisible();
     expect(screen.getByTestId("entity-parent-service")).toBeVisible();
     expect(screen.getByTestId("entity-settings")).toBeVisible();
@@ -376,7 +371,6 @@ describe("LeftSidebar", () => {
         screen.queryByText(words("instanceComposer.palette.noInstances"))
       ).not.toBeInTheDocument();
 
-      // Fetching it again keeps the inventory it has
       rerender({ isFetchingInventories: true });
 
       expect(screen.getByTestId("palette-item-edge-1")).toBeVisible();
@@ -388,7 +382,6 @@ describe("LeftSidebar", () => {
       setup({ refetchInventories });
 
       await openInventory();
-      // Selecting the open tab again doesn't fetch it again
       await openInventory();
 
       expect(refetchInventories).toHaveBeenCalledTimes(1);
@@ -415,7 +408,6 @@ describe("LeftSidebar", () => {
 
       await userEvent.click(screen.getByRole("button", { name: words("retry") }));
 
-      // Once when the tab opened, once for the retry
       expect(refetchInventories).toHaveBeenCalledTimes(2);
     });
 

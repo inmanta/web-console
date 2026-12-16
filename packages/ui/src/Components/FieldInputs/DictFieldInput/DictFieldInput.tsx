@@ -25,8 +25,6 @@ interface Props {
 }
 
 /**
- * DictFieldInput
- *
  * A JSON editor for dictionary-type service instance fields, backed by the
  * PatternFly CodeEditor (Monaco). It auto-resizes line-by-line as content
  * grows (capped at 350 px) until the user drags the resize handle, after which
@@ -58,7 +56,6 @@ export const DictFieldInput: React.FC<Props> = ({
   const [height, setHeight] = useState(100);
   // One line of the editor, read from Monaco on mount.
   const [minHeight, setMinHeight] = useState<number>();
-  // Once the user resizes the editor by hand, stop auto-sizing it to its content.
   const isManuallyResizedRef = useRef(false);
 
   // Tracks the serialized form of the last value we emitted via onChange so we

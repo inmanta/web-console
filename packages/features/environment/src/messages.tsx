@@ -6,16 +6,10 @@ import type {} from "@inmanta/web-console-ui/messages";
  * The English messages of the environment feature: the home page, the dashboard and the settings.
  */
 export const environmentMessages = {
-  /**
-   * General text
-   */
   submit: "Submit",
   save: "Save",
   reset: "Reset",
 
-  /**
-   * Dashboard
-   */
   "dashboard.title": "Environment Health",
   "dashboard.route.label": "Dashboard",
   "dashboard.environmentHealth.subtitle":
@@ -113,17 +107,11 @@ export const environmentMessages = {
   "dashboard.orchestrationEngine.range.last30Days": "Last 30 days",
   "dashboard.orchestrationEngine.refresh": "Refresh",
 
-  /**
-   * Environment controls
-   */
   "environment.protected.tooltip":
     "This action is not allowed because the environment is protected",
   "environment.icon.upload": "Upload icon",
   "environment.icon.remove": "Remove icon",
 
-  /**
-   * Create environment
-   */
   "createEnv.title": "Create environment",
   "createEnv.route.label": "Create Environment",
   "createEnv.projectName": "Project Name",
@@ -134,9 +122,6 @@ export const environmentMessages = {
   "createEnv.branch.tooltip": "The branch of the repository, for example: main",
   "createEnv.icon": "Icon",
 
-  /**
-   * Settings
-   */
   "settings.title": "Settings",
   "settings.tabs.environment": "Environment",
   "settings.environment.overview.edit": "Edit environment",

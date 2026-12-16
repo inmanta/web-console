@@ -65,7 +65,6 @@ describe("shapeUtils", () => {
         embeddedEntities: {},
       });
 
-      // Before the canvas measured the card, the size is estimated from the key attributes
       expect(getShapeDimensions(shape)).toEqual({
         width: SHAPE_WIDTH,
         height: SHAPE_HEADER_HEIGHT + 2 * SHAPE_ROW_HEIGHT,

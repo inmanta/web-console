@@ -15,9 +15,6 @@ export interface ExpertPatchAttributes {
   patch_id: string;
 }
 
-/**
- * Edit content for a patch request
- */
 interface PatchEdit {
   edit_id: string;
   operation: string;

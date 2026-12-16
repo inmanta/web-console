@@ -71,7 +71,6 @@ describe("connectionUtils", () => {
     });
 
     it("should point the connection from the parent to the child", () => {
-      // The child is first on the canvas, but its parentIds name the parent
       const child = createShape("child", "Child", {
         entityType: "embedded",
         rootEntities: { Parent: ["parent"] },
@@ -148,9 +147,7 @@ describe("connectionUtils", () => {
 
       addConnectionsBetweenShapes(sourceShape, targetShape);
 
-      // Source connects to target using target's entity type
       expect(sourceShape.connections.get("ServiceB")).toEqual(["target-1"]);
-      // Target connects to source using source's entity type
       expect(targetShape.connections.get("ServiceA")).toEqual(["source-1"]);
     });
 

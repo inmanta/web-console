@@ -10,10 +10,6 @@ import {
 import styled from "styled-components";
 import { EventTypesList, words } from "@inmanta/web-console-core";
 
-/**
- * Props interface for the Details component
- *
- */
 interface Props {
   eventTypes: string[];
 }

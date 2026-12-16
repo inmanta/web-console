@@ -215,7 +215,6 @@ test("TreeTable with catalog entries all can be expanded at once", async () => {
 
   catalogSetup(service);
 
-  //get buttons from dropdown
   const dropdown = screen.getByRole("button", {
     name: "expand-collapse-dropdown-toggle",
   });

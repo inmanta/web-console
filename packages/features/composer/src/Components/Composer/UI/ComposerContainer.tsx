@@ -25,9 +25,8 @@ const Container = styled.div`
   overflow: hidden;
   border: 1px solid var(--pf-t--global--border--color--default);
 
-  // Full screen (the zoom toolbar) puts the whole document in full screen, so what PatternFly
-  // renders in the document body, like popovers, menus and toasts, still shows. The shell's
-  // page frame hides its banners, masthead and sidebar then; the composer covers the rest.
+  // Covers the page while the whole document is full screen: putting only the composer in full
+  // screen would hide what PatternFly renders in the document body, like popovers and toasts.
   :root:fullscreen & {
     position: fixed;
     inset: 0;

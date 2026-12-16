@@ -1,4 +1,3 @@
-// Mermaid is a js library and doesn't have official Typescript support.
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import Mermaid from "mermaid";
 import { words } from "@inmanta/web-console-core";
@@ -141,7 +140,7 @@ export function showMermaidError(block: HTMLElement, error: unknown): void {
       ? String((error as { message: unknown }).message)
       : String(error)) || words("error.unknown");
 
-  // Mermaid's parse errors quote the diagram source, so the message must be set as text, never as HTML.
+  // Builds the error with textContent, never innerHTML: Mermaid's parse errors quote the diagram source.
   const title = document.createElement("strong");
   title.textContent = words("markdownContainer.error.mermaid.title");
 
@@ -175,11 +174,9 @@ export function renderMermaidBlocks(
   (Mermaid as any).initialize({
     startOnLoad: false,
     securityLevel: "loose",
-    // Only the `base` theme honours themeVariables. The PatternFly tokens already
-    // resolve to the active light/dark theme, so no theme branch is needed here.
+    // Uses the `base` theme: it is the only one that honours themeVariables.
     theme: "base",
-    // Mermaid 12 switched the defaults to the ELK layout and the `neo` look.
-    // Pin the previous ones so existing service documentation renders unchanged.
+    // Pins the pre-Mermaid 12 defaults: Mermaid 12 switched to the ELK layout and the `neo` look.
     layout: "dagre",
     look: "classic",
     themeVariables: patternFlyThemeVariables(),
@@ -187,25 +184,19 @@ export function renderMermaidBlocks(
   });
 
   mermaidBlocks.forEach((block) => {
-    // Only run Mermaid if the block contains actual diagram text, not an SVG
     if (block.querySelector("svg")) {
       return;
     }
 
-    // Clear any previous error state
     block.classList.remove("mermaid-error");
     const existingError = block.querySelector(".mermaid-error-message");
     if (existingError) {
       existingError.remove();
     }
 
-    // Remove data-processed to allow re-rendering during live editing
+    // Clears Mermaid's data-processed marker, which makes it skip the block, so live edits re-render.
     block.removeAttribute("data-processed");
 
-    // Activates a successfully rendered block: adds zoom/download affordances.
-    // Called from both the observer (SVG detected) and the run() promise
-    // (.then fires). addDownloadToolbar's own guard prevents double-injection
-    // when both paths fire for the same block.
     const activateBlock = () => {
       if (block.classList.contains("mermaid-error")) {
         return;
@@ -216,11 +207,8 @@ export function renderMermaidBlocks(
       addDownloadToolbar(block);
     };
 
-    // Observer fires when Mermaid injects the SVG. This is the primary
-    // activation path; the run() .then() below acts as a second path in
-    // case the SVG is already present when the promise resolves.
-    // Never fires before the SVG arrives, so the toolbar is never added
-    // prematurely (which would let Mermaid's innerHTML replacement wipe it).
+    // Activates the block once the SVG is in: a toolbar added earlier gets wiped by Mermaid's innerHTML.
+    // Both this observer and run() below can fire; addDownloadToolbar's guard dedupes them.
     const blockObserver = new MutationObserver((_mutations, obs) => {
       if (block.classList.contains("mermaid-error")) {
         obs.disconnect();
@@ -236,18 +224,12 @@ export function renderMermaidBlocks(
     blockObserver.observe(block, { childList: true, subtree: true });
 
     try {
-      // In Mermaid 11+, run() is the preferred API to process specific nodes.
       if (typeof (Mermaid as any).run === "function") {
         const runPromise = (Mermaid as any).run({ nodes: [block] as any });
         if (runPromise && typeof runPromise.then === "function") {
           runPromise
             .then(() => {
-              // Promise resolved — SVG should be in the DOM now. Disconnect
-              // the observer and activate. If the observer already fired first,
-              // addDownloadToolbar's guard prevents double-injection.
-              // Guard against the unlikely case where the promise resolves
-              // before Mermaid has written the SVG: keep the observer alive
-              // so it can catch the SVG when it arrives.
+              // Keeps the observer alive when run() resolves before Mermaid has written the SVG.
               if (block.querySelector("svg")) {
                 blockObserver.disconnect();
                 activateBlock();
@@ -259,7 +241,6 @@ export function renderMermaidBlocks(
             });
         }
       } else if (typeof (Mermaid as any).init === "function") {
-        // Fallback for older versions (init is synchronous)
         try {
           (Mermaid as any).init(undefined, [block] as any);
           blockObserver.disconnect();

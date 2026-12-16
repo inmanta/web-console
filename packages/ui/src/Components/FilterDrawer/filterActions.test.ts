@@ -37,7 +37,6 @@ describe("getFilterActions - string chip fields", () => {
 
     setFilter.mockClear();
     actions.toggleString("type", "a");
-    // removing the only remaining match empties the list -> undefined
     expect(setFilter).toHaveBeenCalledWith({ type: undefined });
   });
 

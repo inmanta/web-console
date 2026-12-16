@@ -80,15 +80,12 @@ export const useCanvasActions = ({
       const removedIds = new Set(removedShapes.map((removed) => removed.id));
 
       removedShapes.forEach((removed) => {
-        // If the removed shape has collapsed children, reveal the first layer
-        // so those children remain visible after the parent disappears.
         revealDirectChildren(canvasState, removed);
       });
 
-      // Take the shapes out of the connections of the shapes that hold them. A relation loaded
-      // from an instance is only recorded on one side, so look at every shape. An existing
-      // instance keeps the relations it was loaded with: the instance taken off the canvas
-      // still exists, and its update would unlink it otherwise.
+      // Removes the shapes from every shape's connections, as a loaded relation is recorded on one
+      // side only. Keeps the relations an existing instance was loaded with (recordedRelationIds):
+      // the instance taken off the canvas still exists, and the update would unlink it.
       canvasState.forEach((otherShape) => {
         if (removedIds.has(otherShape.id)) {
           return;

@@ -8,7 +8,6 @@ import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/rende
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { Page } from "./Page";
 
-// The cards of the dashboard have their own tests, and send their own requests.
 vi.mock("./Dashboard", () => ({
   Dashboard: () => <div aria-label="Dashboard-Body" />,
 }));

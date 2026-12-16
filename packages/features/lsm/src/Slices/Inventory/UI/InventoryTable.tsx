@@ -38,7 +38,6 @@ export const InventoryTable: React.FC<Props> = ({
       order,
     });
   };
-  // Define the column width in percentage for specific columns.
   const getColumnWidth = (apiName: string) => {
     switch (apiName) {
       case tablePresenter.getIdColumnApiName():

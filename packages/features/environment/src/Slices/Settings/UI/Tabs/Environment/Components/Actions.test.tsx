@@ -133,7 +133,6 @@ describe("Environment Actions", () => {
     const { previewA, previewB } = Environment;
 
     server.use(http.delete(`/api/v2/environment/${previewA.id}`, () => HttpResponse.json()));
-    // Delete previewA while previewB survives; previewA must be filtered out of the navigation target.
     setup(false, [previewA, previewB], previewA);
 
     await userEvent.click(await screen.findByRole("button", { name: "Delete environment" }));
@@ -153,7 +152,6 @@ describe("Environment Actions", () => {
     const { previewA } = Environment;
 
     server.use(http.delete(`/api/v2/environment/${previewA.id}`, () => HttpResponse.json()));
-    // previewA is the only environment, so `remaining` is empty and we defer to the Provider (redirectToHome)
     setup(false, [previewA], previewA);
 
     await userEvent.click(await screen.findByRole("button", { name: "Delete environment" }));
@@ -166,7 +164,6 @@ describe("Environment Actions", () => {
     await waitFor(() =>
       expect(screen.getByTestId("location-pathname")).toHaveTextContent("/dashboard")
     );
-    // No surviving env to select, so the current search is preserved rather than pointing at one.
     expect(screen.getByTestId("location-search")).toHaveTextContent(`?env=${previewA.id}`);
   });
 

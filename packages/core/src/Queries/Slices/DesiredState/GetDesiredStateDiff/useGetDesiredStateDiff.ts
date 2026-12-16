@@ -5,9 +5,6 @@ import { Diff } from "@inmanta/web-console-core/Domain";
 import { useGet } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * Interface for the API response containing the diff data
- */
 interface Result {
   data: Diff.Resource[];
 }
@@ -21,9 +18,6 @@ export interface ModelVersionDiff extends Diff.Identifiers {
   resources: Diff.Resource[];
 }
 
-/**
- * Return signature of the useGetDesiredStateDiff React Query hook
- */
 interface GetDesiredStateDiff {
   useOneTime: (from: string, to: string) => UseQueryResult<ModelVersionDiff, Error>;
 }
@@ -57,7 +51,8 @@ export const useGetDesiredStateDiff = (): GetDesiredStateDiff => {
 /**
  * Constructs the URL for fetching the diff between two desired states
  *
- * @param query - The query parameters containing the from and to versions
+ * @param from - The model version to compare from
+ * @param to - The model version to compare to
  * @returns The constructed URL for fetching the diff
  */
 export function getUrl(from: string, to: string): string {

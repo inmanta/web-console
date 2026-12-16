@@ -120,7 +120,6 @@ describe("FilterWidgetComponent", () => {
       oss
     );
 
-    // The other tabs still render; only the LSM-only Service tab is gone.
     expect(
       screen.getByRole("tab", { name: words("resources.filters.tabs.resource") })
     ).toBeInTheDocument();

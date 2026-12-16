@@ -18,7 +18,6 @@ export const useAddUser = () => {
   return useMutation<void, Error, AddUserBody>({
     mutationFn: (body) => post("/api/v2/user", body),
     onSuccess: () => {
-      //refetch the users query to update the list
       client.invalidateQueries({ queryKey: getUserKey.root() });
     },
   });

@@ -26,7 +26,7 @@ import { InstanceDetailsContext } from "../../Core/Context";
 import { StateTransferModalContent } from "../Components/InstanceActions/Actions/StateTransferModalContent";
 import { TabContentWrapper } from "./TabContentWrapper";
 
-// Interface representing the needed properties to display the documentation sections.
+/** The properties needed to display a documentation section. */
 export interface DocAttributeDescriptors {
   title: string;
   iconName: string;
@@ -35,7 +35,6 @@ export interface DocAttributeDescriptors {
   webDefaultOpen?: boolean;
 }
 
-// Interface representing the attributes needed for the markdownCards
 interface MarkdownAttributes {
   title: string;
   value: unknown;
@@ -73,7 +72,6 @@ export const DocumentationTabContent: React.FC<Props> = ({
       }
     });
 
-    // Fall back to opening the first item when none are marked as default open
     if (initial.size === 0 && sorted.length > 1) {
       initial.add(0);
     }
@@ -84,8 +82,8 @@ export const DocumentationTabContent: React.FC<Props> = ({
 
   const isLatest = selectedVersion === String(instance.version);
 
-  // Resolved from the instance's actual current state, not the viewed version - a
-  // doc-tab button always acts on the live instance.
+  // Resolves the targets from the live instance state, not the viewed version: a doc-tab button
+  // always acts on the live instance.
   const stateTargets = useMemo(
     () => getAvailableStateTargets(instance.state, serviceModelQuery.data),
     [instance.state, serviceModelQuery.data]
@@ -127,7 +125,6 @@ export const DocumentationTabContent: React.FC<Props> = ({
     [docAttributeDescriptors]
   );
 
-  // Memoize sections calculation
   const sections = useMemo(() => {
     return selectedSet ? getDocumentationSections(sortedDescriptors, selectedSet) : [];
   }, [sortedDescriptors, selectedSet]);
@@ -159,7 +156,6 @@ export const DocumentationTabContent: React.FC<Props> = ({
     [instance, stateTargetByTarget, triggerModal]
   );
 
-  // Check expert mode for the MarkdownPreviewer button
   const isExpertModeEnabled = environmentHandler.useIsExpertModeEnabled();
 
   if (!isLatest) {
@@ -363,7 +359,7 @@ const getSelectedAttributeSet = (
 
   if (!selectedLog) {
     return;
-  } // Return void if no matching log is found
+  }
 
   if (selectedLog.candidate_attributes) {
     return selectedLog.candidate_attributes;

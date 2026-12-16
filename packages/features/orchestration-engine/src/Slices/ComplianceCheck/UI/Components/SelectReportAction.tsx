@@ -35,7 +35,6 @@ export const SelectReportAction: React.FC<Props> = ({
   reportsData,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
-  // This should be the trigger from the command
 
   const onSelect = (value) => {
     if (!reportsData) {

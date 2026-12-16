@@ -47,7 +47,7 @@ export const CreateEnvironmentForm: React.FC<Props> = ({ projects, ...props }) =
         return { data: [...oldData, data.data] };
       };
 
-      //update the data in the cache to avoid crash after navigating to the new env
+      // Adds the env to the cached lists before navigating: the new env's page crashes without it.
       client.setQueryData(getEnvironmentsKey.list([{ hasDetails: true }]), dataUpdater);
       client.setQueryData(getEnvironmentsKey.list([{ hasDetails: false }]), dataUpdater);
       client.setQueryData(
@@ -86,8 +86,6 @@ export const CreateEnvironmentForm: React.FC<Props> = ({ projects, ...props }) =
       client.refetchQueries({ queryKey: getEnvironmentsKey.list([{ hasDetails: true }]) });
       client.refetchQueries({ queryKey: getEnvironmentsKey.list([{ hasDetails: false }]) });
 
-      // Open the new environment on the service catalog (lsm) or the desired state (orchestration
-      // engine), or on its dashboard when the app has neither.
       const target =
         isLsmEnabled && routeManager.has("Catalog")
           ? "Catalog"
@@ -136,7 +134,6 @@ export const CreateEnvironmentForm: React.FC<Props> = ({ projects, ...props }) =
     });
   };
 
-  // A project created from the select only shows up here once the projects query has refetched.
   const selectedProject = projects.find((project) => project.name === projectName);
 
   const onSubmitCreate = () => {

@@ -37,9 +37,6 @@ const GET_PARTIAL_NOTIFICATIONS_QUERY = graphql(`
 export type PartialNotification =
   GetPartialNotificationsQuery["notifications"]["edges"][number]["node"];
 
-/**
- * Return Signature of the useGetPartialNotifications React Query
- */
 interface GetNotifications {
   useContinuous: () => UseQueryResult<{ notifications: PartialNotification[] }, CustomError>;
 }

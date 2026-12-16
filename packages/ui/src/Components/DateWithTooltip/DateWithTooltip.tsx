@@ -11,8 +11,6 @@ interface Props {
 }
 
 /**
- * The DateWithTooltip component
- *
  * Date display that can either be relative or full.
  * Relative will show how long ago the timestamp was.
  * Full will display the date in the format YYYY/MM/DD HH:MM:SS

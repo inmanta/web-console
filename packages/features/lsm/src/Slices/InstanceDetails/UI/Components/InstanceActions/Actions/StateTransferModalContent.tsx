@@ -46,9 +46,6 @@ export const StateTransferModalContent: React.FC<StateTransferModalContentProps>
     },
   });
 
-  /**
-   * Sends the request to move the instance to the target state.
-   */
   const onSubmit = (): void => {
     mutate({
       message: message,

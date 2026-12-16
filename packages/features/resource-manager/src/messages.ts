@@ -6,15 +6,9 @@ import type {} from "@inmanta/web-console-ui/messages";
  * The English messages of the resource manager feature.
  */
 export const resourceManagerMessages = {
-  /**
-   * General text
-   */
   include: "Include",
   exclude: "Exclude",
 
-  /**
-   * Latest released resource view
-   */
   "resources.empty.filterMessage":
     "The given combination of filters didn't match any existing resources, please edit your filter values.",
   "resources.deploying.popover": (count: number) =>
@@ -98,7 +92,6 @@ export const resourceManagerMessages = {
   "resources.resourceActions.orphaned.disabled":
     "Orphaned resources are no longer part of the latest desired state, so they cannot be deployed or repaired.",
 
-  /** Discovered Resources related text */
   "discoveredResourceDetails.title": "Discovered Resource Details",
   "discoveredResourceDetails.empty": "No discovered resource details found",
   "discovered.column.discovery_resource": "Discovery resource",
@@ -106,7 +99,6 @@ export const resourceManagerMessages = {
   "discoveredResources.showResource.managed": "Show managed resource",
   "discoveredResources.showResource.discovery": "Show discovery resource",
 
-  /** Agents */
   "agents.title": "Agents",
   "agents.empty.message": "No agents found",
   "agents.columns.unpause": "On resume",
@@ -138,7 +130,6 @@ export const resourceManagerMessages = {
   "agents.filters.status.placeholder": "Select status...",
   "agents.filters.name.placeholder": "Filter by name",
 
-  /** Facts */
   "facts.title": "Facts",
   "facts.filters.name.placeholder": "Name...",
   "facts.filters.resourceId.placeholder": "Resource Id...",

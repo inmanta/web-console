@@ -8,18 +8,14 @@ export const GlobalStyles = createGlobalStyle`
     --pf-v5-chart-global--label--Fill: var(--pf-t--global--text--color--regular);
   }
 
-  /** This solves the issue where whenever a banner is present we have this
-   small scrollbar which really shouldn't be present at all **/
+  /* Removes the stray scrollbar that shows while a banner is present. */
   html,
   body,
   #root {
     height: 100%;
   }
 
-  /**
-   * PF-6 has by default the inherit value for the vertical-align property on the tr element and tbody element. 
-   * Which results in the content of the tr element to be aligned to the top of the row as it inherits the userAgent stylesheet value "top".
-   **/
+  /* Centers row content: PF 6 rows inherit the user agent's "top" vertical-align. */
   tbody tr {
     vertical-align: middle;
   }
@@ -41,7 +37,7 @@ export const GlobalStyles = createGlobalStyle`
   }
 
   /**
-   * Add the .warning class to the table row to apply the danger color to the row.
+   * Add the .warning class to the table row to apply the warning color to the row.
    **/
   .pf-v6-c-table tr:where(.warning) {
     background-color: var(--pf-t--global--color--nonstatus--yellow--default);
@@ -56,9 +52,6 @@ export const GlobalStyles = createGlobalStyle`
     }
   }
 
-  /**
-   * Enforce the toggle columns to have the maximal width everywhere.
-   **/
   .toggle-cell,
   .pf-v6-c-table .pf-v6-c-table__toggle {
     --pf-v6-c-table--cell--MaxWidth: 40px;
@@ -83,17 +76,11 @@ export const GlobalStyles = createGlobalStyle`
     margin-bottom: 0.5rem;
   }
 
-  /* Titlecase transform utility class */
   .titlecase {
     text-transform: capitalize;
   }
 
-  /** 
-   * We are overriding the blue label color to be darker than the default blue used for labels. 
-   * The default blue is not contrasting enough with the teal label color that is used for the skipped status.
-   * in PF 5 we'd use the info status label for "deploying", but moving to PF 6, they changed their info color to purple.
-   * And that was a change we didn't want for our UI.
-  */
+  /* Darkens the outline blue label so it contrasts with the teal "skipped" label. */
   .pf-v6-c-label.pf-m-outline.pf-m-blue {
      --pf-v6-c-label--BorderColor: var(--pf-t--color--blue--50);
   }

@@ -5,16 +5,10 @@ import { Resource } from "@inmanta/web-console-core/Domain";
 import { REFETCH_INTERVAL, useGet } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * Interface for the API response containing the resource details for a desired state version
- */
 interface Result {
   data: Resource.VersionedDetails;
 }
 
-/**
- * Return signature of the useGetDesiredStateResourceDetails React Query hook
- */
 interface GetDesiredStateResourceDetails {
   useContinuous: () => UseQueryResult<Resource.VersionedDetails, Error>;
 }

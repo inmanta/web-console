@@ -117,7 +117,6 @@ test("GIVEN ServiceInstanceForm WHEN passed a TextField with suggestions THEN sh
 });
 
 test("GIVEN ServiceInstanceForm WHEN passed a TextField with parameter suggestions THEN shows that field", async () => {
-  // Provide the server-side API with the request handlers.
   server.use(
     http.get("/api/v1/parameter/param_name", () => {
       return HttpResponse.json({
@@ -150,7 +149,6 @@ test("GIVEN ServiceInstanceForm WHEN passed a TextField with parameter suggestio
     name: `TextInput-${Test.Field.text.name}`,
   });
 
-  // simulate click on the input to show the suggestions
   await userEvent.click(textBox);
 
   const suggestions = await screen.findAllByRole("menuitem");
@@ -159,7 +157,6 @@ test("GIVEN ServiceInstanceForm WHEN passed a TextField with parameter suggestio
 });
 
 test("GIVEN ServiceInstanceForm WHEN passed a TextField with parameter suggestions AND no parameters could be retrieved THEN shows that field without suggestions", async () => {
-  // Provide the server-side API with the request handlers.
   server.use(
     http.get("/api/v1/parameter/param_name", () => {
       return HttpResponse.error();
@@ -178,7 +175,6 @@ test("GIVEN ServiceInstanceForm WHEN passed a TextField with parameter suggestio
     name: `TextInput-${Test.Field.text.name}`,
   });
 
-  // simulate click on the input to show the suggestions
   await userEvent.click(textBox);
 
   const suggestions = screen.queryAllByRole("menuitem");
@@ -189,8 +185,6 @@ test("GIVEN ServiceInstanceForm WHEN passed a TextField with parameter suggestio
 test("GIVEN ServiceInstanceForm WHEN a parameter_name contains ${entity_type} THEN the parameter resolved for this form's entity is fetched", async () => {
   const values = ["value1", "value2", "value3"];
 
-  // Only the name resolved from the form's entity type serves values; fetching
-  // the raw, unresolved template would 404 and yield no suggestions.
   server.use(
     http.get("/api/v1/parameter/param_name_service_entity", () => {
       return HttpResponse.json({
@@ -207,7 +201,6 @@ test("GIVEN ServiceInstanceForm WHEN a parameter_name contains ${entity_type} TH
     name: `TextInput-${Test.Field.textSuggestionsTemplated.name}`,
   });
 
-  // simulate click on the input to show the suggestions
   await userEvent.click(textBox);
 
   const suggestions = await screen.findAllByRole("menuitem");
@@ -231,7 +224,6 @@ test("GIVEN ServiceInstanceForm WHEN a parameter_name contains an unknown ${...}
     name: `TextInput-${Test.Field.textSuggestionsUnknownVariable.name}`,
   });
 
-  // simulate click on the input to show the suggestions
   await userEvent.click(textBox);
 
   expect(screen.queryAllByRole("menuitem")).toHaveLength(0);
@@ -249,7 +241,6 @@ test("GIVEN ServiceInstanceForm WHEN a parameter_name depends on ${instance_id} 
     name: `TextInput-${Test.Field.textSuggestionsTemplated.name}`,
   });
 
-  // simulate click on the input to show the suggestions
   await userEvent.click(textBox);
 
   expect(screen.queryAllByRole("menuitem")).toHaveLength(0);
@@ -351,7 +342,6 @@ test("GIVEN ServiceInstanceForm WHEN passed a BooleanField THEN shows that field
   const trueButton = screen.getByRole("button", { name: words("true") });
   const falseButton = screen.getByRole("button", { name: words("false") });
 
-  // An optional boolean starts with neither option selected, representing null.
   expect(trueButton).toHaveAttribute("aria-pressed", "false");
   expect(falseButton).toHaveAttribute("aria-pressed", "false");
 
@@ -448,7 +438,6 @@ test("GIVEN ServiceInstanceForm and a NestedField WHEN clicking the toggle THEN 
   expect(screen.getByRole("textbox", { name: `TextInput-${Test.Field.text.name}` })).toBeVisible();
 });
 test("GIVEN ServiceInstanceForm and a NestedField WHEN rendering optional inputs THEN the form structure is correct", async () => {
-  //simplified version of form state that was causing bug on production
   setup([
     {
       kind: "Nested",
@@ -542,9 +531,6 @@ test("GIVEN ServiceInstanceForm and a NestedField WHEN rendering optional inputs
 });
 
 test("GIVEN ServiceInstanceForm with an optional NestedField containing required attributes WHEN rendering THEN fields are not shown by default", async () => {
-  // Regression test: when an optional entity (lower_limit=0) has non-optional attributes,
-  // showList was incorrectly initialised to true because get() returned undefined (not null)
-  // for a null form-state value, causing `undefined !== null` to evaluate to true.
   setup([
     {
       kind: "Nested",
@@ -578,23 +564,18 @@ test("GIVEN ServiceInstanceForm with an optional NestedField containing required
   const group = screen.getByRole("group", { name: "bgp" });
   expect(group).toBeVisible();
 
-  // Add must be enabled and Delete disabled — both depend on showList being false.
-  // Before the fix, showList started as true, making Add disabled and Delete enabled.
   expect(within(group).getByRole("button", { name: words("add") })).toBeEnabled();
   expect(within(group).getByRole("button", { name: words("delete") })).toBeDisabled();
 
-  // Inner fields must not be rendered at all while the entity has not been added.
   expect(screen.queryByLabelText("Toggle-enable_bfd")).not.toBeInTheDocument();
   expect(screen.queryByLabelText("Toggle-enable_ipv6")).not.toBeInTheDocument();
 
-  // After clicking Add and expanding the section, inner fields should appear.
   await userEvent.click(within(group).getByRole("button", { name: words("add") }));
   await userEvent.click(within(group).getByRole("button", { name: "bgp" }));
 
   expect(screen.getByLabelText("Toggle-enable_bfd")).toBeVisible();
   expect(screen.getByLabelText("Toggle-enable_ipv6")).toBeVisible();
 
-  // Add is now disabled, Delete is enabled — entity is active.
   expect(within(group).getByRole("button", { name: words("add") })).toBeDisabled();
   expect(within(group).getByRole("button", { name: words("delete") })).toBeEnabled();
 });
@@ -756,7 +737,6 @@ test("GIVEN ServiceInstanceForm WHEN Deleting an item that isn't the last index,
 
   await userEvent.click(screen.getByRole("button", { name: dictListField.name }));
 
-  // Open all the collapsible sections
   await userEvent.click(screen.getByRole("button", { name: "#1" }));
   await userEvent.click(screen.getByRole("button", { name: "#2" }));
   await userEvent.click(screen.getByRole("button", { name: "#3" }));
@@ -766,10 +746,8 @@ test("GIVEN ServiceInstanceForm WHEN Deleting an item that isn't the last index,
   expect(textBoxes).toHaveLength(3);
   expect(textBoxes[0]).toHaveValue("flat_field_text_1");
 
-  // the delete button should be enabled, as for this list, the minimum is 1
   expect(screen.getAllByRole("button", { name: words("delete") })[0]).toBeEnabled();
 
-  // Delete the second item of the list.
   await userEvent.click(within(group).getAllByRole("button", { name: words("delete") })[1]);
 
   const updatedTextBoxes = screen.getAllByRole("textbox");
@@ -778,7 +756,6 @@ test("GIVEN ServiceInstanceForm WHEN Deleting an item that isn't the last index,
   expect(updatedTextBoxes[0]).toHaveValue("flat_field_text_1");
   expect(updatedTextBoxes[1]).toHaveValue("flat_field_text_3");
 
-  // Delete another item of the list.
   await userEvent.click(within(group).getAllByRole("button", { name: words("delete") })[0]);
 
   const updatedTextBoxes2 = screen.getAllByRole("textbox");
@@ -786,7 +763,6 @@ test("GIVEN ServiceInstanceForm WHEN Deleting an item that isn't the last index,
   expect(updatedTextBoxes2).toHaveLength(1);
   expect(updatedTextBoxes2[0]).toHaveValue("flat_field_text_3");
 
-  // The delete button should now be disabled, as the minimum is 1
   expect(screen.getAllByRole("button", { name: words("delete") })[0]).toBeDisabled();
 });
 
@@ -852,7 +828,7 @@ test("GIVEN ServiceInstanceForm WHEN list text is typed and submit is clicked wi
   const listField = { ...Test.Field.text, kind: "TextList" as const, type: "string[]" };
   const value = "pending value";
   const submitCb = vi.fn();
-  // Keep the document focused, so a blur between elements isn't read as leaving the window.
+  // Mocks document.hasFocus, so a blur between elements isn't read as leaving the window.
   const hasFocus = vi.spyOn(document, "hasFocus").mockReturnValue(true);
 
   setup([listField], submitCb);
@@ -939,11 +915,9 @@ test("GIVEN ServiceInstanceForm with initialStates WHEN initialStates are provid
 
   setup(fields, undefined, false, undefined, initialStates);
 
-  // Should show dropdown toggle instead of regular button
   const dropdownToggle = screen.getByLabelText("SubmitDropdownToggle");
   expect(dropdownToggle).toBeVisible();
 
-  // Regular confirm button should not be visible
   expect(screen.queryByRole("button", { name: words("confirm") })).not.toBeInTheDocument();
 });
 
@@ -956,7 +930,6 @@ test("GIVEN ServiceInstanceForm with initialStates WHEN clicking dropdown THEN i
   const dropdownToggle = screen.getByLabelText("SubmitDropdownToggle");
   await userEvent.click(dropdownToggle);
 
-  // Check that all initial state options are visible
   expect(screen.getByLabelText("Initial-State-Option-state1")).toBeVisible();
   expect(screen.getByLabelText("Initial-State-Option-state2")).toBeVisible();
   expect(screen.getByLabelText("Initial-State-Option-state3")).toBeVisible();
@@ -1001,7 +974,6 @@ test("GIVEN ServiceInstanceForm with initialStates WHEN clicking main confirm bu
     "test text"
   );
 
-  // Click the main action button (not a dropdown option)
   const submitAction = screen.getByLabelText("submit");
   await userEvent.click(submitAction);
 
@@ -1018,11 +990,9 @@ test("GIVEN ServiceInstanceForm without initialStates WHEN no initialStates prov
 
   setup(fields, undefined, false, undefined, []);
 
-  // Should show regular button, not dropdown
   const confirmButton = screen.getByRole("button", { name: "submit" });
   expect(confirmButton).toBeVisible();
 
-  // Dropdown should not be visible
   expect(screen.queryByLabelText("SubmitDropdownToggle")).not.toBeInTheDocument();
 });
 
@@ -1030,7 +1000,6 @@ test("GIVEN ServiceInstanceForm WHEN the entity has no web_tabs annotation THEN 
   setup([Test.Field.text, Test.Field.number]);
 
   expect(screen.queryByRole("tab")).not.toBeInTheDocument();
-  // Fields still render (single column), not swallowed by the tab branch.
   expect(screen.getByRole("textbox", { name: `TextInput-${Test.Field.text.name}` })).toBeVisible();
 });
 
@@ -1045,8 +1014,6 @@ test("GIVEN ServiceInstanceForm WHEN the entity has a web_tabs catalog THEN fiel
 
   expect(tabs.map((tab) => tab.textContent)).toEqual([general.label, network.label, extras.label]);
 
-  // The default tab is initially shown and catches the unassigned field;
-  // content of the inactive tabs is hidden.
   expect(screen.getByRole("spinbutton", { name: `TextInput-${unassigned.name}` })).toBeVisible();
   expect(
     screen.queryByRole("textbox", { name: `TextInput-${assigned.name}` })
@@ -1068,7 +1035,6 @@ test("GIVEN ServiceInstanceForm WHEN a tab holds a single embedded relation THEN
 
   await userEvent.click(screen.getByRole("tab", { name: network.label }));
 
-  // The tab is the relation's group: its description and Add action sit on the tab itself.
   expect(screen.queryByLabelText(`DictListFieldInput-${relation.name}`)).not.toBeInTheDocument();
   expect(
     screen.getByText(`${relation.description} (${words("inventory.createInstance.items")(0)})`)
@@ -1076,7 +1042,6 @@ test("GIVEN ServiceInstanceForm WHEN a tab holds a single embedded relation THEN
 
   await userEvent.click(screen.getByRole("button", { name: words("add") }));
 
-  // The added item shows straight away, without opening anything first.
   expect(screen.getByLabelText(`DictListFieldInputItem-${relation.name}.0`)).toBeVisible();
   expect(
     screen.getByText(`${relation.description} (${words("inventory.createInstance.items")(1)})`)
@@ -1151,14 +1116,11 @@ describe("cascading fields", () => {
 
     const uplinkBox = screen.getByRole("textbox", { name: "TextInput-uplink" });
 
-    // No suggestions until the source (site) has a value, but the field stays editable and only
-    // hints, naming the field to fill in first.
     expect(uplinkBox).toBeEnabled();
     expect(
       screen.getByText(words("inventory.form.suggestions.waitingOnSource")("site"))
     ).toBeVisible();
 
-    // Free typing is always allowed, even while waiting on the source.
     await userEvent.type(uplinkBox, "free-form");
     expect(uplinkBox).toHaveValue("free-form");
     await userEvent.clear(uplinkBox);
@@ -1175,7 +1137,6 @@ describe("cascading fields", () => {
   test("GIVEN a dependent field WHEN its source changes THEN it is disabled and shows loading until the new query settles", async () => {
     server.use(
       http.get("/api/v1/parameter/files_brussels", () => parameter(["uplink-1"])),
-      // Hold the second query in flight so the transient busy state is observable.
       http.get("/api/v1/parameter/files_antwerp", async () => {
         await delay(100);
 
@@ -1194,8 +1155,6 @@ describe("cascading fields", () => {
     await userEvent.clear(siteBox);
     await userEvent.type(siteBox, "antwerp");
 
-    // While its source-driven query is settling the dependent is disabled and shows an in-input
-    // spinner, so a now-stale option cannot be picked.
     await waitFor(() => {
       expect(uplinkBox).toBeDisabled();
       expect(
@@ -1203,7 +1162,6 @@ describe("cascading fields", () => {
       ).toBeVisible();
     });
 
-    // Once the new options arrive it re-enables.
     await waitFor(() => expect(uplinkBox).toBeEnabled(), { timeout: 5000 });
   });
 
@@ -1221,18 +1179,14 @@ describe("cascading fields", () => {
     await userEvent.type(siteBox, "brussels");
     await waitFor(() => expect(uplinkBox).toBeEnabled());
 
-    // Pick a suggestion so the dependent holds a value tied to the current source.
     await userEvent.click(uplinkBox);
     await userEvent.click(await screen.findByRole("menuitem", { name: "uplink-1" }));
     expect(uplinkBox).toHaveValue("uplink-1");
 
-    // Changing the source no longer clears the dependent: its value is left untouched.
     await userEvent.clear(siteBox);
     await userEvent.type(siteBox, "antwerp");
     await waitFor(() => expect(siteBox).toHaveValue("antwerp"));
 
-    // Wait for antwerp's refreshed list to actually land: its options are ["uplink-9"], so the
-    // kept "uplink-1" is no longer among them and the field surfaces the "not in list" hint.
     await waitFor(() =>
       expect(screen.getByText(words("inventory.form.suggestions.notInList")("site"))).toBeVisible()
     );
@@ -1256,11 +1210,9 @@ describe("cascading fields", () => {
     const siteBox = screen.getByRole("textbox", { name: "TextInput-site" });
     const uplinkBox = screen.getByRole("textbox", { name: "TextInput-uplink" });
 
-    // The locked dependent shows its stored value and is disabled (it can't be re-picked).
     await waitFor(() => expect(uplinkBox).toHaveValue("uplink-1"));
     expect(uplinkBox).toBeDisabled();
 
-    // Changing the source must not wipe the locked value, nor flag a value the user can't change.
     await userEvent.clear(siteBox);
     await userEvent.type(siteBox, "antwerp");
     await waitFor(() => expect(siteBox).toHaveValue("antwerp"));
@@ -1284,8 +1236,6 @@ describe("cascading fields", () => {
       suggestion: uplink.suggestion,
     };
 
-    // Edit mode seeds a chip (uplink-1) tied to the current source (brussels) without typing into
-    // the list input; the field stays editable so its hint is not suppressed.
     setup([site, uplinkList], undefined, true, {
       site: "brussels",
       uplink: ["uplink-1"],
@@ -1293,14 +1243,11 @@ describe("cascading fields", () => {
 
     const siteBox = screen.getByRole("textbox", { name: "TextInput-site" });
 
-    // The chip renders and, since uplink-1 is among brussels' options, no hint yet.
     await waitFor(() => expect(screen.getByText("uplink-1")).toBeVisible());
     expect(
       screen.queryByText(words("inventory.form.suggestions.notInList")("site"))
     ).not.toBeInTheDocument();
 
-    // Changing the source keeps the chip, and the kept value isn't among antwerp's options, so the
-    // three-way feedback wired into TextListFormInput surfaces the "not in list" hint.
     await userEvent.clear(siteBox);
     await userEvent.type(siteBox, "antwerp");
     await waitFor(() => expect(siteBox).toHaveValue("antwerp"));
@@ -1320,14 +1267,11 @@ describe("cascading fields", () => {
 
     await userEvent.type(screen.getByRole("textbox", { name: "TextInput-site" }), "brussels");
 
-    // The query settled with no options: no blocked warning, but an explicit "no suggestions"
-    // warning so the empty result isn't mistaken for still-loading.
     await waitFor(() =>
       expect(screen.getByText(words("inventory.form.suggestions.empty")("site"))).toBeVisible()
     );
     expect(uplinkBox).toBeEnabled();
 
-    // Free typing still works even with no suggestions.
     await userEvent.type(uplinkBox, "free-form");
     expect(uplinkBox).toHaveValue("free-form");
   });
@@ -1337,8 +1281,6 @@ describe("cascading fields", () => {
 
     setup([uplink], undefined, true, { site: "brussels", uplink: "" });
 
-    // The query only runs for `files_brussels` once `${form.site}` resolves to the stored value,
-    // and it settles with no options.
     await waitFor(() =>
       expect(screen.getByText(words("inventory.form.suggestions.empty")("site"))).toBeVisible()
     );

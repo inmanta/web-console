@@ -2,9 +2,6 @@ import React from "react";
 import { CellWithCopy } from "./CellWithCopy";
 import { Cell } from "./TreeRow";
 
-/**
- * The props of the ValueCells component.
- */
 interface Props {
   cells: Cell[];
 }

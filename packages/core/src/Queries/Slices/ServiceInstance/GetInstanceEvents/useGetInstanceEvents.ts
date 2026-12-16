@@ -20,18 +20,12 @@ import {
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 import { getUrl } from "./getUrl";
 
-/**
- * Result interface for the events API response
- */
 interface ResponseBody {
   data: InstanceEvent[];
   links?: Pagination.Links;
   metadata: Pagination.Metadata;
 }
 
-/**
- * Extended interface that includes pagination handlers for the events response
- */
 interface HookResponse extends ResponseBody {
   handlers: Handlers;
 }
@@ -72,9 +66,6 @@ export interface Filter {
   timestamp?: DateRange.DateRange[];
 }
 
-/**
- * Return Signature of the useGetInstanceEvents React Query
- */
 interface GetInstance {
   useContinuous: () => UseQueryResult<HookResponse, CustomError>;
 }

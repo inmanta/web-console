@@ -42,9 +42,6 @@ describe("formatTreeRowData: attaching the matching AttributeModel", () => {
   });
 
   test("GIVEN an attribute nested inside a singular (non-list) embedded entity WHEN formatted THEN the node carries the embedded entity's own AttributeModel, not the parent's", () => {
-    // Regression test: formatTreeRowData used to recurse into a singular embedded object with the
-    // *parent* serviceModel, so a nested attribute name that coincidentally also existed at the
-    // top level (like this "name" attribute does) would silently resolve to the wrong schema.
     const parentName = attribute("name", { description: "parent's own name attribute" });
     const embeddedName = attribute("name", { description: "site's own name attribute" });
 

@@ -98,8 +98,7 @@ describe("collectSuggestionReferences", () => {
 });
 
 describe("getUnsupportedFieldPaths", () => {
-  // `[*]` is a wildcard: it selects many nodes, not one, so it is outside the navigational
-  // subset and gets flagged (surfaced to the author as a model error).
+  // `[*]` selects many nodes, not one, so it is outside the navigational subset.
   it("flags a field reference whose jsonpath is outside the navigational subset", () => {
     const references = collectSuggestionReferences({
       type: "graphql",
@@ -113,8 +112,8 @@ describe("getUnsupportedFieldPaths", () => {
     expect(getUnsupportedFieldPaths(references)).toEqual(["form.endpoints[*].site"]);
   });
 
-  // Counterpart to the above: `[?@.name=='ep1']` is a single equality filter (allowed), so the
-  // field path is accepted; `${entity_type}` is a context reference, never checked as a path.
+  // `[?@.name=='ep1']` is a single equality filter, so it is allowed; `${entity_type}` is a
+  // context reference, never checked as a path.
   it("accepts navigational field-reference paths and ignores context references", () => {
     const references = collectSuggestionReferences({
       type: "parameters",

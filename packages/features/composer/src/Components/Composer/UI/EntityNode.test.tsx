@@ -228,7 +228,6 @@ describe("EntityNode", () => {
     const state = within(card).getByTestId("entity-state-parent-service");
 
     expect(within(state).getByText("failed")).toBeVisible();
-    // The lifecycle gives the state its status colour
     expect(state.querySelector(".pf-m-danger")).toBeInTheDocument();
 
     const newCard = screen.getByTestId("entity-child-service");

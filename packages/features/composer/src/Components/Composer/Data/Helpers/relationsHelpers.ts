@@ -52,7 +52,6 @@ export const findParentShapeForEmbedded = (
     if (shape.id === embeddedShape.id || !embedsEntity(shape)) {
       continue;
     }
-    // A parent stores its embedded children under the child's entity type.
     const children = shape.connections.get(embeddedShape.getEntityType()) || [];
     if (children.includes(embeddedShape.id)) {
       return shape;
@@ -81,7 +80,6 @@ const findEmbeddedEntityRecursive = (
       return embeddedEntity;
     }
 
-    // Recursively search nested embedded entities
     const nested = findEmbeddedEntityRecursive(embeddedEntity, entityType);
     if (nested) {
       return nested;
@@ -129,8 +127,6 @@ const findRelationInServiceModel = (
     return null;
   }
 
-  // First, try to find a matching inter-service relation declared on this
-  // service/embedded entity.
   const interServiceRelation = serviceModel.inter_service_relations?.find(
     (rel) => rel.entity_type === targetEntityType || rel.name === targetEntityType
   );
@@ -139,9 +135,6 @@ const findRelationInServiceModel = (
     return { modifier: interServiceRelation.modifier };
   }
 
-  // If not found, look for a matching embedded entity relation. This allows us
-  // to treat relations declared via embedded_entities as dependencies when
-  // deciding if a shape can be removed (e.g. parent -> embedded child).
   const embeddedEntity = findEmbeddedEntityRecursive(serviceModel, targetEntityType);
 
   if (embeddedEntity) {
@@ -159,23 +152,13 @@ const findRelationInServiceModel = (
  * @returns {boolean} True if removal would violate the limit, false otherwise
  */
 const wouldViolateLowerLimit = (currentCount: number, lowerLimit: number | bigint): boolean => {
-  // Convert bigint to number if needed
   const limit = typeof lowerLimit === "bigint" ? Number(lowerLimit) : lowerLimit;
 
-  // If lowerLimit is 0, we can always remove (can't go below 0)
-  // Otherwise, check if removal would violate the limit
   const countAfterRemoval = currentCount - 1;
 
   return limit > 0 && countAfterRemoval < limit;
 };
 
-/**
- * Checks if a relation has modifier "rw" and the shape is not new (preventing removal).
- *
- * @param {string | undefined} modifier - The relation modifier
- * @param {boolean} isNew - Whether the shape is new
- * @returns {boolean} True if removal should be prevented, false otherwise
- */
 const isRwModifierBlockingRemoval = (modifier: string | undefined, isNew: boolean): boolean => {
   return modifier === "rw" && !isNew;
 };
@@ -235,7 +218,6 @@ export const getRelationInfo = (
   const sourceEntityType = sourceShape.getEntityType();
   const targetEntityType = targetShape.getEntityType();
 
-  // Get rules from relationsDictionary
   const sourceRelations = relationsDictionary[sourceEntityType];
   const rules = sourceRelations?.[targetEntityType];
 
@@ -243,13 +225,8 @@ export const getRelationInfo = (
     return null;
   }
 
-  // Find the modifier from the service model
-  // For embedded entities, we need to find the parent and look in the parent's embedded_entities
   const serviceModel = getServiceModelForShape(sourceShape, canvasState, serviceCatalog);
 
-  // Find the relation in the service model (or embedded entity). If it's not
-  // actually declared on the source's service model, we treat it as
-  // not blocking for the removal logic.
   const relation = findRelationInServiceModel(serviceModel, targetEntityType);
   if (!relation) {
     return null;
@@ -280,19 +257,15 @@ export const canRemoveShape = (
   relationsDictionary: RelationsDictionary,
   serviceCatalog: ServiceModel[]
 ): boolean => {
-  // New shapes should always be removable
   if (shape.isNew) {
     return true;
   }
 
   const shapeEntityType = shape.getEntityType();
 
-  // Check all connected shapes - removing this shape shouldn't cause them to violate lower_limit
   const connectedShapes = getConnectedShapes(shape, canvasState);
 
-  // For each connected shape, check if removing this shape would violate its lower_limit
   for (const connectedShape of connectedShapes) {
-    // Get relation info from connected shape to this shape
     const relationInfo = getRelationInfo(
       connectedShape,
       shape,
@@ -301,12 +274,10 @@ export const canRemoveShape = (
       serviceCatalog
     );
     if (relationInfo) {
-      // Check if relation is "rw" and connected shape is not new
       if (isRwModifierBlockingRemoval(relationInfo.modifier, connectedShape.isNew)) {
         return false;
       }
 
-      // Check if removing would violate lower_limit for the connected shape
       const currentCount = connectedShape.getCountedConnections(
         shapeEntityType,
         canvasState
@@ -345,7 +316,6 @@ export const getRemoveActions = (
   serviceCatalog: ServiceModel[],
   mainInstanceId: string | null = null
 ): { canRemoveFromCanvas: boolean; canDelete: boolean } => {
-  // A shape staged to be deleted only offers to undo that (EntityContextMenu)
   if (shape.isMarkedForDeletion) {
     return { canRemoveFromCanvas: false, canDelete: false };
   }
@@ -423,7 +393,6 @@ export const canRemoveConnection = (
   const targetEntityType = targetShape.getEntityType();
   const sourceEntityType = sourceShape.getEntityType();
 
-  // Check source shape -> target shape relation
   const sourceRelationInfo = getRelationInfo(
     sourceShape,
     targetShape,
@@ -442,7 +411,6 @@ export const canRemoveConnection = (
     }
   }
 
-  // Check target shape -> source shape relation
   const targetRelationInfo = getRelationInfo(
     targetShape,
     sourceShape,

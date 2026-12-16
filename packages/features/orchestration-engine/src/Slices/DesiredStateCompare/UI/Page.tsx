@@ -65,7 +65,7 @@ const View: React.FC<Diff.Identifiers> = ({ from, to }) => {
       );
     }
 
-    // The diff on screen can still be the previous one, so its own model versions name the columns.
+    // Names the columns from the diff's own versions: the diff on screen can be the previous one.
     return (
       <DiffWizard.FilteredResourceListWithDiffPane
         resources={data.resources}

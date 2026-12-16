@@ -78,7 +78,6 @@ describe("composerSharedModules", () => {
         ...canvasPackages().shared,
       ])
     );
-    // Canvas libraries, stylesheets and type-only imports aren't shared
     expect(shared.some((specifier) => specifier.startsWith("@xyflow/"))).toBe(false);
     expect(shared.some((specifier) => specifier.endsWith(".css"))).toBe(false);
     expect(shared).not.toContain("only-in-types");

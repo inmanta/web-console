@@ -8,8 +8,6 @@ import {
   buildHandlers,
 } from "./helpers";
 
-// ─── mapStatusToGraphQLFilter ───────────────────────────────────────────────
-
 describe("mapStatusToGraphQLFilter", () => {
   it("returns empty object when status is undefined", () => {
     const result = mapStatusToGraphQLFilter(undefined);
@@ -164,10 +162,7 @@ describe("mapStatusToGraphQLFilter", () => {
   });
 });
 
-// ─── mapToResourceActionFilterWithInstanceLabels ────────────────────────────
-
 describe("mapToResourceActionFilterWithInstanceLabels", () => {
-  // Most cases only check the mapped filter, not the instance labels.
   const mapToResourceActionFilter = (filter?: Resource.Filter) =>
     mapToResourceActionFilterWithInstanceLabels(filter).resourceActionFilter;
 
@@ -221,8 +216,6 @@ describe("mapToResourceActionFilterWithInstanceLabels", () => {
   });
 
   it("leaves isOrphan unset when no status is given, so the deploy matches the listed set", () => {
-    // Regression guard: a status-less filter must not inject isOrphan, or the deployed set would
-    // silently diverge from the count derived from the same filter.
     const result = mapToResourceActionFilter({ type: ["std::File"] });
 
     expect(result.isOrphan).toBeUndefined();
@@ -275,8 +268,6 @@ describe("mapToResourceActionFilterWithInstanceLabels", () => {
   });
 });
 
-// ─── mapSort ────────────────────────────────────────────────────────────────
-
 describe("mapSort", () => {
   it("returns an empty array when given an empty array", () => {
     const result = mapSort([]);
@@ -308,8 +299,6 @@ describe("mapSort", () => {
     ]);
   });
 });
-
-// ─── parseCurrentPage ───────────────────────────────────────────────────────
 
 describe("parseCurrentPage", () => {
   it("returns empty values for an empty currentPage value", () => {
@@ -362,8 +351,6 @@ describe("parseCurrentPage", () => {
     expect(result.after).toBe(cursor);
   });
 });
-
-// ─── buildHandlers ──────────────────────────────────────────────────────────
 
 describe("buildHandlers", () => {
   it("returns undefined for both handlers when there are no adjacent pages", () => {

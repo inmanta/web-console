@@ -51,7 +51,6 @@ const getFirstMatch = <Item,>(
   return match;
 };
 
-// All model versions fit in one page, so the selects never load more or look one up.
 const modelVersions = DesiredStateVersionsMock.response.data;
 const activeModelVersion = getFirstMatch(
   modelVersions,
@@ -65,7 +64,6 @@ const retiredModelVersion = getFirstMatch(
 );
 const toModelVersion = String(activeModelVersion.version);
 const fromModelVersion = String(retiredModelVersion.version);
-// Another model version older than the "to" side, for the tests that change the "from" side.
 const newFromModelVersion = String(
   getFirstMatch(
     modelVersions,
@@ -144,7 +142,6 @@ function setup(search = `?env=${environment}`) {
 }
 
 describe("DesiredStateCompare", () => {
-  // The file ending in 1234 fails on its second request only, the one ending in 5678 never fails.
   let requestCountFile1234 = 0;
   let requestCountFile5678 = 0;
   const server = setupTestServer(
@@ -288,8 +285,6 @@ describe("DesiredStateCompare", () => {
       env: environment,
       state: { DesiredStateCompare: { resource: resource.resource_id } },
     });
-    // The new diff holds two resources, so it can't be mistaken for the previous one. The modified
-    // one is listed first, so the selection only stays on the deleted one through the URL.
     const modifiedResource = getFirstMatch(
       DesiredStateDiff.resources,
       ({ status }) => status === "modified",
@@ -389,7 +384,6 @@ describe("DesiredStateCompare", () => {
     setup();
 
     const [firstRow] = await findResourceListRows();
-    // The first group is modified, sorted by id.
     const firstResource = resourcesShownByDefault
       .filter((resource) => resource.status === "modified")
       .sort((a, b) => a.resource_id.localeCompare(b.resource_id))[0];
@@ -410,7 +404,6 @@ describe("DesiredStateCompare", () => {
         })
         .getAttribute("href") ?? "";
 
-    // The link points at the resource details page for this resource, keeping the environment.
     expect(href).toMatch(/^\/resources\//);
     expect(decodeURIComponent(href)).toContain(firstResource.resource_id);
     expect(href).toContain(`env=${environment}`);
@@ -511,7 +504,6 @@ describe("DesiredStateCompare", () => {
       )
     ).toBeVisible();
 
-    // The badge counts every ticked status.
     const filtersToggle = screen.getByRole("button", {
       name: new RegExp(`^${Diff.defaultStatuses.length}\\s*${words("filters")}$`),
     });
@@ -546,7 +538,6 @@ describe("DesiredStateCompare", () => {
       })
     );
 
-    // With every status unticked, the empty view offers to reset the filters to default.
     const emptyView = screen.getByLabelText("ResourceListWithDiffPane-Empty");
 
     expect(within(emptyView).getByText(words("empty.filtered.title"))).toBeVisible();
@@ -558,7 +549,6 @@ describe("DesiredStateCompare", () => {
         name: words("resources.filters.active.resetToDefault"),
       })
     ).toBeVisible();
-    // Unticking every status is a filter too, so the drawer doesn't say none are applied.
     expect(
       screen.queryByText(words("resources.filters.active.empty.title"))
     ).not.toBeInTheDocument();
@@ -582,7 +572,6 @@ describe("DesiredStateCompare", () => {
 
     expect(getResourceListRows()).toHaveLength(resourcesShownByDefault.length);
 
-    // The same toggle closes the drawer again.
     await userEvent.click(filtersToggle);
 
     expect(filtersToggle).toHaveAttribute("aria-pressed", "false");
@@ -662,7 +651,6 @@ describe("DesiredStateCompare", () => {
 
     expect(fromCell).toHaveTextContent(ip.from_value_compare);
     expect(toCell).toHaveTextContent(ip.to_value_compare);
-    // The two addresses only differ in their last character.
     expect(within(fromCell).getByText(ip.from_value_compare.slice(-1)).tagName).toBe("MARK");
     expect(within(toCell).getByText(ip.to_value_compare.slice(-1)).tagName).toBe("MARK");
 

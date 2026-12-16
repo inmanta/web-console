@@ -3,9 +3,6 @@ import { Td, TdProps, TreeRowWrapper } from "@patternfly/react-table";
 import { TreeRow } from "./TreeRow";
 import { ValueCells } from "./ValueCells";
 
-/**
- * RowProps is an interface that defines the props of the TreeRowView component.
- */
 interface RowProps {
   row: TreeRow;
 

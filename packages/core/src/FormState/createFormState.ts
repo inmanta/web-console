@@ -236,7 +236,6 @@ export const createDuplicateFormState = (
  */
 const convertValueOnType = (type: string, value: unknown) => {
   if (type.includes("int") || type.includes("float")) {
-    //empty string assertion and `Number(value)` is for converting input form to JSON Editor
     if (type.includes("[]")) {
       if (typeof value === "string") {
         return value === "" ? null : tryParseJSON(value);

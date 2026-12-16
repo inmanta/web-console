@@ -51,8 +51,8 @@ export function usePaginatedTableWithMultiSort<TFilter = undefined, TSort extend
     route,
   });
 
-  // Reset to page 1 only when sort or filter actually changes, not on mount.
-  // This keeps your page when you come back to it (e.g. the browser back button).
+  // Resets to page 1 when sort or filter changes, not on mount, so a page survives coming back
+  // to it (e.g. the browser back button).
   const previous = useRef({ sort, filter });
 
   useEffect(() => {

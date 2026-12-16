@@ -49,8 +49,7 @@ describe("toApiValue", () => {
     const value = toApiValue("2.0001", "GB", configFor("MB"));
 
     expect(value?.toFixed()).toBe("2000.1");
-    // Sanity check this test is actually meaningful: naive float multiplication does NOT
-    // reproduce the exact decimal, which is precisely why this module uses BigNumber.
+    // Naive float multiplication misses the exact decimal, so the module uses BigNumber.
     expect(2.0001 * 1000).not.toBe(2000.1);
   });
 

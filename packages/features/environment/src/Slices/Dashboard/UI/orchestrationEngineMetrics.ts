@@ -52,10 +52,7 @@ export const average = (values: (number | null)[] | undefined): number | null =>
     : nonNull.reduce((sum, value) => sum + value, 0) / nonNull.length;
 };
 
-// The 7-day range's own 15 datapoints (~2.1/day) is the established baseline (matches the V1
-// Dashboard's fixed nb_datapoints=15 for its own fixed 7-day window) - scaling it proportionally
-// keeps that same point-per-day density as the selectable range grows to 14 or 30 days, rather
-// than showing an equally-coarse 15 points stretched over a month.
+// Keeps the V1 dashboard's density: 15 datapoints over 7 days.
 const DATAPOINTS_PER_DAY = 15 / 7;
 
 export const deriveNbDatapoints = (days: number): number => Math.round(days * DATAPOINTS_PER_DAY);

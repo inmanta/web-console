@@ -25,9 +25,7 @@ function respondWith(data: ServerStatusType) {
   server.use(http.get("/api/v1/serverstatus", () => HttpResponse.json({ data })));
 }
 
-// ServerStatus.withLsm's license.license slice carries hardcoded 2020/2021 expiry dates - always
-// in the past, regardless of when the suite runs - so it doubles as a fixed "license expired"
-// fixture. This swaps in a far-future date for the "everything healthy" cases.
+// withLsm's license dates are in the past: this swaps in a future one.
 const withValidLicense: ServerStatusType = {
   ...ServerStatus.withLsm,
   slices: ServerStatus.withLsm.slices.map((slice) =>
@@ -86,8 +84,6 @@ describe("OrchestratorDetailCard", () => {
   });
 
   it("shows an Attention badge and a warning triangle when the license has expired but server/database/scheduler are ok", async () => {
-    // ServerStatus.withLsm's license dates are hardcoded in the past (see fixture comment
-    // above); its server/database/scheduler slices are all reported OK.
     respondWith(ServerStatus.withLsm);
 
     setup();

@@ -27,8 +27,6 @@ const setup = (instance: ServiceInstanceModel) => {
   );
 };
 
-//Note: success view is test in the Page.test.ts file as we cover there logic for redirecting to the proper tab when changing version
-
 it("should render error view correctly", async () => {
   const server = errorServerInstance;
 

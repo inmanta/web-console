@@ -40,12 +40,10 @@ const getMissingConnectionDetails = (
   configuration: ConnectionCheckConfig,
   connectedCount: number
 ): { entityType: string; name: string; missing: number; required: number } | null => {
-  // Skip read-only for existing entities
   if (configuration.skipReadOnly) {
     return null;
   }
 
-  // If lower_limit is 0 or undefined, no connection is required
   if (configuration.lowerLimit === 0) {
     return null;
   }
@@ -63,7 +61,7 @@ const getMissingConnectionDetails = (
 };
 
 /**
- * Helper to get missing connection details for an embedded entity. It counts the entities that
+ * Gets the missing connection details for an embedded entity. It counts the entities that
  * fill this attribute, and names the attribute when another attribute of the shape embeds the
  * same type, so `port_a` and `port_b` each tell what they miss.
  *
@@ -92,7 +90,7 @@ export const getEmbeddedEntityMissingConnections = (
 };
 
 /**
- * Helper to get missing connection details for an inter-service relation
+ * Gets the missing connection details for an inter-service relation
  */
 export const getInterServiceRelationMissingConnections = (
   shape: ServiceEntityShape,

@@ -5,7 +5,6 @@ import { extractCatalogValues, TreeRowCreator } from "./TreeRowCreator";
 
 const onToggle = () => {};
 
-// "a" has the child rows "a.b" and "a.d", "a.b" has the child row "a.b.c", "b" is the second top-level row.
 const paths = ["a", "a.b", "a.b.c", "a.d", "b"];
 
 const setupTreeRowCreator = () => {

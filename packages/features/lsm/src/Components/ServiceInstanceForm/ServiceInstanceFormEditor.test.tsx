@@ -1,9 +1,6 @@
 /**
- * Testing the Monaco Editor in Jest is hardly possible, therefore the editor will be tested in the E2E tests.
- * The happy-dom environment doesn't work with the different features of the Monaco Editor.
- * Making it a requirement to mock every feature of the Monaco Editor.
- * This would defeat the purpose of the testing.
- * Only the loading and hook are tested here.
+ * Monaco can't run under happy-dom, so the editor itself is covered by the E2E tests. Only the
+ * loading and the hook are tested here.
  */
 
 import { act } from "react";
@@ -49,7 +46,6 @@ const setup = (
 };
 
 it("GIVEN the ServiceInstanceForm WHEN using the JSON Editor THEN View loads without errors", async () => {
-  // Provide the server-side API with the request handlers to get the schema
   const server = setupTestServer(
     http.get("/lsm/v1/service_catalog/:id/schema", async ({ params }) => {
       expect(params.id).toEqual("service_entity");

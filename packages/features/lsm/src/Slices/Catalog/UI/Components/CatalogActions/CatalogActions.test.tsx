@@ -149,7 +149,7 @@ describe("CatalogActions", () => {
     expect(button).toHaveAttribute(
       "href",
       "/lsm/v1/service_catalog_docs?environment=c85c0a64-ed45-4cba-bdc5-703f65a225f7"
-    ); //default id of EnvironmentDetails.env which is provided in MockedDependencyProvider
+    );
   });
 
   test("Given API documentation button with authenticated user, it should include token in href link.", async () => {

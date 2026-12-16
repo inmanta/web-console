@@ -2,16 +2,10 @@
  * The English messages of the web-console core layer.
  */
 export const coreMessages = {
-  /**
-   * General text
-   */
   noData: "There is no data available to display.",
   yes: "Yes",
   no: "No",
 
-  /**
-   * Error related text
-   */
   "error.title": "Error",
   "error.authentication": (message: string) => `Authentication error: ${message}`,
   "error.response.unreachable": (status: number) =>
@@ -23,9 +17,6 @@ export const coreMessages = {
   "error.response.endpoint": (message: string, method: string, path: string) =>
     `${message} (${method} ${path})`,
 
-  /**
-   * Environment controls
-   */
   "environment.halt.title": "Halt environment",
   "environment.halt.details":
     "Are you sure you want to initiate an emergency stop and halt all operations in the current environment?",
@@ -33,9 +24,6 @@ export const coreMessages = {
   "environment.resume.details":
     "Are you sure you want to resume all operations in the current environment?",
 
-  /**
-   * Inventory related text
-   */
   "inventory.form.suggestions.unknownVariable": (variables: string, supported: string) =>
     `Unknown variable(s) in the suggested values parameter name: ${variables}. Supported variables: ${supported}.`,
   "inventory.form.suggestions.unsupportedPath": (paths: string) =>
@@ -57,9 +45,6 @@ export const coreMessages = {
   "inventory.form.tabs.unknownKey": (fieldName: string, tabKey: string) =>
     `Field "${fieldName}" is assigned to tab "${tabKey}", which is not defined in the web_tabs entity annotation.`,
 
-  /**
-   * Login
-   */
   "login.title": "Log in to your account",
   "login.fallback.description":
     "The identity provider could not sign you in. You can retry, or use a local account.",

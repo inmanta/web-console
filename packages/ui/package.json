@@ -30,7 +30,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
-    "react-router": "^8.5.3",
+    "react-router": "^8.5.4",
     "styled-components": "^6.7.0",
     "uuid": "^14.0.3"
   },
@@ -39,7 +39,7 @@
     "@tanstack/react-query": "^5.108.7",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.14",
+    "@testing-library/user-event": "^14.6.15",
     "@types/jest-axe": "^3.5.9",
     "jest-axe": "^11.0.0",
     "msw": "^3.0.9",

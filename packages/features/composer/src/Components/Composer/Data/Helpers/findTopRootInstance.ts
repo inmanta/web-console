@@ -2,9 +2,7 @@ import type { ServiceEntityShape } from "../ServiceEntityShape";
 
 /**
  * The subset of a shape this walk needs: its id, its type, and the ids of the
- * shapes it hangs off. Typed as a `Pick` of the real shape so we reuse that
- * contract instead of inventing a parallel interface, while staying generic
- * enough to unit-test with plain objects.
+ * shapes it hangs off.
  */
 export type PartialEntityShape = Pick<ServiceEntityShape, "id" | "entityType" | "parentIds">;
 
@@ -12,11 +10,8 @@ export type PartialEntityShape = Pick<ServiceEntityShape, "id" | "entityType" | 
  * Walks up an embedded shape's parent chain to its top root instance - the
  * first non-embedded ancestor (core or relation).
  *
- * `parentIds` is not reliably a single top-level id: the backend-load path sets
- * it to the root instance, but connections drawn on the canvas add the immediate
- * parent and can accumulate several. So we climb one non-embedded step at a time,
- * guarding against cycles, and return the first core/relation shape reached (or
- * undefined when the chain can't be resolved, e.g. an unconnected new entity).
+ * Climbs one step at a time, guarding against cycles: a load sets `parentIds` to the root
+ * instance, but links drawn on the canvas add the immediate parent, and can add several.
  *
  * @param shape - The starting shape (a non-embedded shape is returned as-is).
  * @param shapes - The canvas shapes, keyed by id.

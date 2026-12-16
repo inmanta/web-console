@@ -54,7 +54,6 @@ interface Props {
 
 export const View: React.FC<Props> = ({ version }) => {
   const { data, isError, error } = useGetDryRuns().useContinuous(version);
-  // An empty id selects the newest report.
   const [selectedReportId, setSelectedReportId] = useUrlStateWithString<string>({
     default: "",
     key: REPORT_URL_STATE_KEY,
@@ -62,8 +61,6 @@ export const View: React.FC<Props> = ({ version }) => {
   });
   const { notifyError } = useAppAlert();
 
-  // An id that isn't in the list (a deleted report, or a stale link) also shows the newest report,
-  // and the picker shows which one that is.
   const selectedReport: DryRun | null =
     data?.find((report) => report.id === selectedReportId) ?? data?.[0] ?? null;
 
@@ -78,7 +75,6 @@ export const View: React.FC<Props> = ({ version }) => {
 
   return (
     <>
-      {/* Stays in view; the report below it scrolls on its own. */}
       <PageSection hasBodyWrapper={false}>
         <Flex direction={{ default: "column" }} gap={{ default: "gapMd" }}>
           <Flex
