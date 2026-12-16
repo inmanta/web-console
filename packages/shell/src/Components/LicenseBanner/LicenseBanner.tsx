@@ -4,7 +4,7 @@ import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 
 /**
- * @returns Either a banner informing the user his/her license has expired.
+ * @returns A banner when the license expired or the certificate expires within 15 days, else null.
  */
 export const LicenseBanner: React.FC = () => {
   const { orchestratorProvider } = useContext(DependencyContext);

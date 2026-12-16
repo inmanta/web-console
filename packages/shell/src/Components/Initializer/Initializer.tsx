@@ -26,6 +26,7 @@ export const Initializer: React.FC<React.PropsWithChildren<unknown>> = ({ childr
     if (serverStatus.data) {
       orchestratorProvider.setAllFeatures(serverStatus.data);
       document.title = serverStatus.data.product;
+      // orchestratorProvider is not React state; this re-renders once it has the features.
       setIsInitialized(true);
     }
 

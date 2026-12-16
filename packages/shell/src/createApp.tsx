@@ -95,7 +95,7 @@ export const createApp = ({ features, runtimeFeatures = [], shell = {} }: AppOpt
 
       registerAppMessages(appFeatures);
 
-      // No retries: a continuous query whose request outlasts its interval would retry forever.
+      // No retries: in a continuous query, retries of a slow request pile up with the next interval.
       // The pages offer a refetch instead.
       const queryClient = new QueryClient({
         defaultOptions: {
