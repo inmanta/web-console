@@ -109,6 +109,8 @@ export const environmentMessages = {
 
   "environment.protected.tooltip":
     "This action is not allowed because the environment is protected",
+  "environment.icon.upload": "Upload icon",
+  "environment.icon.remove": "Remove icon",
 
   "createEnv.title": "Create environment",
   "createEnv.route.label": "Create Environment",
@@ -122,9 +124,26 @@ export const environmentMessages = {
 
   "settings.title": "Settings",
   "settings.tabs.environment": "Environment",
-  "settings.tabs.environment.repoSettings": "Repository Settings",
-  "settings.tabs.environment.projectName": "Project Name",
-  "settings.tabs.environment.icon": "Icon",
+  "settings.environment.overview.edit": "Edit environment",
+  "settings.environment.overview.icon": "Icon",
+  "settings.environment.overview.project": "Project Name",
+  "settings.environment.overview.protected": "Protected",
+  "settings.environment.overview.inProject": (projectName: string) => `Project: ${projectName}`,
+  "settings.environment.overview.noDescription": "No description",
+  "settings.environment.overview.nameRequired": "A name is required.",
+  "settings.environment.overview.projectRequired": "A project is required.",
+  "settings.environment.repository.title": "Model repository",
+  "settings.environment.repository.description":
+    "Where the orchestrator fetches the configuration model from when it compiles.",
+  "settings.environment.repository.edit": "Edit model repository",
+  "settings.environment.repository.url": "URL",
+  "settings.environment.repository.branch": "Branch",
+  "settings.environment.repository.location": "Location",
+  "settings.environment.repository.locationValue": (host: string, path: string) =>
+    `${host} · ${path}`,
+  "settings.environment.repository.copyUrl": "Copy repository URL",
+  "settings.environment.repository.copyBranch": "Copy branch name",
+  "settings.environment.repository.nextCompile": "Changes take effect at the next compile.",
   "settings.environment.operations.title": "Operations",
   "settings.environment.operations.status": "Status",
   "settings.environment.operations.status.running": "Running",
@@ -201,7 +220,7 @@ export const environmentMessages = {
   "settings.configuration.label.agentRestart": "Restarts agents",
   "settings.configuration.on": "On",
   "settings.configuration.off": "Off",
-  "settings.configuration.notSet": "Not set",
+  "settings.notSet": "Not set",
   "settings.configuration.default": "Default:",
   "settings.configuration.resetToDefault": "Reset to default",
   "settings.configuration.doc.showMore": "Show more",
@@ -266,8 +285,6 @@ export const environmentMessages = {
     `Are you sure you want to revoke token ${jti}? This action cannot be undone.`,
   "settings.update": "Setting Changed",
   "settings.update.failed": "Update failed",
-  "settings.tabs.environment.projectNotFound": (projectName: string) =>
-    `No matching project found for name '${projectName}'`,
   "settings.protected.message": (protected_by: string) =>
     `This setting is protected by ${protected_by}, and cannot be changed.`,
   "settings.protected.message.default": "This setting is protected, and cannot be changed.",

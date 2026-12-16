@@ -15,12 +15,6 @@ export const GlobalStyles = createGlobalStyle`
     height: 100%;
   }
 
-  /* Aligns the PF 6 file upload's inline padding with the other form controls. */
-  .pf-v6-c-file-upload {
-    padding-inline-start: var(--pf-v6-c-form-control--PaddingInlineStart);
-    padding-inline-end: var(--pf-v6-c-form-control--PaddingInlineEnd);
-  }
-
   /* Centers row content: PF 6 rows inherit the user agent's "top" vertical-align. */
   tbody tr {
     vertical-align: middle;

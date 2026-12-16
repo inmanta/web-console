@@ -42,7 +42,7 @@ packages/
       Slices/ - The composer pages: creator, editor, viewer
     environment/src/ - The environment pages: dashboard, settings, create environment
       index.ts - environmentFeature, its FeatureModule
-      Components/ - The components several environment pages use: ImageUpload, InlineEditable
+      Components/ - The components several environment pages use: FormFields (the fields of the environment forms)
       Slices/ - The environment pages
     graphiql/src/ - The GraphiQL page, to explore the orchestrator GraphQL API
       index.ts - graphiqlFeature, its FeatureModule
