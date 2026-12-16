@@ -1,0 +1,5 @@
+change-type: patch
+description: 'Build(deps-dev): bump @testing-library/user-event from 14.6.14 to 14.6.15'
+destination-branches:
+- master
+sections: {}
