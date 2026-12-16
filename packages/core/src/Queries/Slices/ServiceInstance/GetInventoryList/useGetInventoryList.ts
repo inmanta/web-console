@@ -6,9 +6,7 @@ import { CustomError, useGet } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
 /**
- * Inventories interface
- *
- * It is used to group service instances by a service name
+ * Service instances grouped by service name.
  */
 export interface Inventories {
   [serviceName: string]: ServiceInstanceModel[];
@@ -17,9 +15,6 @@ export interface Inventories {
 /** The number of instances fetched per page: few requests for a large inventory. */
 const PAGE_SIZE = 1000;
 
-/**
- * Return Signature of the useGetInventoryList React Query
- */
 interface GetInventoryList {
   useOneTime: (enabled?: boolean) => UseQueryResult<Inventories, CustomError>;
 }

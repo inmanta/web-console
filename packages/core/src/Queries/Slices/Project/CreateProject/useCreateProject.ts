@@ -41,7 +41,6 @@ export const useCreateProject = (
     mutationFn: (params: CreateProjectParams) => put("/api/v2/project", params),
     ...options,
     onSuccess: () => {
-      // Invalidate and refetch projects query
       queryClient.refetchQueries({ queryKey: getProjectsKey.root() });
     },
   });

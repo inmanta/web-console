@@ -3,9 +3,6 @@ import { ProjectModel } from "@inmanta/web-console-core";
 import { REFETCH_INTERVAL, useGetWithoutEnv } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * Return Signature of the useGetProjects React Query
- */
 interface GetProjects {
   useOneTime: (hasEnvironmentDetails?: boolean) => UseQueryResult<ProjectModel[], Error>;
   useContinuous: (hasEnvironmentDetails?: boolean) => UseQueryResult<ProjectModel[], Error>;

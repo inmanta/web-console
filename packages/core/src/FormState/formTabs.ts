@@ -38,27 +38,22 @@ export const resolveFormTabs = (
   entityAnnotations: EntityAnnotations | undefined,
   fields: Field[]
 ): FormTabsResolution => {
-  // Model-author input, so treat as unknown and re-validate before trusting its shape.
   const catalog: unknown = entityAnnotations?.web_tabs;
 
-  // No catalog defined: render the plain single-column form, exactly as before.
   if (catalog === undefined || catalog === null) {
     return { kind: "untabbed" };
   }
 
-  // Must be an array whose every entry is a well-formed tab (also narrows the type below).
   if (!Array.isArray(catalog) || !catalog.every(isFormTabDefinition)) {
     return { kind: "error", message: words("inventory.form.tabs.invalidCatalog") };
   }
 
-  // Keys must be unique: a smaller Set than the array means a duplicate key.
   const knownKeys = new Set(catalog.map((tab) => tab.key));
 
   if (knownKeys.size !== catalog.length) {
     return { kind: "error", message: words("inventory.form.tabs.invalidCatalog") };
   }
 
-  // Exactly one tab must be the default (initially shown + catch-all for unassigned fields).
   const defaults = catalog.filter((tab) => tab.default === true);
 
   if (defaults.length !== 1) {
@@ -68,7 +63,6 @@ export const resolveFormTabs = (
     };
   }
 
-  // Every field assignment must point at a key that exists in the catalog.
   const unknownAssignment = fields.find(
     (field) => field.tab !== undefined && !knownKeys.has(field.tab)
   );
@@ -78,14 +72,11 @@ export const resolveFormTabs = (
       kind: "error",
       message: words("inventory.form.tabs.unknownKey")(
         unknownAssignment.name,
-        // Guaranteed a string by the `field.tab !== undefined` guard above.
         unknownAssignment.tab as string
       ),
     };
   }
 
-  // All checks passed: order the tabs for display and bucket fields into them,
-  // unassigned fields (`field.tab` undefined) falling back to the default tab.
   const defaultKey = defaults[0].key;
   const groups = [...catalog].sort(byOrderThenKey).map((tab) => ({
     tab,

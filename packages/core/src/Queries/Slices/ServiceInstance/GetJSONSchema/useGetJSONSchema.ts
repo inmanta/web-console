@@ -4,9 +4,6 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { CustomError, useGet } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * Return Signature of the useGetJSONSchema React Query
- */
 interface GetJSONSchema {
   useOneTime: () => UseQueryResult<unknown, CustomError>;
 }
@@ -16,7 +13,7 @@ interface GetJSONSchema {
  *
  * @param {string} service_id - The service entity.
  *
- * @returns {GetJSONShema} The result of the query.
+ * @returns {GetJSONSchema} The result of the query.
  * @returns {UseQueryResult<unknown, CustomError>} returns.useOneTime - Fetch the JSON Schema with a single query.
  */
 export const useGetJSONSchema = (service_id: string): GetJSONSchema => {

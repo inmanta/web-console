@@ -35,8 +35,6 @@ type RequestWithExpectedResponseBody = <RequestBody, ResponseBody>(
  * @param {Object} [options] - Optional configuration for the GET request.
  * @param {string} [options.message] - Optional message to include in the request headers.
  *
- * This hook constructs the base URL and headers, and provides a function to perform a GET request to the specified path.
- *
  * @returns {Function(path: string): Promise<ResponseBody>} A function that performs a GET request and returns the response data. It rejects when the response body is empty.
  *
  * @template ResponseBody - The type of the response data.
@@ -71,8 +69,6 @@ export const useGet = (env: string, options?: { message?: string }) => {
  * @param {string} [env] - The environment Id to be used in the request headers.
  * @param {Object} [options] - Optional configuration for the GET request.
  * @param {string} [options.message] - Optional message to include in the request headers.
- *
- * This hook constructs the base URL and headers, and provides a function to perform a GET request to the specified path.
  *
  * @returns {Function(path: string): Promise<ResponseBody>} A function that performs a GET request and returns the response data. It rejects when the response body is empty.
  *
@@ -109,7 +105,6 @@ export const useGetWithOptionalEnv = (env?: string, options?: { message?: string
  * @param {Object} [options] - Optional configuration for the GET request.
  * @param {string} [options.message] - Optional message to include in the request headers.
  *
- * This hook constructs the base URL and headers, and provides a function to perform a GET request to the specified path.
  * In comparison to useGet, this hook does not use the environment context, so it can be used only to perform requests that are environment-agnostic.
  *
  * @returns {Function(path: string): Promise<ResponseBody>} A function that performs a GET request and returns the response data. It rejects when the response body is empty.
@@ -146,7 +141,6 @@ export const useGetWithoutEnv = (options?: { message?: string }) => {
  *  @param {Object} [options] - Optional configuration for the GET request.
  * @param {string} [options.message] - Optional message to include in the request headers.
  *
- * This hook constructs the base URL and headers, and provides a function to perform a GET request to the specified path.
  * In comparison to useGet, this hook does not use the environment context, so it can be used only to perform requests that are environment-agnostic.
  *
  * @returns {Function(path: string): Promise<Blob>} A function that performs a GET zip  request and returns the response blob.
@@ -227,7 +221,6 @@ export function usePost(env: string, options?: RequestWithBodyOptions) {
  *
  * @param {RequestWithBodyOptions} [options] - Optional configuration for the POST request.
  *
- * This hook constructs the base URL and headers, and provides a function to perform a POST request to the specified path.
  * In comparison to usePost, this hook does not use the environment context, so it can be used only to perform requests that are environment-agnostic.
  *
  * @returns {Function(path: string, body: RequestBody): Promise<ResponseBody | undefined>} - A function that performs a POST request and returns the response data. With `expectResponseBody` it rejects on an empty response body, otherwise it returns undefined for it.
@@ -321,7 +314,6 @@ export function usePut(env: string, options?: RequestWithBodyOptions) {
  *
  * @param {RequestWithBodyOptions} [options] - Optional configuration for the PUT request.
  *
- * This hook constructs the base URL and headers, and provides a function to perform a PUT request to the specified path.
  * In comparison to usePut, this hook does not use the environment context, so it can be used only to perform requests that are environment-agnostic.
  *
  * @returns {Function(path: string, body: RequestBody): Promise<ResponseBody | undefined>} - A function that performs a PUT request and returns the response data. With `expectResponseBody` it rejects on an empty response body, otherwise it returns undefined for it.
@@ -368,8 +360,6 @@ export function usePutWithoutEnv(options?: RequestWithBodyOptions) {
  * @param {Object} [options] - Optional configuration for the PATCH request.
  * @param {string} [options.message] - Optional message to include in the request headers.
  *
- * This hook constructs the base URL and headers, and provides a function to perform a PATCH request to the specified path.
- *
  * @returns {Function(path: string, body: RequestBody): Promise<ResponseBody | undefined>} - A function that performs a PATCH request and returns the response data, or undefined when the response body is empty.
  *
  * @template RequestBody - The type of the request body.
@@ -407,7 +397,6 @@ export const usePatch = (env: string, options?: { message?: string }) => {
  * @param {Object} [options] - Optional configuration for the PATCH request.
  * @param {string} [options.message] - Optional message to include in the request headers.
  *
- * This hook constructs the base URL and headers, and provides a function to perform a PATCH request to the specified path.
  * In comparison to usePatch, this hook does not use the environment context, so it can be used only to perform requests that are environment-agnostic.
  *
  * @returns {Function(path: string, body: RequestBody): Promise<ResponseBody | undefined>} - A function that performs a PATCH request and returns the response data, or undefined when the response body is empty.
@@ -448,8 +437,6 @@ export const usePatchWithoutEnv = (options?: { message?: string }) => {
  * @param {Object} [options] - Optional configuration for the DELETE request.
  * @param {string} [options.message] - Optional message to include in the request headers.
  *
- * This hook constructs the base URL and headers, and provides a function to perform a DELETE request to the specified path.
- *
  * @returns {Function(path: string): Promise<ResponseBody | undefined>} A function that performs a DELETE request and returns the response data, or undefined when the response body is empty.
  *
  * @template ResponseBody - The type of the response data. Defaults to void for callers that don't read the response.
@@ -489,7 +476,6 @@ export const useDelete = (env: string, options?: { message?: string }) => {
  * @param {Object} [options] - Optional configuration for the DELETE request.
  * @param {string} [options.message] - Optional message to include in the request headers.
  *
- * This hook constructs the base URL and headers, and provides a function to perform a DELETE request to the specified path.
  * In comparison to useDelete, this hook does not use the environment context, so it can be used only to perform requests that are environment-agnostic.
  *
  * @returns {Function(path: string): Promise<ResponseBody | undefined>} A function that performs a DELETE request and returns the response data, or undefined when the response body is empty.

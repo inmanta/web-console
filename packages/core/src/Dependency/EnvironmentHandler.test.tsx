@@ -120,7 +120,7 @@ describe("EnvironmentHandler", () => {
       result.current.set(history.push, history.location, env.id);
     });
 
-    //rerender to get the new environment from the history location
+    // Rerenders to read the new environment from the history location.
     await act(async () => {
       rerender();
     });
@@ -195,7 +195,6 @@ describe("EnvironmentHandler", () => {
       result.current.setAllEnvironments(Environment.previewFilterable);
     });
 
-    // No setting is specified, and the default is true
     await act(async () => {
       result.current.set(history.push, history.location, Environment.previewFilterable[0].id);
     });
@@ -208,7 +207,7 @@ describe("EnvironmentHandler", () => {
       expect(result.current.useIsServerCompileEnabled()).toBe(true);
     });
 
-    // trigger the useEffect to fetch once again with new settings set to false
+    // Selects the second environment, whose settings response sets server_compile to false.
     await act(async () => {
       result.current.set(history.push, history.location, Environment.previewFilterable[1].id);
     });
@@ -251,7 +250,6 @@ describe("EnvironmentHandler", () => {
       rerender();
     });
 
-    //default value from definition is true
     await waitFor(() => {
       expect(result.current.useIsServerCompileEnabled()).toBe(true);
     });

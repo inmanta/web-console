@@ -11,9 +11,6 @@ import { usePost } from "@inmanta/web-console-core/Queries/Helpers";
 import { GetEnvironmentPreviewKey } from "../GetEnvironmentPreview";
 import { getEnvironmentSettingsKey } from "../GetEnvironmentSettings";
 
-/**
- * Interface for the parameters for the update environment setting mutation.
- */
 interface UpdateParams {
   id: string;
   value: EnvironmentSettings.Value;

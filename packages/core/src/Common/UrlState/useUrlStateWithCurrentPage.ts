@@ -8,10 +8,6 @@ import { useUrlStateHandler } from "./useUrlState";
  */
 export const useUrlStateWithCurrentPage = provide(useHandleUrlStateWithCurrentPage);
 
-/**
- * Checks whether the value passed is an Array of strings.
- * @returns boolean
- */
 const valueIsValid = (value: unknown): value is string[] => {
   return Array.isArray(value) && value.every((param) => typeof param === "string");
 };
