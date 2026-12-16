@@ -147,8 +147,8 @@ export const Page: React.FC = () => {
             {
               id: "environment",
               title: words("resources.resourceActions.confirm.environment.title"),
-              // The whole environment minus orphans. resourceSummary.totalCount already
-              // excludes orphans, so the count matches this filter exactly.
+              // Targets the whole environment minus orphans; resourceSummary.totalCount already
+              // excludes orphans, so the count matches.
               filter: { isOrphan: false },
               detail: words("resources.resourceActions.confirm.environment.note"),
               count: resourceSummary.totalCount,

@@ -66,10 +66,8 @@ describe("useLayoutAxis", () => {
 
     expect(hook.result.current.layoutAxis).toBe("horizontal");
 
-    // Dragged right below the parent: read again, this link would say top to bottom
     below.setPosition(0, 200);
     hook.result.current.onCardDragged(below.id, { x: 0, y: 200 });
-    // An attribute edit replaces the canvas state
     hook.rerender({ canvasState: toCanvas() });
 
     expect(hook.result.current.layoutAxis).toBe("horizontal");
@@ -78,7 +76,6 @@ describe("useLayoutAxis", () => {
   it("reads the axis again when cards are placed without a drag", () => {
     const { below, toCanvas, hook } = setup();
 
-    // An Arrange or an undo moves the card, then replaces the canvas state
     below.setPosition(0, 200);
     hook.rerender({ canvasState: toCanvas() });
 

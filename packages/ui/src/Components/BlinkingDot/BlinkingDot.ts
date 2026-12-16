@@ -1,6 +1,5 @@
 import styled, { keyframes } from "styled-components";
 
-//Indication colors based on <Label color="blue" /> component
 const pendingAnimation = keyframes`
  0% { opacity: .2}
  50% { opacity: 1}

@@ -5,9 +5,6 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { CustomError, useGet, REFETCH_INTERVAL } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * Return Signature of the useGetServiceModel React Query
- */
 interface GetServiceModel {
   useOneTime: () => UseQueryResult<ServiceModel, CustomError>;
   useContinuous: () => UseQueryResult<ServiceModel, CustomError>;

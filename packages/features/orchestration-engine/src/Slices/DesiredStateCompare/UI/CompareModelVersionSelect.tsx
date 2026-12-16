@@ -47,8 +47,6 @@ export const CompareModelVersionSelect: React.FC<Props> = ({
   const { modelVersionsQuery, versionSearch, options, isLoadingMore, listError } =
     useModelVersionOptions(createOption);
 
-  // The shown model version is looked up on its own when it isn't among the loaded ones, also when
-  // the list failed to load, so the toggle still names it.
   const loadedShownModelVersion = modelVersionsQuery.data?.find(
     (listedModelVersion) => Number(listedModelVersion.version) === modelVersion
   );

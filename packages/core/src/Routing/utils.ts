@@ -45,9 +45,8 @@ const validateSearch = (search: string): void => {
 };
 
 /**
- * @NOTE react-router already decodes matched param values internally (see its `decodePath`),
- * so no further decoding is needed here. Decoding again would mangle (or throw on) values
- * containing a literal "%", since a value like "100%" only survives a single decode pass.
+ * Returns the params of the current route as react-router decoded them (see its `decodePath`).
+ * Decoding again would mangle (or throw on) a value with a literal "%", like "100%".
  */
 export const useRouteParams = <R extends RouteKind>(): RouteParams<R> => {
   return useParams() as RouteParams<R>;

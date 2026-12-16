@@ -26,9 +26,6 @@ export interface GetResourceLogsParams {
   };
 }
 
-/**
- * Interface for the raw API response body containing log data and pagination info
- */
 interface ResponseBody {
   data: ResourceLog[];
   links: Pagination.Links;
@@ -42,9 +39,6 @@ export interface ResourceLogsResponse extends ResponseBody {
   handlers: Pagination.Handlers;
 }
 
-/**
- * Return signature of the useGetResourceLogs React Query hook
- */
 interface GetResourceLogs {
   useContinuous: () => UseQueryResult<ResourceLogsResponse, Error>;
 }

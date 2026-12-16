@@ -68,7 +68,6 @@ export class AttributeClassifier {
           kind: "Json",
           key,
           value: this.jsonFormatter.format(JSON.parse(value)),
-          // The original string is the raw form (byte-exact, no re-serialization).
           rawValue: value,
         };
       }
@@ -83,8 +82,6 @@ export class AttributeClassifier {
       }
 
       if (this.isMultiLine(value)) {
-        // Multiline, non-structured strings render in the code editor without
-        // syntax highlighting.
         return { kind: "Code", key, value };
       }
 
@@ -96,12 +93,10 @@ export class AttributeClassifier {
         kind: "Json",
         key,
         value: this.jsonFormatter.format(value),
-        // No source string exists for an object value; the compact JSON is the raw form.
         rawValue: JSON.stringify(value),
       };
     }
 
-    // Default case for any other type of value
     return {
       kind: "SingleLine",
       key,
@@ -145,22 +140,10 @@ export class AttributeClassifier {
     return key.indexOf("password") >= 0;
   }
 
-  /**
-   * Checks if a value is an object.
-   *
-   * @param value - Value to check
-   * @returns True if the value is an object
-   */
   private isObject(value: unknown): boolean {
     return typeof value === "object";
   }
 
-  /**
-   * Type guard to check if a value is a string.
-   *
-   * @param value - Value to check
-   * @returns True if the value is a string
-   */
   private isString(value: unknown): value is string {
     return typeof value === "string";
   }

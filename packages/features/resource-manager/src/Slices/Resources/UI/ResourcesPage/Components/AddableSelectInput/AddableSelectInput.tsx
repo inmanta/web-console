@@ -89,7 +89,6 @@ export const AddableSelectInput: React.FC<AddableSelectInputProps> = ({
   const selectId = useId();
   const textInputRef = useRef<HTMLInputElement | null>(null);
 
-  // A value is only addable when the input exactly matches one of the options.
   const matchedOption = options.find((option) => option.label === filterValue);
 
   const handleFilter = (next: string) => {

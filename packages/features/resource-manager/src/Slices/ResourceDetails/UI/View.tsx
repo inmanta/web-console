@@ -51,8 +51,8 @@ export const View: React.FC<Props> = ({ id }) => {
   }
 
   if (isSuccess) {
-    // A single resource is a filter of one: pin its identity (type/agent/value) on the latest
-    // released intent, so deploy and repair act on exactly this resource.
+    // Pins this resource's type, agent and value on the latest released intent, so deploy and
+    // repair act on exactly this resource.
     const resourceFilter: ResourceActionFilter = {
       isOrphan: false,
       resourceType: { eq: [data.resource_type] },

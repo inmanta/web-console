@@ -72,7 +72,7 @@ export const PaginationWidget: React.FC<Props> = ({
         _event: React.MouseEvent | React.KeyboardEvent | MouseEvent,
         newPerPage: number
       ) => {
-        //default Pagination value are set to match PageSize.Type, but they are converted to numbers "under the hood"
+        // PatternFly reports perPage as a number; PageSize values are its string form.
         setPageSize({
           kind: "PageSize",
           value: newPerPage.toString() as unknown as PageSize.PageSize["value"],

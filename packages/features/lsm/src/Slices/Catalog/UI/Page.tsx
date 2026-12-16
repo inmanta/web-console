@@ -137,7 +137,8 @@ export const Page: React.FC = () => {
       pageTitle={words("catalog.title")}
       actions={<CatalogActions />}
       onScroll={(event) => setIsToolbarStuck(event.currentTarget.scrollTop > 0)}
-      // The sticky toolbar brings its own top padding; the section's would leave a strip above it where scrolled rows show.
+      // Drops the section's top padding: the sticky toolbar brings its own, and the section's would
+      // leave a strip above it where scrolled rows show.
       style={isSuccess && data.length > 0 ? { paddingBlockStart: 0 } : undefined}
     >
       {component}

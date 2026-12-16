@@ -38,12 +38,10 @@ export const InstanceHeaderActions: React.FC = () => {
     ownedEntities,
   });
 
-  // A null total is unknown, not zero, so only an explicit zero counts as "no resources".
+  // Counts only an explicit zero as no resources: a null total means unknown.
   const hasNoResources = total != null && Number(total) === 0;
-  // Disable only when there is nothing to act on: no resources and no owned services.
   const hasNothingToDeploy = ownedEntities.length === 0 && hasNoResources;
 
-  // Reasons are checked in priority order: the first one that applies wins.
   const resolveDisabledReason = (): string | undefined => {
     if (instance.deleted) {
       return words("resources.resourceActions.instance.deleted.disabled");

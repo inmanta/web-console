@@ -15,7 +15,7 @@ interface ChangeUserPasswordBody {
  * Custom hook for changing a user's password.
  * @param user - The username of the user to change the password for.
  * @param options - The options for the mutation.
- * @returns A tuple containing the mutation function and mutation state.
+ * @returns The mutation result.
  */
 export const useChangeUserPassword = (
   user: string,

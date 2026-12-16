@@ -9,14 +9,12 @@ import { words } from "@inmanta/web-console-core";
 import { MarkdownContainer } from "./MarkdownContainer";
 import type { Mock } from "vitest";
 
-// Mock the theme hook
 vi.mock("@inmanta/web-console-ui/Components/DarkmodeOption", () => ({
   useTheme: vi.fn(() => ({ isDark: false, theme: "light", setTheme: vi.fn() })),
 }));
 
 describe("MarkdownContainer", () => {
   afterEach(() => {
-    // Drop the PatternFly token values a test set on the document root.
     document.documentElement.removeAttribute("style");
   });
 
@@ -35,7 +33,6 @@ describe("MarkdownContainer", () => {
     const webTitle = "Container_id";
 
     render(<MarkdownContainer text={markdownContent} webTitle={webTitle} />);
-    // assert that the script tag is not rendered in the output
     expect(screen.queryByRole("script")).not.toBeInTheDocument();
   });
 
@@ -49,15 +46,12 @@ describe("MarkdownContainer", () => {
     const container = document.querySelector(".markdown-body");
     expect(container).not.toBeNull();
 
-    // Verify the code block is rendered
     const codeBlock = container!.querySelector("pre > code");
     expect(codeBlock).not.toBeNull();
-    // Check that the code block contains both lines (whitespace may be normalized in textContent)
     const codeText = codeBlock!.textContent || "";
     expect(codeText).toContain("some code here");
     expect(codeText).toContain("more code");
 
-    // Verify that text after the code block is rendered normally (not as part of the code block)
     expect(screen.getByText("This is normal text after the code block.")).toBeInTheDocument();
   });
 
@@ -74,14 +68,11 @@ describe("MarkdownContainer", () => {
 
     render(<MarkdownContainer text={markdownContent} webTitle={webTitle} />);
 
-    // First, check if the mermaid pre block is created
-    // The implementation creates <pre class="mermaid"> blocks
     await waitFor(() => {
       const mermaidBlock = document.querySelector("pre.mermaid");
       expect(mermaidBlock).toBeInTheDocument();
     });
 
-    // Wait for the diagram to be processed and rendered
     await waitFor(
       () => {
         const mermaidBlock = document.querySelector("pre.mermaid.mermaid-diagram");
@@ -99,7 +90,6 @@ describe("MarkdownContainer", () => {
     root.style.setProperty(t_global_border_color_nonstatus_blue_default.name, "#4394e5");
     root.style.setProperty(t_global_text_color_nonstatus_on_blue_default.name, "#002952");
 
-    // Import the mermaid mock and set up spies before rendering
     const mermaidMock = await import("mermaid");
     const initializeSpy = vi.spyOn(mermaidMock.default, "initialize");
     mermaidMock.default.run = vi.fn().mockResolvedValue(undefined);
@@ -118,7 +108,6 @@ describe("MarkdownContainer", () => {
               textColor: "#151515",
               primaryTextColor: "#151515",
               noteTextColor: "#151515",
-              // Blue is the first pie hue.
               pie1: "#b9dafc",
             }),
             themeCSS: expect.stringContaining(
@@ -136,14 +125,12 @@ describe("MarkdownContainer", () => {
 
     expect(themeCSS).toContain("fill: #b9dafc; stroke: #4394e5;");
     expect(themeCSS).toContain(".cluster.pf-blue .nodeLabel");
-    // Hues whose tokens don't resolve are left out.
     expect(themeCSS).not.toContain("pf-green");
   });
 
   it("drops every token-based override when PatternFly tokens are missing", async () => {
     // PatternFly's CSS isn't loaded under happy-dom, so every token reads empty
     // and only the fixed pie opacity remains.
-    // Import the mermaid mock and set up spies before rendering
     const mermaidMock = await import("mermaid");
     const initializeSpy = vi.spyOn(mermaidMock.default, "initialize");
     mermaidMock.default.run = vi.fn().mockResolvedValue(undefined);
@@ -153,7 +140,6 @@ describe("MarkdownContainer", () => {
 
     render(<MarkdownContainer text={markdownContent} webTitle={webTitle} />);
 
-    // Wait for the async setTimeout to execute and initialize to be called
     await waitFor(
       () => {
         expect(initializeSpy).toHaveBeenCalledWith(
@@ -240,14 +226,12 @@ describe("MarkdownContainer", () => {
   });
 
   describe("Mermaid download toolbar", () => {
-    // Minimal SVG that mermaid would normally inject into a rendered block.
     const SVG_MARKUP =
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><rect width="100" height="100"/></svg>';
 
     const MERMAID_MD = "```mermaid\ngraph LR\n  A --> B\n```";
 
     beforeEach(() => {
-      // Stub the Blob URL helpers so the download gets a predictable URL.
       global.URL.createObjectURL = vi.fn().mockReturnValue("blob:mock-url");
       global.URL.revokeObjectURL = vi.fn();
     });
@@ -297,7 +281,6 @@ describe("MarkdownContainer", () => {
 
       rerender(<MarkdownContainer text={MERMAID_MD} webTitle="test" />);
 
-      // Give re-render time to settle, then assert exactly one toolbar.
       await waitFor(() => expect(document.querySelectorAll(".mermaid-toolbar")).toHaveLength(1), {
         timeout: 2000,
       });
@@ -351,11 +334,9 @@ describe("MarkdownContainer", () => {
       );
       const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
 
-      // Replace Image so we can fire onload synchronously after src is set.
-      // Must be a regular function (not an arrow function) because arrow functions
-      // cannot be used as constructors with `new`.
       const mockImage = { onload: null as ((e: Event) => void) | null, src: "" };
 
+      // A regular function, not an arrow: `new Image()` needs a constructor.
       vi.stubGlobal("Image", function () {
         return mockImage;
       });
@@ -370,8 +351,6 @@ describe("MarkdownContainer", () => {
 
       fireEvent.click(pngDownloadButton);
 
-      // The PNG pipeline is gated on the Image load event; fire it manually.
-      // src is now a data: URL (not a blob: URL) to avoid canvas taint errors.
       expect(mockImage.src).toMatch(/^data:image\/svg\+xml/);
       mockImage.onload?.(new Event("load"));
 

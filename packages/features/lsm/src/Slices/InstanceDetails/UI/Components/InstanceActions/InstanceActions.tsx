@@ -203,7 +203,6 @@ export const InstanceActions: React.FC = () => {
   );
 };
 
-// styling to keep the action buttons neatly aligned to the right
 const RightAlignedButtons = styled.span`
   float: right;
   margin-right: var(--pf-t--global--spacer--lg);
@@ -211,7 +210,7 @@ const RightAlignedButtons = styled.span`
   gap: var(--pf-t--global--spacer--lg);
 `;
 
-// There is no actual variant for a red dropdown. This is why we override the colors for the expert dropdown.
+// Overrides the expert dropdown colours: PatternFly has no red dropdown variant.
 const ExpertMenu = styled(MenuToggle)`
   &.pf-v6-c-menu-toggle.pf-m-secondary {
     --pf-v6-c-menu-toggle--m-secondary--BorderColor: var(

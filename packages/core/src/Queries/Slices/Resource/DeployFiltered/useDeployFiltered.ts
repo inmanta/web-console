@@ -5,9 +5,6 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { DeployAgentsAction } from "@inmanta/web-console-core/Domain/Agent";
 import { usePost } from "@inmanta/web-console-core/Queries/Helpers";
 
-/**
- * Request body for the deploy_filtered endpoint.
- */
 interface Body {
   filter: ResourceActionFilter;
   agent_trigger_method: DeployAgentsAction;

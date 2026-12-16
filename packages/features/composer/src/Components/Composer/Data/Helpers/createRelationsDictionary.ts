@@ -112,14 +112,11 @@ const addEmbeddedRelations = (
       return;
     }
     const entityKey = entity.type || entity.name;
-    // Parent service/entity <-> embedded entity
     const parentToChildRules = {
       lower_limit: toNumber(entity.lower_limit),
       upper_limit: toNumberOrNull(entity.upper_limit),
     };
     const childToParentRules: Rules = {
-      // Embedded entities should always connect back to exactly one parent instance
-      // Unless the parent-to-child relation has null upper_limit (unlimited), preserve null
       lower_limit: parentToChildRules.lower_limit > 0 ? 1 : 0,
       upper_limit: parentToChildRules.upper_limit === null ? null : 1,
     };
@@ -135,13 +132,11 @@ const addEmbeddedRelations = (
     if (!dict[entityKey]) {
       dict[entityKey] = {};
     }
-    // Keep embedded->parent relation constrained to a single parent relation.
-    // When multiple embedded definitions share the same type key, do not widen this side.
+    // Keeps the first child-to-parent rules: embedded entities sharing a type key don't widen them.
     if (!dict[entityKey][parentName]) {
       dict[entityKey][parentName] = childToParentRules;
     }
 
-    // Parent service/entity <-> inter-service relations from this embedded entity
     entity.inter_service_relations.forEach((relation: InterServiceRelation) => {
       if (relation.modifier === "r") {
         return;
@@ -158,7 +153,6 @@ const addEmbeddedRelations = (
       connect(dict, entityKey, relationKey, forwardRules, reverseRules);
     });
 
-    // Recurse into nested
     if (entity.embedded_entities && entity.embedded_entities.length > 0) {
       addEmbeddedRelations(dict, entityKey, entity.embedded_entities, servicesByName);
     }
@@ -175,7 +169,6 @@ export const createRelationsDictionary = (catalog: ServiceModel[]): RelationsDic
   const servicesByName = Object.fromEntries(catalog.map((service) => [service.name, service]));
 
   catalog.forEach((service) => {
-    // Direct inter-service relations
     service.inter_service_relations.forEach((relation) => {
       if (relation.modifier === "r") {
         return;
@@ -192,7 +185,6 @@ export const createRelationsDictionary = (catalog: ServiceModel[]): RelationsDic
       connect(relationDictionary, service.name, relationKey, forwardRules, reverseRules);
     });
 
-    // Relations from embedded entities (recursively)
     addEmbeddedRelations(
       relationDictionary,
       service.name,

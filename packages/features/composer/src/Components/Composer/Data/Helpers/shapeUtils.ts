@@ -77,7 +77,6 @@ export const getInterServiceRelationKey = (relation: InterServiceRelation): stri
 
 /**
  * Converts a lower_limit value (which can be bigint, number, null, or undefined) to a number.
- * This pattern is used in multiple places for connection validation.
  *
  * @param lowerLimit - The lower limit value to convert
  * @returns The numeric value, or 0 if null/undefined

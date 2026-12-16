@@ -139,7 +139,6 @@ describe("useFetchFile", () => {
       expect(result.current.isSuccess).toBe(true);
     });
 
-    // When base64 decoding fails, it should return the original content
     expect(result.current.data).toBe(invalidBase64);
   });
 });

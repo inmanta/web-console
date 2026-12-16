@@ -22,8 +22,6 @@ type DateKey<F> = KeyForValue<F, readonly DateRange.Type[]>;
 type IntKey<F> = KeyForValue<F, readonly IntRange.Type[]>;
 
 /**
- * getFilterActions.
- *
  * One set of key-scoped actions for a filter drawer, covering the three field shapes a drawer
  * works with: string "chip" lists, date ranges, and integer ranges. Each action is named after the
  * shape it operates on, so a drawer can flat-destructure whichever it needs (across all three)
@@ -55,8 +53,6 @@ export const getFilterActions = <F extends object>(filter: F, setFilter: (filter
   };
 
   return {
-    // --- string "chip" lists ---
-
     /** Append a value to the list, deduplicated. */
     addString: (key: ListKey<F>, value: string, patch?: Partial<F>) => {
       writeStrings(key, uniq([...arrayValues<string>(key), value]), patch);
@@ -86,8 +82,6 @@ export const getFilterActions = <F extends object>(filter: F, setFilter: (filter
       setFilter({ ...filter, [key]: undefined, ...patch });
     },
 
-    // --- date ranges (from/to, keyed by operator) ---
-
     /** Display labels for the range, each formatted "operator | date" through the presenter. */
     dateChips: (key: DateKey<F>, presenter: DatePresenter): string[] => {
       return arrayValues<DateRange.Type>(key).map(
@@ -109,8 +103,6 @@ export const getFilterActions = <F extends object>(filter: F, setFilter: (filter
     clearDateRange: (key: DateKey<F>) => {
       setFilter({ ...filter, [key]: undefined });
     },
-
-    // --- integer ranges (from/to, keyed by operator) ---
 
     /** Display labels for the range, each formatted "operator | value". */
     intChips: (key: IntKey<F>): string[] => {

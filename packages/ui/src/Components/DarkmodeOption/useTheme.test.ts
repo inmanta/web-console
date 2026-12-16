@@ -1,14 +1,9 @@
 import { renderHook, act } from "@testing-library/react";
 import { getThemePreference, setThemePreference, useTheme } from "./useTheme";
 
-// Dynamic CSS imports in loadHighlightTheme are fire-and-forget side effects.
-// Mock them so they don't cause "unknown module" errors in the test environment.
+// Mocks the highlight.js CSS that loadHighlightTheme imports; the test environment can't load it.
 vi.mock("highlight.js/styles/github-dark-dimmed.css", () => ({}));
 vi.mock("highlight.js/styles/github.css", () => ({}));
-
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
 
 const setSystemDarkMode = (dark: boolean) => {
   window.matchMedia = vi.fn().mockImplementation((query: string) => ({
@@ -19,10 +14,6 @@ const setSystemDarkMode = (dark: boolean) => {
 };
 
 const getThemeAttr = () => document.documentElement.getAttribute("data-theme");
-
-// ---------------------------------------------------------------------------
-// getThemePreference
-// ---------------------------------------------------------------------------
 
 describe("getThemePreference", () => {
   beforeEach(() => {
@@ -58,14 +49,10 @@ describe("getThemePreference", () => {
 
   it("localStorage takes priority over system preference", () => {
     localStorage.setItem("theme-preference", "light");
-    setSystemDarkMode(true); // system says dark, but localStorage says light
+    setSystemDarkMode(true);
     expect(getThemePreference()).toBe("light");
   });
 });
-
-// ---------------------------------------------------------------------------
-// setThemePreference
-// ---------------------------------------------------------------------------
 
 describe("setThemePreference", () => {
   beforeEach(() => {
@@ -103,10 +90,6 @@ describe("setThemePreference", () => {
     expect(getThemeAttr()).toBe("dark");
   });
 });
-
-// ---------------------------------------------------------------------------
-// useTheme hook
-// ---------------------------------------------------------------------------
 
 describe("useTheme", () => {
   beforeEach(() => {
@@ -186,7 +169,7 @@ describe("useTheme", () => {
     expect(result.current.isDark).toBe(false);
 
     await act(async () => {
-      setThemePreference("dark"); // simulates GlobalSetup.tsx or any other external caller
+      setThemePreference("dark");
     });
 
     expect(result.current.isDark).toBe(true);

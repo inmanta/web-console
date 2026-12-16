@@ -36,7 +36,6 @@ describe("SuggestionsPopover", () => {
       </>
     );
 
-    // The human-friendly label is shown, the raw value is not.
     expect(screen.getByText(labeled[0].label)).toBeInTheDocument();
     expect(screen.queryByText(labeled[0].value)).not.toBeInTheDocument();
     // Filtering matches the label, so the non-matching suggestion is hidden.
@@ -44,7 +43,6 @@ describe("SuggestionsPopover", () => {
 
     fireEvent.click(screen.getByText(labeled[0].label));
 
-    // Clicking submits the value, not the displayed label.
     expect(handleSuggestionClick).toHaveBeenCalledWith(labeled[0].value);
   });
 
@@ -67,7 +65,6 @@ describe("SuggestionsPopover", () => {
 
     fireEvent.click(screen.getByText(suggestions[0].label));
 
-    // Selecting hands focus back to the field so tab navigation resumes there.
     expect(input).toHaveFocus();
     expect(close).toHaveBeenCalled();
   });
@@ -88,10 +85,8 @@ describe("SuggestionsPopover", () => {
       </>
     );
 
-    // Simulate a click outside the popover
     fireEvent.click(screen.getByText("Some button"));
 
-    // Assert that the popover closes
     expect(close).toHaveBeenCalled();
   });
 
@@ -112,42 +107,30 @@ describe("SuggestionsPopover", () => {
 
     const input = screen.getByRole("textbox");
 
-    // Simulate pressing the down arrow key
     fireEvent.keyDown(input, { key: "ArrowDown" });
 
-    // Assert that the first suggestion is focused
     expect(screen.getByRole("menuitem", { name: suggestions[0].label })).toHaveFocus();
 
-    // simulate pressing the escape key
     fireEvent.keyDown(input, { key: "Escape" });
 
-    // Assert that the popover closes
     expect(close).toHaveBeenCalled();
 
-    // simulate clicking on the input after the popover is closed
     fireEvent.click(input);
 
-    // Assert that the popover is opened
     expect(screen.getByText(suggestions[0].label)).toBeInTheDocument();
 
-    // simulate pressing the up tab key
     fireEvent.keyDown(input, { key: "Tab" });
 
-    // Assert that the popover is closed
     expect(close).toHaveBeenCalled();
 
-    // simulate clicking on the input after the popover is closed
     fireEvent.click(input);
 
-    // simulate pressing the arrow down key
     fireEvent.keyDown(input, { key: "ArrowDown" });
 
-    // simulate pressing the enter key on the focused suggestion
     const firstOption = screen.getByText(suggestions[0].label);
 
     fireEvent.keyDown(firstOption, { key: "Enter" });
 
-    // Assert that handleSuggestionClick is called with the correct suggestion value
     expect(handleSuggestionClick).toHaveBeenCalledWith(suggestions[0].value);
   });
 
@@ -171,9 +154,7 @@ describe("SuggestionsPopover", () => {
       </>
     );
 
-    // Only the first slice is rendered, not the full match set.
     expect(screen.getAllByRole("menuitem")).toHaveLength(MAX_VISIBLE_SUGGESTIONS);
-    // The footer reports the shown/total counts so the user knows to narrow down.
     expect(
       screen.getByText(
         words("inventory.form.suggestions.moreResults")(MAX_VISIBLE_SUGGESTIONS, many.length)

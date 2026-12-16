@@ -38,9 +38,6 @@ export interface GetDiscoveredResourcesParams {
   };
 }
 
-/**
- * Interface for the raw API response body containing resource data and pagination info
- */
 interface ResponseBody {
   data: DiscoveredResource[];
   links: Pagination.Links;
@@ -54,9 +51,6 @@ export interface DiscoveredResourceResponse extends ResponseBody {
   handlers: Pagination.Handlers;
 }
 
-/**
- * Return signature of the useGetDiscoveredResources React Query hook
- */
 interface GetDiscoveredResources {
   useContinuous: () => UseQueryResult<DiscoveredResourceResponse, Error>;
 }

@@ -6,9 +6,6 @@ import type {} from "@inmanta/web-console-ui/messages";
  * The English messages of the GraphiQL page.
  */
 export const graphiqlMessages = {
-  /**
-   * Dashboard
-   */
   "graphiql.title": "GraphiQL",
 };
 

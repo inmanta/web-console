@@ -241,7 +241,6 @@ describe("Order Details", () => {
     await userEvent.click(await screen.findByLabelText("Details"));
     const rowDetails = await screen.findByLabelText("Expanded-Details");
 
-    // Its only detail is the compile report, which this app can't link to.
     expect(rowDetails).toHaveTextContent(words("orders.row.empty"));
     expect(rowDetails).not.toHaveTextContent(/Show Compile Report/);
   });
@@ -334,8 +333,6 @@ describe("Order Details", () => {
 
       await userEvent.click(toggleButtons[0]);
 
-      // Synchronize on the expanded content actually appearing before asserting on the scroll,
-      // since the state update triggered by the click can flush a tick after userEvent resolves.
       await screen.findByLabelText("Expanded-Details");
 
       expect(scrollIntoViewSpy).toHaveBeenCalledTimes(1);
@@ -343,7 +340,6 @@ describe("Order Details", () => {
       expect(scrollIntoViewSpy).toHaveBeenCalledWith({ behavior: "smooth", block: "center" });
       expect(document.activeElement).not.toBe(rows[0]);
 
-      // Collapsing the row again should not trigger another scroll.
       await userEvent.click(toggleButtons[0]);
 
       await waitFor(() =>

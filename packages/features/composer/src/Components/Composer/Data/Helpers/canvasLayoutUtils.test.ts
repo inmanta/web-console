@@ -70,7 +70,6 @@ describe("applyLayeredLayout", () => {
 
     applyLayeredLayout(toCanvas(parent, childA, childB), "LR");
 
-    // Same layer: same column, stacked without overlapping
     expect(childA.getPosition().x).toBe(childB.getPosition().x);
     const [upper, lower] = [childA, childB].sort(
       (s1, s2) => s1.getPosition().y - s2.getPosition().y
@@ -104,7 +103,6 @@ describe("applyLayeredLayout", () => {
     expect(moved.sort()).toEqual(["child", "root"]);
     expect(root.getPosition()).toEqual({ x: 1000, y: 500 });
     expect(child.getPosition().x).toBeGreaterThanOrEqual(1000 + root.size.width);
-    // The parent of the root and unrelated shapes are outside the subtree
     expect(top.getPosition()).toEqual({ x: 0, y: 0 });
     expect(unrelated.getPosition()).toEqual({ x: 50, y: 50 });
   });

@@ -67,7 +67,6 @@ const addEmbeddedEntities = (
     );
 
     if (embeddedIds.length > 0) {
-      // Embedded entities of the same type share a key, so add to what is there.
       const entityKey = getEmbeddedEntityKey(embeddedEntity);
       shape.connections.set(entityKey, [
         ...(shape.connections.get(entityKey) || []),
@@ -115,7 +114,6 @@ export const createNewEntityShapes = ({
 
   shape.setPosition(position.x, position.y);
 
-  // Build placeholder attribute data for required embedded entities
   const placeholderAttrs: Record<string, unknown> = {};
   applyRequiredConnections(
     serviceModel.inter_service_relations ?? [],
@@ -218,7 +216,6 @@ export const createInventoryEntityShapes = ({
   const shape = addInstanceShapes(instance, serviceModel, relationsDictionary, shapes);
   const inventory = Object.values(serviceInventories || {}).flat();
 
-  // The instances the cluster relates to, one level deep, like an instance the composer opens
   const relatedIds = new Set(
     Array.from(shapes.values()).flatMap((clusterShape) =>
       Array.from(clusterShape.connections.values()).flat()
@@ -238,7 +235,6 @@ export const createInventoryEntityShapes = ({
     }
   });
 
-  // Arrange the cluster around the instance, at the position
   applyLayeredLayout(shapes);
   const anchor = shape.getPosition();
 

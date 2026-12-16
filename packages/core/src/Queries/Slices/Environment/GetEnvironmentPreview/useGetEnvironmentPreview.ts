@@ -30,9 +30,6 @@ const GET_ENVIRONMENT_PREVIEW_QUERY = graphql(`
 export type EnvironmentPreview =
   GetEnvironmentPreviewQuery["environments"]["edges"][number]["node"];
 
-/**
- * Return Signature of the useGetEnvironmentPreview React Query
- */
 interface GetEnvironmentPreview {
   useContinuous: () => UseQueryResult<{ environments: EnvironmentPreview[] }, CustomError>;
 }

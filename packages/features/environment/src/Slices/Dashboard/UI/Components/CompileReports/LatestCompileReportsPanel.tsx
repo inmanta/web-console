@@ -24,7 +24,6 @@ import { LatestCompileReportRow } from "./LatestCompileReportRow";
  */
 export const LatestCompileReportsPanel: React.FC = () => {
   const { routeManager } = useContext(DependencyContext);
-  // The compile reports page belongs to the orchestration engine, so "View all" needs it.
   const hasCompileReports = routeManager.has("CompileReports");
 
   const { data } = useLatestCompileReports();
@@ -38,8 +37,8 @@ export const LatestCompileReportsPanel: React.FC = () => {
         actions={
           hasCompileReports
             ? {
-                // Default false applies a negative margin calibrated for a plain-text CardTitle;
-                // ours is taller (icon + text), so that offset would misalign the action against it.
+                // Drops PatternFly's negative offset, calibrated for a plain-text CardTitle; this title
+                // also has an icon.
                 hasNoOffset: true,
                 actions: (
                   <Link

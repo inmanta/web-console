@@ -25,9 +25,7 @@ export default function mermaidPlugin(md: MarkdownIt, _baseId: string, _options:
     const info = token.info.trim();
     const langName = info ? getLangName(info) : "";
 
-    // Not a mermaid block → delegate to default renderer
     if (["mermaid", "{mermaid}"].indexOf(langName) === -1) {
-      // Not a mermaid block, use default fence renderer
       if (defaultFenceRenderer !== undefined) {
         return defaultFenceRenderer(tokens, idx, _options, _env, _slf);
       }
@@ -35,8 +33,6 @@ export default function mermaidPlugin(md: MarkdownIt, _baseId: string, _options:
       return "";
     }
 
-    // For mermaid blocks, emit a <pre class="mermaid"> that Mermaid will
-    // process later via its run() or init() API. This avoids React rendering issues.
     const content = md.utils.escapeHtml(token.content);
 
     return `<pre class="mermaid">${content}</pre>`;

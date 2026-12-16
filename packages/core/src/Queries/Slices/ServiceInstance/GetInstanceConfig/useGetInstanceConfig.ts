@@ -5,9 +5,6 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { CustomError, useGet } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * Return Signature of the useGetInstanceConfig React Query
- */
 interface GetInstanceConfig {
   useOneTime: () => UseQueryResult<Config, CustomError>;
 }
@@ -19,7 +16,7 @@ interface GetInstanceConfig {
  * @param {string} id - the instance ID for which the data needs to be fetched.
  *
  * @returns {GetInstanceConfig} An object containing the different available queries.
- * @returns {UseQueryResult<Config, CustomError>} returns.useOneTime - Fetch the logs with a single query.
+ * @returns {UseQueryResult<Config, CustomError>} returns.useOneTime - Fetch the instance config with a single query.
  */
 export const useGetInstanceConfig = (service: string, id: string): GetInstanceConfig => {
   const url = `/lsm/v1/service_inventory/${service}/${id}/config`;

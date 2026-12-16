@@ -31,7 +31,7 @@ interface Props {
 export const ChangePasswordForm: React.FC<Props> = ({ user }) => {
   const { closeModal } = useContext(ModalContext);
   const { authHelper } = useContext(DependencyContext);
-  // Changing your own password requires the current one; an administrator changing another user's does not.
+  // Requires the current password only when users change their own.
   const isSelf = authHelper.getUser() === user;
   const [password, setPassword] = useState("");
   const [currentPassword, setCurrentPassword] = useState("");

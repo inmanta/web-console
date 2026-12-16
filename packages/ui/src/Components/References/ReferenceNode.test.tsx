@@ -53,7 +53,6 @@ test("collapses a reference to a chip and expands it to its uuid and arguments",
     name: /std::Environment\(name=CLOUDSMITH_API_KEY\)/,
   });
 
-  // Collapsed: the body is not rendered (so hidden subtrees cost nothing).
   expect(screen.queryByText(environmentId)).not.toBeInTheDocument();
 
   await userEvent.click(toggle);
@@ -71,21 +70,16 @@ test("renders an mjson value with a replacement row per destination and recurses
 
   await userEvent.click(screen.getByRole("button", { name: /future::std::ComplianceReport/ }));
 
-  // the mjson value is kept as stored, rendered in the (mocked) editor
   expect(screen.getAllByTestId("code-editor-content").length).toBeGreaterThan(0);
-  // one replacement row per destination in the mjson references map
   ["$[0]", "$[1]", "$[2]"].forEach((destination) => {
     expect(screen.getByText(destination)).toBeVisible();
   });
-  // one collapsed child node per destination
   const childToggles = screen.getAllByRole("button", {
     name: /future::std::CompliantResourceCompliance/,
   });
 
   expect(childToggles).toHaveLength(3);
 
-  // expanding a child reveals its own reference argument, labelled in its toggle,
-  // which expands again
   await userEvent.click(childToggles[0]);
   const statusToggle = screen.getByRole("button", {
     name: /future::std::ResourceComplianceStatus/,
@@ -107,7 +101,6 @@ test("renders a grey fallback chip for a reference id absent from the index", ()
     <ReferenceNode referenceId="missing-id" index={{}} isExpanded={collapsed} onToggle={noToggle} />
   );
 
-  // no expandable toggle, just the id
   expect(screen.queryByRole("button")).not.toBeInTheDocument();
   expect(screen.getByText("missing-id")).toBeInTheDocument();
 });
@@ -179,12 +172,10 @@ test("renders each argument kind, links genuine resources and drops the self res
   expect(screen.getByRole("link")).toBeInTheDocument();
   expect(screen.getAllByRole("term").map((term) => term.textContent)).not.toContain("resource");
 
-  // python_type and get render as text, get marked unresolved
   expect(screen.getByText("str")).toBeVisible();
   expect(screen.getByText(/config\.value/)).toBeVisible();
   expect(screen.getByText(/unresolved/)).toBeVisible();
 
-  // each argument is labelled with its kind; an unknown kind shows its type name
   [
     words("references.argumentKind.resource"),
     words("references.argumentKind.python_type"),
@@ -221,9 +212,7 @@ test("links a fact reference's resource_id to that resource's Facts tab, keeping
 });
 
 test("renders a shared node at every occurrence, each expanding independently", async () => {
-  // The exporter may point several parents at one node (a shared reference). It must
-  // render in each place, and because expansion is keyed by tree position, opening one
-  // occurrence leaves the other collapsed.
+  // The exporter can point several parents at one node; expansion is keyed by tree position.
   const references: Reference.RawReference[] = [
     {
       id: "root",
@@ -254,7 +243,6 @@ test("renders a shared node at every occurrence, each expanding independently", 
 
   expect(sharedToggles).toHaveLength(2);
 
-  // opening one occurrence expands only that one; the other stays collapsed
   await userEvent.click(sharedToggles[0]);
   expect(screen.getAllByText("SHARED_VALUE")).toHaveLength(1);
 

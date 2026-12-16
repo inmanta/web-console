@@ -49,24 +49,20 @@ export const useDocumentationContent = ({ serviceName, instanceId }: Props): Res
 
   useEffect(() => {
     if (instanceDetails.data) {
-      // Filter attributes to find those marked as documentation
       const docAttributes =
         serviceModelQuery.data?.attributes?.filter(
           (attr) => attr.attribute_annotations?.web_presentation === "documentation"
         ) || [];
 
       if (docAttributes.length > 0) {
-        // Combine all documentation attributes into a single markdown document
         const documentationContent = docAttributes
           .map((attr) => {
-            // Get the attribute value from candidate, active, or rollback attributes
             const value =
               instanceDetails.data.candidate_attributes?.[attr.name] ||
               instanceDetails.data.active_attributes?.[attr.name] ||
               instanceDetails.data.rollback_attributes?.[attr.name] ||
               "";
 
-            // Format each attribute as a markdown section with its title
             return `# ${attr.attribute_annotations?.web_title || attr.name}\n\n${value}\n\n`;
           })
           .join("\n\n");
@@ -76,7 +72,6 @@ export const useDocumentationContent = ({ serviceName, instanceId }: Props): Res
     }
   }, [instanceDetails.data, serviceModelQuery.data]);
 
-  // Return empty content if there's an error or while loading
   if (instanceDetails.isError || instanceDetails.isLoading) {
     return { code: "", pageTitle };
   }

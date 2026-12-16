@@ -45,7 +45,6 @@ export const EntityContextMenu: React.FC<Props> = ({ shape, x, y, onClose }) => 
     shape.isMarkedForDeletion &&
     canUndoDelete(shape, canvasState, relationsDictionary, serviceCatalog);
 
-  // Close on a click outside the menu, or on Escape
   useEffect(() => {
     const closeOnOutsideClick = (event: MouseEvent) => {
       if (!menuRef.current?.contains(event.target as Node)) {

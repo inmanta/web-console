@@ -12,7 +12,6 @@ describe("Token Tab", () => {
   const server = setupTestServer();
 
   beforeAll(() => server.listen());
-  // The tab also renders the registered-token list; give it a default (empty) response.
   beforeEach(() =>
     server.use(http.get("/api/v2/environment_auth", () => HttpResponse.json({ data: [] })))
   );
@@ -57,13 +56,11 @@ describe("Token Tab", () => {
 
     renderWithProviders(<Tab />);
 
-    // The client types are tucked away in the collapsed advanced section.
     expect(screen.queryByRole("button", { name: "AgentOption" })).toBeNull();
     await userEvent.click(
       screen.getByRole("button", { name: words("settings.tabs.token.advanced") })
     );
 
-    // api is preselected; switch the token to agent-only.
     expect(screen.getByRole("button", { name: "ApiOption" })).toHaveAttribute(
       "aria-pressed",
       "true"

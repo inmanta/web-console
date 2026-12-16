@@ -11,13 +11,8 @@ import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/rende
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { FactsPage } from ".";
 
-// The code editor is mocked globally in the test setup; no local mock needed.
-
 const valueOf = (name: string) => Mock.facts.find((f) => f.name === name)?.value ?? "";
 
-// The mocked editor renders its content into a <pre data-testid="code-editor-content">.
-// Scope to it (there is one per expandable row) so we match the formatted value in
-// the editor rather than the raw value shown in the preview button.
 const editorShowing = (snippet: string) =>
   screen.getAllByTestId("code-editor-content").find((el) => el.textContent?.includes(snippet));
 
@@ -172,7 +167,6 @@ describe("FactsPage", () => {
 
     expect(await screen.findAllByRole("row", { name: "FactsRow" })).toHaveLength(4);
 
-    //sort on the second page
     const resourceIdButton = await screen.findByText("Name");
 
     expect(resourceIdButton).toBeVisible();
@@ -206,8 +200,6 @@ describe("FactsPage", () => {
 
     await userEvent.click(await screen.findByRole("button", { name: jsonFactValue }));
 
-    // The editor now shows the pretty-printed JSON (a space after the colon that
-    // the raw value does not have) — distinctive of the formatted output.
     expect(editorShowing('"status": "deployed"')).toBeVisible();
   });
 
@@ -233,7 +225,6 @@ describe("FactsPage", () => {
 
     await userEvent.click(await screen.findByRole("button", { name: xmlFactValue }));
 
-    // The editor now shows the formatted XML.
     expect(editorShowing("<host>localhost</host>")).toBeVisible();
   });
 });
