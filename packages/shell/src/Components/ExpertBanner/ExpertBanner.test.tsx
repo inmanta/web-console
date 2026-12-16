@@ -5,7 +5,6 @@ import { EnvironmentDetails } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ExpertBanner } from "./ExpertBanner";
 
-// Mock useUpdateEnvironmentSetting before the test
 vi.mock(
   "@inmanta/web-console-core/Queries/Slices/Environment/UpdateEnvironmentSetting/useUpdateEnvironmentSetting",
   () => ({
@@ -120,7 +119,6 @@ describe("Given ExpertBanner", () => {
           mutateAsync: vi.fn(),
           status: "success",
           mutate: vi.fn(() => {
-            // Simulate the error callback being triggered
             setTimeout(() => {
               onErrorCallback?.({ message: "Request or referenced resource does not exist" });
             }, 0);
@@ -134,7 +132,6 @@ describe("Given ExpertBanner", () => {
     await userEvent.click(screen.getByText("Disable expert mode"));
 
     await act(async () => {
-      // Wait for the setTimeout to complete
       await new Promise((resolve) => setTimeout(resolve, 10));
     });
 

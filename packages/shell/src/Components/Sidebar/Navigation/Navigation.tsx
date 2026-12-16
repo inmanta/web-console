@@ -20,13 +20,10 @@ export const Navigation: React.FC<{ environment: string | undefined }> = ({ envi
   const isEnvPresent = typeof environment !== "undefined";
   const groups = getGroups(features, routeManager, orchestratorProvider, isEnvPresent, sidebar);
 
-  // Helper function to check if a navigation item is active
   const isNavigationItemActive = (url: string): boolean => {
-    // Remove query parameters and hash from current pathname for comparison
     const currentPath = pathname.split("?")[0].split("#")[0];
     const navPath = url.split("?")[0].split("#")[0];
 
-    // Check if current path contains the navigation URL
     return currentPath.includes(navPath) && navPath !== "";
   };
 

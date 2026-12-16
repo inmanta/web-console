@@ -15,7 +15,6 @@ self.MonacoEnvironment = {
   },
 };
 
-// Register JSON language
 monaco.languages.register({ id: "json" });
 monaco.languages.setMonarchTokensProvider("json", {
   tokenizer: {
@@ -31,7 +30,6 @@ monaco.languages.setMonarchTokensProvider("json", {
   },
 });
 
-// Register XML language
 monaco.languages.register({ id: "xml" });
 monaco.languages.setMonarchTokensProvider("xml", {
   tokenizer: {
@@ -43,7 +41,6 @@ monaco.languages.setMonarchTokensProvider("xml", {
   },
 });
 
-// Register Python language
 monaco.languages.register({ id: "python" });
 monaco.languages.setMonarchTokensProvider("python", {
   tokenizer: {
@@ -58,12 +55,9 @@ monaco.languages.setMonarchTokensProvider("python", {
   },
 });
 
-// Register plain text language
 monaco.languages.register({ id: "plaintext" });
 
-// Pass the locally-bundled monaco instance so the loader never fetches from the
-// default jsdelivr CDN. Override paths.vs as a belt-and-suspenders guard: if
-// state.monaco were somehow unset, the fallback script URL would be relative
-// (/loader.js) instead of the CDN URL.
+// Passes the bundled monaco so the loader never fetches it from the jsdelivr CDN. The empty
+// paths.vs keeps the loader's fallback script URL relative instead of pointing at the CDN.
 loader.config({ monaco, paths: { vs: "" } });
 loader.init();

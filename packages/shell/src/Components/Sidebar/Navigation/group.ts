@@ -8,18 +8,12 @@ import {
 } from "@inmanta/web-console-core";
 import { AppLink, SidebarOptions } from "@inmanta/web-console-shell/ShellOptions";
 
-/**
- * Interface that represents a Group of links in the sidebar navigation
- */
 interface Group {
   id: string;
   title: string;
   links: Link[];
 }
 
-/**
- * Interface that represents a link in the sidebar navigation
- */
 interface Link {
   id: string;
   label: string;

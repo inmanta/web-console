@@ -42,11 +42,6 @@ export const Page: React.FC = () => {
   );
 };
 
-/**
- * Wrapper for the Status page
- *
- * @returns {React.FC<PropsWithChildren>} The Wrapper
- */
 const Wrapper: React.FC<PropsWithChildren> = ({ children }: PropsWithChildren) => {
   const { orchestratorProvider } = useContext(DependencyContext);
 
