@@ -21,7 +21,7 @@ export const GlobalStyles = createGlobalStyle`
     padding-inline-end: var(--pf-v6-c-form-control--PaddingInlineEnd);
   }
 
-  /* PF 6 rows inherit vertical-align, which resolves to the user agent's "top". */
+  /* Centers row content: PF 6 rows inherit the user agent's "top" vertical-align. */
   tbody tr {
     vertical-align: middle;
   }

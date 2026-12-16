@@ -120,9 +120,6 @@ export const FieldInput: React.FC<Props> = ({
   const suggestionsList: SuggestionValue[] | null =
     !isLoading && !error && !hasUnresolvedDependency ? (data ?? null) : null;
 
-  // Two non-blocking weights (no red/danger, which would read as a block): warnings (yellow) need
-  // attention, hints (neutral) are routine guidance.
-
   // The query has come back clean (filled source, done loading, no error): only now is an empty or
   // stale result real rather than a passing state, so the settled hints/warnings gate on it.
   const isSettled =
@@ -682,7 +679,7 @@ const DictListFieldInput: React.FC<DictListProps> = ({
    * Returns a handler that removes item `index`, re-indexing the stored added-item paths.
    *
    * @param {number} index
-   * @returns void
+   * @returns {() => void}
    */
   const getOnDelete = (index: number) => () => {
     const newPaths: string[] = [];

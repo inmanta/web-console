@@ -28,6 +28,7 @@ export const ClipboardCopyButton: React.FC<Props> = ({
 }) => {
   const [copied, setCopied] = useState(false);
   const onClick = (event: React.MouseEvent) => {
+    // Keeps the click from reaching a clickable ancestor, such as a table row.
     event.stopPropagation();
     copy(value);
     setCopied(true);
