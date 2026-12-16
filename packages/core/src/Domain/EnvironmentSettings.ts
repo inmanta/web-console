@@ -100,14 +100,14 @@ export type EnumInputInfo = WithHandlers<string> & EnumDefinition;
 export type StrInputInfo = WithHandlers<string> & StrDefinition;
 
 /**
- * Why the JSON editor text of a dict setting can't become its draft value: the text isn't valid
- * JSON, or it holds values other than text, numbers and true/false.
+ * An error that blocks saving the JSON typed in the editor of a dict setting: the text isn't
+ * valid JSON, or it holds values other than text, numbers and true/false.
  */
 export type DictEditError = "invalidJson" | "disallowedValues";
 
 export type DictInputInfo = WithHandlers<Dict> &
   DictDefinition & {
-    /** Why the JSON typed in the dict editor can't be saved, or null when it can. */
+    /** The error that blocks saving the JSON typed in the dict editor, or null when there is none. */
     editError: DictEditError | null;
 
     setEditError: (editError: DictEditError | null) => void;
