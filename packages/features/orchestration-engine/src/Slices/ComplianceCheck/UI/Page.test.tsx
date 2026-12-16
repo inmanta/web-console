@@ -3,7 +3,7 @@ import { useLocation } from "react-router";
 import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { configureAxe } from "jest-axe";
-import { HttpResponse, http } from "msw";
+import { HttpResponse, delay, http } from "msw";
 import { Diff, DryRun, words, getFeatureRoutes } from "@inmanta/web-console-core";
 import { DesiredStateVersionStatus } from "@inmanta/web-console-core/Domain/DesiredStateVersion";
 import { SearchHelper } from "@inmanta/web-console-core/Routing/SearchHelper";
@@ -233,6 +233,89 @@ describe("ComplianceCheck page", () => {
       const results = await axe(document.body);
 
       expect(results).toHaveNoViolations();
+    });
+  });
+
+  describe("Switching reports", () => {
+    const newestReport = Mock.filteredDryRun;
+    const olderReport = Mock.dryRunWithoutContext;
+    const olderReportResources = resourcesShownByDefault.slice(0, 2);
+    const newestModelVersion = modelVersionResponse(DesiredStateVersionStatus.active).data[0];
+    const newestReportScopeText = `${Number(newestReport.total)} ${words("desiredState.complianceCheck.scope.resourcesOfTotal")(Number(newestModelVersion.total))}`;
+    const olderReportScopeText = `${Number(olderReport.total)} ${words("desiredState.complianceCheck.scope.resources")(Number(olderReport.total))}`;
+
+    const getScope = () =>
+      screen.getByRole("region", { name: words("desiredState.complianceCheck.scope.title") });
+
+    const selectOlderReport = async () => {
+      await findResourceListRows();
+      await waitFor(() => expect(getScope()).toHaveTextContent(newestReportScopeText));
+      await userEvent.click(screen.getByRole("button", { name: "ReportListSelect" }));
+      await userEvent.click(screen.getAllByRole("option")[1]);
+    };
+
+    const expectNewestReportWithoutPlaceholders = () => {
+      expect(getResourceListRows()).toHaveLength(resourcesShownByDefault.length);
+      expect(getScope()).toHaveTextContent(newestReportScopeText);
+      expect(
+        screen.queryByText(words("desiredState.complianceCheck.progress.loading"))
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByText(words("desiredState.compare.loading.resources"))
+      ).not.toBeInTheDocument();
+    };
+
+    beforeEach(() => {
+      server.use(
+        http.get(`/api/v2/dryrun/123/${newestReport.id}`, () =>
+          HttpResponse.json({ data: { ...Mock.reportResponse.data, summary: newestReport } })
+        )
+      );
+    });
+
+    test("GIVEN a report is shown WHEN another report is selected and loads fast THEN the previous report stays, scope included, until the new one replaces it, without loading placeholders", async () => {
+      server.use(
+        http.get(`/api/v2/dryrun/123/${olderReport.id}`, async () => {
+          await delay(100);
+
+          return HttpResponse.json({ data: { summary: olderReport, diff: olderReportResources } });
+        })
+      );
+      setup();
+
+      await selectOlderReport();
+
+      expectNewestReportWithoutPlaceholders();
+
+      await waitFor(() => expect(getResourceListRows()).toHaveLength(olderReportResources.length));
+      expect(getScope()).toHaveTextContent(olderReportScopeText);
+      expect(
+        screen.queryByText(words("desiredState.compare.loading.resources"))
+      ).not.toBeInTheDocument();
+    });
+
+    test("GIVEN a report is shown WHEN another report is selected and takes a while to load THEN the previous report stays without loading placeholders at first, then the selected report's scope shows, with its progress and diff loading", async () => {
+      server.use(
+        http.get(`/api/v2/dryrun/123/${olderReport.id}`, async () => {
+          await delay("infinite");
+        })
+      );
+      setup();
+
+      await selectOlderReport();
+      // The loading placeholders wait 300 ms from the switch; this checks halfway.
+      await new Promise((resolve) => setTimeout(resolve, 150));
+
+      expectNewestReportWithoutPlaceholders();
+
+      expect(
+        await screen.findByText(words("desiredState.compare.loading.resources"))
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("row", { selected: true })).not.toBeInTheDocument();
+      expect(getScope()).toHaveTextContent(olderReportScopeText);
+      expect(
+        screen.getByText(words("desiredState.complianceCheck.progress.loading"))
+      ).toBeInTheDocument();
     });
   });
 
