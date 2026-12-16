@@ -43,7 +43,6 @@ export function sanitizeAttributes(
       case "InterServiceRelation": {
         const value = formState[field.name];
 
-        // Convert empty string to null for InterServiceRelation fields
         sanitized[field.name] = value === "" ? null : value;
 
         return;

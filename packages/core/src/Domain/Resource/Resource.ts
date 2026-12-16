@@ -8,16 +8,6 @@ import { Order } from "@inmanta/web-console-core/Domain/Sort";
 import { ParsedNumber } from "@inmanta/web-console-core/Language";
 
 /**
- * --- General explanation of compound state ---
- * Old status field for resources had 1 big flaw which was that it hid information:
- * - Did it deploy successfully in the past?
- * - Is the intent correctly enforced?
- * In short, more information should be available about a resource now in comparison to before.
- * See {@link ResourceState} for details about resource state fields.
- * See {@link CompoundState} for details about the compound state values.
- */
-
-/**
  * Result of the last handler execution for a resource. More of a health check because it is not supposed to fail.
  *
  * - `failed → "FAILED"` — Something went wrong in the handler execution. This could be a communication error with a device or an uncaught exception in the handler code.

@@ -2,14 +2,8 @@
  * The English messages of the web-console core layer.
  */
 export const coreMessages = {
-  /**
-   * General text
-   */
   noData: "There is no data available to display.",
 
-  /**
-   * Error related text
-   */
   "error.authentication": (message: string) => `Authentication error: ${message}`,
   "error.response.unreachable": (status: number) =>
     `The server can't be reached (status ${status}).`,
@@ -20,9 +14,6 @@ export const coreMessages = {
   "error.response.endpoint": (message: string, method: string, path: string) =>
     `${message} (${method} ${path})`,
 
-  /**
-   * Inventory related text
-   */
   "inventory.form.suggestions.unknownVariable": (variables: string, supported: string) =>
     `Unknown variable(s) in the suggested values parameter name: ${variables}. Supported variables: ${supported}.`,
   "inventory.form.suggestions.unsupportedPath": (paths: string) =>
@@ -44,9 +35,6 @@ export const coreMessages = {
   "inventory.form.tabs.unknownKey": (fieldName: string, tabKey: string) =>
     `Field "${fieldName}" is assigned to tab "${tabKey}", which is not defined in the web_tabs entity annotation.`,
 
-  /**
-   * Login
-   */
   "login.title": "Log in to your account",
   "login.fallback.description":
     "The identity provider could not sign you in. You can retry, or use a local account.",

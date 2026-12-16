@@ -34,10 +34,6 @@ export const OrchestratorProvider = (commitHash: string = ""): OrchestratorProvi
     "features" | "extensions" | "version" | "edition" | "slices"
   > | null>(null);
 
-  /**
-   * Gets the commit hash of the application.
-   * @returns The commit hash of the application.
-   */
   function getCommitHash(): string {
     return commitHash;
   }
@@ -50,93 +46,47 @@ export const OrchestratorProvider = (commitHash: string = ""): OrchestratorProvi
     return features;
   }
 
-  /**
-   * Gets the extensions of the ServerStatus object.
-   * @private
-   *
-   * @returns The extensions of the ServerStatus object.
-   */
   function getExtensions(): string[] {
     return get().extensions.map((extension) => extension.name);
   }
 
-  /**
-   * Checks if an extension is enabled in the ServerStatus object.
-   * @private
-   *
-   * @param extension - The name of the extension.
-   * @returns True if the extension is enabled, false otherwise.
-   */
   function isExtensionEnabled(extension: Extension): boolean {
     return getExtensions().includes(extension);
   }
 
-  /**
-   * Checks if a feature is enabled in the ServerStatus object.
-   *
-   * @param featureSlice - The slice of the feature.
-   * @returns True if the feature is enabled, false otherwise.
-   */
   function isLicencedFeatureEnabled(featureSlice: Feature): boolean {
     return get().features.some(
       (feature) => feature.slice === featureSlice && feature.value === true
     );
   }
 
-  /**
-   * Checks if the "support" extension is enabled.
-   * @returns True if the "support" extension is enabled, false otherwise.
-   */
   function isSupportEnabled(): boolean {
     return isExtensionEnabled(EXTENSION_LIST.support);
   }
 
-  /**
-   * Checks if the "lsm" extension is enabled.
-   * @returns True if the "lsm" extension is enabled, false otherwise.
-   */
   function isLsmEnabled(): boolean {
     return isExtensionEnabled(EXTENSION_LIST.lsm);
   }
 
-  /**
-   * Checks if the "resource-discovery" feature is enabled.
-   * @returns True if the "resource-discovery" feature is enabled, false otherwise.
-   */
   function isResourceDiscoveryEnabled(): boolean {
     return isLicencedFeatureEnabled(FEATURE_LIST.resource);
   }
 
-  /**
-   * Checks if the "orderview"  is enabled.
-   * @returns True if the "orderview" is enabled, false otherwise.
-   */
   function isOrderViewEnabled(): boolean {
     return isLicencedFeatureEnabled(FEATURE_LIST.order);
   }
 
-  /**
-   * Checks if the "composer" feature is enabled.
-   * @returns True if the composer feature is enabled, false otherwise.
-   */
   function isComposerEnabled(): boolean {
     return isLicencedFeatureEnabled(FEATURE_LIST.composer);
   }
 
-  /**
-   * Gets the major version of the server.
-   * @returns The major version of the server.
-   */
   function getServerMajorVersion(): string {
     const serverStatus = get();
 
     return serverStatus.version.split(".")[0];
   }
 
-  /**
-   * Gets the full version of the server.
-   * @returns The full version of the server.
-   */
+  /** The server version without its `.dev` suffix. */
   function getServerVersion(): string {
     const fullVersion = get().version;
 
@@ -145,18 +95,10 @@ export const OrchestratorProvider = (commitHash: string = ""): OrchestratorProvi
       : fullVersion;
   }
 
-  /**
-   * Gets the edition of the server.
-   * @returns The edition of the server.
-   */
   function getEdition(): string {
     return get().edition;
   }
 
-  /**
-   * Gets the license information of the server.
-   * @returns The license information of the server, or undefined if not available.
-   */
   function getLicenseInformation(): StatusLicense | undefined {
     const serverStatus = get();
     const licenceInformation = serverStatus.slices.find(

@@ -5,9 +5,6 @@ import { Diagnostics } from "@inmanta/web-console-core/Domain/Diagnostics";
 import { CustomError, useGet } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * Return Signature of the useGetDiagnostics React Query
- */
 interface GetDiagnostics {
   useOneTime: (lookBehind: string) => UseQueryResult<Diagnostics, CustomError>;
 }

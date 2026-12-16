@@ -82,7 +82,7 @@ describe("substituteVariables", () => {
   });
 
   it("substitutes a field reference embedded in a larger value", () => {
-    // identity encoder mirrors the graphql path, which escapes the value itself.
+    // The identity encoder mirrors the graphql path, which escapes the value itself.
     expect(
       substituteVariables("%${form.site}%", { "form.site": "brussels" }, (raw) => raw)
     ).toEqual("%brussels%");

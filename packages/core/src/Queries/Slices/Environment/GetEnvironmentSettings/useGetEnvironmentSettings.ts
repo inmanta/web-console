@@ -3,9 +3,6 @@ import { EnvironmentSettings } from "@inmanta/web-console-core/Domain/Environmen
 import { useGetWithOptionalEnv } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * Return Signature of the useGetEnvironmentSettings React Query
- */
 interface GetEnvironmentSettings {
   useOneTime: (env?: string) => UseQueryResult<EnvironmentSettings, Error>;
 }

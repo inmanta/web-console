@@ -25,7 +25,6 @@ export const useDeleteCallback = (
   return useMutation({
     mutationFn: (id) => deleteFn(`/lsm/v1/callbacks/${encodeURIComponent(id)}`),
     onSuccess: () => {
-      //invalidate the get_callbacks query to update the list
       client.invalidateQueries({
         queryKey: getCallbackKey.root(),
       });

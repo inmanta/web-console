@@ -12,7 +12,6 @@ const parameters = (parameter_name: string): FormSuggestion => ({
   parameter_name,
 });
 
-// The values each (resolved) parameter name serves; assertions derive from this map.
 const parameterValues: Record<string, string[]> = {
   files_Connection: ["connection-1", "connection-2"],
   files_Router: ["router-1"],
@@ -83,7 +82,6 @@ describe("useSuggestedValues templated parameter names", () => {
       expect(router.current.data).toEqual(toSuggestions(parameterValues.files_Router))
     );
 
-    // One fetch per resolved name: no cross-contamination through a shared key.
     expect(requestedPaths.sort()).toEqual([
       "/api/v1/parameter/files_Connection",
       "/api/v1/parameter/files_Router",
@@ -145,17 +143,12 @@ describe("useSuggestedValues templated parameter names", () => {
       { initialProps: { context: {} as Record<string, string> } }
     );
 
-    // Simulate typing into the identifying-attribute field: several updates
-    // well within the debounce window.
     rerender({ context: { identifying_attribute: "R" } });
     rerender({ context: { identifying_attribute: "Ro" } });
     rerender({ context: { identifying_attribute: "Router" } });
 
-    // Nothing fired yet - the debounce window has not elapsed.
     expect(requestedPaths).toEqual([]);
 
-    // Once it settles, only the final name is fetched; the intermediate
-    // "R"/"Ro" values never reach the network.
     await waitFor(() => expect(requestedPaths).toEqual(["/api/v1/parameter/files_Router"]));
   });
 
@@ -166,7 +159,6 @@ describe("useSuggestedValues templated parameter names", () => {
       }).useOneTime()
     );
 
-    // Reported as a model error (distinct from a query/fetch error), never fetched.
     expect(result.current.modelError).toEqual(
       words("inventory.form.suggestions.unknownVariable")(
         "entity_typo",
@@ -207,7 +199,6 @@ describe("useSuggestedValues templated parameter names", () => {
   });
 });
 
-// Each environments node: attributes JSON (snake_case) projected via jsonpath.
 const environmentNodes = [
   { id: "env-1", candidate_attributes: { network_name: "nw-a" } },
   { id: "env-2", candidate_attributes: { network_name: "nw-b" } },
@@ -299,7 +290,6 @@ describe("useSuggestedValues graphql flavor", () => {
     );
 
     await waitFor(() => expect(result.current.data).not.toBeNull());
-    // Resolved from the active environment by the hook, not passed in by the caller.
     expect(sentQueries[0]).toContain(`environment: ${JSON.stringify(EnvironmentDetails.env.id)}`);
     expect(result.current.modelError).toBeNull();
   });
@@ -404,7 +394,6 @@ describe("useSuggestedValues graphql flavor", () => {
     );
 
     await waitFor(() => expect(result.current.data).not.toBeNull());
-    // `self` reads its own sub-tree; the form-root value is never used (no outward search).
     expect(sentQueries[0]).toContain('name: "self-level"');
     expect(sentQueries[0]).not.toContain("form-level");
   });

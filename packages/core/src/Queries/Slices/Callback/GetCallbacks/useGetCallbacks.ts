@@ -5,16 +5,10 @@ import { Callback } from "@inmanta/web-console-core/Domain/Callback";
 import { CustomError, useGet } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * interface of Response of the useGetCallbacks Query Call
- */
 interface Response {
   data: Callback[];
 }
 
-/**
- * Return Signature of the useGetCallbacks React Query
- */
 interface GetDesiredStates {
   useOneTime: () => UseQueryResult<Callback[], CustomError>;
 }

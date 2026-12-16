@@ -5,9 +5,6 @@ import { DesiredStateVersion } from "@inmanta/web-console-core/Domain/DesiredSta
 import { useGet } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * The response of the desired state endpoint.
- */
 interface Response {
   data: DesiredStateVersion[];
 }

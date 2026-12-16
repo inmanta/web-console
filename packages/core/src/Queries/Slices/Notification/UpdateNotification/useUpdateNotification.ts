@@ -50,7 +50,6 @@ export const useUpdateNotification = (
       await Promise.all(params.ids.map((id) => patch(`/api/v2/notification/${id}`, params.body)));
     },
     onSuccess: () => {
-      // Invalidate relevant queries based on origin
       queryClient.refetchQueries({
         queryKey: getNotificationsKey.slice(),
       });

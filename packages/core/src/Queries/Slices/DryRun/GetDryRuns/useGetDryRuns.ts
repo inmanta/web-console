@@ -5,16 +5,10 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { REFETCH_INTERVAL, useGet } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * Response interface for the dry runs API response
- */
 interface Response {
   data: DryRun[];
 }
 
-/**
- * Return signature of the useGetDryRuns React Query hook
- */
 interface GetDryRuns {
   useContinuous: (version: string) => UseQueryResult<DryRun[], Error>;
 }

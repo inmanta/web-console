@@ -35,9 +35,6 @@ interface HookResponse {
   metadata: Pagination.Metadata;
 }
 
-/**
- * Options for the useContinuous query.
- */
 interface UseContinuousOptions {
   /**
    * Keep the previous data visible while the next query loads (e.g. after a filter or page change),
@@ -47,9 +44,6 @@ interface UseContinuousOptions {
   keepPreviousData?: boolean;
 }
 
-/**
- * Options for the useInfiniteScroll query.
- */
 interface UseInfiniteScrollOptions {
   /**
    * Whether the query is allowed to run. Defaults to true.
@@ -57,9 +51,6 @@ interface UseInfiniteScrollOptions {
   enabled?: boolean;
 }
 
-/**
- * Return Signature of the useGetInstances React Query
- */
 interface GetInstance {
   useContinuous: (
     params: ServiceInstanceParams,
@@ -121,8 +112,8 @@ export const useGetInstances = (serviceName: string): GetInstance => {
       const sortArray = sort ? [sort.name, sort.order] : [];
 
       return useInfiniteQuery({
-        // Distinct from the useContinuous key: an infinite query caches an InfiniteData<pages> shape,
-        // so it must not share a cache entry with the plain useContinuous query.
+        // Prefixes "infinite": an infinite query caches InfiniteData, so it can't share the
+        // useContinuous cache entry.
         queryKey: getInstanceKey.list([
           "infinite",
           serviceName,
