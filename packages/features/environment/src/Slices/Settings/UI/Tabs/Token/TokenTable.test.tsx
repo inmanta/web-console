@@ -3,25 +3,15 @@ import { screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
-import { Token } from "@inmanta/web-console-core/Domain";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
+import { createRegisteredToken, getTimestampInDays } from "../../../Test/mockData";
 import { TokenTable } from "./TokenTable";
+// formatClientTypes and getShortJti are tested on fixed values in helpers.test.ts.
+import { formatClientTypes, getShortJti } from "./helpers";
 
 const datePresenter = new CustomDatePresenter();
-
-const makeToken = (overrides: Partial<Token> = {}): Token => ({
-  jti: "11111111-1111-1111-1111-111111111111",
-  created_by: "admin",
-  client_types: ["api"],
-  environment: null,
-  issued_at: "2026-07-04T10:00:00+00:00",
-  expires_at: null,
-  revoked_at: null,
-  last_used: null,
-  ...overrides,
-});
 
 describe("TokenTable", () => {
   const server = setupTestServer();
@@ -30,102 +20,145 @@ describe("TokenTable", () => {
   afterEach(() => server.resetHandlers());
   afterAll(() => server.close());
 
-  test("GIVEN no registered tokens THEN the empty view is shown", async () => {
-    server.use(http.get("/api/v2/environment_auth", () => HttpResponse.json({ data: [] })));
+  test("GIVEN an active token THEN its short id, creator, client types, expiry and status are shown", () => {
+    const expiresAt = getTimestampInDays(30);
+    const token = createRegisteredToken({
+      jti: "aaaaaaaa-1111-1111-1111-111111111111",
+      created_by: "alice",
+      client_types: ["api", "compiler"],
+      expires_at: expiresAt,
+    });
 
-    renderWithProviders(<TokenTable />);
+    renderWithProviders(<TokenTable tokens={[token]} />);
 
-    expect(await screen.findByLabelText("TokenTable-Empty")).toBeVisible();
+    const row = screen.getByLabelText(`token-row-${token.jti}`);
+    expect(within(row).getByText(getShortJti(token.jti))).toBeVisible();
+    expect(within(row).getByText("alice")).toBeVisible();
+    expect(within(row).getByText(formatClientTypes(token.client_types))).toBeVisible();
+    expect(within(row).getByText(datePresenter.get(expiresAt).relative)).toBeVisible();
+    expect(
+      within(row).queryByText(words("settings.tabs.token.expiringSoon"), { exact: false })
+    ).not.toBeInTheDocument();
+    expect(within(row).getByText(words("settings.tabs.token.status.active"))).toBeVisible();
+    expect(within(row).getByRole("button", { name: `revoke-${token.jti}` })).toBeEnabled();
   });
 
-  test("GIVEN registered tokens THEN they are listed with creator, client types and status", async () => {
-    const revokedAt = "2026-07-10T12:00:00+00:00";
-    const expiresAt = "2026-08-04T10:00:00+00:00";
-    server.use(
-      http.get("/api/v2/environment_auth", () =>
-        HttpResponse.json({
-          data: [
-            makeToken({
-              jti: "aaa",
-              created_by: "alice",
-              client_types: ["api", "compiler"],
-              expires_at: expiresAt,
-            }),
-            makeToken({ jti: "bbb", created_by: "bob", revoked_at: revokedAt }),
-          ],
-        })
-      )
+  test("GIVEN an active token that expires within 3 days THEN its expiry is shown as a warning", () => {
+    const expiresAt = getTimestampInDays(2);
+
+    renderWithProviders(<TokenTable tokens={[createRegisteredToken({ expires_at: expiresAt })]} />);
+
+    expect(screen.getByText(datePresenter.get(expiresAt).relative)).toBeVisible();
+    expect(
+      screen.getByText(words("settings.tabs.token.expiringSoon"), { exact: false })
+    ).toBeInTheDocument();
+  });
+
+  test("GIVEN a revoked token THEN its status shows when it was revoked and revoke is disabled", () => {
+    const revokedAt = getTimestampInDays(-1);
+    const token = createRegisteredToken({ revoked_at: revokedAt });
+
+    renderWithProviders(<TokenTable tokens={[token]} />);
+
+    const row = screen.getByLabelText(`token-row-${token.jti}`);
+    expect(within(row).getByText(words("settings.tabs.token.status.revoked"))).toBeVisible();
+    expect(within(row).getByText(datePresenter.get(revokedAt).relative)).toBeVisible();
+    expect(within(row).getByRole("button", { name: `revoke-${token.jti}` })).toBeDisabled();
+  });
+
+  test("GIVEN an expired token THEN it is shown as expired without a warning and can be revoked", () => {
+    const token = createRegisteredToken({ expires_at: getTimestampInDays(-1) });
+
+    renderWithProviders(<TokenTable tokens={[token]} />);
+
+    const row = screen.getByLabelText(`token-row-${token.jti}`);
+    expect(within(row).getByText(words("settings.tabs.token.status.expired"))).toBeVisible();
+    expect(
+      within(row).queryByText(words("settings.tabs.token.expiringSoon"), { exact: false })
+    ).not.toBeInTheDocument();
+    expect(within(row).getByRole("button", { name: `revoke-${token.jti}` })).toBeEnabled();
+  });
+
+  test("GIVEN the jti of the created token THEN only its row is marked as the new token", () => {
+    const createdToken = createRegisteredToken({ jti: "created" });
+    const otherToken = createRegisteredToken({ jti: "other" });
+    const createdTokenHint = words("settings.tabs.token.createdTokenHint");
+
+    renderWithProviders(
+      <TokenTable tokens={[createdToken, otherToken]} createdTokenJti={createdToken.jti} />
     );
 
-    renderWithProviders(<TokenTable />);
-
-    const activeRow = await screen.findByLabelText("token-row-aaa");
-    expect(within(activeRow).getByText("alice")).toBeVisible();
-    expect(within(activeRow).getByText("api, compiler")).toBeVisible();
-    expect(within(activeRow).getByText(words("settings.tabs.token.status.active"))).toBeVisible();
-    expect(within(activeRow).getByText(datePresenter.getFull(expiresAt))).toBeVisible();
-
-    const revokedRow = screen.getByLabelText("token-row-bbb");
-    expect(within(revokedRow).getByText(words("settings.tabs.token.status.revoked"))).toBeVisible();
-    expect(within(revokedRow).getByText(datePresenter.getFull(revokedAt))).toBeVisible();
-    expect(within(revokedRow).getByRole("button", { name: "revoke-bbb" })).toBeDisabled();
+    expect(
+      within(screen.getByLabelText("token-row-created")).getByText(createdTokenHint)
+    ).toBeInTheDocument();
+    expect(
+      within(screen.getByLabelText("token-row-other")).queryByText(createdTokenHint)
+    ).not.toBeInTheDocument();
   });
 
-  test("GIVEN a token WHEN revoke is confirmed THEN the revoke call is made and the list refreshes", async () => {
-    let revokedJti: string | null = null;
-    let tokens: Token[] = [makeToken({ jti: "ccc", created_by: "carol" })];
+  test("GIVEN a token WHEN revoke is confirmed THEN the dialog shows the token and the revoke call is made", async () => {
+    let revokedJti: string | undefined;
+    const token = createRegisteredToken({ jti: "cccccccc-1111", created_by: "carol" });
 
     server.use(
-      http.get("/api/v2/environment_auth", () => HttpResponse.json({ data: tokens })),
       http.delete("/api/v2/environment_auth/:jti", ({ params }) => {
-        revokedJti = params.jti as string;
-        tokens = [];
+        revokedJti = String(params.jti);
 
         return new HttpResponse(null, { status: 200 });
       })
     );
 
-    renderWithProviders(<TokenTable />);
+    renderWithProviders(<TokenTable tokens={[token]} />);
 
-    await userEvent.click(await screen.findByRole("button", { name: "revoke-ccc" }));
+    await userEvent.click(screen.getByRole("button", { name: `revoke-${token.jti}` }));
+
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByText(words("settings.tabs.token.revoke.title"))).toBeVisible();
+    expect(within(dialog).getByText(words("settings.tabs.token.revoke.description"))).toBeVisible();
+    expect(within(dialog).getByText(getShortJti(token.jti))).toBeVisible();
+    expect(within(dialog).getByText(formatClientTypes(token.client_types))).toBeVisible();
+    expect(within(dialog).getByText("carol")).toBeVisible();
+
+    await userEvent.click(within(dialog).getByRole("button", { name: "confirm-revoke" }));
+
+    await waitFor(() => expect(revokedJti).toBe(token.jti));
+  });
+
+  test("GIVEN a token WHEN the revoke call fails THEN its message is shown", async () => {
+    const token = createRegisteredToken();
+
+    server.use(
+      http.delete("/api/v2/environment_auth/:jti", () =>
+        HttpResponse.json({ message: "token not found" }, { status: 404 })
+      )
+    );
+
+    renderWithProviders(<TokenTable tokens={[token]} />);
+
+    await userEvent.click(screen.getByRole("button", { name: `revoke-${token.jti}` }));
     await userEvent.click(await screen.findByRole("button", { name: "confirm-revoke" }));
 
-    await waitFor(() => expect(revokedJti).toBe("ccc"));
-    expect(await screen.findByLabelText("TokenTable-Empty")).toBeVisible();
+    expect(await screen.findByText("token not found", { exact: false })).toBeVisible();
   });
 
   test("GIVEN a token WHEN revoke is cancelled THEN no revoke call is made", async () => {
-    let deleteCalled = false;
+    let isDeleteCalled = false;
+    const token = createRegisteredToken();
 
     server.use(
-      http.get("/api/v2/environment_auth", () =>
-        HttpResponse.json({ data: [makeToken({ jti: "ddd" })] })
-      ),
       http.delete("/api/v2/environment_auth/:jti", () => {
-        deleteCalled = true;
+        isDeleteCalled = true;
 
         return new HttpResponse(null, { status: 200 });
       })
     );
 
-    renderWithProviders(<TokenTable />);
+    renderWithProviders(<TokenTable tokens={[token]} />);
 
-    await userEvent.click(await screen.findByRole("button", { name: "revoke-ddd" }));
+    await userEvent.click(screen.getByRole("button", { name: `revoke-${token.jti}` }));
     await userEvent.click(await screen.findByRole("button", { name: words("cancel") }));
 
-    expect(screen.getByLabelText("token-row-ddd")).toBeVisible();
-    expect(deleteCalled).toBe(false);
-  });
-
-  test("GIVEN the list request fails THEN the error view is shown", async () => {
-    server.use(
-      http.get("/api/v2/environment_auth", () =>
-        HttpResponse.json({ message: "boom" }, { status: 500 })
-      )
-    );
-
-    renderWithProviders(<TokenTable />);
-
-    expect(await screen.findByLabelText("TokenTable-Failed")).toBeVisible();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(isDeleteCalled).toBe(false);
   });
 });
