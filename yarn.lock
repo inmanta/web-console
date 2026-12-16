@@ -2134,7 +2134,7 @@ __metadata:
     "@vitejs/plugin-react": "npm:^6.3.1"
     "@vitest/coverage-v8": "npm:^5.1.2"
     "@vitest/ui": "npm:^5.1.2"
-    cypress: "npm:^16.5.0"
+    cypress: "npm:^16.5.1"
     dependency-cruiser: "npm:^18.9.1"
     dotenv: "npm:^18.0.10"
     eslint: "npm:^10.2.1"
@@ -6677,9 +6677,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cypress@npm:^16.5.0":
-  version: 16.5.0
-  resolution: "cypress@npm:16.5.0"
+"cypress@npm:^16.5.1":
+  version: 16.5.1
+  resolution: "cypress@npm:16.5.1"
   dependencies:
     "@cypress/request": "npm:^4.0.0"
     "@cypress/xvfb": "npm:^1.2.4"
@@ -6721,7 +6721,7 @@ __metadata:
     yauzl: "npm:^3.3.1"
   bin:
     cypress: bin/cypress
-  checksum: 10/a58a73d88ff763d4fc418c55eaf934e5e42907391174a01801f2e92ecf373cae734bd029273b71930518d225eb6399e1947be056a8e8036f36973998a44c2d6a
+  checksum: 10/acc610f81e2eadfae5d80d6b2f38dd32d3e3905d140587b210e7322874dde2f6a951841b0084320cd16815e07013e98efb97a3292eb755813a10fb95f3198786
   languageName: node
   linkType: hard
 
