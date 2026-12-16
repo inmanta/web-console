@@ -28,7 +28,8 @@ export const ExpertBanner: React.FC = () => {
   });
 
   useEffect(() => {
-    setIsLoading(false); //changing it onSuccess doesn't necessarily mean that the expert mode is changed yet, the most reliable way is to check the value of the expert mode directly from the environmentHandler
+    // Stops loading once the environment reports the new mode; onSuccess fires before that.
+    setIsLoading(false);
   }, [expertModeEnabled]);
 
   return expertModeEnabled ? (

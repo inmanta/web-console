@@ -7,49 +7,33 @@ import { KeycloakAuthConfig } from "@inmanta/web-console-core/Auth/types";
 import { Spinner } from "@inmanta/web-console-ui/Components/Spinner";
 
 /**
- * KeycloakProvider component provides authentication functionality using Keycloak, by using Instance provider by 3rd party library and passing it to  our auth context implementation.
- * It's done in that manner as fetching the context has to be done one level lower that the provider itself.
+ * Passes the keycloak-js instance to our auth context. It renders inside ReactKeycloakProvider,
+ * because useKeycloak only reads the instance one level below that provider.
  */
 const KeycloakProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
   const { keycloak } = useKeycloak();
 
-  /**
-   * Get the username of the currently logged-in user.
-   * @returns  {string|null} The username of the currently logged-in user, or null if no user is logged in.
-   */
   const getUser = (): string | null => {
     return keycloak && keycloak.profile && keycloak.profile.username
       ? keycloak.profile.username
       : null;
   };
 
-  /**
-   * Log out the currently logged-in user.
-   */
   const logout = (): void => {
     keycloak.logout();
   };
 
-  /**
-   * Clear the token and initiate the Keycloak login flow.
-   */
   const login = (): void => {
     keycloak.clearToken();
     keycloak.login();
   };
 
-  /**
-   * Get the access token of the currently logged-in user.
-   * @returns {string|null} The access token of the currently logged-in user, or null if no user is logged in.
-   */
   const getToken = (): string | null => {
     return keycloak.token || null;
   };
   const isDisabled = () => !getUser();
 
-  // The legacy Keycloak provider (implicit flow, login-required) does not support the
-  // database local login fallback. Deployments that need it should migrate to the
-  // generic OIDC provider (method "oidc-generic").
+  // Has no database local login fallback; deployments that need it use "oidc-generic".
   const isDatabaseSession = () => false;
 
   useEffect(() => {

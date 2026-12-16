@@ -34,36 +34,14 @@ export const LoginPageComponent: React.FC<Props> = ({ submitButtonText }) => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
-  /**
-   * Handle the change of the username input field.
-   * @param {React.FormEvent<HTMLInputElement>} _event - The event object.
-   * @param {string} value - The current value of the input field.
-   *
-   * @returns {void}
-   */
   const handleUsernameChange = (_event: React.FormEvent<HTMLInputElement>, value: string): void => {
     setUsername(value);
   };
 
-  /**
-   * Handle the change of the password input field.
-   * @param {React.FormEvent<HTMLInputElement>} _event The event object.
-   * @param {string} value The current value of the input field.
-   *
-   * @returns {void}
-   */
   const handlePasswordChange = (_event: React.FormEvent<HTMLInputElement>, value: string): void => {
     setPassword(value);
   };
 
-  /**
-   * Handles the submission of the login form.
-   *
-   * This function is responsible for preventing the default form submission behavior and then calling the mutate function with the current username and password.
-   * @param {React.FormEvent<HTMLFormElement> | React.MouseEvent<HTMLButtonElement, MouseEvent>} event - The event that triggered the form submission.
-   *
-   * @returns {void} A Promise that resolves when the operation is complete.
-   */
   const handleSubmit = (
     event: React.FormEvent<HTMLFormElement> | React.MouseEvent<HTMLButtonElement, MouseEvent>
   ): void => {
