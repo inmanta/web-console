@@ -25,7 +25,7 @@ interface Props {
  *
  * @props {Props} props - The props of the component.
  *  @prop {Pick<FlatEnvironment, "id" | "name">} environment - The environment to clear or delete.
- *  @prop {DangerZoneAction} action - Whether the form clears or deletes the environment.
+ *  @prop {DangerZoneAction} action - The action the form runs: clear or delete the environment.
  * @returns {React.FC<Props>} The confirmation form.
  */
 export const ConfirmationForm: React.FC<Props> = ({ environment, action }) => {

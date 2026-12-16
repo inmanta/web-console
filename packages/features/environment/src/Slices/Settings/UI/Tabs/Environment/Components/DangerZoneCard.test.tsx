@@ -16,8 +16,7 @@ import { DangerZoneAction } from "../types";
 import { DangerZoneCard } from "./DangerZoneCard";
 
 /**
- * Renders the current router location so navigation triggered by the component under test can be
- * asserted (pathname and search are exposed separately to keep assertions precise).
+ * Renders the current pathname and search, to assert navigation.
  */
 const LocationView = () => {
   const location = useLocation();

@@ -34,8 +34,8 @@ interface Props {
 
 /**
  * The Danger zone card of the Environment tab: clear or delete the environment, each after typing
- * its name in a confirmation dialog. A protected environment can't be cleared or deleted, so the
- * card then disables both buttons and links to the protection setting in the Configuration tab.
+ * its name in a confirmation dialog. For a protected environment, it disables both buttons and
+ * links to the protection setting in the Configuration tab.
  *
  * @props {Props} props - The props of the component.
  *  @prop {Pick<FlatEnvironment, "id" | "name">} environment - The environment to clear or delete.
@@ -133,8 +133,8 @@ export const DangerZoneCard: React.FC<Props> = ({ environment }) => {
   );
 };
 
-// PatternFly has no danger variant for a card, so this sets the card's own border and title
-// colors to the danger tokens. Tied to the PatternFly 6 card variable names.
+// Colors the card's border and title with the danger tokens; PatternFly 6 cards have no danger
+// variant.
 const DangerCard = styled(Card)`
   --pf-v6-c-card--BorderColor: var(--pf-t--global--border--color--status--danger--default);
   --pf-v6-c-card__title-text--Color: var(--pf-t--global--text--color--status--danger--default);
