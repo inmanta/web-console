@@ -45,6 +45,7 @@ export const CreateEnvironmentForm: React.FC<Props> = ({ projects, ...props }) =
         return { data: [...oldData, data.data] };
       };
 
+      // Adds the env to the cached lists before navigating: the new env's page crashes without it.
       client.setQueryData(getEnvironmentsKey.list([{ hasDetails: true }]), dataUpdater);
       client.setQueryData(getEnvironmentsKey.list([{ hasDetails: false }]), dataUpdater);
       client.setQueryData(

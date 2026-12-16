@@ -40,6 +40,7 @@ export const EditForm: React.FC<Props> = ({ service, instance }) => {
 
   const isStrictEnforcement = service.strict_modifier_enforcement ?? false;
 
+  // "v2" starts from all original attributes, as the PUT sends them all: read-only ones show disabled.
   const formApiVersion = isStrictEnforcement ? "v2" : "v1";
 
   const mutationOptions = { onError, onSuccess: () => redirectToInstance(instance) };

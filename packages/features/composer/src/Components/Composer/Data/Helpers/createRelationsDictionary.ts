@@ -132,6 +132,7 @@ const addEmbeddedRelations = (
     if (!dict[entityKey]) {
       dict[entityKey] = {};
     }
+    // Keeps the first child-to-parent rules: embedded entities sharing a type key don't widen them.
     if (!dict[entityKey][parentName]) {
       dict[entityKey][parentName] = childToParentRules;
     }

@@ -16,6 +16,7 @@ const axe = configureAxe({
   },
 });
 
+// Written out, not built with formatLocation, which is what these tests check.
 const firstErrorLocationText = "./main.cf:29:4";
 const secondErrorLocationText = "./other.cf:12:1";
 

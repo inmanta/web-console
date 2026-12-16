@@ -131,6 +131,7 @@ export const ServiceInstanceForm: React.FC<Props> = ({
   const [formState, setFormState] = useState(
     getFormState(fields, apiVersion, originalAttributes, isEdit)
   );
+  // Keeps the original attributes apart from new ones, to decide which inputs are disabled.
   const [originalState] = useState(getFormState(fields, apiVersion, originalAttributes, isEdit));
 
   const [shouldPerformCancel, setShouldCancel] = useState(false);

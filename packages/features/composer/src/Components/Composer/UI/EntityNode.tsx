@@ -107,6 +107,7 @@ export const EntityNode: React.FC<NodeProps<EntityNodeType>> = ({ id, data, sele
 
   const messagesId = `entity-${id}-problems`;
   const showsProblems = validationMessages.length > 0 && !shape.isMarkedForDeletion;
+  // Places tooltips below a selected card: its toolbar sits above it.
   const tooltipPlacement: OverflowTooltipPlacement = {
     anchorRef: cardRef,
     position: selected ? "bottom" : "top",

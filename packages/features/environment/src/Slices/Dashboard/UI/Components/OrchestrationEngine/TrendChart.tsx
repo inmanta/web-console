@@ -63,6 +63,7 @@ export const TrendChart: React.FC<Props> = ({
   }, []);
 
   const domainMax = max === 0 ? 1 : max;
+  // Adds 10% headroom above the peak; the axis tick still labels the real max.
   const yAxisDomainMax = domainMax * 1.1;
   const lastIndex = Math.max(data.length - 1, 0);
   const chartData: Datum[] = data.map((value, index) => ({

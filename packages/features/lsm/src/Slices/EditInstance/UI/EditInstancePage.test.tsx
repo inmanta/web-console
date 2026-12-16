@@ -44,6 +44,7 @@ const axe = configureAxe({
   },
 });
 
+// Disables duplicate-id-aria: the fixture repeats ids. TODO: fix the test data.
 const axeLimited = configureAxe({
   rules: {
     // disable landmark rules when testing isolated components.

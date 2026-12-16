@@ -73,6 +73,7 @@ export const TriggerDryRunAction: React.FC<Props> = ({
     selectedReportIdRef.current = selectedReportId;
   }, [selectedReportId]);
 
+  // Created on click, so it holds that click's page and selection; the ref holds the current one.
   const createShowDryRunReport = () => {
     const openDryRunReport = createOpenDryRunReport();
 

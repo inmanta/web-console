@@ -99,6 +99,7 @@ export const LogViewerComponent: React.FC<LogViewerProps> = ({ logs, defaultSele
 
   const handlePauseResume = () => {
     if (isPaused) {
+      // Ignores the scroll events of the resume's own jump to the bottom, which would pause again.
       isManualResume.current = true;
       setTimeout(() => {
         isManualResume.current = false;

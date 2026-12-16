@@ -838,6 +838,7 @@ export class ServiceEntityShape {
         return false;
       };
 
+      // Checks only top-level required fields; nested details are left to the full form.
       const hasMissingRequiredValues = fields.some((field) => {
         if (field.isOptional) {
           return false;

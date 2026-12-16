@@ -139,6 +139,7 @@ describe("ResourcesCard", () => {
 
     setup();
 
+    // Waits on the value first: the fallback tone is also success, so this proves the fixture was read.
     await within(screen.getByTestId("stat-tile-success")).findByText("3");
 
     expect(screen.getByTestId("resource-manager-title-icon")).toHaveAttribute(

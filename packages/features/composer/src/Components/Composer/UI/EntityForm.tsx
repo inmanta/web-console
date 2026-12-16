@@ -41,6 +41,7 @@ export const EntityForm: React.FC<Props> = ({ activeShape, isDisabled }) => {
   const [isDirty, setIsDirty] = useState(false);
   const [currentShapeId, setCurrentShapeId] = useState<string | null>(null);
 
+  // Leaves out formState: auto-save replaces canvasState on every edit, so it is already live.
   const suggestionVariables: SuggestionVariables = useMemo(
     () => activeShape.getSuggestionVariables(canvasState),
     [activeShape, canvasState]

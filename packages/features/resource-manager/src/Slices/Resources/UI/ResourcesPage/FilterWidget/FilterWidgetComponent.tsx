@@ -42,6 +42,7 @@ export const FilterWidgetComponent: React.FC<FilterWidgetComponentProps> = ({
     setFilter
   );
 
+  // Sets disregardDefault, which turns off the default !orphaned status filter.
   const handleStatusChange = (statuses: string[]) => {
     setStrings("status", statuses, { disregardDefault: true });
   };

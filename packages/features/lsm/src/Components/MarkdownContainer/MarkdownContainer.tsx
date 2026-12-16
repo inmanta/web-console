@@ -100,12 +100,14 @@ export const MarkdownContainer: React.FC<Props> = ({
 
     const result = md.render(text);
 
+    // Also re-renders on a new `md`, so new stateTransferDefaults apply when `text` is unchanged.
     if (text !== lastProcessedText.current || md !== lastProcessedMd.current) {
       lastProcessedText.current = text;
       lastProcessedMd.current = md;
       container.innerHTML = result;
     }
 
+    // Runs outside the check above, so toggling disableStateTransfer alone still applies.
     container
       .querySelectorAll<HTMLButtonElement>(".pf-v6-c-button[data-setstate-content]")
       .forEach((button) => {

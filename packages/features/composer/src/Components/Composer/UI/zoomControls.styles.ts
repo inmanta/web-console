@@ -75,6 +75,7 @@ export const ZoomControlsStrip = styled.div`
   container: zoom-strip / inline-size;
   z-index: 10;
 
+  // Breakpoints sit just above the toolbar's width at each step (about 30.5, 23 and 17rem).
   @container zoom-strip (max-width: 31rem) {
     .zoom-slider {
       display: none;

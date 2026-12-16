@@ -139,6 +139,7 @@ describe("OrchestrationEngineCard", () => {
 
     renderWithProviders(<OrchestrationEngineCard />);
 
+    // Waits on the count first: the fallback tone is also success, so this proves the fixture was read.
     await expectStat("compiles", "142", words("dashboard.orchestrationEngine.stats.compiles"));
 
     expect(screen.getByTestId("orchestration-engine-title-icon")).toHaveAttribute(

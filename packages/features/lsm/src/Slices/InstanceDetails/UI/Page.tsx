@@ -118,6 +118,7 @@ export const Page: React.FC = () => {
     }
   }, [selectedVersion, initialVersion]);
 
+  // Waits for the version from the URL: an empty version would load the wrong logs first.
   if (initialVersion === "-1") {
     return null;
   }

@@ -60,6 +60,8 @@ export const ConfirmationForm: React.FC<Props> = ({ environment, type }) => {
 
       closeModal();
 
+      // Filters the render snapshot: the await above doesn't refresh allEnvironments.
+      // Opens a surviving env to skip the Provider's missing-env bounce; with none, the Provider toasts.
       const remaining = allEnvironments.filter((env) => env.id !== environment.id);
 
       if (remaining.length > 0) {

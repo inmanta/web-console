@@ -110,6 +110,7 @@ const StyledFormGroup = styled(FormGroup)`
   --pf-v6-c-form--m-horizontal__group-label--md--GridColumnWidth: 16rem;
 `;
 
+// Zeroes the label column of UnitFormInput's own empty-label FormGroup, which shows as blank space.
 const UnlabeledFlexItem = styled(FlexItem)`
   --pf-v6-c-form--m-horizontal__group-label--md--GridColumnWidth: 0px;
 `;

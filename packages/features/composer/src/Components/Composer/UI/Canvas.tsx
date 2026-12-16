@@ -507,6 +507,7 @@ const CanvasContainer = styled.div`
   width: calc(100% - ${LEFT_SIDEBAR_WIDTH + RIGHT_SIDEBAR_WIDTH}px);
   height: 100%;
 
+  // Hides the outline: the wrapper is only focused from code, after the focused card is removed.
   &:focus {
     outline: none;
   }

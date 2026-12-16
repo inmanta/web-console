@@ -74,6 +74,7 @@ describe("LatestCompileReportsPanel", () => {
 
     setup();
 
+    // Waits on the row first: the icon starts on a fallback tone, so this proves the fixture was read.
     await screen.findAllByText("message");
 
     expect(screen.getByTestId("compile-reports-title-icon")).toHaveAttribute(

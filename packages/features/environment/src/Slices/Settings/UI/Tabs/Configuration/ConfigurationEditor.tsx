@@ -45,6 +45,7 @@ function reducer(
         delete copy[state.resetedValueName];
       }
 
+      // Merges twice because `merge` mutates its target: into a cloned payload, then into a fresh object.
       const mergedSettings = merge(
         {},
         merge(JSON.parse(JSON.stringify(payload)) as EnvironmentSettings.ValuesMap, copy)
@@ -68,6 +69,7 @@ function reducer(
  * @returns The Environment Settings tab
  */
 export const ConfigurationEditor: React.FC<Props> = ({ settings: { settings, definition } }) => {
+  // Uses a reducer: setting this state from an effect that depends on it re-renders endlessly.
   const [state, dispatch] = useReducer(reducer, {
     settings: settings,
     resetedValueName: "",

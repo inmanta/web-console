@@ -52,6 +52,7 @@ export const average = (values: (number | null)[] | undefined): number | null =>
     : nonNull.reduce((sum, value) => sum + value, 0) / nonNull.length;
 };
 
+// Keeps the V1 dashboard's density: 15 datapoints over 7 days.
 const DATAPOINTS_PER_DAY = 15 / 7;
 
 export const deriveNbDatapoints = (days: number): number => Math.round(days * DATAPOINTS_PER_DAY);

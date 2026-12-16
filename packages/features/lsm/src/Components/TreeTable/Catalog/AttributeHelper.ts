@@ -59,6 +59,7 @@ export class CatalogAttributeHelper implements AttributeHelper {
       });
     }
 
+    // Sorts here, not in the table: see #5030.
     return Object.keys(entries)
       .sort()
       .reduce((acc, key) => {

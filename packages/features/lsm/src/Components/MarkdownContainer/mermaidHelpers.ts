@@ -207,6 +207,8 @@ export function renderMermaidBlocks(
       addDownloadToolbar(block);
     };
 
+    // Activates the block once the SVG is in: a toolbar added earlier gets wiped by Mermaid's innerHTML.
+    // Both this observer and run() below can fire; addDownloadToolbar's guard dedupes them.
     const blockObserver = new MutationObserver((_mutations, obs) => {
       if (block.classList.contains("mermaid-error")) {
         obs.disconnect();
@@ -227,6 +229,7 @@ export function renderMermaidBlocks(
         if (runPromise && typeof runPromise.then === "function") {
           runPromise
             .then(() => {
+              // Keeps the observer alive when run() resolves before Mermaid has written the SVG.
               if (block.querySelector("svg")) {
                 blockObserver.disconnect();
                 activateBlock();
