@@ -6,31 +6,19 @@ import type {} from "@inmanta/web-console-ui/messages";
  * The English messages of the shell: the app frame, the header, the sidebar, login and the pages of the shell.
  */
 export const shellMessages = {
-  /**
-   * Error related text
-   */
   "notFound.title": "404: We couldn't find that page",
   "notFound.home": "Go home",
 
-  /**
-   * Features loaded at runtime
-   */
   "runtimeFeatures.versionMismatch.title": (id: string) => `${id} version mismatch`,
   "runtimeFeatures.versionMismatch.message": (id: string, version: string, appVersion: string) =>
     `The ${id} is version ${version}, but the web console is version ${appVersion}, so the ${id} isn't available. Install the ${id} of version ${appVersion}.`,
 
-  /**
-   * Dashboard
-   */
   "dashboard.documentation.tooltip": "Documentation",
   "dashboard.apiActions.tooltip": "Developer Tools",
   "dashboard.apiActions.restApi": "REST API / Swagger",
   "dashboard.status_page.tooltip": "Status page",
   "dashboard.notifications.tooltip": "Show notifications",
 
-  /**
-   * Environment controls
-   */
   "environment.resume.button": "Resume",
   "environment.halt.button": "STOP",
   "environment.resume.tooltip": "Resume all halted operations in the current environment",
@@ -44,9 +32,6 @@ export const shellMessages = {
   "environment.resume.details":
     "Are you sure you want to resume all operations in the current environment?",
 
-  /**
-   * Environment switcher
-   */
   "environmentSwitcher.environments": "Environments",
   "environmentSwitcher.search.placeholder": "Search by name or project",
   "environmentSwitcher.create.button": "Create new environment",
@@ -54,9 +39,6 @@ export const shellMessages = {
   "environmentSwitcher.noEnvironments": "No environments available",
   "environmentSwitcher.signedInAs": "Signed in as: ",
 
-  /**
-   * Manage projects
-   */
   "manageProjects.title": "Manage projects",
   "manageProjects.description":
     "Projects group related environments. Deleting a project is permanent.",
@@ -73,23 +55,14 @@ export const shellMessages = {
   "manageProjects.delete.confirm.warning": "This action cannot be undone.",
   "manageProjects.close.button": "Close",
 
-  /**
-   * Page frame
-   */
   "pageFrame.noEnvironments.toast.title": "No environments available",
   "pageFrame.noEnvironments.toast.message": "You were redirected to create an environment.",
 
-  /**
-   * Navigation related text
-   */
   "navigation.environment": "Environment",
   "navigation.lifecycleServiceManager": "Lifecycle Service Manager",
   "navigation.resourceManager": "Resource Manager",
   "navigation.orchestrationEngine": "Orchestration Engine",
 
-  /**
-   * Status
-   */
   "status.title": "Orchestrator Status",
   "status.route.label": "Status",
   "status.description":
@@ -100,9 +73,6 @@ export const shellMessages = {
   "status.supportArchive.action.downloading.error":
     "Something went wrong with downloading the support archive",
 
-  /**
-   * Notification
-   */
   "notification.read": "Mark as read",
   "notification.unread": "Mark as unread",
   "notification.center.title": "Notification Center",
@@ -120,14 +90,8 @@ export const shellMessages = {
   "notification.drawer.clearAll": "Clear all",
   "notification.drawer.clear": "Clear",
 
-  /**
-   * Common
-   */
   "common.environment.select": "Select an environment",
 
-  /**
-   * Login
-   */
   "login.subtitle": "Enter your credentials",
   "login.login": "Log in",
 };

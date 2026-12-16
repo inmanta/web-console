@@ -70,7 +70,7 @@ export const Drawer: React.FC<Props> = ({ onClose, isDrawerOpen, drawerRef }) =>
       }
     };
 
-    // Defer event listener attachment to prevent race condition with opening click
+    // Attaches the listener after this tick, so the opening click doesn't close the drawer.
     const timeoutId = setTimeout(() => {
       document.addEventListener("click", close);
     }, 0);

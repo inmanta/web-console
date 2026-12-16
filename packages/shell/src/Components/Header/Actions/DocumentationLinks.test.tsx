@@ -35,10 +35,8 @@ describe("DocumentationLinks", () => {
         </DependencyProvider>
       </MemoryRouter>
     );
-    // Documentation link
     const docLink = screen.getByRole("link", { name: "documentation link" });
     expect(docLink).toHaveAttribute("href", DOC_LINK);
-    // REST API link is no longer rendered by DocumentationLinks
     expect(screen.queryByLabelText("general API link")).not.toBeInTheDocument();
   });
 
@@ -53,11 +51,9 @@ describe("DocumentationLinks", () => {
         </DependencyProvider>
       </MemoryRouter>
     );
-    // Documentation link
     const docLink = screen.getByRole("link", { name: "documentation link" });
     expect(docLink).toHaveAttribute("href", DOC_LINK);
     expect(docLink).toHaveAttribute("rel", "noopener noreferrer");
-    // REST API link is no longer rendered by DocumentationLinks
     expect(screen.queryByLabelText("general API link")).not.toBeInTheDocument();
   });
 });

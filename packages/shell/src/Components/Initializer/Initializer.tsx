@@ -7,9 +7,7 @@ import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 
 /**
- * Initializer component
- *
- * It handles different states of the server status and environments data fetching (loading, error, success)
+ * Handles different states of the server status and environments data fetching (loading, error, success)
  * and renders the appropriate UI for each state. Once the server status is known, it loads the
  * features the app loads at runtime, and only renders the pages when they are loaded.
  *
@@ -28,7 +26,8 @@ export const Initializer: React.FC<React.PropsWithChildren<unknown>> = ({ childr
     if (serverStatus.data) {
       orchestratorProvider.setAllFeatures(serverStatus.data);
       document.title = serverStatus.data.product;
-      setIsInitialized(true); // This is used to sync the component rendering with updating hooks
+      // orchestratorProvider is not React state; this re-renders once it has the features.
+      setIsInitialized(true);
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps

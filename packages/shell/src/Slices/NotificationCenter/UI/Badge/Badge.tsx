@@ -90,27 +90,9 @@ const getVariantFromNotifications = (
   return NotificationBadgeVariant.read;
 };
 
-/**
- * Checks if a notification is both unread and has error severity.
- *
- * @param {PartialNotification} notification - The notification to check
- * @returns {boolean} True if the notification is unread and has error severity
- */
 const isUnreadError = (notification: PartialNotification) =>
   isUnread(notification) && isError(notification);
 
-/**
- * Checks if a notification has error severity.
- *
- * @param {PartialNotification} notification - The notification to check
- * @returns {boolean} True if the notification has error severity
- */
 const isError = (notification: PartialNotification) => notification.severity === "error";
 
-/**
- * Checks if a notification is unread.
- *
- * @param {PartialNotification} notification - The notification to check
- * @returns {boolean} True if the notification is unread
- */
 const isUnread = (notification: PartialNotification) => notification.read === false;
