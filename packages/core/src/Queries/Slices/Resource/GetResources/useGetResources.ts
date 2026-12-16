@@ -27,9 +27,6 @@ export interface GetResourcesResponse {
   handlers: Handlers;
 }
 
-/**
- * Return signature of the useGetResources React Query hook
- */
 interface GetResources {
   useContinuous: () => UseQueryResult<GetResourcesResponse, Error>;
 }

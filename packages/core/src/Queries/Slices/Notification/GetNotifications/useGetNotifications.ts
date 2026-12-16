@@ -38,9 +38,6 @@ export interface GetNotificationsParams {
   currentPage: CurrentPage;
 }
 
-/**
- * Interface for the raw API response body containing notification data and pagination info
- */
 interface ResponseBody {
   data: Notification[];
   links: Pagination.Links;
@@ -54,9 +51,6 @@ export interface NotificationResponse extends ResponseBody {
   handlers: Pagination.Handlers;
 }
 
-/**
- * Return Signature of the useGetInstance React Query
- */
 interface GetNotifications {
   useContinuous: () => UseQueryResult<NotificationResponse, CustomError>;
 }
@@ -65,8 +59,7 @@ interface GetNotifications {
  * React Query hook for fetching notifications.
  *
  * @param {GetNotificationsParams} params - Parameters for fetching notifications
- * @param {UseQueryOptions} options - Additional options for the query
- * @returns {UseQueryResult} A query result containing notifications data or an error
+ * @returns {GetNotifications} An object with `useContinuous`, which polls the notifications
  */
 export const useGetNotifications = (params: GetNotificationsParams): GetNotifications => {
   const { environmentHandler } = useContext(DependencyContext);
@@ -76,7 +69,7 @@ export const useGetNotifications = (params: GetNotificationsParams): GetNotifica
   return {
     useContinuous: () =>
       useQuery({
-        // The filter stays an object in the key, so the same value on different fields
+        // Keeps the filter as an object in the key, so the same value on different fields
         // (title "abc", message "abc") gets a different key.
         queryKey: getNotificationsKey.list([...Object.values(params), env]),
         refetchInterval: (query) => (query.state.error ? false : REFETCH_INTERVAL),

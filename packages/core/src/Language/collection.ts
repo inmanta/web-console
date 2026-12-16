@@ -56,7 +56,6 @@ export const cloneDeep = <T>(value: T): T => {
     }
   }
 
-  // Fallback for JSON-compatible data structures
   return JSON.parse(JSON.stringify(value));
 };
 
@@ -75,7 +74,6 @@ export const isEqual = (a: unknown, b: unknown): boolean => {
     return a === b;
   }
 
-  // Dates
   if (a instanceof Date && b instanceof Date) {
     return a.getTime() === b.getTime();
   }
@@ -84,7 +82,6 @@ export const isEqual = (a: unknown, b: unknown): boolean => {
     return false;
   }
 
-  // Arrays
   if (Array.isArray(a) || Array.isArray(b)) {
     if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) {
       return false;
@@ -99,7 +96,6 @@ export const isEqual = (a: unknown, b: unknown): boolean => {
     return true;
   }
 
-  // Plain objects
   const aObj = a as Record<string, unknown>;
   const bObj = b as Record<string, unknown>;
 
@@ -139,7 +135,6 @@ export const merge = <T extends Record<string, unknown>, S extends Record<string
   for (const [key, value] of Object.entries(source)) {
     const existing = targetObj[key];
 
-    // Deep-merge arrays by index, similar to lodash.merge
     if (Array.isArray(value) && Array.isArray(existing)) {
       const maxLength = Math.max(existing.length, value.length);
       const mergedArray: unknown[] = [];
@@ -151,7 +146,6 @@ export const merge = <T extends Record<string, unknown>, S extends Record<string
         if (fromSource === undefined) {
           mergedArray[index] = cloneDeep(fromTarget);
         } else if (isPlainObject(fromTarget) && isPlainObject(fromSource)) {
-          // Merge objects at the same index
           const clone = cloneDeep(fromTarget) as Record<string, unknown>;
 
           mergedArray[index] = merge(clone, fromSource as Record<string, unknown>);

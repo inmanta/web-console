@@ -54,12 +54,8 @@ export const server = setupTestServer(
 );
 
 describe("useGetInstanceWithRelations", () => {
-  // Establish API mocking before all tests.
   beforeAll(() => server.listen());
-  // Reset any request handlers that we may add during the tests,
-  // so they don't affect other tests.
   afterEach(() => server.resetHandlers());
-  // Clean up after the tests are finished.
   afterAll(() => server.close());
   test("if the fetched instance has referenced instance(s), then query will return the given instance with that related instance(s)", async () => {
     const { result } = renderHookWithProviders(() =>

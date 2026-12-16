@@ -5,16 +5,10 @@ import { Fact } from "@inmanta/web-console-core/Domain/Fact";
 import { useGet, REFETCH_INTERVAL } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * Result interface for the resource facts API response
- */
 interface Result {
   data: Fact[];
 }
 
-/**
- * Return signature of the useGetResourceFacts React Query hook
- */
 interface GetResourceFacts {
   useContinuous: (resourceId: string) => UseQueryResult<Fact[], Error>;
 }

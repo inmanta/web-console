@@ -3,9 +3,8 @@
  *
  * Every quantity kind is stored as a table of canonical, case-sensitive unit codes mapped to a
  * `factor`: how many of the kind's smallest representable unit one of that code is worth. Factors
- * are always exact (safe) integers, including for `duration` (expressed in nanoseconds) — later
- * phases that compare or divide factors can use plain integer arithmetic instead of tolerance
- * checks on floats.
+ * are always exact (safe) integers, including for `duration` (expressed in nanoseconds), so
+ * comparing or dividing factors needs no float tolerance.
  */
 
 export type UnitKind = "size" | "bitrate" | "byterate" | "duration";
@@ -99,12 +98,15 @@ export function factorOf(kind: UnitKind, code: string): number | undefined {
   return table.metric![code] ?? table.iec![code];
 }
 
-/** The unit's scale family, or `undefined` if `code` doesn't belong to `kind`. */
+/**
+ * The unit's scale family, or `undefined` if `code` doesn't belong to `kind` or the kind has no
+ * scale families (duration).
+ */
 export function familyOf(kind: UnitKind, code: string): UnitFamily | undefined {
   const table = CATALOGUE[kind];
 
   if (table.ladder) {
-    return undefined; // duration units have no family — scales don't apply to this kind
+    return undefined;
   }
   if (code === table.base) {
     return "base";
@@ -125,8 +127,7 @@ export function isBaseUnit(kind: UnitKind, code: string): boolean {
 
 /**
  * Looks up a unit code across every kind. Codes are unique across the whole catalogue, so the
- * result is unambiguous. Returns `undefined` for an unrecognized code — the caller (Phase 1-b's
- * `resolveUnitConfig`) is responsible for the graceful-degradation fallback the spec requires.
+ * result is unambiguous. Returns `undefined` for an unrecognized code.
  */
 export function findUnit(code: string): ResolvedUnit | undefined {
   const kinds: UnitKind[] = ["size", "bitrate", "byterate", "duration"];
@@ -138,8 +139,6 @@ export function findUnit(code: string): ResolvedUnit | undefined {
       continue;
     }
 
-    // Duration units have no family (`familyOf` returns undefined) — treat them as "base"
-    // since scales don't restrict anything for this kind.
     const family: UnitFamily = kind === "duration" ? "base" : (familyOf(kind, code) ?? "base");
 
     return { kind, code, family, factor };

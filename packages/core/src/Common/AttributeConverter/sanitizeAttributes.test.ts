@@ -31,7 +31,7 @@ test("GIVEN sanitizeAttributes WHEN passed boolean field with default value fals
   };
 
   const fields = [booleanFieldWithDefault];
-  const formState = { should_deploy_fail: false }; // Form state where user didn't change the default
+  const formState = { should_deploy_fail: false };
   const sanitized = sanitizeAttributes(fields, formState);
 
   expect(sanitized).toMatchObject({
@@ -51,7 +51,7 @@ test("GIVEN sanitizeAttributes WHEN passed boolean field with default value true
   };
 
   const fields = [booleanFieldWithDefault];
-  const formState = { enable_feature: true }; // Form state where user didn't change the default
+  const formState = { enable_feature: true };
   const sanitized = sanitizeAttributes(fields, formState);
 
   expect(sanitized).toMatchObject({
@@ -71,11 +71,11 @@ test("GIVEN sanitizeAttributes WHEN boolean field value is undefined THEN conver
   };
 
   const fields = [booleanField];
-  const formState = { undefined_bool: undefined }; // Form state where value is undefined
+  const formState = { undefined_bool: undefined };
   const sanitized = sanitizeAttributes(fields, formState);
 
   expect(sanitized).toMatchObject({
-    undefined_bool: null, // Should convert undefined to null
+    undefined_bool: null,
   });
 });
 
@@ -91,11 +91,11 @@ test("GIVEN sanitizeAttributes WHEN boolean field value is null THEN preserves n
   };
 
   const fields = [booleanField];
-  const formState = { null_bool: null }; // Form state where value is null
+  const formState = { null_bool: null };
   const sanitized = sanitizeAttributes(fields, formState);
 
   expect(sanitized).toMatchObject({
-    null_bool: null, // Should preserve null
+    null_bool: null,
   });
 });
 
@@ -110,11 +110,11 @@ test("GIVEN sanitizeAttributes WHEN InterServiceRelation field value is empty st
   };
 
   const fields = [interServiceRelationField];
-  const formState = { related_service: "" }; // Form state where value is empty string
+  const formState = { related_service: "" };
   const sanitized = sanitizeAttributes(fields, formState);
 
   expect(sanitized).toMatchObject({
-    related_service: null, // Should convert empty string to null
+    related_service: null,
   });
 });
 
@@ -129,11 +129,11 @@ test("GIVEN sanitizeAttributes WHEN InterServiceRelation field value is null THE
   };
 
   const fields = [interServiceRelationField];
-  const formState = { related_service: null }; // Form state where value is null
+  const formState = { related_service: null };
   const sanitized = sanitizeAttributes(fields, formState);
 
   expect(sanitized).toMatchObject({
-    related_service: null, // Should preserve null
+    related_service: null,
   });
 });
 
@@ -148,11 +148,11 @@ test("GIVEN sanitizeAttributes WHEN InterServiceRelation field value is valid st
   };
 
   const fields = [interServiceRelationField];
-  const formState = { related_service: "service-instance-id-123" }; // Form state where value is a valid string
+  const formState = { related_service: "service-instance-id-123" };
   const sanitized = sanitizeAttributes(fields, formState);
 
   expect(sanitized).toMatchObject({
-    related_service: "service-instance-id-123", // Should preserve valid string value
+    related_service: "service-instance-id-123",
   });
 });
 

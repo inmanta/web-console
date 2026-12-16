@@ -8,7 +8,7 @@ interface LoginResponse {
       username: string;
       auth_method: string;
     };
-    // Lifetime of the token in seconds, or null when it does not expire. Used to renew before it lapses.
+    // Lifetime of the token in seconds, or null when it does not expire.
     expires_in: number | null;
   };
 }
@@ -20,8 +20,7 @@ interface LoginBody {
 
 /**
  * Custom hook for performing user login mutation for database authentication - for keycloak head to keycloak.js library.
- * This hook utilizes React Query's useMutation to handle asynchronous mutations.
- * @returns A tuple containing the mutation function and mutation state.
+ * @returns The mutation result.
  */
 export const useLogin = () => {
   const post = usePostWithoutEnv({ expectResponseBody: true })<LoginBody, LoginResponse>;

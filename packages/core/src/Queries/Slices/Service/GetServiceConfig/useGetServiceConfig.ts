@@ -5,9 +5,6 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { CustomError, useGet } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * Return Signature of the useGetServiceConfig React Query
- */
 interface GetServiceConfig {
   useOneTime: () => UseQueryResult<Config, CustomError>;
 }

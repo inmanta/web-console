@@ -1,15 +1,7 @@
 type KeyArray = (string | Record<string, string | number | boolean>)[];
 
 /**
- * Factory class for generating keys arrays for React Query,
- *
- * Made to ease maintenance and readability of the code responsible for fetching data from the API
- *
- * Managing all queries gets harder as the project grows, this class is here to help with that.
- *
- * - It eliminates room for errors when we try to invalidate/refetch data, across the codebase.
- * - it makes code easier to debug through react query devtools, as the queries are more uniform and structured.
- * - it will also make it easier to update queries in the future, as we now don't need to search for all off the modifications to the query across the codebase
+ * Factory class for generating keys arrays for React Query.
  *
  * Conventions:
  * - All queries related to the same slice will have the same slice key

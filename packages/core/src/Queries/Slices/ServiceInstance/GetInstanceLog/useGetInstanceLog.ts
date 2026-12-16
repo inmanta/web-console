@@ -5,9 +5,6 @@ import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
 import { CustomError, useGet } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * The response of the instance log endpoint.
- */
 interface Response {
   data: InstanceLog[];
 }

@@ -4,9 +4,6 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { DeployAgentsAction } from "@inmanta/web-console-core/Domain/Agent";
 import { usePost } from "@inmanta/web-console-core/Queries/Helpers";
 
-/**
- * Interface representing the request body for agent deployment
- */
 interface Body {
   agent_trigger_method: DeployAgentsAction;
   agents?: string[];

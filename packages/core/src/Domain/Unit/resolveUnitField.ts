@@ -51,9 +51,6 @@ export type ResolveUnitFieldResult =
  * Resolves an attribute's `web_unit*` annotations (issue #7022) into a `UnitConfig` + bounds.
  * Returns `null` when the attribute never opted in (`web_presentation !== "unit"`) — the one case
  * that's silent rather than `{ ok: false }`, since it isn't an error, just "not a unit field".
- *
- * Shared between form creation (#7133, `FieldCreator`) and read-only table formatting (#7132) so
- * the annotation-parsing/bounds-extraction logic isn't duplicated between the two call sites.
  */
 export function resolveUnitField(attribute: AttributeModel): ResolveUnitFieldResult | null {
   const annotations = attribute.attribute_annotations;

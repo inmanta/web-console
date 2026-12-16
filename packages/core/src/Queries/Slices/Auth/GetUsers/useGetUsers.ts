@@ -1,7 +1,3 @@
-/**
- * React Query hook to fetch user information from the API.
- * @returns An object containing a custom hook to fetch user information.
- */
 import { useQuery } from "@tanstack/react-query";
 import { useGetWithoutEnv } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";

@@ -4,9 +4,8 @@ import { classifyValue } from "./classifyValue";
 const MAX_LITERAL_ARGS = 2;
 const MAX_VALUE_LENGTH = 40;
 
-// The chip-label value: classified and blanked like the full attribute view (a
-// password shows ****, the undefined sentinel "undefined"). An empty string shows
-// as "" so the label does not end in a bare "=".
+// Classifies and blanks the value like the full attribute view (a password shows ****, the
+// undefined sentinel "undefined"), and shows an empty string as "" so the label doesn't end in "=".
 const displayValue = (name: string, value: unknown): string => {
   const classified = classifyValue(name, value);
 

@@ -339,9 +339,8 @@ test("GIVEN FieldCreator WHEN top-level attributes, embedded entities and relati
 });
 
 test("GIVEN FieldCreator WHEN web_tab annotations appear below the top level THEN they are ignored", () => {
-  // The nesting structure IS the subject here: a web_tab is placed on each nested kind
-  // (a nested attribute, a deeper embedded entity, and a nested relation) to prove all
-  // three are ignored.
+  // Places a web_tab on each nested kind: a nested attribute, a deeper embedded entity and a
+  // nested relation.
   const embeddedEntity: EmbeddedEntity = {
     name: "embedded_entity",
     type: "embedded_entity",
