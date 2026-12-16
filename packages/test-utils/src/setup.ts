@@ -125,7 +125,7 @@ document.head.append(userAgentStyles);
 
 // Fails and records the requests sent while no test server listens, such as a query retry after a
 // test file's server closed, so they don't reach a real server on localhost. msw intercepts below
-// happy-dom's fetch, so this only sees requests no test server answers.
+// happy-dom's fetch, so this sees every request and passes it through while a test server listens.
 window.happyDOM.settings.fetch.interceptor = {
   beforeAsyncRequest: async ({ request, window }) => {
     if (isTestServerListening() || !request.url.startsWith("http")) {
