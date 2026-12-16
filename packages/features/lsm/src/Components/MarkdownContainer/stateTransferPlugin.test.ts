@@ -56,9 +56,7 @@ describe("StateTransferPlugin", () => {
       const html = md.render(markdown);
 
       expect(html).toContain("Apply Changes");
-      // targetState appears in the data attribute, but not in the button text
       expect(html).toContain('data-setstate-target="desired-state"');
-      // Check that the button text doesn't contain "desired-state" (it's only in the data attribute)
       const buttonTextMatch = html.match(/>([^<]+)</);
       expect(buttonTextMatch?.[1]).toBe("Apply Changes");
     });
@@ -220,7 +218,6 @@ describe("StateTransferPlugin", () => {
       const markdown = "```setState\n   \n```";
       const html = md.render(markdown);
 
-      // After trim, content is empty, so should use default
       expect(html).toContain(words("markdownContainer.setState.error.cannotParseJson"));
     });
   });
@@ -246,7 +243,6 @@ describe("StateTransferPlugin", () => {
       const markdown = '```setState\n{"displayText":"Test","targetState":"state"}\n```';
       const html = md.render(markdown);
 
-      // Content should have escaped quotes
       expect(html).toContain(
         'data-setstate-content="{&quot;displayText&quot;:&quot;Test&quot;,&quot;targetState&quot;:&quot;state&quot;}"'
       );
@@ -312,7 +308,6 @@ describe("StateTransferPlugin", () => {
       const markdown = "```setState\n{invalid json}\n```";
       const html = md.render(markdown);
 
-      // Should fall back to treating content as displayText
       expect(html).toContain("{invalid json}");
       expect(html).toContain('data-setstate-content="{invalid json}"');
     });
@@ -321,7 +316,6 @@ describe("StateTransferPlugin", () => {
       const markdown = "```setState\n{ }\n```";
       const html = md.render(markdown);
 
-      // Valid JSON (empty object), should show error about missing targetState
       expect(html).toContain(words("markdownContainer.setState.error.missingTargetState"));
       expect(html).toContain('data-setstate-content="{ }"');
       expect(html).toContain('data-setstate-error="true"');
@@ -342,7 +336,6 @@ describe("StateTransferPlugin", () => {
       const markdown = "```setState\n[]\n```";
       const html = md.render(markdown);
 
-      // JSON.parse succeeds but config is an array, should show error
       expect(html).toContain(words("markdownContainer.setState.error.invalidConfigArray"));
       expect(html).toContain('data-setstate-error="true"');
       expect(html).toContain("disabled");
@@ -407,7 +400,6 @@ describe("StateTransferPlugin", () => {
       const markdown = '```setState\n{"targetState":""}\n```';
       const html = md.render(markdown);
 
-      // Empty string is falsy, so attribute should not be added
       expect(html).not.toContain("data-setstate-target=");
     });
   });

@@ -96,9 +96,8 @@ export function PrimaryRouteManager(baseUrl: string, routes: RouteFactory[]): Ro
   function getUrl<K extends RouteKind>(kind: K, params: RouteParams<K>): string {
     const route = getRoute(kind);
 
-    // generatePath already encodeURIComponent's each param; encoding them here too would
-    // double-encode values with special characters (e.g. "Parent 1" -> "Parent%2520" instead
-    // of "Parent%20").
+    // Passes the params unencoded: generatePath encodes each one, so encoding here too would
+    // double-encode them (e.g. "Parent 1" -> "Parent%2520").
     return generatePath(route.path, params);
   }
 

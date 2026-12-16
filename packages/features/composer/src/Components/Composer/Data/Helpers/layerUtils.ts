@@ -15,8 +15,6 @@ export const getDirectLayerData = (
     targetIds.forEach((targetId) => {
       const otherShape = canvasState.get(targetId);
 
-      // Skip upward traversal (parent → this shape direction).
-      // Handles all entity types including "core" inter-service relation targets.
       if (!otherShape || directShapeIds.has(targetId) || shape.parentIds.has(targetId)) {
         return;
       }
@@ -32,12 +30,9 @@ export const getDirectLayerData = (
 /**
  * Returns every shape below a shape: its children, their children, and so on.
  *
- * The connections map is bidirectional: a child stores its parent's ID (rootEntities)
- * alongside its own children. We use each shape's parentIds set (populated from
- * rootEntities at construction) to detect upward traversal: if the target ID is a known
- * parent of the current node, the traversal is going up the tree and should be skipped.
- * When parentIds is empty (connections set after construction, e.g. an inventory drop),
- * we fall back to including the target so discovery still works.
+ * Skips a connection to a known parent of a shape (parentIds), since a child's connections hold
+ * its parent too. A shape without known parents, such as an inventory drop, follows every
+ * connection.
  */
 export const getConnectedLayerData = (
   canvasState: Map<string, ServiceEntityShape>,

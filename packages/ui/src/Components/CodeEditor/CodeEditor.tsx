@@ -52,13 +52,9 @@ export const CodeEditor: React.FC<Props> = ({
   const { theme } = useTheme();
   const [isExpanded, setIsExpanded] = useState(false);
 
-  // Without an explicit height, size the editor to its content and offer an
-  // expand/collapse toggle. An explicit height fixes the size and drops the toggle.
   const isAutoHeight = height === undefined;
   const resolvedHeight = isAutoHeight ? getAutoHeight(code, isExpanded) : height;
 
-  // Offer a raw-value copy only when the raw form is meaningfully different from
-  // the formatted code on screen.
   const showRawCopy = isCopyEnabled && rawValue !== undefined && rawValue !== code;
 
   const hasControls = isCopyEnabled || isAutoHeight;
@@ -84,7 +80,6 @@ export const CodeEditor: React.FC<Props> = ({
       height={resolvedHeight}
       isReadOnly={isReadOnly}
       isDownloadEnabled={isDownloadEnabled}
-      // Default to showing the label when a language is set; ?? keeps an explicit false.
       isLanguageLabelVisible={isLanguageLabelVisible ?? language !== undefined}
       customControls={customControls}
       options={{ ...MONACO_FONT_OPTIONS, ...options }}

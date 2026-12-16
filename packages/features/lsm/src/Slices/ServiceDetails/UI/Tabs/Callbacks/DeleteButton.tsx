@@ -31,12 +31,6 @@ export const DeleteButton: React.FC<Props> = ({ callback, ...props }) => {
     },
   });
 
-  /**
-   * submit function that will close a modal and trigger the delete action
-   * if there is an error, it will set the error message
-   *
-   * @returns {Promise<void>} A Promise that resolves when the operation is complete.
-   */
   const onSubmit = async (): Promise<void> => {
     closeModal();
     mutate(callback.callback_id);

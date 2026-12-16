@@ -85,7 +85,6 @@ describe("DesiredStatesView", () => {
       await screen.findByRole("generic", { name: "DesiredStatesView-Empty" })
     ).toBeInTheDocument();
 
-    // Only the default status filter applies, so there is nothing to reset.
     expect(
       screen.queryByRole("button", { name: words("resources.filters.active.resetFilters") })
     ).not.toBeInTheDocument();
@@ -179,7 +178,6 @@ describe("DesiredStatesView", () => {
   it("When using the status filter then only the matching desired states should be fetched and shown", async () => {
     server.use(
       http.get("/api/v2/desiredstate", async ({ request }) => {
-        //we are expecting that at some point the request will have the filters applied for status and we mock the adequate response
         if (
           request.url.split("?")[1] ===
           "limit=20&sort=version.desc&filter.status=active&filter.status=candidate&filter.status=retired&filter.status=skipped_candidate"
@@ -234,7 +232,6 @@ describe("DesiredStatesView", () => {
   it("When using the Date filter then the desired state versions within the range selected range should be fetched and shown", async () => {
     server.use(
       http.get("/api/v2/desiredstate", async ({ request }) => {
-        //we are expecting that at some point the request will have the filters applied for date and we mock the adequate response
         if (
           request.url.split("?")[1] ===
           "limit=20&sort=version.desc&filter.status=active&filter.status=candidate&filter.status=retired&filter.date=ge%3A2021-12-05%2B23%3A00%3A00&filter.date=le%3A2021-12-06%2B23%3A00%3A00"
@@ -287,7 +284,6 @@ describe("DesiredStatesView", () => {
   it("When using the Version filter then the desired state versions within the range selected range should be fetched and shown", async () => {
     server.use(
       http.get("/api/v2/desiredstate", async ({ request }) => {
-        //we are expecting that at some point the request will have the filters applied for version and we mock the adequate response
         if (
           request.url.split("?")[1] ===
           "limit=20&sort=version.desc&filter.status=active&filter.status=candidate&filter.status=retired&filter.version=ge%3A3&filter.version=le%3A5"
@@ -374,7 +370,6 @@ describe("DesiredStatesView", () => {
       })
     ).toBeDisabled();
 
-    // close first opened popup, to avoid conflict with the next one.
     await userEvent.click(
       within(rows[8]).getByRole("button", {
         name: "actions-toggle",
@@ -408,7 +403,6 @@ describe("DesiredStatesView", () => {
   it("Given the Desired states view with filters When promoting a version, then the correct request is be fired", async () => {
     server.use(
       http.get("/api/v2/desiredstate", async ({ request }) => {
-        //we are expecting that at some point the request will have the filters applied for status and we mock the adequate response
         if (
           request.url.split("?")[1] ===
           "limit=20&sort=version.desc&filter.status=active&filter.status=retired"
@@ -565,7 +559,6 @@ describe("DesiredStatesView", () => {
         name: "DesiredStates Table Row",
       });
 
-      //close by "no" button scenario
       await userEvent.click(
         within(rows[0]).getByRole("button", {
           name: "actions-toggle",
@@ -580,7 +573,6 @@ describe("DesiredStatesView", () => {
 
       await waitFor(() => expect(screen.queryByText("Yes")).not.toBeInTheDocument());
 
-      //close by close button scenario
       await userEvent.click(
         within(rows[0]).getByRole("button", {
           name: "actions-toggle",
@@ -637,7 +629,6 @@ describe("DesiredStatesView", () => {
 
       await waitFor(() => expect(screen.queryByText("No")).not.toBeInTheDocument());
 
-      //delete request is fired and it will retrigger the get request,
       expect(DELETERequestsFired).toBe(1);
       expect(GETRequestsFired).toBe(3);
       await act(async () => {

@@ -18,8 +18,6 @@ export const getById = (id: string): HTMLElement => {
  *
  * Specific to that rendering: the field is wrapped in a group labelled `BooleanFieldInput-${name}`
  * and each option is a toggle button whose accessible name is the `words("true"/"false")` label.
- * Shared here because `CreateInstance` and `EditInstance` tests both need it and have no common
- * parent slice.
  *
  * @param name - the boolean attribute name
  * @param value - which toggle to return ("true" or "false")

@@ -5,7 +5,7 @@ import { GetVersionResourcesParams } from "./useGetVersionResources";
 /**
  * Constructs the URL for fetching resources from a specific desired state version
  *
- * @param query - The query parameters containing version, pagination, filter, and sort information
+ * @param params - The query parameters containing version, pagination, filter, and sort information
  * @returns The constructed URL for fetching the resources
  */
 export function getVersionResourcesUrl(params: GetVersionResourcesParams): string {

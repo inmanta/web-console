@@ -46,17 +46,11 @@ export const ServiceActions: React.FC<Props> = ({ service, titleId }) => {
       }),
   });
 
-  /**
-   * Handles the submission of deleting the service.
-   */
   const onSubmit = (): void => {
     closeModal();
     mutate();
   };
 
-  /**
-   * Opens a modal with a confirmation form.
-   */
   const openModal = (): void => {
     triggerModal({
       title: words("catalog.delete.modal.title"),

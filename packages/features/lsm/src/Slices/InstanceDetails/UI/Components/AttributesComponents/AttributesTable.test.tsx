@@ -65,7 +65,6 @@ describe("AttributesTable", () => {
     expect(screen.getByText("candidate-name")).toBeVisible();
   });
 
-  // When switching versions, the previously selected attribute set may not exist in the new version's dropdown.
   it("falls back to first option when selected set is removed from dropdown", () => {
     const { rerender } = setup(["active_attributes", "candidate_attributes"], {
       active_attributes: { name: "active-name" },

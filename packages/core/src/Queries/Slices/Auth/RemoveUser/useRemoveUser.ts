@@ -21,7 +21,6 @@ export const useRemoveUser = (
   return useMutation({
     mutationFn: (username) => deleteFn(`/api/v2/user/${encodeURIComponent(username)}`),
     onSuccess: () => {
-      // Refetch the users query to update the list
       client.invalidateQueries({ queryKey: getUserKey.root() });
     },
     ...options,

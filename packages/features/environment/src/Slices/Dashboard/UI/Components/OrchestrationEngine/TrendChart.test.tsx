@@ -2,10 +2,8 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import { TrendChart } from "./TrendChart";
 
-// happy-dom reports 0 for layout measurements, and the chart only renders once its container has a
-// measured width (see the resize-driven `width` state in TrendChart) - stub it so the chart
-// actually mounts, matching how the old Dashboard's LineChart.test.tsx-equivalent (GraphCard)
-// exercises a real Victory chart rather than mocking the library away.
+// Stubs layout measurements: happy-dom reports a width of 0, and TrendChart only renders once its
+// container has a width.
 beforeEach(() => {
   Element.prototype.getBoundingClientRect = () =>
     ({ width: 600, height: 160, top: 0, left: 0, right: 600, bottom: 160, x: 0, y: 0 }) as DOMRect;

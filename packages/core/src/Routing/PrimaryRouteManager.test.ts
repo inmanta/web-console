@@ -167,10 +167,6 @@ test("GIVEN '/resources/123' THEN breadcrumbs should be ['Dashboard', 'Resources
 });
 
 test("GIVEN a route param containing a space WHEN building a url with getUrl and reading it back with getCrumbs THEN the value is not double encoded", () => {
-  // Regression test: getUrl used to encodeURIComponent params before handing them to
-  // react-router's generatePath, which encodes them again internally. A value like
-  // "Parent 1" would survive the single decodeURIComponent done by consumers (e.g.
-  // PageBreadcrumbs) as "Parent%201" instead of "Parent 1".
   const url = routeManager.getUrl("InstanceDetails", {
     service: "basic-service",
     instanceDisplayName: "Parent 1",

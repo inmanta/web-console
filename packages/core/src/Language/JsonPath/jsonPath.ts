@@ -65,11 +65,8 @@ const isNavigational = (node: unknown): boolean => {
 };
 
 /**
- * Parsing a jsonpath string into its AST is the expensive step, and annotation paths are a
- * small, fixed set that always parse to the same result. So the support check is memoized by
- * normalized path string: the map only grows by the number of distinct annotation paths, and a
- * path's result never changes, so it never needs invalidating. This keeps the per-keystroke
- * cascading work (a form can re-validate every field's paths on every edit) off the parser.
+ * Memoizes the support check by normalized path. Parsing is the expensive step, a path's result
+ * never changes, and a form re-checks every field's paths on each edit.
  */
 const supportedPathCache = new Map<string, boolean>();
 

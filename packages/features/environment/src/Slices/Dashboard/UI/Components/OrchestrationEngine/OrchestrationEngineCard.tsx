@@ -128,10 +128,6 @@ export const OrchestrationEngineCard: React.FC = () => {
   const [tab, setTab] = useState<OrchestrationEngineTab>("rate");
   const [days, setDays] = useState<RangeDays>(7);
   const [isRangeOpen, setIsRangeOpen] = useState(false);
-  // Recomputed from "now" on every range change or refresh click, rather than fixed once at
-  // mount - each recompute produces a new startDate/endDate, and since those feed straight into
-  // the query keys below, React Query naturally refetches without needing an explicit refetch()
-  // call, mirroring the V1 Dashboard's own refresh button (Dashboard.tsx's updateCharts).
   const [startDate, setStartDate] = useState(() => dayjs().subtract(7, "days"));
   const [endDate, setEndDate] = useState(() => dayjs());
 
@@ -175,9 +171,6 @@ export const OrchestrationEngineCard: React.FC = () => {
   const activeTab = tabs.find((candidate) => candidate.key === tab) ?? tabs[0];
   const activeRangeLabel = rangeOptions.find((option) => option.value === days)?.label ?? "";
   const trend = getTrendSeries(metrics, tab);
-  // Tracks failures across the whole selected date range, unlike deriveCompilesHealth (latest
-  // single report), so it doesn't reuse that derivation - but it does route through the same
-  // HealthStatus/HEALTH_TONE vocabulary as the other cards for a consistent tone mapping.
   const health: HealthStatus =
     (Number(failedCompiles?.metadata.total) || 0) > 0 ? "attention" : "healthy";
   const avgCompileSeconds = average(metrics?.metrics["orchestrator.compile_time"]);

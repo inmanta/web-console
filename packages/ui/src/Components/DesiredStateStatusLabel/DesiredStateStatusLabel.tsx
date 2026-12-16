@@ -17,8 +17,6 @@ const statusLabelProps: Record<
 };
 
 /**
- * DesiredStateStatusLabel Component
- *
  * When the status is active, the label will be green.
  * When the status is skipped_candidate, the label will be yellow.
  * When the status is candidate, the label will be blue.

@@ -10,8 +10,8 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { CustomError, useGet, REFETCH_INTERVAL } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/*
- * interface for the service instance with its related instances and eventual coordinates on canvas
+/**
+ * A service instance with its related instances and optional canvas coordinates.
  */
 export interface InstanceWithRelations {
   instance: ServiceInstanceModel;
@@ -19,9 +19,6 @@ export interface InstanceWithRelations {
   coordinates?: string;
 }
 
-/**
- * Return Signature of the useServiceModel React Query
- */
 interface GetInstanceWithRelationsHook {
   useOneTime: () => UseQueryResult<InstanceWithRelations, CustomError>;
   useContinuous: () => UseQueryResult<InstanceWithRelations, CustomError>;
@@ -30,7 +27,7 @@ interface GetInstanceWithRelationsHook {
 
 /**
  * React Query hook to fetch an instance with its related instances from the API. The related instances are all instances connected with given instance by inter-service relation, both, as a parent and as a child.
- * @param {string} id - The ID of the instance to fetch.
+ * @param {string} instanceId - The ID of the instance to fetch.
  * @param {boolean} includesReferencedBy - A flag indicating if we should fetch instances that reference our main instance - defaults to false.
  * @param {ServiceModel} [serviceModel] - The service Model of the instance (optional as it can be undefined at the init of the component that use the hook)
  * @returns  {GetInstanceWithRelationsHook} An object containing a custom hook to fetch the instance with its related instances.
@@ -47,8 +44,8 @@ export const useGetInstanceWithRelations = (
   const get = useGet(env)<{ data: ServiceInstanceModel }>;
 
   /**
-   * This function is responsible for extracting the names of all inter-service relations from the provided service model or embedded entity.
-   * It also recursively extracts the names of all relations from any embedded entities within the provided service model or embedded entity.
+   * Collects the names of all inter-service relations of a service model or embedded entity,
+   * recursing into its embedded entities.
    *
    * @param {ServiceModel | EmbeddedEntity} serviceModel - The service model or embedded entity from which to extract the relations.
    * @returns {string[]} An array of the names of all relations.
@@ -64,8 +61,8 @@ export const useGetInstanceWithRelations = (
   };
 
   /**
-   * This function is responsible for extracting the names of all embedded entities from the provided service model or embedded entity.
-   * It also recursively extracts the names of all embedded entities from any embedded entities within the provided service model or embedded entity.
+   * Collects the names of all embedded entities of a service model or embedded entity,
+   * recursing into nested embedded entities.
    *
    * @param {ServiceModel | EmbeddedEntity} serviceModel - The service model or embedded entity from which to extract the embedded entities.
    * @returns {string[]} An array of the names of all embedded entities.
@@ -80,9 +77,7 @@ export const useGetInstanceWithRelations = (
   };
 
   /**
-   * This function extracts all the inter-service-relation ids from the provided attributes.
-   * It does this by mapping over the provided relation names and extracting the corresponding Ids from the attributes.
-   * It also recursively extracts the Ids of all related instances from any embedded entities within the provided attributes.
+   * Collects the inter-service-relation ids from the attributes, recursing into embedded entities.
    *
    * @param {InstanceAttributeModel} attributes - The attributes from which to extract the related Ids.
    * @param {string[]} relationNames - The names of the relations to extract.
@@ -95,12 +90,10 @@ export const useGetInstanceWithRelations = (
     relationNames: string[],
     embeddedNames: string[]
   ): string[] => {
-    // Map relation names to corresponding IDs from attributes
     const relationIds = relationNames
-      .flatMap((relationName) => attributes[relationName]) //relations can be in the array of strings so we need to flatten it just in case
-      .filter((id): id is string => typeof id === "string"); // Filter to ensure only you only keep strings
+      .flatMap((relationName) => attributes[relationName]) // A relation holds one id or an array of ids.
+      .filter((id): id is string => typeof id === "string");
 
-    // Extract IDs from embedded relations recursively
     const embeddedRelationsIds = embeddedNames.flatMap((embeddedName) => {
       const embeddedAttributes = attributes[embeddedName];
 
@@ -109,21 +102,18 @@ export const useGetInstanceWithRelations = (
       }
 
       if (Array.isArray(embeddedAttributes)) {
-        // Recursively collect IDs from an array of embedded attributes
         return embeddedAttributes.flatMap((embedded) =>
           getInterServiceRelationIds(embedded, relationNames, embeddedNames)
         );
       } else {
-        // Recursively collect IDs from a single embedded attribute
         return getInterServiceRelationIds(
-          embeddedAttributes as InstanceAttributeModel, //InstanceAttributeModel is a Record<string, unknown> so casting is required here
+          embeddedAttributes as InstanceAttributeModel,
           relationNames,
           embeddedNames
         );
       }
     });
 
-    // Combine and filter out falsy values (undefined, null, "")
     const ids = [...relationIds, ...embeddedRelationsIds].filter(Boolean);
 
     return ids;
@@ -144,7 +134,8 @@ export const useGetInstanceWithRelations = (
       const attributesToFetch = getAllRelationNames(serviceModel);
       const uniqueAttributes = [...new Set(attributesToFetch)];
       const allEmbedded = getAllEmbeddedEntityNames(serviceModel);
-      const attributes = instance.active_attributes || instance.candidate_attributes || {}; //we don't operate on rollback attributes
+      // Ignores rollback_attributes.
+      const attributes = instance.active_attributes || instance.candidate_attributes || {};
 
       serviceIds = getInterServiceRelationIds(attributes, uniqueAttributes, allEmbedded);
     }
@@ -169,14 +160,9 @@ export const useGetInstanceWithRelations = (
     };
   };
 
-  // The flag changes which related instances come back, so it is part of the key.
   const queryKey = getInstanceWithRelationsKey.single(instanceId, [env, { includesReferencedBy }]);
 
   return {
-    /**
-     * Custom hook to fetch the parameter from the API once.
-     * @returns The result of the query, including the parameter data.
-     */
     useOneTime: (): UseQueryResult<InstanceWithRelations, CustomError> =>
       useQuery({
         queryKey,

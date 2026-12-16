@@ -117,7 +117,6 @@ describe("ZoomControls", () => {
   it("arranges the canvas, and undoes it from the toast", async () => {
     const [parent, settings] = newServiceShapes(parentService);
 
-    // Both cards in one spot, so arranging moves one of them
     settings.setPosition(0, 0);
     setup([parent, settings]);
     await screen.findByTestId("entity-settings");
@@ -174,7 +173,6 @@ describe("ZoomControls", () => {
     );
 
     expect(await screen.findByText(words("instanceComposer.arrange.done.title"))).toBeVisible();
-    // Top to bottom: the embedded entity moves below its parent, not beside it
     const [x, y] = (getCardPosition(settings).match(/-?[\d.]+/g) ?? []).map(Number);
 
     expect(getCardPosition(settings)).not.toBe(before);

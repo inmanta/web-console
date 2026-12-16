@@ -12,9 +12,9 @@ interface State {
   error?: Error;
 }
 
-/** ErrorBoundary component needs to be a Class,
- *  since React hasn't implemented a Hook yet for the componentDidCatch lifecycle.
- *  Check https://reactjs.org/docs/error-boundaries.html for more information.
+/**
+ * A class component, since React has no hook for componentDidCatch.
+ * See https://reactjs.org/docs/error-boundaries.html.
  */
 class ErrorBoundary extends Component<Props, State> {
   public state: State = {
@@ -22,7 +22,6 @@ class ErrorBoundary extends Component<Props, State> {
   };
 
   public static getDerivedStateFromError(error: Error): State {
-    // Update state so the next render will show the fallback UI.
     return { hasError: true, error: error };
   }
 

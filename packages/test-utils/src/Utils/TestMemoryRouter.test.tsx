@@ -37,19 +37,15 @@ describe("TestMemoryRouter", () => {
 
     render(component);
 
-    // Initially, navigation should work
     await userEvent.click(screen.getByText("Navigate"));
     expect(screen.getByText("New Page")).toBeInTheDocument();
 
-    // Go back to home
     await userEvent.click(screen.getByText("Home"));
     expect(screen.getByText("Enable Blocking")).toBeInTheDocument();
 
-    // Enable blocking and try to navigate
     await userEvent.click(screen.getByText("Enable Blocking"));
     await userEvent.click(screen.getByText("Navigate"));
 
-    // Should still be on the home page due to blocking
     expect(screen.getByText("Enable Blocking")).toBeInTheDocument();
   });
 });

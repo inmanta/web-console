@@ -14,18 +14,12 @@ import {
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 import { getDesiredStatesUrl } from "./getDesiredStatesUrl";
 
-/**
- * interface of Result of the useGetDesiredStates React Query
- */
 interface Result {
   data: DesiredStateVersion[];
   links: Pagination.Links;
   metadata: Pagination.Metadata;
 }
 
-/**
- * interface of Data that the useGetDesiredStates React Query returns if successful
- */
 interface QueryData extends Result {
   handlers: Pagination.Handlers;
 }
@@ -39,9 +33,6 @@ export interface GetDesiredStatesParams {
   currentPage: CurrentPage;
 }
 
-/**
- * Return Signature of the useGetDesiredStates React Query
- */
 interface GetDesiredStates {
   useContinuous: (
     pageSize: PageSize.PageSize,

@@ -148,7 +148,6 @@ export function defineReactFlowTestObjects() {
       this.callback([{ target, contentRect } as ResizeObserverEntry], this);
     }
 
-    // Each element is reported once, when it is observed: there is nothing to stop
     unobserve() {
       return undefined;
     }

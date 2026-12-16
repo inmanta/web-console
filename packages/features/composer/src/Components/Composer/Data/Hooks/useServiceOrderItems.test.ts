@@ -2,7 +2,6 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { ServiceEntityShape } from "../ServiceEntityShape";
 import { useServiceOrderItems } from "./useServiceOrderItems";
 
-// Mock the deploymentHelpers module
 vi.mock("../Helpers/deploymentHelpers", () => ({
   canvasStateToServiceOrderItems: vi.fn((canvasState) => {
     const orderItems = new Map();

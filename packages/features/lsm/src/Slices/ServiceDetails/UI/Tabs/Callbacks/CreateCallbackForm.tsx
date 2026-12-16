@@ -51,7 +51,6 @@ export const CreateCallbackForm: React.FC<Props> = ({ serviceName, numberOfColum
       setError(error.message);
     },
     onSuccess: () => {
-      //invalidate the get_callbacks query to update the list
       client.invalidateQueries({
         queryKey: getCallbackKey.root(),
       });

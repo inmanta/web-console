@@ -21,7 +21,6 @@ export const getCookie = (cookieName: string): string | null => {
   const searchedCookie = cookieArray.find((cookie: string) => cookie.includes(cookieName));
 
   if (searchedCookie) {
-    //slice of the amount that equals to cookieName + '=' sign
     return searchedCookie.slice(cookieName.length + 1);
   } else {
     return null;

@@ -101,8 +101,7 @@ export const StatusSortMenu: React.FC<Props> = ({ sort, setSort }): React.ReactE
     [sort]
   );
 
-  // Status sorts and regular sorts are mutually exclusive — calling setSort with only
-  // status sorts intentionally clears any active regular-column sort.
+  // Sets only status sorts, which clears any active column sort.
   const handleToggle = useCallback(
     (key: Resource.StatusSortKey) => {
       setSort(toggleMulti(sortStatus, key, Resource.STATUS_SORT_INITIAL_ORDER[key]));

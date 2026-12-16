@@ -144,7 +144,6 @@ describe("useCanvasActions", () => {
       expect(first.serviceModel.name).toBe("port_a");
       expect(second.serviceModel.name).toBe("port_b");
 
-      // An undone delete takes its attribute back, and the card that took its place moves
       act(() => result.current.actions.markShapeForDeletion(first, true));
       act(() => result.current.actions.disconnectShapes(link, second));
       act(() => result.current.actions.connectShapes(link, third));

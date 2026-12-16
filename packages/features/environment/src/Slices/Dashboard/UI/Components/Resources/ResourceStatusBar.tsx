@@ -9,9 +9,6 @@ import { colorConfig } from "@inmanta/web-console-ui/Components/CompoundResource
 import { LegendBar } from "@inmanta/web-console-ui/Components/LegendBar";
 import { Dot } from "../EnvironmentHealth/Dot";
 
-// Slimmer than the Resources page's own 20px bars (CompoundResourceStatus) - a dashboard card
-// row has no room for the in-segment count text, so segments only show their color; counts
-// move to the legend row below instead.
 const BAR_HEIGHT = "12px";
 
 interface Props {

@@ -5,7 +5,6 @@ import {
 } from "@inmanta/web-console-core/Domain/ServiceModel";
 import { createRelationsDictionary } from "./createRelationsDictionary";
 
-// Helper function to create a basic service model
 const createServiceModel = (name: string, overrides: Partial<ServiceModel> = {}): ServiceModel => ({
   name,
   environment: "test",
@@ -23,7 +22,6 @@ const createServiceModel = (name: string, overrides: Partial<ServiceModel> = {})
   ...overrides,
 });
 
-// Helper function to create an embedded entity
 const createEmbeddedEntity = (
   name: string,
   type: string,
@@ -40,7 +38,6 @@ const createEmbeddedEntity = (
   ...overrides,
 });
 
-// Helper function to create an inter-service relation
 const createInterServiceRelation = (
   name: string,
   entityType?: string,

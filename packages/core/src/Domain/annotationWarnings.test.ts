@@ -25,10 +25,7 @@ const baseTransfer: TransferModel = {
   error_operation: null,
 };
 
-/** Test-only escape hatch: raw annotation objects, unconstrained by
- * `StateAnnotations`/`TransferAnnotations` - the whole point is exercising keys
- * those interfaces don't know about (unrecognised, or not-yet-typed like
- * `web_advanced_state`, since annotations are opaque pass-through at runtime). */
+/** Takes raw annotation objects, so tests can use keys the annotation interfaces don't type. */
 const stateWith = (annotations: Record<string, unknown>): StateModel => ({
   ...baseState,
   annotations: annotations as StateModel["annotations"],

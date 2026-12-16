@@ -211,7 +211,6 @@ describe("relationsHelpers", () => {
     });
 
     it("should skip a known parent whose model doesn't embed the entity", () => {
-      // A link dragged from an instance the entity relates to also records it as a known parent
       const relatedShape = createMockShape(
         "related-1",
         "core",
@@ -661,7 +660,6 @@ describe("relationsHelpers", () => {
 
   describe("canRemoveConnection", () => {
     it("should return true when the connection can be removed", () => {
-      // Make source shape new so rw modifier doesn't block removal
       const serviceModelA = createMockServiceModel("ServiceA", {
         inter_service_relations: [createMockInterServiceRelation("rel1", "ServiceB", "rw")],
       });
@@ -800,7 +798,6 @@ describe("relationsHelpers", () => {
         1
       );
 
-      // The holder is full with b-2 while b-1 is staged to be deleted
       first.isMarkedForDeletion = true;
       expect(canUndoDelete(first, canvasState, relationsDictionary, serviceCatalog)).toBe(false);
 

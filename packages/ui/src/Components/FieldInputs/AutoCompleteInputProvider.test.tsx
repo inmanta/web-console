@@ -58,15 +58,13 @@ test("Given the AutoCompleteInputProvider When typing an instance name or id The
 
   expect(relationInputField).toBeInTheDocument();
 
-  // Type 'a' and check input value and option
   await act(async () => {
     fireEvent.change(relationInputField, { target: { value: "a" } });
   });
   expect(relationInputField).toHaveValue("a");
   expect(await screen.findByText("service_name_a")).toBeInTheDocument();
 
-  // Type 'ab' and check input value and option. The search feeding the request is
-  // debounced, so the option only disappears once the debounced request settles.
+  // The search is debounced, so the option disappears only once its request settles.
   await act(async () => {
     fireEvent.change(relationInputField, { target: { value: "ab" } });
   });
@@ -75,7 +73,6 @@ test("Given the AutoCompleteInputProvider When typing an instance name or id The
     timeout: 2000,
   });
 
-  // Clear input and check value and option
   await act(async () => {
     fireEvent.change(relationInputField, { target: { value: "" } });
   });

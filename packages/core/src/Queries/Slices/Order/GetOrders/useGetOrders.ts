@@ -13,18 +13,12 @@ import {
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 import { getUrl } from "./getUrl";
 
-/**
- * Result interface for the orders API response
- */
 interface Result {
   data: ServiceOrder[];
   links: Pagination.Links;
   metadata: Pagination.Metadata;
 }
 
-/**
- * Extended interface that includes pagination handlers for the orders response
- */
 interface QueryData extends Result {
   handlers: Pagination.Handlers;
 }
@@ -38,9 +32,6 @@ export interface OrdersQueryParams {
   currentPage: CurrentPage;
 }
 
-/**
- * Return Signature of the useGetOrders React Query
- */
 interface GetOrders {
   useContinuous: (params: OrdersQueryParams) => UseQueryResult<QueryData, CustomError>;
 }

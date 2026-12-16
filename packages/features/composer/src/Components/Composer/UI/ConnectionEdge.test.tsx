@@ -63,7 +63,6 @@ describe("ConnectionEdge", () => {
 
     expect(child.connections.get("parent-service")).toBeUndefined();
     expect(removeButton()).not.toBeInTheDocument();
-    // The line went away with the focus, so the focus goes back to the canvas
     expect(canvas()).toHaveFocus();
   });
 
@@ -95,7 +94,6 @@ describe("ConnectionEdge", () => {
     expect(child.connections.get("parent-service")).toEqual([parent.id]);
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(message));
 
-    // Pressed again, the message is cleared and set again, so it is read out again
     const texts: string[] = [];
     const observer = new MutationObserver(() =>
       texts.push(screen.getByRole("status").textContent ?? "")

@@ -81,7 +81,6 @@ describe("ServiceFilterForm", () => {
 
     renderForm({}, handlers);
 
-    // A known entity in the entity input enables and populates the instance field.
     fireEvent.change(entityInput(), { target: { value: "l2Connect" } });
 
     fireEvent.change(instanceInput(), { target: { value: "demo-cpe-ring" } });
@@ -91,7 +90,6 @@ describe("ServiceFilterForm", () => {
       })
     );
 
-    // The filter value keeps both the id (for the API) and the name (for display).
     expect(handlers.onAddServiceInstance).toHaveBeenCalledWith(
       Resource.encodeServiceInstanceFilterValue("uuid-1", "demo-cpe-ring")
     );

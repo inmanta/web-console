@@ -5,16 +5,10 @@ import { ServiceOrder } from "@inmanta/web-console-core/Domain/serviceOrderModel
 import { CustomError, useGet, REFETCH_INTERVAL } from "@inmanta/web-console-core/Queries/Helpers";
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 
-/**
- * Result interface for the order details API response
- */
 interface Result {
   data: ServiceOrder;
 }
 
-/**
- * Return Signature of the useGetOrderDetails React Query
- */
 interface GetOrderDetails {
   useContinuous: (id: string) => UseQueryResult<ServiceOrder, CustomError>;
 }

@@ -20,14 +20,13 @@ export interface OrchestratorProvider {
   ): void;
 }
 
-// Status license tells whether the license is still valid.
+/** The dates until which the license certificate and entitlement are valid. */
 export interface StatusLicense {
   cert_valid_until?: string;
   entitlement_valid_until?: string;
 }
 
-// Licensed features are provided by the API. It is extracted from the license.
-// These are not local feature flags.
+/** The licensed features, read from the license the API returns. Not local feature flags. */
 export type Feature = "core.resource" | "lsm.order" | "ui.ui";
 
 export type Extension = "support" | "lsm";

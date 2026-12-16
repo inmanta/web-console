@@ -11,8 +11,6 @@ import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/rende
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { EnvironmentHealthRow } from "./EnvironmentHealthRow";
 
-// The pages the four columns open: the catalog (lsm), resources and agents (resource manager),
-// and the compile reports (orchestration engine).
 const linkedRoutes = [
   ...getFeatureRoutes([environmentFeature]),
   stubRoute("Catalog"),
@@ -34,7 +32,6 @@ const emptyPage = {
   metadata: { total: 0, before: 0, after: 0, page_size: 1 },
 };
 
-// The data of the four columns and the orchestrator card, all empty.
 const server = setupTestServer(
   http.get("/api/v1/serverstatus", () => HttpResponse.json({ data: ServerStatus.withLsm })),
   http.get("/api/v2/project", () => HttpResponse.json({ data: Project.list })),
@@ -55,8 +52,7 @@ const columnAction = (title: string) =>
 
 describe("EnvironmentHealthRow", () => {
   beforeAll(() => server.listen());
-  // The columns only need their titles, which they show before their data loads. Still wait for
-  // the requests, so none of them is running when the server closes.
+  // Waits for the pending requests, so none is running when the server closes.
   afterEach(async () => {
     await waitFor(() => expect(testClient.isFetching()).toBe(0));
   });

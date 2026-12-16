@@ -136,7 +136,6 @@ describe("layerUtils", () => {
       expect(root.isLayersCollapsed).toBe(false);
       expect(a.isHidden).toBe(false);
       expect(b.isHidden).toBe(false);
-      // Deeper layers stay collapsed, and their parent offers to expand them
       expect(a.isLayersCollapsed).toBe(true);
       expect(a1.isHidden).toBe(true);
     });
@@ -207,7 +206,6 @@ describe("layerUtils", () => {
       collapseLayers(canvasState, top);
       expandLayers(canvasState, top);
 
-      // top shows root again; root's own layers (a, a1, b) are still hidden
       expect(top.isLayersCollapsed).toBe(false);
       expect(root.isHidden).toBe(false);
       expect(countHiddenLayers(canvasState, root)).toBe(3);

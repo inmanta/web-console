@@ -77,19 +77,19 @@ export function patternFlyThemeVariables(): Record<string, string> {
 
   const tertiarySurface = resolve(t_global_background_color_tertiary_default);
 
-  // Pie slices otherwise derive from primaryColor, which is grey, so every slice comes out grey.
+  // Sets every pie slice: Mermaid derives them from primaryColor otherwise, which is grey.
   const pieSlices = Object.fromEntries(
     PIE_HUES.map((hue, index) => [`pie${index + 1}`, resolve(PATTERNFLY_HUES[hue].fill)])
   );
 
   const variables: Record<string, string> = {
     ...pieSlices,
-    // The hue fills stay light in both themes, so slice labels need the on-hue text colour.
+    // Uses the on-hue text colour for slice labels: the hue fills stay light in both themes.
     pieSectionTextColor: resolve(PATTERNFLY_HUES.blue.text),
     pieStrokeColor: surface,
     pieOuterStrokeColor: border,
     pieOpacity: "1",
-    // ER attribute rows otherwise get a near-white fill, unreadable under dark theme text.
+    // Sets the ER attribute row fills: Mermaid's near-white default is unreadable under dark theme text.
     rowOdd: surface,
     rowEven: tertiarySurface,
     background: surface,
@@ -104,7 +104,7 @@ export function patternFlyThemeVariables(): Record<string, string> {
     clusterBorder: border,
     noteBkgColor: secondarySurface,
     noteBorderColor: border,
-    // The base theme hard-codes note text to #333 instead of deriving it from textColor.
+    // Sets the note text colour: the base theme hard-codes it to #333 instead of deriving it from textColor.
     noteTextColor: text,
     edgeLabelBackground: surface,
     lineColor: resolve(t_global_icon_color_subtle),

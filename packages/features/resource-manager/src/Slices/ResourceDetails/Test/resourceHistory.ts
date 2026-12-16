@@ -1,11 +1,10 @@
-// Generate dates 4 years ago from now to ensure consistent "4 years ago" display in test data
 const now = new Date();
 const fourYearsAgo1 = new Date(
   Date.UTC(
     now.getUTCFullYear() - 4,
     6, // July (0-indexed)
-    7, // 7th
-    12, // 12:00
+    7,
+    12,
     0,
     0,
     0
@@ -16,8 +15,8 @@ const fourYearsAgo2 = new Date(
   Date.UTC(
     now.getUTCFullYear() - 4,
     6, // July (0-indexed)
-    7, // 7th
-    10, // 10:00
+    7,
+    10,
     0,
     0,
     0

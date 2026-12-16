@@ -17,7 +17,6 @@ const axe = configureAxe({
   },
 });
 
-// The pages the cards link to, which belong to the orchestration engine and the resource manager.
 const linkedRoutes = [
   ...getFeatureRoutes([lsmFeature]),
   stubRoute("ResourceDetails"),
@@ -52,12 +51,8 @@ const server = setupTestServer(
 );
 
 describe("Diagnose", () => {
-  // Establish API mocking before all tests.
   beforeAll(() => server.listen());
-  // Reset any request handlers that we may add during the tests,
-  // so they don't affect other tests.
   afterEach(() => server.resetHandlers());
-  // Clean up after the tests are finished.
   afterAll(() => server.close());
 
   test("Diagnose View shows empty table", async () => {

@@ -52,14 +52,9 @@ export const LogViewerComponent: React.FC<LogViewerProps> = ({ logs, defaultSele
   const logViewerRef = useRef<HTMLDivElement>(null);
   const isManualResume = useRef(false);
 
-  // Find the selected log
   const selectedLog = logs.find((log) => log.id === selectedLogId) || logs[0];
   const logText = selectedLog?.data?.join("\n") || "";
 
-  /**
-   * Handles downloading the current log content as a text file.
-   * Creates a blob from the log text and triggers a download with the log name.
-   */
   const handleDownload = () => {
     const blob = new Blob([logText], { type: "text/plain" });
     const url = window.URL.createObjectURL(blob);
@@ -70,11 +65,6 @@ export const LogViewerComponent: React.FC<LogViewerProps> = ({ logs, defaultSele
     window.URL.revokeObjectURL(url);
   };
 
-  /**
-   * Renders the toggle button for the log selection dropdown.
-   * @param toggleRef - Reference to the toggle button element
-   * @returns MenuToggle component with current log name
-   */
   const toggle = (toggleRef) => (
     <MenuToggle
       ref={toggleRef}
@@ -92,7 +82,6 @@ export const LogViewerComponent: React.FC<LogViewerProps> = ({ logs, defaultSele
     </MenuToggle>
   );
 
-  // Select dropdown options
   const selectOptions = logs.map((log) => (
     <SelectOption key={log.id} value={log.id} isSelected={selectedLogId === log.id}>
       <Flex alignItems={{ default: "alignItemsCenter" }} spaceItems={{ default: "spaceItemsSm" }}>
@@ -108,15 +97,10 @@ export const LogViewerComponent: React.FC<LogViewerProps> = ({ logs, defaultSele
     </SelectOption>
   ));
 
-  /**
-   * Handles toggling between paused and resumed states for auto-scrolling.
-   * Sets a flag to prevent scroll events from re-pausing immediately after manual resume.
-   */
   const handlePauseResume = () => {
     if (isPaused) {
-      // Set the flag to prevent scroll event from re-pausing
+      // Ignores the scroll events of the resume's own jump to the bottom, which would pause again.
       isManualResume.current = true;
-      // Clear the flag after a short delay
       setTimeout(() => {
         isManualResume.current = false;
       }, 100);
@@ -124,11 +108,6 @@ export const LogViewerComponent: React.FC<LogViewerProps> = ({ logs, defaultSele
     setIsPaused(!isPaused);
   };
 
-  /**
-   * Renders the pause/resume control button component.
-   * Shows either pause or resume icon and text based on current state.
-   * @returns Button component for controlling auto-scroll
-   */
   const ControlButton = () => (
     <Button
       variant="link"
@@ -148,13 +127,9 @@ export const LogViewerComponent: React.FC<LogViewerProps> = ({ logs, defaultSele
       isTextWrapped
       scrollToRow={isPaused ? undefined : logText.split("\n").length}
       onScroll={({ scrollOffsetToBottom }) => {
-        // Don't pause if this is a manual resume action,
-        // this is to prevent the double update of the pause flag
         if (!isManualResume.current && scrollOffsetToBottom > 1 && !isPaused) {
           setIsPaused(true);
-        }
-        // Resume auto-scroll if manually scrolled to bottom
-        else if (scrollOffsetToBottom <= 1 && isPaused) {
+        } else if (scrollOffsetToBottom <= 1 && isPaused) {
           setIsPaused(false);
         }
       }}

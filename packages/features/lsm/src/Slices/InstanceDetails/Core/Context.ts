@@ -3,10 +3,6 @@ import { UseInfiniteQueryResult, UseQueryResult } from "@tanstack/react-query";
 import { ServiceInstanceModel, ServiceModel } from "@inmanta/web-console-core";
 import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
 
-/**
- * The InstanceProviderInterface
- * Reflects the InstanceDetailsContext.
- */
 interface InstanceProviderInterface {
   instance: ServiceInstanceModel;
   logsQuery: UseInfiniteQueryResult<InstanceLog[], Error>;
