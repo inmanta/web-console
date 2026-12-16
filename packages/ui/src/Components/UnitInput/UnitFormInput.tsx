@@ -112,10 +112,8 @@ function errorMessage(error: UnitValidationError, kind: UnitConfig["kind"]): str
 }
 
 /**
- * Standalone form input for quantities with a unit (sizes, data rates, durations) — see issue
- * #7022. The form/submitted value always stays in API units; the selected display unit and typed
- * text are local UI state. Not yet wired into `FieldCreator`/`FieldInput` (#7133) or read-only
- * views (#7132) — this is the reusable component those will consume.
+ * Form input for quantities with a unit (sizes, data rates, durations). The form/submitted value
+ * always stays in API units; the selected display unit and typed text are local UI state.
  */
 export const UnitFormInput: React.FC<Props> = ({
   attributeName,
@@ -133,8 +131,7 @@ export const UnitFormInput: React.FC<Props> = ({
   const [{ unit, typed }, setState] = useState(() => initialState(attributeValue, config));
   const editedRef = useRef(false);
 
-  // Mirrors TextFormInput's convention: re-derive the displayed state from an externally changed
-  // `attributeValue` (form reset, duplicate-prefill), but never while the user is mid-edit.
+  // Re-derives the display from an external `attributeValue` change, never mid-edit.
   useEffect(() => {
     if (!editedRef.current) {
       setState(initialState(attributeValue, config));
@@ -211,9 +208,7 @@ export const UnitFormInput: React.FC<Props> = ({
         </InputGroupItem>
       </InputGroup>
       <FormHelperText>
-        {/* Both lines are always rendered — even as a blank placeholder — so the helper area's
-            height is reserved from the start instead of popping in once a value validates,
-            which otherwise shifts everything below the field as the user types. */}
+        {/* Both lines always render, blank when empty, so the helper area keeps its height while typing. */}
         <HelperText id={`${attributeName}-helper`}>
           {error ? (
             <HelperTextItem variant="error">{errorMessage(error, config.kind)}</HelperTextItem>

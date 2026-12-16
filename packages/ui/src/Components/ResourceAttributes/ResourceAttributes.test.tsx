@@ -28,11 +28,9 @@ const View: React.FC<{ attributes: Record<string, unknown> }> = ({ attributes })
 test("hides the machinery keys and renders a whole-attribute reference in place of the null", () => {
   renderWithProviders(<View attributes={referenceAttributes} />);
 
-  // references / mutators are not shown as attribute rows
   expect(screen.queryByText("references")).not.toBeInTheDocument();
   expect(screen.queryByText("mutators")).not.toBeInTheDocument();
 
-  // the null `value` attribute shows a reference chip instead of a null
   expect(screen.getByText("value")).toBeVisible();
   expect(screen.getByRole("button", { name: /future::std::ComplianceReport/ })).toBeInTheDocument();
 });
@@ -97,7 +95,6 @@ test("counts a replacement whose destination matches no attribute as not display
 test("a resource without references renders its attributes as plain rows", () => {
   renderWithProviders(<View attributes={rawAttributes} />);
 
-  // no reference chips, the plain attributes are shown
   expect(screen.getByText("b")).toBeVisible();
   expect(within(screen.getByTestId("attribute-b")).getByText(rawAttributes.b)).toBeVisible();
   expect(screen.queryByRole("button", { name: /::/ })).not.toBeInTheDocument();

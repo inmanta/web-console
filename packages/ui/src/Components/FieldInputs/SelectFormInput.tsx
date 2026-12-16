@@ -63,21 +63,10 @@ export const SelectFormInput: React.FC<Props> = ({
     };
   });
 
-  /**
-   * Handles the toggle click event.
-   */
   const onToggleClick = () => {
     setIsOpen(!isOpen);
   };
 
-  /**
-   * Handles the select event.
-   *
-   * @param {React.MouseEvent<Element, MouseEvent> | undefined} _event - The event.
-   * @param {string | number | undefined} value - The value.
-   *
-   * @returns {void}
-   */
   const onSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
     value: string | number | undefined
@@ -86,13 +75,6 @@ export const SelectFormInput: React.FC<Props> = ({
     setIsOpen(false);
   };
 
-  /**
-   * Creates the toggle element.
-   *
-   * @param {React.Ref<MenuToggleElement>} toggleRef - The toggle reference.
-   *
-   * @returns {React.FC} The toggle element.
-   */
   const toggle = (toggleRef: React.Ref<MenuToggleElement>) => (
     <MenuToggle
       data-testid={`${attributeName}-select-toggle`}
