@@ -378,13 +378,47 @@ describe("ServiceInventory", () => {
 
     await openFilterDrawer();
 
-    const idInput = await screen.findByRole("searchbox", {
-      name: words("inventory.filters.id.label"),
-    });
+    const idInput = await screen.findByRole("searchbox", { name: words("id") });
+
+    expect(idInput).toHaveAttribute("placeholder", words("inventory.filters.id.placeholder")());
+    expect(
+      idInput.compareDocumentPosition(
+        screen.getByPlaceholderText(words("inventory.filters.state.placeholder"))
+      ) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
 
     await userEvent.type(idInput, `${ServiceInstance.c.id}{enter}`);
 
     expect(await screen.findAllByRole("row", { name: "InstanceRow-Intro" })).toHaveLength(1);
+  });
+
+  test("GIVEN ServiceInventory for a service with a service identity WHEN the user filters on id THEN the filter and its active group are named after the identity column", async () => {
+    server.use(
+      http.get("/lsm/v1/service_inventory/service_name_d", () =>
+        HttpResponse.json(twoInstancesResponse())
+      )
+    );
+
+    setup(Service.withIdentity);
+
+    expect(await screen.findAllByRole("row", { name: "InstanceRow-Intro" })).toHaveLength(2);
+
+    await openFilterDrawer();
+
+    const idInput = await screen.findByRole("searchbox", { name: "Order ID" });
+
+    expect(idInput).toHaveAttribute(
+      "placeholder",
+      words("inventory.filters.id.placeholder")("Order ID")
+    );
+
+    await userEvent.type(idInput, "order-1{enter}");
+
+    expect(
+      await screen.findByRole("button", {
+        name: new RegExp(words("resources.filters.active.group.close")("Order ID")),
+      })
+    ).toBeInTheDocument();
   });
 
   test("GIVEN ServiceInventory WHEN the user filters on deleted 'Only' THEN only deleted instances are shown", async () => {

@@ -5,6 +5,8 @@ import { FilterWidgetComponent } from "./FilterWidgetComponent";
 
 interface Props {
   states: string[];
+  idColumnName: string;
+  hasServiceIdentity: boolean;
   onClose: () => void;
 }
 
@@ -17,23 +19,29 @@ interface Props {
  *
  * @Props {Props} - Component props.
  *  @prop {string[]} states - The lifecycle state names offered by the state filter.
+ *  @prop {string} idColumnName - The name of the table's first column, used as the id filter's label.
+ *  @prop {boolean} hasServiceIdentity - Whether the service has a service identity, which the id filter also matches.
  *  @prop {() => void} onClose - Callback executed when the filter drawer should be closed.
  *
  * @returns {React.ReactElement} The rendered filter widget.
  */
-export const ConnectedFilterWidget: React.FC<Props> = memo(({ states, onClose }) => {
-  const [filter, setFilter] = useUrlStateWithFilter<ServiceInstanceParams.Filter>({
-    route: "Inventory",
-  });
+export const ConnectedFilterWidget: React.FC<Props> = memo(
+  ({ states, idColumnName, hasServiceIdentity, onClose }) => {
+    const [filter, setFilter] = useUrlStateWithFilter<ServiceInstanceParams.Filter>({
+      route: "Inventory",
+    });
 
-  return (
-    <FilterWidgetComponent
-      filter={filter}
-      setFilter={setFilter}
-      states={states}
-      onClose={onClose}
-    />
-  );
-});
+    return (
+      <FilterWidgetComponent
+        filter={filter}
+        setFilter={setFilter}
+        states={states}
+        idColumnName={idColumnName}
+        hasServiceIdentity={hasServiceIdentity}
+        onClose={onClose}
+      />
+    );
+  }
+);
 
 ConnectedFilterWidget.displayName = "ConnectedFilterWidget";
