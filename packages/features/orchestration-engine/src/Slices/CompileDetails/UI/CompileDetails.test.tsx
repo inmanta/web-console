@@ -2,6 +2,7 @@ import { act } from "react";
 import { screen } from "@testing-library/react";
 import { configureAxe } from "jest-axe";
 import { http, HttpResponse } from "msw";
+import { REFETCH_INTERVAL } from "@inmanta/web-console-core/Queries/Helpers";
 import * as Mock from "@inmanta/web-console-feature-orchestration-engine/Slices/CompileDetails/Test/mockData";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
@@ -91,6 +92,35 @@ describe("CompileDetails", () => {
 
       expect(results).toHaveNoViolations();
     });
+  });
+
+  test("CompileDetailsView keeps polling while the compile is running, and stops once it has completed", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    let requests = 0;
+
+    server.use(
+      http.get("api/v2/compilereport/123", () => {
+        requests++;
+
+        return HttpResponse.json({
+          data: requests === 1 ? { ...Mock.compileDetails, completed: null } : Mock.compileDetails,
+        });
+      })
+    );
+    renderWithProviders(<CompileDetails id="123" />);
+
+    expect(
+      await screen.findByRole("generic", { name: "CompileDetailsView-Success" })
+    ).toBeInTheDocument();
+    expect(requests).toBe(1);
+
+    await act(() => vi.advanceTimersByTimeAsync(REFETCH_INTERVAL));
+    expect(requests).toBe(2);
+
+    await act(() => vi.advanceTimersByTimeAsync(REFETCH_INTERVAL * 3));
+    expect(requests).toBe(2);
+
+    vi.useRealTimers();
   });
 
   test("getDuration calculates duration correctly", () => {

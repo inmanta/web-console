@@ -28,7 +28,7 @@ function getUrl(params: CompileDetailsParams): string {
  *  @param {string} params.id - The ID of the compile report to fetch details for
  *
  * @returns {GetCompileDetails} An object containing the different available queries
- * @returns {UseQueryResult<ResponseBody, CustomError>} returns.useContinuous - Fetch compile details with a recursive query with an interval of 5s
+ * @returns {UseQueryResult<ResponseBody, CustomError>} returns.useContinuous - Fetch compile details every 5s until the compile has completed
  */
 export const useGetCompileDetails = (params: CompileDetailsParams): GetCompileDetails => {
   const url = getUrl(params);
@@ -41,7 +41,8 @@ export const useGetCompileDetails = (params: CompileDetailsParams): GetCompileDe
       useQuery({
         queryKey: getCompileDetailsKey.single(params.id, [env]),
         queryFn: () => get(url),
-        refetchInterval: (query) => (query.state.error ? false : REFETCH_INTERVAL),
+        refetchInterval: (query) =>
+          query.state.error || query.state.data?.data.completed ? false : REFETCH_INTERVAL,
         select: (data) => data,
       }),
   };
