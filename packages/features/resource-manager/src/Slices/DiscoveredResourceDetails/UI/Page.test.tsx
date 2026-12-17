@@ -13,7 +13,6 @@ import { Page as ResourceDiscoveryDetailsPage } from "./Page";
 const mockResourceDetails = {
   discovered_resource_id: "vcenter::VirtualMachine[lab,name=acisim]",
   discovery_resource_id: "vcenter::VirtualMachine[lab,name=acisim]",
-  managed_resource_id: "vcenter::VirtualMachine[lab,name=datasim]",
   managed_resource_uri:
     "/api/v2/resource/cloudflare::dns_record::CnameRecord[https://api.cloudflare.com/client/v4/,name=artifacts.ssh.inmanta.com]",
   discovery_resource_uri:
@@ -46,7 +45,6 @@ const mockResourceDetails = {
 const mockResourceDetailsNoManaged = {
   ...mockResourceDetails,
   managed_resource_uri: null,
-  managed_resource_id: null,
 };
 
 const mockResourceDetailsNoDiscovery = {
@@ -59,7 +57,6 @@ const mockResourceDetailsNoLinks = {
   ...mockResourceDetails,
   managed_resource_uri: null,
   discovery_resource_uri: null,
-  managed_resource_id: null,
   discovery_resource_id: null,
 };
 
