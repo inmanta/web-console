@@ -4,6 +4,7 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { http, HttpResponse } from "msw";
+import { words } from "@inmanta/web-console-core";
 import { resourceManagerFeature } from "@inmanta/web-console-feature-resource-manager";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
@@ -38,6 +39,33 @@ describe("DiscoveredResourcesPage", () => {
       await screen.findByRole("region", { name: "DiscoveredResourcesView-Error" })
     ).toBeVisible();
     expect(screen.getByRole("heading", { level: 1, name: "Discovered Resources" })).toBeVisible();
+  });
+
+  test("GIVEN a discovered resource with a managed_resource_uri WHEN opening its actions THEN links to the managed resource with the same id", async () => {
+    server.use(
+      http.get("/api/v2/discovered", () =>
+        HttpResponse.json(DiscoveredResources.discoveredResourcesResponse)
+      )
+    );
+
+    setup();
+
+    const rows = await screen.findAllByRole("row", { name: "DiscoveredResourceRow" });
+
+    await userEvent.click(within(rows[0]).getByRole("button", { name: "actions-toggle" }));
+
+    const managedLink = await screen.findByRole("link", {
+      name: words("discoveredResources.showResource.managed"),
+    });
+    const [row] = DiscoveredResources.discoveredResourcesResponse.data;
+
+    expect(decodeURIComponent(managedLink.getAttribute("href") ?? "")).toContain(
+      row.discovered_resource_id
+    );
+    expect(
+      screen.getByRole("link", { name: words("discoveredResources.showResource.discovery") })
+    ).toBeVisible();
+    expect(within(rows[1]).getByRole("button", { name: "actions-toggle" })).toBeDisabled();
   });
 
   test("GIVEN Discovered Resources page THEN shows table", async () => {
