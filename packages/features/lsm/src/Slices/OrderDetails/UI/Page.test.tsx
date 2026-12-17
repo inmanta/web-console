@@ -1,0 +1,383 @@
+import { act } from "react";
+import { Page } from "@patternfly/react-core";
+import { screen, waitFor, within } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { axe } from "jest-axe";
+import { delay, http, HttpResponse } from "msw";
+import { getFeatureRoutes, words } from "@inmanta/web-console-core";
+import { lsmFeature } from "@inmanta/web-console-feature-lsm";
+import { stubRoute } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
+import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
+import {
+  responseCompletedOrder,
+  responseInProgressOrder,
+  responseOrderFailed,
+  responsePartialOrder,
+} from "../Test/mockData";
+import { OrderDetailsPage } from ".";
+import type { Mock } from "vitest";
+
+vi.mock("react-router", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("react-router")>();
+
+  return {
+    ...actual,
+    useParams: vi.fn().mockReturnValue({ id: "1234" }),
+  };
+});
+
+const DetailsPage = (
+  <Page>
+    <OrderDetailsPage />
+  </Page>
+);
+
+const routes = [...getFeatureRoutes([lsmFeature]), stubRoute("CompileDetails")];
+
+describe("Order Details", () => {
+  const server = setupTestServer();
+
+  beforeAll(() => {
+    server.listen();
+  });
+  beforeEach(() => {
+    server.resetHandlers();
+  });
+  afterAll(() => {
+    server.close();
+  });
+
+  test("OrderDetailsView shows failed view", async () => {
+    server.use(
+      http.get("/lsm/v2/order/1234", async () => {
+        await delay(200);
+
+        return HttpResponse.json({ message: "something went wrong" }, { status: 500 });
+      })
+    );
+
+    renderWithProviders(DetailsPage, { features: [lsmFeature], routes });
+
+    expect(
+      await screen.findByRole("region", { name: "OrderDetailsView-Loading" })
+    ).toBeInTheDocument();
+
+    expect(
+      await screen.findByRole("region", { name: "OrderDetailsView-Error" })
+    ).toBeInTheDocument();
+
+    await act(async () => {
+      const results = await axe(document.body);
+
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("OrderDetailsView shows view for a failed order", async () => {
+    server.use(
+      http.get("/lsm/v2/order/1234", () => {
+        return HttpResponse.json({ data: responseOrderFailed });
+      })
+    );
+
+    renderWithProviders(DetailsPage, { features: [lsmFeature], routes });
+
+    expect(
+      await screen.findByRole("generic", { name: "OrderDetailsView-Success" })
+    ).toBeInTheDocument();
+
+    expect(await screen.findByLabelText("OrderDetails-Heading")).toBeInTheDocument();
+
+    const orderStatus = await screen.findByLabelText("OrderState");
+
+    expect(orderStatus).toHaveTextContent(/failed/);
+
+    const orderDescription = await screen.findByLabelText("OrderDescription");
+
+    expect(orderDescription).toHaveTextContent(/Failed CREATE order/);
+
+    const serviceOrderItemRows = await screen.findAllByRole("row", {
+      name: "ServiceOrderDetailsRow",
+    });
+
+    expect(serviceOrderItemRows).toHaveLength(1);
+
+    await act(async () => {
+      const results = await axe(document.body);
+
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("OrderDetailsView shows view for a partial order", async () => {
+    server.use(
+      http.get("/lsm/v2/order/1234", () => {
+        return HttpResponse.json({ data: responsePartialOrder });
+      })
+    );
+
+    renderWithProviders(DetailsPage, { features: [lsmFeature], routes });
+
+    expect(
+      await screen.findByRole("generic", { name: "OrderDetailsView-Success" })
+    ).toBeInTheDocument();
+
+    const statusDescription = await screen.findByLabelText("OrderState");
+
+    expect(statusDescription).toHaveTextContent(/partial/);
+
+    const orderDescription = await screen.findByLabelText("OrderDescription");
+
+    expect(orderDescription).toHaveTextContent(/Partial UPDATE order, with dependency/);
+
+    const serviceOrderItemRows = await screen.findAllByRole("row", {
+      name: "ServiceOrderDetailsRow",
+    });
+
+    expect(serviceOrderItemRows).toHaveLength(2);
+
+    await userEvent.click(screen.getAllByLabelText("Details")[0]);
+    const rowDetails = await screen.findByLabelText("Expanded-Details");
+
+    expect(rowDetails).toHaveTextContent(/Show Compile Report/);
+    expect(rowDetails).toHaveTextContent(/Failure Type/);
+    expect(rowDetails).toHaveTextContent(/Reason/);
+
+    const rowConfig = await screen.findByLabelText("Expanded-Config");
+
+    expect(rowConfig).toHaveTextContent(/Empty/);
+
+    expect(screen.getByLabelText("Expanded-Body")).toBeInTheDocument();
+
+    const rowDependencies = await screen.findByLabelText("Expanded-Dependencies");
+
+    expect(rowDependencies).not.toHaveTextContent(/Empty/);
+
+    await act(async () => {
+      const results = await axe(document.body);
+
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("OrderDetailsView leaves out the compile report link without the orchestration engine", async () => {
+    server.use(
+      http.get("/lsm/v2/order/1234", () => {
+        return HttpResponse.json({ data: responsePartialOrder });
+      })
+    );
+
+    renderWithProviders(DetailsPage, { features: [lsmFeature] });
+
+    await userEvent.click((await screen.findAllByLabelText("Details"))[0]);
+    const rowDetails = await screen.findByLabelText("Expanded-Details");
+
+    expect(rowDetails).toHaveTextContent(/Failure Type/);
+    expect(rowDetails).not.toHaveTextContent(/Show Compile Report/);
+  });
+
+  test("OrderDetailsView shows view for a in progress order", async () => {
+    server.use(
+      http.get("/lsm/v2/order/1234", () => {
+        return HttpResponse.json({ data: responseInProgressOrder });
+      })
+    );
+
+    renderWithProviders(DetailsPage, { features: [lsmFeature], routes });
+
+    expect(
+      await screen.findByRole("generic", { name: "OrderDetailsView-Success" })
+    ).toBeInTheDocument();
+
+    const statusDescription = await screen.findByLabelText("OrderState");
+
+    expect(statusDescription).toHaveTextContent(/in progress/);
+
+    const orderDescription = await screen.findByLabelText("OrderDescription");
+
+    expect(orderDescription).toHaveTextContent(/In progress DELETE order/);
+
+    const serviceOrderItemRows = await screen.findAllByRole("row", {
+      name: "ServiceOrderDetailsRow",
+    });
+
+    expect(serviceOrderItemRows).toHaveLength(1);
+
+    await userEvent.click(screen.getByLabelText("Details"));
+
+    const rowDetails = await screen.findByLabelText("Expanded-Details");
+
+    expect(rowDetails).not.toHaveTextContent(/Show Compile Report/);
+    expect(rowDetails).not.toHaveTextContent(/Failure Type/);
+    expect(rowDetails).not.toHaveTextContent(/Reason/);
+
+    const rowConfig = await screen.findByLabelText("Expanded-Config");
+
+    expect(rowConfig).toHaveTextContent(/Empty/);
+
+    expect(screen.queryByLabelText("Expanded-Body")).not.toBeInTheDocument();
+
+    const rowDependencies = await screen.findByLabelText("Expanded-Dependencies");
+
+    expect(rowDependencies).toHaveTextContent(/Empty/);
+
+    await act(async () => {
+      const results = await axe(document.body);
+
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("OrderDetailsView shows a completed order item as empty without the orchestration engine", async () => {
+    server.use(
+      http.get("/lsm/v2/order/1234", () => {
+        return HttpResponse.json({ data: responseCompletedOrder });
+      })
+    );
+
+    renderWithProviders(DetailsPage, { features: [lsmFeature] });
+
+    await userEvent.click(await screen.findByLabelText("Details"));
+    const rowDetails = await screen.findByLabelText("Expanded-Details");
+
+    expect(rowDetails).toHaveTextContent(words("orders.row.empty"));
+    expect(rowDetails).not.toHaveTextContent(/Show Compile Report/);
+  });
+
+  test("OrderDetailsView shows view for completed order", async () => {
+    server.use(
+      http.get("/lsm/v2/order/1234", () => {
+        return HttpResponse.json({ data: responseCompletedOrder });
+      })
+    );
+
+    renderWithProviders(DetailsPage, { features: [lsmFeature], routes });
+
+    expect(
+      await screen.findByRole("generic", { name: "OrderDetailsView-Success" })
+    ).toBeInTheDocument();
+
+    const statusDescription = await screen.findByLabelText("OrderState");
+
+    expect(statusDescription).toHaveTextContent(/success/);
+
+    const orderDescription = await screen.findByLabelText("OrderDescription");
+
+    expect(orderDescription).toHaveTextContent(/Success CREATE order/);
+
+    const serviceOrderItemRows = await screen.findAllByRole("row", {
+      name: "ServiceOrderDetailsRow",
+    });
+
+    expect(serviceOrderItemRows).toHaveLength(1);
+
+    await userEvent.click(screen.getByLabelText("Details"));
+
+    const rowDetails = await screen.findByLabelText("Expanded-Details");
+
+    expect(rowDetails).toHaveTextContent(/Show Compile Report/);
+    expect(rowDetails).not.toHaveTextContent(/Failure Type/);
+    expect(rowDetails).not.toHaveTextContent(/Reason/);
+
+    const rowConfig = await screen.findByLabelText("Expanded-Config");
+
+    expect(rowConfig).toHaveTextContent(/Empty/);
+
+    const rowBody = await screen.findByLabelText("Expanded-Body");
+
+    expect(rowBody).toHaveTextContent(/completed service/);
+
+    const rowDependencies = await screen.findByLabelText("Expanded-Dependencies");
+
+    expect(rowDependencies).toHaveTextContent(/Empty/);
+
+    await act(async () => {
+      const results = await axe(document.body);
+
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  describe("scrolling a row into view", () => {
+    const originalScrollIntoView = HTMLElement.prototype.scrollIntoView;
+    let scrollIntoViewSpy: Mock<(arg?: boolean | ScrollIntoViewOptions) => void>;
+
+    beforeEach(() => {
+      scrollIntoViewSpy = vi.fn();
+      HTMLElement.prototype.scrollIntoView = scrollIntoViewSpy;
+    });
+
+    afterEach(() => {
+      HTMLElement.prototype.scrollIntoView = originalScrollIntoView;
+    });
+
+    test("GIVEN a row WHEN it is expanded via its own toggle THEN it is scrolled into view without stealing focus from the toggle button", async () => {
+      server.use(
+        http.get("/lsm/v2/order/1234", () => {
+          return HttpResponse.json({ data: responsePartialOrder });
+        })
+      );
+
+      renderWithProviders(DetailsPage, { features: [lsmFeature], routes });
+
+      expect(
+        await screen.findByRole("generic", { name: "OrderDetailsView-Success" })
+      ).toBeInTheDocument();
+
+      const rows = await screen.findAllByRole("row", { name: "ServiceOrderDetailsRow" });
+
+      expect(rows).toHaveLength(2);
+
+      const toggleButtons = screen.getAllByLabelText("Details");
+
+      await userEvent.click(toggleButtons[0]);
+
+      await screen.findByLabelText("Expanded-Details");
+
+      expect(scrollIntoViewSpy).toHaveBeenCalledTimes(1);
+      expect(scrollIntoViewSpy.mock.instances[0]).toBe(rows[0]);
+      expect(scrollIntoViewSpy).toHaveBeenCalledWith({ behavior: "smooth", block: "center" });
+      expect(document.activeElement).not.toBe(rows[0]);
+
+      await userEvent.click(toggleButtons[0]);
+
+      await waitFor(() =>
+        expect(screen.queryByLabelText("Expanded-Details")).not.toBeInTheDocument()
+      );
+
+      expect(scrollIntoViewSpy).toHaveBeenCalledTimes(1);
+    });
+
+    test("GIVEN an expanded row WHEN a dependency is clicked THEN the matching row is scrolled into view and focused", async () => {
+      server.use(
+        http.get("/lsm/v2/order/1234", () => {
+          return HttpResponse.json({ data: responsePartialOrder });
+        })
+      );
+
+      renderWithProviders(DetailsPage, { features: [lsmFeature], routes });
+
+      expect(
+        await screen.findByRole("generic", { name: "OrderDetailsView-Success" })
+      ).toBeInTheDocument();
+
+      const rows = await screen.findAllByRole("row", { name: "ServiceOrderDetailsRow" });
+
+      expect(rows).toHaveLength(2);
+
+      await userEvent.click(screen.getAllByLabelText("Details")[0]);
+
+      const dependenciesRegion = await screen.findByLabelText("Expanded-Dependencies");
+      const dependencyButton = within(dependenciesRegion).getByRole("button", {
+        name: /partial_instance_02/,
+      });
+
+      await userEvent.click(dependencyButton);
+
+      expect(scrollIntoViewSpy).toHaveBeenCalledWith({ behavior: "smooth", block: "center" });
+      expect(scrollIntoViewSpy.mock.instances).toContain(rows[1]);
+      expect(document.activeElement).toBe(rows[1]);
+    });
+  });
+});

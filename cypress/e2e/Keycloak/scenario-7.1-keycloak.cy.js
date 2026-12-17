@@ -1,6 +1,6 @@
-const keyCloack = Cypress.expose("keycloak");
+const isKeycloak = Cypress.expose("keycloak");
 
-if (keyCloack) {
+if (isKeycloak) {
   it("should be able to login and logout", () => {
     cy.visit("/console/");
 
@@ -13,7 +13,7 @@ if (keyCloack) {
       cy.get("[id=lastName]").type("Administrator{enter}");
     });
 
-    cy.get("h1").contains("Environment Health").should("be.visible");
+    cy.get("h1").contains("Create environment").should("be.visible");
 
     cy.get("[id=toggle-button]", { timeout: 20000 }).should("contain", "admin");
     cy.get("[id=toggle-button]").click();

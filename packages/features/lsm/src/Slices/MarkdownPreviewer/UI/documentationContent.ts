@@ -1,0 +1,80 @@
+import { useEffect, useState } from "react";
+import { getServiceTitle, words } from "@inmanta/web-console-core";
+import { useGetServiceModel } from "@inmanta/web-console-core/Queries/Slices/Service";
+import { useGetInstance } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
+
+/**
+ * Props interface for the useDocumentationContent hook
+ * @interface Props
+ * @property {string} serviceName - The name of the service
+ * @property {string} instanceId - The instance identifier
+ */
+interface Props {
+  serviceName: string;
+  instanceId: string;
+}
+
+/**
+ * Result interface for the useDocumentationContent hook
+ * @interface Result
+ * @property {string} code - The combined markdown content from all documentation attributes
+ * @property {string} pageTitle - The title of the documentation page
+ */
+interface Result {
+  code: string;
+  pageTitle: string;
+}
+
+/**
+ * Custom hook that fetches and combines documentation content from multiple attributes
+ *
+ * This hook:
+ * 1. Fetches instance details and service model data
+ * 2. Identifies all attributes marked as documentation
+ * 3. Combines their content into a single markdown document
+ * 4. Returns the combined content and page title
+ *
+ * @param {Props} props - The props containing service and instance information
+ * @returns {Result} An object containing the combined markdown content and page title
+ */
+export const useDocumentationContent = ({ serviceName, instanceId }: Props): Result => {
+  const instanceDetails = useGetInstance(serviceName, instanceId).useOneTime();
+  const serviceModelQuery = useGetServiceModel(serviceName).useOneTime();
+  const [code, setCode] = useState<string>("");
+
+  const pageTitle = words("markdownPreviewer.pageTitle")(
+    getServiceTitle(serviceName, serviceModelQuery.data),
+    instanceDetails.data?.service_identity_attribute_value || instanceId
+  );
+
+  useEffect(() => {
+    if (instanceDetails.data) {
+      const docAttributes =
+        serviceModelQuery.data?.attributes?.filter(
+          (attr) => attr.attribute_annotations?.web_presentation === "documentation"
+        ) || [];
+
+      if (docAttributes.length > 0) {
+        const documentationContent = docAttributes
+          .map((attr) => {
+            const value =
+              instanceDetails.data.candidate_attributes?.[attr.name] ||
+              instanceDetails.data.active_attributes?.[attr.name] ||
+              instanceDetails.data.rollback_attributes?.[attr.name] ||
+              "";
+
+            return `# ${attr.attribute_annotations?.web_title || attr.name}\n\n${value}\n\n`;
+          })
+          .join("\n\n");
+
+        setCode(documentationContent);
+      }
+    }
+  }, [instanceDetails.data, serviceModelQuery.data]);
+
+  if (instanceDetails.isError || instanceDetails.isLoading) {
+    return { code: "", pageTitle };
+  }
+
+  return { code, pageTitle };
+};

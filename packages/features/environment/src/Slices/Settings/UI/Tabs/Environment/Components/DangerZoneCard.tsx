@@ -1,0 +1,141 @@
+import React, { useContext } from "react";
+import { useLocation } from "react-router";
+import {
+  Alert,
+  Button,
+  ButtonProps,
+  ButtonVariant,
+  Card,
+  CardBody,
+  CardHeader,
+  CardTitle,
+  DescriptionList,
+  DescriptionListDescription,
+  DescriptionListGroup,
+  DescriptionListTerm,
+  Divider,
+  Flex,
+  FlexItem,
+} from "@patternfly/react-core";
+import { RhUiLockIcon } from "@patternfly/react-icons";
+import styled from "styled-components";
+import { FlatEnvironment, words } from "@inmanta/web-console-core";
+import { createSearchWithUrlState } from "@inmanta/web-console-core/Common";
+import { DependencyContext } from "@inmanta/web-console-core/Dependency";
+import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
+import { Link } from "@inmanta/web-console-ui/Components/Link";
+import { TabKey } from "../../types";
+import { DangerZoneAction } from "../types";
+import { ConfirmationForm } from "./ConfirmationForm";
+
+interface Props {
+  environment: Pick<FlatEnvironment, "id" | "name">;
+}
+
+/**
+ * The Danger zone card of the Environment tab: clear or delete the environment, each after typing
+ * its name in a confirmation dialog. For a protected environment, it disables both buttons and
+ * links to the protection setting in the Configuration tab.
+ *
+ * @props {Props} props - The props of the component.
+ *  @prop {Pick<FlatEnvironment, "id" | "name">} environment - The environment to clear or delete.
+ * @returns {React.FC<Props>} The Danger zone card.
+ */
+export const DangerZoneCard: React.FC<Props> = ({ environment }) => {
+  const { pathname, search } = useLocation();
+  const { triggerModal } = useContext(ModalContext);
+  const { environmentHandler } = useContext(DependencyContext);
+  const isProtected = environmentHandler.useIsProtectedEnvironment();
+
+  const openConfirmation = (action: DangerZoneAction): void => {
+    triggerModal({
+      title: words(`settings.environment.dangerZone.${action}.confirm.title`)(environment.name),
+      iconVariant: "danger",
+      description: words(`settings.environment.dangerZone.${action}.confirm.description`),
+      content: <ConfirmationForm environment={environment} action={action} />,
+    });
+  };
+
+  const renderAction = (
+    action: DangerZoneAction,
+    buttonProps: Pick<ButtonProps, "variant" | "isDanger">
+  ): React.ReactNode => (
+    <CardBody>
+      <Flex
+        justifyContent={{ default: "justifyContentSpaceBetween" }}
+        alignItems={{ default: "alignItemsCenter" }}
+        flexWrap={{ default: "nowrap" }}
+      >
+        <FlexItem flex={{ default: "flex_1" }}>
+          <DescriptionList>
+            <DescriptionListGroup>
+              <DescriptionListTerm>
+                {words(`settings.environment.dangerZone.${action}.title`)}
+              </DescriptionListTerm>
+              <DescriptionListDescription>
+                {words(`settings.environment.dangerZone.${action}.description`)}
+              </DescriptionListDescription>
+            </DescriptionListGroup>
+          </DescriptionList>
+        </FlexItem>
+        <FlexItem>
+          <Button
+            {...buttonProps}
+            isDisabled={isProtected}
+            onClick={() => openConfirmation(action)}
+          >
+            {words(`settings.environment.dangerZone.${action}.action`)}
+          </Button>
+        </FlexItem>
+      </Flex>
+    </CardBody>
+  );
+
+  return (
+    <DangerCard
+      id="settings-danger-zone"
+      component="section"
+      aria-labelledby="settings-danger-zone-title"
+    >
+      <CardHeader>
+        <CardTitle component="h2">{words("settings.environment.dangerZone.title")}</CardTitle>
+      </CardHeader>
+      {isProtected && (
+        <CardBody>
+          <Alert
+            variant="info"
+            isInline
+            isPlain
+            customIcon={<RhUiLockIcon />}
+            component="p"
+            title={words("settings.environment.dangerZone.protected")}
+            actionLinks={
+              <Link
+                pathname={pathname}
+                search={createSearchWithUrlState(search, "Settings", {
+                  tab: TabKey.Configuration,
+                  filter: { search: "protected_environment" },
+                })}
+                buttonVariant={ButtonVariant.link}
+                isInline
+                fitContent
+              >
+                {words("settings.environment.dangerZone.protectionSettings")}
+              </Link>
+            }
+          />
+        </CardBody>
+      )}
+      {renderAction("clear", { variant: "secondary", isDanger: true })}
+      <Divider />
+      {renderAction("delete", { variant: "danger" })}
+    </DangerCard>
+  );
+};
+
+// Colors the card's border and title with the danger tokens; PatternFly 6 cards have no danger
+// variant.
+const DangerCard = styled(Card)`
+  --pf-v6-c-card--BorderColor: var(--pf-t--global--border--color--status--danger--default);
+  --pf-v6-c-card__title-text--Color: var(--pf-t--global--text--color--status--danger--default);
+`;

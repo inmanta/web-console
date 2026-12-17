@@ -1,0 +1,4 @@
+description: Remove comments in the shell package and the apps that repeat the code, and reword the rest to say what the code does.
+change-type: patch
+destination-branches: [master, iso9]
+sections: {}

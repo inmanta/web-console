@@ -1,0 +1,119 @@
+import React from "react";
+import {
+  CardBody,
+  Content,
+  Flex,
+  Grid,
+  GridItem,
+  HelperText,
+  HelperTextItem,
+  Label,
+  Stack,
+  Title,
+} from "@patternfly/react-core";
+import { EnvironmentSettings, words } from "@inmanta/web-console-core";
+import {
+  formatSettingValue,
+  getSettingLabel,
+  getSettingLabelId,
+  isChangedFromDefault,
+  isModified,
+} from "../helpers";
+import { ProtectedMessage } from "./ProtectedMessage";
+import { SettingDoc } from "./SettingDoc";
+import { ValueWithAction } from "./ValueWithAction";
+
+interface Props {
+  info: EnvironmentSettings.InputInfo;
+  validationError: string | null;
+  isDisabled: boolean;
+}
+
+/**
+ * A row of an environment setting in its category card: its readable label, name and doc next to
+ * its input. Under the input it shows the validation error of the draft value. A setting with an
+ * unsaved change shows its saved value with Undo; a saved setting that differs from the default
+ * shows the default with Reset to default.
+ *
+ * @props {Props} props - The props of the component.
+ *  @prop {InputInfo} info - The setting, with its draft value and handlers.
+ *  @prop {string | null} validationError - The error that blocks saving the draft value, or null.
+ *  @prop {boolean} isDisabled - Whether the setting can't be edited, which also disables Undo and
+ *    Reset to default.
+ *  @prop {ReactNode} children - The input of the setting.
+ * @returns {React.FC<Props>} The setting row.
+ */
+export const Row: React.FC<React.PropsWithChildren<Props>> = ({
+  info,
+  validationError,
+  isDisabled,
+  children,
+}) => {
+  const labelId = getSettingLabelId(info.name);
+  const { hasUnsavedChange } = info;
+
+  return (
+    <CardBody role="group" aria-labelledby={labelId}>
+      <Grid hasGutter>
+        <GridItem md={7}>
+          <Stack>
+            <Flex
+              spaceItems={{ default: "spaceItemsSm" }}
+              alignItems={{ default: "alignItemsCenter" }}
+            >
+              <Title headingLevel="h3" size="md" id={labelId}>
+                {getSettingLabel(info.name)}
+              </Title>
+              {hasUnsavedChange && (
+                <Label isCompact variant="outline" status="warning">
+                  {words("settings.configuration.label.unsaved")}
+                </Label>
+              )}
+              {!hasUnsavedChange && isModified(info) && (
+                <Label isCompact color="blue">
+                  {words("settings.configuration.label.modified")}
+                </Label>
+              )}
+              {info.agent_restart && (
+                <Label isCompact color="yellow">
+                  {words("settings.configuration.label.agentRestart")}
+                </Label>
+              )}
+            </Flex>
+            <Content component="small">{info.name}</Content>
+            <SettingDoc name={info.name} doc={info.doc} labelId={labelId} />
+            <ProtectedMessage info={info} />
+          </Stack>
+        </GridItem>
+        <GridItem md={5}>
+          <Stack hasGutter>
+            {children}
+            {validationError !== null && (
+              <HelperText>
+                <HelperTextItem variant="error">{validationError}</HelperTextItem>
+              </HelperText>
+            )}
+            {hasUnsavedChange && (
+              <ValueWithAction
+                label={words("settings.configuration.savedValue")}
+                value={formatSettingValue(info.savedValue)}
+                actionText={words("settings.configuration.undo")}
+                onAction={info.undo}
+                isActionDisabled={isDisabled}
+              />
+            )}
+            {!hasUnsavedChange && isChangedFromDefault(info) && (
+              <ValueWithAction
+                label={words("settings.configuration.default")}
+                value={formatSettingValue(info.default)}
+                actionText={words("settings.configuration.resetToDefault")}
+                onAction={info.reset}
+                isActionDisabled={isDisabled}
+              />
+            )}
+          </Stack>
+        </GridItem>
+      </Grid>
+    </CardBody>
+  );
+};

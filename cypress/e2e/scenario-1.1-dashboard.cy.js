@@ -37,10 +37,18 @@ describe("1.1 Dashboard", () => {
     cy.get("h1").contains("Environment Health").click();
     cy.contains('[role="menuitem"]', getDefaultEnvName()).should("not.exist");
 
-    // Health columns: title + status indicator for each of the four columns, each clickable
-    ["Services", "Resources", "Compiles", "Agents"].forEach((title) => {
-      cy.get(`[aria-label="View ${title} details"]`).should("exist");
+    // Health columns: title + status indicator for each of the four columns
+    const columns = ["Services", "Resources", "Compiles", "Agents"];
+
+    columns.forEach((title) => {
       cy.contains('[aria-label^="Status-"]', title).should("be.visible");
+    });
+    // Once they're rendered, each column links to its page, except Services in the OSS app,
+    // which has no service catalog.
+    columns.forEach((title) => {
+      const isLink = isIso || title !== "Services";
+
+      cy.get(`[aria-label="View ${title} details"]`).should(isLink ? "exist" : "not.exist");
     });
 
     // Clicking a column navigates to the relevant page
@@ -156,7 +164,7 @@ describe("1.1 Dashboard", () => {
       // resource-states deterministically emits 26 resources spread across every
       // compliance/deploy-result/blocked combination, so every card below is guaranteed to move
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#resource-states").contains("Show inventory").click();
+      cy.get("#resource-states").contains("Inventory").click();
       cy.get("#add-instance-button").click();
       cy.get("#name").type("dashboard-live-check");
       cy.get("button").contains("Confirm").click();
@@ -165,9 +173,11 @@ describe("1.1 Dashboard", () => {
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Dashboard").click();
 
       // Environment Health row: Resources/Services counts move by the exact known amounts.
+      // The resources only exist after the validate and "creating" compiles, which can take over
+      // 10s together. `.should()` only retries for the last query's timeout, so it goes on `closest`.
       cy.get("@initialResources").then((initial) => {
-        cy.get('[aria-label="View Resources details"]', { timeout: 30000 })
-          .closest(".pf-v6-c-card")
+        cy.get('[aria-label="View Resources details"]')
+          .closest(".pf-v6-c-card", { timeout: 30000 })
           .should((card) => {
             expect(Number(card.text().match(/(\d+) resources/)[1])).to.eq(initial + 26);
           });
@@ -194,7 +204,7 @@ describe("1.1 Dashboard", () => {
 
       // Resource Manager card: same underlying total, surfaced via a different component
       cy.get("@initialResources").then((initial) => {
-        cy.contains("h3", "Resource Manager", { timeout: 30000 })
+        cy.contains("h3", "Resource Manager")
           .closest(".pf-v6-c-card")
           .should((card) => {
             expect(Number(card.text().match(/(\d+) resources/)[1])).to.eq(initial + 26);
@@ -203,14 +213,15 @@ describe("1.1 Dashboard", () => {
 
       // Clean up: delete the instance so it doesn't leak into other specs
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#resource-states").contains("Show inventory").click();
+      cy.get("#resource-states").contains("Inventory").click();
       cy.get('[aria-label="IdentityCell-dashboard-live-check"]')
         .closest('[aria-label="InstanceRow-Intro"]')
         .as("liveCheckRow");
       // Wait for the instance to reach the "up" state before deleting, otherwise the delete can
-      // race the creating/validating transitions and flake.
-      cy.get("@liveCheckRow", { timeout: 30000 })
-        .find('[data-label="State"]')
+      // race the creating/validating transitions and flake. This is the first LSM deploy of the run,
+      // so the "lsm" agent first builds its executor venv before it moves the instance to "up".
+      cy.get("@liveCheckRow")
+        .find('[data-label="State"]', { timeout: 30000 })
         .should("have.text", "up");
       cy.get("@liveCheckRow").find('[aria-label="row actions toggle"]').click();
       cy.get('[role="menuitem"]').contains("Delete").click();

@@ -1,0 +1,160 @@
+import React from "react";
+import { useLocation } from "react-router";
+import { screen, waitFor, within } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { HttpResponse } from "msw";
+import { graphql } from "msw/graphql";
+import { words, getFeatureRoutes } from "@inmanta/web-console-core";
+import { SearchHelper } from "@inmanta/web-console-core/Routing/SearchHelper";
+import { environmentFeature } from "@inmanta/web-console-feature-environment";
+import { stubRoute } from "@inmanta/web-console-test-utils";
+import {
+  createGetResourcesResponse,
+  createMockResourceSummary,
+} from "@inmanta/web-console-test-utils/Data/resource";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
+import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
+import { ResourcesCard } from "./ResourcesCard";
+
+const server = setupTestServer();
+const queryLink = graphql.link("/api/v2/graphql");
+const searchHelper = new SearchHelper();
+
+function respondWith(resourceSummary: ReturnType<typeof createMockResourceSummary>) {
+  server.use(
+    queryLink.query("GetResources", () =>
+      HttpResponse.json(createGetResourcesResponse(resourceSummary, resourceSummary.totalCount))
+    )
+  );
+}
+
+function LocationDisplay() {
+  const location = useLocation();
+
+  return <div data-testid="location">{JSON.stringify(searchHelper.parse(location.search))}</div>;
+}
+
+function expectStatTile(
+  tone: "brand" | "success" | "danger" | "warning",
+  label: string,
+  value: string
+): void {
+  const tile = within(screen.getByTestId(`stat-tile-${tone}`));
+
+  expect(tile.getByText(label)).toBeVisible();
+  expect(tile.getByRole("heading", { level: 2 })).toHaveTextContent(value);
+}
+
+function setup(routes = [...getFeatureRoutes([environmentFeature]), stubRoute("Resources")]) {
+  renderWithProviders(
+    <>
+      <LocationDisplay />
+      <ResourcesCard />
+    </>,
+    { features: [environmentFeature], routes }
+  );
+}
+
+describe("ResourcesCard", () => {
+  beforeAll(() => server.listen());
+  afterEach(() => server.resetHandlers());
+  afterAll(() => server.close());
+
+  it("shows the title, per-status legend counts and the 4-tile summary", async () => {
+    respondWith(createMockResourceSummary());
+
+    setup();
+
+    expect(screen.getByText(words("dashboard.resourceManager.title"))).toBeVisible();
+    expect(screen.getByText(words("dashboard.resourceManager.subtitle"))).toBeVisible();
+
+    expect(await screen.findByText("3")).toBeVisible();
+
+    expectStatTile("brand", words("dashboard.resourceManager.deployingNow"), "1");
+    expectStatTile("success", words("dashboard.resourceManager.deployedOk"), "2");
+    expectStatTile("danger", words("dashboard.resourceManager.failed"), "1");
+    expectStatTile("warning", words("dashboard.resourceManager.nonCompliant"), "1");
+
+    expect(screen.getByText(words("dashboard.resourceManager.summaryCount")(106))).toBeVisible();
+  });
+
+  it("shows a single empty placeholder segment per bar when totalCount is 0", async () => {
+    respondWith(createMockResourceSummary({ totalCount: 0 }));
+
+    setup();
+
+    expect(await screen.findAllByLabelText("LegendItem-empty")).toHaveLength(3);
+    expect(screen.queryByText("Compliant")).not.toBeInTheDocument();
+  });
+
+  it("navigates to the Resources page pre-filtered by status, keeping the default !orphaned filter, when a bar segment is clicked", async () => {
+    respondWith(createMockResourceSummary());
+
+    setup();
+
+    const failedSegment = await screen.findByLabelText("LegendItem-failed");
+
+    await userEvent.click(failedSegment);
+
+    expect(JSON.parse(screen.getByTestId("location").textContent ?? "{}")).toEqual({
+      env: "aaa",
+      state: { Resources: { filter: { status: ["failed", "!orphaned"] } } },
+    });
+  });
+
+  it("navigates with the clicked status for a different bar (Blocked) too", async () => {
+    respondWith(createMockResourceSummary());
+
+    setup();
+
+    const blockedSegment = await screen.findByLabelText("LegendItem-blocked");
+
+    await userEvent.click(blockedSegment);
+
+    expect(JSON.parse(screen.getByTestId("location").textContent ?? "{}")).toEqual({
+      env: "aaa",
+      state: { Resources: { filter: { status: ["blocked", "!orphaned"] } } },
+    });
+  });
+
+  it("colors the title icon warning when resources have failed handler runs", async () => {
+    respondWith(createMockResourceSummary());
+
+    setup();
+
+    await waitFor(() =>
+      expect(screen.getByTestId("resource-manager-title-icon")).toHaveAttribute(
+        "data-tone",
+        "warning"
+      )
+    );
+  });
+
+  it("colors the title icon success when no resources have failed handler runs", async () => {
+    respondWith(
+      createMockResourceSummary({
+        lastHandlerRun: { successful: 3, new: 0, failed: 0, skipped: 0 },
+      })
+    );
+
+    setup();
+
+    // Waits on the value first: the fallback tone is also success, so this proves the fixture was read.
+    await within(screen.getByTestId("stat-tile-success")).findByText("3");
+
+    expect(screen.getByTestId("resource-manager-title-icon")).toHaveAttribute(
+      "data-tone",
+      "success"
+    );
+  });
+
+  it("doesn't navigate on a bar segment without the resources page", async () => {
+    respondWith(createMockResourceSummary());
+
+    setup(getFeatureRoutes([environmentFeature]));
+
+    await userEvent.click(await screen.findByLabelText("LegendItem-failed"));
+
+    expect(JSON.parse(screen.getByTestId("location").textContent ?? "{}")).toEqual({ env: "aaa" });
+  });
+});

@@ -1,9 +1,37 @@
 import environmentHelpers from "../support/environmentHelpers.js";
 
-const { selectEnvironment, getDefaultEnvName } = environmentHelpers;
+const {
+  selectEnvironment,
+  getDefaultEnvName,
+  getEnvironmentId,
+  getSettingRow,
+  saveSettingChanges,
+} = environmentHelpers;
 
 const testProjectName = (id) => "Test Project Name " + id;
 const testName = (id) => "TestName " + id;
+
+/**
+ * Selects an environment in the header and yields its id once the app has saved it as the last
+ * selected environment. A reload before that save would redirect the root path to the previously
+ * selected environment.
+ *
+ * @param {string} displayName - the environment as `<name> (<project>)`, used to look up its id
+ * @param {string} [menuItemText] - text to click in the selector, which truncates long names
+ */
+const selectEnvironmentAndWaitUntilSaved = (displayName, menuItemText = displayName) => {
+  selectEnvironment(menuItemText);
+
+  return getEnvironmentId(displayName).then((environmentId) => {
+    cy.location("search").should("include", `env=${environmentId}`);
+    cy.window()
+      .its("localStorage")
+      .invoke("getItem", "lastSelectedEnvironment")
+      .should("eq", environmentId);
+
+    return cy.wrap(environmentId);
+  });
+};
 
 beforeEach(() => {
   cy.fixture("test-icon.png", { encoding: null }).as("icon");
@@ -47,16 +75,13 @@ const fillCreateEnvForm = ({
     cy.get('[aria-label="Description-input"]').type("Test description");
     cy.get('[aria-label="Repository-input"]').type("repository");
     cy.get('[aria-label="Branch-input"]').type("branch");
-    cy.get("#file-upload-filename").selectFile(
+    cy.get('input[type="file"]').selectFile(
       {
         contents: "@icon",
         fileName: "icon.png",
         mimeType: "image/png",
       },
-      {
-        action: "drag-drop",
-        force: true,
-      }
+      { force: true }
     );
   }
 };
@@ -66,11 +91,11 @@ const fillCreateEnvForm = ({
  * @param {*} name - string
  */
 const deleteEnv = (name) => {
-  cy.get("button").contains("Delete environment").click();
-  cy.get('[aria-label="delete"]').should("be.disabled");
+  cy.get("#settings-danger-zone").contains("button", "Delete").click();
+  cy.get('[role="dialog"]').contains("button", "Delete environment").should("be.disabled");
 
-  cy.get('[aria-label="delete environment check"]').type(name);
-  cy.get('[aria-label="delete"]').click();
+  cy.get("#danger-zone-environment-name").type(name);
+  cy.get('[role="dialog"]').contains("button", "Delete environment").click();
 
   cy.get('[data-testid="env-selector-toggle"]').click();
   cy.contains('[role="menuitem"]', getDefaultEnvName()).should("be.visible");
@@ -86,7 +111,7 @@ const openSettings = (envName) => {
 
   cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Settings").click();
   cy.url().should("contain", "/console/settings?env=");
-  cy.get('[data-testid="Name-value"]').should("contain", envName);
+  cy.get("#settings-overview-title").should("contain", envName);
 };
 
 const isIso = Cypress.expose("edition") === "iso";
@@ -153,49 +178,26 @@ describe("Environment", () => {
 
     openSettings(testName(3));
 
-    //change Name value
-    cy.get('[aria-label="Name-toggle-edit"]').click();
+    cy.get('[aria-label="Edit environment"]').click();
     cy.get('[aria-label="Name-input"]').clear();
     cy.get('[aria-label="Name-input"]').type("New Value Name");
-    cy.get('[aria-label="Name-submit-edit"]').click();
-    cy.get('[data-testid="Name-value"]').should("contain", "New Value Name");
-
-    //change Description value
-    cy.wait(1000);
-    cy.get('[aria-label="Description-toggle-edit"]:enabled').click();
     cy.get('[aria-label="Description-input"]').clear();
     cy.get('[aria-label="Description-input"]').type("New Value Description");
-    cy.get('[aria-label="Description-submit-edit"]').click();
-    cy.get('[data-testid="Description-value"]').should("contain", "New Value Description");
-
-    //change Repository Branch value
-    cy.wait(1000);
-    cy.get('[aria-label="Repository Settings-toggle-edit"]:enabled').click();
-
-    //delay is needed to fix error that says that this input is disabled
-    cy.get('[aria-label="repo_branch-input"]').type("New Value Repo Branch");
-    cy.get('[aria-label="Repository Settings-submit-edit"]:enabled').click();
-    cy.get('[data-testid="repo_branch-value"]').should("contain", "New Value Repo Branch");
-
-    //change Repository url value
-    cy.wait(1000);
-    cy.get('[aria-label="Repository Settings-toggle-edit"]:enabled').click();
-
-    //delay is needed to fix error that says that this input is disabled
-    cy.get('[aria-label="repo_url-input"]').type("New Value Repo Url", {
-      delay: 10,
-    });
-    cy.get('[aria-label="Repository Settings-submit-edit"]:enabled').click();
-    cy.get('[data-testid="repo_url-value"]').should("contain", "New Value Repo Url");
-
-    //change Project Name value
-    cy.wait(1000);
-    cy.get('[aria-label="Project Name-toggle-edit"]:enabled').click();
     cy.get('[aria-label="Project Name-select-toggleFilterInput"]').clear();
     cy.get('[aria-label="Project Name-select-toggleFilterInput"]').type("New Value Project Name");
-
     cy.get("button").contains('Create "New Value Project Name"').click();
-    cy.get('[aria-label="Project Name-submit-edit"]').click();
+    cy.get("#settings-overview").contains("button", "Save").should("be.enabled").click();
+    cy.get("#settings-overview-title").should("contain", "New Value Name");
+    cy.get("#settings-overview").should("contain", "New Value Description");
+
+    cy.get('[aria-label="Edit model repository"]').click();
+    cy.get('[aria-label="URL-input"]').clear();
+    cy.get('[aria-label="URL-input"]').type("New Value Repo Url");
+    cy.get('[aria-label="Branch-input"]').clear();
+    cy.get('[aria-label="Branch-input"]').type("New Value Repo Branch");
+    cy.get("#settings-repository").contains("button", "Save").click();
+    cy.get("#settings-repository").should("contain", "New Value Repo Url");
+    cy.get("#settings-repository").should("contain", "New Value Repo Branch");
 
     openSettings("New Value Name");
     deleteEnv("New Value Name", testProjectName(3));
@@ -216,8 +218,8 @@ describe("Environment", () => {
       openSettings("test");
 
       // Cancel Clear Env and expect nothing to change
-      cy.get("button").contains("Clear environment").click();
-      cy.get("button").contains("Cancel").click();
+      cy.get("#settings-danger-zone").contains("button", "Clear").click();
+      cy.get('[role="dialog"]').contains("button", "Cancel").click();
       cy.visit("/console/");
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
@@ -230,9 +232,9 @@ describe("Environment", () => {
       openSettings("test");
 
       // Clear Env
-      cy.get("button").contains("Clear environment").click();
-      cy.get('[aria-label="clear environment check"]').type("test");
-      cy.get("button").contains("I understand the consequences, clear this environment").click();
+      cy.get("#settings-danger-zone").contains("button", "Clear").click();
+      cy.get("#danger-zone-environment-name").type("test");
+      cy.get('[role="dialog"]').contains("button", "Clear environment").click();
       cy.visit("/console/");
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
@@ -256,7 +258,7 @@ describe("Environment", () => {
       shouldPassEnvName: true,
       fillOptionalInputs: true,
     });
-    cy.get("button").contains("Submit").trigger("click");
+    cy.get('[aria-label="submit"]').click();
 
     // specific to ISO
     if (isIso) {
@@ -268,171 +270,65 @@ describe("Environment", () => {
     openSettings(testName(6), testProjectName(6));
     cy.get("button").contains("Configuration").click();
 
-    //Change auto_deploy
-    cy.get('[aria-label="Row-auto_deploy"]').find(".pf-v6-c-switch").click();
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-auto_deploy"]').find('[aria-label="SaveAction"]').click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
+    const switchedSettings = [
+      "auto_deploy",
+      "autostart_on_start",
+      "reset_deploy_progress_on_start",
+      "server_compile",
+      ...(isIso
+        ? [
+            "enable_batched_partial_compiles",
+            "enable_lsm_expert_mode",
+            "enable_lsm_transfer_optimization",
+            "lsm_partial_compile",
+          ]
+        : []),
+    ];
+    const typedValues = {
+      auto_full_compile: "1 2 3 4 5",
+      autostart_agent_deploy_interval: "610",
+      autostart_agent_repair_interval: "86410",
+      available_versions_to_keep: "110",
+      environment_metrics_retention: "375",
+      notification_retention: "375",
+      recompile_backoff: "2",
+      resource_action_logs_retention: "8",
+    };
 
-    //Change auto_full_compile
-    cy.get('[aria-label="Row-auto_full_compile"]').clear();
-    cy.get('[aria-label="Row-auto_full_compile"]').type("1 2 3 4 5");
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-auto_full_compile"]').find('[aria-label="SaveAction"]').click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-    cy.get('[aria-label="Row-auto_full_compile"]')
-      .find(".pf-v6-c-form-control input")
-      .should("have.value", "1 2 3 4 5");
+    switchedSettings.forEach((settingName) => {
+      getSettingRow(settingName).find(".pf-v6-c-switch").click();
+      getSettingRow(settingName).should("contain", "Unsaved");
+    });
+    Object.entries(typedValues).forEach(([settingName, value]) => {
+      getSettingRow(settingName).find("input").type(`{selectAll}${value}`);
+      getSettingRow(settingName).should("contain", "Unsaved");
+    });
 
-    //Change autostart_agent_deploy_interval
-    cy.get('[aria-label="Row-autostart_agent_deploy_interval"]')
-      .find(".pf-v6-c-form-control")
-      .type("{selectAll}610");
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-autostart_agent_deploy_interval"]')
-      .find('[aria-label="SaveAction"]')
+    saveSettingChanges(switchedSettings.length + Object.keys(typedValues).length);
+    cy.get("body").should("not.contain", "Unsaved");
+    Object.entries(typedValues).forEach(([settingName, value]) => {
+      getSettingRow(settingName).find("input").should("have.value", value);
+    });
+
+    getSettingRow("protected_environment").find(".pf-v6-c-switch").click();
+    saveSettingChanges(1);
+    getSettingRow("protected_environment").find(".pf-v6-c-switch").click();
+    saveSettingChanges(1);
+
+    cy.get(".pf-v6-c-tabs__list").find("button").contains("Environment").click();
+    const changedSettingCount = switchedSettings.length + Object.keys(typedValues).length;
+
+    cy.get('[aria-labelledby="settings-operations-title"]')
+      .should("contain", `${changedSettingCount} of `)
+      .find("a")
+      .contains("Review")
       .click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-    cy.get('[aria-label="Row-autostart_agent_deploy_interval"]')
-      .find(".pf-v6-c-form-control input")
-      .should("have.value", "610");
-
-    //Change autostart_agent_repair_interval
-    cy.get('[aria-label="Row-autostart_agent_repair_interval"]')
-      .find(".pf-v6-c-form-control")
-      .type("{selectAll}86410");
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-autostart_agent_repair_interval"]')
-      .find('[aria-label="SaveAction"]')
-      .click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-    cy.get('[aria-label="Row-autostart_agent_repair_interval"]')
-      .find(".pf-v6-c-form-control input")
-      .should("have.value", "86410");
-
-    //Change autostart_on_start
-    cy.get('[aria-label="Row-autostart_on_start"]').find(".pf-v6-c-switch").click();
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-autostart_on_start"]').find('[aria-label="SaveAction"]').click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-
-    //Change available_versions_to_keep
-    cy.get('[aria-label="Row-available_versions_to_keep"]')
-      .find(".pf-v6-c-form-control")
-      .type("{selectAll}110");
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-available_versions_to_keep"]')
-      .find('[aria-label="SaveAction"]')
-      .click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-    cy.get('[aria-label="Row-available_versions_to_keep"]')
-      .find(".pf-v6-c-form-control input")
-      .should("have.value", "110");
-
-    // specific to ISO
-    if (isIso) {
-      // Change enable_batched_partial_compiles
-      cy.get('[aria-label="Row-enable_batched_partial_compiles"]').find(".pf-v6-c-switch").click();
-
-      cy.get('[data-testid="Warning"]').should("exist");
-      cy.get('[aria-label="Row-enable_batched_partial_compiles"]')
-        .find('[aria-label="SaveAction"]')
-        .click();
-      cy.get('[data-testid="Warning"]').should("not.exist");
-
-      // Change lsm_expert_mode
-      cy.get('[aria-label="Row-enable_lsm_expert_mode"]').find(".pf-v6-c-switch").click();
-
-      cy.get('[data-testid="Warning"]').should("exist");
-      cy.get('[aria-label="Row-enable_lsm_expert_mode"]').find('[aria-label="SaveAction"]').click();
-      cy.get('[data-testid="Warning"]').should("not.exist");
-
-      // Change enable_lsm_transfer_optimization
-      cy.get('[aria-label="Row-enable_lsm_transfer_optimization"]').find(".pf-v6-c-switch").click();
-
-      cy.get('[data-testid="Warning"]').should("exist");
-      cy.get('[aria-label="Row-enable_lsm_transfer_optimization"]')
-        .find('[aria-label="SaveAction"]')
-        .click();
-      cy.get('[data-testid="Warning"]').should("not.exist");
-
-      // Change lsm_partial_compile
-      cy.get('[aria-label="Row-lsm_partial_compile"]').find(".pf-v6-c-switch").click();
-
-      cy.get('[data-testid="Warning"]').should("exist");
-      cy.get('[aria-label="Row-lsm_partial_compile"]').find('[aria-label="SaveAction"]').click();
-      cy.get('[data-testid="Warning"]').should("not.exist");
-    }
-
-    //change environment_metrics_retention
-    cy.get('[aria-label="Row-environment_metrics_retention"]')
-      .find(".pf-v6-c-form-control")
-      .type("{selectAll}375");
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-environment_metrics_retention"]')
-      .find('[aria-label="SaveAction"]')
-      .click();
-
-    //change notification_retention
-    cy.get('[aria-label="Row-notification_retention"]')
-      .find(".pf-v6-c-form-control")
-      .type("{selectAll}375");
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-notification_retention"]').find('[aria-label="SaveAction"]').click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-    cy.get('[aria-label="Row-notification_retention"]')
-      .find(".pf-v6-c-form-control input")
-      .should("have.value", "375");
-
-    //Change protected_environment
-    cy.get('[aria-label="Row-protected_environment"]').find(".pf-v6-c-switch").click();
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-protected_environment"]').find('[aria-label="SaveAction"]').click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-
-    //Change recompile_backoff
-    cy.get('[aria-label="Row-recompile_backoff"]')
-      .find(".pf-v6-c-form-control")
-      .type("{selectAll}2");
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-recompile_backoff"]').find('[aria-label="SaveAction"]').click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-    cy.get('[aria-label="Row-recompile_backoff"]')
-      .find(".pf-v6-c-form-control input")
-      .should("have.value", "2");
-
-    //Change reset_deploy_progress_on_start
-    cy.get('[aria-label="Row-reset_deploy_progress_on_start"]').find(".pf-v6-c-switch").click();
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-reset_deploy_progress_on_start"]')
-      .find('[aria-label="SaveAction"]')
-      .click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-
-    //Change resource_action_logs_retention
-    cy.get('[aria-label="Row-resource_action_logs_retention"]')
-      .find(".pf-v6-c-form-control")
-      .type("{selectAll}8");
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-resource_action_logs_retention"]')
-      .find('[aria-label="SaveAction"]')
-      .click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-    cy.get('[aria-label="Row-resource_action_logs_retention"]')
-      .find(".pf-v6-c-form-control input")
-      .should("have.value", "8");
-
-    //change server_compile
-    cy.get('[aria-label="Row-server_compile"]').find(".pf-v6-c-switch").click();
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-server_compile"]').find('[aria-label="SaveAction"]').click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
-
-    //re-enable to delete env
-    cy.get('[aria-label="Row-protected_environment"]').find(".pf-v6-c-switch").click();
-    cy.get('[data-testid="Warning"]').should("exist");
-    cy.get('[aria-label="Row-protected_environment"]').find('[aria-label="SaveAction"]').click();
-    cy.get('[data-testid="Warning"]').should("not.exist");
+    cy.get(".pf-v6-c-tabs__list")
+      .find("button")
+      .contains("Configuration")
+      .closest('[role="tab"]')
+      .should("have.attr", "aria-selected", "true");
+    cy.contains("button", "Modified").should("have.attr", "aria-pressed", "true");
 
     cy.get(".pf-v6-c-tabs__list").find("button").contains("Environment").click();
     deleteEnv(testName(6), testProjectName(6));
@@ -452,23 +348,14 @@ describe("Environment", () => {
     });
     cy.get("button").contains("Submit").click();
 
-    // Select the default environment and capture its ID
-    selectEnvironment();
-
-    cy.url().then((defaultUrl) => {
-      const defaultEnvId = new URL(defaultUrl).searchParams.get("env");
-
-      // Load base path and confirm redirect to the default environment
+    // Select the default environment, then load the base path and confirm the redirect to it
+    selectEnvironmentAndWaitUntilSaved(getDefaultEnvName()).then((defaultEnvId) => {
       cy.visit("/console/");
       cy.url().should("include", `env=${defaultEnvId}`);
     });
 
-    // Select environment 7
-    selectEnvironment(envName);
-    cy.url().then((env7Url) => {
-      const env7Id = new URL(env7Url).searchParams.get("env");
-
-      // Load base path and confirm redirect to environment 7
+    // Select environment 7, then load the base path and confirm the redirect to it
+    selectEnvironmentAndWaitUntilSaved(`${envName} (${projectName})`, envName).then((env7Id) => {
       cy.visit("/console/");
       cy.url().should("include", `env=${env7Id}`);
     });

@@ -1,0 +1,224 @@
+import React, { useCallback, useMemo, useState } from "react";
+import { Flex, FlexItem, Stack, StackItem, Label, Tooltip } from "@patternfly/react-core";
+import { CubesIcon } from "@patternfly/react-icons";
+import { Resource, hasAnySetValue, words } from "@inmanta/web-console-core";
+import { usePaginatedTableWithMultiSort } from "@inmanta/web-console-core/Common";
+import {
+  useGetResources,
+  mapToResourceActionFilterWithInstanceLabels,
+} from "@inmanta/web-console-core/Queries/Slices/Resource";
+import { CompoundResourceStatus } from "@inmanta/web-console-ui/Components/CompoundResourceStatus";
+import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
+import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
+import { FilterDrawer, countActiveFilters } from "@inmanta/web-console-ui/Components/FilterDrawer";
+import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
+import { PageContainer } from "@inmanta/web-console-ui/Components/PageContainer";
+import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
+import { ResourceActions } from "@inmanta/web-console-ui/Components/ResourceActions";
+import { Spinner } from "@inmanta/web-console-ui/Components/Spinner";
+import { ConnectedFilterWidget } from "./FilterWidget";
+import { ResourcesTable } from "./ResourcesTable";
+import { ResourcesTableControls } from "./ResourcesTableControls";
+
+/**
+ * The resources page: a filterable, paginated list of the resources, with their deploy summary and the resource actions.
+ *
+ * @returns {React.FC} The resources page.
+ */
+export const Page: React.FC = () => {
+  const [isDrawerExpanded, setIsDrawerExpanded] = useState(false);
+  const { currentPage, setCurrentPage, pageSize, setPageSize, sort, setSort, filter, setFilter } =
+    usePaginatedTableWithMultiSort<Resource.FilterWithDefaultHandling, Resource.SortKey>({
+      route: "Resources",
+      defaultSort: [{ name: "resource_type", order: "asc" }],
+      filterKeys: { disregardDefault: "Boolean" },
+    });
+
+  const filterWithDefaults = useMemo(() => {
+    return !filter.disregardDefault && !filter.status
+      ? { ...filter, status: ["!orphaned"] }
+      : filter;
+  }, [filter]);
+
+  const activeFilterCount = useMemo(
+    () => countActiveFilters(filterWithDefaults),
+    [filterWithDefaults]
+  );
+
+  // Checks the filter without its defaults: resetting brings the default status back, so a reset
+  // only changes the result when the user set a filter.
+  const { disregardDefault: _disregardDefault, ...userFilter } = filter;
+  const onResetFilters = hasAnySetValue(userFilter) ? () => setFilter({}) : undefined;
+
+  const onCloseFilterWidget = useCallback(() => {
+    setIsDrawerExpanded(false);
+  }, []);
+
+  const { data, isSuccess, isFetching, isError, refetch, error } = useGetResources({
+    pageSize,
+    filter: filterWithDefaults,
+    sort,
+    currentPage,
+  }).useContinuous();
+
+  const updateFilter = (updater: (filter: Resource.Filter) => Resource.Filter): void =>
+    setFilter(updater(filterWithDefaults));
+
+  const onDeployingClick = (): void => {
+    updateFilter((filter) => {
+      const current = filter.status ?? [];
+
+      if (current.includes("isDeploying")) {
+        return { ...filter, status: current.filter((status) => status !== "isDeploying") };
+      }
+
+      return { ...filter, status: [...current, "isDeploying"] };
+    });
+  };
+
+  const { resourceActionFilter, instanceLabels: filterInstanceLabels } = useMemo(
+    () => mapToResourceActionFilterWithInstanceLabels(filterWithDefaults),
+    [filterWithDefaults]
+  );
+
+  if (isError) {
+    return (
+      <PageContainer pageTitle={words("resources")}>
+        <ErrorView message={error.message} ariaLabel="ResourcesPage-Error" retry={refetch} />
+      </PageContainer>
+    );
+  }
+  if (!isSuccess) {
+    return (
+      <PageContainer pageTitle={words("resources")}>
+        <LoadingView ariaLabel="ResourcesPage-Loading" />
+      </PageContainer>
+    );
+  }
+
+  const resources = data.resources;
+  const resourceSummary = data.resourceSummary;
+  const deployingCount = resourceSummary.isDeploying["true"];
+
+  return (
+    <PageContainer
+      pageTitle={words("resources")}
+      titleAddon={
+        <Tooltip
+          content={words("resources.deploying.popover")(deployingCount)}
+          aria-label={words("resources.deploying.popover")(deployingCount)}
+          isVisible={deployingCount > 0 ? undefined : false}
+        >
+          <Label
+            icon={<CubesIcon />}
+            variant="outline"
+            color="blue"
+            data-testid="deploying-label"
+            onClick={deployingCount > 0 ? onDeployingClick : undefined}
+          >
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "2px" }}>
+              {deployingCount > 0 && (
+                <>
+                  {deployingCount}
+                  <Spinner aria-label={words("resources.deploying.spinner")} />
+                  <span>/</span>
+                </>
+              )}
+              {resourceSummary.totalCount}
+            </span>
+          </Label>
+        </Tooltip>
+      }
+      actions={
+        <ResourceActions
+          tooltips={{
+            deploy: words("resources.resourceActions.deploy.tooltip.resources"),
+            repair: words("resources.resourceActions.repair.tooltip.resources"),
+            dryRun: words("resources.resourceActions.dryRun.tooltip.resources"),
+          }}
+          instanceLabels={filterInstanceLabels}
+          scopes={[
+            {
+              id: "filtered",
+              title: words("resources.resourceActions.confirm.filtered.title"),
+              filter: resourceActionFilter,
+              count: Number(data.metadata.total),
+            },
+            {
+              id: "environment",
+              title: words("resources.resourceActions.confirm.environment.title"),
+              // Targets the whole environment minus orphans; resourceSummary.totalCount already
+              // excludes orphans, so the count matches.
+              filter: { isOrphan: false },
+              detail: words("resources.resourceActions.confirm.environment.note"),
+              count: resourceSummary.totalCount,
+            },
+          ]}
+        />
+      }
+      toolbar={
+        <ResourcesTableControls
+          summaryWidget={
+            <CompoundResourceStatus
+              updateFilter={updateFilter}
+              resourceSummary={resourceSummary}
+              activeStatuses={filterWithDefaults.status ?? []}
+            />
+          }
+          paginationWidget={
+            <PaginationWidget
+              data={data}
+              pageSize={pageSize}
+              setPageSize={setPageSize}
+              setCurrentPage={setCurrentPage}
+              isDisabled={isFetching}
+            />
+          }
+          onToggleFilters={() => setIsDrawerExpanded((prev) => !prev)}
+          isDrawerExpanded={isDrawerExpanded}
+          activeFilterCount={activeFilterCount}
+          noResourcesFound={resources.length === 0}
+        />
+      }
+      style={{ display: "flex", flexDirection: "column" }}
+    >
+      <FilterDrawer
+        isExpanded={isDrawerExpanded}
+        panelContent={<ConnectedFilterWidget onClose={onCloseFilterWidget} />}
+      >
+        {resources.length <= 0 ? (
+          <EmptyView
+            message={words("resources.empty.filterMessage")}
+            aria-label="ResourcesPage-Empty"
+            onResetFilters={onResetFilters}
+          />
+        ) : (
+          <Stack hasGutter style={{ flex: "1 1 auto", minHeight: 0, height: "100%" }}>
+            <StackItem isFilled style={{ minHeight: 0, height: "100%", overflow: "auto" }}>
+              <ResourcesTable
+                aria-label="ResourcesPage-Success"
+                resources={resources}
+                sort={sort}
+                setSort={setSort}
+              />
+            </StackItem>
+            <StackItem>
+              <Flex justifyContent={{ default: "justifyContentFlexEnd" }}>
+                <FlexItem>
+                  <PaginationWidget
+                    data={data}
+                    pageSize={pageSize}
+                    setPageSize={setPageSize}
+                    setCurrentPage={setCurrentPage}
+                    isDisabled={isFetching}
+                    variant="bottom"
+                  />
+                </FlexItem>
+              </Flex>
+            </StackItem>
+          </Stack>
+        )}
+      </FilterDrawer>
+    </PageContainer>
+  );
+};

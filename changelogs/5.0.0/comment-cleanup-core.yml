@@ -1,0 +1,4 @@
+description: Remove comments in the web-console core layer (packages/core) that repeat the code, reword the rest to say what the code does, and fix JSDoc that did not match the code.
+change-type: patch
+destination-branches: [master, iso9]
+sections: {}
