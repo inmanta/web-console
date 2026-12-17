@@ -35,25 +35,16 @@ export interface GetAgentsParams extends GetAgentsBaseParams {
 /** Infinite scroll query */
 export type GetAgentsInfiniteParams = GetAgentsBaseParams;
 
-/**
- * interface for the agents API response
- */
 interface Response {
   data: Agent[];
   links: Pagination.Links;
   metadata: Pagination.Metadata;
 }
 
-/**
- * interface for the agents data that Query returns
- */
 interface QueryData extends Response {
   handlers: Pagination.Handlers;
 }
 
-/**
- * Return Signature of the useGetAgents React Query
- */
 interface GetAgents {
   useContinuous: (params: GetAgentsParams) => UseQueryResult<QueryData, CustomError>;
   useInfiniteScroll: (

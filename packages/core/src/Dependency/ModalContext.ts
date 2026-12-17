@@ -45,9 +45,6 @@ export interface ModalContextInterface {
   closeModal: () => void;
 }
 
-/**
- * `defaultModalContext` is the object default values for the `ModalContext`.
- */
 const defaultModalContext: ModalContextInterface = {
   triggerModal: () => {},
   closeModal: () => {},

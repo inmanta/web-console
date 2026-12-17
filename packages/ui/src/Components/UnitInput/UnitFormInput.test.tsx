@@ -8,7 +8,7 @@ import { UnitFormInput } from "./UnitFormInput";
 
 const axe = configureAxe({
   rules: {
-    // disable landmark rules when testing an isolated form field.
+    // An isolated form field has no landmark around it.
     region: { enabled: false },
   },
 });

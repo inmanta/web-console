@@ -2,9 +2,6 @@ import { UseMutationOptions, UseMutationResult, useMutation } from "@tanstack/re
 import { Environment } from "@inmanta/web-console-core";
 import { usePutWithoutEnv } from "@inmanta/web-console-core/Queries/Helpers";
 
-/**
- * Interface for the parameters for the create environment mutation.
- */
 interface CreateEnvironmentParams {
   name: string;
   project_id: string;
@@ -14,9 +11,6 @@ interface CreateEnvironmentParams {
   description?: string;
 }
 
-/**
- * Interface for the response from the create environment mutation.
- */
 interface Response {
   data: Environment;
 }

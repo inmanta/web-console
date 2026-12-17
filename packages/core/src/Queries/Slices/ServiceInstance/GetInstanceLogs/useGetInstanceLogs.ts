@@ -83,7 +83,7 @@ export const useGetInstanceLogs = (
         getNextPageParam: (lastPage) => lastPage.links.next?.split("?")[1],
         enabled,
         select: (data) => data.pages.flatMap((page) => page.data),
-        // A refetch reloads every loaded page, so it doesn't happen on each return to the window.
+        // Skips the refetch on window focus: a refetch reloads every loaded page.
         refetchOnWindowFocus: false,
       }),
   };

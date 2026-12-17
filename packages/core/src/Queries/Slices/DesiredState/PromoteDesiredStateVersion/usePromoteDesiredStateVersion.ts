@@ -26,7 +26,6 @@ export const usePromoteDesiredStateVersion = (
     mutationFn: (version) => post(`/api/v2/desiredstate/${version}/promote`),
     ...options,
     onSuccess: () => {
-      // Refetch the desired state queries to update the list
       client.refetchQueries({
         queryKey: getDesiredStatesKey.root(),
       });

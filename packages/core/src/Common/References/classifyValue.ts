@@ -1,8 +1,7 @@
 import { AttributeClassifier } from "@inmanta/web-console-core/Common/AttributeClassifier/AttributeClassifier";
 import { ClassifiedAttribute } from "@inmanta/web-console-core/Common/AttributeClassifier/ClassifiedAttribute";
 
-// includeAllKeys so an argument named `version` or `requires` still renders; the
-// classifier keeps its password masking and json/xml/code detection.
+// Keeps every key, so an argument named `version` or `requires` still renders.
 const classifier = new AttributeClassifier({ includeAllKeys: true });
 
 /**

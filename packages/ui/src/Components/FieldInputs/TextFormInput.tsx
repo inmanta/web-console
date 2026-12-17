@@ -73,7 +73,6 @@ export const TextFormInput: React.FC<Props> = ({
     setDisplayValue(text);
 
     if (!hasSuggestions && type === "number") {
-      // Plain number field: convert the input to a number (empty -> null) right here.
       handleInputChange(text === "" ? null : Number(text), null);
     } else {
       // Suggestion fields submit a string; sanitizeAttributes applies the
@@ -82,17 +81,14 @@ export const TextFormInput: React.FC<Props> = ({
     }
   };
 
-  // Selecting a suggestion shows its label and submits its value. This is a commit, not
-  // in-progress typing, so editing is cleared: the field stays controlled and a later external
-  // change (e.g. a cascading source clearing it) can still resync the display.
+  // Clears editing on select, so a later external change can still resync the display.
   const handleSelect = (value: string) => {
     editedRef.current = false;
     setDisplayValue(resolveLabel(suggestions, value));
     handleInputChange(value, null);
   };
 
-  // Leaving the field is its "commit" point: resolve the value to its label,
-  // Plain (non-suggestion) fields are left alone so their typed text isn't normalized.
+  // Resolves the value to its label on blur; plain fields keep their typed text.
   const handleBlur = () => {
     editedRef.current = false;
     if (!hasSuggestions) {
@@ -102,16 +98,12 @@ export const TextFormInput: React.FC<Props> = ({
   };
 
   useEffect(() => {
-    // Show the label for the controlled value: on mount, on an edit round-trip,
-    // and once async suggestions arrive. Skipped while the user is editing
-    // (editedRef) so what they type is never overwritten by a resolved label.
+    // Skipped while editing, so a resolved label never overwrites typed text.
     if (!editedRef.current) {
       setDisplayValue(resolveLabel(suggestions, attributeValue));
     }
   }, [attributeValue, suggestions]);
 
-  // One feedback slot: a warning wins over a hint, and the last one is held across a refresh so it
-  // swaps in place instead of blanking out and shifting the layout while new data loads.
   const feedback = useStableFeedback(warningMessage, hint, loading);
 
   let validated: "error" | "warning" | "default" = "default";

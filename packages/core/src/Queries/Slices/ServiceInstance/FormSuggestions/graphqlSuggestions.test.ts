@@ -16,13 +16,10 @@ describe("buildSuggestionQuery", () => {
 
     const result = buildSuggestionQuery(query, {});
 
-    // no filter -> no argument parens (`environments()` is invalid GraphQL); paging
-    // and ordering are the author's concern, so nothing is imposed here.
     expect(result).toContain("environments {");
     expect(result).not.toContain("environments(");
     expect(result).not.toContain("filter:");
     expect(result).not.toContain("first");
-    // selection set derived from the projection paths
     expect(result).toContain("edges { node { id } }");
   });
 
@@ -73,9 +70,7 @@ describe("buildSuggestionQuery", () => {
       identifying_attribute: 'evil") { injected } #',
     });
 
-    // the whole user value stays inside a single escaped string literal...
     expect(result).toContain(JSON.stringify('evil") { injected } #'));
-    // ...so the unescaped quote+brace that would break out never appears
     expect(result).not.toContain('evil") {');
   });
 
@@ -106,9 +101,7 @@ describe("buildSuggestionQuery", () => {
       identifying_attribute: 'evil") { injected } #',
     });
 
-    // the nested user value is still escaped into a single string literal...
     expect(result).toContain(JSON.stringify('evil") { injected } #'));
-    // ...so the breakout sequence never appears even at depth
     expect(result).not.toContain('evil") {');
   });
 });
@@ -169,7 +162,6 @@ describe("projectNodes", () => {
   it("drops a node whose value path resolves to no scalar", () => {
     const query: GraphQLSuggestionQuery = { root: "r", value: "candidate_attributes" };
 
-    // candidate_attributes is an object, not a submittable scalar
     expect(projectNodes(nodes, query)).toEqual([]);
   });
 });
@@ -178,7 +170,7 @@ describe("getUnsupportedPaths", () => {
   it("flags projection paths outside the navigational subset", () => {
     const query: GraphQLSuggestionQuery = {
       root: "r",
-      label: "endpoints[*].name", // wildcard - unsupported
+      label: "endpoints[*].name",
       value: "id",
     };
 

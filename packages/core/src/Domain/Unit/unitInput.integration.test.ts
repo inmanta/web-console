@@ -1,6 +1,6 @@
 /**
  * End-to-end walkthroughs of the issue #7022 worked examples, chaining resolveUnitConfig ->
- * convert -> validate the way the real component will. Complements the per-function unit tests
+ * convert -> validate the way the component does. Complements the per-function unit tests
  * in resolveUnitConfig.test.ts / convert.test.ts / validate.test.ts with scenario-level coverage.
  */
 import { toApiValue, toSubmittableNumber } from "./convert";

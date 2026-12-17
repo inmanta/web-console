@@ -13,9 +13,6 @@ export interface GetMetricsParams {
   nbDatapoints: number;
 }
 
-/**
- * Return Signature of the useGetMetrics React Query
- */
 interface GetMetrics {
   useOneTime: (params: GetMetricsParams) => UseQueryResult<BackendMetricData, CustomError>;
 }

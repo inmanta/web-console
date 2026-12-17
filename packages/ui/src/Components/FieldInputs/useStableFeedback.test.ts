@@ -33,12 +33,9 @@ test("GIVEN a refresh that momentarily clears the message THEN the previous one 
 
   expect(result.current).toEqual({ message: "not in list", isWarning: false });
 
-  // The source changes: the field enters a load and its own feedback briefly resolves to nothing.
-  // The last message is bridged so the slot never blanks out (no layout shift).
   rerender({ warning: undefined, hint: undefined, loading: true });
   expect(result.current).toEqual({ message: "not in list", isWarning: false });
 
-  // The refreshed data settles with a different message, which replaces the bridged one in place.
   rerender({ warning: undefined, hint: "no suggestions", loading: false });
   expect(result.current).toEqual({ message: "no suggestions", isWarning: false });
 });

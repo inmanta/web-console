@@ -182,8 +182,6 @@ export const resolveFieldDependencies = (
   fields: Field[],
   instanceAttributes: InstanceAttributeModel
 ): { errors: string[] } => {
-  // Flatten the schema into nodes, wire up dependency edges (recording missing targets), then
-  // look for a cycle.
   const nodes = walkFields(fields);
   const { edges, errors } = buildDependencyEdges(nodes, fields, instanceAttributes);
   const cycle = detectCycle(edges);

@@ -5,9 +5,6 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { CustomError, useGet, REFETCH_INTERVAL } from "@inmanta/web-console-core/Queries/Helpers";
 import { getServiceModelKey } from "../GetServiceModel";
 
-/**
- * Return Signature of the useGetServiceModel React Query
- */
 interface GetServiceModels {
   useOneTime: () => UseQueryResult<ServiceModel[], CustomError>;
   useContinuous: () => UseQueryResult<ServiceModel[], CustomError>;
@@ -16,8 +13,6 @@ interface GetServiceModels {
 
 /**
  * React Query hook to fetch the service models
- *
- * @param environment {string} - the environment in which the services belongs
  *
  * @returns {GetServiceModels} An object containing the different available queries.
  * @returns {UseQueryResult<ServiceModel[], CustomError>} returns.useContinuous - Fetch the service models with an interval of 5s.

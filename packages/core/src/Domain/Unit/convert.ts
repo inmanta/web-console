@@ -3,12 +3,9 @@ import { factorOf } from "./units";
 import type { UnitConfig } from "./resolveUnitConfig";
 
 /**
- * BigInt-safe conversion between a display unit and the API unit. `factorOf` values are exact
- * safe integers (see units.ts), and every unit in `config.offeredUnits` is, by construction, a
- * positive integer multiple of the API unit — so the conversion factor `k` itself is always a
- * plain, exact integer. The only precision risk is the *product* of a large typed value and a
- * large `k` (e.g. "100" PB in bytes = 1e17, well past `Number.MAX_SAFE_INTEGER`), which is why the
- * multiplication itself goes through `bignumber.js` rather than native arithmetic.
+ * Converts between a display unit and the API unit. The conversion factor is an exact integer,
+ * but its product with a large value can pass `Number.MAX_SAFE_INTEGER` (100 PB in bytes = 1e17),
+ * so the multiplication goes through `bignumber.js`.
  */
 
 const DECIMAL_PATTERN = /^-?\d+(\.\d+)?$/;

@@ -11,7 +11,7 @@ function scrollElementIntoView(
   element: HTMLSpanElement | null,
   options: ScrollIntoViewOptions = { block: "center" }
 ): void {
-  // Make sure the scroll happens after the rendering
+  // Scrolls after the pending render.
   setTimeout(() => {
     if (element !== null) {
       element.scrollIntoView(options);

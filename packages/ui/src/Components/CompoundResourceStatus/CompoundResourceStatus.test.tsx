@@ -14,7 +14,7 @@ describe("CompoundResourceStatus", () => {
     );
 
     const emptyItems = screen.getAllByLabelText("LegendItem-empty");
-    expect(emptyItems).toHaveLength(3); // blocked, compliance, lastHandlerRun
+    expect(emptyItems).toHaveLength(3);
   });
 
   it("renders the empty legend item at the same height as the filled items", () => {

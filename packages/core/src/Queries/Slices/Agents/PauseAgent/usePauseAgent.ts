@@ -9,9 +9,6 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { usePost } from "@inmanta/web-console-core/Queries/Helpers";
 import { getAgentKey } from "../GetAgents/useGetAgents";
 
-/**
- * Interface for pausing/resuming agents parameters
- */
 interface PauseAgentParams {
   name: string;
   action: "pause" | "unpause" | "keep_paused_on_resume" | "unpause_on_resume";

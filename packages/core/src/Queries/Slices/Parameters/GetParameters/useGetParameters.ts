@@ -13,9 +13,6 @@ import {
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 import { getUrl } from "./getUrl";
 
-/**
- * Result interface for the parameters API response
- */
 interface Result {
   data: Parameter[];
   links: Links;
@@ -29,9 +26,6 @@ export interface GetParametersResponse extends Result {
   handlers: Handlers;
 }
 
-/**
- * Return signature of the useGetParameters React Query hook
- */
 interface GetParameters {
   useContinuous: () => UseQueryResult<GetParametersResponse, Error>;
 }

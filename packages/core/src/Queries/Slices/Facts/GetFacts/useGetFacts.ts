@@ -14,18 +14,12 @@ import {
 import { KeyFactory, SliceKeys } from "@inmanta/web-console-core/Queries/Helpers/KeyFactory";
 import { getUrl } from "./getUrl";
 
-/**
- * Interface for the API response containing the facts data
- */
 interface Result {
   data: Fact[];
   links?: Links;
   metadata: Pagination.Metadata;
 }
 
-/**
- * Interface for the response after processing
- */
 interface GetFactsResponse extends Result {
   handlers: Handlers;
 }
@@ -40,9 +34,6 @@ export interface GetFactsParams {
   currentPage: CurrentPage;
 }
 
-/**
- * Return signature of the useGetFacts React Query hook
- */
 interface GetFacts {
   useContinuous: () => UseQueryResult<GetFactsResponse, Error>;
 }

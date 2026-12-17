@@ -140,7 +140,6 @@ const parseDate = (val: string): Date => {
     return new Date(`${val}T00:00:00`);
   }
 
-  // The DatePicker component expects a function that returns a Date when the format is correct and undefined if it's not,
-  // but the type declaration is not correct.
+  // DatePicker expects undefined for an invalid date, but its type declares a Date.
   return undefined as unknown as Date;
 };

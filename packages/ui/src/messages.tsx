@@ -2,9 +2,6 @@
  * The English messages of the shared components, and the words several features use.
  */
 export const uiMessages = {
-  /**
-   * General text
-   */
   true: "True",
   false: "False",
   confirm: "Confirm",
@@ -35,9 +32,6 @@ export const uiMessages = {
   noResults: "No results found",
   "link.opensInNewTab": "(opens in new tab)",
 
-  /**
-   * Generic labels reused across views (column headers, tabs, field labels)
-   */
   name: "Name",
   status: "Status",
   value: "Value",
@@ -68,9 +62,6 @@ export const uiMessages = {
   modelVersion: (modelVersion: number | string) => `v${modelVersion}`,
   instanceVersion: (instanceVersion: number | string) => `instance v${instanceVersion}`,
 
-  /**
-   * Version select text
-   */
   "versionSelect.arrow": "→",
   "versionSelect.toggle": (label: string, version: string) => `${label}: ${version}`,
   "versionSelect.placeholder": "Select a version",
@@ -78,9 +69,6 @@ export const uiMessages = {
   "versionSelect.noResults": "No version found",
   "versionSelect.lookupError": (version: string) => `Version ${version} couldn't be looked up.`,
 
-  /**
-   * Error related text
-   */
   error: "Something went wrong",
   "error.title": "Error",
   "error.unknown": "Unknown error",
@@ -97,9 +85,6 @@ export const uiMessages = {
   "validation.marker": (message: string, line: number, column: number) =>
     `${message} at line ${line} and column ${column}`,
 
-  /**
-   * Inventory related text
-   */
   "copy.feedback": "Copied to clipboard",
   "attributes.emptyString": "empty string",
   "attribute.value.copy": "Copy full value to clipboard",
@@ -144,23 +129,14 @@ export const uiMessages = {
   "inventory.form.button": "Form",
   "inventory.editor.button": "JSON-Editor",
 
-  /**
-   * Service Instance Details text
-   */
   "instanceDetails.searchPlaceholder": "Search version…",
   "instanceDetails.events.dateTooltip": (dateDiff: string) => `${dateDiff} since last event`,
 
-  /**
-   * Config related text
-   */
   "setting.label.true": "On",
   "setting.label.trueDefault": "On (service default)",
   "setting.label.false": "Off",
   "setting.label.falseDefault": "Off (service default)",
 
-  /**
-   * Events related text
-   */
   "events.column.instanceVersion": "Instance version",
   "events.column.sourceState": "Source state",
   "events.column.destinationState": "Destination state",
@@ -168,9 +144,6 @@ export const uiMessages = {
   "events.details.compileReport": "Open compile report",
   "events.details.title": "Event details",
 
-  /**
-   * Catalog related text
-   */
   "catalog.summary.title": "Number of instances by label",
   "catalog.summary.label.danger": "danger",
   "catalog.summary.label.warning": "warning",
@@ -199,16 +172,10 @@ export const uiMessages = {
   "catalog.callbacks.add": "Add",
   "catalog.table.modifier": "Modifier",
 
-  /**
-   * Environment controls
-   */
   "environment.halt.process": "Halting environment",
   "environment.halt.tooltip": "Operations in this environment are halted",
   "environment.resume.process": "Resuming environment",
 
-  /**
-   * Latest released resource view
-   */
   "resources.empty.message": "No resources found",
   "resources.filters.resource.type.placeholder": "Resource type...",
   "resources.filters.resource.value.placeholder": "Value...",
@@ -307,10 +274,8 @@ export const uiMessages = {
   "resources.resourceActions.confirm.orphanNote":
     "Orphaned resources (in no released version) can't be deployed, repaired or dry-run.",
 
-  /** Agents */
   "agent.tests.up": "up",
 
-  /** Desired State Details */
   "desiredState.compare.changes": (name: string) => `Changes of ${name}`,
   "desiredState.compare.deleted": "This resource has been deleted.",
   "desiredState.compare.unmodified": "This resource has not been modified.",
@@ -324,23 +289,14 @@ export const uiMessages = {
   "desiredState.compare.file.title": "File content",
   "desiredState.compare.file.hide": "Hide",
 
-  /**
-   * Notification
-   */
   "notification.instanceForm.prompt":
     "Are you sure you want to leave this page? You have unsaved changes",
 
-  /**
-   * Banners
-   */
   "banner.expertMode": "LSM expert mode is enabled, proceed with caution. ",
   "banner.certificate.will.expire": (days: number) => `Your license will expire in ${days} days.`,
   "banner.license.expired": (days: number) => `Your license has expired ${days} days ago!`,
   "banner.disableExpertMode": "Disable expert mode",
 
-  /**
-   * Common
-   */
   "common.serviceInstance.select": (attribute: string) => `Select value for ${attribute}`,
   "common.serviceInstance.relation": (serviceTitle: string) =>
     `Select an instance of ${serviceTitle}`,
@@ -356,9 +312,6 @@ export const uiMessages = {
   "common.emptyColumnHeader": "Column header for collapsible-expandable action",
   "theme.toggle": (theme: string) => `Switch to ${theme === "dark" ? "light" : "dark"} mode`,
 
-  /**
-   * Markdown Container related text
-   */
   "markdownContainer.setState.error.invalidConfigArray":
     "⚠ Invalid configuration: expected object, got array",
   "markdownContainer.setState.error.invalidConfig": "⚠ Invalid configuration: expected object",
@@ -372,9 +325,6 @@ export const uiMessages = {
   "markdownContainer.download.png.title": "Download as PNG",
   "markdownContainer.error.mermaid.title": "Error rendering Mermaid diagram:",
 
-  /**
-   * Shared filter-drawer range inputs (TimestampRangeFilter / IntRangeFilter)
-   */
   "filters.timestamp.from.datePicker": "From Date Picker",
   "filters.timestamp.from.timePicker": "From Time Picker",
   "filters.timestamp.to.datePicker": "To Date Picker",
@@ -388,9 +338,6 @@ export const uiMessages = {
   "filters.range.from.apply": (label: string) => `Apply ${label} from filter`,
   "filters.range.to.apply": (label: string) => `Apply ${label} to filter`,
 
-  /**
-   * LogViewer related text
-   */
   "logViewer.selectLog": "Select log",
   "logViewer.search": "Search",
   "logViewer.duration": (duration: string) => `Duration: ${duration} s`,
@@ -399,9 +346,6 @@ export const uiMessages = {
   "logViewer.download": "Download",
   "logViewer.download.aria": "Download current logs",
 
-  /**
-   * UnitInputField (issue #7022 / #7131)
-   */
   "unitInput.unitSelect.ariaLabel": "Unit",
   "unitInput.durationUnit.ns": "nanoseconds",
   "unitInput.durationUnit.us": "microseconds",
