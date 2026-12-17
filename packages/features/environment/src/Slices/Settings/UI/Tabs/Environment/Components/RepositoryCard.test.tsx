@@ -7,6 +7,7 @@ import { FlatEnvironment, words } from "@inmanta/web-console-core";
 import { EnvironmentDetails } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
+import { formatRepositoryUrlWithMaskedCredentials } from "../helpers";
 import { RepositoryCard } from "./RepositoryCard";
 
 const axe = configureAxe({
@@ -61,6 +62,26 @@ describe("RepositoryCard", () => {
 
       expect(results).toHaveNoViolations();
     });
+  });
+
+  test("shows the URL with its credentials masked, and edits the full URL", async () => {
+    const repositoryUrl = "https://deploy:secret@github.com/inmanta/project.git";
+
+    renderWithProviders(
+      <RepositoryCard environment={{ ...environment, repo_url: repositoryUrl }} />
+    );
+
+    // formatRepositoryUrlWithMaskedCredentials has its own tests on fixed values.
+    expect(
+      within(getCard()).getByText(formatRepositoryUrlWithMaskedCredentials(repositoryUrl))
+    ).toBeVisible();
+    expect(within(getCard()).queryByText(repositoryUrl)).not.toBeInTheDocument();
+
+    await userEvent.click(
+      screen.getByRole("button", { name: words("settings.environment.repository.edit") })
+    );
+
+    expect(getUrlInput()).toHaveValue(repositoryUrl);
   });
 
   test("shows Not set for an environment without repository", () => {
