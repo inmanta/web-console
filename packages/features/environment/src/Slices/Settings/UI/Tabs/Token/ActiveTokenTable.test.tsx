@@ -7,20 +7,20 @@ import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/rende
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
 import { createRegisteredToken, getTimestampInDays } from "../../../Test/mockData";
-import { TokenTable } from "./TokenTable";
+import { ActiveTokenTable } from "./ActiveTokenTable";
 // formatClientTypes and getShortJti are tested on fixed values in helpers.test.ts.
 import { formatClientTypes, getShortJti } from "./helpers";
 
 const datePresenter = new CustomDatePresenter();
 
-describe("TokenTable", () => {
+describe("ActiveTokenTable", () => {
   const server = setupTestServer();
 
   beforeAll(() => server.listen());
   afterEach(() => server.resetHandlers());
   afterAll(() => server.close());
 
-  test("GIVEN an active token THEN its short id, creator, client types, expiry and status are shown", () => {
+  test("GIVEN an active token THEN its short id, creator, client types and expiry are shown", () => {
     const expiresAt = getTimestampInDays(30);
     const token = createRegisteredToken({
       jti: "aaaaaaaa-1111-1111-1111-111111111111",
@@ -29,7 +29,7 @@ describe("TokenTable", () => {
       expires_at: expiresAt,
     });
 
-    renderWithProviders(<TokenTable tokens={[token]} />);
+    renderWithProviders(<ActiveTokenTable tokens={[token]} />);
 
     const row = screen.getByLabelText(`token-row-${token.jti}`);
     expect(within(row).getByText(getShortJti(token.jti))).toBeVisible();
@@ -39,44 +39,20 @@ describe("TokenTable", () => {
     expect(
       within(row).queryByText(words("settings.tabs.token.expiringSoon"), { exact: false })
     ).not.toBeInTheDocument();
-    expect(within(row).getByText(words("settings.tabs.token.status.active"))).toBeVisible();
     expect(within(row).getByRole("button", { name: `revoke-${token.jti}` })).toBeEnabled();
   });
 
   test("GIVEN an active token that expires within 3 days THEN its expiry is shown as a warning", () => {
     const expiresAt = getTimestampInDays(2);
 
-    renderWithProviders(<TokenTable tokens={[createRegisteredToken({ expires_at: expiresAt })]} />);
+    renderWithProviders(
+      <ActiveTokenTable tokens={[createRegisteredToken({ expires_at: expiresAt })]} />
+    );
 
     expect(screen.getByText(datePresenter.get(expiresAt).relative)).toBeVisible();
     expect(
       screen.getByText(words("settings.tabs.token.expiringSoon"), { exact: false })
     ).toBeInTheDocument();
-  });
-
-  test("GIVEN a revoked token THEN its status shows when it was revoked and revoke is disabled", () => {
-    const revokedAt = getTimestampInDays(-1);
-    const token = createRegisteredToken({ revoked_at: revokedAt });
-
-    renderWithProviders(<TokenTable tokens={[token]} />);
-
-    const row = screen.getByLabelText(`token-row-${token.jti}`);
-    expect(within(row).getByText(words("settings.tabs.token.status.revoked"))).toBeVisible();
-    expect(within(row).getByText(datePresenter.get(revokedAt).relative)).toBeVisible();
-    expect(within(row).getByRole("button", { name: `revoke-${token.jti}` })).toBeDisabled();
-  });
-
-  test("GIVEN an expired token THEN it is shown as expired without a warning and can be revoked", () => {
-    const token = createRegisteredToken({ expires_at: getTimestampInDays(-1) });
-
-    renderWithProviders(<TokenTable tokens={[token]} />);
-
-    const row = screen.getByLabelText(`token-row-${token.jti}`);
-    expect(within(row).getByText(words("settings.tabs.token.status.expired"))).toBeVisible();
-    expect(
-      within(row).queryByText(words("settings.tabs.token.expiringSoon"), { exact: false })
-    ).not.toBeInTheDocument();
-    expect(within(row).getByRole("button", { name: `revoke-${token.jti}` })).toBeEnabled();
   });
 
   test("GIVEN the jti of the created token THEN only its row is marked as the new token", () => {
@@ -85,7 +61,7 @@ describe("TokenTable", () => {
     const createdTokenHint = words("settings.tabs.token.createdTokenHint");
 
     renderWithProviders(
-      <TokenTable tokens={[createdToken, otherToken]} createdTokenJti={createdToken.jti} />
+      <ActiveTokenTable tokens={[createdToken, otherToken]} createdTokenJti={createdToken.jti} />
     );
 
     expect(
@@ -108,7 +84,7 @@ describe("TokenTable", () => {
       })
     );
 
-    renderWithProviders(<TokenTable tokens={[token]} />);
+    renderWithProviders(<ActiveTokenTable tokens={[token]} />);
 
     await userEvent.click(screen.getByRole("button", { name: `revoke-${token.jti}` }));
 
@@ -133,7 +109,7 @@ describe("TokenTable", () => {
       )
     );
 
-    renderWithProviders(<TokenTable tokens={[token]} />);
+    renderWithProviders(<ActiveTokenTable tokens={[token]} />);
 
     await userEvent.click(screen.getByRole("button", { name: `revoke-${token.jti}` }));
     await userEvent.click(await screen.findByRole("button", { name: "confirm-revoke" }));
@@ -153,7 +129,7 @@ describe("TokenTable", () => {
       })
     );
 
-    renderWithProviders(<TokenTable tokens={[token]} />);
+    renderWithProviders(<ActiveTokenTable tokens={[token]} />);
 
     await userEvent.click(screen.getByRole("button", { name: `revoke-${token.jti}` }));
     await userEvent.click(await screen.findByRole("button", { name: words("cancel") }));

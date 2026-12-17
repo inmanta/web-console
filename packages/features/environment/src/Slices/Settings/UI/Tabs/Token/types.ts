@@ -5,11 +5,6 @@
 export type TokenStatus = "active" | "revoked" | "expired";
 
 /**
- * Which registered tokens the table shows: only the active ones, or all of them.
- */
-export type TokenFilter = "active" | "all";
-
-/**
  * How long before its expiry an active token counts as expiring soon: 3 days.
  */
 export const EXPIRING_SOON_PERIOD_MS = 3 * 24 * 60 * 60 * 1000;
