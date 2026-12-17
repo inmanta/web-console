@@ -37,7 +37,7 @@
     "jest-axe": "^11.0.0",
     "msw": "^3.0.9",
     "react-router": "^8.5.4",
-    "vite": "^8.4.2",
+    "vite": "^8.4.3",
     "vite-plugin-mkcert": "^2.1.0"
   }
 }
