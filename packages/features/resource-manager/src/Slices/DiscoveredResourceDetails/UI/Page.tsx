@@ -68,9 +68,9 @@ export const Page: React.FC<{ resourceId: string }> = ({ resourceId }) => {
                 <Description>{data.discovered_resource_id}</Description>
               </FlexItem>
               <FlexItem>
-                {data.managed_resource_id && (
+                {data.managed_resource_uri && (
                   <ResourceLink
-                    resourceId={data.managed_resource_id}
+                    resourceId={data.discovered_resource_id}
                     linkText={words("discoveredResources.showResource.managed")}
                     variant={ButtonVariant.primary}
                   />

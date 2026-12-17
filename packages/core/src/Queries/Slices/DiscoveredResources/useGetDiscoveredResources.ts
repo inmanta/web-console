@@ -15,7 +15,8 @@ import { getUrl } from "./getUrl";
 export interface DiscoveredResource {
   discovered_resource_id: string;
   discovery_resource_id: string | null;
-  managed_resource_id: string | null;
+
+  /** Set only when a managed resource with the same id as the discovered resource exists. */
   managed_resource_uri: string | null;
   discovery_resource_uri: string | null;
   values: Record<string, unknown>;

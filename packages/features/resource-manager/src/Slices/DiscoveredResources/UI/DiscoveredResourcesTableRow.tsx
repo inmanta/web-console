@@ -50,7 +50,7 @@ export const DiscoveredResourcesTableRow: React.FC<Props> = ({ row }) => {
             {words("showDetails")}
           </RouteLink>
           <ActionsDropdown
-            managedResourceId={row.managed_resource_id}
+            managedResourceId={row.managed_resource_uri ? row.discovered_resource_id : null}
             discoveryResourceId={row.discovery_resource_id}
           />
         </Td>
