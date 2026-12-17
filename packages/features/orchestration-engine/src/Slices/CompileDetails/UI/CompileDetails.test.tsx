@@ -20,7 +20,10 @@ const server = setupTestServer();
 
 describe("CompileDetails", () => {
   beforeAll(() => server.listen());
-  afterEach(() => server.resetHandlers());
+  afterEach(() => {
+    server.resetHandlers();
+    vi.useRealTimers();
+  });
   afterAll(() => server.close());
 
   test("CompileDetailsView shows failed view", async () => {
@@ -119,8 +122,6 @@ describe("CompileDetails", () => {
 
     await act(() => vi.advanceTimersByTimeAsync(REFETCH_INTERVAL * 3));
     expect(requests).toBe(2);
-
-    vi.useRealTimers();
   });
 
   test("getDuration calculates duration correctly", () => {
