@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { UseQueryResult, useQuery } from "@tanstack/react-query";
+import { UseQueryResult, keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Resource } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { graphql } from "@inmanta/web-console-core/Domain/GraphQL/generated";
@@ -43,8 +43,8 @@ interface GetInstanceResources {
 
 /**
  * React Query hook to fetch the resources of a service instance at one of its versions, sorted
- * by resource id. Fetches every page, so the list is complete. Empty when that instance version
- * was never exported, or the scheduler hasn't processed it yet.
+ * by resource id. Fetches every page, so the list is complete. Empty when the desired state of
+ * that version was never exported, or the scheduler hasn't processed that export yet.
  *
  * @param {string} instanceId - the service instance id
  * @param {number} instanceVersion - the version of the service instance
@@ -86,6 +86,7 @@ export const useGetInstanceResources = (
         queryKey: getInstanceResourcesKey.single(instanceId, [String(instanceVersion), env]),
         queryFn: fetchAll,
         refetchInterval: (query) => (query.state.error ? false : REFETCH_INTERVAL),
+        placeholderData: keepPreviousData,
       }),
   };
 };

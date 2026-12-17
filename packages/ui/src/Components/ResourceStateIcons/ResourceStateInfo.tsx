@@ -9,7 +9,7 @@ import {
 } from "@inmanta/web-console-ui/Components/CompoundResourceStatus";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
 
-const COMPOUND_STATE_KEYS: (keyof Resource.CompoundStateSummary)[] = [
+export const COMPOUND_STATE_KEYS: (keyof Resource.CompoundStateSummary)[] = [
   "blocked",
   "compliance",
   "lastHandlerRun",

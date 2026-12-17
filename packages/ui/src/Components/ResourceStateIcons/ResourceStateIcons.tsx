@@ -3,13 +3,7 @@ import { Bullseye, Button, Flex, FlexItem, Popover } from "@patternfly/react-cor
 import { Resource, words } from "@inmanta/web-console-core";
 import { BlinkingDot } from "@inmanta/web-console-ui/Components/BlinkingDot";
 import { statusGroupIcons } from "@inmanta/web-console-ui/Components/CompoundResourceStatus";
-import { ResourceStateInfo } from "./ResourceStateInfo";
-
-const COMPOUND_STATE_KEYS: (keyof Resource.CompoundStateSummary)[] = [
-  "blocked",
-  "compliance",
-  "lastHandlerRun",
-];
+import { COMPOUND_STATE_KEYS, ResourceStateInfo } from "./ResourceStateInfo";
 
 interface Props {
   status: Resource.ResourceState;
