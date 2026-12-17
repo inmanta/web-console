@@ -20,7 +20,6 @@ export const StateLabel: React.FC<StateLabelProps> = ({ service, state }) => {
     return state;
   }
 
-  // The service entity lifecycle contains all of the states an instance of that entity can reach
   const lifecycleState = findLifecycleState(service.lifecycle.states, state);
 
   if (!lifecycleState) {

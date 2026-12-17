@@ -79,11 +79,7 @@ describe("StateAction", () => {
     const item = screen.getByRole("menuitem", { name: "Delete everything" });
     const listItem = item.closest("li") as HTMLElement;
 
-    // PatternFly's own isDanger modifier (colors the text)
     expect(listItem).toHaveClass("pf-m-danger");
-    // PatternFly's Icon sets its own color default on the icon wrapper, shadowing any
-    // inherited/CSS-variable color, so the icon is colored via an explicit inline
-    // style instead (the only override react-icons honors).
     const svg = item.querySelector("svg") as SVGElement;
 
     expect(svg.style.color).toBe("var(--pf-t--global--icon--color--status--danger--default)");
@@ -103,11 +99,9 @@ describe("StateAction", () => {
     const listItem = item.closest("li") as HTMLElement;
 
     expect(listItem).not.toHaveClass("pf-m-danger");
-    // text color: no PatternFly modifier exists for warning, so it's set via our own override
     expect(getComputedStyle(listItem).getPropertyValue("--pf-v6-c-menu__item--Color")).toBe(
       t_global_text_color_status_warning_default.value
     );
-    // icon color: set via the same inline-style mechanism as danger
     const svg = item.querySelector("svg") as SVGElement;
 
     expect(svg.style.color).toBe("var(--pf-t--global--icon--color--status--warning--default)");

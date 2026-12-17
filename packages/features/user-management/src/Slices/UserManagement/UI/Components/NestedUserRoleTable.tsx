@@ -28,11 +28,8 @@ import { useGetEnvironments } from "@inmanta/web-console-core/Queries/Slices/Env
  * @returns The table.
  */
 export const NestedUserRoleTable: React.FC<UserInfo> = (user: UserInfo) => {
-  // get all environments from api
   const { data: environments } = useGetEnvironments().useOneTime();
 
-  // we need to map the environments to the roles, and display the names of the environments instead of the ids
-  // we use a Map to avoid duplicates, since multiple environments can have the same set of roles for a specific user.
   const mappedEnvironments = environments?.map((environment: Environment) => ({
     id: environment.id,
     name: environment.name,
@@ -125,7 +122,6 @@ const RoleSelector: React.FC<{
     },
   });
 
-  // no roles available from the api
   if (!isLoadingAvailableRoles && !availableRoles) {
     return <>{words("userManagement.roles.unavailable")}</>;
   }
@@ -134,7 +130,6 @@ const RoleSelector: React.FC<{
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
     value: string | number | undefined
   ) => {
-    // if the value is in the selectedRoles, remove it
     if (selectedRoles?.includes(value as string)) {
       deleteRole({ role: value as string, environment: environmentId });
     } else {

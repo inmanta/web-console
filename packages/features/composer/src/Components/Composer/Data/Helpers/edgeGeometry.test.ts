@@ -28,7 +28,6 @@ describe("getEdgeAnchors", () => {
   });
 
   it("joins cards apart on both axes along the layout axis", () => {
-    // Left to right: a child far below, in the next layer, is entered from the side
     const below = card(400, 500);
 
     expect(getEdgeAnchors(parent, below, "horizontal").map(({ side }) => side)).toEqual([
@@ -36,7 +35,6 @@ describe("getEdgeAnchors", () => {
       "left",
     ]);
 
-    // Top to bottom: a child far to the right, in the next layer, is entered from above
     const right = card(900, 170);
 
     expect(getEdgeAnchors(parent, right, "vertical").map(({ side }) => side)).toEqual([
@@ -46,12 +44,10 @@ describe("getEdgeAnchors", () => {
   });
 
   it("joins overlapping cards on the axis they overlap least on, whatever the layout axis", () => {
-    // Overlapping more horizontally than vertically
     expect(getEdgeAnchors(parent, card(100, 20), "horizontal")).toEqual([
       { x: 140, y: 50, side: "bottom" },
       { x: 240, y: 20, side: "top" },
     ]);
-    // Overlapping more vertically than horizontally
     expect(getEdgeAnchors(parent, card(250, 5), "vertical")).toEqual([
       { x: 280, y: 25, side: "right" },
       { x: 250, y: 30, side: "left" },

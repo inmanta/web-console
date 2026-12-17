@@ -10,10 +10,9 @@ const ONE_DAY_SECONDS = 24 * ONE_HOUR_SECONDS;
 const THIRTY_DAYS_SECONDS = 30 * ONE_DAY_SECONDS;
 const ONE_YEAR_SECONDS = 365 * ONE_DAY_SECONDS;
 
-// The default preselected lifetime for newly created tokens.
+/** The default preselected lifetime for newly created tokens. */
 export const DEFAULT_EXPIRY_SECONDS = 7 * ONE_DAY_SECONDS;
 
-// Preset token lifetimes in seconds; the empty option means no explicit expiry.
 const EXPIRY_OPTIONS: { seconds: number; label: string }[] = [
   { seconds: ONE_HOUR_SECONDS, label: "1 hour" },
   { seconds: ONE_DAY_SECONDS, label: "1 day" },
@@ -22,7 +21,6 @@ const EXPIRY_OPTIONS: { seconds: number; label: string }[] = [
   { seconds: ONE_YEAR_SECONDS, label: "1 year" },
 ];
 
-// Custom-entry unit config: a plain duration in seconds, displayed in days by default.
 const CUSTOM_CONFIG_RESULT = resolveUnitConfig({ web_unit: "s", web_unit_display: "d" }, "int");
 
 if (!CUSTOM_CONFIG_RESULT.ok) {
@@ -112,8 +110,7 @@ const StyledFormGroup = styled(FormGroup)`
   --pf-v6-c-form--m-horizontal__group-label--md--GridColumnWidth: 16rem;
 `;
 
-// UnitFormInput renders its own (unused, label="") FormGroup, which otherwise inherits the
-// horizontal-form label-column width above and reserves that as blank space before its control.
+// Zeroes the label column of UnitFormInput's own empty-label FormGroup, which shows as blank space.
 const UnlabeledFlexItem = styled(FlexItem)`
   --pf-v6-c-form--m-horizontal__group-label--md--GridColumnWidth: 0px;
 `;

@@ -18,8 +18,6 @@ const axe = configureAxe({
   },
 });
 
-// After creating an environment, the form opens the service catalog (lsm) or the desired state
-// (orchestration engine).
 const linkedRoutes = [
   ...getFeatureRoutes([environmentFeature]),
   stubRoute("Catalog"),
@@ -392,7 +390,6 @@ describe("CreateEnvironmentForm", () => {
 
     setup();
 
-    // Input data
     await userEvent.click(
       await screen.findByRole("combobox", {
         name: "Project Name-select-toggleFilterInput",
@@ -406,10 +403,8 @@ describe("CreateEnvironmentForm", () => {
     await userEvent.clear(textBox);
     await userEvent.type(textBox, "test-env1{enter}");
 
-    // Submit request
     await userEvent.click(await screen.findByRole("button", { name: "submit" }));
 
-    // Alert is visible and can be closed
     expect(await screen.findByTestId("submit-error-message")).toBeVisible();
 
     await userEvent.click(screen.getByTestId("submit-error-message-close"));

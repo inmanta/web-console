@@ -111,7 +111,6 @@ export const RejectionCard: React.FC<Props> = ({
 }) => {
   const { routeManager } = useContext(DependencyContext);
   const [isOpen, setIsOpen] = useState(false);
-  // The links go to the orchestration engine's pages, so the menu only offers them when the app has it.
   const hasCompileReportLink = routeManager.has("CompileDetails");
   const hasModelVersionLink = Boolean(model_version) && routeManager.has("DesiredStateDetails");
   const dropdownItems: React.ReactNode = (
@@ -182,8 +181,8 @@ export const RejectionCard: React.FC<Props> = ({
               )}
             </Flex>
           ),
-          // Default false applies a negative margin calibrated for a plain-text CardTitle;
-          // ours is taller (title + subtitle), so that offset would misalign the actions.
+          // Skips PatternFly's negative title offset, which is calibrated for a plain-text CardTitle;
+          // this title also has a subtitle.
           hasNoOffset: true,
           className: undefined,
         }}

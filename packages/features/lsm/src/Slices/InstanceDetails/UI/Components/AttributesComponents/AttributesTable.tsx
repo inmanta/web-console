@@ -61,16 +61,15 @@ export const AttributesTable: React.FC<Props> = ({ dropdownOptions, attributeSet
 
   const [selectedSet, setSelectedSet] = useState(dropdownOptions[0]);
 
-  // The selected set can be missing from the selected version. Show the first option then, but keep the choice for when it is available again.
+  // Falls back to the first option while the selected set is missing from the selected version,
+  // but keeps the choice for when it is available again.
   const activeSet = dropdownOptions.includes(selectedSet) ? selectedSet : dropdownOptions[0];
 
   const [expandedNodeIds, setExpandedNodeIds] = useState<string[]>([""]);
 
-  // Sort direction of the currently sorted column
   const [activeSortDirection, setActiveSortDirection] = useState<"asc" | "desc" | undefined>();
   const [activeSortIndex, setActiveSortIndex] = useState<number | undefined>();
 
-  // expandedDetailsNodeIds is used for the responsive view of the TreeTable.
   const [expandedDetailsNodeIds, setExpandedDetailsNodeIds] = useState<string[]>([""]);
   const [tableData, setTableData] = useState<TreeRowData[]>([]);
   const [isToggleOpen, setIsToggleOpen] = useState(false);
@@ -111,19 +110,10 @@ export const AttributesTable: React.FC<Props> = ({ dropdownOptions, attributeSet
     columnIndex,
   });
 
-  /**
-   * Handles the change of the selected attribute Set.
-   *
-   * @param {React.FormEvent<HTMLSelectElement>} _event
-   * @param {string} value
-   */
   const onSetSelectionChange = (_event: React.FormEvent<HTMLSelectElement>, value: string) => {
     setSelectedSet(value);
   };
 
-  /**
-   * Handle the toggleClick event on the table option toggle.
-   */
   const onToggleClick = () => {
     setIsToggleOpen(!isToggleOpen);
   };
@@ -212,17 +202,6 @@ export const AttributesTable: React.FC<Props> = ({ dropdownOptions, attributeSet
     return printValue(treeRowCell);
   };
 
-  /**
-   * Handle the select event of the table options dropdown.
-   * Current handled options are:
-   *
-   * Expand-all
-   * Collapse-all
-   * Reset-sort
-   *
-   * @param {React.MouseEvent<Element, MouseEvent>} _event
-   * @param {string | number | undefined} value
-   */
   const onSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
     value: string | number | undefined
@@ -246,45 +225,29 @@ export const AttributesTable: React.FC<Props> = ({ dropdownOptions, attributeSet
     setIsToggleOpen(false);
   };
 
-  /**
-   * Method to collapse all the rows in the TreeTable.
-   */
   const collapseAll = () => {
     setExpandedNodeIds([""]);
     setExpandedDetailsNodeIds([""]);
   };
 
-  /**
-   * Method to expand all the rows in the TreeTable.
-   */
   const expandAll = () => {
     const idsToExpand: string[] = [];
 
     const traverse = (nodes: TreeRowData[]) => {
       for (const node of nodes) {
         if (node.children && node.children.length > 0) {
-          // add the id to the expansion list
           idsToExpand.push(node.id);
 
-          // recursively handle the children
           traverse(node.children);
         }
       }
     };
 
-    // start traversal from the root
     traverse(tableData);
 
-    // replace the old expanded items with the new array
     setExpandedNodeIds(idsToExpand);
   };
 
-  /**
-   * Toggle Element for the table options
-   *
-   * @param {React.Ref<MenuToggleElement>} toggleRef - the toggleRef
-   * @returns {React.FC} A React Component for the dropdown toggle.
-   */
   const toggle = (toggleRef: React.Ref<MenuToggleElement>) => (
     <MenuToggle
       ref={toggleRef}
@@ -318,7 +281,6 @@ export const AttributesTable: React.FC<Props> = ({ dropdownOptions, attributeSet
 
     const isExpanded = expandedNodeIds.includes(node.id);
 
-    // isDetailsExpanded is used only on the responsive view.
     const isDetailsExpanded = expandedDetailsNodeIds.includes(node.id);
     const hasChildren = node.children && node.children.length > 0;
 

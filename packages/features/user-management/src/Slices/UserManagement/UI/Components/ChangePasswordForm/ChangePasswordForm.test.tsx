@@ -28,7 +28,6 @@ describe("ChangePasswordForm", () => {
       })
     );
 
-    // Default auth helper: getUser() returns null, so this is not a self-service change.
     setup("other_user");
 
     expect(screen.queryByLabelText("current-password-input")).toBeNull();
@@ -56,7 +55,6 @@ describe("ChangePasswordForm", () => {
     const newPasswordInput = screen.getByLabelText("new-password-input");
     const submit = screen.getByTestId("change-password-button");
 
-    // The submit stays disabled until both the current and the new password are filled in.
     await userEvent.type(newPasswordInput, "new_password_123");
     expect(submit).toBeDisabled();
     await userEvent.type(currentPasswordInput, "old_password_123");

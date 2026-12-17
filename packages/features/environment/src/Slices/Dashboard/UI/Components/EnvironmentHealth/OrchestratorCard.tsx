@@ -61,10 +61,8 @@ export const OrchestratorCard: React.FC<Props> = ({
                 variant="link"
                 isInline
                 onClick={(event) => {
-                  // The header's own env-selector menu closes on any click outside its toggle
-                  // button (a global window click listener). Since this button is a different
-                  // element, without stopping propagation that same click would open the menu
-                  // and immediately close it again as an "outside click".
+                  // Stops propagation: the header's env selector closes on any window click outside
+                  // its toggle, so this click would open and instantly close it.
                   event.stopPropagation();
                   onSwitchClick();
                 }}

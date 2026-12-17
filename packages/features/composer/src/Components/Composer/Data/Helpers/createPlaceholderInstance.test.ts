@@ -253,7 +253,6 @@ describe("createPlaceholderInstance", () => {
 
     const result = createPlaceholderInstance(serviceModel, [projectService]);
 
-    // Should have 2 placeholder instances: project-service and router-service
     expect(result.interServiceRelations).toHaveLength(2);
     const serviceEntities = result.interServiceRelations.map((r) => r.service_entity);
     expect(serviceEntities).toContain("project-service");
@@ -380,13 +379,11 @@ describe("applyRequiredConnections", () => {
 
     applyRequiredConnections([isr], [], attrs, relations, [projectModel, routerModel]);
 
-    // Both project-service and its nested router-service placeholders are created
     expect(relations).toHaveLength(2);
     const serviceEntities = relations.map((r) => r.service_entity);
     expect(serviceEntities).toContain("project-service");
     expect(serviceEntities).toContain("router-service");
 
-    // project-service's candidate_attributes include the router ISR id
     const projectPlaceholder = relations.find((r) => r.service_entity === "project-service");
     expect(typeof projectPlaceholder!.candidate_attributes!["router"]).toBe("string");
   });

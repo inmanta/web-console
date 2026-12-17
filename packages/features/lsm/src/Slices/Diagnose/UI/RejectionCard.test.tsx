@@ -16,8 +16,7 @@ const axe = configureAxe({
   },
 });
 
-// formatLocation(...) of the errors' locations below - written out rather than derived, so
-// the "hides the error details" test doesn't call the function it's supposed to be checking.
+// Written out, not built with formatLocation, which is what these tests check.
 const firstErrorLocationText = "./main.cf:29:4";
 const secondErrorLocationText = "./other.cf:12:1";
 
@@ -56,7 +55,6 @@ function createRejection(overrides: Partial<Rejection> = {}): Rejection {
   };
 }
 
-// The pages the card links to, which belong to the orchestration engine.
 const linkedRoutes = [
   ...getFeatureRoutes([lsmFeature]),
   stubRoute("CompileDetails"),
@@ -71,10 +69,6 @@ function setup(rejection: Rejection, routes = linkedRoutes) {
 }
 
 describe("formatLocation", () => {
-  // Asserted directly, with hardcoded expected strings: RejectionCard's own tests reuse
-  // formatLocation to build their expected text, which only proves the DOM matches
-  // whatever the function returns - not that the function itself formats correctly. That
-  // has to be verified here, in isolation, against known input/output pairs.
   it("formats a location with a range as uri:line:character", () => {
     expect(
       formatLocation({
@@ -97,7 +91,6 @@ describe("RejectionCard", () => {
 
     expect(screen.getByText(singleError[0].message)).toBeVisible();
 
-    // a single error isn't counted - there's nothing to distinguish it from.
     expect(screen.queryByText(words("diagnose.rejection.errorsCount")(1))).not.toBeInTheDocument();
   });
 
@@ -118,9 +111,6 @@ describe("RejectionCard", () => {
     expect(screen.queryByText(twoErrors[0].type)).not.toBeVisible();
     expect(screen.queryByText(twoErrors[1].type)).not.toBeVisible();
 
-    // Each toggle renders the same visible "Show details" text, but is given a distinct
-    // aria-label (error 1, error 2, ...) - both so screen reader users can tell them apart,
-    // and so their linked content regions don't collide on axe's landmark-unique rule.
     const firstToggle = screen.getByRole("button", {
       name: words("diagnose.rejection.showDetailsAriaLabel")(1),
     });
@@ -128,7 +118,6 @@ describe("RejectionCard", () => {
       name: words("diagnose.rejection.showDetailsAriaLabel")(2),
     });
 
-    // expanding the first error's details doesn't reveal the second error's details.
     await user.click(firstToggle);
 
     expect(screen.getByText(twoErrors[0].type)).toBeVisible();
@@ -153,10 +142,8 @@ describe("RejectionCard", () => {
     const traceToggle = screen.getByRole("button", {
       name: words("diagnose.rejection.traceback"),
     });
-    // The traceback is rendered through a monaco mock that doesn't expose the code as text, so
-    // visibility of its region (rather than its content) is what we can assert on here. A
-    // collapsed region's accessible name computes to "" (aria-labelledby isn't resolved for
-    // hidden nodes), so it has to be located via the toggle's aria-controls id, not by role+name.
+    // Finds the region through the toggle's aria-controls id: a collapsed region's aria-labelledby
+    // isn't resolved, so its accessible name is empty.
     const contentId = traceToggle.getAttribute("aria-controls");
     const traceRegion = document.getElementById(contentId ?? "");
 

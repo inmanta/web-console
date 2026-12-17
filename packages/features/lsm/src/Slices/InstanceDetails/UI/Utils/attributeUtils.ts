@@ -6,10 +6,10 @@ import {
 } from "@inmanta/web-console-core";
 import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
 
-// A type for the possible AttributeSets.
+/** The attribute sets of an instance. */
 export type AttributeSets = "active_attributes" | "candidate_attributes" | "rollback_attributes";
 
-// Interface representing the TreeRowData, meant to populate a TreeTable
+/** A row of the attributes TreeTable. */
 export interface TreeRowData {
   id: string;
   name: string;
@@ -22,14 +22,14 @@ export interface TreeRowData {
   attribute?: AttributeModel;
 }
 
-// The available views mapped to toggleKeys for the AttributesTabContent.
+/** The views of the AttributesTabContent, mapped to their toggle keys. */
 export enum AttributeViewToggles {
   TABLE = "Table",
   COMPARE = "Compare",
   EDITOR = "JSON",
 }
 
-// Type representing the possible views for the AttributesTabContent.
+/** The possible views of the AttributesTabContent. */
 export type AttributeViews = "Table" | "Compare" | "JSON";
 
 /**
@@ -112,7 +112,6 @@ export const formatTreeRowData = (
     if (attributes.hasOwnProperty(key)) {
       const value = attributes[key];
 
-      //  default
       const node: TreeRowData = {
         value: value,
         id: path + key,
@@ -122,7 +121,6 @@ export const formatTreeRowData = (
         attribute: serviceModel.attributes?.find((attribute) => attribute.name === key),
       };
 
-      // we need to check if the item is an inter-service relation
       const relationNode = serviceModel.inter_service_relations?.find(
         (relation) => relation.name === key
       );
@@ -132,19 +130,14 @@ export const formatTreeRowData = (
         node.serviceName = relationNode.entity_type;
       }
 
-      // If we are facing an object (Arrays are also considered as objects in JS),
-      // it means we need to display a collapsible section.
-      // The children property tells whether a section is a value, or a collapsible section.
       if (value && typeof value === "object" && !relationNode) {
         node.type = "Embedded";
 
-        // In case we are dealing with an array of arrays, we want to keep track of the index to display it in the table.
         if (Array.isArray(value)) {
           for (let index = 0; index < value.length; index++) {
             const item = value[index];
             let model: Partial<ServiceModel> = serviceModel;
 
-            // If the item is an object, we need to add the properties into the children
             if (typeof item === "object" && item !== null) {
               const embeddedNode = model.embedded_entities?.find(
                 (embeddedEntity) => embeddedEntity.name === key
@@ -166,7 +159,6 @@ export const formatTreeRowData = (
                 ),
               });
             } else {
-              // If the item is a primitive value, add it directly. They don't need a collapsible section.
               node?.children?.push({
                 name: `${index}`,
                 id: path + key + "." + index,
@@ -176,7 +168,6 @@ export const formatTreeRowData = (
             }
           }
         } else {
-          // this case is when we are dealing with a normal object. We call the recursion. This often happens when there's only one embedded entity in the list.
           const embeddedNode = serviceModel.embedded_entities?.find(
             (embeddedEntity) => embeddedEntity.name === key
           );
@@ -209,7 +200,6 @@ export const sortTreeRows = (
   tableData: TreeRowData[],
   direction: "asc" | "desc"
 ): TreeRowData[] => {
-  // Helper function to compare values based on direction
   const compare = (a: TreeRowData, b: TreeRowData) => {
     if (a.name < b.name) {
       return direction === "asc" ? -1 : 1;
@@ -222,7 +212,6 @@ export const sortTreeRows = (
     return 0;
   };
 
-  // Sort the data recursively
   const sortData = (data: TreeRowData[]): TreeRowData[] => {
     return data
       .map((row) => ({

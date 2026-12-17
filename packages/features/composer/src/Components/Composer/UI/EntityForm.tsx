@@ -41,8 +41,7 @@ export const EntityForm: React.FC<Props> = ({ activeShape, isDisabled }) => {
   const [isDirty, setIsDirty] = useState(false);
   const [currentShapeId, setCurrentShapeId] = useState<string | null>(null);
 
-  // Auto-save replaces the canvasState map on every edit, so canvasState alone
-  // picks up the live identifying-attribute value - no formState dependency needed.
+  // Leaves out formState: auto-save replaces canvasState on every edit, so it is already live.
   const suggestionVariables: SuggestionVariables = useMemo(
     () => activeShape.getSuggestionVariables(canvasState),
     [activeShape, canvasState]
@@ -65,13 +64,11 @@ export const EntityForm: React.FC<Props> = ({ activeShape, isDisabled }) => {
       setIsDirty(true);
     }
 
-    //if multi is true, it means the field is a multi-select field and we need to update the array of values
     if (multi) {
       setFormState((prev) => {
         const clone = { ...prev };
         let selection = (clone[path] as string[]) || [];
 
-        //if the value is already in the array, remove it, otherwise add it
         if (selection.includes(value as string)) {
           selection = selection.filter((item) => item !== (value as string));
         } else {
@@ -96,25 +93,17 @@ export const EntityForm: React.FC<Props> = ({ activeShape, isDisabled }) => {
   /**
    * Creates fields for the entity form using the FieldCreator class and sets them in the state.
    *
-   * This function is memoized using useCallback to avoid unnecessary re-renders. It creates a new FieldCreator instance with a CreateModifierHandler.
-   * It then converts the service model attributes to fields and assigns a unique ID to each field before setting them in the state.
-   *
    * @returns {void}
    */
   const createFieldsAndState = useCallback(() => {
     const serviceModel = activeShape.serviceModel;
-    // Always get fresh data from the activeShape to ensure we have the correct attributes for this specific shape
     const instanceAttributes = activeShape.getSanitizedAttributes() || {};
 
-    // When editing existing instances, set edit mode to true so that fields with modifier "rw"
-    // become read-only (only "rw+" fields stay editable). Brand-new shapes remain editable.
     const isInEditMode = !activeShape.isNew;
     const fieldCreator = new FieldCreator(new CreateModifierHandler(), isInEditMode);
     const selectedFields = fieldCreator.attributesToFields(serviceModel.attributes || []);
 
     setFields(selectedFields.map((field) => ({ ...field, id: uuidv4() })));
-    // Merge defaults under actual attributes so fields missing from the shape
-    // (e.g. placeholder/newly-loaded instances) still show their default values.
     const mergedAttributes = { ...createFormState(selectedFields), ...instanceAttributes };
     setFormState(mergedAttributes);
     setOriginalState(mergedAttributes);
@@ -135,13 +124,10 @@ export const EntityForm: React.FC<Props> = ({ activeShape, isDisabled }) => {
       if (fields) {
         const sanitizedAttrs = sanitizeAttributes(fields, updatedFormState);
 
-        // Update the shape's attributes (this also triggers validateAttributes internally)
         activeShape.updateAttributes(updatedFormState);
 
-        // Update sanitizedAttrs on the shape
         activeShape.sanitizedAttrs = sanitizedAttrs;
 
-        // Update canvas state to re-render the card and run the validation checks
         setCanvasState((prev) => {
           const updated = new Map(prev);
           updated.set(String(activeShape.id), activeShape);
@@ -153,16 +139,14 @@ export const EntityForm: React.FC<Props> = ({ activeShape, isDisabled }) => {
     [activeShape, fields, setCanvasState]
   );
 
-  // Re-initialize when activeShape changes (detected by ID change)
   useEffect(() => {
     if (String(activeShape.id) !== currentShapeId) {
       createFieldsAndState();
     }
   }, [activeShape.id, currentShapeId, createFieldsAndState]);
 
-  // Auto-save when formState changes, but only when the active shape matches the
-  // initialized shape. This guards against a race where onSave already captures
-  // the new activeShape while formState/isDirty still hold the previous shape's values.
+  // Auto-saves only while the active shape is the initialized one: onSave can already see the
+  // new activeShape while formState and isDirty still hold the previous shape's values.
   useEffect(() => {
     if (isDirty && formState && currentShapeId === String(activeShape.id)) {
       onSave(formState);

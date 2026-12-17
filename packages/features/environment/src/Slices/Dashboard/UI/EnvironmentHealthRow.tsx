@@ -24,10 +24,9 @@ import { deriveResourcesHealth } from "./ResourcesHealth";
 import { aggregateServicesHealth } from "./ServicesHealth";
 import { useLatestCompileReports } from "./useLatestCompileReports";
 
-// Used for calls that only read metadata.total / a GraphQL summary field / the first row, never
-// the actual page of results — PageSize.minimal ("1") keeps this scoped to these specific calls
-// without touching PageSize.initial ("20"), which the rest of the app's paginated tables rely on
-// as their lower bound.
+/**
+ * Page params for calls that only read the total, a summary field or the first row.
+ */
 export const MINIMAL_PAGE = {
   pageSize: PageSize.minimal,
   currentPage: { kind: "CurrentPage" as const, value: "" },
@@ -46,7 +45,6 @@ export const EnvironmentHealthRow: React.FC = () => {
   const envName = environmentHandler.useName();
   const selectedEnvironmentId = environmentHandler.useId();
 
-  // Each column opens a page of another feature; without that feature it isn't clickable.
   const catalogUrl = useUrlIfRegistered("Catalog", undefined);
   const resourcesUrl = useUrlIfRegistered("Resources", undefined);
   const compileReportsUrl = useUrlIfRegistered("CompileReports", undefined);
@@ -75,8 +73,8 @@ export const EnvironmentHealthRow: React.FC = () => {
   const projectNameById = new Map((projects ?? []).map((project) => [project.id, project.name]));
   const currentEnvironment = environments?.find((env) => env.id === selectedEnvironmentId);
   const badge = currentEnvironment ? projectNameById.get(currentEnvironment.project_id) : undefined;
-  // The API returns the icon as a bare data URI body (e.g. "image/svg+xml;base64,..."), same as
-  // the header's own environment selector (EnvSelectorWithData.environmentToSelector).
+  // Prefixes `data:`: the API returns the icon as a bare data URI body (e.g.
+  // "image/svg+xml;base64,...").
   const envIcon = currentEnvironment?.icon ? `data:${currentEnvironment.icon}` : undefined;
 
   const orchestratorHealth = serverStatus ? deriveOrchestratorHealth(serverStatus) : undefined;

@@ -39,8 +39,8 @@ export const CatalogActions: React.FC = () => {
   });
   const lsmApiLink = urlManager.getLSMAPILink(environmentHandler.useId());
 
-  // A new tab can't send the Authorization header, so the orchestrator's LSM docs endpoint
-  // reads the token from the query. Never add the token to external links.
+  // Passes the token in the query: a new tab can't send the Authorization header. Never add the
+  // token to external links.
   const getUrl = (link: string) => {
     if (authHelper.getToken()) {
       return link + "&token=" + authHelper.getToken();
@@ -49,23 +49,11 @@ export const CatalogActions: React.FC = () => {
     return link;
   };
 
-  /**
-   * Handles the submission of the form.
-   *
-   * This function closes the modal and triggers an asynchronous operation.
-   *
-   * @returns {Promise<void>} A Promise that resolves when the operation is complete.
-   */
   const onSubmit = (): void => {
     closeModal();
     mutate();
   };
 
-  /**
-   * Opens a modal with a confirmation form.
-   *
-   * @returns {void}
-   */
   const openModal = (): void => {
     triggerModal({
       title: words("catalog.update.modal.title"),

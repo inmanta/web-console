@@ -9,9 +9,6 @@ import { sortFactRows } from "./FactsTable";
 
 const valueOf = (name: string) => Mock.facts.find((f) => f.name === name)?.value ?? "";
 
-// The code editor is mocked globally in the test setup; it renders its content
-// into a <pre data-testid="code-editor-content">. Scope to it so we match the
-// formatted value in the editor rather than the raw value in the preview button.
 const editorShowing = (snippet: string) =>
   screen.getAllByTestId("code-editor-content").find((el) => el.textContent?.includes(snippet));
 
@@ -59,8 +56,6 @@ describe("FactsTab", () => {
 
     await userEvent.click(await screen.findByRole("button", { name: valueOf("jsonValueFact") }));
 
-    // The editor shows the pretty-printed JSON (a space after the colon that the
-    // raw value does not have) - distinctive of the formatted output.
     expect(editorShowing('"status": "deployed"')).toBeVisible();
   });
 

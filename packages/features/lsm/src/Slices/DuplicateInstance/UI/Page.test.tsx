@@ -27,7 +27,6 @@ const axe = configureAxe({
   },
 });
 
-// Mock usePost for the duplicate form
 const mockPostFn = vi.hoisted(() => vi.fn());
 vi.mock("@inmanta/web-console-core/Queries/Slices/ServiceInstance/PostInstance", () => ({
   usePostInstance: () => ({ mutate: mockPostFn }),
@@ -353,11 +352,9 @@ describe("DuplicateInstancePage", () => {
       await screen.findByRole("generic", { name: "DuplicateInstance-Success" })
     ).toBeInTheDocument();
 
-    // Should show dropdown instead of regular button
     const dropdownToggle = screen.getByLabelText("SubmitDropdownToggle");
     expect(dropdownToggle).toBeVisible();
 
-    // Click on an initial state option
     await userEvent.click(dropdownToggle);
     const stateOption = screen.getByLabelText("Initial-State-Option-state1");
     await userEvent.click(stateOption);

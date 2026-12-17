@@ -53,7 +53,7 @@ function renderButtonIcon(icon: string | undefined): string {
     return "";
   }
 
-  // pf-v6-svg: PatternFly's own icon class, sizes to 1em and vertical-aligns it.
+  // Sizes the icon to 1em and vertical-aligns it with PatternFly's own `pf-v6-svg` class.
   const svg = renderToStaticMarkup(createElement(Icon, { className: "pf-v6-svg" }));
 
   return `<span class="pf-v6-c-button__icon pf-m-start" data-testid="${icon}">${svg}</span>`;
@@ -87,9 +87,7 @@ export default function stateTransferPlugin(
     const info = token.info.trim();
     const langName = info ? getLangName(info) : "";
 
-    // Not a setState block → delegate to default renderer
     if (langName !== "setState") {
-      // Not a setState block, use default fence renderer
       if (defaultFenceRenderer !== undefined) {
         return defaultFenceRenderer(tokens, idx, _options, _env, _slf);
       }
@@ -97,7 +95,6 @@ export default function stateTransferPlugin(
       return "";
     }
 
-    // Parse configuration from content
     const content = token.content.trim();
     let displayText = "";
     let type: PfButtonVariant = "primary";
@@ -108,11 +105,9 @@ export default function stateTransferPlugin(
     let isSmall = false;
     let hasConfigError = false;
 
-    // Try to parse as JSON configuration
     try {
       const config = JSON.parse(content);
 
-      // Check if config is an array (invalid format)
       if (Array.isArray(config)) {
         hasConfigError = true;
         displayText = words("markdownContainer.setState.error.invalidConfigArray");
@@ -153,28 +148,23 @@ export default function stateTransferPlugin(
         isInline = config.isInline === true || config.isInline === "true";
         isSmall = config.isSmall === true || config.isSmall === "true";
 
-        // Show warning if targetState is missing
         if (!targetState) {
           hasConfigError = true;
           displayText = words("markdownContainer.setState.error.missingTargetState");
         }
       }
     } catch {
-      // If not JSON, treat the entire content as displayText (backward compatibility)
+      // Treats non-JSON content as the display text, for backward compatibility.
       displayText = content || words("markdownContainer.setState.error.cannotParseJson");
     }
 
     const escapedText = md.utils.escapeHtml(displayText);
     const escapedContent = md.utils.escapeHtml(content);
 
-    // Build PatternFly 6 classes
     const classes = ["pf-v6-c-button"];
 
-    // Add type modifier (primary, secondary, tertiary, link)
     classes.push(`pf-m-${type}`);
 
-    // Add variant modifier if present (danger, warning)
-    // If there's a config error, use warning variant to indicate the issue
     if (hasConfigError) {
       variant = "warning";
       classes.push("pf-m-warning");
@@ -182,17 +172,14 @@ export default function stateTransferPlugin(
       classes.push(`pf-m-${variant}`);
     }
 
-    // Add inline modifier if requested
     if (isInline) {
       classes.push("pf-m-inline");
     }
 
-    // Add small modifier if requested
     if (isSmall) {
       classes.push("pf-m-small");
     }
 
-    // Build data attributes
     const dataAttributes: string[] = [];
     dataAttributes.push(`data-setstate-content="${escapedContent}"`);
     if (targetState) {
@@ -202,8 +189,6 @@ export default function stateTransferPlugin(
       dataAttributes.push('data-setstate-error="true"');
     }
 
-    // Create a button element with PatternFly 6 classes
-    // The button will be styled via PatternFly CSS and can have click handlers attached in MarkdownContainer
     const disabledAttr = hasConfigError ? " disabled" : "";
     const iconMarkup = hasConfigError ? "" : renderButtonIcon(icon);
 

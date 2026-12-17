@@ -1,7 +1,3 @@
-/**
- * Zoom-related configuration constants for the Composer
- */
-
 export const MIN_ZOOM = 0.2;
 export const MAX_ZOOM = 2;
 export const SLIDER_MIN = MIN_ZOOM * 100;

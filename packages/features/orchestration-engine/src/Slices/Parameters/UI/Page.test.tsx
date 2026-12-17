@@ -208,7 +208,6 @@ describe("ParametersPage", () => {
 
     expect(rowsAfter).toHaveLength(3);
 
-    //sort on the second page
     const resourceIdButton = await screen.findByRole("button", {
       name: "Name",
     });
@@ -235,16 +234,11 @@ describe("ParametersPage", () => {
       Parameters.parametersResponse.data.find((parameter) => parameter.name === "different_param")
         ?.value ?? "";
 
-    // A long value is now classified as expandable: the cell renders a preview
-    // button (rather than the previous plain truncated cell) that reveals the
-    // value in the mocked code editor (the test setup). The button label is a
-    // middle-truncated form of the value, so match on its distinctive tail.
+    // Matches the tail of the preview button's label, which middle-truncates the value.
     const [preview] = await screen.findAllByRole("button", { name: /long value$/ });
 
     await userEvent.click(preview);
 
-    // The editor renders the value verbatim (whitespace preserved), so the full
-    // fixture value appears in its content.
     const editor = screen
       .getAllByTestId("code-editor-content")
       .find((element) => element.textContent?.includes(longValue));

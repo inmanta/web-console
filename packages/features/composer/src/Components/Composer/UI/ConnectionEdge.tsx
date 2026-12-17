@@ -75,7 +75,7 @@ export const ConnectionEdge: React.FC<EdgeProps<ConnectionEdgeType>> = ({
     return null;
   }
 
-  // A curve rather than right angles: lines that leave the same card spread out right away
+  // Draws a curve rather than right angles: lines that leave the same card spread out right away
   // instead of sharing a segment, so each one can be followed to its end.
   const [from, to] = getEdgeAnchors(
     getCardBox(sourceNode),
@@ -127,8 +127,6 @@ export const ConnectionEdge: React.FC<EdgeProps<ConnectionEdgeType>> = ({
   );
 };
 
-// Puts the remove button on the middle of the line, on a background so the line doesn't run
-// through it.
 const RemoveButtonPosition = styled.div`
   position: absolute;
   border-radius: 50%;

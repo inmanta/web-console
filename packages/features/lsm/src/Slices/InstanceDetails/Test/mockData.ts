@@ -926,9 +926,6 @@ export const serviceModelWithConfig: ServiceModel = {
   config: { option1: true },
 };
 
-// The `setState` fence targets `setting_start`, which `serviceModel.lifecycle.transfers`
-// (the `up -> setting_start` transfer) annotates with `web_button_label: "Push settings"`
-// etc. - so its button defaults are annotation-derived rather than hard-coded (issue #7096).
 const documentationMarkdown =
   '# Getting started\n\nThis is some markdown\n\n```setState\n{\n  "targetState": "setting_start"\n}\n```\n';
 
@@ -1267,13 +1264,6 @@ export const logsWithDocumentationResponse = {
   },
 };
 
-// --- Multi-documentation fixtures ---
-// Three documentation sections with web_order and web_default_open set, to cover
-// sorting, default-open, and multi-expand behaviour.
-//
-// Declaration order:  topography (order 2) → architecture (order 1) → readme (order -1)
-// Expected sort order: architecture (1) → topography (2) → readme (-1 → last)
-
 export const instanceDataWithMultipleDocumentation: ServiceInstanceModel = {
   ...instanceData,
   version: 2,
@@ -1287,7 +1277,6 @@ export const instanceDataWithMultipleDocumentation: ServiceInstanceModel = {
 export const serviceModelWithMultipleDocumentation: ServiceModel = {
   ...serviceModel,
   attributes: [
-    // declared first, web_order: 2 → renders second after sort
     {
       name: "topography",
       description: "Topography of this instance",
@@ -1305,7 +1294,6 @@ export const serviceModelWithMultipleDocumentation: ServiceModel = {
       validation_type: null,
       validation_parameters: null,
     },
-    // declared second, web_order: 1, web_default_open: true → renders first, expanded by default
     {
       name: "architecture",
       description: "Architecture of this instance",
@@ -1324,7 +1312,6 @@ export const serviceModelWithMultipleDocumentation: ServiceModel = {
       validation_type: null,
       validation_parameters: null,
     },
-    // web_order: -1 → treated as unordered, sorts to end
     {
       name: "readme",
       description: "Readme for this instance",

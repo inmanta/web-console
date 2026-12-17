@@ -33,7 +33,6 @@ export const ResourceListSkeleton: React.FC = () => (
             <Skeleton fontSize="sm" width="1.125rem" />
           </Td>
           <Td>
-            {/* As high as the name and the smaller type and agent line of a listed resource. */}
             <Flex direction={{ default: "column" }} gap={{ default: "gapSm" }}>
               <Skeleton height="17px" width={nameWidth} />
               <Skeleton height="14px" width="40%" />

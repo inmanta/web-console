@@ -148,7 +148,6 @@ const StyledInputGroup = styled(InputGroup)`
   max-width: 800px;
 `;
 
-// force the labels to not wrap after two words.
 const StyledFormGroup = styled(FormGroup)`
   --pf-v6-c-form--m-horizontal__group-label--md--GridColumnWidth: 16rem;
 `;

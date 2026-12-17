@@ -20,7 +20,6 @@ function Wrapper({
   return <SearchSelect value={value} options={OPTIONS} onChange={setValue} {...props} />;
 }
 
-// Excludes the disabled "No results found" menuitem.
 const getSelectableOptions = () =>
   screen.queryAllByRole("menuitem").filter((el) => !el.hasAttribute("disabled"));
 
@@ -98,7 +97,6 @@ describe("SearchSelect", () => {
       render(<Wrapper options={OPTIONS_WITH_CHILDREN} />);
       await userEvent.click(screen.getByTestId(TEST_IDS.toggle));
 
-      // "fruit" appears in every children, but in no value
       await userEvent.type(screen.getByRole("textbox"), "fruit");
       expect(getSelectableOptions()).toHaveLength(0);
 

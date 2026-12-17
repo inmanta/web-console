@@ -46,13 +46,11 @@ export const ZoomControls: React.FC = () => {
   const [isFullscreen, setIsFullscreen] = useState(!!document.fullscreenElement);
   const [isArrangeOpen, setIsArrangeOpen] = useState(false);
   const [direction, setDirection] = useState<LayoutDirection>("LR");
-  // The positions before the last arrangement, to undo it
   const [previousPositions, setPreviousPositions] = useState<Map<string, Point> | null>(null);
 
   const zoomPercentage = Math.round(zoom * 100);
   const sliderValue = Math.max(SLIDER_MIN, Math.min(SLIDER_MAX, zoomPercentage));
 
-  // While the document is full screen, the composer's frame covers the page (ComposerContainer).
   useEffect(() => {
     const handleFullscreenChange = () => setIsFullscreen(!!document.fullscreenElement);
 
@@ -93,7 +91,7 @@ export const ZoomControls: React.FC = () => {
       setIsArrangeOpen(false);
 
       if (!rootId) {
-        // Let the cards move before fitting the view around them
+        // Fits the view on the next frame, once React Flow has moved the cards
         requestAnimationFrame(() =>
           fitView({ padding: ZOOM_TO_FIT_PADDING, maxZoom: 1, duration: 300 })
         );
@@ -128,7 +126,7 @@ export const ZoomControls: React.FC = () => {
               isExpanded={isArrangeOpen}
               onClick={() => setIsArrangeOpen(!isArrangeOpen)}
               data-testid="arrange-toggle"
-              // The label hides on a narrow canvas, so the name doesn't depend on it.
+              // Keeps the name when the label hides on a narrow canvas.
               aria-label={words("instanceComposer.arrange")}
             >
               <span className="arrange-label">{words("instanceComposer.arrange")}</span>

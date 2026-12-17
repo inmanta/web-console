@@ -1,8 +1,4 @@
 /**
- * Layout and spacing configuration constants for the Composer
- */
-
-/**
  * Spacing between shapes in the canvas layout
  */
 export const HORIZONTAL_SPACING = 420;

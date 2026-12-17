@@ -203,7 +203,6 @@ describe("UserManagementPage", () => {
 
     await userEvent.click(screen.getByText("Add User"));
 
-    //mock error scenario
     await userEvent.type(screen.getByLabelText("input-username"), "new_user");
 
     await userEvent.type(screen.getByLabelText("input-password"), "123456");
@@ -217,7 +216,6 @@ describe("UserManagementPage", () => {
       "Invalid request: the password should be at least 8 characters long"
     );
 
-    //mock success scenario
     await userEvent.type(screen.getByLabelText("input-password"), "12345678");
 
     await userEvent.click(screen.getByLabelText("confirm-button"));

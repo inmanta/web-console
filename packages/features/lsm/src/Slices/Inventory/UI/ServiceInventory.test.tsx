@@ -28,7 +28,6 @@ describe("ServiceInventory", () => {
   afterEach(() => server.resetHandlers());
   afterAll(() => server.close());
 
-  // The unfiltered response used as the "before" state of the filter tests: two instances.
   const twoInstancesResponse = () => ({
     data: [
       { ...ServiceInstance.a, id: "a" },
@@ -306,7 +305,6 @@ describe("ServiceInventory", () => {
 
     expect(refreshedNextButton).toBeDisabled();
 
-    //sort on the second page
     const columnheader = screen.getByRole("columnheader", {
       name: /state/i,
     });
@@ -473,8 +471,6 @@ describe("ServiceInventory", () => {
         next: "fake-link?end=fake-param",
         last: "last",
       },
-      // before (22) < page_size * 2 (40), so the prev handler resolves to the first page
-      // (no start/end param), which returns the full, up-to-date default page.
       metadata: { total: 67, before: 22, after: 25, page_size: 20 },
     };
 

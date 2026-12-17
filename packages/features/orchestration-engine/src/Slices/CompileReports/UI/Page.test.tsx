@@ -404,7 +404,6 @@ describe("CompileReports", () => {
 
     expect(screen.getByLabelText("Go to next page")).toBeDisabled();
 
-    //sort on the second page
     const resourceIdButton = await screen.findByText("Requested");
 
     expect(resourceIdButton).toBeVisible();

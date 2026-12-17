@@ -151,8 +151,6 @@ describe("ServiceInstanceDetailsPage", () => {
       await screen.findByRole("region", { name: "Instance-Details-Success" })
     ).toBeInTheDocument();
 
-    // Test that the table has collapsibles
-    // this value is located inside the collapsible section.
     expect(screen.getByText(/inmanta\-lab/i)).not.toBeVisible();
 
     await userEvent.click(
@@ -161,11 +159,8 @@ describe("ServiceInstanceDetailsPage", () => {
       })
     );
 
-    // In Version 4, the site.name should be "inmanta-lab".
-    // assert that we can see the site values now.
     expect(screen.getByText(/inmanta\-lab/i)).toBeVisible();
 
-    // Test the sorting and expand/collapse all
     const sortToggle = screen.getByRole("button", {
       name: /attribute/i,
     });
@@ -185,7 +180,6 @@ describe("ServiceInstanceDetailsPage", () => {
     const tableOptions1 = screen.getAllByRole("menuitem");
 
     expect(tableOptions1).toHaveLength(3);
-    // collapse all
     await userEvent.click(tableOptions1[0]);
 
     expect(screen.getByText(/inmanta\-lab/i)).not.toBeVisible();
@@ -195,7 +189,6 @@ describe("ServiceInstanceDetailsPage", () => {
     const tableOptions2 = screen.getAllByRole("menuitem");
 
     expect(tableOptions2).toHaveLength(3);
-    // revert sorting
     await userEvent.click(tableOptions2[2]);
 
     const rowKeysResetted = screen.getAllByTestId("attribute-key");
@@ -207,21 +200,17 @@ describe("ServiceInstanceDetailsPage", () => {
     const tableOptions3 = screen.getAllByRole("menuitem");
 
     expect(tableOptions3).toHaveLength(3);
-    // expand all
     await userEvent.click(tableOptions3[1]);
 
     expect(screen.getByText(/inmanta\-lab/i)).toBeVisible();
 
-    // Test that it only has active and candidate attributes for this version
     const select = screen.getByRole("combobox", {
       name: /select\-attributeset/i,
     });
 
-    // change the attributeSet to candidate.
     await userEvent.click(select);
     const options1 = screen.getAllByRole("option");
 
-    // expect only two options, active and candidate
     expect(options1).toHaveLength(2);
     const candidate_option = options1[1];
 
@@ -233,7 +222,6 @@ describe("ServiceInstanceDetailsPage", () => {
     expect(screen.queryByText("Latest Version")).not.toBeInTheDocument();
     expect(screen.getByTestId("selected-version")).toHaveTextContent("Version: 2");
 
-    // second Version has only a candidate set
     const select2 = screen.getByRole("combobox", {
       name: /select\-attributeset/i,
     });
@@ -241,31 +229,25 @@ describe("ServiceInstanceDetailsPage", () => {
     await userEvent.click(select2);
     const options2 = screen.getAllByRole("option");
 
-    // expect only one options, candidate
     expect(options2).toHaveLength(1);
     expect(select2).toHaveValue("candidate_attributes");
 
-    // In Version 2, the site.name should be "inmanta-lab-0".
     expect(screen.getByText("inmanta-lab-0")).toBeVisible();
 
-    // Go to the JSON view
     const toggleJson = screen.getByText(/json/i);
 
     await userEvent.click(toggleJson);
 
-    // We can't test the monaco editor in jest, this is covered in the E2E cases.
-    // We can just test that the dropdown is now pressent too and set on the candidate set.
+    // Monaco can't render in happy-dom (the E2E tests cover it), so only the dropdown is asserted.
     expect(
       screen.getByRole("combobox", {
         name: /select\-attributeset/i,
       })
     ).toHaveValue("candidate_attributes");
 
-    // go back to the latest version
     await userEvent.click(screen.getByRole("cell", { name: "4" }));
 
-    // Change view on compare, and just like before, we can't test the monaco editor in jest,
-    // so we will assert that we now have 4 dropdowns
+    // Monaco can't render in happy-dom, so the compare view only asserts its four dropdowns.
     const toggleCompare = screen.getByText(/compare/i);
 
     await userEvent.click(toggleCompare);
@@ -287,7 +269,6 @@ describe("ServiceInstanceDetailsPage", () => {
     expect(versionToggles[0]).toHaveTextContent("4");
     expect(versionToggles[1]).toHaveTextContent("4");
 
-    // each version option should show the creation date of that version as description
     await userEvent.click(versionToggles[0]);
 
     const versionOptions = screen.getAllByRole("menuitem");
@@ -300,14 +281,10 @@ describe("ServiceInstanceDetailsPage", () => {
       expect(option).toHaveTextContent(datePresenter.getFull(log.timestamp));
     });
 
-    // There shouldn't be a documentation tab for this Instance and ServiceModel
     expect(screen.queryByText("Documentation")).not.toBeInTheDocument();
 
     server.close();
   });
-
-  // TODO: @LukasStordeur Implement test when config tab has usecases.
-  //it("Should render a success view and with config section if present", async () => { });
 
   it("Should render a success view with documentation", async () => {
     const server = serverWithDocumentation;
@@ -319,10 +296,8 @@ describe("ServiceInstanceDetailsPage", () => {
       await screen.findByRole("region", { name: "Instance-Details-Success" })
     ).toBeInTheDocument();
 
-    // active attribute set. By default, the latest version is selected, and shouldn't display a label.
     expect(screen.queryByTestId("selected-version")).not.toBeInTheDocument();
 
-    // should display the right timestamp in the rows for each version
     expect(screen.getByTestId("version-4-timestamp")).toHaveTextContent("2022/09/02 14:01:19");
     expect(screen.getByTestId("version-3-timestamp")).toHaveTextContent("2022/09/02 13:56:16");
 
@@ -334,8 +309,6 @@ describe("ServiceInstanceDetailsPage", () => {
       })
     ).toBeVisible();
 
-    // candidate attribute set
-    // in this version, we should have documentation available
     await userEvent.click(screen.getByRole("cell", { name: "3" }));
 
     expect(screen.getByTestId("selected-version")).toHaveTextContent("Version: 3");
@@ -346,8 +319,6 @@ describe("ServiceInstanceDetailsPage", () => {
       })
     ).toBeVisible();
 
-    // rollback attribute set
-    // in this version, topography documentation is an empty string, so fall back to message informing the user.
     await userEvent.click(screen.getByRole("cell", { name: "2" }));
 
     expect(screen.getByTestId("selected-version")).toHaveTextContent("Version: 2");
@@ -356,7 +327,6 @@ describe("ServiceInstanceDetailsPage", () => {
       screen.getByText(/There is no documentation for topography in this version\./i)
     ).toBeVisible();
 
-    // in this version, topography attribute didn't exist yet in any attribute set, but is available in the ServiceModel.
     await userEvent.click(screen.getByRole("cell", { name: "1" }));
 
     expect(screen.getByTestId("selected-version")).toHaveTextContent("Version: 1");
@@ -365,32 +335,25 @@ describe("ServiceInstanceDetailsPage", () => {
       screen.getByText(/There is no documentation for topography in this version\./i)
     ).toBeVisible();
 
-    // Events
-
-    // Select the Events tab
     await userEvent.click(screen.getByText("Events"));
 
-    // Should have a link to navigate to the full events page
     const allEventsLink = screen.getByRole("link", {
       name: /see all events/i,
     });
 
     expect(allEventsLink).toBeVisible();
 
-    // Should have the right href attribute
     expect(allEventsLink).toHaveAttribute(
       "href",
       "/lsm/catalog/mobileCore/inventory/1d96a1ab/events?env=c85c0a64-ed45-4cba-bdc5-703f65a225f7&state.InstanceDetails.version=1&state.InstanceDetails.tab=Events"
     );
 
-    // In this version, expect only two rows with aria-label Event table row
     expect(
       screen.getAllByRole("row", {
         name: /Event\-table\-row/i,
       })
     ).toHaveLength(2);
 
-    // The source state should be empty since this is the very first version and thus only has a target-state.
     expect(
       screen.getByRole("cell", {
         name: /event\-source\-0/i,
@@ -402,7 +365,6 @@ describe("ServiceInstanceDetailsPage", () => {
       })
     ).toBeEmptyDOMElement();
 
-    // both should have the same target state "start"
     expect(
       screen.getByRole("cell", {
         name: /event\-target\-0/i,
@@ -414,7 +376,6 @@ describe("ServiceInstanceDetailsPage", () => {
       })
     ).toHaveTextContent(/start/i);
 
-    // the timestamps should be up to three fractions seconds
     expect(
       screen.getByRole("cell", {
         name: /event\-date\-0/i,
@@ -426,7 +387,6 @@ describe("ServiceInstanceDetailsPage", () => {
       })
     ).toHaveTextContent(/2022\/09\/02 13:56:06\.840/i);
 
-    // expect that there are no compile reports available for these rows
     expect(
       screen.getByRole("cell", {
         name: /event\-compile\-0/i,
@@ -438,7 +398,6 @@ describe("ServiceInstanceDetailsPage", () => {
       })
     ).toBeEmptyDOMElement();
 
-    // Select the version 3rd in the history, this one should contain three rows, and have one with a warning color, one with a validation report, and one with an export report.
     await userEvent.click(screen.getByRole("cell", { name: "3" }));
 
     const rowsVersion3 = screen.getAllByRole("row", {
@@ -447,7 +406,6 @@ describe("ServiceInstanceDetailsPage", () => {
 
     expect(rowsVersion3).toHaveLength(3);
 
-    // Check that exactly one row has the warning class
     const warningRows = rowsVersion3.filter((row) => row.classList.contains("warning"));
     expect(warningRows).toHaveLength(1);
 
@@ -478,12 +436,8 @@ describe("ServiceInstanceDetailsPage", () => {
       })
     ).toHaveTextContent(/acknowledged/i);
 
-    // Resources Tab
-
-    // Make sure the version is set to latest
     await userEvent.click(screen.getAllByLabelText("History-Row")[0]);
 
-    // Select the Resources tab
     await userEvent.click(screen.getByText("Resources"));
 
     expect(screen.getByText("Deployment Progress")).toBeVisible();
@@ -497,7 +451,6 @@ describe("ServiceInstanceDetailsPage", () => {
 
     expect(screen.getByText("hello[world,v=42]")).toBeVisible();
 
-    // Change Version to older
     await userEvent.click(screen.getAllByLabelText("History-Row")[1]);
 
     expect(screen.queryByText("Latest Version")).toBeNull();
@@ -507,7 +460,6 @@ describe("ServiceInstanceDetailsPage", () => {
 
     expect(screen.getByText("hello[world,v=42]")).not.toBeVisible();
 
-    // Change Version to latest
     await userEvent.click(screen.getAllByLabelText("History-Row")[0]);
 
     expect(screen.getByRole("tab", { name: "resources-content" })).toBeEnabled();
@@ -523,9 +475,6 @@ describe("ServiceInstanceDetailsPage", () => {
 
     await screen.findByRole("region", { name: "Instance-Details-Success" });
 
-    // The fixture's `setState` fence only sets `targetState: "setting_start"` - its label,
-    // icon and variant come from the `up -> setting_start` transfer's `web_button_label`/
-    // `web_icon`/`web_button_variant` annotations, not a hard-coded default.
     const button = await screen.findByRole("button", { name: "Push settings" });
 
     expect(button).toHaveClass("pf-m-warning");
@@ -554,7 +503,6 @@ describe("ServiceInstanceDetailsPage", () => {
     const topographyToggle = screen.getByRole("button", { name: /Topography/i });
     const readmeToggle = screen.getByRole("button", { name: /Readme/i });
 
-    // Verify sort order: Architecture (1) → Topography (2) → Readme (-1 → last)
     const allButtons = screen.getAllByRole("button");
     const archIdx = allButtons.indexOf(architectureToggle);
     const topoIdx = allButtons.indexOf(topographyToggle);
@@ -563,9 +511,7 @@ describe("ServiceInstanceDetailsPage", () => {
     expect(archIdx).toBeLessThan(topoIdx);
     expect(topoIdx).toBeLessThan(readmeIdx);
 
-    // Architecture has web_default_open: true → expanded by default
     expect(architectureToggle).toHaveAttribute("aria-expanded", "true");
-    // Topography and Readme start collapsed
     expect(topographyToggle).toHaveAttribute("aria-expanded", "false");
     expect(readmeToggle).toHaveAttribute("aria-expanded", "false");
 
@@ -584,14 +530,11 @@ describe("ServiceInstanceDetailsPage", () => {
     const topographyToggle = screen.getByRole("button", { name: /Topography/i });
     const readmeToggle = screen.getByRole("button", { name: /Readme/i });
 
-    // Architecture is open by default; others are closed
     expect(architectureToggle).toHaveAttribute("aria-expanded", "true");
     expect(topographyToggle).toHaveAttribute("aria-expanded", "false");
 
-    // Open Topography
     await userEvent.click(topographyToggle);
 
-    // Both Architecture AND Topography must now be open — multi-expand
     expect(architectureToggle).toHaveAttribute("aria-expanded", "true");
     expect(topographyToggle).toHaveAttribute("aria-expanded", "true");
     expect(readmeToggle).toHaveAttribute("aria-expanded", "false");
@@ -609,10 +552,8 @@ describe("ServiceInstanceDetailsPage", () => {
 
     const architectureToggle = screen.getByRole("button", { name: /Architecture/i });
 
-    // Architecture is open by default
     expect(architectureToggle).toHaveAttribute("aria-expanded", "true");
 
-    // Clicking it again should collapse it
     await userEvent.click(architectureToggle);
 
     expect(architectureToggle).toHaveAttribute("aria-expanded", "false");
@@ -737,23 +678,18 @@ describe("sortDocAttributeDescriptors", () => {
       await screen.findByRole("region", { name: "Instance-Details-Success" })
     ).toBeInTheDocument();
 
-    // On the latest version, the preview button should be visible in expert mode
     expect(screen.getByRole("button", { name: "preview-button" })).toBeVisible();
 
-    // Switch to an older version
     await userEvent.click(screen.getByRole("cell", { name: "3" }));
 
     expect(screen.getByTestId("selected-version")).toHaveTextContent("Version: 3");
 
-    // The preview button should be hidden on older versions
     expect(screen.queryByRole("button", { name: "preview-button" })).not.toBeInTheDocument();
 
-    // Switch back to the latest version
     await userEvent.click(screen.getByRole("cell", { name: "4" }));
 
     expect(screen.queryByTestId("selected-version")).not.toBeInTheDocument();
 
-    // The preview button should be visible again on the latest version
     expect(screen.getByRole("button", { name: "preview-button" })).toBeVisible();
 
     server.close();

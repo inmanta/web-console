@@ -99,7 +99,6 @@ describe("EnvironmentSettings", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "Name-cancel-edit" }));
 
-    // The field is shown with the original value
     expect(await screen.findByTestId("Name-value")).toHaveTextContent("env");
 
     expect(screen.queryByRole("textbox", { name: "Name-input" })).not.toBeInTheDocument();
@@ -230,7 +229,6 @@ describe("EnvironmentSettings", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "Repository Settings-cancel-edit" }));
 
-    // The field is shown with the original value
     expect(screen.queryByRole("textbox", { name: "repo_branch-input" })).not.toBeInTheDocument();
     expect(screen.queryByRole("textbox", { name: "repo_url-input" })).not.toBeInTheDocument();
     expect(screen.queryByTestId("ToastAlert")).not.toBeInTheDocument();

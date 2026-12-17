@@ -6,7 +6,6 @@ import { stubRoute } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { LatestCompileReportRow } from "./LatestCompileReportRow";
 
-// The compile details page belongs to the orchestration engine.
 const linkedRoutes = [stubRoute("CompileDetails")];
 
 function makeReport(overrides: Partial<CompileReport> = {}): CompileReport {
@@ -42,7 +41,6 @@ describe("LatestCompileReportRow", () => {
       name: `${words("dashboard.compileReports.viewReport")} >`,
     });
 
-    // The details link keeps the current search.
     expect(link).toHaveAttribute("href", "/compilereports/report-1?env=aaa");
   });
 
@@ -66,7 +64,6 @@ describe("LatestCompileReportRow", () => {
       name: `${words("dashboard.compileReports.viewProgress")} >`,
     });
 
-    // The details link keeps the current search.
     expect(link).toHaveAttribute("href", "/compilereports/report-1?env=aaa");
   });
 
