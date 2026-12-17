@@ -3,20 +3,20 @@ import { type Resource, words } from "@inmanta/web-console-core";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { ResourceStateInfo } from "./ResourceStateInfo";
 
-function makeProps(status: Partial<Resource.ResourceState> = {}): {
-  status: Resource.ResourceState;
+function makeProps(overrides: Partial<Resource.ResourceState> = {}): {
+  state: Resource.ResourceState;
   requiresLength: number;
 } {
   return {
     requiresLength: 0,
-    status: {
+    state: {
       isDeploying: false,
       isOrphan: false,
       lastHandlerRun: "SUCCESSFUL",
       compliance: "COMPLIANT",
       blocked: "NOT_BLOCKED",
       lastHandlerRunAt: "2026-04-17T12:00:00.000000+00:00",
-      ...status,
+      ...overrides,
     },
   };
 }

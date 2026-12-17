@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { UseQueryResult, keepPreviousData, useQuery } from "@tanstack/react-query";
-import { Resource } from "@inmanta/web-console-core";
+import type { Resource } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { graphql } from "@inmanta/web-console-core/Domain/GraphQL/generated";
 import { useGraphQLRequest, REFETCH_INTERVAL } from "@inmanta/web-console-core/Queries/Helpers";

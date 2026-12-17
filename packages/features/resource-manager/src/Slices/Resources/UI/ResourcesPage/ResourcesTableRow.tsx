@@ -37,7 +37,7 @@ export const ResourcesTableRow: React.FC<{
           {row.value}
         </Td>
         <Td dataLabel={words("status")}>
-          <ResourceStateIcons status={row.status} requiresLength={row.requiresLength} />
+          <ResourceStateIcons state={row.status} requiresLength={row.requiresLength} />
         </Td>
         <Td isActionCell width={10}>
           <ResourceLink resourceId={row.id} linkText={words("showDetails")} />

@@ -5,7 +5,7 @@ import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/rende
 import { colorConfig } from "../CompoundResourceStatus/config";
 import { ResourceStateIcons } from "./ResourceStateIcons";
 
-const status = (overrides: Partial<Resource.ResourceState> = {}): Resource.ResourceState => ({
+const state = (overrides: Partial<Resource.ResourceState> = {}): Resource.ResourceState => ({
   isDeploying: false,
   isOrphan: false,
   lastHandlerRun: "SUCCESSFUL",
@@ -26,7 +26,7 @@ const iconColors = () =>
 
 describe("ResourceStateIcons", () => {
   it("colors the icons by state", () => {
-    renderWithProviders(<ResourceStateIcons status={status()} requiresLength={0} />);
+    renderWithProviders(<ResourceStateIcons state={state()} requiresLength={0} />);
 
     expect(iconColors()).toEqual([
       colorConfig.not_blocked,
@@ -37,7 +37,7 @@ describe("ResourceStateIcons", () => {
 
   it("greys out the icons of an orphan", () => {
     renderWithProviders(
-      <ResourceStateIcons status={status({ isOrphan: true })} requiresLength={0} />
+      <ResourceStateIcons state={state({ isOrphan: true })} requiresLength={0} />
     );
 
     expect(iconColors()).toHaveLength(3);
@@ -47,7 +47,7 @@ describe("ResourceStateIcons", () => {
 
   it("opens the state details on click", async () => {
     renderWithProviders(
-      <ResourceStateIcons status={status({ isDeploying: true })} requiresLength={2} />
+      <ResourceStateIcons state={state({ isDeploying: true })} requiresLength={2} />
     );
 
     await userEvent.click(

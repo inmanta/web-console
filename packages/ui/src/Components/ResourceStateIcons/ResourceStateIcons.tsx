@@ -3,10 +3,11 @@ import { Bullseye, Button, Flex, FlexItem, Popover } from "@patternfly/react-cor
 import { Resource, words } from "@inmanta/web-console-core";
 import { BlinkingDot } from "@inmanta/web-console-ui/Components/BlinkingDot";
 import { statusGroupIcons } from "@inmanta/web-console-ui/Components/CompoundResourceStatus";
-import { COMPOUND_STATE_KEYS, ResourceStateInfo } from "./ResourceStateInfo";
+import { ResourceStateInfo } from "./ResourceStateInfo";
+import { COMPOUND_STATE_KEYS } from "./types";
 
 interface Props {
-  status: Resource.ResourceState;
+  state: Resource.ResourceState;
   requiresLength: number;
 }
 
@@ -15,12 +16,12 @@ interface Props {
  * Clicking the icons opens a popover with the state spelled out. An orphan's icons are grey.
  *
  * @props {Props} props - The props of the component.
- *  @prop {Resource.ResourceState} status - The state of the resource.
+ *  @prop {Resource.ResourceState} state - The state of the resource.
  *  @prop {number} requiresLength - The number of resources this resource requires.
  *
  * @returns {React.FC<Props>} The state icons.
  */
-export const ResourceStateIcons: React.FC<Props> = ({ status, requiresLength }) => {
+export const ResourceStateIcons: React.FC<Props> = ({ state, requiresLength }) => {
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   return (
@@ -32,7 +33,7 @@ export const ResourceStateIcons: React.FC<Props> = ({ status, requiresLength }) 
       style={{ height: "100%" }}
     >
       <Bullseye style={{ width: "20px" }}>
-        {status.isDeploying && <BlinkingDot $size={10} />}
+        {state.isDeploying && <BlinkingDot $size={10} />}
       </Bullseye>
 
       <Button ref={buttonRef} variant="plain" aria-label={words("resources.button.statusDetails")}>
@@ -44,8 +45,8 @@ export const ResourceStateIcons: React.FC<Props> = ({ status, requiresLength }) 
           {COMPOUND_STATE_KEYS.map((key) => (
             <FlexItem key={key} style={{ display: "inline-flex" }}>
               {statusGroupIcons[key]({
-                state: status[key],
-                variant: status.isOrphan ? "default" : "state",
+                state: state[key],
+                variant: state.isOrphan ? "default" : "state",
               })}
             </FlexItem>
           ))}
@@ -56,8 +57,8 @@ export const ResourceStateIcons: React.FC<Props> = ({ status, requiresLength }) 
           aria-label="Clickable popover"
           position="left"
           headerContent={words("resources.popover.title")}
-          bodyContent={<ResourceStateInfo status={status} requiresLength={requiresLength} />}
-          distance={status.isDeploying ? 30 : 20}
+          bodyContent={<ResourceStateInfo state={state} requiresLength={requiresLength} />}
+          distance={state.isDeploying ? 30 : 20}
         />
       </Button>
     </Flex>

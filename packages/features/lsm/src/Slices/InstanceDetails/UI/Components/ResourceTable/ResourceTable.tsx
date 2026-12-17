@@ -36,7 +36,7 @@ export const ResourceTable: React.FC<Props> = ({ resources, id, ...props }) => (
             <ResourceLink resourceId={resource.resourceId} />
           </Td>
           <Td dataLabel={words("status")}>
-            <ResourceStateIcons status={resource.state} requiresLength={resource.requiresLength} />
+            <ResourceStateIcons state={resource.state} requiresLength={resource.requiresLength} />
           </Td>
         </Tr>
       ))}

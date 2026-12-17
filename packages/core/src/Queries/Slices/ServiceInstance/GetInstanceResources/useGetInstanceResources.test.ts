@@ -1,24 +1,11 @@
 import { waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
+import { response } from "@inmanta/web-console-test-utils/Data/resource";
 import { renderHookWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { useGetInstanceResources } from "./useGetInstanceResources";
 
-const node = (resourceId: string) => ({
-  resourceId,
-  resourceType: "std::File",
-  agent: "agent1",
-  resourceIdValue: resourceId,
-  requiresLength: 0,
-  state: {
-    isDeploying: false,
-    lastHandlerRun: "SUCCESSFUL",
-    compliance: "COMPLIANT",
-    blocked: "NOT_BLOCKED",
-    lastHandlerRunAt: null,
-    isOrphan: false,
-  },
-});
+const [first, second] = response.data.resources.edges;
 
 describe("useGetInstanceResources", () => {
   const server = setupTestServer();
@@ -42,13 +29,7 @@ describe("useGetInstanceResources", () => {
             data: {
               resources: {
                 pageInfo: { hasNextPage: isFirstPage, endCursor: isFirstPage ? "cursor-1" : null },
-                edges: [
-                  {
-                    node: node(
-                      isFirstPage ? "std::File[agent1,path=/a]" : "std::File[agent1,path=/b]"
-                    ),
-                  },
-                ],
+                edges: [isFirstPage ? first : second],
               },
             },
             errors: null,
@@ -65,8 +46,8 @@ describe("useGetInstanceResources", () => {
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
     expect(result.current.data?.map((resource) => resource.resourceId)).toEqual([
-      "std::File[agent1,path=/a]",
-      "std::File[agent1,path=/b]",
+      first.node.resourceId,
+      second.node.resourceId,
     ]);
     expect(requests[0].filter).toMatchObject({
       serviceInstance: ["instance-1"],

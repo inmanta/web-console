@@ -1,4 +1,5 @@
 import { HttpResponse, delay, http } from "msw";
+import { response } from "@inmanta/web-console-test-utils/Data/resource";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import {
   logsResponse,
@@ -97,28 +98,12 @@ const getJSONSchema = http.get("/lsm/v1/service_catalog/mobileCore/schema", () =
   });
 });
 
-export const instanceResource = {
-  resourceId: "std::File[agent1,path=/tmp/hello]",
-  resourceType: "std::File",
-  agent: "agent1",
-  resourceIdValue: "/tmp/hello",
-  requiresLength: 0,
-  state: {
-    isDeploying: false,
-    lastHandlerRun: "SUCCESSFUL",
-    compliance: "COMPLIANT",
-    blocked: "NOT_BLOCKED",
-    lastHandlerRunAt: "2026-04-17T12:00:00.000000+00:00",
-    isOrphan: false,
-  },
-};
-
-const resourcesPage = (nodes: (typeof instanceResource)[]) => ({
+const resourcesPage = (edges: typeof response.data.resources.edges) => ({
   data: {
     data: {
       resources: {
         pageInfo: { hasNextPage: false, endCursor: null },
-        edges: nodes.map((node) => ({ node })),
+        edges,
       },
     },
     errors: null,
@@ -127,7 +112,7 @@ const resourcesPage = (nodes: (typeof instanceResource)[]) => ({
 });
 
 const getResources = http.post("/api/v2/graphql", () =>
-  HttpResponse.json(resourcesPage([instanceResource]))
+  HttpResponse.json(resourcesPage(response.data.resources.edges.slice(0, 1)))
 );
 
 const getResourcesEmpty = http.post("/api/v2/graphql", () => HttpResponse.json(resourcesPage([])));

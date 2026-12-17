@@ -7,13 +7,13 @@ import { TransferModel, words } from "@inmanta/web-console-core";
 import { StateTarget } from "@inmanta/web-console-feature-lsm/Common/stateUtils";
 import { Service } from "@inmanta/web-console-test-utils";
 import { historyData } from "@inmanta/web-console-test-utils/Data/instanceHistory";
+import { response } from "@inmanta/web-console-test-utils/Data/resource";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
 import { serviceModel } from "../Test/mockData";
 import {
   defaultServer,
   errorServerHistory,
   errorServerInstance,
-  instanceResource,
   loadingServer,
   serverWithDocumentation,
   serverWithMultipleDocumentation,
@@ -450,7 +450,7 @@ describe("ServiceInstanceDetailsPage", () => {
 
     expect(screen.getByRole("button", { name: "Show status details" })).toBeVisible();
 
-    expect(screen.getByText(instanceResource.resourceId)).toBeVisible();
+    expect(screen.getByText(response.data.resources.edges[0].node.resourceId)).toBeVisible();
 
     await userEvent.click(screen.getAllByLabelText("History-Row")[1]);
 
@@ -461,7 +461,7 @@ describe("ServiceInstanceDetailsPage", () => {
       screen.getByRole("button", { name: "Show status details", hidden: true })
     ).not.toBeVisible();
 
-    expect(screen.getByText(instanceResource.resourceId)).not.toBeVisible();
+    expect(screen.getByText(response.data.resources.edges[0].node.resourceId)).not.toBeVisible();
 
     await userEvent.click(screen.getAllByLabelText("History-Row")[0]);
 
