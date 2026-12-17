@@ -3,8 +3,9 @@ import { RepositoryLocation } from "./types";
 
 /**
  * Formats a model repository URL for display, trimmed and with its credentials masked: the
- * password, or on http(s) a lone user name, which is then an access token. Other URLs, such as
- * the scp-like form of git (user@host:path), are only trimmed.
+ * password, or on http(s) a lone user name, which is then an access token, and every query
+ * parameter value, which can hold a token too. Other URLs, such as the scp-like form of git
+ * (user@host:path), are only trimmed.
  *
  * @example
  * formatRepositoryUrlWithMaskedCredentials("https://deploy:secret@github.com/inmanta/project.git")
@@ -12,24 +13,36 @@ import { RepositoryLocation } from "./types";
  */
 export const formatRepositoryUrlWithMaskedCredentials = (repositoryUrl: string): string => {
   const url = repositoryUrl.trim();
-  const userinfoMatch = /^([a-z][a-z\d+.-]*):\/\/([^/?#]*)@/i.exec(url);
+  const urlMatch = /^([a-z][a-z\d+.-]*):\/\/(?:([^/?#]*)@)?([^?#]*)(?:\?([^#]*))?(.*)$/i.exec(url);
 
-  if (!userinfoMatch) {
+  if (!urlMatch) {
     return url;
   }
 
-  const [schemeAndUserinfo, scheme, userinfo] = userinfoMatch;
+  const [, scheme, userinfo, hostAndPath, query, fragment] = urlMatch;
   const maskedCredentials = words("settings.environment.repository.maskedCredentials");
-  const passwordStart = userinfo.indexOf(":");
-  let maskedUserinfo = userinfo;
+  let maskedUrl = `${scheme}://`;
 
-  if (passwordStart !== -1) {
-    maskedUserinfo = `${userinfo.slice(0, passwordStart)}:${maskedCredentials}`;
-  } else if (/^https?$/i.test(scheme)) {
-    maskedUserinfo = maskedCredentials;
+  if (userinfo !== undefined) {
+    const passwordStart = userinfo.indexOf(":");
+    let maskedUserinfo = userinfo;
+
+    if (passwordStart !== -1) {
+      maskedUserinfo = `${userinfo.slice(0, passwordStart)}:${maskedCredentials}`;
+    } else if (/^https?$/i.test(scheme)) {
+      maskedUserinfo = maskedCredentials;
+    }
+
+    maskedUrl += `${maskedUserinfo}@`;
   }
 
-  return `${scheme}://${maskedUserinfo}@${url.slice(schemeAndUserinfo.length)}`;
+  maskedUrl += hostAndPath;
+
+  if (query !== undefined) {
+    maskedUrl += `?${query.replace(/=[^&]*/g, `=${maskedCredentials}`)}`;
+  }
+
+  return maskedUrl + fragment;
 };
 
 /**

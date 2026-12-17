@@ -5,12 +5,14 @@ describe("formatRepositoryUrlWithMaskedCredentials", () => {
   const maskedCredentials = words("settings.environment.repository.maskedCredentials");
 
   it.each`
-    repositoryUrl                                               | maskedRepositoryUrl
-    ${"https://deploy:secret@github.com/inmanta/project.git"}   | ${`https://deploy:${maskedCredentials}@github.com/inmanta/project.git`}
-    ${"https://oauth2:p@ss:w@code.inmanta.com/infra/project"}   | ${`https://oauth2:${maskedCredentials}@code.inmanta.com/infra/project`}
-    ${"https://token@github.com/inmanta/project.git"}           | ${`https://${maskedCredentials}@github.com/inmanta/project.git`}
-    ${"ssh://git:secret@code.inmanta.com:2222/infra/project"}   | ${`ssh://git:${maskedCredentials}@code.inmanta.com:2222/infra/project`}
-    ${" https://deploy:secret@github.com/inmanta/project.git "} | ${`https://deploy:${maskedCredentials}@github.com/inmanta/project.git`}
+    repositoryUrl                                                                     | maskedRepositoryUrl
+    ${"https://deploy:secret@github.com/inmanta/project.git"}                         | ${`https://deploy:${maskedCredentials}@github.com/inmanta/project.git`}
+    ${"https://oauth2:p@ss:w@code.inmanta.com/infra/project"}                         | ${`https://oauth2:${maskedCredentials}@code.inmanta.com/infra/project`}
+    ${"https://token@github.com/inmanta/project.git"}                                 | ${`https://${maskedCredentials}@github.com/inmanta/project.git`}
+    ${"ssh://git:secret@code.inmanta.com:2222/infra/project"}                         | ${`ssh://git:${maskedCredentials}@code.inmanta.com:2222/infra/project`}
+    ${" https://deploy:secret@github.com/inmanta/project.git "}                       | ${`https://deploy:${maskedCredentials}@github.com/inmanta/project.git`}
+    ${"https://code.inmanta.com/infra/project.git?private_token=abc&ref=main#readme"} | ${`https://code.inmanta.com/infra/project.git?private_token=${maskedCredentials}&ref=${maskedCredentials}#readme`}
+    ${"https://deploy:secret@code.inmanta.com/infra/project?private_token=abc"}       | ${`https://deploy:${maskedCredentials}@code.inmanta.com/infra/project?private_token=${maskedCredentials}`}
   `("masks the credentials of $repositoryUrl", ({ repositoryUrl, maskedRepositoryUrl }) => {
     expect(formatRepositoryUrlWithMaskedCredentials(repositoryUrl)).toBe(maskedRepositoryUrl);
   });
