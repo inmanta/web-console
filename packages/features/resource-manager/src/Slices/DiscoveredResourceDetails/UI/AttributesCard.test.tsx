@@ -8,8 +8,7 @@ import { AttributesCard } from "./AttributesCard";
 const mockResource: DiscoveredResource = {
   discovered_resource_id: "vcenter::VirtualMachine[lab,name=acisim]",
   discovery_resource_id: "test-resource",
-  managed_resource_id: "test-resource",
-  managed_resource_uri: "/api/v2/resource/test-resource",
+  managed_resource_uri: "/api/v2/resource/vcenter%3A%3AVirtualMachine%5Blab%2Cname%3Dacisim%5D",
   discovery_resource_uri: "/api/v2/resource/test-resource",
   resource_type: "VirtualMachine",
   resource_id_value: "acisim",
