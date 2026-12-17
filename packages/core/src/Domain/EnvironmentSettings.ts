@@ -1,0 +1,125 @@
+import { ParsedNumber } from "@inmanta/web-console-core/Language";
+
+export interface EnvironmentSettings {
+  settings: ValuesMap;
+  definition: DefinitionMap;
+}
+
+export type ValuesMap = Record<string, boolean | string | ParsedNumber | Dict>;
+
+export type Dict = Record<string, boolean | string | ParsedNumber>;
+
+export type Value = ValuesMap[keyof ValuesMap];
+
+export type DefinitionMap = Record<string, Definition>;
+
+export type Definition =
+  | BooleanDefinition
+  | EnumDefinition
+  | IntDefinition
+  | PositiveFloatDefinition
+  | DictDefinition
+  | StrDefinition
+  | UnknownDefinition;
+
+interface BaseDefinition {
+  name: string;
+  doc: string;
+  recompile: boolean;
+  update_model: boolean;
+  agent_restart: boolean;
+  section: string;
+  protected: boolean;
+  protected_by: string | null;
+}
+
+export interface UnknownDefinition extends BaseDefinition {
+  type: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  default: any;
+}
+
+export interface BooleanDefinition extends BaseDefinition {
+  type: "bool";
+  default: boolean;
+}
+
+export interface EnumDefinition extends BaseDefinition {
+  type: "enum";
+  default: string;
+  allowed_values: string[];
+}
+
+export interface IntDefinition extends BaseDefinition {
+  type: "int";
+  default: ParsedNumber;
+}
+
+export interface PositiveFloatDefinition extends BaseDefinition {
+  type: "positive_float";
+  default: ParsedNumber;
+}
+
+export interface DictDefinition extends BaseDefinition {
+  type: "dict";
+  default: Dict;
+}
+
+export interface StrDefinition extends BaseDefinition {
+  type: "str";
+  default: string;
+}
+
+/**
+ * The values of an environment setting in the draft of the Configuration tab, and the handlers
+ * that change the draft. Saving the draft happens for all settings at once.
+ */
+interface WithHandlers<ValueType extends Value> {
+  /** The saved value, or the default when the setting was never saved. */
+  savedValue: ValueType;
+
+  /** The value in the draft. */
+  value: ValueType;
+
+  /** Whether the value in the draft differs from the saved value. */
+  hasUnsavedChange: boolean;
+
+  /** Sets the value in the draft. */
+  set: (value: ValueType) => void;
+
+  /** Sets the value in the draft to the default. */
+  reset: () => void;
+
+  /** Sets the value in the draft back to the saved value. */
+  undo: () => void;
+}
+
+export type BooleanInputInfo = WithHandlers<boolean> & BooleanDefinition;
+export type IntInputInfo = WithHandlers<ParsedNumber> & IntDefinition;
+export type EnumInputInfo = WithHandlers<string> & EnumDefinition;
+export type StrInputInfo = WithHandlers<string> & StrDefinition;
+
+/**
+ * An error that blocks saving the JSON typed in the editor of a dict setting: the text isn't
+ * valid JSON, or it holds values other than text, numbers and true/false.
+ */
+export type DictEditError = "invalidJson" | "disallowedValues";
+
+export type DictInputInfo = WithHandlers<Dict> &
+  DictDefinition & {
+    /** The error that blocks saving the JSON typed in the dict editor, or null when there is none. */
+    editError: DictEditError | null;
+
+    setEditError: (editError: DictEditError | null) => void;
+  };
+export type PositiveFloatInputInfo = WithHandlers<ParsedNumber> & PositiveFloatDefinition;
+
+export type InputInfo =
+  | BooleanInputInfo
+  | IntInputInfo
+  | EnumInputInfo
+  | DictInputInfo
+  | StrInputInfo
+  | PositiveFloatInputInfo;
+
+export type SectionnedInputInfo = Record<string, InputInfo[]>;

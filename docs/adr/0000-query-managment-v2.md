@@ -16,15 +16,7 @@ Which 3rd party library would be the best to delegate that task to?
 
 ## Decision Outcome
 
-TBA
-
-### Positive Consequences <!-- optional -->
-
-TBA
-
-### Negative Consequences <!-- optional -->
-
-TBA
+Chosen option: React Query. It replaced the Query and Command Managers, the Redux store and the polling scheduler: the server data now comes from React Query hooks in the web-console core layer, see [Data](../design/data.md).
 
 ## Pros and Cons of the Options
 

@@ -1,3 +1,7 @@
+// Coverage is only recorded for master and iso branches, other branch builds skip it.
+def isCoverageBuild = env.BRANCH_NAME ==~ /master|iso[0-9]+/
+def vitestCoverageArgs = isCoverageBuild ? '' : '--coverage.enabled=false'
+
 pipeline {
     agent none
 
@@ -8,12 +12,10 @@ pipeline {
         ansiColor('xterm')
     }
     triggers{
-        pollSCM('* * * * *')
         cron(BRANCH_NAME ==~ /master|iso[0-9]+/ ? "H H(2-5) * * *" : "")
     }
     environment {
         GITLAB_TOKEN = credentials('jenkins_on_gitlab')
-        JOINTJS_NPM_TOKEN = credentials('jointjs-npm-token')
     }
 
     stages {
@@ -67,15 +69,17 @@ for name in os.listdir(CHANGE_ENTRIES_PATH):
                                 return
                             }
                             dir('web-console'){
-                                sh '''
+                                sh """
                                 yarn install --immutable;
                                 yarn lint;
                                 yarn format:check;
                                 yarn tsc;
                                 yarn check-circular-deps;
+                                yarn check-file-names;
                                 yarn build:ci;
                                 yarn check-no-cdn;
-                                yarn test:ci'''
+                                yarn check-dist-versions;
+                                yarn test:ci ${vitestCoverageArgs}"""
                             }
                         }
                     }
@@ -87,22 +91,30 @@ for name in os.listdir(CHANGE_ENTRIES_PATH):
                                 echo 'Skipped: only change entries changed since the last successful build.'
                                 return
                             }
-                            timeout(time: 20, unit: 'MINUTES') {
-                                dir('web-console') {
-                                    sh '''yarn build:ci;
-                                    sudo systemctl restart docker && sudo docker network prune -f;
-                                    yarn run install:orchestrator:ci;
-                                    yarn run cypress-test:iso;'''
-                                }
-                            }
-                        }
-                    }
-                    post {
-                        always {
-                            script {
-                                if (env.CHANGELOG_ONLY != 'true') {
+                            // One orchestrator per agent: the nightly jobs in jenkins/ take the same lock.
+                            // Taken here, on the agent: a stage option can't see NODE_NAME yet.
+                            lock(resource: "orchestrator-${env.NODE_NAME}") {
+                                try {
+                                    timeout(time: 20, unit: 'MINUTES') {
+                                        dir('web-console') {
+                                            sh '''yarn build:ci;
+                                            sh ./shell-scripts/clear-server.sh;
+                                            sh ./shell-scripts/report-orchestrator-conflicts.sh;
+                                            yarn run install:orchestrator:ci;'''
+                                            // Fails the build when the orchestrator's schema no longer matches the
+                                            // generated query types, but still runs the e2e tests.
+                                            catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                                                sh 'yarn codegen:check'
+                                            }
+                                            sh 'yarn run cypress-test:iso'
+                                        }
+                                    }
+                                } finally {
                                     dir('web-console') {
-                                        sh'yarn run kill-server'
+                                        // shell-scripts/clear-server.sh needs only sh and docker, not yarn; a failure is reported, not hidden.
+                                        catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE', message: "Couldn't remove the orchestrator: its containers may still be on the agent ${env.NODE_NAME}.") {
+                                            sh 'sh ./shell-scripts/clear-server.sh'
+                                        }
                                     }
                                 }
                             }
@@ -115,8 +127,13 @@ for name in os.listdir(CHANGE_ENTRIES_PATH):
                     script {
                         if (env.CHANGELOG_ONLY != 'true') {
                             junit 'web-console/cypress/reports/junit/*.xml'
-                            recordCoverage(tools: [[parser: 'COBERTURA']], sourceCodeRetention: 'NEVER')
-                            archiveArtifacts artifacts: 'web-console/cypress/reports/cypress-report.xml, web-console/cypress/screenshots/**, web-console/cypress/videos/**, coverage/**, test-results.txt', allowEmptyArchive: true, onlyIfSuccessful: false
+                            if (fileExists('web-console/coverage/cobertura-coverage.xml')) {
+                                recordCoverage(tools: [[parser: 'COBERTURA', pattern: 'web-console/coverage/cobertura-coverage.xml']], sourceCodeRetention: 'NEVER')
+                            } else if (isCoverageBuild) {
+                                // Marks the build unstable, unless an earlier stage already failed it.
+                                unstable('No unit test coverage report at web-console/coverage/cobertura-coverage.xml')
+                            }
+                            archiveArtifacts artifacts: 'web-console/cypress/reports/cypress-report.xml, web-console/cypress/screenshots/**, web-console/cypress/videos/**, web-console/coverage/**, test-results.txt', allowEmptyArchive: true, onlyIfSuccessful: false
                         }
                     }
                 }

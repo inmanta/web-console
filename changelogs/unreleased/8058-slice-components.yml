@@ -1,0 +1,5 @@
+description: Move components that one slice uses into that slice, and code that several slices of a feature share up to the feature's Components and Common folders.
+issue-nr: 8058
+change-type: patch
+destination-branches: [master, iso9]
+sections: {}

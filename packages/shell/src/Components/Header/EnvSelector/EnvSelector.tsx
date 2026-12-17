@@ -1,0 +1,244 @@
+import React, { useContext, useEffect, useState } from "react";
+import { useNavigate } from "react-router";
+import {
+  Button,
+  Content,
+  Divider,
+  Flex,
+  FlexItem,
+  Menu,
+  MenuContainer,
+  MenuContent,
+  MenuGroup,
+  MenuItem,
+  MenuList,
+  MenuSearch,
+  MenuSearchInput,
+  MenuToggle,
+  MenuToggleElement,
+  ModalVariant,
+  SearchInput,
+  Split,
+  SplitItem,
+} from "@patternfly/react-core";
+import {
+  CheckIcon,
+  FolderOpenIcon,
+  PlusCircleIcon,
+  SignOutAltIcon,
+  UserCircleIcon,
+} from "@patternfly/react-icons";
+import { words } from "@inmanta/web-console-core";
+import { DependencyContext, useVisibleLinkActions } from "@inmanta/web-console-core/Dependency";
+import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
+import { DarkmodeOption } from "@inmanta/web-console-ui/Components/DarkmodeOption";
+import { EnvironmentIcon } from "@inmanta/web-console-ui/Components/EnvironmentIcon";
+import { EnvironmentSelectorItem } from "./EnvSelectorWrapper";
+import { ManageProjectsModal } from "./ManageProjectsModal";
+
+interface Props {
+  items: EnvironmentSelectorItem[];
+  onSelect: (value: string) => void;
+  isOpen: boolean;
+  setIsOpen: (isOpen: boolean) => void;
+  toggleText: string;
+}
+
+export const EnvSelector: React.FC<Props> = ({
+  items,
+  onSelect,
+  isOpen,
+  setIsOpen,
+  toggleText,
+}) => {
+  const { routeManager, authHelper } = useContext(DependencyContext);
+  const { triggerModal, closeModal } = useContext(ModalContext);
+  const navigate = useNavigate();
+  const menuRef = React.useRef<HTMLDivElement>(null);
+  const toggleRef = React.useRef<MenuToggleElement>(null);
+  const [searchText, setSearchText] = useState("");
+
+  useEffect(() => {
+    if (!isOpen) {
+      setSearchText("");
+    }
+  }, [isOpen]);
+
+  const handleToggle = () => {
+    setIsOpen(!isOpen);
+  };
+
+  // Links the features add to this menu, e.g. user management.
+  const userActions = useVisibleLinkActions("header.user.actions");
+  const showLogout = !authHelper.isDisabled();
+
+  const filteredItems = searchText
+    ? items.filter((item) => item.displayName.toLowerCase().includes(searchText.toLowerCase()))
+    : items;
+
+  const toggle = (
+    <MenuToggle
+      id="toggle-button"
+      data-testid="env-selector-toggle"
+      ref={toggleRef}
+      isExpanded={isOpen}
+      aria-label={toggleText}
+      isFullHeight
+      onClick={handleToggle}
+      icon={authHelper.getUser() ? <UserCircleIcon /> : null}
+    >
+      <Flex alignItems={{ default: "alignItemsCenter" }} style={{ gap: "20px" }}>
+        <FlexItem>
+          {authHelper.getUser() && (
+            <Content style={{ fontWeight: "bold", textAlign: "start" }}>
+              {authHelper.getUser()}
+            </Content>
+          )}
+          <Content>{toggleText.length > 28 ? toggleText.slice(0, 20) + "..." : toggleText}</Content>
+        </FlexItem>
+      </Flex>
+    </MenuToggle>
+  );
+
+  const menu = (
+    <Menu
+      ref={menuRef}
+      style={{
+        paddingBlockEnd: 0,
+      }}
+      onSelect={() => setIsOpen(false)}
+    >
+      <MenuContent>
+        <MenuGroup label={words("environmentSwitcher.environments")} key="envs-group">
+          <MenuSearch>
+            <MenuSearchInput>
+              <SearchInput
+                aria-label={words("environmentSwitcher.search.placeholder")}
+                placeholder={words("environmentSwitcher.search.placeholder")}
+                value={searchText}
+                onChange={(_event, value) => setSearchText(value)}
+                onClear={() => setSearchText("")}
+                onClick={(event: React.MouseEvent<HTMLDivElement>) => {
+                  event.stopPropagation();
+                }}
+              />
+            </MenuSearchInput>
+          </MenuSearch>
+        </MenuGroup>
+        <MenuList>
+          {items.length === 0 ? (
+            <MenuItem isDisabled key="no-env">
+              {words("environmentSwitcher.noEnvironments")}
+            </MenuItem>
+          ) : (
+            filteredItems.map((item, index) => (
+              <MenuItem
+                onClick={() => onSelect(item.displayName)}
+                key={`env-${index}-${item.environmentId}`}
+                icon={<EnvironmentIcon icon={item.icon} />}
+              >
+                <Split>
+                  <SplitItem isFilled>
+                    <span>
+                      {item.displayName.length > 28
+                        ? item.displayName.slice(0, 20) + "..."
+                        : item.displayName}
+                    </span>
+                  </SplitItem>
+                  {item.displayName === toggleText && (
+                    <SplitItem>
+                      <CheckIcon color="var(--pf-t--global--color--brand--default)" />
+                    </SplitItem>
+                  )}
+                </Split>
+              </MenuItem>
+            ))
+          )}
+          <Divider />
+          <MenuItem
+            onClick={() => navigate(routeManager.getUrl("CreateEnvironment", undefined))}
+            icon={<PlusCircleIcon />}
+          >
+            {words("environmentSwitcher.create.button")}
+          </MenuItem>
+          <MenuItem
+            onClick={() =>
+              triggerModal({
+                title: words("manageProjects.title"),
+                description: words("manageProjects.description"),
+                content: <ManageProjectsModal />,
+                variant: ModalVariant.medium,
+                actions: (
+                  <Button key="close" variant="secondary" onClick={closeModal}>
+                    {words("manageProjects.close.button")}
+                  </Button>
+                ),
+              })
+            }
+            icon={<FolderOpenIcon />}
+            data-testid="manage-projects-menu-item"
+          >
+            {words("environmentSwitcher.manageProjects.button")}
+          </MenuItem>
+          {userActions.map(({ id, getLabel, icon: Icon, getUrl, isDisabled }) => (
+            <MenuItem
+              key={id}
+              onClick={() => navigate(getUrl(routeManager, undefined))}
+              icon={<Icon />}
+              isDisabled={isDisabled?.(undefined) ?? false}
+            >
+              {getLabel()}
+            </MenuItem>
+          ))}
+          {showLogout && (
+            <MenuItem onClick={() => authHelper.logout()} icon={<SignOutAltIcon />}>
+              {words("dashboard.logout")}
+            </MenuItem>
+          )}
+          <DarkmodeOption />
+          {authHelper.getUser() && (
+            <>
+              <Divider />
+              <Flex
+                key="user-info"
+                alignItems={{ default: "alignItemsCenter" }}
+                spaceItems={{ default: "spaceItemsSm" }}
+                style={{
+                  padding: "var(--pf-t--global--spacer--sm) var(--pf-t--global--spacer--lg)",
+                  color: "var(--pf-t--global--text--color--subtle)",
+                  backgroundColor: "var(--pf-t--global--background--color--secondary--default)",
+                }}
+              >
+                <FlexItem>
+                  <UserCircleIcon />
+                </FlexItem>
+                <FlexItem>
+                  <span>
+                    {words("environmentSwitcher.signedInAs")}
+                    <strong>{authHelper.getUser()}</strong>
+                  </span>
+                </FlexItem>
+              </Flex>
+            </>
+          )}
+        </MenuList>
+      </MenuContent>
+    </Menu>
+  );
+
+  return (
+    <MenuContainer
+      menu={menu}
+      menuRef={menuRef}
+      toggle={toggle}
+      toggleRef={toggleRef}
+      isOpen={isOpen}
+      onOpenChange={(isOpen) => setIsOpen(isOpen)}
+      onOpenChangeKeys={["Escape"]}
+      popperProps={{
+        position: "end",
+        minWidth: "300px",
+      }}
+    />
+  );
+};

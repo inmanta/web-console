@@ -44,7 +44,18 @@ if (isIso) {
       ).as("GetServiceInventory");
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#basic-service").contains("Show inventory").click();
+
+      // The section, title, icon and description come from the entity annotations of the test model.
+      cy.contains('[aria-label="ServiceCatalog-Success"] h2', "Basic services").should(
+        "be.visible"
+      );
+      cy.get("#basic-service-title").should("have.text", "Basic service");
+      cy.get("#basic-service")
+        .should("contain", "basic-service")
+        .and("contain", "Plain attributes on two routers.");
+      cy.get("#custom-agent-service").find('[data-testid="FaUserCog"]').should("be.visible");
+
+      cy.get("#basic-service").contains("Inventory").click();
 
       // make sure the call to get inventory has been executed
       cy.wait("@GetServiceInventory");
@@ -76,7 +87,7 @@ if (isIso) {
       cy.visit("/console/");
       selectEnvironment();
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#basic-service").contains("Show inventory").click();
+      cy.get("#basic-service").contains("Inventory").click();
       cy.get('[aria-label="ServiceInventory-Empty"]').should("to.be.visible");
 
       // Add an instance and fill form
@@ -107,7 +118,7 @@ if (isIso) {
       }).should("to.be.visible");
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#basic-service").contains("Show inventory").click();
+      cy.get("#basic-service").contains("Inventory").click();
 
       // Should show the ServiceInventory-Success Component.
       cy.get('[aria-label="ServiceInventory-Success"]').should("to.be.visible");
@@ -134,11 +145,11 @@ if (isIso) {
         .get('[aria-label="Number of instances by label"]')
         .children()
         .should("have.length", 1);
-      cy.get("#basic-service").contains("Show inventory").click();
+      cy.get("#basic-service").contains("Inventory").click();
 
       // Check Instance Details page
       // The first button should be the one redirecting to the details page.
-      cy.get('[aria-label="instance-details-link"]').first().click();
+      cy.get('a:contains("Show instance")').first().click();
 
       // Check if there are three versions in the history table
       cy.get('[aria-label="History-Row"]', { timeout: 60000 }).should("have.length", 3);
@@ -206,7 +217,7 @@ if (isIso) {
       cy.visit("/console/");
       selectEnvironment();
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#basic-service").contains("Show inventory").click();
+      cy.get("#basic-service").contains("Inventory").click();
 
       // Record the current number of instances before duplicating
       cy.get('[aria-label="InstanceRow-Intro"]', { timeout: 30000 }).then(($rows) => {
@@ -303,7 +314,7 @@ if (isIso) {
       }).should("to.be.visible");
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#basic-service").contains("Show inventory").click();
+      cy.get("#basic-service").contains("Inventory").click();
 
       // expect one more row in inventory than before the duplication
       cy.get("@previousCount").then((previousCount) => {
@@ -323,7 +334,7 @@ if (isIso) {
       ).as("GetServiceInventory");
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#basic-service").contains("Show inventory").click();
+      cy.get("#basic-service").contains("Inventory").click();
 
       // make sure the call to get inventory has been executed
       cy.wait("@GetServiceInventory");
@@ -363,10 +374,10 @@ if (isIso) {
         expect(children).to.have.length(1);
       });
 
-      cy.get("#basic-service").contains("Show inventory").click();
+      cy.get("#basic-service").contains("Inventory").click();
 
       // Check Instance Details page
-      cy.get('[aria-label="instance-details-link"]', { timeout: 20000 }).last().click();
+      cy.get('a:contains("Show instance")', { timeout: 20000 }).last().click();
 
       // click on the attributes tab
       cy.get('[aria-label="attributes-content"]').click();
@@ -415,9 +426,9 @@ if (isIso) {
       cy.get(".codicon-diff-insert, .codicon-diff-remove").should("exist");
 
       // Update the state to setting_start: the transfer is flagged web_advanced_state
-      // so its "Push settings" button is demoted behind the "Advanced" disclosure.
+      // so its "Push settings" button is listed in the "Advanced" flyout menu.
       cy.get('[aria-label="Actions-Toggle"]').click();
-      cy.get('[role="menuitem"]').contains("Advanced").click();
+      cy.contains('button[aria-haspopup="menu"]', "Advanced").click();
       cy.get('[role="menuitem"]').contains("Push settings").click();
 
       // Confirm in the modal
@@ -450,10 +461,10 @@ if (isIso) {
 
       // go back to the service inventory
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#basic-service").contains("Show inventory").click();
+      cy.get("#basic-service").contains("Inventory").click();
 
       // go back to the details page
-      cy.get('[aria-label="instance-details-link"]', { timeout: 20000 }).last().click();
+      cy.get('a:contains("Show instance")', { timeout: 20000 }).last().click();
 
       // change version and go to events page. The second version should contain a validation report.
       selectHistoryVersion(2);
@@ -513,10 +524,10 @@ if (isIso) {
       // END WORKAROUND.
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#basic-service").contains("Show inventory").click();
+      cy.get("#basic-service").contains("Inventory").click();
 
       // Check Instance Details page
-      cy.get('[aria-label="instance-details-link"]', { timeout: 20000 }).first().click();
+      cy.get('a:contains("Show instance")', { timeout: 20000 }).first().click();
 
       // Check the state of the instance is up in the history section.
       // "Up" (not "up"): the up state carries a web_label annotation (issue #7094).

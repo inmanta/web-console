@@ -68,14 +68,14 @@ cypress/videos/
 cypress/screenshots/
 
 dist
+dist-oss
+# The declarations and build info of the TypeScript project references (yarn tsc)
+.tsbuild
 yarn-error.log
 stats.json
 coverage
 junit.xml
 temp
-
-# Local dev-only request mocks (kept on-machine, never committed)
-src/Dev/
 
 # macOS
 .DS_Store
@@ -88,3 +88,6 @@ src/Dev/
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Crash dumps from Git Bash (MSYS) tools
+*.stackdump

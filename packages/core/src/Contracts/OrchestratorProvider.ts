@@ -1,0 +1,43 @@
+import { ServerStatus } from "../Domain";
+
+/**
+ * Interface that represents the feature manager.
+ */
+export interface OrchestratorProvider {
+  isLicencedFeatureEnabled(feature: Feature): boolean;
+  isLsmEnabled(): boolean;
+  isSupportEnabled(): boolean;
+  isOrderViewEnabled(): boolean;
+  isResourceDiscoveryEnabled(): boolean;
+  isComposerEnabled(): boolean;
+  getServerMajorVersion(): string;
+  getServerVersion(): string;
+  getEdition(): string;
+  getCommitHash(): string;
+  getLicenseInformation(): StatusLicense | undefined;
+  setAllFeatures(
+    features: Pick<ServerStatus, "features" | "extensions" | "version" | "edition" | "slices">
+  ): void;
+}
+
+/** The dates until which the license certificate and entitlement are valid. */
+export interface StatusLicense {
+  cert_valid_until?: string;
+  entitlement_valid_until?: string;
+}
+
+/** The licensed features, read from the license the API returns. Not local feature flags. */
+export type Feature = "core.resource" | "lsm.order" | "ui.ui";
+
+export type Extension = "support" | "lsm";
+
+export const FEATURE_LIST: Record<string, Feature> = {
+  resource: "core.resource",
+  order: "lsm.order",
+  composer: "ui.ui",
+};
+
+export const EXTENSION_LIST: Record<string, Extension> = {
+  support: "support",
+  lsm: "lsm",
+};

@@ -1,0 +1,248 @@
+import { act } from "react";
+import { Page } from "@patternfly/react-core";
+import { screen } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { axe } from "jest-axe";
+import { http, HttpResponse } from "msw";
+import { words } from "@inmanta/web-console-core";
+import * as Parameters from "@inmanta/web-console-feature-orchestration-engine/Slices/Parameters/Test/mockData";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
+import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
+import { ParametersPage } from ".";
+
+const component = (
+  <Page>
+    <ParametersPage />
+  </Page>
+);
+
+describe("ParametersPage", () => {
+  const server = setupTestServer();
+
+  beforeAll(() => {
+    server.listen();
+  });
+  beforeEach(() => {
+    server.resetHandlers();
+  });
+  afterAll(() => {
+    server.close();
+  });
+
+  test("When using the name filter then only the matching parameters should be fetched and shown", async () => {
+    server.use(
+      http.get("/api/v2/parameters", ({ request }) => {
+        if (request.url.includes("&filter.name=param")) {
+          return HttpResponse.json({
+            ...Parameters.parametersResponse,
+            data: Parameters.parametersResponse.data.slice(0, 3),
+          });
+        }
+
+        return HttpResponse.json(Parameters.parametersResponse);
+      })
+    );
+
+    renderWithProviders(component);
+
+    const initialRows = await screen.findAllByRole("row", {
+      name: "Parameters Table Row",
+    });
+
+    expect(initialRows).toHaveLength(10);
+
+    await userEvent.click(screen.getByRole("button", { name: /Filters/i }));
+
+    const input = screen.getByPlaceholderText(words("parameters.filters.name.placeholder"));
+
+    await userEvent.type(input, "param{enter}");
+
+    const rowsAfter = await screen.findAllByRole("row", {
+      name: "Parameters Table Row",
+    });
+
+    expect(rowsAfter).toHaveLength(3);
+
+    await act(async () => {
+      const results = await axe(document.body);
+
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("When using the source filter then only the matching parameters should be fetched and shown", async () => {
+    server.use(
+      http.get("/api/v2/parameters", ({ request }) => {
+        if (request.url.includes("&filter.source=plugin")) {
+          return HttpResponse.json({
+            ...Parameters.parametersResponse,
+            data: Parameters.parametersResponse.data.slice(0, 3),
+          });
+        }
+
+        return HttpResponse.json(Parameters.parametersResponse);
+      })
+    );
+
+    renderWithProviders(component);
+
+    const initialRows = await screen.findAllByRole("row", {
+      name: "Parameters Table Row",
+    });
+
+    expect(initialRows).toHaveLength(10);
+
+    await userEvent.click(screen.getByRole("button", { name: /Filters/i }));
+
+    const input = screen.getByPlaceholderText(words("parameters.filters.source.placeholder"));
+
+    await userEvent.type(input, "plugin{enter}");
+
+    const rowsAfter = await screen.findAllByRole("row", {
+      name: "Parameters Table Row",
+    });
+
+    expect(rowsAfter).toHaveLength(3);
+
+    await act(async () => {
+      const results = await axe(document.body);
+
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("When using the Updated filter then the parameters within the range selected range should be fetched and shown", async () => {
+    server.use(
+      http.get("/api/v2/parameters", ({ request }) => {
+        if (
+          request.url.includes(
+            "&filter.updated=ge%3A2022-01-30%2B23%3A00%3A00&filter.updated=le%3A2022-01-31%2B23%3A00%3A00"
+          )
+        ) {
+          return HttpResponse.json({
+            ...Parameters.parametersResponse,
+            data: Parameters.parametersResponse.data.slice(0, 3),
+          });
+        }
+
+        return HttpResponse.json(Parameters.parametersResponse);
+      })
+    );
+
+    renderWithProviders(component);
+
+    const initialRows = await screen.findAllByRole("row", {
+      name: "Parameters Table Row",
+    });
+
+    expect(initialRows).toHaveLength(10);
+
+    await userEvent.click(screen.getByRole("button", { name: /Filters/i }));
+
+    const fromDatePicker = screen.getByLabelText("From Date Picker");
+
+    await userEvent.type(fromDatePicker, "2022/01/31");
+
+    await userEvent.click(screen.getByLabelText("Apply date from filter"));
+
+    const toDatePicker = screen.getByLabelText("To Date Picker");
+
+    await userEvent.type(toDatePicker, "2022-02-01");
+
+    await userEvent.click(screen.getByLabelText("Apply date to filter"));
+
+    const rowsAfter = await screen.findAllByRole("row", {
+      name: "Parameters Table Row",
+    });
+
+    expect(rowsAfter).toHaveLength(3);
+
+    expect(await screen.findByText("from | 2022/01/31 00:00:00", { exact: false })).toBeVisible();
+    expect(await screen.findByText("to | 2022/02/01 00:00:00", { exact: false })).toBeVisible();
+
+    await act(async () => {
+      const results = await axe(document.body);
+
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("GIVEN ParametersView WHEN sorting changes AND we are not on the first page THEN we are sent back to the first page", async () => {
+    server.use(
+      http.get("/api/v2/parameters", ({ request }) => {
+        if (request.url.includes("end=fake-first-param")) {
+          return HttpResponse.json({
+            ...Parameters.parametersResponse,
+            data: Parameters.parametersResponse.data.slice(0, 3),
+          });
+        }
+
+        return HttpResponse.json({
+          ...Parameters.parametersResponse,
+          links: {
+            ...Parameters.parametersResponse.links,
+            next: "/fake-link?end=fake-first-param",
+          },
+          metadata: {
+            total: 103,
+            before: 0,
+            after: 83,
+            page_size: 100,
+          },
+        });
+      })
+    );
+    renderWithProviders(component);
+
+    const initialRows = await screen.findAllByRole("row", {
+      name: "Parameters Table Row",
+    });
+
+    expect(initialRows).toHaveLength(10);
+
+    await userEvent.click(screen.getByLabelText("Go to next page"));
+
+    const rowsAfter = await screen.findAllByRole("row", {
+      name: "Parameters Table Row",
+    });
+
+    expect(rowsAfter).toHaveLength(3);
+
+    const resourceIdButton = await screen.findByRole("button", {
+      name: "Name",
+    });
+
+    expect(resourceIdButton).toBeVisible();
+
+    await userEvent.click(resourceIdButton);
+
+    const initialRows2 = await screen.findAllByRole("row", {
+      name: "Parameters Table Row",
+    });
+
+    expect(initialRows2).toHaveLength(10);
+  });
+
+  test("When a parameter has a long value Then it renders an expandable preview that reveals the code editor", async () => {
+    server.use(
+      http.get("/api/v2/parameters", () => HttpResponse.json(Parameters.parametersResponse))
+    );
+
+    renderWithProviders(component);
+
+    const longValue =
+      Parameters.parametersResponse.data.find((parameter) => parameter.name === "different_param")
+        ?.value ?? "";
+
+    // Matches the tail of the preview button's label, which middle-truncates the value.
+    const [preview] = await screen.findAllByRole("button", { name: /long value$/ });
+
+    await userEvent.click(preview);
+
+    const editor = screen
+      .getAllByTestId("code-editor-content")
+      .find((element) => element.textContent?.includes(longValue));
+
+    expect(editor).toBeVisible();
+  });
+});

@@ -1,0 +1,207 @@
+import React from "react";
+import { Page } from "@patternfly/react-core";
+import { screen, waitFor, fireEvent } from "@testing-library/react";
+import { within } from "@testing-library/react";
+import { http, HttpResponse } from "msw";
+import { UserInfo } from "@inmanta/web-console-core/Queries/Slices/Auth";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
+import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
+import { NestedUserRoleTable } from "./NestedUserRoleTable";
+
+const mockEnvironments = [
+  { id: "env1", name: "Production" },
+  { id: "env2", name: "Staging" },
+];
+const mockRoles = ["admin", "observer", "deployer"];
+
+const mockUser: UserInfo = {
+  username: "alice",
+  auth_method: "database",
+  is_admin: false,
+  roles: {
+    env1: ["admin"],
+  },
+};
+
+function TestWrapper({ initialUser }: { initialUser: UserInfo }) {
+  const [user, setUser] = React.useState(initialUser);
+
+  return (
+    <Page>
+      <NestedUserRoleTable {...user} />
+      <button
+        data-testid="simulate-parent-update"
+        onClick={() => {
+          setUser((prev) => ({
+            ...prev,
+            roles: {
+              ...prev.roles,
+              env1: prev.roles.env1.includes("admin")
+                ? prev.roles.env1.filter((role) => role !== "admin")
+                : [...prev.roles.env1, "admin"],
+            },
+          }));
+        }}
+      />
+    </Page>
+  );
+}
+
+describe("NestedUserRoleTable (with MSW)", () => {
+  const server = setupTestServer();
+
+  beforeAll(() => server.listen());
+  afterEach(() => server.resetHandlers());
+  afterAll(() => server.close());
+
+  it("renders environments and roles", async () => {
+    server.use(
+      http.get("/api/v2/environment", () => HttpResponse.json({ data: mockEnvironments })),
+      http.get("/api/v2/role", () => HttpResponse.json({ data: mockRoles }))
+    );
+
+    renderWithProviders(<NestedUserRoleTable {...mockUser} />);
+
+    expect(await screen.findByText("Production")).toBeInTheDocument();
+    expect(screen.getByText("Staging")).toBeInTheDocument();
+    expect(screen.getByText("admin")).toBeInTheDocument();
+    expect(screen.getByText(/none/i)).toBeInTheDocument();
+  });
+
+  it("shows 'roles unavailable' if no roles and not loading", async () => {
+    server.use(
+      http.get("/api/v2/environment", () => HttpResponse.json({ data: mockEnvironments })),
+      http.get("/api/v2/role", () => HttpResponse.json({ data: undefined }))
+    );
+    renderWithProviders(<NestedUserRoleTable {...mockUser} />);
+    expect(await screen.findByText(/no roles available/i)).toBeInTheDocument();
+  });
+
+  it("If a role is not yet assigned, it should be added", async () => {
+    let addedRole: unknown;
+    server.use(
+      http.get("/api/v2/environment", () => HttpResponse.json({ data: mockEnvironments })),
+      http.get("/api/v2/role", () => HttpResponse.json({ data: mockRoles })),
+      http.post("/api/v2/role_assignment/:username", async ({ request }) => {
+        addedRole = await request.json();
+
+        return HttpResponse.json({}, { status: 204 });
+      })
+    );
+    renderWithProviders(<TestWrapper initialUser={{ ...mockUser, roles: { env1: [] } }} />);
+    const editDropdowns = await screen.findAllByLabelText("role-selector");
+    fireEvent.click(editDropdowns[0]);
+
+    const menuItems = await screen.findAllByRole("menuitem");
+    const adminMenuItem = menuItems.find((item) => item.textContent?.includes("admin"));
+    expect(adminMenuItem).toBeDefined();
+
+    const checkbox = within(adminMenuItem!).getByRole("checkbox");
+    fireEvent.click(checkbox);
+
+    fireEvent.click(screen.getByTestId("simulate-parent-update"));
+
+    expect(screen.getByTestId("role-label-admin")).toBeInTheDocument();
+    await waitFor(() => expect(addedRole).toEqual({ role: "admin", environment: "env1" }));
+  });
+
+  it("If a role is already assigned, it should be removed", async () => {
+    let removedRole: string | null = null;
+    server.use(
+      http.get("/api/v2/environment", () => HttpResponse.json({ data: mockEnvironments })),
+      http.get("/api/v2/role", () => HttpResponse.json({ data: mockRoles })),
+      http.delete("/api/v2/role_assignment/:username", ({ request }) => {
+        removedRole = new URL(request.url).searchParams.get("role");
+
+        return HttpResponse.json({}, { status: 204 });
+      })
+    );
+    renderWithProviders(<TestWrapper initialUser={mockUser} />);
+    const editButtons = await screen.findAllByLabelText("role-selector");
+    fireEvent.click(editButtons[0]);
+
+    const menuItems = await screen.findAllByRole("menuitem");
+    const adminMenuItem = menuItems.find((item) => item.textContent?.includes("admin"));
+    expect(adminMenuItem).toBeDefined();
+
+    const checkbox = within(adminMenuItem!).getByRole("checkbox");
+    fireEvent.click(checkbox);
+
+    fireEvent.click(screen.getByTestId("simulate-parent-update"));
+    await waitFor(() => expect(screen.queryByTestId("role-label-admin")).not.toBeInTheDocument());
+    await waitFor(() => expect(removedRole).toBe("admin"));
+  });
+
+  it("shows error alert if addRole fails", async () => {
+    server.use(
+      http.get("/api/v2/environment", () => HttpResponse.json({ data: mockEnvironments })),
+      http.get("/api/v2/role", () => HttpResponse.json({ data: mockRoles })),
+      http.post("/api/v2/role_assignment/:username", async () => {
+        return HttpResponse.json({ message: "Invalid request" }, { status: 400 });
+      })
+    );
+
+    renderWithProviders(<TestWrapper initialUser={{ ...mockUser, roles: { env1: [] } }} />);
+    const editDropdowns = await screen.findAllByLabelText("role-selector");
+    fireEvent.click(editDropdowns[1]);
+    const adminMenuItem = await screen.findByRole("menuitem", { name: /admin/i });
+    expect(adminMenuItem).toBeDefined();
+    const checkbox = within(adminMenuItem).getByRole("checkbox");
+    fireEvent.click(checkbox);
+
+    const errorMessage = await screen.findByTestId("error-message");
+
+    expect(errorMessage).toBeInTheDocument();
+    expect(errorMessage).toHaveTextContent("Invalid request");
+  });
+
+  it("shows error alert if deleteRole fails", async () => {
+    server.use(
+      http.get("/api/v2/environment", () => HttpResponse.json({ data: mockEnvironments })),
+      http.get("/api/v2/role", () => HttpResponse.json({ data: mockRoles })),
+      http.delete("/api/v2/role_assignment/:username", () => {
+        return HttpResponse.json({ message: "Delete failed" }, { status: 500 });
+      })
+    );
+    renderWithProviders(<NestedUserRoleTable {...mockUser} />);
+    const editDropdowns = await screen.findAllByLabelText("role-selector");
+    fireEvent.click(editDropdowns[0]);
+    const menuItems = await screen.findAllByRole("menuitem");
+    const adminMenuItem = menuItems.find((item) => item.textContent?.includes("admin"));
+    expect(adminMenuItem).toBeDefined();
+
+    const checkbox = within(adminMenuItem!).getByRole("checkbox");
+    fireEvent.click(checkbox);
+
+    await waitFor(() => expect(screen.getByText(/delete failed/i)).toBeInTheDocument());
+  });
+
+  it("renders multiple roles as labels", async () => {
+    const multiRoleUser: UserInfo = {
+      ...mockUser,
+      roles: { env1: ["admin", "observer"], env2: [] },
+    };
+    server.use(
+      http.get("/api/v2/environment", () => HttpResponse.json({ data: mockEnvironments })),
+      http.get("/api/v2/role", () => HttpResponse.json({ data: mockRoles }))
+    );
+    renderWithProviders(<NestedUserRoleTable {...multiRoleUser} />);
+    expect(await screen.findByText("admin")).toBeInTheDocument();
+    expect(screen.getByText("observer")).toBeInTheDocument();
+  });
+
+  it("renders no rows if no environments", async () => {
+    let environmentsAnswered = false;
+    server.use(
+      http.get("/api/v2/environment", () => {
+        environmentsAnswered = true;
+
+        return HttpResponse.json({ data: [] });
+      })
+    );
+    renderWithProviders(<NestedUserRoleTable {...mockUser} />);
+    await waitFor(() => expect(environmentsAnswered).toBe(true));
+    expect(screen.queryByText("Production")).not.toBeInTheDocument();
+    expect(screen.queryByText("Staging")).not.toBeInTheDocument();
+  });
+});

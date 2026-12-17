@@ -1,0 +1,6 @@
+change-type: patch
+description: 'Build(deps): bump vite from 8.4.1 to 8.4.2'
+destination-branches:
+- master
+- iso9
+sections: {}
