@@ -1,14 +1,12 @@
 import React, { useContext } from "react";
 import {
   Button,
-  Content,
   DescriptionList,
   DescriptionListDescription,
   DescriptionListGroup,
   DescriptionListTerm,
   HelperText,
   HelperTextItem,
-  Label,
 } from "@patternfly/react-core";
 import { Table, Tbody, Td, Th, Thead, Tr } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
@@ -17,10 +15,10 @@ import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext"
 import { Token } from "@inmanta/web-console-core/Domain";
 import { useRevokeToken } from "@inmanta/web-console-core/Queries/Slices/Environment";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
-import { formatClientTypes, getShortJti, getTokenStatus, isTokenExpiringSoon } from "./helpers";
-import { TokenStatus } from "./types";
+import { formatClientTypes, getShortJti, isTokenExpiringSoon } from "./helpers";
 
 interface Props {
+  /** The active tokens, which are neither revoked nor expired. */
   tokens: Token[];
 
   /** The jti of the token created on this tab, which is highlighted and announced to screen readers. */
@@ -28,15 +26,15 @@ interface Props {
 }
 
 /**
- * Lists registered tokens with their status, and revokes a token after a confirmation dialog.
- * The expiry of an active token that expires soon is shown as a warning.
+ * Lists the active tokens, and revokes a token after a confirmation dialog. The expiry of a token
+ * that expires soon is shown as a warning.
  *
  * @props {Props} props - The props of the component.
- *  @prop {Token[]} tokens - The registered tokens to list.
+ *  @prop {Token[]} tokens - The active tokens to list.
  *  @prop {string} [createdTokenJti] - The jti of the token created on this tab, which is highlighted.
- * @returns {React.FC<Props>} The token registry table.
+ * @returns {React.FC<Props>} The active tokens table.
  */
-export const TokenTable: React.FC<Props> = ({ tokens, createdTokenJti }) => {
+export const ActiveTokenTable: React.FC<Props> = ({ tokens, createdTokenJti }) => {
   const { triggerModal, closeModal } = useContext(ModalContext);
   const { notifyError } = useAppAlert();
   const revoke = useRevokeToken({
@@ -94,32 +92,6 @@ export const TokenTable: React.FC<Props> = ({ tokens, createdTokenJti }) => {
     });
   };
 
-  const renderStatus = (token: Token, status: TokenStatus): React.ReactNode => {
-    switch (status) {
-      case "active":
-        return (
-          <Label status="success" variant="outline">
-            {words("settings.tabs.token.status.active")}
-          </Label>
-        );
-      case "expired":
-        return <Label variant="outline">{words("settings.tabs.token.status.expired")}</Label>;
-      case "revoked":
-        return (
-          <>
-            <Label status="danger" variant="outline">
-              {words("settings.tabs.token.status.revoked")}
-            </Label>
-            {token.revoked_at !== null && (
-              <Content component="small">
-                <DateWithTooltip timestamp={token.revoked_at} />
-              </Content>
-            )}
-          </>
-        );
-    }
-  };
-
   const renderExpiry = (token: Token): React.ReactNode => {
     if (token.expires_at === null) {
       return words("settings.tabs.token.noValue");
@@ -142,65 +114,58 @@ export const TokenTable: React.FC<Props> = ({ tokens, createdTokenJti }) => {
   };
 
   return (
-    <Table aria-label="tokens-table" variant="compact">
+    <Table aria-label="active-tokens-table" variant="compact">
       <Thead>
         <Tr>
           <Th>{words("settings.tabs.token.column.token")}</Th>
           <Th>{words("settings.tabs.token.column.createdBy")}</Th>
           <Th>{words("settings.tabs.token.column.clientTypes")}</Th>
           <Th>{words("settings.tabs.token.column.issuedAt")}</Th>
-          <Th>{words("settings.tabs.token.column.expiresAt")}</Th>
           <Th>{words("settings.tabs.token.column.lastUsed")}</Th>
-          <Th>{words("status")}</Th>
+          <Th>{words("settings.tabs.token.column.expiresAt")}</Th>
           <Th screenReaderText={words("common.emptyColumnHeader")} />
         </Tr>
       </Thead>
       <Tbody>
-        {tokens.map((token) => {
-          const status = getTokenStatus(token, nowMs);
-
-          return (
-            <Tr
-              key={token.jti}
-              aria-label={`token-row-${token.jti}`}
-              isRowSelected={token.jti === createdTokenJti}
-            >
-              <Td>
-                <code>{getShortJti(token.jti)}</code>
-                {token.jti === createdTokenJti && (
-                  <span className="pf-v6-screen-reader">
-                    {words("settings.tabs.token.createdTokenHint")}
-                  </span>
-                )}
-              </Td>
-              <Td>{token.created_by ?? words("settings.tabs.token.noValue")}</Td>
-              <Td>{formatClientTypes(token.client_types)}</Td>
-              <Td>
-                <DateWithTooltip timestamp={token.issued_at} />
-              </Td>
-              <Td>{renderExpiry(token)}</Td>
-              <Td>
-                {token.last_used !== null ? (
-                  <DateWithTooltip timestamp={token.last_used} />
-                ) : (
-                  words("settings.tabs.token.noValue")
-                )}
-              </Td>
-              <Td>{renderStatus(token, status)}</Td>
-              <Td isActionCell>
-                <Button
-                  variant="secondary"
-                  isDanger
-                  isDisabled={status === "revoked"}
-                  aria-label={`revoke-${token.jti}`}
-                  onClick={() => confirmRevoke(token)}
-                >
-                  {words("settings.tabs.token.revoke")}
-                </Button>
-              </Td>
-            </Tr>
-          );
-        })}
+        {tokens.map((token) => (
+          <Tr
+            key={token.jti}
+            aria-label={`token-row-${token.jti}`}
+            isRowSelected={token.jti === createdTokenJti}
+          >
+            <Td>
+              <code>{getShortJti(token.jti)}</code>
+              {token.jti === createdTokenJti && (
+                <span className="pf-v6-screen-reader">
+                  {words("settings.tabs.token.createdTokenHint")}
+                </span>
+              )}
+            </Td>
+            <Td>{token.created_by ?? words("settings.tabs.token.noValue")}</Td>
+            <Td>{formatClientTypes(token.client_types)}</Td>
+            <Td>
+              <DateWithTooltip timestamp={token.issued_at} />
+            </Td>
+            <Td>
+              {token.last_used !== null ? (
+                <DateWithTooltip timestamp={token.last_used} />
+              ) : (
+                words("settings.tabs.token.noValue")
+              )}
+            </Td>
+            <Td>{renderExpiry(token)}</Td>
+            <Td isActionCell>
+              <Button
+                variant="secondary"
+                isDanger
+                aria-label={`revoke-${token.jti}`}
+                onClick={() => confirmRevoke(token)}
+              >
+                {words("settings.tabs.token.revoke")}
+              </Button>
+            </Td>
+          </Tr>
+        ))}
       </Tbody>
     </Table>
   );

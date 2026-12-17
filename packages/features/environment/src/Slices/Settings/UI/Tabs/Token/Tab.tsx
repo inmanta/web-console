@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { Stack } from "@patternfly/react-core";
 import { CreateTokenCard } from "./CreateTokenCard";
-import { RegisteredTokensCard } from "./RegisteredTokensCard";
+import { TokenRegistry } from "./TokenRegistry";
 import { getTokenJti } from "./helpers";
 
 /**
- * The Tokens tab of the Settings page: the Create a token card above the Registered tokens card,
- * which highlights the token created last.
+ * The Tokens tab of the Settings page: the Create a token card above the Active tokens and
+ * Inactive tokens cards. The Active tokens card highlights the token created last.
  *
  * @returns {React.FC} The Tokens tab.
  */
@@ -17,7 +17,7 @@ export const Tab: React.FC = () => {
   return (
     <Stack hasGutter>
       <CreateTokenCard onTokenCreated={(token) => setCreatedTokenJti(getTokenJti(token))} />
-      <RegisteredTokensCard createdTokenJti={createdTokenJti} />
+      <TokenRegistry createdTokenJti={createdTokenJti} />
     </Stack>
   );
 };
