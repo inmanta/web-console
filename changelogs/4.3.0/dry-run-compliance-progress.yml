@@ -1,0 +1,5 @@
+description: The Compliance Check page shows a bar with how many resources of the dry run are compliant, not compliant or pending, and the diff statuses get icons instead of letters, colored like the bar.
+change-type: patch
+destination-branches: [master, iso9]
+sections:
+  minor-improvement: "{{description}}"

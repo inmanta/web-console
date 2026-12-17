@@ -1,0 +1,121 @@
+import { useContext, useState } from "react";
+import { Divider, Form, Stack, StackItem, Tab, TabTitleText, Tabs } from "@patternfly/react-core";
+import { Resource, words } from "@inmanta/web-console-core";
+import { DependencyContext } from "@inmanta/web-console-core/Dependency";
+import {
+  FilterDrawerPanelContent,
+  getFilterActions,
+} from "@inmanta/web-console-ui/Components/FilterDrawer";
+import { ActiveFiltersSection } from "./ActiveFiltersSection";
+import { ResourceFilterForm } from "./ResourceFilterForm";
+import { ServiceFilterForm } from "./ServiceFilterForm";
+import { StatusFilterSelect } from "./StatusFilterSelect";
+
+interface FilterWidgetComponentProps {
+  onClose: () => void;
+  filter: Resource.FilterWithDefaultHandling;
+  setFilter: (filter: Resource.FilterWithDefaultHandling) => void;
+}
+
+/**
+ * The FilterWidgetComponent component.
+ *
+ * Main filter drawer content combining resource, status and active filter management.
+ *
+ * @Props {FilterWidgetComponentProps} - Component props.
+ *  @prop {() => void} onClose - Callback executed when the filter drawer should be closed.
+ *  @prop {Resource.Filter} filter - Current filter state supplied by the parent.
+ *  @prop {(filter: Resource.FilterWithDefaultHandling) => void} setFilter - Setter to persist filter changes upstream.
+ *
+ * @returns {React.ReactElement} The rendered filter widget.
+ */
+export const FilterWidgetComponent: React.FC<FilterWidgetComponentProps> = ({
+  onClose,
+  filter,
+  setFilter,
+}) => {
+  const [activeTabKey, setActiveTabKey] = useState<string | number>(0);
+  const { orchestratorProvider } = useContext(DependencyContext);
+  const isLsmEnabled = orchestratorProvider.isLsmEnabled();
+  const { addString, setStrings, removeStringChip, clearStringGroup } = getFilterActions(
+    filter,
+    setFilter
+  );
+
+  // Sets disregardDefault, which turns off the default !orphaned status filter.
+  const handleStatusChange = (statuses: string[]) => {
+    setStrings("status", statuses, { disregardDefault: true });
+  };
+  const removeStatusChip = (id: string) => {
+    removeStringChip("status", id, { disregardDefault: true });
+  };
+  const clearStatusFilters = () => clearStringGroup("status", { disregardDefault: true });
+
+  const addServiceEntity = (entity: string) => addString("serviceEntity", entity);
+  const removeServiceEntityChip = (entity: string) => removeStringChip("serviceEntity", entity);
+  const clearServiceEntities = () => clearStringGroup("serviceEntity");
+
+  const addServiceInstance = (value: string) => addString("serviceInstance", value);
+  const removeServiceInstanceChip = (value: string) => removeStringChip("serviceInstance", value);
+  const clearServiceInstances = () => clearStringGroup("serviceInstance");
+
+  const setIncludeOwned = (includeOwned: boolean) => {
+    setFilter({ ...filter, includeOwned: includeOwned || undefined });
+  };
+
+  return (
+    <FilterDrawerPanelContent title={words("filters")} onClose={onClose}>
+      <Form onSubmit={(e) => e.preventDefault()}>
+        <Stack hasGutter>
+          <StackItem isFilled>
+            <Tabs activeKey={activeTabKey} onSelect={(_, tabIndex) => setActiveTabKey(tabIndex)}>
+              <Tab
+                eventKey={0}
+                title={<TabTitleText>{words("resources.filters.tabs.resource")}</TabTitleText>}
+              >
+                <ResourceFilterForm
+                  onAddResourceIdFilter={addString}
+                  onChangeStatus={handleStatusChange}
+                  filter={filter}
+                />
+              </Tab>
+              <Tab eventKey={1} title={<TabTitleText>{words("status")}</TabTitleText>}>
+                <StatusFilterSelect
+                  selectedStatuses={filter.status}
+                  onChange={handleStatusChange}
+                />
+              </Tab>
+              {isLsmEnabled && (
+                <Tab
+                  eventKey={2}
+                  title={<TabTitleText>{words("resources.filters.tabs.service")}</TabTitleText>}
+                >
+                  <ServiceFilterForm
+                    filter={filter}
+                    onAddServiceEntity={addServiceEntity}
+                    onAddServiceInstance={addServiceInstance}
+                    onChangeIncludeOwned={setIncludeOwned}
+                  />
+                </Tab>
+              )}
+            </Tabs>
+          </StackItem>
+          <Divider />
+          <ActiveFiltersSection
+            filter={filter}
+            onResetFilters={() => setFilter({})}
+            removeResourceIdChip={removeStringChip}
+            clearResourceIdFilters={clearStringGroup}
+            removeStatusChip={removeStatusChip}
+            clearStatusFilters={clearStatusFilters}
+            removeServiceEntityChip={removeServiceEntityChip}
+            clearServiceEntities={clearServiceEntities}
+            removeServiceInstanceChip={removeServiceInstanceChip}
+            clearServiceInstances={clearServiceInstances}
+            removeIncludeOwned={() => setIncludeOwned(false)}
+          />
+        </Stack>
+      </Form>
+    </FilterDrawerPanelContent>
+  );
+};

@@ -49,9 +49,27 @@ const editor = {
     dispose: vi.fn(),
     layout: vi.fn(),
     focus: vi.fn(),
-    onDidUpdateDiff: vi.fn(),
+    onDidUpdateDiff: vi.fn((listener) => {
+      listener();
+
+      return { dispose: vi.fn() };
+    }),
     getDiffLineInformationForOriginal: vi.fn(),
     getDiffLineInformationForModified: vi.fn(),
+    getOriginalEditor: vi.fn(() => ({
+      getContentHeight: vi.fn(() => 100),
+      getLayoutInfo: vi.fn(() => ({ width: 500, contentLeft: 50 })),
+      onDidContentSizeChange: vi.fn(() => ({ dispose: vi.fn() })),
+      onDidLayoutChange: vi.fn(() => ({ dispose: vi.fn() })),
+    })),
+    getModifiedEditor: vi.fn(() => ({
+      getContentHeight: vi.fn(() => 100),
+      getLayoutInfo: vi.fn(() => ({ width: 500, contentLeft: 50 })),
+      onDidContentSizeChange: vi.fn(() => ({ dispose: vi.fn() })),
+      onDidLayoutChange: vi.fn(() => ({ dispose: vi.fn() })),
+    })),
+    getContainerDomNode: vi.fn(() => document.createElement("div")),
+    getLineChanges: vi.fn(() => null),
     restoreViewState: vi.fn(),
     saveViewState: vi.fn(),
   })),
@@ -70,13 +88,15 @@ const editor = {
   getModelMarkers: vi.fn().mockReturnValue([]),
 };
 
-const languages = {
-  json: {
-    jsonDefaults: {
-      setModeConfiguration: vi.fn(),
-      setDiagnosticsOptions: vi.fn(),
-    },
+// Since monaco-editor 0.56 the JSON language service is the top-level "json" namespace.
+const json = {
+  jsonDefaults: {
+    setModeConfiguration: vi.fn(),
+    setDiagnosticsOptions: vi.fn(),
   },
+};
+
+const languages = {
   register: vi.fn(),
   setMonarchTokensProvider: vi.fn(),
   setLanguageConfiguration: vi.fn(),
@@ -98,11 +118,5 @@ const KeyCode = {
   KEY_IN: 0,
 };
 
-export {
-  editor,
-  languages,
-  Uri,
-  KeyMod,
-  KeyCode,
-};
-export default { editor, languages, Uri, KeyMod, KeyCode };
+export { editor, json, languages, Uri, KeyMod, KeyCode };
+export default { editor, json, languages, Uri, KeyMod, KeyCode };

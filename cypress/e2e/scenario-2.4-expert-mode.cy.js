@@ -22,7 +22,7 @@ if (isIso) {
       ).as("GetServiceInventory");
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#basic-service").contains("Show inventory").click();
+      cy.get("#basic-service").contains("Inventory").click();
 
       // Make sure the call to get inventory has been executed
       cy.wait("@GetServiceInventory");
@@ -65,10 +65,10 @@ if (isIso) {
       selectEnvironment();
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#basic-service").contains("Show inventory").click();
+      cy.get("#basic-service").contains("Inventory").click();
 
       // Go to the instance details
-      cy.get('[aria-label="instance-details-link"]', { timeout: 20000 }).first().click();
+      cy.get('a:contains("Show instance")', { timeout: 20000 }).first().click();
 
       // expect to find in the history the up state as last
       // "Up" (not "up"): the up state carries a web_label annotation (issue #7094).
@@ -101,10 +101,10 @@ if (isIso) {
       selectEnvironment();
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#basic-service").contains("Show inventory").click();
+      cy.get("#basic-service").contains("Inventory").click();
 
       // Go to the instance details
-      cy.get('[aria-label="instance-details-link"]', { timeout: 20000 }).first().click();
+      cy.get('a:contains("Show instance")', { timeout: 20000 }).first().click();
 
       // Go to the documentation tab
       cy.get('[aria-label="documentation-content"]').click();
@@ -122,11 +122,8 @@ if (isIso) {
       const clearEditorShortcut =
         Cypress.platform === "darwin" ? "{meta+a}{backspace}" : "{ctrl+a}{backspace}";
       // Edit the markdown text
-      cy.get(".monaco-editor")
-        .click()
-        .focused()
-        .type(clearEditorShortcut) // Clear existing content
-        .type("# Test Heading\n\nThis is a test paragraph with **bold** text.");
+      cy.get(".monaco-editor").click().focused().type(clearEditorShortcut); // Clear existing content
+      cy.typeInMonaco("# Test Heading\n\nThis is a test paragraph with **bold** text.");
 
       // Verify the preview updates with the new content
       cy.get(".markdown-body")
@@ -149,10 +146,10 @@ if (isIso) {
         .get('[aria-label="Number of instances by label"]')
         .children()
         .should("have.length", 1);
-      cy.get("#basic-service").contains("Show inventory").click();
+      cy.get("#basic-service").contains("Inventory").click();
 
       // Go to the instance details
-      cy.get('[aria-label="instance-details-link"]', { timeout: 20000 }).last().click();
+      cy.get('a:contains("Show instance")', { timeout: 20000 }).last().click();
 
       // Go to the attributes tab and select the JSON view
       cy.get('[aria-label="attributes-content"]').click();
@@ -164,16 +161,18 @@ if (isIso) {
         Cypress.platform === "darwin"
           ? "{alt+rightArrow}{backspace}"
           : "{ctrl+rightArrow}{backspace}";
-      // edit the first line to make editor invalid (Delete the first character of the name property)
-      cy.get(".mtk20").contains("name").type(deleteFirstLineShortcut);
+      // edit the first line to make editor invalid (Delete the first character of the name property).
+      // Match the key token by its text, not by a .mtkN class, since those numbers come from the theme.
+      cy.contains(".view-lines span", /^"name"$/).type(deleteFirstLineShortcut);
 
       // expect the Force Update to be disabled
       cy.get('[aria-label="Expert-Submit-Button"]').should("be.disabled");
 
-      const shortcutToFixEditor =
-        Cypress.platform === "darwin" ? "{alt+rightArrow}e" : "{ctrl+rightArrow}e";
+      const wordEndShortcut =
+        Cypress.platform === "darwin" ? "{alt+rightArrow}" : "{ctrl+rightArrow}";
       // Adjust the name property of the instance and make editor valid again
-      cy.get(".mtk20").contains("nam").type(shortcutToFixEditor);
+      cy.contains(".view-lines span", /^"nam"$/).type(wordEndShortcut);
+      cy.typeInMonaco("e");
 
       cy.wait(1000);
 
@@ -223,10 +222,10 @@ if (isIso) {
         .get('[aria-label="Number of instances by label"]')
         .children()
         .should("have.length", 1);
-      cy.get("#basic-service").contains("Show inventory").click();
+      cy.get("#basic-service").contains("Inventory").click();
 
       // Go to the instance details
-      cy.get('[aria-label="instance-details-link"]', { timeout: 20000 }).first().click();
+      cy.get('a:contains("Show instance")', { timeout: 20000 }).first().click();
 
       // Open Expert menu
       cy.get('[aria-label="Expert-Actions-Toggle"]').click();

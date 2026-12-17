@@ -18,10 +18,10 @@ if (isIso) {
 
       // Click on kebab menu and select Show Details on basic-service
       cy.get("#basic-service", { timeout: 60000 }).find('[aria-label="Actions-dropdown"]').click();
-      cy.get("button").contains("Show Details").click();
+      cy.get('[role="menuitem"]').contains("Show Details").click();
 
-      // Expect to be redirected on Service Details: basic-service
-      cy.get("h1").contains("Service Details: basic-service").should("to.exist");
+      // Expect to be redirected on Service Details: Basic service
+      cy.get("h1").contains("Service Details: Basic service").should("to.exist");
 
       // Expect  the current tab to be Details
       cy.get(".pf-m-current").should("contain", "Details");
@@ -93,8 +93,8 @@ if (isIso) {
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
 
-      // click on Show Inventory on basic-service
-      cy.get("#basic-service", { timeout: 60000 }).contains("Show inventory").click();
+      // click on Inventory on basic-service
+      cy.get("#basic-service", { timeout: 60000 }).contains("Inventory").click();
       cy.get('[aria-label="ServiceInventory-Empty"]').should("to.be.visible");
 
       cy.get("body").then(($body) => {
@@ -123,7 +123,7 @@ if (isIso) {
       }).should("to.be.visible");
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#basic-service").contains("Show inventory").click();
+      cy.get("#basic-service").contains("Inventory").click();
 
       // expect newly created instance to be visible in table
       cy.get('[aria-label="ServiceInventory-Success"]', {
@@ -140,11 +140,11 @@ if (isIso) {
 
       // click on kebab menu on basic-service
       cy.get("#basic-service", { timeout: 60000 }).find('[aria-label="Actions-dropdown"]').click();
-      cy.get("button").contains("Show Details").click();
+      cy.get('[role="menuitem"]').contains("Show Details").click();
 
-      // Expect to be redirected on Service Details: basic-service
+      // Expect to be redirected on Service Details: Basic service
       cy.get("h1", { timeout: 20000 })
-        .contains("Service Details: basic-service")
+        .contains("Service Details: Basic service")
         .should("to.exist");
 
       // Click on Details tab
@@ -161,8 +161,8 @@ if (isIso) {
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
 
-      // click on Show Inventory on basic-service
-      cy.get("#basic-service", { timeout: 60000 }).contains("Show inventory").click();
+      // click on Inventory on basic-service
+      cy.get("#basic-service", { timeout: 60000 }).contains("Inventory").click();
 
       // Wait for the inventory to load, otherwise the rows are counted before they render.
       cy.get(
@@ -190,7 +190,7 @@ if (isIso) {
       }).should("to.be.visible");
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#basic-service").contains("Show inventory").click();
+      cy.get("#basic-service").contains("Inventory").click();
 
       // expect newly created instance to be visible in table
       cy.get('[aria-label="ServiceInventory-Success"]', {
@@ -211,7 +211,7 @@ if (isIso) {
       cy.get(".pf-v6-c-label", { timeout: 120000 }).should("contain", "Failed");
 
       // Check Instance Details page
-      cy.get('[aria-label="instance-details-link"]', { timeout: 50000 }).first().click();
+      cy.get('a:contains("Show instance")', { timeout: 50000 }).first().click();
 
       // Check the state of the instance is failed in the history section.
       cy.get('[aria-label="History-Row"]').eq(0).should("contain", "Failed");
@@ -221,10 +221,10 @@ if (isIso) {
 
       // click on kebab menu on basic-service
       cy.get("#basic-service", { timeout: 60000 }).find('[aria-label="Actions-dropdown"]').click();
-      cy.get("button").contains("Show Details").click();
+      cy.get('[role="menuitem"]').contains("Show Details").click();
 
-      // Expect to be redirected on Service Details: basic-service
-      cy.get("h1").contains("Service Details: basic-service").should("to.exist");
+      // Expect to be redirected on Service Details: Basic service
+      cy.get("h1").contains("Service Details: Basic service").should("to.exist");
 
       // Expect to be Details tab
       cy.get(".pf-m-current").should("contain", "Details");
@@ -242,11 +242,11 @@ if (isIso) {
 
       // Click on kebab menu and select Show Details on basic-service
       cy.get("#basic-service", { timeout: 60000 }).find('[aria-label="Actions-dropdown"]').click();
-      cy.get("button").contains("Show Details").click();
+      cy.get('[role="menuitem"]').contains("Show Details").click();
 
-      // Expect to be redirected on Service Details: basic-service
+      // Expect to be redirected on Service Details: Basic service
       cy.get("h1", { timeout: 20000 })
-        .contains("Service Details: basic-service")
+        .contains("Service Details: Basic service")
         .should("to.exist");
 
       // Go to the callback tab
@@ -285,7 +285,10 @@ if (isIso) {
       cy.get('[aria-label="callbackId"]').should("have.value", "");
 
       // click on expand row
-      cy.get("button").contains("http://localhost:1234").click();
+      cy.get('[aria-label="CallbacksTable"]')
+        .contains("tr", "http://localhost:1234")
+        .find('[aria-label="Details"]')
+        .click();
 
       // Expect to see all values except ALLOCATION_UPDATE to have text-decoration: line-through
       cy.get(".pf-v6-c-description-list__description ul").should(($ul) => {
@@ -312,9 +315,9 @@ if (isIso) {
         const $tableBody = $table.find("tbody").eq(1);
         const $cells = $tableBody.find("td");
 
-        expect($cells.eq(1), "Id").to.have.text("60b18097");
-        expect($cells.eq(2), "Minimal Log Level").to.have.text("INFO");
-        expect($cells.eq(3), "Event Types").to.have.text("1 Event Types");
+        expect($cells.eq(2), "Id").to.have.text("60b18097");
+        expect($cells.eq(3), "Minimal Log Level").to.have.text("INFO");
+        expect($cells.eq(4), "Event Types").to.have.text("1 Event Types");
       });
 
       // Delete Callback
@@ -352,11 +355,11 @@ if (isIso) {
       // Confirm modal
       cy.get("#submit").click();
 
-      // Expect Toast : Deleting service entity failed
+      // Expect Toast : Deleting service failed
       cy.get('[data-testid="ToastAlert"]').should("to.be.visible");
 
-      // Click on Show Invetory on basic-service
-      cy.get("#basic-service", { timeout: 60000 }).contains("Show inventory").click();
+      // Click on Inventory on basic-service
+      cy.get("#basic-service", { timeout: 60000 }).contains("Inventory").click();
 
       // Click on delete instance first row
       cy.get('[aria-label="row actions toggle"]', { timeout: 60000 }).eq(0).click();

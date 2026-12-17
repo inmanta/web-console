@@ -1,0 +1,86 @@
+import { screen } from "@testing-library/react";
+import { HttpResponse, http } from "msw";
+import { lsmFeature } from "@inmanta/web-console-feature-lsm";
+import { Service, ServiceInstance } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
+import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
+import { InstanceFormPage } from "./InstanceFormPage";
+
+const instanceId = ServiceInstance.a.id;
+const serviceUrl = `/lsm/v1/service_catalog/${Service.a.name}`;
+const instanceUrl = `/lsm/v1/service_inventory/${Service.a.name}/${instanceId}`;
+
+const setup = () =>
+  renderWithProviders(
+    <InstanceFormPage
+      pageTitle="Form page"
+      ariaLabel="FormPage"
+      getHeader={(identifier) => `Header of ${identifier}`}
+      serviceName={Service.a.name}
+      instanceId={instanceId}
+    >
+      {(service, instance) => (
+        <p>
+          Form of {service.name} {instance.id}
+        </p>
+      )}
+    </InstanceFormPage>,
+    { features: [lsmFeature] }
+  );
+
+describe("InstanceFormPage", () => {
+  const server = setupTestServer(
+    http.get(serviceUrl, () => HttpResponse.json({ data: Service.a })),
+    http.get(instanceUrl, () => HttpResponse.json({ data: ServiceInstance.a }))
+  );
+
+  beforeAll(() => server.listen());
+
+  afterEach(() => server.resetHandlers());
+
+  afterAll(() => server.close());
+
+  test("GIVEN InstanceFormPage WHEN the service and instance load THEN the header names the instance by its identity", async () => {
+    setup();
+
+    expect(screen.getByText(`Header of ${instanceId}`)).toBeVisible();
+    expect(screen.getByRole("region", { name: "FormPage-Loading" })).toBeInTheDocument();
+
+    expect(await screen.findByRole("generic", { name: "FormPage-Success" })).toHaveTextContent(
+      `Form of ${Service.a.name} ${instanceId}`
+    );
+    expect(
+      screen.getByText(`Header of ${ServiceInstance.a.service_identity_attribute_value}`)
+    ).toBeVisible();
+  });
+
+  test("GIVEN InstanceFormPage WHEN the instance has no identity THEN the header names it by its id", async () => {
+    server.use(
+      http.get(instanceUrl, () =>
+        HttpResponse.json({
+          data: { ...ServiceInstance.a, service_identity_attribute_value: undefined },
+        })
+      )
+    );
+
+    setup();
+
+    expect(await screen.findByRole("generic", { name: "FormPage-Success" })).toBeInTheDocument();
+    expect(screen.getByText(`Header of ${instanceId}`)).toBeVisible();
+  });
+
+  test("GIVEN InstanceFormPage WHEN the instance fails to load THEN it shows the error", async () => {
+    server.use(
+      http.get(instanceUrl, () =>
+        HttpResponse.json({ message: "Instance went wrong" }, { status: 500 })
+      )
+    );
+
+    setup();
+
+    expect(await screen.findByRole("region", { name: "FormPage-Failed" })).toHaveTextContent(
+      "Instance went wrong"
+    );
+    expect(screen.getByText(`Header of ${instanceId}`)).toBeVisible();
+  });
+});

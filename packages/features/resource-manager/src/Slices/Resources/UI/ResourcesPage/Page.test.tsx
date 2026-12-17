@@ -1,0 +1,780 @@
+import { act } from "react";
+import { screen, waitFor, within } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { configureAxe } from "jest-axe";
+import { http, HttpResponse } from "msw";
+import { graphql } from "msw/graphql";
+import { words } from "@inmanta/web-console-core";
+import {
+  PageInfo,
+  mapStatusToGraphQLFilter,
+} from "@inmanta/web-console-core/Queries/Slices/Resource";
+import { agentsResponse } from "@inmanta/web-console-feature-resource-manager/Slices/Agents/Test/mockData";
+import { EnvironmentDetails, Resource } from "@inmanta/web-console-test-utils";
+import {
+  createGetResourcesResponse,
+  createMockResourceSummary,
+} from "@inmanta/web-console-test-utils/Data/resource";
+import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
+import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
+import { Page } from "./Page";
+
+const axe = configureAxe({
+  rules: {
+    region: { enabled: false },
+  },
+});
+
+interface GqlVariables {
+  filter?: {
+    environment?: string;
+    resourceType?: { contains?: string[] };
+    agent?: { contains?: string[] };
+    resourceIdValue?: { contains?: string[] };
+    isOrphan?: boolean;
+    isDeploying?: boolean;
+    compliance?: { eq?: string[]; neq?: string[] };
+  };
+  first?: number;
+  after?: string;
+  last?: number;
+  before?: string;
+  orderBy?: Array<{ key: string; order: string }>;
+}
+
+type ResourceData = (typeof Resource.response)["data"];
+
+function toGqlResponse(
+  data: ResourceData,
+  total = data.resources.totalCount,
+  pageInfo: PageInfo = data.resources.pageInfo
+) {
+  return {
+    data: {
+      resources: {
+        totalCount: total,
+        pageInfo,
+        edges: data?.resources?.edges || [],
+      },
+      resourceSummary: data?.resourceSummary,
+    },
+  };
+}
+
+const BASE_DATA = Resource.response.data;
+const ALL_EDGES = BASE_DATA.resources.edges;
+const TOTAL_COUNT = Number(BASE_DATA.resources.totalCount);
+
+const gqlFull = toGqlResponse(BASE_DATA, TOTAL_COUNT);
+
+const gqlFirst3 = toGqlResponse(
+  { ...BASE_DATA, resources: { ...BASE_DATA.resources, edges: ALL_EDGES.slice(0, 3) } },
+  TOTAL_COUNT
+);
+
+const gqlUpdatedSummary = toGqlResponse({
+  ...BASE_DATA,
+  resourceSummary: createMockResourceSummary({
+    compliance: { compliant: 4, has_update: 1, non_compliant: 0, undefined: 1 },
+    lastHandlerRun: { successful: 3, new: 2, failed: 0, skipped: 1 },
+  }),
+});
+
+function gqlFirstPage(endCursor = "fake-cursor") {
+  return toGqlResponse(
+    { ...BASE_DATA, resources: { ...BASE_DATA.resources, edges: ALL_EDGES.slice(0, 3) } },
+    TOTAL_COUNT,
+    { hasNextPage: true, endCursor, hasPreviousPage: false, startCursor: "" }
+  );
+}
+
+const agentsMock = http.get("/api/v2/agents", () => HttpResponse.json(agentsResponse));
+
+const serviceCatalogMock = http.get("/lsm/v1/service_catalog", () =>
+  HttpResponse.json({ data: [] })
+);
+
+function setup(entries?: string[], halted = false) {
+  return renderWithProviders(<Page />, {
+    initialEntries: entries,
+    env: { ...EnvironmentDetails.env, halted },
+  });
+}
+
+async function openFiltersDrawer() {
+  const button = await screen.findByRole("button", { name: /Filters/ });
+
+  if (button.getAttribute("aria-pressed") !== "true") {
+    await userEvent.click(button);
+  }
+}
+
+async function applyResourceFilter(placeholderText: string, value: string) {
+  if (placeholderText === words("resources.filters.resource.agent.placeholder")) {
+    await userEvent.click(
+      within(screen.getByRole("tabpanel")).getByRole("button", {
+        name: words("resources.filters.resource.agent.selectInfoLabel"),
+      })
+    );
+  }
+
+  const input = await screen.findByPlaceholderText(placeholderText);
+  await userEvent.type(input, `${value}{enter}`);
+}
+
+describe("ResourcesPage", () => {
+  const server = setupTestServer();
+  const queryLink = graphql.link("/api/v2/graphql");
+
+  beforeAll(() => server.listen());
+  afterEach(() => server.resetHandlers());
+  afterAll(() => server.close());
+
+  beforeEach(() => {
+    server.use(agentsMock, serviceCatalogMock);
+  });
+
+  test("shows loading state then empty table", async () => {
+    server.use(
+      queryLink.query("GetResources", () => HttpResponse.json(createGetResourcesResponse()))
+    );
+
+    setup();
+
+    expect(screen.getByRole("region", { name: "ResourcesPage-Loading" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("generic", { name: "ResourcesPage-Empty" }, { timeout: 5000 })
+    ).toBeInTheDocument();
+
+    await act(async () => {
+      const results = await axe(document.body);
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("shows no Reset Filters button in the empty view with only the default filter", async () => {
+    server.use(
+      queryLink.query("GetResources", () => HttpResponse.json(createGetResourcesResponse()))
+    );
+
+    setup();
+
+    const emptyView = await screen.findByRole("generic", { name: "ResourcesPage-Empty" });
+
+    expect(
+      within(emptyView).queryByRole("button", {
+        name: words("resources.filters.active.resetFilters"),
+      })
+    ).not.toBeInTheDocument();
+  });
+
+  test("resets a filter that leaves no results from the empty view", async () => {
+    server.use(
+      queryLink.query("GetResources", ({ variables }: { variables: GqlVariables }) =>
+        HttpResponse.json(
+          (variables.filter?.agent?.contains ?? []).some((agent) => agent.includes("unknown"))
+            ? createGetResourcesResponse()
+            : { data: gqlFirst3 }
+        )
+      )
+    );
+
+    setup(["/?state.Resources.filter.agent[0]=unknown"]);
+
+    const emptyView = await screen.findByRole("generic", { name: "ResourcesPage-Empty" });
+
+    await userEvent.click(
+      within(emptyView).getByRole("button", {
+        name: words("resources.filters.active.resetFilters"),
+      })
+    );
+
+    expect(await screen.findAllByLabelText("Resource Table Row")).toHaveLength(3);
+
+    await act(async () => {
+      const results = await axe(document.body);
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("shows error view when the request fails", async () => {
+    server.use(http.post("/api/v2/graphql", () => new HttpResponse(null, { status: 500 })));
+
+    setup();
+
+    expect(screen.getByRole("region", { name: "ResourcesPage-Loading" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: words("resources") })).toBeVisible();
+    expect(await screen.findByRole("region", { name: "ResourcesPage-Error" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: words("resources") })).toBeVisible();
+
+    await act(async () => {
+      const results = await axe(document.body);
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("shows success table", async () => {
+    server.use(queryLink.query("GetResources", () => HttpResponse.json({ data: gqlFull })));
+
+    setup();
+
+    expect(await screen.findByRole("grid", { name: "ResourcesPage-Success" })).toBeInTheDocument();
+
+    await act(async () => {
+      const results = await axe(document.body);
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("shows sorting buttons for sortable columns", async () => {
+    server.use(queryLink.query("GetResources", () => HttpResponse.json({ data: gqlFull })));
+
+    setup();
+
+    const table = await screen.findByRole("grid", { name: "ResourcesPage-Success" });
+
+    expect(within(table).getByRole("button", { name: words("type") })).toBeVisible();
+    expect(within(table).getByRole("button", { name: words("agent") })).toBeVisible();
+    expect(within(table).getByRole("button", { name: words("value") })).toBeVisible();
+    expect(within(table).getByRole("button", { name: "Sort by status fields" })).toBeVisible();
+
+    await act(async () => {
+      const results = await axe(document.body);
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("sets sorting parameters correctly on click", async () => {
+    server.use(
+      queryLink.query("GetResources", ({ variables }: { variables: GqlVariables }) => {
+        if (variables.orderBy?.[0]?.key === "agent" && variables.orderBy?.[0]?.order === "asc") {
+          return HttpResponse.json({
+            data: toGqlResponse(
+              { ...BASE_DATA, resources: { ...BASE_DATA.resources, ...ALL_EDGES.reverse() } },
+              TOTAL_COUNT
+            ),
+          });
+        }
+
+        return HttpResponse.json({ data: gqlFull });
+      })
+    );
+
+    setup();
+
+    const rows = await screen.findAllByLabelText("Resource Table Row");
+
+    expect(rows[0]).toHaveTextContent("std::Fileagent2/tmp/file4Show Details");
+    expect(rows[5]).toHaveTextContent("std::Directoryagent2/tmp/dir5Show Details");
+
+    const agentButton = await screen.findByRole("button", { name: "Agent" });
+    await userEvent.click(agentButton);
+
+    const updatedRows = await screen.findAllByLabelText("Resource Table Row");
+
+    expect(updatedRows[0]).toHaveTextContent("std::Directoryagent2/tmp/dir5Show Details");
+    expect(updatedRows[5]).toHaveTextContent("std::Fileagent2/tmp/file4Show Details");
+
+    await act(async () => {
+      const results = await axe(document.body);
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("resets to the first page when sorting changes", async () => {
+    server.use(
+      queryLink.query("GetResources", ({ variables }: { variables: GqlVariables }) =>
+        HttpResponse.json({
+          data: variables.after === "fake-cursor" ? gqlFull : gqlFirstPage(),
+        })
+      )
+    );
+
+    setup();
+
+    const rows = await screen.findAllByLabelText("Resource Table Row");
+    expect(rows).toHaveLength(3);
+
+    const nextPageButton = screen.getAllByLabelText("Go to next page")[0];
+    await userEvent.click(nextPageButton);
+
+    const rowsAfterNextPage = await screen.findAllByLabelText("Resource Table Row");
+    expect(rowsAfterNextPage).toHaveLength(6);
+
+    const typeButton = screen.getByRole("button", { name: "Type" });
+    await userEvent.click(typeButton);
+
+    const rowsAfterTypeSorting = await screen.findAllByLabelText("Resource Table Row");
+    expect(rowsAfterTypeSorting).toHaveLength(3);
+  });
+
+  test("resets to the first page when a filter changes", async () => {
+    server.use(
+      queryLink.query("GetResources", ({ variables }: { variables: GqlVariables }) => {
+        const hasAgent = (variables.filter?.agent?.contains ?? []).includes("agent2");
+
+        if (variables.after === "fake-cursor" && !hasAgent) {
+          return HttpResponse.json({ data: gqlFull });
+        }
+
+        if (hasAgent) {
+          return HttpResponse.json({ data: gqlFirst3 });
+        }
+
+        return HttpResponse.json({ data: gqlFirstPage() });
+      })
+    );
+
+    setup();
+
+    const rows = await screen.findAllByLabelText("Resource Table Row");
+    expect(rows).toHaveLength(3);
+
+    const nextPageButton = screen.getAllByLabelText("Go to next page")[0];
+    await userEvent.click(nextPageButton);
+
+    const rowsAfterNextPage = await screen.findAllByLabelText("Resource Table Row");
+    expect(rowsAfterNextPage).toHaveLength(6);
+
+    await openFiltersDrawer();
+
+    await applyResourceFilter(words("resources.filters.resource.agent.placeholder"), "agent2");
+
+    const rowsAfterAgentFilter = await screen.findAllByLabelText("Resource Table Row");
+    expect(rowsAfterAgentFilter).toHaveLength(3);
+  });
+
+  test("filters by all three fields combined", async () => {
+    const agentValue = "agent2";
+    const typeValue = "std::File";
+    const idValue = "std::File[agent2,path=/tmp/file4]";
+
+    server.use(
+      queryLink.query("GetResources", ({ variables }: { variables: GqlVariables }) => {
+        const hasAgent = (variables.filter?.agent?.contains ?? []).some(
+          (v) => v.replace(/%/g, "") === agentValue
+        );
+        const hasType = (variables.filter?.resourceType?.contains ?? []).some(
+          (v) => v.replace(/%/g, "") === typeValue
+        );
+        const hasId = (variables.filter?.resourceIdValue?.contains ?? []).some(
+          (v) => v.replace(/%/g, "") === idValue
+        );
+
+        return HttpResponse.json({ data: hasAgent && hasType && hasId ? gqlFirst3 : gqlFull });
+      })
+    );
+
+    setup();
+
+    const rows = await screen.findAllByLabelText("Resource Table Row");
+    expect(rows).toHaveLength(6);
+
+    await openFiltersDrawer();
+
+    await applyResourceFilter(words("resources.filters.resource.agent.placeholder"), agentValue);
+    await applyResourceFilter(words("resources.filters.resource.type.placeholder"), typeValue);
+
+    const idInput = await screen.findByPlaceholderText(
+      words("resources.filters.resource.value.placeholder")
+    );
+
+    await userEvent.click(idInput);
+    await userEvent.paste(idValue);
+    await userEvent.keyboard("{enter}");
+
+    const rowsAfterFiltering = await screen.findAllByLabelText("Resource Table Row");
+    expect(rowsAfterFiltering).toHaveLength(3);
+
+    await act(async () => {
+      const results = await axe(document.body);
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("reset filters restores default orphan filter", async () => {
+    server.use(
+      queryLink.query("GetResources", ({ variables }: { variables: GqlVariables }) =>
+        HttpResponse.json({
+          data: variables.filter?.isOrphan === false ? gqlFirst3 : gqlFull,
+        })
+      )
+    );
+
+    setup();
+
+    const rows = await screen.findAllByLabelText("Resource Table Row");
+    expect(rows).toHaveLength(3);
+
+    await openFiltersDrawer();
+
+    await userEvent.click(screen.getByLabelText("Close !orphaned"));
+    const rowsWithoutOrphanFilter = await screen.findAllByLabelText("Resource Table Row");
+    expect(rowsWithoutOrphanFilter).toHaveLength(6);
+
+    const resetFiltersButton = await screen.findByRole("button", {
+      name: words("resources.filters.active.resetFilters"),
+    });
+    await userEvent.click(resetFiltersButton);
+
+    const rowsAfterReset = await screen.findAllByLabelText("Resource Table Row");
+    expect(rowsAfterReset).toHaveLength(3);
+
+    await act(async () => {
+      const results = await axe(document.body);
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("active filter count badge increments when filters are applied", async () => {
+    server.use(queryLink.query("GetResources", () => HttpResponse.json({ data: gqlFull })));
+
+    setup();
+
+    await screen.findByRole("grid", { name: "ResourcesPage-Success" });
+
+    await openFiltersDrawer();
+
+    expect(screen.getByRole("button", { name: /^\d*\s*Filters$/ })).toHaveTextContent("1");
+
+    await applyResourceFilter(words("resources.filters.resource.agent.placeholder"), "agent2");
+
+    expect(screen.getByRole("button", { name: /^\d*\s*Filters$/ })).toHaveTextContent("2");
+
+    await applyResourceFilter(words("resources.filters.resource.type.placeholder"), "std::File");
+
+    expect(screen.getByRole("button", { name: /^\d*\s*Filters$/ })).toHaveTextContent("3");
+  });
+
+  test("agent filter dropdown shows options fetched from the API", async () => {
+    server.use(queryLink.query("GetResources", () => HttpResponse.json({ data: gqlFull })));
+
+    setup();
+
+    await screen.findByRole("grid", { name: "ResourcesPage-Success" });
+
+    await openFiltersDrawer();
+
+    const agentInput = await screen.findByPlaceholderText(
+      words("resources.filters.resource.agent.selectPlaceholder")
+    );
+    await userEvent.click(agentInput);
+
+    expect(screen.getByRole("option", { name: "aws" })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "bru-23-r321" })).toBeInTheDocument();
+  });
+
+  test("shows deploy summary bar", async () => {
+    server.use(queryLink.query("GetResources", () => HttpResponse.json({ data: gqlFull })));
+
+    setup();
+
+    await screen.findByRole("grid", { name: "ResourcesPage-Success" });
+
+    const legendBars = await screen.findAllByRole("generic", {
+      name: words("resources.compoundStateSummary.title"),
+    });
+    expect(legendBars.length).toBeGreaterThan(0);
+
+    await act(async () => {
+      const results = await axe(document.body);
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("shows deploying count label when resources are deploying", async () => {
+    server.use(
+      queryLink.query("GetResources", () =>
+        HttpResponse.json({
+          data: toGqlResponse({
+            ...BASE_DATA,
+            resourceSummary: createMockResourceSummary({ isDeploying: { true: 3, false: 3 } }),
+          }),
+        })
+      )
+    );
+
+    setup();
+
+    await screen.findByRole("grid", { name: "ResourcesPage-Success" });
+
+    const label = screen.getByTestId("deploying-label");
+
+    expect(label).toHaveTextContent("3");
+  });
+
+  test("clicking the deploying label toggles the isDeploying filter on and off", async () => {
+    let lastVariables: GqlVariables | undefined;
+
+    server.use(
+      queryLink.query("GetResources", ({ variables }: { variables: GqlVariables }) => {
+        lastVariables = variables;
+
+        return HttpResponse.json({
+          data: toGqlResponse({
+            ...BASE_DATA,
+            resourceSummary: createMockResourceSummary({ isDeploying: { true: 3, false: 3 } }),
+          }),
+        });
+      })
+    );
+
+    setup();
+
+    await screen.findByRole("grid", { name: "ResourcesPage-Success" });
+
+    await userEvent.click(within(screen.getByTestId("deploying-label")).getByRole("button"));
+    await waitFor(() => expect(lastVariables?.filter?.isDeploying).toBe(true));
+
+    await userEvent.click(within(screen.getByTestId("deploying-label")).getByRole("button"));
+    await waitFor(() => expect(lastVariables?.filter?.isDeploying).toBeUndefined());
+  });
+
+  test("clicking a summary bar segment toggles its status filter on and off", async () => {
+    let lastVariables: GqlVariables | undefined;
+
+    server.use(
+      queryLink.query("GetResources", ({ variables }: { variables: GqlVariables }) => {
+        lastVariables = variables;
+
+        return HttpResponse.json({ data: gqlFull });
+      })
+    );
+
+    setup();
+
+    await screen.findByRole("grid", { name: "ResourcesPage-Success" });
+
+    const getSegment = () => screen.getByRole("button", { name: "LegendItem-compliant" });
+
+    expect(getSegment()).toHaveAttribute("aria-pressed", "false");
+
+    await userEvent.click(getSegment());
+    await waitFor(() =>
+      expect(lastVariables?.filter?.compliance).toEqual(
+        mapStatusToGraphQLFilter(["compliant"]).compliance
+      )
+    );
+    expect(getSegment()).toHaveAttribute("aria-pressed", "true");
+
+    await userEvent.click(getSegment());
+    await waitFor(() => expect(lastVariables?.filter?.compliance).toBeUndefined());
+    expect(getSegment()).toHaveAttribute("aria-pressed", "false");
+  });
+
+  test("deploying label is not clickable when nothing is deploying", async () => {
+    server.use(
+      queryLink.query("GetResources", () =>
+        HttpResponse.json({
+          data: toGqlResponse({
+            ...BASE_DATA,
+            resourceSummary: createMockResourceSummary({ isDeploying: { true: 0, false: 6 } }),
+          }),
+        })
+      )
+    );
+
+    setup();
+
+    await screen.findByRole("grid", { name: "ResourcesPage-Success" });
+
+    // Without an onClick, PatternFly renders the label as plain content, not a button
+    expect(
+      within(screen.getByTestId("deploying-label")).queryByRole("button")
+    ).not.toBeInTheDocument();
+  });
+
+  test("toolbar stays visible and updates after navigating to next page", async () => {
+    server.use(
+      queryLink.query("GetResources", ({ variables }: { variables: GqlVariables }) => {
+        if (variables.after === "fake-cursor") {
+          return HttpResponse.json({ data: gqlUpdatedSummary });
+        }
+
+        return HttpResponse.json({
+          data: toGqlResponse(BASE_DATA, TOTAL_COUNT, {
+            hasNextPage: true,
+            endCursor: "fake-cursor",
+            hasPreviousPage: false,
+            startCursor: "",
+          }),
+        });
+      })
+    );
+
+    setup(["/resources?pageSize=20"]);
+
+    await screen.findByRole("grid", { name: "ResourcesPage-Success" });
+
+    const compliantLegendItem = screen.getByRole("button", { name: "LegendItem-compliant" });
+    expect(compliantLegendItem).toHaveAttribute("data-value", "3");
+
+    const nextPageButton = screen.getAllByRole("button", { name: "Go to next page" })[0];
+    await userEvent.click(nextPageButton);
+
+    const legendBars = await screen.findAllByRole("generic", {
+      name: words("resources.compoundStateSummary.title"),
+    });
+    expect(legendBars[0]).toBeVisible();
+
+    const deployButton = screen.getByRole("button", {
+      name: words("resources.compoundStateSummary.deploy"),
+    });
+    expect(deployButton).toBeVisible();
+
+    const deployToggle = screen.getByRole("button", {
+      name: words("resources.resourceActions.toggle"),
+    });
+    expect(deployToggle).toBeVisible();
+
+    expect(screen.getByRole("navigation", { name: "top-Pagination" })).toBeVisible();
+    expect(screen.getByRole("navigation", { name: "bottom-Pagination" })).toBeInTheDocument();
+
+    const compliantLegendItemAfterActions = await screen.findByRole("button", {
+      name: "LegendItem-compliant",
+    });
+    expect(compliantLegendItemAfterActions).toHaveAttribute("data-value", "4");
+
+    await act(async () => {
+      const results = await axe(document.body);
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("toolbar updates when data is auto-refreshed", async () => {
+    let callCount = 0;
+
+    server.use(
+      queryLink.query("GetResources", () => {
+        callCount++;
+
+        return HttpResponse.json({ data: callCount > 1 ? gqlUpdatedSummary : gqlFull });
+      })
+    );
+
+    setup();
+
+    await screen.findByRole("grid", { name: "ResourcesPage-Success" });
+
+    const complianceLegendBar = screen.getByTestId("legend-bar-compliance");
+    const compliantLegendItem = within(complianceLegendBar).getByRole("button", {
+      name: "LegendItem-compliant",
+    });
+    expect(compliantLegendItem).toHaveAttribute("data-value", "3");
+
+    await act(async () => {
+      await testClient.refetchQueries();
+    });
+
+    await waitFor(() => {
+      expect(compliantLegendItem).toHaveAttribute("data-value", "4");
+    });
+
+    await act(async () => {
+      const results = await axe(document.body);
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("deploy confirms against the filtered scope and fires a filtered deploy", async () => {
+    let body: unknown = {};
+
+    server.use(
+      queryLink.query("GetResources", () => HttpResponse.json({ data: gqlFull })),
+      http.post("/api/v2/deploy_filtered", async ({ request }) => {
+        body = await request.json();
+
+        return HttpResponse.json({});
+      })
+    );
+
+    setup();
+
+    await screen.findByRole("grid", { name: "ResourcesPage-Success" });
+
+    await userEvent.click(
+      screen.getByRole("button", { name: words("resources.compoundStateSummary.deploy") })
+    );
+
+    const dialog = await screen.findByRole("dialog");
+    await userEvent.click(
+      within(dialog).getByRole("button", { name: words("resources.compoundStateSummary.deploy") })
+    );
+
+    await waitFor(() =>
+      expect(body).toEqual({
+        filter: { isOrphan: false },
+        agent_trigger_method: "push_incremental_deploy",
+      })
+    );
+
+    await act(async () => {
+      const results = await axe(document.body);
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("repair from the menu confirms and fires a filtered full deploy", async () => {
+    let body: unknown = {};
+
+    server.use(
+      queryLink.query("GetResources", () => HttpResponse.json({ data: gqlFull })),
+      http.post("/api/v2/deploy_filtered", async ({ request }) => {
+        body = await request.json();
+
+        return HttpResponse.json({});
+      })
+    );
+
+    setup();
+
+    await screen.findByRole("grid", { name: "ResourcesPage-Success" });
+
+    await userEvent.click(
+      screen.getByRole("button", { name: words("resources.resourceActions.toggle") })
+    );
+    await userEvent.click(
+      screen.getByRole("menuitem", {
+        name: new RegExp(words("resources.compoundStateSummary.repair"), "i"),
+      })
+    );
+
+    const dialog = await screen.findByRole("dialog");
+    await userEvent.click(
+      within(dialog).getByRole("button", { name: words("resources.compoundStateSummary.repair") })
+    );
+
+    await waitFor(() =>
+      expect(body).toEqual({
+        filter: { isOrphan: false },
+        agent_trigger_method: "push_full_deploy",
+      })
+    );
+
+    await act(async () => {
+      const results = await axe(document.body);
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("deploy actions are disabled when environment is halted", async () => {
+    server.use(queryLink.query("GetResources", () => HttpResponse.json({ data: gqlFull })));
+
+    setup(undefined, true);
+
+    await screen.findByRole("grid", { name: "ResourcesPage-Success" });
+
+    expect(
+      screen.getByRole("button", { name: words("resources.compoundStateSummary.deploy") })
+    ).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: words("resources.resourceActions.toggle") })
+    ).toBeDisabled();
+
+    await act(async () => {
+      const results = await axe(document.body);
+      expect(results).toHaveNoViolations();
+    });
+  });
+});
