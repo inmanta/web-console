@@ -19,8 +19,8 @@ interface Props {
  *
  * @Props {Props} - Component props.
  *  @prop {string[]} states - The lifecycle state names offered by the state filter.
- *  @prop {string} idColumnName - The name of the table's first column, used as the id filter's label.
- *  @prop {boolean} hasServiceIdentity - Whether the service has a service identity, which the id filter also matches.
+ *  @prop {string} idColumnName - The name of the table's first column: the id filter's label and its active-filter group title.
+ *  @prop {boolean} hasServiceIdentity - Whether the service has a service identity; the id filter's placeholder then names the column too.
  *  @prop {() => void} onClose - Callback executed when the filter drawer should be closed.
  *
  * @returns {React.ReactElement} The rendered filter widget.
