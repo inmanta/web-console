@@ -1,3 +1,4 @@
+import React from "react";
 import { Flex, FlexItem, Content, Icon, ListItem, List, Popover } from "@patternfly/react-core";
 import { UnlinkIcon, ClockIcon, CubesIcon } from "@patternfly/react-icons";
 import { Resource, words } from "@inmanta/web-console-core";
@@ -7,7 +8,6 @@ import {
   statusMapping,
 } from "@inmanta/web-console-ui/Components/CompoundResourceStatus";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
-import { ResourceRow } from "./ResourcesTableRow";
 
 const COMPOUND_STATE_KEYS: (keyof Resource.CompoundStateSummary)[] = [
   "blocked",
@@ -17,12 +17,12 @@ const COMPOUND_STATE_KEYS: (keyof Resource.CompoundStateSummary)[] = [
 
 const StatusListItem = ({
   compoundStateKey,
-  row,
+  status,
 }: {
   compoundStateKey: keyof Resource.CompoundStateSummary;
-  row: ResourceRow;
+  status: Resource.ResourceState;
 }) => {
-  const state = row.status[compoundStateKey];
+  const state = status[compoundStateKey];
 
   return (
     <ListItem
@@ -72,8 +72,24 @@ const LastDeployedItem = ({ lastHandlerRunAt }: { lastHandlerRunAt?: string | nu
   </ListItem>
 );
 
-export const ResourceStateInfo = ({ row }: { row: ResourceRow }) => {
-  if (row.status.isOrphan) {
+interface Props {
+  status: Resource.ResourceState;
+  requiresLength: number;
+}
+
+/**
+ * The state of a resource spelled out: its blocked, compliance and last handler run state, when it
+ * last deployed, how many requirements it has and whether it is deploying. An orphan only shows
+ * that it is one and when it last deployed.
+ *
+ * @props {Props} props - The props of the component.
+ *  @prop {Resource.ResourceState} status - The state of the resource.
+ *  @prop {number} requiresLength - The number of resources this resource requires.
+ *
+ * @returns {React.FC<Props>} The list of state details.
+ */
+export const ResourceStateInfo: React.FC<Props> = ({ status, requiresLength }) => {
+  if (status.isOrphan) {
     return (
       <List isPlain>
         <ListItem
@@ -86,7 +102,7 @@ export const ResourceStateInfo = ({ row }: { row: ResourceRow }) => {
         >
           <Content>{words("resources.popover.orphan")}</Content>
         </ListItem>
-        <LastDeployedItem lastHandlerRunAt={row.status.lastHandlerRunAt} />
+        <LastDeployedItem lastHandlerRunAt={status.lastHandlerRunAt} />
       </List>
     );
   }
@@ -94,10 +110,14 @@ export const ResourceStateInfo = ({ row }: { row: ResourceRow }) => {
   return (
     <List isPlain>
       {COMPOUND_STATE_KEYS.map((compoundStateKey) => (
-        <StatusListItem key={compoundStateKey} compoundStateKey={compoundStateKey} row={row} />
+        <StatusListItem
+          key={compoundStateKey}
+          compoundStateKey={compoundStateKey}
+          status={status}
+        />
       ))}
 
-      <LastDeployedItem lastHandlerRunAt={row.status.lastHandlerRunAt} />
+      <LastDeployedItem lastHandlerRunAt={status.lastHandlerRunAt} />
 
       <ListItem
         icon={
@@ -108,14 +128,14 @@ export const ResourceStateInfo = ({ row }: { row: ResourceRow }) => {
         style={{ alignItems: "flex-end" }}
       >
         <Content>
-          {row.requiresLength}{" "}
-          {row.requiresLength === 1
+          {requiresLength}{" "}
+          {requiresLength === 1
             ? words("resources.popover.requirement")
             : words("resources.popover.requirements")}
         </Content>
       </ListItem>
 
-      {row.status.isDeploying && (
+      {status.isDeploying && (
         <Flex alignItems={{ default: "alignItemsCenter" }} gap={{ default: "gapSm" }}>
           <FlexItem style={{ margin: "0px 5px", display: "inline-flex" }}>
             <BlinkingDot $size={10} />

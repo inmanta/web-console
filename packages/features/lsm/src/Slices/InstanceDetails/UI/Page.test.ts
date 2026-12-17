@@ -13,6 +13,7 @@ import {
   defaultServer,
   errorServerHistory,
   errorServerInstance,
+  instanceResource,
   loadingServer,
   serverWithDocumentation,
   serverWithMultipleDocumentation,
@@ -444,21 +445,23 @@ describe("ServiceInstanceDetailsPage", () => {
     expect(screen.getByText("1 / 1")).toBeVisible();
     expect(screen.getByLabelText("LegendItem-deployed")).toHaveTextContent("1");
 
-    expect(screen.getByText("Resource")).toBeVisible();
-    expect(screen.getByText("State")).toBeVisible();
+    expect(screen.getByRole("columnheader", { name: "Resource" })).toBeVisible();
+    expect(screen.getByRole("columnheader", { name: "Status" })).toBeVisible();
 
-    expect(screen.getByTestId("Status-deployed")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Show status details" })).toBeVisible();
 
-    expect(screen.getByText("hello[world,v=42]")).toBeVisible();
+    expect(screen.getByText(instanceResource.resourceId)).toBeVisible();
 
     await userEvent.click(screen.getAllByLabelText("History-Row")[1]);
 
     expect(screen.queryByText("Latest Version")).toBeNull();
     expect(screen.getByRole("tab", { name: "resources-content" })).toBeDisabled();
 
-    expect(screen.getByTestId("Status-deployed")).not.toBeVisible();
+    expect(
+      screen.getByRole("button", { name: "Show status details", hidden: true })
+    ).not.toBeVisible();
 
-    expect(screen.getByText("hello[world,v=42]")).not.toBeVisible();
+    expect(screen.getByText(instanceResource.resourceId)).not.toBeVisible();
 
     await userEvent.click(screen.getAllByLabelText("History-Row")[0]);
 

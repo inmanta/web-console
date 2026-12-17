@@ -1,6 +1,7 @@
 import { UseInfiniteQueryResult, UseQueryResult } from "@tanstack/react-query";
 import { screen } from "@testing-library/react";
-import { ServiceInstanceModel, ServiceModel } from "@inmanta/web-console-core";
+import { userEvent } from "@testing-library/user-event";
+import { ServiceInstanceModel, ServiceModel, words } from "@inmanta/web-console-core";
 import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
 import { InstanceDetailsContext } from "../../Core/Context";
 import { instanceData } from "../../Test/mockData";
@@ -8,7 +9,7 @@ import {
   errorServerInstance,
   emptyResourcesServer,
   defaultServer,
-  versionErrorResourceServerInstance,
+  instanceResource,
 } from "../../Test/mockServer";
 import { renderWithInstanceDetailsSetup } from "../../Test/testSetup";
 import { ResourcesTabContent } from "./ResourcesTabContent";
@@ -40,14 +41,21 @@ it("should render error view correctly", async () => {
   server.close();
 });
 
-it("in case of version conflict, should render loading view correctly", async () => {
-  const server = versionErrorResourceServerInstance;
+it("should render the resources with their state", async () => {
+  const server = defaultServer;
 
   server.listen();
 
   setup(instanceData);
 
-  expect(await screen.findByLabelText("Resources-Loading")).toBeVisible();
+  expect(await screen.findByText(instanceResource.resourceId)).toBeVisible();
+  expect(screen.getByRole("columnheader", { name: words("status") })).toBeVisible();
+
+  await userEvent.click(
+    screen.getByRole("button", { name: words("resources.button.statusDetails") })
+  );
+
+  expect(await screen.findByText(words("resources.popover.title"))).toBeVisible();
 
   server.close();
 });

@@ -1,60 +1,45 @@
 import React from "react";
 import { Table, Tbody, Td, Th, Thead, Tr } from "@patternfly/react-table";
-import { InstanceResourceModel } from "@inmanta/web-console-core";
+import { Resource, words } from "@inmanta/web-console-core";
 import { ResourceLink } from "@inmanta/web-console-ui/Components/ResourceLink";
-import {
-  labelColorConfig,
-  ResourceStatusLabel,
-} from "@inmanta/web-console-ui/Components/ResourceStatus";
-import { getResourceIdFromResourceVersionId } from "@inmanta/web-console-ui/Utils";
+import { ResourceStateIcons } from "@inmanta/web-console-ui/Components/ResourceStateIcons";
 
 interface Props {
-  resources: InstanceResourceModel[];
+  resources: Resource.Resource[];
   "aria-label"?: string;
   id?: string;
 }
 
-export const ResourceTable: React.FC<Props> = ({ resources, id, ...props }) => {
-  const columns = ["Resource", "State"];
-  const rows = resources.map((resource) => {
-    const resourceId = getResourceIdFromResourceVersionId(resource.resource_id);
-
-    return {
-      cells: [
-        {
-          title: <ResourceLink resourceId={resourceId} />,
-        },
-        {
-          title: (
-            <ResourceStatusLabel
-              status={labelColorConfig[resource.resource_state]}
-              label={resource.resource_state}
-            />
-          ),
-        },
-      ],
-      key: resourceId,
-    };
-  });
-
-  return (
-    <Table aria-label={props["aria-label"]} variant="compact">
-      <Thead id={id ? `resource-table-header-${id}` : undefined}>
-        <Tr>
-          {columns.map((col) => (
-            <Th key={col}>{col}</Th>
-          ))}
+/**
+ * The resources of a service instance, each with a link to its details and its state, shown the
+ * same way as on the Resources page.
+ *
+ * @props {Props} props - The props of the component.
+ *  @prop {Resource.Resource[]} resources - The resources to show.
+ *  @prop {string} [aria-label] - The aria-label of the table.
+ *  @prop {string} [id] - Suffix of the header's id.
+ *
+ * @returns {React.FC<Props>} The resource table.
+ */
+export const ResourceTable: React.FC<Props> = ({ resources, id, ...props }) => (
+  <Table aria-label={props["aria-label"]} variant="compact">
+    <Thead id={id ? `resource-table-header-${id}` : undefined}>
+      <Tr>
+        <Th>{words("resource")}</Th>
+        <Th>{words("status")}</Th>
+      </Tr>
+    </Thead>
+    <Tbody>
+      {resources.map((resource) => (
+        <Tr key={resource.resourceId} isStriped={resource.state.isOrphan}>
+          <Td dataLabel={words("resource")}>
+            <ResourceLink resourceId={resource.resourceId} />
+          </Td>
+          <Td dataLabel={words("status")}>
+            <ResourceStateIcons status={resource.state} requiresLength={resource.requiresLength} />
+          </Td>
         </Tr>
-      </Thead>
-      <Tbody>
-        {rows.map((row) => (
-          <Tr key={row.key}>
-            {row.cells.map((cell, index) => (
-              <Td key={`${row.key}${index}`}>{cell.title}</Td>
-            ))}
-          </Tr>
-        ))}
-      </Tbody>
-    </Table>
-  );
-};
+      ))}
+    </Tbody>
+  </Table>
+);
