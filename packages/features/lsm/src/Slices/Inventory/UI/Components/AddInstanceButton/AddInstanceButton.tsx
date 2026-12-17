@@ -1,0 +1,107 @@
+import React, { useContext, useState } from "react";
+import {
+  ButtonVariant,
+  Dropdown,
+  DropdownList,
+  MenuToggle,
+  MenuToggleElement,
+} from "@patternfly/react-core";
+import { PlusIcon } from "@patternfly/react-icons";
+import { words } from "@inmanta/web-console-core";
+import { DependencyContext, useVisibleLinkActions } from "@inmanta/web-console-core/Dependency";
+import {
+  DropdownItemLink,
+  Link,
+  MenuToggleActionLink,
+} from "@inmanta/web-console-ui/Components/Link";
+
+interface Props {
+  serviceName: string;
+}
+
+/**
+ * The AddInstanceButton component for the Service Inventory page.
+ *
+ * Renders the "Add instance" action. When features contribute other ways to add an instance
+ * (the `inventory.addInstance.actions` extension point, e.g. the composer), it is a split button
+ * that combines the plain create route with a dropdown offering those; otherwise it is a plain
+ * button linking to the create route.
+ *
+ * @Props {Props} - Component props.
+ *  @prop {string} serviceName - The name of the service, used to build the create routes.
+ *
+ * @returns {React.ReactElement} The rendered add-instance action.
+ */
+export const AddInstanceButton: React.FC<Props> = ({ serviceName }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const { routeManager } = useContext(DependencyContext);
+
+  const actions = useVisibleLinkActions("inventory.addInstance.actions");
+  const context = { service: serviceName };
+
+  const onToggleClick = () => {
+    setIsOpen(!isOpen);
+  };
+
+  const toggleMenu = (ref: React.Ref<MenuToggleElement>) => (
+    <MenuToggle
+      ref={ref}
+      variant="secondary"
+      isExpanded={isOpen}
+      onClick={onToggleClick}
+      splitButtonItems={[
+        <MenuToggleActionLink
+          key="main-action"
+          pathname={routeManager.getUrl("CreateInstance", {
+            service: serviceName,
+          })}
+          id="add-instance-button"
+        >
+          <PlusIcon /> {words("inventory.addInstance.button")}
+        </MenuToggleActionLink>,
+      ]}
+      aria-label="AddInstanceToggle"
+    />
+  );
+
+  if (actions.length === 0) {
+    return (
+      <Link
+        pathname={routeManager.getUrl("CreateInstance", {
+          service: serviceName,
+        })}
+        buttonVariant={ButtonVariant.primary}
+        icon={<PlusIcon />}
+        id="add-instance-button"
+      >
+        {words("inventory.addInstance.button")}
+      </Link>
+    );
+  }
+
+  return (
+    <Dropdown
+      isOpen={isOpen}
+      toggle={toggleMenu}
+      onOpenChange={(isOpen: boolean) => setIsOpen(isOpen)}
+    >
+      <DropdownList>
+        {actions.map(({ id, getLabel, icon: Icon, getUrl, isDisabled }) => {
+          const disabled = isDisabled?.(context) ?? false;
+
+          return (
+            <DropdownItemLink
+              key={id}
+              id={id}
+              pathname={getUrl(routeManager, context)}
+              icon={<Icon />}
+              isDisabled={disabled}
+            >
+              {getLabel()}
+            </DropdownItemLink>
+          );
+        })}
+      </DropdownList>
+    </Dropdown>
+  );
+};

@@ -1,0 +1,80 @@
+import { UseInfiniteQueryResult, UseQueryResult } from "@tanstack/react-query";
+import { screen } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { ServiceModel } from "@inmanta/web-console-core";
+import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
+import { historyData } from "@inmanta/web-console-test-utils/Data/instanceHistory";
+import { InstanceDetailsContext } from "../../../Core/Context";
+import { instanceData } from "../../../Test/mockData";
+import { renderWithInstanceDetailsSetup } from "../../../Test/testSetup";
+import { HistorySection } from "./HistorySection";
+
+const setup = (hasNextPage: boolean, hasPreviousPage: boolean) => {
+  const fetchNextPage = vi.fn();
+  const fetchPreviousPage = vi.fn();
+
+  renderWithInstanceDetailsSetup(
+    <InstanceDetailsContext.Provider
+      value={{
+        instance: instanceData,
+        logsQuery: {
+          data: historyData,
+          hasNextPage,
+          hasPreviousPage,
+          fetchNextPage,
+          fetchPreviousPage,
+          isLoading: false,
+          isError: false,
+          isSuccess: true,
+        } as unknown as UseInfiniteQueryResult<InstanceLog[], Error>,
+        serviceModelQuery: {} as UseQueryResult<ServiceModel, Error>,
+      }}
+    >
+      <HistorySection />
+    </InstanceDetailsContext.Provider>
+  );
+
+  return {
+    fetchNextPage,
+    fetchPreviousPage,
+  };
+};
+
+describe("HistorySection infinite query", () => {
+  it("should render", () => {
+    setup(false, false);
+
+    expect(screen.getByRole("grid", { name: "VersionHistoryTable" })).toBeInTheDocument();
+
+    const buttonPrevious = screen.queryByRole("button", {
+      name: "Load previous",
+    });
+    const buttonNext = screen.queryByRole("button", { name: "Load next" });
+
+    expect(buttonPrevious).toBeNull();
+    expect(buttonNext).toBeNull();
+  });
+
+  it("should render with functional button to fetch newer versions", async () => {
+    const { fetchPreviousPage } = setup(false, true);
+
+    const button = screen.getByRole("button", { name: "Load next" });
+
+    expect(button).toBeInTheDocument();
+
+    await userEvent.click(button);
+
+    expect(fetchPreviousPage).toHaveBeenCalled();
+  });
+
+  it("should render with functional button to fetch previous versions", async () => {
+    const { fetchNextPage } = setup(true, false);
+
+    const button = screen.getByRole("button", { name: "Load previous" });
+
+    expect(button).toBeInTheDocument();
+
+    await userEvent.click(button);
+    expect(fetchNextPage).toHaveBeenCalled();
+  });
+});

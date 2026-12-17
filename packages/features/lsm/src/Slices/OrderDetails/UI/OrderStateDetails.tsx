@@ -1,0 +1,89 @@
+import React, { useContext } from "react";
+import {
+  Card,
+  CardBody,
+  DescriptionList,
+  DescriptionListDescription,
+  DescriptionListGroup,
+  DescriptionListTerm,
+  Label,
+} from "@patternfly/react-core";
+import { InfoAltIcon } from "@patternfly/react-icons";
+import styled from "styled-components";
+import { words } from "@inmanta/web-console-core";
+import { DependencyContext } from "@inmanta/web-console-core/Dependency";
+import { ServiceOrderItemStatus } from "@inmanta/web-console-core/Domain/serviceOrderModel";
+import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
+
+interface Props {
+  state: ServiceOrderItemStatus;
+}
+
+/**
+ * OrderStateDetails component.
+ *
+ * It will display the information about the ServiceOrderItem conditionally,
+ * depending on the properties made available in the data.
+ * It also contains a link to the compile report if present.
+ *
+ * (Compile reports are only available when the ServiceOrderItem has either failed or completed)
+ *
+ * @param state ServiceOrderItemStatus
+ * @returns ReactNode
+ */
+export const OrderStateDetails: React.FC<Props> = ({ state }) => {
+  const { routeManager } = useContext(DependencyContext);
+  const compileReportId = routeManager.has("CompileDetails") ? state.validation_compile_id : null;
+
+  if (!state.failure_type && !state.reason && !compileReportId) {
+    return (
+      <Label color="blue" variant="outline" icon={<InfoAltIcon />}>
+        {words("orders.row.empty")}
+      </Label>
+    );
+  }
+
+  return (
+    <Card>
+      <CardBody>
+        <PaddedDescriptionList isHorizontal>
+          {state.failure_type && (
+            <DescriptionListGroup>
+              <DescriptionListTerm>{words("orders.row.failureType")}</DescriptionListTerm>
+              <DescriptionListDescription>{state.failure_type}</DescriptionListDescription>
+            </DescriptionListGroup>
+          )}
+          {state.reason && (
+            <DescriptionListGroup>
+              <DescriptionListTerm>{words("orders.row.reason")}</DescriptionListTerm>
+              <DescriptionListDescription>{state.reason}</DescriptionListDescription>
+            </DescriptionListGroup>
+          )}
+          {compileReportId && (
+            <DescriptionListGroup>
+              <DescriptionListDescription>
+                <NoWrapRouteLink
+                  kind="CompileDetails"
+                  params={{ id: compileReportId }}
+                  fitContent
+                  opensInNewTab
+                >
+                  {words("orders.row.compilerReport")}
+                </NoWrapRouteLink>
+              </DescriptionListDescription>
+            </DescriptionListGroup>
+          )}
+        </PaddedDescriptionList>
+      </CardBody>
+    </Card>
+  );
+};
+
+const PaddedDescriptionList = styled(DescriptionList)`
+  padding-left: 1em;
+  padding-right: 1em;
+`;
+
+const NoWrapRouteLink = styled(RouteLink)`
+  white-space: nowrap;
+`;

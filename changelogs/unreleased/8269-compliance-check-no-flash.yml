@@ -1,0 +1,7 @@
+description: |
+  Switching the dry run report on the Compliance Check page no longer makes the page flash.
+issue-nr: 8269
+change-type: patch
+destination-branches: [master, iso9]
+sections:
+  bugfix: "{{description}}"

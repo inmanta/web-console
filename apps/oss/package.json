@@ -1,0 +1,35 @@
+{
+  "name": "@inmanta/web-console-oss",
+  "private": true,
+  "type": "module",
+  "inmanta": {
+    "edition": "oss"
+  },
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "build:ci": "NODE_OPTIONS=--max-old-space-size=6144 vite build",
+    "tsc": "tsc -b . ../../packages/core/tsconfig.test.json ../../packages/ui/tsconfig.test.json",
+    "test": "vitest --run --config ../../vitest.config.oss.ts"
+  },
+  "dependencies": {
+    "@inmanta/web-console-feature-environment": "workspace:^",
+    "@inmanta/web-console-feature-graphiql": "workspace:^",
+    "@inmanta/web-console-feature-orchestration-engine": "workspace:^",
+    "@inmanta/web-console-feature-resource-manager": "workspace:^",
+    "@inmanta/web-console-feature-user-management": "workspace:^",
+    "@inmanta/web-console-shell": "workspace:^"
+  },
+  "devDependencies": {
+    "@inmanta/web-console-core": "workspace:^",
+    "@inmanta/web-console-test-utils": "workspace:^",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript-7": "npm:typescript@^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-mkcert": "^2.1.0",
+    "vitest": "^5.1.2"
+  }
+}

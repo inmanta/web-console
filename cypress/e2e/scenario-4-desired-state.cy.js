@@ -4,6 +4,28 @@ const { clearEnvironment, forceUpdateEnvironment, selectEnvironment } = environm
 
 const isIso = Cypress.expose("edition") === "iso";
 
+const TEST_RESOURCE_ID = "frontend_model::TestResource[internal,name=default-0001]";
+
+/**
+ * Gets the resource list of the Desired State Compare and Compliance Check pages.
+ */
+const getResourceList = () => cy.get('table[aria-label="Resources"]');
+
+/**
+ * Gets the resource rows of the resource list, the rows that mark whether they are selected.
+ */
+const getResourceListRows = () => getResourceList().find("tr[aria-selected]");
+
+/**
+ * Opens the filter drawer of the resource list and ticks or unticks a status in its status select.
+ */
+const toggleStatusFilter = (statusName) => {
+  cy.contains("button", "Filters").click();
+  cy.get('[aria-label="Status"]').click();
+  cy.contains('[role="option"]', statusName).click();
+  cy.contains("button", "Filters").click();
+};
+
 describe("Scenario 4 Desired State", () => {
   if (isIso) {
     before(() => {
@@ -19,7 +41,7 @@ describe("Scenario 4 Desired State", () => {
 
     if (isIso) {
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#basic-service").contains("Show inventory").click();
+      cy.get("#basic-service").contains("Inventory").click();
       cy.get('[aria-label="ServiceInventory-Empty"]').should("to.be.visible");
 
       // Add an instance and fill form
@@ -42,7 +64,7 @@ describe("Scenario 4 Desired State", () => {
       }).should("to.be.visible");
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#basic-service").contains("Show inventory").click();
+      cy.get("#basic-service").contains("Inventory").click();
 
       // Should show the ServiceInventory-Success Component.
       cy.get('[aria-label="ServiceInventory-Success"]').should("to.be.visible");
@@ -238,6 +260,62 @@ describe("Scenario 4 Desired State", () => {
     cy.get("tbody").eq(1).find('[aria-label="actions-toggle"]').click();
     cy.get('[role="menuitem"]').contains("Compare with selected").click();
     cy.get("h1").eq(0).should("have.text", "Compare");
+
+    if (isIso) {
+      // The two newest versions come from recompiles of the same instance, so they are the same.
+      cy.get('[aria-label="CompareView-Empty"]').should("be.visible");
+
+      // The oldest version is the catalog update without resources, so both resources are added.
+      cy.get("#compare-from-model-version").click();
+      cy.get('[role="option"]')
+        .last()
+        .contains(/^v\d+$/)
+        .invoke("text")
+        .as("FROM_VERSION", { type: "static" });
+      cy.get('[role="option"]').last().click();
+
+      cy.get("@FROM_VERSION").then((fromVersion) => {
+        cy.get("#compare-from-model-version").should(
+          "have.attr",
+          "aria-label",
+          `From version: ${fromVersion}`
+        );
+      });
+
+      cy.contains('th[scope="rowgroup"]', "Added").should("contain", "2");
+      getResourceListRows().should("have.length", 2);
+
+      // The first resource is selected, and its diff has a column per version.
+      getResourceListRows().eq(0).should("have.attr", "aria-selected", "true");
+      cy.contains("h2", "default-0001").should("be.visible");
+      cy.get("@FROM_VERSION").then((fromVersion) => {
+        cy.get("#compare-to-model-version")
+          .invoke("attr", "aria-label")
+          .then((toVersionLabel) => {
+            const toVersion = toVersionLabel.replace("To version: ", "");
+
+            cy.get(`table[aria-label="Attributes of ${TEST_RESOURCE_ID}"]`)
+              .find("thead")
+              .should("contain", fromVersion)
+              .and("contain", toVersion);
+          });
+      });
+
+      // Clicking the other resource shows its diff, with its lists as a line diff.
+      getResourceListRows().contains("lsm::LifecycleTransfer").click();
+      getResourceListRows().eq(1).should("have.attr", "aria-selected", "true");
+      cy.get('table[aria-label^="Attributes of lsm::LifecycleTransfer"]').should("be.visible");
+      cy.get('[aria-label="Changes of resources"]').should("be.visible");
+
+      cy.contains("button", "Previous").click();
+      cy.contains("h2", "default-0001").should("be.visible");
+      getResourceListRows().eq(0).should("have.attr", "aria-selected", "true");
+
+      cy.contains("button", "Next").click();
+      cy.get('table[aria-label^="Attributes of lsm::LifecycleTransfer"]').should("be.visible");
+      getResourceListRows().eq(1).should("have.attr", "aria-selected", "true");
+    }
+
     //go back
     cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Desired State").click();
 
@@ -250,7 +328,7 @@ describe("Scenario 4 Desired State", () => {
 
     cy.get("h1").should("have.text", "Compliance Check");
     cy.get('[aria-label="ReportListSelect"]').contains("No Dry runs exist").should("be.visible");
-    cy.get(".pf-v6-c-button").contains("Perform dry run").click();
+    cy.contains("button", /^Dry run$/).click();
 
     // go back to desired state page
     cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Desired State").click();
@@ -266,12 +344,12 @@ describe("Scenario 4 Desired State", () => {
 
     // Expect no report to be shown
     cy.get('[aria-label="Scope"]').should("not.exist");
-    cy.get('[aria-label="DiffItemList"]').should("not.exist");
+    cy.get('[aria-label="Resources"]').should("not.exist");
 
     cy.get('[aria-label="ReportListSelect"]').contains("No Dry runs exist").should("be.visible");
 
     // perform dry-run
-    cy.get(".pf-v6-c-button").contains("Perform dry run").click();
+    cy.contains("button", /^Dry run$/).click();
 
     // go back to desired state
     cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Desired State").click();
@@ -282,14 +360,38 @@ describe("Scenario 4 Desired State", () => {
     // select again compare with current state
     cy.get('[role="menuitem"]').contains("Compare with current state").click();
 
-    // click on Perform dry run
-    cy.get(".pf-v6-c-button").contains("Perform dry run").click();
+    // click on Dry run
+    cy.contains("button", /^Dry run$/).click();
 
     // click on the dropdown containing the different dry-runs
     cy.get('[aria-label="ReportListSelect"]').click();
 
     // expect it to have 2 options.
     cy.get('[aria-label="ReportList"]').find("li").should("have.length", 2);
+    cy.get('[aria-label="ReportListSelect"]').click();
+    cy.get('[aria-label="ReportList"]').should("not.exist");
+
+    if (isIso) {
+      // The test resources have nothing to change, so the dry run is compliant.
+      cy.contains("0 resources shown · 2 hidden by status filters", { timeout: 60000 }).should(
+        "be.visible"
+      );
+      cy.get('[aria-label="ComplianceCheck-Compliant"]', { timeout: 60000 })
+        .should("be.visible")
+        .and("contain", "This dry-run is compliant");
+
+      toggleStatusFilter("Unmodified");
+      cy.contains('th[scope="rowgroup"]', "Unmodified").should("contain", "2");
+      getResourceListRows().should("have.length", 2);
+
+      getResourceListRows().contains("default-0001").click();
+      cy.contains("h2", "default-0001").should("be.visible");
+      cy.contains("This resource has not been modified.").should("be.visible");
+
+      toggleStatusFilter("Unmodified");
+      getResourceList().should("not.exist");
+      cy.get('[aria-label="ComplianceCheck-Compliant"]').should("be.visible");
+    }
 
     // go back to Home.
     cy.visit("/console/");

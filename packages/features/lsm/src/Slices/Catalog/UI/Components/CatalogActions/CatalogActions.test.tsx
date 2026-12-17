@@ -1,0 +1,168 @@
+import { act } from "react";
+import { screen, cleanup, waitFor } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { configureAxe } from "jest-axe";
+import { HttpResponse, http } from "msw";
+import { words } from "@inmanta/web-console-core";
+import { defaultAuthContext } from "@inmanta/web-console-core/Auth";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
+import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
+import { CatalogActions } from "./CatalogActions";
+
+const axe = configureAxe({
+  rules: {
+    // disable landmark rules when testing isolated components.
+    region: { enabled: false },
+  },
+});
+
+function setup() {
+  renderWithProviders(<CatalogActions />);
+}
+
+describe("CatalogActions", () => {
+  const server = setupTestServer();
+
+  beforeAll(() => server.listen());
+
+  beforeEach(() => {
+    server.resetHandlers();
+  });
+  afterEach(cleanup);
+
+  afterAll(() => {
+    server.close();
+  });
+
+  test("Given CatalogUpdateButton, when user clicks on button, it should display a modal.", async () => {
+    setup();
+
+    const button = screen.getByRole("button", {
+      name: words("catalog.button.update"),
+    });
+
+    expect(button).toBeVisible();
+
+    await userEvent.click(button);
+
+    expect(await screen.findByText(words("catalog.update.modal.title"))).toBeVisible();
+
+    await act(async () => {
+      const results = await axe(document.body);
+
+      expect(results).toHaveNoViolations();
+    });
+  });
+
+  test("Given CatalogUpdateButton, when user cancels the modal, it should not fire the API call and close the modal.", async () => {
+    server.use(
+      http.post("/lsm/v1/exporter/export_service_definition", () => {
+        return HttpResponse.json({ status: 200 });
+      })
+    );
+
+    setup();
+
+    const button = screen.getByRole("button", {
+      name: words("catalog.button.update"),
+    });
+
+    await userEvent.click(button);
+
+    const cancelButton = await screen.findByText(words("no"));
+
+    expect(cancelButton).toBeVisible();
+
+    await act(async () => {
+      const results = await axe(document.body);
+
+      expect(results).toHaveNoViolations();
+    });
+
+    await userEvent.click(cancelButton);
+
+    expect(await screen.queryByText(words("catalog.update.success"))).toBeNull();
+  });
+
+  test("Given CatalogUpdateButton, when user confirms update, it should fire the API call, if success, show a toaster on success and close the modal.", async () => {
+    server.use(
+      http.post("/lsm/v1/exporter/export_service_definition", () => {
+        return HttpResponse.json({ status: 200 });
+      })
+    );
+
+    setup();
+
+    await act(async () => {
+      const results = await axe(document.body);
+
+      expect(results).toHaveNoViolations();
+    });
+
+    const button = screen.getByRole("button", {
+      name: words("catalog.button.update"),
+    });
+
+    await userEvent.click(button);
+
+    const confirmButton = await screen.findByText(words("yes"));
+
+    expect(confirmButton).toBeVisible();
+
+    await userEvent.click(confirmButton);
+
+    await waitFor(() => expect(confirmButton).not.toBeVisible());
+
+    expect(await screen.queryByText(words("catalog.update.success"))).toBeVisible();
+  });
+
+  test("Given CatalogUpdateButton, when user confirms the update, it should fire the API call, if failure, it should show an error toast and close the modal.", async () => {
+    server.use(
+      http.post("/lsm/v1/exporter/export_service_definition", () => {
+        return HttpResponse.json({ message: "Something went wrong" }, { status: 400 });
+      })
+    );
+    setup();
+
+    const button = screen.getByRole("button", {
+      name: words("catalog.button.update"),
+    });
+
+    await userEvent.click(button);
+
+    const confirmButton = await screen.findByText(words("yes"));
+
+    expect(confirmButton).toBeVisible();
+
+    await userEvent.click(confirmButton);
+
+    expect(await screen.findByText("Something went wrong")).toBeVisible();
+  });
+
+  test("Given API documentation button, it has the right href link.", async () => {
+    setup();
+
+    const button = screen.getByRole("link", {
+      name: "API-Documentation",
+    });
+
+    expect(button).toHaveAttribute(
+      "href",
+      "/lsm/v1/service_catalog_docs?environment=c85c0a64-ed45-4cba-bdc5-703f65a225f7"
+    );
+  });
+
+  test("Given API documentation button with authenticated user, it should include token in href link.", async () => {
+    vi.spyOn(defaultAuthContext, "getToken").mockReturnValue("my-token");
+
+    setup();
+    const button = screen.getByRole("link", {
+      name: "API-Documentation",
+    });
+
+    expect(button).toHaveAttribute(
+      "href",
+      "/lsm/v1/service_catalog_docs?environment=c85c0a64-ed45-4cba-bdc5-703f65a225f7&token=my-token"
+    );
+  });
+});

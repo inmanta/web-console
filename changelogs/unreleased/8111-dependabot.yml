@@ -1,0 +1,6 @@
+change-type: patch
+description: 'Build(deps): bump cross-spawn from 7.0.6 to 7.1.2'
+destination-branches:
+- master
+- iso9
+sections: {}

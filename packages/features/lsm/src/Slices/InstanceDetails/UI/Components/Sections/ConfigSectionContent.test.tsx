@@ -1,0 +1,177 @@
+import { useState, useEffect } from "react";
+import { UseInfiniteQueryResult, UseQueryResult } from "@tanstack/react-query";
+import { screen } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { HttpResponse, http } from "msw";
+import { ServiceModel, VersionedServiceInstanceIdentifier, words } from "@inmanta/web-console-core";
+import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
+import { Service, ServiceInstance, EnvironmentDetails } from "@inmanta/web-console-test-utils";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
+import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
+import { InstanceDetailsContext } from "../../../Core/Context";
+import { ConfigSectionContent } from "./ConfigSectionContent";
+
+const mockMutate = vi.fn();
+
+let mockConfigData = {
+  auto_creating: false,
+  auto_designed: false,
+  auto_update_designed: false,
+  auto_update_inprogress: false,
+};
+
+let refetchSubscribers: (() => void)[] = [];
+function subscribeRefetch(cb: () => void) {
+  refetchSubscribers.push(cb);
+}
+function triggerRefetch() {
+  refetchSubscribers.forEach((cb) => cb());
+}
+
+vi.mock("@inmanta/web-console-core/Queries/Slices/ServiceInstance", () => ({
+  useGetInstanceConfig: () => ({
+    useOneTime: () => {
+      const [_, setRerender] = useState({});
+      useEffect(() => {
+        const cb = () => setRerender({});
+        subscribeRefetch(cb);
+
+        return () => {
+          refetchSubscribers = refetchSubscribers.filter((f) => f !== cb);
+        };
+      }, []);
+
+      return {
+        data: mockConfigData,
+        isSuccess: true,
+        isError: false,
+        error: null,
+        refetch: triggerRefetch,
+      };
+    },
+  }),
+  usePostInstanceConfig: () => ({
+    mutate: (params: { values?: Record<string, unknown> }) => {
+      mockMutate(params);
+      if (params.values) {
+        mockConfigData = { ...mockConfigData, ...params.values };
+        triggerRefetch();
+      }
+    },
+  }),
+}));
+
+function setup(halted: boolean = false) {
+  const instanceIdentifier: VersionedServiceInstanceIdentifier = {
+    id: ServiceInstance.a.id,
+    service_entity: Service.a.name,
+    version: ServiceInstance.a.version,
+  };
+
+  renderWithProviders(
+    <InstanceDetailsContext.Provider
+      value={{
+        instance: ServiceInstance.a,
+        logsQuery: {} as unknown as UseInfiniteQueryResult<InstanceLog[], Error>,
+        serviceModelQuery: {
+          data: Service.a,
+          isLoading: false,
+          isError: false,
+          isSuccess: true,
+        } as UseQueryResult<ServiceModel, Error>,
+      }}
+    >
+      <ConfigSectionContent serviceInstanceIdentifier={instanceIdentifier} />
+    </InstanceDetailsContext.Provider>,
+    { env: { ...EnvironmentDetails.env, halted } }
+  );
+}
+
+describe("ConfigSectionContent", () => {
+  const server = setupTestServer(
+    http.get("/lsm/v1/service_inventory/service_name_a/service_instance_id_a/config", () => {
+      return HttpResponse.json({
+        data: mockConfigData,
+      });
+    })
+  );
+
+  beforeAll(() => {
+    server.listen();
+  });
+
+  beforeEach(() => {
+    mockConfigData = {
+      auto_creating: false,
+      auto_designed: false,
+      auto_update_designed: false,
+      auto_update_inprogress: false,
+    };
+    mockMutate.mockClear();
+  });
+
+  afterAll(() => {
+    server.close();
+  });
+
+  test("ConfigTab can reset all settings", async () => {
+    setup();
+
+    const resetButton = await screen.findByRole("button", {
+      name: words("config.reset"),
+    });
+
+    expect(resetButton).toBeVisible();
+
+    expect(screen.getByRole("switch", { name: "auto_creating-False" })).toBeVisible();
+
+    await userEvent.click(resetButton, { skipHover: true });
+
+    expect(mockMutate).toHaveBeenCalledWith({
+      current_version: 3,
+      values: {
+        auto_creating: true,
+        auto_designed: true,
+        auto_update_designed: true,
+        auto_update_inprogress: true,
+      },
+    });
+    expect(await screen.findByRole("switch", { name: "auto_creating-True" })).toBeVisible();
+  });
+
+  test("ConfigTab can change 1 toggle", async () => {
+    mockConfigData = {
+      auto_creating: false,
+      auto_designed: true,
+      auto_update_designed: false,
+      auto_update_inprogress: false,
+    };
+    setup();
+
+    const toggle = await screen.findByRole("switch", {
+      name: "auto_designed-True",
+    });
+
+    expect(toggle).toBeVisible();
+
+    await userEvent.click(toggle, { skipHover: true });
+
+    expect(mockMutate).toHaveBeenCalledWith({
+      current_version: 3,
+      values: {
+        auto_designed: false,
+      },
+    });
+  });
+
+  test("ConfigTab handles hooks with environment modifier correctly", async () => {
+    setup(true);
+
+    const toggle = await screen.findByRole("switch", {
+      name: "auto_designed-False",
+    });
+
+    expect(toggle).toBeVisible();
+    expect(toggle).toBeDisabled();
+  });
+});

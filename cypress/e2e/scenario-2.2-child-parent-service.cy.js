@@ -14,7 +14,7 @@ if (isIso) {
       cy.visit("/console/");
       selectEnvironment();
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#parent-service").contains("Show inventory").click();
+      cy.get("#parent-service").contains("Inventory").click();
       cy.get('[aria-label="ServiceInventory-Empty"]').should("to.be.visible");
       // Add an instance and fill form
       cy.get("#add-instance-button").click();
@@ -30,7 +30,16 @@ if (isIso) {
       cy.get('[aria-label="History-Row"]', { timeout: 90000 }).should("contain", "up");
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#parent-service").contains("Show inventory").click();
+
+      // The catalog row of the parent counts its instance in a status label, whose tooltip
+      // breaks the count down per state.
+      cy.get('#parent-service [aria-label="Number of instances by label"]')
+        .should("have.text", "1")
+        .find('[tabindex="0"]')
+        .focus();
+      cy.contains('[role="tooltip"]', "success").should("be.visible").and("contain", "up");
+
+      cy.get("#parent-service").contains("Inventory").click();
 
       // Should show the ServiceInventory-Success Component.
       cy.get('[aria-label="ServiceInventory-Success"]').should("to.be.visible");
@@ -40,8 +49,14 @@ if (isIso) {
       // click on service catalog in breadcrumb
       cy.get('[aria-label="BreadcrumbItem"]').contains("Service Catalog").click();
 
-      // click show inventory on child-service
-      cy.get("#child-service").contains("Show inventory").click();
+      // child-service is owned by parent-service, so it stays hidden until its owner is expanded
+      cy.get("#child-service").should("not.be.visible");
+      cy.get("#parent-service-toggle").should("have.text", "1 owned service").click();
+      cy.get("#child-service").should("be.visible");
+      cy.get("#parent-service-toggle").click();
+      cy.get("#child-service").should("not.be.visible");
+      cy.get("button").contains("Expand all").click();
+      cy.get("#child-service").contains("Inventory").click();
       cy.get('[aria-label="ServiceInventory-Empty"]').should("to.be.visible");
       // Add an instance and fill form
       cy.get("#add-instance-button").click();
@@ -56,7 +71,22 @@ if (isIso) {
       }).should("to.be.visible");
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#child-service").contains("Show inventory").click();
+      // Filtering on an owned service shows it under its expanded owner.
+      cy.get('[aria-label="Filter services"]').type("child-service");
+      cy.get("#basic-service").should("not.exist");
+      // child-service matches child-service and grandchild-service; the total depends on the test model.
+      cy.get('[aria-label="ServiceCatalog-Success"]')
+        .contains(/^2 of \d+ services$/)
+        .should("be.visible");
+      cy.get("#child-service").should("be.visible");
+      cy.get("button").contains("Collapse all").click();
+      cy.get("#child-service").should("not.be.visible");
+      // The clear button of the filter brings back the whole catalog.
+      cy.get('[aria-label="ServiceCatalog-Success"]').find('button[aria-label="Reset"]').click();
+      cy.get('[aria-label="Filter services"]').should("have.value", "");
+      cy.get("#basic-service").should("be.visible");
+      cy.get('[aria-label="Filter services"]').type("child-service");
+      cy.get("#child-service").contains("Inventory").click();
 
       cy.get('[aria-label="ServiceInventory-Success"]').should("to.be.visible");
 
@@ -68,7 +98,7 @@ if (isIso) {
       selectEnvironment();
 
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
-      cy.get("#parent-service").contains("Show inventory").click();
+      cy.get("#parent-service").contains("Inventory").click();
       cy.get('[data-label="State"]').eq(0, { timeout: 90000 }).should("have.text", "up");
 
       // try delete item (Should not be possible)
@@ -81,7 +111,8 @@ if (isIso) {
       // click on service catalog in breadcrumb
       cy.get('[aria-label="BreadcrumbItem"]').contains("Service Catalog").click();
 
-      cy.get("#child-service").contains("Show inventory").click();
+      cy.get("button").contains("Expand all").click();
+      cy.get("#child-service").contains("Inventory").click();
       cy.get('[data-label="State"]').eq(0, { timeout: 90000 }).should("have.text", "up");
       // try delete item (Should be possible)
       cy.get('[aria-label="row actions toggle"]', { timeout: 60000 }).click();

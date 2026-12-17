@@ -1,0 +1,107 @@
+import React from "react";
+import { screen } from "@testing-library/react";
+import { http, HttpResponse } from "msw";
+import { words, getFeatureRoutes } from "@inmanta/web-console-core";
+import { environmentFeature } from "@inmanta/web-console-feature-environment";
+import { stubRoute } from "@inmanta/web-console-test-utils";
+import * as Mock from "@inmanta/web-console-test-utils/Data/compileReports";
+import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
+import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
+import { LatestCompileReportsPanel } from "./LatestCompileReportsPanel";
+
+const server = setupTestServer();
+
+const linkedRoutes = [
+  ...getFeatureRoutes([environmentFeature]),
+  stubRoute("CompileReports"),
+  stubRoute("CompileDetails"),
+];
+
+function setup(routes = linkedRoutes) {
+  renderWithProviders(<LatestCompileReportsPanel />, { features: [environmentFeature], routes });
+}
+
+function respondWith(data: typeof Mock.response.data) {
+  server.use(
+    http.get("/api/v2/compilereport", () =>
+      HttpResponse.json({
+        data,
+        links: { self: "" },
+        metadata: { total: data.length, before: 0, after: 0, page_size: 5 },
+      })
+    )
+  );
+}
+
+describe("LatestCompileReportsPanel", () => {
+  beforeAll(() => server.listen());
+  afterEach(() => server.resetHandlers());
+  afterAll(() => server.close());
+
+  it("shows the title and a link to the full compile reports page", async () => {
+    respondWith([]);
+
+    setup();
+
+    expect(await screen.findByText(words("dashboard.compileReports.title"))).toBeVisible();
+
+    const link = screen.getByRole("link", { name: words("dashboard.compileReports.viewAll") });
+
+    expect(link).toHaveAttribute("href", "/compilereports?env=aaa");
+  });
+
+  it("shows an empty message when there are no compile reports", async () => {
+    respondWith([]);
+
+    setup();
+
+    expect(await screen.findByText(words("dashboard.compileReports.empty"))).toBeVisible();
+  });
+
+  it("renders one row per compile report returned by the query", async () => {
+    respondWith(Mock.response.data.slice(0, 3));
+
+    setup();
+
+    const rows = await screen.findAllByText("message");
+
+    expect(rows).toHaveLength(3);
+    expect(screen.queryByText(words("dashboard.compileReports.empty"))).not.toBeInTheDocument();
+  });
+
+  it("colors the title icon success when the latest compile succeeded", async () => {
+    respondWith(Mock.response.data.slice(4, 5));
+
+    setup();
+
+    // Waits on the row first: the icon starts on a fallback tone, so this proves the fixture was read.
+    await screen.findAllByText("message");
+
+    expect(screen.getByTestId("compile-reports-title-icon")).toHaveAttribute(
+      "data-tone",
+      "success"
+    );
+  });
+
+  it("colors the title icon warning when the latest compile did not succeed", async () => {
+    respondWith(Mock.response.data.slice(0, 1));
+
+    setup();
+
+    await screen.findAllByText("message");
+
+    expect(screen.getByTestId("compile-reports-title-icon")).toHaveAttribute(
+      "data-tone",
+      "warning"
+    );
+  });
+
+  it("shows the compile reports without links when the app has no compile report pages", async () => {
+    respondWith(Mock.response.data.slice(0, 3));
+
+    setup(getFeatureRoutes([environmentFeature]));
+
+    expect(await screen.findAllByText("message")).toHaveLength(3);
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  });
+});
