@@ -12,9 +12,9 @@ import { Page as ResourceDiscoveryDetailsPage } from "./Page";
 
 const mockResourceDetails = {
   discovered_resource_id: "vcenter::VirtualMachine[lab,name=acisim]",
-  discovery_resource_id: "vcenter::VirtualMachine[lab,name=acisim]",
-  managed_resource_uri:
-    "/api/v2/resource/cloudflare::dns_record::CnameRecord[https://api.cloudflare.com/client/v4/,name=artifacts.ssh.inmanta.com]",
+  discovery_resource_id:
+    "cloudflare::dns_record::CnameRecord[https://api.cloudflare.com/client/v4/,name=artifacts.ssh.inmanta.com]",
+  managed_resource_uri: "/api/v2/resource/vcenter%3A%3AVirtualMachine%5Blab%2Cname%3Dacisim%5D",
   discovery_resource_uri:
     "/api/v2/resource/cloudflare::dns_record::CnameRecord[https://api.cloudflare.com/client/v4/,name=artifacts.ssh.inmanta.com]",
   values: {
@@ -139,9 +139,14 @@ describe("ResourceDiscoveryDetailsPage", () => {
 
     expect(await screen.findByText(mockResourceDetails.discovered_resource_id)).toBeVisible();
 
-    expect(
-      screen.getByRole("link", { name: words("discoveredResources.showResource.managed") })
-    ).toBeVisible();
+    const managedLink = screen.getByRole("link", {
+      name: words("discoveredResources.showResource.managed"),
+    });
+
+    expect(managedLink).toBeVisible();
+    expect(decodeURIComponent(managedLink.getAttribute("href") ?? "")).toContain(
+      mockResourceDetails.discovered_resource_id
+    );
     expect(
       screen.getByRole("link", { name: words("discoveredResources.showResource.discovery") })
     ).toBeVisible();

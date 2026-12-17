@@ -4,8 +4,7 @@ export const discoveredResourcesResponse = {
       discovered_resource_id: "vcenter::VirtualMachine[lab,name=acisim]",
       discovery_resource_id:
         "cloudflare::dns_record::CnameRecord[https://api.cloudflare.com/client/v4/,name=artifacts.ssh.inmanta.com]",
-      managed_resource_uri:
-        "/api/v2/resource/cloudflare::dns_record::CnameRecord[https://api.cloudflare.com/client/v4/,name=artifacts.ssh.inmanta.com]",
+      managed_resource_uri: "/api/v2/resource/vcenter%3A%3AVirtualMachine%5Blab%2Cname%3Dacisim%5D",
       discovery_resource_uri:
         "/api/v2/resource/cloudflare::dns_record::CnameRecord[https://api.cloudflare.com/client/v4/,name=artifacts.ssh.inmanta.com]",
       resource_type: "VirtualMachine",
