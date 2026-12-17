@@ -139,6 +139,7 @@ export const environmentMessages = {
   "settings.environment.repository.location": "Location",
   "settings.environment.repository.locationValue": (host: string, path: string) =>
     `${host} · ${path}`,
+  "settings.environment.repository.maskedCredentials": "***",
   "settings.environment.repository.copyUrl": "Copy repository URL",
   "settings.environment.repository.copyBranch": "Copy branch name",
   "settings.environment.repository.nextCompile": "Changes take effect at the next compile.",
