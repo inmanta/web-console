@@ -11,8 +11,8 @@ interface Props {
 }
 
 /**
- * Lists the inactive tokens. The Expired column shows Revoked for a revoked token, also after its
- * expiry, and when the token expired otherwise.
+ * Lists the inactive tokens. The Expired column shows Revoked for a revoked token, even after its
+ * expiry, and the expiry date for an expired token.
  *
  * @props {Props} props - The props of the component.
  *  @prop {Token[]} tokens - The inactive tokens to list.

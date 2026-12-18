@@ -64,20 +64,20 @@ describe("ActiveTokenTable", () => {
     expect(within(row).getByText(words("settings.tabs.token.expiry.never"))).toBeVisible();
   });
 
-  test("GIVEN the jti of the created token THEN only its row is marked as the new token", () => {
+  test("GIVEN the jti of the created token THEN only its row shows the New label", () => {
     const createdToken = createRegisteredToken({ jti: "created" });
     const otherToken = createRegisteredToken({ jti: "other" });
-    const createdTokenHint = words("settings.tabs.token.createdTokenHint");
+    const createdTokenLabel = words("settings.tabs.token.createdTokenLabel");
 
     renderWithProviders(
       <ActiveTokenTable tokens={[createdToken, otherToken]} createdTokenJti={createdToken.jti} />
     );
 
     expect(
-      within(screen.getByLabelText("token-row-created")).getByText(createdTokenHint)
-    ).toBeInTheDocument();
+      within(screen.getByLabelText("token-row-created")).getByText(createdTokenLabel)
+    ).toBeVisible();
     expect(
-      within(screen.getByLabelText("token-row-other")).queryByText(createdTokenHint)
+      within(screen.getByLabelText("token-row-other")).queryByText(createdTokenLabel)
     ).not.toBeInTheDocument();
   });
 

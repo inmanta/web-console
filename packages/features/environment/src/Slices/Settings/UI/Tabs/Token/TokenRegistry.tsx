@@ -11,19 +11,18 @@ import { InactiveTokenTable } from "./InactiveTokenTable";
 import { getTokenStatus } from "./helpers";
 
 interface Props {
-  /** The jti of the token created on this tab, which the active tokens table highlights. */
+  /** The jti of the token created on this tab, which the active tokens table labels as New. */
   createdTokenJti?: string;
 }
 
 /**
  * The token registry of the Tokens tab: an Active tokens card with the tokens that can be revoked,
- * and an Inactive tokens card with the revoked and expired tokens. Each title starts with an icon
- * for its status and shows the token count once loaded. Both cards show the same loading and
- * error state, from one request.
+ * and an Inactive tokens card with the revoked and expired tokens. Both cards share the loading
+ * and error state of one request.
  *
  * @props {Props} props - The props of the component.
  *  @prop {string} [createdTokenJti] - The jti of the token created on this tab, which the active
- *   tokens table highlights.
+ *   tokens table labels as New.
  * @returns {React.FC<Props>} The Active tokens and Inactive tokens cards.
  */
 export const TokenRegistry: React.FC<Props> = ({ createdTokenJti }) => {
@@ -63,7 +62,11 @@ export const TokenRegistry: React.FC<Props> = ({ createdTokenJti }) => {
 
   return (
     <>
-      <Card id="settings-active-tokens" component="section">
+      <Card
+        id="settings-active-tokens"
+        component="section"
+        aria-labelledby="settings-active-tokens-title"
+      >
         <CardHeader>
           <CardTitle component="h2" subtitle={words("settings.tabs.token.active.description")}>
             {renderTitle(
@@ -86,7 +89,11 @@ export const TokenRegistry: React.FC<Props> = ({ createdTokenJti }) => {
           <ActiveTokenTable tokens={activeTokens} createdTokenJti={createdTokenJti} />
         )}
       </Card>
-      <Card id="settings-inactive-tokens" component="section">
+      <Card
+        id="settings-inactive-tokens"
+        component="section"
+        aria-labelledby="settings-inactive-tokens-title"
+      >
         <CardHeader>
           <CardTitle component="h2" subtitle={words("settings.tabs.token.inactive.description")}>
             {renderTitle(

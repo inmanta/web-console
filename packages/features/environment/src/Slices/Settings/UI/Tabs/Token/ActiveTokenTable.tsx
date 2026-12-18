@@ -5,8 +5,10 @@ import {
   DescriptionListDescription,
   DescriptionListGroup,
   DescriptionListTerm,
+  Flex,
   HelperText,
   HelperTextItem,
+  Label,
 } from "@patternfly/react-core";
 import { Table, Tbody, Td, Th, Thead, Tr } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
@@ -21,7 +23,7 @@ interface Props {
   /** The active tokens, which are neither revoked nor expired. */
   tokens: Token[];
 
-  /** The jti of the token created on this tab, which is highlighted and announced to screen readers. */
+  /** The jti of the token created on this tab, whose row gets a New label. */
   createdTokenJti?: string;
 }
 
@@ -31,7 +33,8 @@ interface Props {
  *
  * @props {Props} props - The props of the component.
  *  @prop {Token[]} tokens - The active tokens to list.
- *  @prop {string} [createdTokenJti] - The jti of the token created on this tab, which is highlighted.
+ *  @prop {string} [createdTokenJti] - The jti of the token created on this tab, whose row gets a
+ *   New label.
  * @returns {React.FC<Props>} The active tokens table.
  */
 export const ActiveTokenTable: React.FC<Props> = ({ tokens, createdTokenJti }) => {
@@ -128,18 +131,16 @@ export const ActiveTokenTable: React.FC<Props> = ({ tokens, createdTokenJti }) =
       </Thead>
       <Tbody>
         {tokens.map((token) => (
-          <Tr
-            key={token.jti}
-            aria-label={`token-row-${token.jti}`}
-            isRowSelected={token.jti === createdTokenJti}
-          >
+          <Tr key={token.jti} aria-label={`token-row-${token.jti}`}>
             <Td>
-              <code>{getShortJti(token.jti)}</code>
-              {token.jti === createdTokenJti && (
-                <span className="pf-v6-screen-reader">
-                  {words("settings.tabs.token.createdTokenHint")}
-                </span>
-              )}
+              <Flex gap={{ default: "gapSm" }} alignItems={{ default: "alignItemsCenter" }}>
+                <code>{getShortJti(token.jti)}</code>
+                {token.jti === createdTokenJti && (
+                  <Label isCompact color="blue">
+                    {words("settings.tabs.token.createdTokenLabel")}
+                  </Label>
+                )}
+              </Flex>
             </Td>
             <Td>{token.created_by ?? words("settings.tabs.token.noValue")}</Td>
             <Td>{formatClientTypes(token.client_types)}</Td>

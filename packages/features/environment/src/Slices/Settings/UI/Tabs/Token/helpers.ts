@@ -7,7 +7,7 @@ const datePresenter = new CustomDatePresenter();
 
 /**
  * Gets the status of a registered token at the given moment: revoked when it has a revocation
- * date, expired when its expiry is not in the future, and active otherwise.
+ * date, even after its expiry; expired when its expiry is not in the future; active otherwise.
  *
  * @param {Token} token - The registered token.
  * @param {number} nowMs - The current moment, in milliseconds since the epoch.

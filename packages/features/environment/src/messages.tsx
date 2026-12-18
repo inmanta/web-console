@@ -288,7 +288,7 @@ export const environmentMessages = {
   "settings.tabs.token.inactive.description": "Tokens that were revoked or have expired.",
   "settings.tabs.token.inactive.empty": "This environment has no revoked or expired tokens.",
   "settings.tabs.token.noValue": "-",
-  "settings.tabs.token.createdTokenHint": "(new token)",
+  "settings.tabs.token.createdTokenLabel": "New",
   "settings.tabs.token.column.token": "Token",
   "settings.tabs.token.column.createdBy": "Created by",
   "settings.tabs.token.column.clientTypes": "Client types",

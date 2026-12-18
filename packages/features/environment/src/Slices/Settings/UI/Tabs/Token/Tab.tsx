@@ -6,12 +6,11 @@ import { getTokenJti } from "./helpers";
 
 /**
  * The Tokens tab of the Settings page: the Create a token card above the Active tokens and
- * Inactive tokens cards. The Active tokens card highlights the token created last.
+ * Inactive tokens cards. The Active tokens card labels the token created last as New.
  *
  * @returns {React.FC} The Tokens tab.
  */
 export const Tab: React.FC = () => {
-  // undefined until a token with a readable jti is created on this tab.
   const [createdTokenJti, setCreatedTokenJti] = useState<string | undefined>(undefined);
 
   return (

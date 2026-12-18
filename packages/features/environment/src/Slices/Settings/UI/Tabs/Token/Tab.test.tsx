@@ -19,9 +19,9 @@ describe("Tokens Tab", () => {
   afterEach(() => server.resetHandlers());
   afterAll(() => server.close());
 
-  test("GIVEN a registry with a token WHEN a token is created THEN the registry lists it as the new token", async () => {
+  test("GIVEN a registry with a token WHEN a token is created THEN the registry lists it with the New label", async () => {
     let registeredTokens: Token[] = [existingToken];
-    const createdTokenHint = words("settings.tabs.token.createdTokenHint");
+    const createdTokenLabel = words("settings.tabs.token.createdTokenLabel");
 
     server.use(
       http.get("/api/v2/environment_auth", () => HttpResponse.json({ data: registeredTokens })),
@@ -35,16 +35,16 @@ describe("Tokens Tab", () => {
     renderWithProviders(<Tab />);
 
     expect(await screen.findByLabelText("token-row-existing")).toBeVisible();
-    expect(screen.queryByText(createdTokenHint)).not.toBeInTheDocument();
+    expect(screen.queryByText(createdTokenLabel)).not.toBeInTheDocument();
 
     await userEvent.click(
       screen.getByRole("button", { name: words("settings.tabs.token.create") })
     );
 
     const createdRow = await screen.findByLabelText("token-row-created");
-    expect(within(createdRow).getByText(createdTokenHint)).toBeInTheDocument();
+    expect(within(createdRow).getByText(createdTokenLabel)).toBeVisible();
     expect(
-      within(screen.getByLabelText("token-row-existing")).queryByText(createdTokenHint)
+      within(screen.getByLabelText("token-row-existing")).queryByText(createdTokenLabel)
     ).not.toBeInTheDocument();
   });
 });

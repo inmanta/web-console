@@ -1,11 +1,10 @@
 /**
- * The status of a registered token. A revoked token stays revoked after its expiry, so revoked
- * wins over expired.
+ * The status of a registered token.
  */
 export type TokenStatus = "active" | "revoked" | "expired";
 
 /**
- * How long before its expiry an active token counts as expiring soon: 3 days.
+ * How long before its expiry an active token counts as expiring soon.
  */
 export const EXPIRING_SOON_PERIOD_MS = 3 * 24 * 60 * 60 * 1000;
 
