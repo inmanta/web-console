@@ -13,8 +13,7 @@ export const ResourcesTabContent: React.FC = () => {
   const { instance } = useContext(InstanceDetailsContext);
   const { data, isSuccess, isError, error } = useGetInstanceResources(
     instance.id,
-    instance.service_entity,
-    String(instance.version)
+    Number(instance.version)
   ).useContinuous();
 
   if (isSuccess) {
@@ -38,14 +37,11 @@ export const ResourcesTabContent: React.FC = () => {
   }
 
   if (isError) {
-    // Keeps the loading view on a 409: the version update is still ongoing.
-    if (error.status !== 409) {
-      return (
-        <TabContent role="tabpanel" id={"Resources-content"}>
-          <ErrorView message={error.message} ariaLabel="Error_view-Resources-content" />
-        </TabContent>
-      );
-    }
+    return (
+      <TabContent role="tabpanel" id={"Resources-content"}>
+        <ErrorView message={error.message} ariaLabel="Error_view-Resources-content" />
+      </TabContent>
+    );
   }
 
   return (
