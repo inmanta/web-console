@@ -1,10 +1,17 @@
 import { words } from "@inmanta/web-console-core";
-import { createJwt, createRegisteredToken, getTimestampInDays } from "../../../Test/mockData";
+import {
+  createJwt,
+  createRegisteredToken,
+  createRegisteredTokens,
+  getTimestampInDays,
+} from "../../../Test/mockData";
 import {
   formatClientTypes,
   getShortJti,
   getTokenJti,
+  getTokensOnPage,
   getTokenStatus,
+  getTokenTableLastPage,
   isTokenExpiringSoon,
 } from "./helpers";
 
@@ -84,5 +91,33 @@ describe("formatClientTypes", () => {
         "agent",
       ].join(separator)
     );
+  });
+});
+
+describe("getTokenTableLastPage", () => {
+  test.each`
+    tokenCount | expected
+    ${0}       | ${1}
+    ${10}      | ${1}
+    ${11}      | ${2}
+    ${23}      | ${3}
+  `("GIVEN $tokenCount tokens THEN the last page is $expected", ({ tokenCount, expected }) => {
+    expect(getTokenTableLastPage(tokenCount)).toBe(expected);
+  });
+});
+
+describe("getTokensOnPage", () => {
+  const tokens = createRegisteredTokens(23);
+
+  test("GIVEN the first page THEN the first 10 tokens are returned", () => {
+    expect(getTokensOnPage(tokens, 1)).toEqual(tokens.slice(0, 10));
+  });
+
+  test("GIVEN the last page THEN the remaining 3 tokens are returned", () => {
+    expect(getTokensOnPage(tokens, 3).map((token) => token.jti)).toEqual([
+      "token-21",
+      "token-22",
+      "token-23",
+    ]);
   });
 });
