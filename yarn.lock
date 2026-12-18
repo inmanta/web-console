@@ -1899,7 +1899,7 @@ __metadata:
     "@types/jest-axe": "npm:^3.5.9"
     "@types/markdown-it-emoji": "npm:^3.0.1"
     copy-to-clipboard: "npm:^4.0.2"
-    highlight.js: "npm:^11.12.0"
+    highlight.js: "npm:^11.13.0"
     jest-axe: "npm:^11.0.0"
     markdown-it: "npm:^15.0.3"
     markdown-it-emoji: "npm:^3.1.0"
@@ -2099,7 +2099,7 @@ __metadata:
     "@testing-library/user-event": "npm:^14.6.15"
     "@types/jest-axe": "npm:^3.5.9"
     copy-to-clipboard: "npm:^4.0.2"
-    highlight.js: "npm:^11.12.0"
+    highlight.js: "npm:^11.13.0"
     jest-axe: "npm:^11.0.0"
     monaco-editor: "npm:^0.58.0"
     msw: "npm:^3.0.9"
@@ -8760,10 +8760,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"highlight.js@npm:^11.12.0":
-  version: 11.12.0
-  resolution: "highlight.js@npm:11.12.0"
-  checksum: 10/1aecfae8aaf230bc38daa81b91fdd3b3e2765b5d18fd1d83dbc85513552336028e71f0e827417ebec2b88ac2e6c903ac6ccfca0772a471768d9236a99f3f540d
+"highlight.js@npm:^11.13.0":
+  version: 11.13.0
+  resolution: "highlight.js@npm:11.13.0"
+  checksum: 10/70c538df080a973481776b217cf241d2e1d53858a636873ff2364c8cb762dfffbb0a0ee770ba1b72afc0c52b5479cfce2647665ce5b3c19b3758b0827441d60d
   languageName: node
   linkType: hard
 
