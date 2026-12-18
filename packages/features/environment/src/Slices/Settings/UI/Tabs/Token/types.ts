@@ -12,3 +12,8 @@ export const EXPIRING_SOON_PERIOD_MS = 3 * 24 * 60 * 60 * 1000;
  * How many leading characters of a jti identify a token in the table and the revoke dialog.
  */
 export const SHORT_JTI_LENGTH = 8;
+
+/**
+ * How many tokens a page of the Active tokens and Inactive tokens tables shows.
+ */
+export const TOKEN_TABLE_PAGE_SIZE = 10;

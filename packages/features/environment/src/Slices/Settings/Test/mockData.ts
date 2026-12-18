@@ -22,6 +22,18 @@ export const createRegisteredToken = (overrides: Partial<Token> = {}): Token => 
 });
 
 /**
+ * Creates the given number of registered tokens, with the jtis token-1, token-2 and so on.
+ *
+ * @param {number} count - The number of tokens.
+ * @param {Partial<Token>} [overrides] - Fields every token gets, like a revocation date.
+ * @returns {Token[]} The tokens.
+ */
+export const createRegisteredTokens = (count: number, overrides: Partial<Token> = {}): Token[] =>
+  Array.from({ length: count }, (_value, index) =>
+    createRegisteredToken({ jti: `token-${index + 1}`, ...overrides })
+  );
+
+/**
  * Gets an ISO timestamp the given number of days from now; negative days are in the past.
  *
  * @param {number} days - The number of days from now.
