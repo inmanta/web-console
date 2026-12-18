@@ -1,12 +1,7 @@
 import { words } from "@inmanta/web-console-core";
 import { isClientType, Token } from "@inmanta/web-console-core/Domain";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
-import {
-  EXPIRING_SOON_PERIOD_MS,
-  SHORT_JTI_LENGTH,
-  TOKEN_TABLE_PAGE_SIZE,
-  TokenStatus,
-} from "./types";
+import { EXPIRING_SOON_PERIOD_MS, SHORT_JTI_LENGTH, TokenStatus } from "./types";
 
 const datePresenter = new CustomDatePresenter();
 
@@ -52,23 +47,38 @@ export const isTokenExpiringSoon = (token: Token, nowMs: number): boolean =>
 export const getShortJti = (jti: string): string => jti.slice(0, SHORT_JTI_LENGTH);
 
 /**
+ * Gets the tokens ordered from the most recently issued to the oldest, so a newly created token
+ * is on the first page of its table.
+ *
+ * @param {Token[]} tokens - The registered tokens.
+ * @returns {Token[]} A sorted copy of the tokens.
+ */
+export const getTokensNewestFirst = (tokens: Token[]): Token[] =>
+  [...tokens].sort(
+    (first, second) =>
+      datePresenter.toUnixMs(second.issued_at) - datePresenter.toUnixMs(first.issued_at)
+  );
+
+/**
  * Gets the number of the last page of a token table. A table without tokens still has page 1.
  *
  * @param {number} tokenCount - The number of tokens in the table.
+ * @param {number} pageSize - The number of tokens per page.
  * @returns {number} The last page number, counted from 1.
  */
-export const getTokenTableLastPage = (tokenCount: number): number =>
-  Math.max(1, Math.ceil(tokenCount / TOKEN_TABLE_PAGE_SIZE));
+export const getTokenTableLastPage = (tokenCount: number, pageSize: number): number =>
+  Math.max(1, Math.ceil(tokenCount / pageSize));
 
 /**
- * Gets the tokens a token table shows on the given page, {@link TOKEN_TABLE_PAGE_SIZE} at most.
+ * Gets the tokens a token table shows on the given page, pageSize at most.
  *
  * @param {Token[]} tokens - All tokens of the table.
  * @param {number} page - The page number, counted from 1.
+ * @param {number} pageSize - The number of tokens per page.
  * @returns {Token[]} The tokens on that page.
  */
-export const getTokensOnPage = (tokens: Token[], page: number): Token[] =>
-  tokens.slice((page - 1) * TOKEN_TABLE_PAGE_SIZE, page * TOKEN_TABLE_PAGE_SIZE);
+export const getTokensOnPage = (tokens: Token[], page: number, pageSize: number): Token[] =>
+  tokens.slice((page - 1) * pageSize, page * pageSize);
 
 /**
  * Gets the jti claim from the payload of a token created by the server. The token is a JWT, so its

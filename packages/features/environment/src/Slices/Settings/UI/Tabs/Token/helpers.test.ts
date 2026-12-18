@@ -9,6 +9,7 @@ import {
   formatClientTypes,
   getShortJti,
   getTokenJti,
+  getTokensNewestFirst,
   getTokensOnPage,
   getTokenStatus,
   getTokenTableLastPage,
@@ -94,27 +95,45 @@ describe("formatClientTypes", () => {
   });
 });
 
+describe("getTokensNewestFirst", () => {
+  test("GIVEN tokens issued in any order THEN the most recently issued comes first", () => {
+    const oldest = createRegisteredToken({ jti: "oldest", issued_at: getTimestampInDays(-3) });
+    const newest = createRegisteredToken({ jti: "newest", issued_at: getTimestampInDays(-1) });
+    const middle = createRegisteredToken({ jti: "middle", issued_at: getTimestampInDays(-2) });
+
+    expect(getTokensNewestFirst([oldest, newest, middle]).map((token) => token.jti)).toEqual([
+      "newest",
+      "middle",
+      "oldest",
+    ]);
+  });
+});
+
 describe("getTokenTableLastPage", () => {
   test.each`
-    tokenCount | expected
-    ${0}       | ${1}
-    ${10}      | ${1}
-    ${11}      | ${2}
-    ${23}      | ${3}
-  `("GIVEN $tokenCount tokens THEN the last page is $expected", ({ tokenCount, expected }) => {
-    expect(getTokenTableLastPage(tokenCount)).toBe(expected);
-  });
+    tokenCount | pageSize | expected
+    ${0}       | ${10}    | ${1}
+    ${10}      | ${10}    | ${1}
+    ${11}      | ${10}    | ${2}
+    ${23}      | ${10}    | ${3}
+    ${23}      | ${50}    | ${1}
+  `(
+    "GIVEN $tokenCount tokens and $pageSize per page THEN the last page is $expected",
+    ({ tokenCount, pageSize, expected }) => {
+      expect(getTokenTableLastPage(tokenCount, pageSize)).toBe(expected);
+    }
+  );
 });
 
 describe("getTokensOnPage", () => {
   const tokens = createRegisteredTokens(23);
 
   test("GIVEN the first page THEN the first 10 tokens are returned", () => {
-    expect(getTokensOnPage(tokens, 1)).toEqual(tokens.slice(0, 10));
+    expect(getTokensOnPage(tokens, 1, 10)).toEqual(tokens.slice(0, 10));
   });
 
   test("GIVEN the last page THEN the remaining 3 tokens are returned", () => {
-    expect(getTokensOnPage(tokens, 3).map((token) => token.jti)).toEqual([
+    expect(getTokensOnPage(tokens, 3, 10).map((token) => token.jti)).toEqual([
       "token-21",
       "token-22",
       "token-23",

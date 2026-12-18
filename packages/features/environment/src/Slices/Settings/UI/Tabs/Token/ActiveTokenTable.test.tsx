@@ -14,6 +14,7 @@ import {
 import { ActiveTokenTable } from "./ActiveTokenTable";
 // formatClientTypes and getShortJti are tested on fixed values in helpers.test.ts.
 import { formatClientTypes, getShortJti } from "./helpers";
+import { TOKEN_TABLE_DEFAULT_PAGE_SIZE } from "./types";
 
 const datePresenter = new CustomDatePresenter();
 
@@ -151,8 +152,9 @@ describe("ActiveTokenTable", () => {
     expect(isDeleteCalled).toBe(false);
   });
 
-  test("GIVEN the last page WHEN its only token is gone THEN the page before it is shown", async () => {
-    const tokens = createRegisteredTokens(21);
+  test("GIVEN the last page WHEN its only token is gone and a token is added again THEN the page before it stays shown", async () => {
+    const pageSize = TOKEN_TABLE_DEFAULT_PAGE_SIZE;
+    const tokens = createRegisteredTokens(2 * pageSize + 1);
     const { rerender } = renderWithProviders(<ActiveTokenTable tokens={tokens} />);
 
     const pagination = screen.getByLabelText("active-tokens-Pagination");
@@ -160,9 +162,14 @@ describe("ActiveTokenTable", () => {
     await userEvent.click(within(pagination).getByRole("button", { name: "Go to next page" }));
     expect(screen.getAllByLabelText(/^token-row-/)).toHaveLength(1);
 
-    rerender(<ActiveTokenTable tokens={tokens.slice(0, 20)} />);
+    rerender(<ActiveTokenTable tokens={tokens.slice(0, 2 * pageSize)} />);
 
-    expect(screen.getAllByLabelText(/^token-row-/)).toHaveLength(10);
-    expect(screen.getByLabelText("token-row-token-11")).toBeVisible();
+    expect(screen.getAllByLabelText(/^token-row-/)).toHaveLength(pageSize);
+    expect(screen.getByLabelText(`token-row-token-${pageSize + 1}`)).toBeVisible();
+
+    rerender(<ActiveTokenTable tokens={tokens} />);
+
+    expect(screen.getAllByLabelText(/^token-row-/)).toHaveLength(pageSize);
+    expect(screen.getByLabelText(`token-row-token-${pageSize + 1}`)).toBeVisible();
   });
 });
