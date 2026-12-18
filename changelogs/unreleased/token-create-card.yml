@@ -1,0 +1,4 @@
+description: The Create a token card always shows the client types and keeps its fields enabled while creating.
+change-type: patch
+destination-branches: [master]
+sections: {}

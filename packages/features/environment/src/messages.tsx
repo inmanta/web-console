@@ -271,8 +271,6 @@ export const environmentMessages = {
   "settings.tabs.token.expiry.custom": "Custom",
   "settings.tabs.token.expiry.customLifetime": "Custom lifetime",
   "settings.tabs.token.clientTypes": "Client types",
-  "settings.tabs.token.clientTypes.summary": (selectedClientTypesText: string) =>
-    `Client types · ${selectedClientTypesText.length > 0 ? selectedClientTypesText : "none selected"}`,
   "settings.tabs.token.clientTypes.description":
     "API is all most tokens need. Compiler is only for remote compilers.",
   "settings.tabs.token.clientTypes.required": "Pick at least one client type.",

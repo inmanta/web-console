@@ -24,12 +24,8 @@ const selectExpiry = (optionLabel: string) =>
 const getCustomExpiryInput = () =>
   screen.getByRole("spinbutton", { name: "UnitInput-token-expiry-custom" });
 
-const getClientTypesToggle = (selectedLabels: string[]) =>
-  screen.getByRole("button", {
-    name: words("settings.tabs.token.clientTypes.summary")(
-      selectedLabels.join(words("settings.tabs.token.clientTypes.separator"))
-    ),
-  });
+const getClientTypeButton = (clientType: "api" | "compiler") =>
+  screen.getByRole("button", { name: words(`settings.tabs.token.clientTypes.${clientType}`) });
 
 describe("CreateTokenCard", () => {
   const server = setupTestServer();
@@ -69,22 +65,21 @@ describe("CreateTokenCard", () => {
     expect(onTokenCreated).toHaveBeenCalledWith(CREATED_TOKEN);
   });
 
-  test("GIVEN the collapsed client types WHEN compiler is picked instead of API THEN the summary follows and a compiler token is created", async () => {
+  test("GIVEN the default form THEN the client types are shown with API selected", () => {
     renderWithProviders(<CreateTokenCard onTokenCreated={vi.fn()} />);
-    const apiLabel = words("settings.tabs.token.clientTypes.api");
-    const compilerLabel = words("settings.tabs.token.clientTypes.compiler");
 
-    expect(screen.queryByRole("button", { name: compilerLabel })).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("group", { name: words("settings.tabs.token.clientTypes") })
+    ).toBeVisible();
+    expect(getClientTypeButton("api")).toHaveAttribute("aria-pressed", "true");
+    expect(getClientTypeButton("compiler")).toHaveAttribute("aria-pressed", "false");
+  });
 
-    await userEvent.click(getClientTypesToggle([apiLabel]));
+  test("GIVEN compiler is picked instead of API WHEN Create token is clicked THEN a compiler token is created", async () => {
+    renderWithProviders(<CreateTokenCard onTokenCreated={vi.fn()} />);
 
-    expect(screen.getByRole("button", { name: apiLabel })).toHaveAttribute("aria-pressed", "true");
-
-    await userEvent.click(screen.getByRole("button", { name: apiLabel }));
-    await userEvent.click(screen.getByRole("button", { name: compilerLabel }));
-
-    expect(getClientTypesToggle([compilerLabel])).toBeVisible();
-
+    await userEvent.click(getClientTypeButton("api"));
+    await userEvent.click(getClientTypeButton("compiler"));
     await userEvent.click(getCreateButton());
 
     await waitFor(() => expect(requestBody).toMatchObject({ client_types: ["compiler"] }));
@@ -92,14 +87,46 @@ describe("CreateTokenCard", () => {
 
   test("GIVEN no client type is selected THEN an error is shown and Create token is disabled", async () => {
     renderWithProviders(<CreateTokenCard onTokenCreated={vi.fn()} />);
-    const apiLabel = words("settings.tabs.token.clientTypes.api");
 
-    await userEvent.click(getClientTypesToggle([apiLabel]));
-    await userEvent.click(screen.getByRole("button", { name: apiLabel }));
+    await userEvent.click(getClientTypeButton("api"));
 
     expect(screen.getByText(words("settings.tabs.token.clientTypes.required"))).toBeVisible();
-    expect(getClientTypesToggle([])).toBeVisible();
     expect(getCreateButton()).toBeDisabled();
+  });
+
+  test("GIVEN a token is being created THEN the fields stay enabled and a second click sends no second request", async () => {
+    let requestCount = 0;
+    let respond: () => void = () => undefined;
+    server.use(
+      http.post("/api/v2/environment_auth", async () => {
+        requestCount += 1;
+        await new Promise<void>((resolve) => {
+          respond = resolve;
+        });
+
+        return HttpResponse.json({ data: CREATED_TOKEN });
+      })
+    );
+    renderWithProviders(<CreateTokenCard onTokenCreated={vi.fn()} />);
+    // The loading spinner changes the button's accessible name, so it is looked up once.
+    const createButton = getCreateButton();
+
+    await userEvent.click(createButton);
+    await waitFor(() => expect(requestCount).toBe(1));
+
+    expect(
+      screen.getByRole("combobox", { name: words("settings.tabs.token.expiry") })
+    ).toBeEnabled();
+    expect(getClientTypeButton("api")).toBeEnabled();
+    expect(getClientTypeButton("compiler")).toBeEnabled();
+
+    await userEvent.click(createButton);
+    respond();
+
+    expect(
+      await screen.findByRole("textbox", { name: words("settings.tabs.token.created.title") })
+    ).toHaveValue(CREATED_TOKEN);
+    expect(requestCount).toBe(1);
   });
 
   test.each`

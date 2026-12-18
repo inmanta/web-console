@@ -10,7 +10,6 @@ import {
   CardTitle,
   ClipboardCopy,
   Content,
-  ExpandableSection,
   Form,
   FormGroup,
   FormHelperText,
@@ -27,7 +26,6 @@ import {
   useGenerateToken,
 } from "@inmanta/web-console-core/Queries/Slices/Environment";
 import { DEFAULT_EXPIRY_SECONDS, ExpiryInput } from "./ExpiryInput";
-import { formatClientTypes } from "./helpers";
 
 const CLIENT_TYPES: ClientType[] = ["api", "compiler"];
 
@@ -37,9 +35,10 @@ interface Props {
 }
 
 /**
- * The Create a token card of the Tokens tab: the expiry, the client types in a section that is
- * collapsed by default, and a button that creates the token. The created token is shown with a
- * copy button, and the registry of tokens is refreshed.
+ * The Create a token card of the Tokens tab: the expiry, the required client types, and a button
+ * that creates the token. The fields stay editable while a token is created, and the button
+ * ignores clicks until that create is done. The created token is shown with a copy button, and
+ * the registry of tokens is refreshed.
  *
  * @props {Props} props - The props of the component.
  *  @prop {(token: string) => void} onTokenCreated - Called with the created token after each
@@ -52,7 +51,6 @@ export const CreateTokenCard: React.FC<Props> = ({ onTokenCreated }) => {
   const [clientTypes, setClientTypes] = useState<ClientType[]>(["api"]);
   const [expire, setExpire] = useState<number | null>(DEFAULT_EXPIRY_SECONDS);
   const [isExpiryValid, setIsExpiryValid] = useState(true);
-  const [isClientTypesExpanded, setIsClientTypesExpanded] = useState(false);
   // undefined until a token is created in this card.
   const [createdToken, setCreatedToken] = useState<string | undefined>(undefined);
   const generateToken = useGenerateToken({
@@ -65,9 +63,12 @@ export const CreateTokenCard: React.FC<Props> = ({ onTokenCreated }) => {
   });
 
   const isClientTypeMissing = clientTypes.length === 0;
-  const selectedClientTypes = CLIENT_TYPES.filter((clientType) => clientTypes.includes(clientType));
 
   const createToken = () => {
+    if (generateToken.isPending) {
+      return;
+    }
+
     setCreatedToken(undefined);
     generateToken.mutate({
       client_types: clientTypes,
@@ -88,45 +89,37 @@ export const CreateTokenCard: React.FC<Props> = ({ onTokenCreated }) => {
       </CardHeader>
       <CardBody>
         <Form onSubmit={(event) => event.preventDefault()}>
-          <ExpiryInput
-            onChange={setExpire}
-            onValidityChange={setIsExpiryValid}
-            isDisabled={generateToken.isPending}
-          />
-          <ExpandableSection
-            toggleText={words("settings.tabs.token.clientTypes.summary")(
-              formatClientTypes(selectedClientTypes)
-            )}
-            isExpanded={isClientTypesExpanded}
-            onToggle={(_event, isExpanded) => setIsClientTypesExpanded(isExpanded)}
+          <ExpiryInput onChange={setExpire} onValidityChange={setIsExpiryValid} />
+          <FormGroup
+            label={words("settings.tabs.token.clientTypes")}
+            role="group"
+            fieldId="token-client-types"
+            isRequired
           >
-            <FormGroup>
-              <ToggleGroup aria-label={words("settings.tabs.token.clientTypes")}>
-                {CLIENT_TYPES.map((clientType) => (
-                  <ToggleGroupItem
-                    key={clientType}
-                    text={words(`settings.tabs.token.clientTypes.${clientType}`)}
-                    isSelected={clientTypes.includes(clientType)}
-                    onChange={() => setClientTypes(toggleValueInList(clientType, clientTypes))}
-                    isDisabled={generateToken.isPending}
-                  />
-                ))}
-              </ToggleGroup>
-              <FormHelperText>
-                <HelperText>
-                  {isClientTypeMissing ? (
-                    <HelperTextItem variant="error">
-                      {words("settings.tabs.token.clientTypes.required")}
-                    </HelperTextItem>
-                  ) : (
-                    <HelperTextItem>
-                      {words("settings.tabs.token.clientTypes.description")}
-                    </HelperTextItem>
-                  )}
-                </HelperText>
-              </FormHelperText>
-            </FormGroup>
-          </ExpandableSection>
+            <ToggleGroup>
+              {CLIENT_TYPES.map((clientType) => (
+                <ToggleGroupItem
+                  key={clientType}
+                  text={words(`settings.tabs.token.clientTypes.${clientType}`)}
+                  isSelected={clientTypes.includes(clientType)}
+                  onChange={() => setClientTypes(toggleValueInList(clientType, clientTypes))}
+                />
+              ))}
+            </ToggleGroup>
+            <FormHelperText>
+              <HelperText>
+                {isClientTypeMissing ? (
+                  <HelperTextItem variant="error">
+                    {words("settings.tabs.token.clientTypes.required")}
+                  </HelperTextItem>
+                ) : (
+                  <HelperTextItem>
+                    {words("settings.tabs.token.clientTypes.description")}
+                  </HelperTextItem>
+                )}
+              </HelperText>
+            </FormHelperText>
+          </FormGroup>
           <ActionList>
             <ActionListItem>
               <Button
