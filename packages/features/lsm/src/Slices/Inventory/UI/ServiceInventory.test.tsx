@@ -380,7 +380,7 @@ describe("ServiceInventory", () => {
 
     const idInput = await screen.findByRole("searchbox", { name: words("id") });
 
-    expect(idInput).toHaveAttribute("placeholder", words("inventory.filters.id.placeholder")());
+    expect(idInput).toHaveAttribute("placeholder", words("inventory.filters.id.placeholder"));
     expect(
       idInput.compareDocumentPosition(
         screen.getByPlaceholderText(words("inventory.filters.state.placeholder"))
@@ -405,18 +405,19 @@ describe("ServiceInventory", () => {
 
     await openFilterDrawer();
 
-    const idInput = await screen.findByRole("searchbox", { name: "Order ID" });
+    const identityName = Service.withIdentity.service_identity_display_name as string;
+    const idInput = await screen.findByRole("searchbox", { name: identityName });
 
     expect(idInput).toHaveAttribute(
       "placeholder",
-      words("inventory.filters.id.placeholder")("Order ID")
+      words("inventory.filters.idOrIdentity.placeholder")(identityName)
     );
 
     await userEvent.type(idInput, "order-1{enter}");
 
     expect(
       await screen.findByRole("button", {
-        name: new RegExp(words("resources.filters.active.group.close")("Order ID")),
+        name: new RegExp(words("resources.filters.active.group.close")(identityName)),
       })
     ).toBeInTheDocument();
   });

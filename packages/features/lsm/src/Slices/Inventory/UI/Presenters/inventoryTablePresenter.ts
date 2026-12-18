@@ -45,10 +45,8 @@ const instanceToRow = (instance: ServiceInstanceModel, service: ServiceModel): R
 };
 
 /**
- * The name of the inventory's first column: the service identity's display name, else its key,
- * else "Id" for a service without a service identity.
- *
- * @example getIdColumnName("service_id", "Service ID") // "Service ID"
+ * The name of the inventory's first column: the service identity's display name, else its key
+ * with the first letter capitalized, else "Id" for a service without a service identity.
  */
 export const getIdColumnName = (
   serviceIdentity?: string,
@@ -58,7 +56,7 @@ export const getIdColumnName = (
     return serviceIdentityDisplayName;
   }
   if (serviceIdentity) {
-    return serviceIdentity;
+    return serviceIdentity.charAt(0).toUpperCase() + serviceIdentity.slice(1);
   }
 
   return words("id");
@@ -76,10 +74,11 @@ export const createInventoryTablePresenter = (
 ) => {
   const getIdColumnApiName = (): string => serviceIdentity ?? "id";
 
-  const idColumnName = getIdColumnName(serviceIdentity, serviceIdentityDisplayName);
-
   const columnHeads: ColumnHead[] = [
-    { displayName: idColumnName, apiName: getIdColumnApiName() },
+    {
+      displayName: getIdColumnName(serviceIdentity, serviceIdentityDisplayName),
+      apiName: getIdColumnApiName(),
+    },
     { displayName: words("inventory.column.state"), apiName: "state" },
     {
       displayName: words("inventory.collumn.deploymentProgress"),
@@ -104,7 +103,6 @@ export const createInventoryTablePresenter = (
 
   return {
     ...base,
-    getIdColumnName: (): string => idColumnName,
     getIdColumnApiName,
     shouldUseServiceIdentity: (): boolean => !!serviceIdentity,
   };

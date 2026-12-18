@@ -1,12 +1,11 @@
 import React, { memo } from "react";
-import { ServiceInstanceParams } from "@inmanta/web-console-core";
+import { ServiceInstanceParams, ServiceModel } from "@inmanta/web-console-core";
 import { useUrlStateWithFilter } from "@inmanta/web-console-core/Common";
 import { FilterWidgetComponent } from "./FilterWidgetComponent";
 
 interface Props {
   states: string[];
-  idColumnName: string;
-  hasServiceIdentity: boolean;
+  service: Pick<ServiceModel, "service_identity" | "service_identity_display_name">;
   onClose: () => void;
 }
 
@@ -19,29 +18,25 @@ interface Props {
  *
  * @Props {Props} - Component props.
  *  @prop {string[]} states - The lifecycle state names offered by the state filter.
- *  @prop {string} idColumnName - The name of the table's first column: the id filter's label and its active-filter group title.
- *  @prop {boolean} hasServiceIdentity - Whether the service has a service identity; the id filter's placeholder then names the column too.
+ *  @prop {Pick<ServiceModel, "service_identity" | "service_identity_display_name">} service - The service whose identity names the id filter.
  *  @prop {() => void} onClose - Callback executed when the filter drawer should be closed.
  *
  * @returns {React.ReactElement} The rendered filter widget.
  */
-export const ConnectedFilterWidget: React.FC<Props> = memo(
-  ({ states, idColumnName, hasServiceIdentity, onClose }) => {
-    const [filter, setFilter] = useUrlStateWithFilter<ServiceInstanceParams.Filter>({
-      route: "Inventory",
-    });
+export const ConnectedFilterWidget: React.FC<Props> = memo(({ states, service, onClose }) => {
+  const [filter, setFilter] = useUrlStateWithFilter<ServiceInstanceParams.Filter>({
+    route: "Inventory",
+  });
 
-    return (
-      <FilterWidgetComponent
-        filter={filter}
-        setFilter={setFilter}
-        states={states}
-        idColumnName={idColumnName}
-        hasServiceIdentity={hasServiceIdentity}
-        onClose={onClose}
-      />
-    );
-  }
-);
+  return (
+    <FilterWidgetComponent
+      filter={filter}
+      setFilter={setFilter}
+      states={states}
+      service={service}
+      onClose={onClose}
+    />
+  );
+});
 
 ConnectedFilterWidget.displayName = "ConnectedFilterWidget";

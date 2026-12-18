@@ -14,7 +14,7 @@ describe("with a service identity", () => {
   test("uses the identity as the first column and makes it sortable", () => {
     expect(presenter.shouldUseServiceIdentity()).toBe(true);
     expect(presenter.getIdColumnApiName()).toBe("service_id");
-    expect(presenter.getIdColumnName()).toBe("Service ID");
+    expect(presenter.getColumnHeads()[0].displayName).toBe("Service ID");
     expect(presenter.getColumnHeads()[0].apiName).toBe("service_id");
     expect(presenter.getSortableColumnNames()).toContain("service_id");
   });
@@ -50,7 +50,7 @@ test("createRows passes the on_delete transfer's web_confirm to the row", () => 
 test.each`
   serviceIdentity | displayName     | expected
   ${"service_id"} | ${"Service ID"} | ${"Service ID"}
-  ${"service_id"} | ${null}         | ${"service_id"}
+  ${"service_id"} | ${null}         | ${"Service_id"}
   ${undefined}    | ${undefined}    | ${words("id")}
 `(
   "getIdColumnName($serviceIdentity, $displayName) returns $expected",

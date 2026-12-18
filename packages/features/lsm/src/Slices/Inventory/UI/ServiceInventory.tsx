@@ -20,7 +20,6 @@ import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { PaginationWidget } from "@inmanta/web-console-ui/Components/PaginationWidget";
 import { ConnectedFilterWidget, TableControls } from "./Components";
 import { InventoryTable } from "./InventoryTable";
-import { getIdColumnName } from "./Presenters";
 import { Wrapper } from "./Wrapper";
 import { getActiveLabel, getLabelStates } from "./labelFilter";
 
@@ -121,11 +120,7 @@ export const ServiceInventory: React.FunctionComponent<{
           panelContent={
             <ConnectedFilterWidget
               states={states}
-              idColumnName={getIdColumnName(
-                service.service_identity,
-                service.service_identity_display_name
-              )}
-              hasServiceIdentity={!!service.service_identity}
+              service={service}
               onClose={onCloseFilterWidget}
             />
           }

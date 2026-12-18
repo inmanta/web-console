@@ -63,8 +63,9 @@ export const lsmMessages = {
   "inventory.destroyInstance.text": "This action cannot be undone.",
   "inventory.filters.state.label": "State",
   "inventory.filters.state.placeholder": "Select a state...",
-  "inventory.filters.id.placeholder": (identityName?: string) =>
-    identityName ? `Filter by ${identityName} or id...` : "Filter by id...",
+  "inventory.filters.id.placeholder": "Filter by id...",
+  "inventory.filters.idOrIdentity.placeholder": (identityName: string) =>
+    `Filter by ${identityName} or id...`,
   "inventory.filters.attributeSet.label": "Attribute set (not empty / empty)",
   "inventory.filters.attributeSet.activeLabel": "Attribute set",
   "inventory.filters.attributeSet.active": "Active",

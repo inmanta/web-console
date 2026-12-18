@@ -2,6 +2,7 @@ import React from "react";
 import { Divider, Form, FormGroup, Stack, StackItem } from "@patternfly/react-core";
 import {
   ServiceInstanceParams,
+  ServiceModel,
   hasAnySetValue,
   invertFilter,
   removeInvertedSelection,
@@ -19,6 +20,7 @@ import {
 import { IncludeExcludeSelect } from "@inmanta/web-console-ui/Components/IncludeExcludeSelect";
 import { MultiTextSelect } from "@inmanta/web-console-ui/Components/MultiTextSelect";
 import { OptionalToggleGroup } from "@inmanta/web-console-ui/Components/OptionalToggleGroup";
+import { getIdColumnName } from "../../Presenters";
 
 /** The attribute sets, paired with the label shown to the user. */
 const getAttributeSets = (): { value: ServiceInstanceParams.AttributeSet; label: string }[] => [
@@ -65,8 +67,7 @@ interface Props {
   filter: ServiceInstanceParams.Filter;
   setFilter: (filter: ServiceInstanceParams.Filter) => void;
   states: string[];
-  idColumnName: string;
-  hasServiceIdentity: boolean;
+  service: Pick<ServiceModel, "service_identity" | "service_identity_display_name">;
   onClose: () => void;
 }
 
@@ -81,8 +82,7 @@ interface Props {
  *  @prop {ServiceInstanceParams.Filter} filter - Current filter state supplied by the parent.
  *  @prop {(filter: ServiceInstanceParams.Filter) => void} setFilter - Setter to persist filter changes upstream.
  *  @prop {string[]} states - The lifecycle state names offered by the state filter.
- *  @prop {string} idColumnName - The name of the table's first column: the id filter's label and its active-filter group title.
- *  @prop {boolean} hasServiceIdentity - Whether the service has a service identity; the id filter's placeholder then names the column too.
+ *  @prop {Pick<ServiceModel, "service_identity" | "service_identity_display_name">} service - The service whose identity names the id filter.
  *  @prop {() => void} onClose - Callback executed when the filter drawer should be closed.
  *
  * @returns {React.ReactElement} The rendered filter widget.
@@ -91,10 +91,16 @@ export const FilterWidgetComponent: React.FC<Props> = ({
   filter,
   setFilter,
   states,
-  idColumnName,
-  hasServiceIdentity,
+  service,
   onClose,
 }) => {
+  const idColumnName = getIdColumnName(
+    service.service_identity,
+    service.service_identity_display_name
+  );
+  const idPlaceholder = service.service_identity
+    ? words("inventory.filters.idOrIdentity.placeholder")(idColumnName)
+    : words("inventory.filters.id.placeholder");
   const { addString, toggleString, removeStringChip, clearStringGroup } = getFilterActions(
     filter,
     setFilter
@@ -137,9 +143,7 @@ export const FilterWidgetComponent: React.FC<Props> = ({
           <StackItem>
             <AddableTextInput
               label={idColumnName}
-              placeholder={words("inventory.filters.id.placeholder")(
-                hasServiceIdentity ? idColumnName : undefined
-              )}
+              placeholder={idPlaceholder}
               onAdd={(value) => addString("id_or_service_identity", value)}
               type="search"
             />
