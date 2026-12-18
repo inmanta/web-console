@@ -1901,7 +1901,7 @@ __metadata:
     copy-to-clipboard: "npm:^4.0.2"
     highlight.js: "npm:^11.13.0"
     jest-axe: "npm:^11.0.0"
-    markdown-it: "npm:^15.0.3"
+    markdown-it: "npm:^15.1.0"
     markdown-it-emoji: "npm:^3.1.0"
     mermaid: "npm:^12.4.1"
     monaco-editor: "npm:^0.58.0"
@@ -5881,6 +5881,13 @@ __metadata:
   version: 3.0.3
   resolution: "argparse@npm:3.0.3"
   checksum: 10/6834e247fe8a8d21a0061dc2b7134ae79625d9ab795eca043d8ba9434be3bc1e7d049c9a4aa01bd3d6bfc145b29addfb290d17b8b3f7b11710cc52ab13629f31
+  languageName: node
+  linkType: hard
+
+"argparse@npm:^3.0.4":
+  version: 3.0.4
+  resolution: "argparse@npm:3.0.4"
+  checksum: 10/682c0e8ff7a17b86bc48f46b83977f3207f70bef1e1bbe8653db92bf9860388536ff1728709b805f8df8ff4b561cfaec4bf912614b4c152acd05036fa22eb267
   languageName: node
   linkType: hard
 
@@ -9870,6 +9877,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"linkify-it@npm:^6.1.2":
+  version: 6.1.2
+  resolution: "linkify-it@npm:6.1.2"
+  dependencies:
+    uc.micro: "npm:^3.0.0"
+  checksum: 10/697b4f260063d73ecc5ee1c6644c4c9c29fee7e2e29446febfbe810192fef0b8997034168d0b1ea561deaa3e5742752b3cfdb415d146610a8730c7c6cd7f039f
+  languageName: node
+  linkType: hard
+
 "listr2@npm:^10.2.1":
   version: 10.2.2
   resolution: "listr2@npm:10.2.2"
@@ -10043,6 +10059,22 @@ __metadata:
   bin:
     markdown-it: bin/markdown-it.mjs
   checksum: 10/a8a9d3305dfced367cffce7cdce25ab44cfe292a7496d7956681f91648e3affe736c36f52008c93cfa9bea9597cf2ffaddee37815390998d0b6b9262639cb0b3
+  languageName: node
+  linkType: hard
+
+"markdown-it@npm:^15.1.0":
+  version: 15.1.0
+  resolution: "markdown-it@npm:15.1.0"
+  dependencies:
+    argparse: "npm:^3.0.4"
+    entities: "npm:^8.1.0"
+    linkify-it: "npm:^6.1.2"
+    mdurl: "npm:^2.1.0"
+    punycode.js: "npm:^2.3.1"
+    uc.micro: "npm:^3.0.0"
+  bin:
+    markdown-it: bin/markdown-it.mjs
+  checksum: 10/273efc2cf87ec7f32b4c13ed433d5fff4a930295a92812f0c5b6ef07cfdcd9d4f3b191d7a6bbb3aae3b7a287d315ad3c0460f93e2bc17b92bdf4dbcfa703c03a
   languageName: node
   linkType: hard
 
