@@ -1,4 +1,5 @@
 import { HttpResponse, delay, http } from "msw";
+import { response } from "@inmanta/web-console-test-utils/Data/resource";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import {
   logsResponse,
@@ -97,39 +98,27 @@ const getJSONSchema = http.get("/lsm/v1/service_catalog/mobileCore/schema", () =
   });
 });
 
-const getResources = http.get("/lsm/v1/service_inventory/mobileCore/1d96a1ab/resources", () => {
-  return HttpResponse.json({
-    data: [{ resource_id: "hello[world,v=42]", resource_state: "deployed" }],
-  });
+const resourcesPage = (edges: typeof response.data.resources.edges) => ({
+  data: {
+    data: {
+      resources: {
+        pageInfo: { hasNextPage: false, endCursor: null },
+        edges,
+      },
+    },
+    errors: null,
+    extensions: {},
+  },
 });
 
-const getResourcesEmpty = http.get(
-  "/lsm/v1/service_inventory/mobileCore/1d96a1ab/resources",
-  () => {
-    return HttpResponse.json({
-      data: [],
-    });
-  }
+const getResources = http.post("/api/v2/graphql", () =>
+  HttpResponse.json(resourcesPage(response.data.resources.edges.slice(0, 1)))
 );
 
-const getResourcesError = http.get(
-  "/lsm/v1/service_inventory/mobileCore/1d96a1ab/resources",
-  () => {
-    return HttpResponse.json({ message: "Not Found" }, { status: 404 });
-  }
-);
+const getResourcesEmpty = http.post("/api/v2/graphql", () => HttpResponse.json(resourcesPage([])));
 
-const getResourcesVersionError = http.get(
-  "/lsm/v1/service_inventory/mobileCore/1d96a1ab/resources",
-  () => {
-    return HttpResponse.json(
-      {
-        message:
-          "Request conflicts with the current state of the resource: The given current version (31) doesn't match the actual current version (32) of service instance 5ec0ebc2-1c26-4d89-9442-7e50ab062bea in environment test-123(c102f3c3-7e1e-48f3-b497-4229b2082a30)",
-      },
-      { status: 409 }
-    );
-  }
+const getResourcesError = http.post("/api/v2/graphql", () =>
+  HttpResponse.json({ message: "Not Found" }, { status: 404 })
 );
 
 const destroyInstance = http.delete(
@@ -203,16 +192,6 @@ export const errorServerInstance = setupTestServer(
   getHistoryLogsError,
   getInstanceError,
   getResourcesError
-);
-
-/**
- * Setup a test server where all the initial GET queries return with an error
- */
-export const versionErrorResourceServerInstance = setupTestServer(
-  getServiceModelError,
-  getHistoryLogsError,
-  getInstanceError,
-  getResourcesVersionError
 );
 
 /**

@@ -1,11 +1,8 @@
-import React, { memo, useRef } from "react";
-import { Bullseye, Button, Flex, FlexItem, Popover } from "@patternfly/react-core";
+import React, { memo } from "react";
 import { Tbody, Tr, Td } from "@patternfly/react-table";
 import { Resource, words } from "@inmanta/web-console-core";
-import { BlinkingDot } from "@inmanta/web-console-ui/Components/BlinkingDot";
-import { statusGroupIcons } from "@inmanta/web-console-ui/Components/CompoundResourceStatus";
 import { ResourceLink } from "@inmanta/web-console-ui/Components/ResourceLink";
-import { ResourceStateInfo } from "./ResourceStateInfo";
+import { ResourceStateIcons } from "@inmanta/web-console-ui/Components/ResourceStateIcons";
 
 export interface ResourceRow {
   id: string;
@@ -27,8 +24,6 @@ export interface ResourceRow {
 export const ResourcesTableRow: React.FC<{
   row: ResourceRow;
 }> = memo(({ row }) => {
-  const buttonWrapperRef = useRef<HTMLDivElement>(null);
-
   return (
     <Tbody>
       <Tr aria-label="Resource Table Row" isStriped={row.status.isOrphan}>
@@ -42,57 +37,7 @@ export const ResourcesTableRow: React.FC<{
           {row.value}
         </Td>
         <Td dataLabel={words("status")}>
-          <Flex
-            gap={{ default: "gapNone" }}
-            flexWrap={{ default: "nowrap" }}
-            alignItems={{ default: "alignItemsCenter" }}
-            justifyContent={{ default: "justifyContentFlexEnd" }}
-            style={{ height: "100%" }}
-          >
-            <Bullseye style={{ width: "20px" }}>
-              {row.status.isDeploying && <BlinkingDot $size={10} />}
-            </Bullseye>
-
-            <Button
-              ref={buttonWrapperRef}
-              variant="plain"
-              aria-label={words("resources.button.statusDetails")}
-            >
-              <Flex
-                gap={{ default: "gapMd" }}
-                flexWrap={{ default: "nowrap" }}
-                alignItems={{ default: "alignItemsCenter" }}
-              >
-                <FlexItem style={{ display: "inline-flex" }}>
-                  {statusGroupIcons["blocked"]({
-                    state: row.status.blocked,
-                    variant: row.status.isOrphan ? "default" : "state",
-                  })}
-                </FlexItem>
-                <FlexItem style={{ display: "inline-flex" }}>
-                  {statusGroupIcons["compliance"]({
-                    state: row.status.compliance,
-                    variant: row.status.isOrphan ? "default" : "state",
-                  })}
-                </FlexItem>
-                <FlexItem style={{ display: "inline-flex" }}>
-                  {statusGroupIcons["lastHandlerRun"]({
-                    state: row.status.lastHandlerRun,
-                    variant: row.status.isOrphan ? "default" : "state",
-                  })}
-                </FlexItem>
-              </Flex>
-              <Popover
-                triggerRef={buttonWrapperRef}
-                triggerAction="click"
-                aria-label="Clickable popover"
-                position="left"
-                headerContent={words("resources.popover.title")}
-                bodyContent={<ResourceStateInfo row={row} />}
-                distance={row.status.isDeploying ? 30 : 20}
-              />
-            </Button>
-          </Flex>
+          <ResourceStateIcons state={row.status} requiresLength={row.requiresLength} />
         </Td>
         <Td isActionCell width={10}>
           <ResourceLink resourceId={row.id} linkText={words("showDetails")} />
