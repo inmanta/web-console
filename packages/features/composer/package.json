@@ -48,7 +48,7 @@
     "@testing-library/user-event": "^14.6.15",
     "msw": "^3.0.9",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vite": "^8.4.2",
+    "vite": "^8.4.3",
     "vitest": "^5.1.2"
   }
 }
