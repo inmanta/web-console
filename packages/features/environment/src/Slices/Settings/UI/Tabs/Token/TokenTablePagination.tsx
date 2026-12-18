@@ -1,39 +1,43 @@
 import React from "react";
 import { Pagination } from "@patternfly/react-core";
-import { TOKEN_TABLE_PAGE_SIZE } from "./types";
+import { PaginationPageSizes } from "@inmanta/web-console-core/Domain/PageSize";
+import { TokenTablePaging } from "./types";
 
-interface Props {
-  /** The number of tokens in the table. */
-  tokenCount: number;
-
-  /** The page the table shows, counted from 1. */
-  page: number;
-
-  /** Called with the page number the user moves to. */
-  setPage: (page: number) => void;
-
+interface Props extends TokenTablePaging {
   /** Identifies the pagination of this table, for its id and aria-label. */
   tableName: string;
 }
 
 /**
- * The compact pagination under a token table. Its page size is fixed at
- * {@link TOKEN_TABLE_PAGE_SIZE}, so the menu of its range toggle offers only that size.
+ * The compact pagination under a token table, with the console's usual page-size picker.
  *
  * @props {Props} props - The props of the component.
  *  @prop {number} tokenCount - The number of tokens in the table.
  *  @prop {number} page - The page the table shows, counted from 1.
+ *  @prop {number} pageSize - The number of tokens per page.
  *  @prop {(page: number) => void} setPage - Called with the page number the user moves to.
+ *  @prop {(pageSize: number) => void} setPageSize - Called with the page size the user picks.
  *  @prop {string} tableName - Identifies the pagination of this table, for its id and aria-label.
  * @returns {React.FC<Props>} The pagination of a token table.
  */
-export const TokenTablePagination: React.FC<Props> = ({ tokenCount, page, setPage, tableName }) => (
+export const TokenTablePagination: React.FC<Props> = ({
+  tokenCount,
+  page,
+  pageSize,
+  setPage,
+  setPageSize,
+  tableName,
+}) => (
   <Pagination
     itemCount={tokenCount}
-    perPage={TOKEN_TABLE_PAGE_SIZE}
-    perPageOptions={[{ title: `${TOKEN_TABLE_PAGE_SIZE}`, value: TOKEN_TABLE_PAGE_SIZE }]}
+    perPage={pageSize}
+    perPageOptions={PaginationPageSizes}
     page={page}
     onSetPage={(_event, newPage) => setPage(newPage)}
+    onPerPageSelect={(_event, newPageSize, newPage) => {
+      setPageSize(newPageSize);
+      setPage(newPage);
+    }}
     titles={{ perPageSuffix: "", paginationAriaLabel: `${tableName}-Pagination` }}
     widgetId={`${tableName}-pagination`}
     variant="bottom"

@@ -1,5 +1,14 @@
 import React from "react";
-import { Badge, Card, CardHeader, CardTitle, Flex, FlexItem, Icon } from "@patternfly/react-core";
+import {
+  Badge,
+  Card,
+  CardBody,
+  CardHeader,
+  CardTitle,
+  Flex,
+  FlexItem,
+  Icon,
+} from "@patternfly/react-core";
 import { RhUiBanIcon, RhUiCheckCircleIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
 import { useGetTokens } from "@inmanta/web-console-core/Queries/Slices/Environment";
@@ -8,7 +17,7 @@ import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { ActiveTokenTable } from "./ActiveTokenTable";
 import { InactiveTokenTable } from "./InactiveTokenTable";
-import { getTokenStatus } from "./helpers";
+import { getTokensNewestFirst, getTokenStatus } from "./helpers";
 
 interface Props {
   /** The jti of the token created on this tab, which the active tokens table highlights. */
@@ -18,7 +27,8 @@ interface Props {
 /**
  * The token registry of the Tokens tab: an Active tokens card with the tokens that can be revoked,
  * and an Inactive tokens card with the revoked and expired tokens. Each title starts with an icon
- * for its status and shows the token count once loaded. Both cards show the same loading and
+ * for its status and shows the token count once loaded. Both tables list the most recently issued
+ * tokens first. Both cards show the same loading and
  * error state, from one request.
  *
  * @props {Props} props - The props of the component.
@@ -30,7 +40,7 @@ export const TokenRegistry: React.FC<Props> = ({ createdTokenJti }) => {
   const { data, isSuccess, isError, error, refetch } = useGetTokens().useOneTime();
 
   const nowMs = Date.now();
-  const tokens = data ?? [];
+  const tokens = getTokensNewestFirst(data ?? []);
   const activeTokens = tokens.filter((token) => getTokenStatus(token, nowMs) === "active");
   const inactiveTokens = tokens.filter((token) => getTokenStatus(token, nowMs) !== "active");
 
@@ -83,7 +93,9 @@ export const TokenRegistry: React.FC<Props> = ({ createdTokenJti }) => {
           />
         )}
         {isSuccess && activeTokens.length > 0 && (
-          <ActiveTokenTable tokens={activeTokens} createdTokenJti={createdTokenJti} />
+          <CardBody>
+            <ActiveTokenTable tokens={activeTokens} createdTokenJti={createdTokenJti} />
+          </CardBody>
         )}
       </Card>
       <Card id="settings-inactive-tokens" component="section">
@@ -105,7 +117,11 @@ export const TokenRegistry: React.FC<Props> = ({ createdTokenJti }) => {
             aria-label="InactiveTokens-Empty"
           />
         )}
-        {isSuccess && inactiveTokens.length > 0 && <InactiveTokenTable tokens={inactiveTokens} />}
+        {isSuccess && inactiveTokens.length > 0 && (
+          <CardBody>
+            <InactiveTokenTable tokens={inactiveTokens} />
+          </CardBody>
+        )}
       </Card>
     </>
   );

@@ -2,6 +2,7 @@ import React from "react";
 import { screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { words } from "@inmanta/web-console-core";
+import { PaginationPageSizes } from "@inmanta/web-console-core/Domain/PageSize";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
 import {
@@ -10,6 +11,7 @@ import {
   getTimestampInDays,
 } from "../../../Test/mockData";
 import { InactiveTokenTable } from "./InactiveTokenTable";
+import { TOKEN_TABLE_DEFAULT_PAGE_SIZE } from "./types";
 
 const datePresenter = new CustomDatePresenter();
 
@@ -60,28 +62,48 @@ describe("InactiveTokenTable", () => {
     expect(within(row).queryByText(datePresenter.get(expiresAt).relative)).not.toBeInTheDocument();
   });
 
-  test("GIVEN 10 tokens THEN all are shown without pagination", () => {
-    const tokens = createRegisteredTokens(10, { revoked_at: getTimestampInDays(-1) });
+  test("GIVEN as many tokens as the default page size THEN all are shown on one page, with the pagination", () => {
+    const tokens = createRegisteredTokens(TOKEN_TABLE_DEFAULT_PAGE_SIZE, {
+      revoked_at: getTimestampInDays(-1),
+    });
 
     renderWithProviders(<InactiveTokenTable tokens={tokens} />);
 
-    expect(screen.getAllByLabelText(/^token-row-/)).toHaveLength(10);
-    expect(screen.queryByLabelText("inactive-tokens-Pagination")).not.toBeInTheDocument();
+    expect(screen.getAllByLabelText(/^token-row-/)).toHaveLength(TOKEN_TABLE_DEFAULT_PAGE_SIZE);
+    const pagination = screen.getByLabelText("inactive-tokens-Pagination");
+    expect(within(pagination).getByRole("button", { name: "Go to next page" })).toBeDisabled();
   });
 
-  test("GIVEN 23 tokens THEN 10 are shown per page and the next page shows the following 10", async () => {
-    const tokens = createRegisteredTokens(23, { revoked_at: getTimestampInDays(-1) });
+  test("GIVEN more tokens than the default page size THEN a page shows the default page size and the next page shows the rest", async () => {
+    const tokens = createRegisteredTokens(TOKEN_TABLE_DEFAULT_PAGE_SIZE + 3, {
+      revoked_at: getTimestampInDays(-1),
+    });
 
     renderWithProviders(<InactiveTokenTable tokens={tokens} />);
 
-    expect(screen.getAllByLabelText(/^token-row-/)).toHaveLength(10);
+    expect(screen.getAllByLabelText(/^token-row-/)).toHaveLength(TOKEN_TABLE_DEFAULT_PAGE_SIZE);
     expect(screen.getByLabelText("token-row-token-1")).toBeVisible();
 
     const pagination = screen.getByLabelText("inactive-tokens-Pagination");
     await userEvent.click(within(pagination).getByRole("button", { name: "Go to next page" }));
 
-    expect(screen.getAllByLabelText(/^token-row-/)).toHaveLength(10);
-    expect(screen.getByLabelText("token-row-token-11")).toBeVisible();
+    expect(screen.getAllByLabelText(/^token-row-/)).toHaveLength(3);
+    expect(
+      screen.getByLabelText(`token-row-token-${TOKEN_TABLE_DEFAULT_PAGE_SIZE + 1}`)
+    ).toBeVisible();
     expect(screen.queryByLabelText("token-row-token-1")).not.toBeInTheDocument();
+  });
+
+  test("GIVEN more tokens than the default page size WHEN a bigger page size is picked THEN all tokens are shown", async () => {
+    const tokenCount = TOKEN_TABLE_DEFAULT_PAGE_SIZE + 3;
+    const biggerPageSize = PaginationPageSizes[1].value;
+    const tokens = createRegisteredTokens(tokenCount, { revoked_at: getTimestampInDays(-1) });
+
+    renderWithProviders(<InactiveTokenTable tokens={tokens} />);
+
+    await userEvent.click(screen.getByRole("button", { name: new RegExp(`of ${tokenCount}`) }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: `${biggerPageSize}` }));
+
+    expect(screen.getAllByLabelText(/^token-row-/)).toHaveLength(tokenCount);
   });
 });
