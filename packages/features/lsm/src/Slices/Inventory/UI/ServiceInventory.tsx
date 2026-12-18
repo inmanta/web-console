@@ -117,7 +117,13 @@ export const ServiceInventory: React.FunctionComponent<{
         />
         <FilterDrawer
           isExpanded={isDrawerExpanded}
-          panelContent={<ConnectedFilterWidget states={states} onClose={onCloseFilterWidget} />}
+          panelContent={
+            <ConnectedFilterWidget
+              states={states}
+              service={service}
+              onClose={onCloseFilterWidget}
+            />
+          }
         >
           {data.data.length > 0 ? (
             <Stack style={{ flex: "1 1 auto", minHeight: 0, height: "100%" }}>
