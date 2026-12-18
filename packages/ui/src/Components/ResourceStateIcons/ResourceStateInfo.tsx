@@ -1,3 +1,4 @@
+import React from "react";
 import { Flex, FlexItem, Content, Icon, ListItem, List, Popover } from "@patternfly/react-core";
 import { UnlinkIcon, ClockIcon, CubesIcon } from "@patternfly/react-icons";
 import { Resource, words } from "@inmanta/web-console-core";
@@ -7,22 +8,16 @@ import {
   statusMapping,
 } from "@inmanta/web-console-ui/Components/CompoundResourceStatus";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
-import { ResourceRow } from "./ResourcesTableRow";
-
-const COMPOUND_STATE_KEYS: (keyof Resource.CompoundStateSummary)[] = [
-  "blocked",
-  "compliance",
-  "lastHandlerRun",
-];
+import { COMPOUND_STATE_KEYS } from "./types";
 
 const StatusListItem = ({
   compoundStateKey,
-  row,
+  state,
 }: {
   compoundStateKey: keyof Resource.CompoundStateSummary;
-  row: ResourceRow;
+  state: Resource.ResourceState;
 }) => {
-  const state = row.status[compoundStateKey];
+  const compoundState = state[compoundStateKey];
 
   return (
     <ListItem
@@ -34,12 +29,12 @@ const StatusListItem = ({
           triggerAction="hover"
           position="left"
         >
-          {statusGroupIcons[compoundStateKey]({ state })}
+          {statusGroupIcons[compoundStateKey]({ state: compoundState })}
         </Popover>
       }
       style={{ alignItems: "flex-end" }}
     >
-      <Content>{statusMapping[state]}</Content>
+      <Content>{statusMapping[compoundState]}</Content>
     </ListItem>
   );
 };
@@ -72,8 +67,24 @@ const LastDeployedItem = ({ lastHandlerRunAt }: { lastHandlerRunAt?: string | nu
   </ListItem>
 );
 
-export const ResourceStateInfo = ({ row }: { row: ResourceRow }) => {
-  if (row.status.isOrphan) {
+interface Props {
+  state: Resource.ResourceState;
+  requiresLength: number;
+}
+
+/**
+ * The state of a resource spelled out: its blocked, compliance and last handler run state, when it
+ * last deployed, how many requirements it has and whether it is deploying. An orphan only shows
+ * that it is one and when it last deployed.
+ *
+ * @props {Props} props - The props of the component.
+ *  @prop {Resource.ResourceState} state - The state of the resource.
+ *  @prop {number} requiresLength - The number of resources this resource requires.
+ *
+ * @returns {React.FC<Props>} The list of state details.
+ */
+export const ResourceStateInfo: React.FC<Props> = ({ state, requiresLength }) => {
+  if (state.isOrphan) {
     return (
       <List isPlain>
         <ListItem
@@ -86,7 +97,7 @@ export const ResourceStateInfo = ({ row }: { row: ResourceRow }) => {
         >
           <Content>{words("resources.popover.orphan")}</Content>
         </ListItem>
-        <LastDeployedItem lastHandlerRunAt={row.status.lastHandlerRunAt} />
+        <LastDeployedItem lastHandlerRunAt={state.lastHandlerRunAt} />
       </List>
     );
   }
@@ -94,10 +105,10 @@ export const ResourceStateInfo = ({ row }: { row: ResourceRow }) => {
   return (
     <List isPlain>
       {COMPOUND_STATE_KEYS.map((compoundStateKey) => (
-        <StatusListItem key={compoundStateKey} compoundStateKey={compoundStateKey} row={row} />
+        <StatusListItem key={compoundStateKey} compoundStateKey={compoundStateKey} state={state} />
       ))}
 
-      <LastDeployedItem lastHandlerRunAt={row.status.lastHandlerRunAt} />
+      <LastDeployedItem lastHandlerRunAt={state.lastHandlerRunAt} />
 
       <ListItem
         icon={
@@ -108,14 +119,14 @@ export const ResourceStateInfo = ({ row }: { row: ResourceRow }) => {
         style={{ alignItems: "flex-end" }}
       >
         <Content>
-          {row.requiresLength}{" "}
-          {row.requiresLength === 1
+          {requiresLength}{" "}
+          {requiresLength === 1
             ? words("resources.popover.requirement")
             : words("resources.popover.requirements")}
         </Content>
       </ListItem>
 
-      {row.status.isDeploying && (
+      {state.isDeploying && (
         <Flex alignItems={{ default: "alignItemsCenter" }} gap={{ default: "gapSm" }}>
           <FlexItem style={{ margin: "0px 5px", display: "inline-flex" }}>
             <BlinkingDot $size={10} />

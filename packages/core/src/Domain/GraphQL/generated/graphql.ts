@@ -105,6 +105,15 @@ export type GetResourcesQueryVariables = Exact<{
 
 export type GetResourcesQuery = { resources: { totalCount: number | null, pageInfo: { hasNextPage: boolean, hasPreviousPage: boolean, endCursor: string | null, startCursor: string | null }, edges: Array<{ node: { resourceId: string, resourceType: string, agent: string, resourceIdValue: string, requiresLength: number, state: { isDeploying: boolean | null, lastHandlerRun: string, compliance: Compliance | null, blocked: string, lastHandlerRunAt: string | null, isOrphan: boolean } | null } }> }, resourceSummary: { lastHandlerRun: unknown, blocked: unknown, compliance: unknown, isDeploying: unknown, totalCount: number } };
 
+export type GetInstanceResourcesQueryVariables = Exact<{
+  filter: ResourceFilter;
+  first?: number | null | undefined;
+  after?: string | null | undefined;
+}>;
+
+
+export type GetInstanceResourcesQuery = { resources: { pageInfo: { hasNextPage: boolean, endCursor: string | null }, edges: Array<{ node: { resourceId: string, resourceType: string, agent: string, resourceIdValue: string, requiresLength: number, state: { isDeploying: boolean | null, lastHandlerRun: string, compliance: Compliance | null, blocked: string, lastHandlerRunAt: string | null, isOrphan: boolean } | null } }> } };
+
 export class TypedDocumentString<TResult, TVariables>
   extends String
   implements DocumentTypeDecoration<TResult, TVariables>
@@ -207,3 +216,30 @@ export const GetResourcesDocument = new TypedDocumentString(`
   }
 }
     `) as unknown as TypedDocumentString<GetResourcesQuery, GetResourcesQueryVariables>;
+export const GetInstanceResourcesDocument = new TypedDocumentString(`
+    query GetInstanceResources($filter: ResourceFilter!, $first: Int, $after: String) {
+  resources(filter: $filter, first: $first, after: $after) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      node {
+        resourceId
+        resourceType
+        agent
+        resourceIdValue
+        requiresLength
+        state {
+          isDeploying
+          lastHandlerRun
+          compliance
+          blocked
+          lastHandlerRunAt
+          isOrphan
+        }
+      }
+    }
+  }
+}
+    `) as unknown as TypedDocumentString<GetInstanceResourcesQuery, GetInstanceResourcesQueryVariables>;
