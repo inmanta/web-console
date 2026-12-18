@@ -38,7 +38,6 @@ const CUSTOM_CONFIG = CUSTOM_CONFIG_RESULT.config;
 interface Props {
   onChange(value: number | null): void;
   onValidityChange(isValid: boolean): void;
-  isDisabled: boolean;
 }
 
 /**
@@ -51,10 +50,9 @@ interface Props {
  *    never expires or the custom amount is blank or invalid.
  *  @prop {function} onValidityChange - Called with false while the custom amount is blank or
  *    invalid, and with true once it is valid or another choice is picked.
- *  @prop {boolean} isDisabled - Whether the inputs are disabled.
  * @returns {React.FC<Props>} The expiry input.
  */
-export const ExpiryInput: React.FC<Props> = ({ onChange, onValidityChange, isDisabled }) => {
+export const ExpiryInput: React.FC<Props> = ({ onChange, onValidityChange }) => {
   const [choice, setChoice] = useState(String(DEFAULT_EXPIRY_SECONDS));
 
   const selectChoice = (value: string) => {
@@ -76,7 +74,6 @@ export const ExpiryInput: React.FC<Props> = ({ onChange, onValidityChange, isDis
             id="token-expiry"
             value={choice}
             onChange={(_event, value) => selectChoice(value)}
-            isDisabled={isDisabled}
           >
             {EXPIRY_PRESETS.map((preset) => (
               <FormSelectOption
@@ -99,7 +96,6 @@ export const ExpiryInput: React.FC<Props> = ({ onChange, onValidityChange, isDis
             isOptional={false}
             config={CUSTOM_CONFIG}
             bounds={{ gt: 0 }}
-            shouldBeDisabled={isDisabled}
             handleInputChange={changeCustomAmount}
           />
         </FlexItem>
