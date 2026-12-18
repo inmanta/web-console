@@ -26,7 +26,9 @@ const getCustomExpiryInput = () =>
 
 const getClientTypesToggle = (selectedLabels: string[]) =>
   screen.getByRole("button", {
-    name: words("settings.tabs.token.clientTypes.summary")(selectedLabels),
+    name: words("settings.tabs.token.clientTypes.summary")(
+      selectedLabels.join(words("settings.tabs.token.clientTypes.separator"))
+    ),
   });
 
 describe("CreateTokenCard", () => {
@@ -48,7 +50,8 @@ describe("CreateTokenCard", () => {
   afterAll(() => server.close());
 
   test("GIVEN the default form WHEN Create token is clicked THEN an API token with the default expiry is created and shown", async () => {
-    renderWithProviders(<CreateTokenCard />);
+    const onTokenCreated = vi.fn();
+    renderWithProviders(<CreateTokenCard onTokenCreated={onTokenCreated} />);
 
     expect(
       screen.queryByText(words("settings.tabs.token.created.title"), { exact: false })
@@ -63,10 +66,11 @@ describe("CreateTokenCard", () => {
       await screen.findByRole("textbox", { name: words("settings.tabs.token.created.title") })
     ).toHaveValue(CREATED_TOKEN);
     expect(screen.getByText(words("settings.tabs.token.created.hint"))).toBeVisible();
+    expect(onTokenCreated).toHaveBeenCalledWith(CREATED_TOKEN);
   });
 
   test("GIVEN the collapsed client types WHEN compiler is picked instead of API THEN the summary follows and a compiler token is created", async () => {
-    renderWithProviders(<CreateTokenCard />);
+    renderWithProviders(<CreateTokenCard onTokenCreated={vi.fn()} />);
     const apiLabel = words("settings.tabs.token.clientTypes.api");
     const compilerLabel = words("settings.tabs.token.clientTypes.compiler");
 
@@ -87,7 +91,7 @@ describe("CreateTokenCard", () => {
   });
 
   test("GIVEN no client type is selected THEN an error is shown and Create token is disabled", async () => {
-    renderWithProviders(<CreateTokenCard />);
+    renderWithProviders(<CreateTokenCard onTokenCreated={vi.fn()} />);
     const apiLabel = words("settings.tabs.token.clientTypes.api");
 
     await userEvent.click(getClientTypesToggle([apiLabel]));
@@ -105,7 +109,7 @@ describe("CreateTokenCard", () => {
   `(
     "GIVEN the expiry $optionLabel WHEN Create token is clicked THEN $expectedBody is sent",
     async ({ optionLabel, expectedBody }) => {
-      renderWithProviders(<CreateTokenCard />);
+      renderWithProviders(<CreateTokenCard onTokenCreated={vi.fn()} />);
 
       await selectExpiry(optionLabel);
       await userEvent.click(getCreateButton());
@@ -115,7 +119,7 @@ describe("CreateTokenCard", () => {
   );
 
   test("GIVEN a custom expiry of 12 hours WHEN Create token is clicked THEN expire is 12 hours", async () => {
-    renderWithProviders(<CreateTokenCard />);
+    renderWithProviders(<CreateTokenCard onTokenCreated={vi.fn()} />);
 
     await selectExpiry(words("settings.tabs.token.expiry.custom"));
     await userEvent.type(getCustomExpiryInput(), "12");
@@ -131,7 +135,7 @@ describe("CreateTokenCard", () => {
   });
 
   test("GIVEN Custom is picked THEN Create token is disabled until an amount is entered", async () => {
-    renderWithProviders(<CreateTokenCard />);
+    renderWithProviders(<CreateTokenCard onTokenCreated={vi.fn()} />);
 
     await selectExpiry(words("settings.tabs.token.expiry.custom"));
 
@@ -143,7 +147,7 @@ describe("CreateTokenCard", () => {
   });
 
   test("GIVEN a custom expiry WHEN a preset and then Custom are picked again THEN the custom amount starts blank", async () => {
-    renderWithProviders(<CreateTokenCard />);
+    renderWithProviders(<CreateTokenCard onTokenCreated={vi.fn()} />);
 
     await selectExpiry(words("settings.tabs.token.expiry.custom"));
     await userEvent.type(getCustomExpiryInput(), "12");
@@ -155,7 +159,7 @@ describe("CreateTokenCard", () => {
   });
 
   test("GIVEN an invalid custom expiry THEN Create token is disabled until the expiry is fixed", async () => {
-    renderWithProviders(<CreateTokenCard />);
+    renderWithProviders(<CreateTokenCard onTokenCreated={vi.fn()} />);
 
     await selectExpiry(words("settings.tabs.token.expiry.custom"));
     await userEvent.type(getCustomExpiryInput(), "-5");
@@ -173,7 +177,7 @@ describe("CreateTokenCard", () => {
         HttpResponse.json({ message: "wrong params" }, { status: 400 })
       )
     );
-    renderWithProviders(<CreateTokenCard />);
+    renderWithProviders(<CreateTokenCard onTokenCreated={vi.fn()} />);
 
     await userEvent.click(getCreateButton());
 
