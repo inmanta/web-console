@@ -6,7 +6,11 @@ import { words } from "@inmanta/web-console-core";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
-import { createRegisteredToken, getTimestampInDays } from "../../../Test/mockData";
+import {
+  createRegisteredToken,
+  createRegisteredTokens,
+  getTimestampInDays,
+} from "../../../Test/mockData";
 import { ActiveTokenTable } from "./ActiveTokenTable";
 // formatClientTypes and getShortJti are tested on fixed values in helpers.test.ts.
 import { formatClientTypes, getShortJti } from "./helpers";
@@ -145,5 +149,20 @@ describe("ActiveTokenTable", () => {
 
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(isDeleteCalled).toBe(false);
+  });
+
+  test("GIVEN the last page WHEN its only token is gone THEN the page before it is shown", async () => {
+    const tokens = createRegisteredTokens(21);
+    const { rerender } = renderWithProviders(<ActiveTokenTable tokens={tokens} />);
+
+    const pagination = screen.getByLabelText("active-tokens-Pagination");
+    await userEvent.click(within(pagination).getByRole("button", { name: "Go to next page" }));
+    await userEvent.click(within(pagination).getByRole("button", { name: "Go to next page" }));
+    expect(screen.getAllByLabelText(/^token-row-/)).toHaveLength(1);
+
+    rerender(<ActiveTokenTable tokens={tokens.slice(0, 20)} />);
+
+    expect(screen.getAllByLabelText(/^token-row-/)).toHaveLength(10);
+    expect(screen.getByLabelText("token-row-token-11")).toBeVisible();
   });
 });
