@@ -94,7 +94,7 @@ export const ActiveTokenTable: React.FC<Props> = ({ tokens, createdTokenJti }) =
 
   const renderExpiry = (token: Token): React.ReactNode => {
     if (token.expires_at === null) {
-      return words("settings.tabs.token.noValue");
+      return words("settings.tabs.token.expiry.never");
     }
 
     if (isTokenExpiringSoon(token, nowMs)) {

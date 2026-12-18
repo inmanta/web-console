@@ -55,6 +55,15 @@ describe("ActiveTokenTable", () => {
     ).toBeInTheDocument();
   });
 
+  test("GIVEN an active token without expiry THEN its expiry is shown as Never", () => {
+    const token = createRegisteredToken({ jti: "no-expiry", expires_at: null });
+
+    renderWithProviders(<ActiveTokenTable tokens={[token]} />);
+
+    const row = screen.getByLabelText("token-row-no-expiry");
+    expect(within(row).getByText(words("settings.tabs.token.expiry.never"))).toBeVisible();
+  });
+
   test("GIVEN the jti of the created token THEN only its row is marked as the new token", () => {
     const createdToken = createRegisteredToken({ jti: "created" });
     const otherToken = createRegisteredToken({ jti: "other" });
