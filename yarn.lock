@@ -2031,7 +2031,7 @@ __metadata:
     "@react-keycloak/web": "npm:^3.4.0"
     "@remix-run/router": "npm:^1.23.4"
     "@tanstack/react-query": "npm:^5.108.7"
-    "@tanstack/react-query-devtools": "npm:^5.108.7"
+    "@tanstack/react-query-devtools": "npm:^5.108.8"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     "@testing-library/user-event": "npm:^14.6.15"
@@ -4188,37 +4188,44 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/query-devtools@npm:5.108.7":
-  version: 5.108.7
-  resolution: "@tanstack/query-devtools@npm:5.108.7"
+"@tanstack/query-core@npm:5.108.8":
+  version: 5.108.8
+  resolution: "@tanstack/query-core@npm:5.108.8"
+  checksum: 10/23fb3da642c70ce89c7476c386181cd80bae7632b1e07d7c25b4781d22fa2c2ac3a28c0cbdd7126e363066e31e0c0a3384396b5cac488d5bc5ef4241045852c5
+  languageName: node
+  linkType: hard
+
+"@tanstack/query-devtools@npm:5.108.8":
+  version: 5.108.8
+  resolution: "@tanstack/query-devtools@npm:5.108.8"
   dependencies:
     "@kobalte/core": "npm:^0.13.14"
     "@solid-primitives/keyed": "npm:^1.5.3"
     "@solid-primitives/resize-observer": "npm:^2.2.0"
     "@solid-primitives/storage": "npm:^1.3.11"
     "@tanstack/match-sorter-utils": "npm:^9.1.2"
-    "@tanstack/query-core": "npm:5.108.7"
+    "@tanstack/query-core": "npm:5.108.8"
     "@tanstack/solid-virtual": "npm:^3.13.52"
     solid-js: "npm:^1.9.20"
     solid-transition-group: "npm:^0.2.3"
     superjson: "npm:^2.2.6"
-  checksum: 10/e02e3dd9fa39413246a5bc965e4c4c7728ebe0e7792f3de9fd5a5a3e85cef1e8abbbe7827410066f6a8c8a1cb6936dbaf7a1d3baec943a5a92da31a92e79ed82
+  checksum: 10/4be2269d4f11f381a5ad4899266ee8ca3807671280b66bb43bc445490c63b55e03743b49c53b376de6801bc36992b8381a64ec91b638dfc6636fd2262dfc0aea
   languageName: node
   linkType: hard
 
-"@tanstack/react-query-devtools@npm:^5.108.7":
-  version: 5.108.7
-  resolution: "@tanstack/react-query-devtools@npm:5.108.7"
+"@tanstack/react-query-devtools@npm:^5.108.8":
+  version: 5.108.8
+  resolution: "@tanstack/react-query-devtools@npm:5.108.8"
   dependencies:
-    "@tanstack/query-devtools": "npm:5.108.7"
+    "@tanstack/query-devtools": "npm:5.108.8"
   peerDependencies:
-    "@tanstack/react-query": ^5.108.7
+    "@tanstack/react-query": ^5.108.8
     "@types/react": ^18 || ^19
     react: ^18 || ^19
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10/4f1b9835c9c57644bd5970a6b3a2c05f3be54669972d93dddda946fdf9db624d1d0bc13b2d76404c70f398506aa5f6382c1306f2f7f4654d32bf01cfbe5a07d0
+  checksum: 10/0312a23d7ac5329534f82f3133588be54914e9c1f06a080ecd09ebf5aad019a4210ad73f84b1dd1896ae6cbd1db51ed20c4da783c80ad32325159a43908ed61b
   languageName: node
   linkType: hard
 
