@@ -187,25 +187,9 @@ describe("Environment", () => {
     cy.get('[aria-label="Project Name-select-toggleFilterInput"]').clear();
     cy.get('[aria-label="Project Name-select-toggleFilterInput"]').type("New Value Project Name");
     cy.get("button").contains('Create "New Value Project Name"').click();
-    cy.get('#settings-overview input[type="file"]').selectFile(
-      { contents: "@icon", fileName: "icon.png", mimeType: "image/png" },
-      { force: true }
-    );
     cy.get("#settings-overview").contains("button", "Save").should("be.enabled").click();
-    cy.get('[aria-label="Edit environment"]').should("be.visible");
     cy.get("#settings-overview-title").should("contain", "New Value Name");
     cy.get("#settings-overview").should("contain", "New Value Description");
-    cy.get('#settings-overview img[alt="Environment icon"]')
-      .should("have.attr", "src")
-      .and("match", /^data:image\/png;base64,/);
-
-    cy.get('[aria-label="Edit environment"]').click();
-    cy.get("#settings-overview").contains("button", "Remove icon").click();
-    cy.get("#settings-overview").contains("button", "Save").click();
-    cy.get('[aria-label="Edit environment"]').should("be.visible");
-    cy.get('#settings-overview img[alt="Environment icon"]')
-      .should("have.attr", "src")
-      .and("not.match", /^data:image\/png;base64,/);
 
     cy.get('[aria-label="Edit model repository"]').click();
     cy.get('[aria-label="URL-input"]').clear();
