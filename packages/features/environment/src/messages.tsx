@@ -272,29 +272,37 @@ export const environmentMessages = {
   "settings.tabs.token.expiry.custom": "Custom",
   "settings.tabs.token.expiry.customLifetime": "Custom lifetime",
   "settings.tabs.token.clientTypes": "Client types",
-  "settings.tabs.token.clientTypes.summary": (selectedLabels: string[]) =>
-    `Client types · ${selectedLabels.length > 0 ? selectedLabels.join(", ") : "none selected"}`,
+  "settings.tabs.token.clientTypes.summary": (selectedClientTypesText: string) =>
+    `Client types · ${selectedClientTypesText.length > 0 ? selectedClientTypesText : "none selected"}`,
   "settings.tabs.token.clientTypes.description":
     "API is all most tokens need. Compiler is only for remote compilers.",
   "settings.tabs.token.clientTypes.required": "Pick at least one client type.",
   "settings.tabs.token.clientTypes.api": "API",
   "settings.tabs.token.clientTypes.compiler": "Compiler",
-  "settings.tabs.token.registered.title": "Registered tokens",
-  "settings.tabs.token.registered.description":
+  "settings.tabs.token.clientTypes.separator": ", ",
+  "settings.tabs.token.active.title": "Active tokens",
+  "settings.tabs.token.active.description":
     "Revoking a token takes effect immediately for every client that uses it.",
-  "settings.tabs.token.empty": "No revocable tokens have been created for this environment.",
+  "settings.tabs.token.active.empty": "This environment has no active tokens.",
+  "settings.tabs.token.inactive.title": "Inactive tokens",
+  "settings.tabs.token.inactive.description": "Tokens that were revoked or have expired.",
+  "settings.tabs.token.inactive.empty": "This environment has no revoked or expired tokens.",
+  "settings.tabs.token.noValue": "-",
+  "settings.tabs.token.createdTokenLabel": "New",
+  "settings.tabs.token.column.token": "Token",
   "settings.tabs.token.column.createdBy": "Created by",
   "settings.tabs.token.column.clientTypes": "Client types",
   "settings.tabs.token.column.issuedAt": "Issued",
-  "settings.tabs.token.column.expiresAt": "Expires at",
+  "settings.tabs.token.column.expiresAt": "Expires",
+  "settings.tabs.token.column.expired": "Expired",
   "settings.tabs.token.column.lastUsed": "Last used",
-  "settings.tabs.token.column.revokedAt": "Revoked at",
-  "settings.tabs.token.status.active": "Active",
+  "settings.tabs.token.expiringSoon": "Expires soon",
   "settings.tabs.token.status.revoked": "Revoked",
   "settings.tabs.token.revoke": "Revoke",
-  "settings.tabs.token.revoke.title": "Revoke token",
-  "settings.tabs.token.revoke.confirm": (jti: string) =>
-    `Are you sure you want to revoke token ${jti}? This action cannot be undone.`,
+  "settings.tabs.token.revoke.title": "Revoke this token?",
+  "settings.tabs.token.revoke.description":
+    "Clients using this token lose access immediately. This can't be undone.",
+  "settings.tabs.token.revoke.confirm": "Revoke token",
   "settings.update": "Setting Changed",
   "settings.update.failed": "Update failed",
   "settings.protected.message": (protected_by: string) =>

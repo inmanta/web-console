@@ -3,6 +3,16 @@
  */
 export type ClientType = "api" | "compiler";
 
+/**
+ * Whether a client type is one new tokens can be created for. Registered tokens can still list
+ * the dropped agent client type.
+ *
+ * @param {string} clientType - A client type of a registered token.
+ * @returns {boolean} True when it is a {@link ClientType}.
+ */
+export const isClientType = (clientType: string): clientType is ClientType =>
+  clientType === "api" || clientType === "compiler";
+
 export interface TokenInfo {
   client_types: ClientType[];
 
