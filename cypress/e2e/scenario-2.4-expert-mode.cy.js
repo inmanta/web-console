@@ -4,7 +4,7 @@ const {
   clearEnvironment,
   forceUpdateEnvironment,
   selectEnvironment,
-  getSettingRow,
+  clickSettingSwitch,
   saveSettingChanges,
 } = environmentHelpers;
 
@@ -58,7 +58,7 @@ if (isIso) {
       cy.get("button").contains("Configuration").click();
 
       // Change enable_lsm_expert_mode
-      getSettingRow("enable_lsm_expert_mode").find(".pf-v6-c-switch").click();
+      clickSettingSwitch("enable_lsm_expert_mode");
       saveSettingChanges(1);
       cy.get("[id='expert-mode-banner']")
         .should("exist")
