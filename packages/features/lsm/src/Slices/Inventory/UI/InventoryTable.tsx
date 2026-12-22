@@ -8,7 +8,7 @@ import {
   words,
 } from "@inmanta/web-console-core";
 import { InstanceRow } from "./InstanceRow";
-import { createInventoryTablePresenter } from "./Presenters";
+import { createInventoryTablePresenter, getIdColumnName } from "./Presenters";
 
 interface Props {
   instances: ServiceInstanceModelWithTargetStates[];
@@ -84,7 +84,10 @@ export const InventoryTable: React.FC<Props> = ({
           key={row.id.full}
           row={row}
           shouldUseServiceIdentity={tablePresenter.shouldUseServiceIdentity()}
-          idDataLabel={tablePresenter.getIdColumnName()}
+          idDataLabel={getIdColumnName(
+            service.service_identity,
+            service.service_identity_display_name
+          )}
           service={service}
           serviceTitle={serviceTitle}
         />
