@@ -5,6 +5,7 @@ const {
   getDefaultEnvName,
   getEnvironmentId,
   getSettingRow,
+  clickSettingSwitch,
   saveSettingChanges,
 } = environmentHelpers;
 
@@ -199,6 +200,16 @@ describe("Environment", () => {
     cy.get("#settings-repository").should("contain", "New Value Repo Url");
     cy.get("#settings-repository").should("contain", "New Value Repo Branch");
 
+    cy.get("#settings-operations").contains("button", "Halt").click();
+    cy.get('[role="dialog"]').contains("button", "Yes").click();
+    cy.get("#settings-operations").should("contain", "Halted");
+    cy.contains("Operations halted").should("be.visible");
+
+    cy.get("#settings-operations").contains("button", "Resume").click();
+    cy.get('[role="dialog"]').contains("button", "Yes").click();
+    cy.get("#settings-operations").should("contain", "Running");
+    cy.contains("Operations halted").should("not.exist");
+
     openSettings("New Value Name");
     deleteEnv("New Value Name", testProjectName(3));
   });
@@ -268,7 +279,40 @@ describe("Environment", () => {
     }
 
     openSettings(testName(6), testProjectName(6));
-    cy.get("button").contains("Configuration").click();
+    cy.contains('[role="tab"]', "Configuration").click();
+
+    cy.get('[aria-label="Search settings"]').type("action log");
+    getSettingRow("resource_action_logs_retention").should("be.visible");
+    getSettingRow("notification_retention").should("not.exist");
+    cy.get('[aria-label="Search settings"]').clear();
+    getSettingRow("notification_retention").should("be.visible");
+
+    cy.get('[aria-label="Setting categories"]').contains("button", "Compiler").click();
+    getSettingRow("server_compile").should("be.visible");
+    getSettingRow("notification_retention").should("not.exist");
+    cy.get('[aria-label="Setting categories"]').contains("button", "All categories").click();
+
+    // An invalid value can't be saved.
+    getSettingRow("notification_retention").find("input").type("{selectAll}1.5");
+    cy.contains("Fix invalid values to save").should("be.visible");
+    cy.contains("button", "Review & save").should("be.disabled");
+    cy.contains("button", "Discard").click();
+    getSettingRow("notification_retention").should("not.contain", "Unsaved");
+
+    // With unsaved changes, leaving the page or the tab asks to discard them first.
+    clickSettingSwitch("auto_deploy");
+    cy.window().then((win) => {
+      cy.stub(win, "confirm").as("confirmLeave").returns(false);
+    });
+    cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Desired State").click();
+    cy.get("@confirmLeave").should("have.been.calledOnce");
+    cy.url().should("contain", "/console/settings?env=");
+    cy.contains('[role="tab"]', "Environment").click();
+    cy.get("@confirmLeave").should("have.been.calledTwice");
+    cy.contains('[role="tab"]', "Configuration").should("have.attr", "aria-selected", "true");
+    getSettingRow("auto_deploy").should("contain", "Unsaved");
+    cy.get("button").contains("Discard").click();
+    getSettingRow("auto_deploy").should("not.contain", "Unsaved");
 
     const switchedSettings = [
       "auto_deploy",
@@ -296,7 +340,7 @@ describe("Environment", () => {
     };
 
     switchedSettings.forEach((settingName) => {
-      getSettingRow(settingName).find(".pf-v6-c-switch").click();
+      clickSettingSwitch(settingName);
       getSettingRow(settingName).should("contain", "Unsaved");
     });
     Object.entries(typedValues).forEach(([settingName, value]) => {
@@ -304,33 +348,48 @@ describe("Environment", () => {
       getSettingRow(settingName).should("contain", "Unsaved");
     });
 
-    saveSettingChanges(switchedSettings.length + Object.keys(typedValues).length);
+    const changedSettingCount = switchedSettings.length + Object.keys(typedValues).length;
+
+    saveSettingChanges(changedSettingCount);
     cy.get("body").should("not.contain", "Unsaved");
     Object.entries(typedValues).forEach(([settingName, value]) => {
       getSettingRow(settingName).find("input").should("have.value", value);
+      getSettingRow(settingName).should("contain", "Modified");
     });
 
-    getSettingRow("protected_environment").find(".pf-v6-c-switch").click();
+    getSettingRow("notification_retention").contains("button", "Reset to default").click();
+    getSettingRow("notification_retention").should("contain", "Unsaved");
     saveSettingChanges(1);
-    getSettingRow("protected_environment").find(".pf-v6-c-switch").click();
+    getSettingRow("notification_retention").should("not.contain", "Modified");
+    getSettingRow("notification_retention").find("input").should("have.value", "365");
+    const modifiedSettingCount = changedSettingCount - 1;
+
+    // A protected environment can't be cleared or deleted.
+    clickSettingSwitch("protected_environment");
+    saveSettingChanges(1);
+    cy.contains('[role="tab"]', "Environment").click();
+    cy.get("#settings-overview").should("contain", "Protected");
+    cy.get("#settings-danger-zone").contains("button", "Clear").should("be.disabled");
+    cy.get("#settings-danger-zone").contains("button", "Delete").should("be.disabled");
+    cy.get("#settings-danger-zone").contains("Protection settings").click();
+    cy.get('[aria-label="Search settings"]').should("have.value", "protected_environment");
+    clickSettingSwitch("protected_environment");
     saveSettingChanges(1);
 
-    cy.get(".pf-v6-c-tabs__list").find("button").contains("Environment").click();
-    const changedSettingCount = switchedSettings.length + Object.keys(typedValues).length;
+    cy.contains('[role="tab"]', "Environment").click();
+    cy.get("#settings-overview").should("not.contain", "Protected");
 
     cy.get('[aria-labelledby="settings-operations-title"]')
-      .should("contain", `${changedSettingCount} of `)
+      .should("contain", `${modifiedSettingCount} of `)
       .find("a")
       .contains("Review")
       .click();
-    cy.get(".pf-v6-c-tabs__list")
-      .find("button")
-      .contains("Configuration")
-      .closest('[role="tab"]')
-      .should("have.attr", "aria-selected", "true");
+    cy.contains('[role="tab"]', "Configuration").should("have.attr", "aria-selected", "true");
     cy.contains("button", "Modified").should("have.attr", "aria-pressed", "true");
+    getSettingRow("auto_deploy").should("be.visible");
+    getSettingRow("protected_environment").should("not.exist");
 
-    cy.get(".pf-v6-c-tabs__list").find("button").contains("Environment").click();
+    cy.contains('[role="tab"]', "Environment").click();
     deleteEnv(testName(6), testProjectName(6));
   });
 

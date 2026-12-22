@@ -4,7 +4,7 @@ const {
   clearEnvironment,
   forceUpdateEnvironment,
   selectEnvironment,
-  getSettingRow,
+  clickSettingSwitch,
   saveSettingChanges,
 } = environmentHelpers;
 
@@ -228,7 +228,7 @@ describe("Scenario 4 Desired State", () => {
     // Update the settings to disable the auto-deploy setting.
     cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Settings").click();
     cy.get(".pf-v6-c-tabs__link").contains("Configuration").click();
-    getSettingRow("auto_deploy").find(".pf-v6-c-switch").click();
+    clickSettingSwitch("auto_deploy");
     saveSettingChanges(1);
 
     // Go back to the desired state page.
@@ -255,7 +255,7 @@ describe("Scenario 4 Desired State", () => {
     // Turn back the auto-deploy setting to true.
     cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Settings").click();
     cy.get(".pf-v6-c-tabs__link").contains("Configuration").click();
-    getSettingRow("auto_deploy").find(".pf-v6-c-switch").click();
+    clickSettingSwitch("auto_deploy");
     saveSettingChanges(1);
 
     // Get back to the Desired State page.

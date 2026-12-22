@@ -136,6 +136,19 @@ const forceUpdateEnvironment = (nameEnvironment = getDefaultEnvName()) => {
 const getSettingRow = (settingName) => cy.get(`[aria-labelledby="setting-${settingName}-label"]`);
 
 /**
+ * Clicks the switch of a boolean setting in the Configuration tab, on the label around its
+ * hidden input. It scrolls the switch to the middle of the page, since the sticky tabs cover it
+ * at the top.
+ *
+ * @param {string} settingName - The name of the setting, such as auto_deploy.
+ */
+const clickSettingSwitch = (settingName) =>
+  getSettingRow(settingName)
+    .find('[role="switch"]')
+    .closest("label")
+    .click({ scrollBehavior: "center" });
+
+/**
  * Saves the unsaved changes in the Configuration tab: opens the review dialog, saves, and waits
  * until the unsaved changes bar is gone.
  *
@@ -152,6 +165,7 @@ const saveSettingChanges = (changeCount) => {
 
 export default {
   getSettingRow,
+  clickSettingSwitch,
   saveSettingChanges,
   getDefaultEnvName,
   selectEnvironment,
