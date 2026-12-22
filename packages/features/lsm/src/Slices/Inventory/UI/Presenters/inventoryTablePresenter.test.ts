@@ -1,5 +1,6 @@
+import { words } from "@inmanta/web-console-core";
 import { Service, ServiceInstance } from "@inmanta/web-console-test-utils";
-import { createInventoryTablePresenter } from "./inventoryTablePresenter";
+import { createInventoryTablePresenter, getIdColumnName } from "./inventoryTablePresenter";
 
 test("createRows shortens each instance id to a 4 character short id", () => {
   const rows = createInventoryTablePresenter().createRows([ServiceInstance.a], Service.a);
@@ -13,7 +14,7 @@ describe("with a service identity", () => {
   test("uses the identity as the first column and makes it sortable", () => {
     expect(presenter.shouldUseServiceIdentity()).toBe(true);
     expect(presenter.getIdColumnApiName()).toBe("service_id");
-    expect(presenter.getIdColumnName()).toBe("Service ID");
+    expect(presenter.getColumnHeads()[0].displayName).toBe("Service ID");
     expect(presenter.getColumnHeads()[0].apiName).toBe("service_id");
     expect(presenter.getSortableColumnNames()).toContain("service_id");
   });
@@ -45,3 +46,15 @@ test("createRows passes the on_delete transfer's web_confirm to the row", () => 
   expect(row.deleteDisabled).toBe(false);
   expect(row.deleteWebConfirm).toBe("Really delete?");
 });
+
+test.each`
+  serviceIdentity | displayName     | expected
+  ${"service_id"} | ${"Service ID"} | ${"Service ID"}
+  ${"service_id"} | ${null}         | ${"Service_id"}
+  ${undefined}    | ${undefined}    | ${words("id")}
+`(
+  "getIdColumnName($serviceIdentity, $displayName) returns $expected",
+  ({ serviceIdentity, displayName, expected }) => {
+    expect(getIdColumnName(serviceIdentity, displayName)).toBe(expected);
+  }
+);

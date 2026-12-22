@@ -2,6 +2,7 @@ import React from "react";
 import { Divider, Form, FormGroup, Stack, StackItem } from "@patternfly/react-core";
 import {
   ServiceInstanceParams,
+  ServiceModel,
   hasAnySetValue,
   invertFilter,
   removeInvertedSelection,
@@ -19,6 +20,7 @@ import {
 import { IncludeExcludeSelect } from "@inmanta/web-console-ui/Components/IncludeExcludeSelect";
 import { MultiTextSelect } from "@inmanta/web-console-ui/Components/MultiTextSelect";
 import { OptionalToggleGroup } from "@inmanta/web-console-ui/Components/OptionalToggleGroup";
+import { getIdColumnName } from "../../Presenters";
 
 /** The attribute sets, paired with the label shown to the user. */
 const getAttributeSets = (): { value: ServiceInstanceParams.AttributeSet; label: string }[] => [
@@ -65,25 +67,40 @@ interface Props {
   filter: ServiceInstanceParams.Filter;
   setFilter: (filter: ServiceInstanceParams.Filter) => void;
   states: string[];
+  service: Pick<ServiceModel, "service_identity" | "service_identity_display_name">;
   onClose: () => void;
 }
 
 /**
  * The FilterWidgetComponent for the Service Inventory page.
  *
- * Renders the side-panel drawer content with a state multi-select, a free-text id/identity
- * filter, an attribute-set include/exclude selector and a deleted-instances rule, followed
- * by an active filters chip section.
+ * Renders the side-panel drawer content with a free-text id/identity filter named after the
+ * table's first column, a state multi-select, an attribute-set include/exclude selector and a
+ * deleted-instances rule, followed by an active filters chip section.
  *
  * @Props {Props} - Component props.
  *  @prop {ServiceInstanceParams.Filter} filter - Current filter state supplied by the parent.
  *  @prop {(filter: ServiceInstanceParams.Filter) => void} setFilter - Setter to persist filter changes upstream.
  *  @prop {string[]} states - The lifecycle state names offered by the state filter.
+ *  @prop {Pick<ServiceModel, "service_identity" | "service_identity_display_name">} service - The service whose identity names the id filter.
  *  @prop {() => void} onClose - Callback executed when the filter drawer should be closed.
  *
  * @returns {React.ReactElement} The rendered filter widget.
  */
-export const FilterWidgetComponent: React.FC<Props> = ({ filter, setFilter, states, onClose }) => {
+export const FilterWidgetComponent: React.FC<Props> = ({
+  filter,
+  setFilter,
+  states,
+  service,
+  onClose,
+}) => {
+  const idColumnName = getIdColumnName(
+    service.service_identity,
+    service.service_identity_display_name
+  );
+  const idPlaceholder = service.service_identity
+    ? words("inventory.filters.idOrIdentity.placeholder")(idColumnName)
+    : words("inventory.filters.id.placeholder");
   const { addString, toggleString, removeStringChip, clearStringGroup } = getFilterActions(
     filter,
     setFilter
@@ -124,6 +141,15 @@ export const FilterWidgetComponent: React.FC<Props> = ({ filter, setFilter, stat
       <Stack hasGutter>
         <Form onSubmit={(e) => e.preventDefault()}>
           <StackItem>
+            <AddableTextInput
+              label={idColumnName}
+              placeholder={idPlaceholder}
+              onAdd={(value) => addString("id_or_service_identity", value)}
+              type="search"
+            />
+          </StackItem>
+
+          <StackItem>
             <FormGroup label={words("inventory.filters.state.label")}>
               <MultiTextSelect
                 toggleAriaLabel="State"
@@ -141,15 +167,6 @@ export const FilterWidgetComponent: React.FC<Props> = ({ filter, setFilter, stat
                 selected={filter.state ?? []}
               />
             </FormGroup>
-          </StackItem>
-
-          <StackItem>
-            <AddableTextInput
-              label={words("inventory.filters.id.label")}
-              placeholder={words("inventory.filters.id.placeholder")}
-              onAdd={(value) => addString("id_or_service_identity", value)}
-              type="search"
-            />
           </StackItem>
 
           <StackItem>
@@ -183,6 +200,16 @@ export const FilterWidgetComponent: React.FC<Props> = ({ filter, setFilter, stat
         <Divider />
 
         <ActiveFilters hasActiveFilters={hasActiveFilters} onClear={() => setFilter({})}>
+          {(filter.id_or_service_identity?.length ?? 0) > 0 && (
+            <StackItem>
+              <ActiveFilterGroup
+                title={idColumnName}
+                values={filter.id_or_service_identity}
+                onRemove={(value) => removeStringChip("id_or_service_identity", value)}
+                onRemoveGroup={() => clearStringGroup("id_or_service_identity")}
+              />
+            </StackItem>
+          )}
           {(filter.state?.length ?? 0) > 0 && (
             <StackItem>
               <ActiveFilterGroup
@@ -190,16 +217,6 @@ export const FilterWidgetComponent: React.FC<Props> = ({ filter, setFilter, stat
                 values={filter.state}
                 onRemove={(value) => removeStringChip("state", value)}
                 onRemoveGroup={() => clearStringGroup("state")}
-              />
-            </StackItem>
-          )}
-          {(filter.id_or_service_identity?.length ?? 0) > 0 && (
-            <StackItem>
-              <ActiveFilterGroup
-                title={words("inventory.filters.id.label")}
-                values={filter.id_or_service_identity}
-                onRemove={(value) => removeStringChip("id_or_service_identity", value)}
-                onRemoveGroup={() => clearStringGroup("id_or_service_identity")}
               />
             </StackItem>
           )}
