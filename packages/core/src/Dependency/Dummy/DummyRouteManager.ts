@@ -1,47 +1,22 @@
-import {
-  RouteManager,
-  Route,
-  RouteKind,
-  RouteMatch,
-  Crumb,
-  RouteKindWithId,
-} from "@inmanta/web-console-core";
+import { RouteManager } from "@inmanta/web-console-core";
 
-export class DummyRouteManager implements RouteManager {
-  getCrumbs(): Crumb[] {
+export function DummyRouteManager(): RouteManager {
+  const notImplemented = (): never => {
     throw new Error("Method not implemented.");
-  }
-  has(): boolean {
-    throw new Error("Method not implemented.");
-  }
-  getRoute<K extends RouteKind>(): Route<K> {
-    throw new Error("Method not implemented.");
-  }
-  getUrlForApiUri(): string | undefined {
-    throw new Error("Method not implemented.");
-  }
-  useUrl(): string {
-    throw new Error("Method not implemented.");
-  }
-  isBaseUrlDefined(): boolean {
-    throw new Error("Method not implemented.");
-  }
-  getRouteMatchFromUrl(): RouteMatch | undefined {
-    throw new Error("Method not implemented.");
-  }
-  getLineageFromRoute(): Route[] {
-    throw new Error("Method not implemented.");
-  }
-  getRelatedUrlWithoutParams(): string {
-    throw new Error("Method not implemented.");
-  }
-  getUrl(): string {
-    throw new Error("Method not implemented.");
-  }
-  getRoutes(): Route[] {
-    throw new Error("Method not implemented.");
-  }
-  getParamsFromUrl(): RouteKindWithId<"CompileDetails"> | undefined {
-    throw new Error("Method not implemented.");
-  }
+  };
+
+  return {
+    getCrumbs: notImplemented,
+    has: notImplemented,
+    getRoute: notImplemented,
+    getUrlForApiUri: notImplemented,
+    useUrl: notImplemented,
+    isBaseUrlDefined: notImplemented,
+    getRouteMatchFromUrl: notImplemented,
+    getLineageFromRoute: notImplemented,
+    getRelatedUrlWithoutParams: notImplemented,
+    getUrl: notImplemented,
+    getRoutes: notImplemented,
+    getParamsFromUrl: notImplemented,
+  };
 }

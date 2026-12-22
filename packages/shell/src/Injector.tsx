@@ -26,7 +26,7 @@ interface Props {
  */
 export const Injector: React.FC<React.PropsWithChildren<Props>> = ({ features, children }) => {
   const authHelper = useContext(AuthContext);
-  const baseUrlManager = new PrimaryBaseUrlManager(
+  const baseUrlManager = PrimaryBaseUrlManager(
     globalThis.location.origin,
     globalThis.location.pathname
   );
@@ -37,7 +37,7 @@ export const Injector: React.FC<React.PropsWithChildren<Props>> = ({ features, c
       basePathname={baseUrlManager.getBasePathname()}
       features={features}
       orchestratorProvider={OrchestratorProvider(COMMITHASH)}
-      fileManager={new PrimaryFileManager()}
+      fileManager={PrimaryFileManager()}
       authHelper={authHelper}
       createEnvironmentHandler={(routeManager) => EnvironmentHandlerImpl(useLocation, routeManager)}
       fileFetcher={FileFetcherImpl}

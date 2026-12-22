@@ -1,16 +1,10 @@
 import { BaseUrlManager } from "@inmanta/web-console-core";
 
-export class PrimaryBaseUrlManager implements BaseUrlManager {
-  private readonly anchor = "/console";
+const anchor = "/console";
 
-  constructor(
-    private readonly origin: string,
-    private readonly pathname: string
-  ) {}
-
-  getBasePathname(): string {
-    const { anchor } = this;
-    const normalizedPathname = this.pathname.replace(/\/$/, "");
+export function PrimaryBaseUrlManager(origin: string, pathname: string): BaseUrlManager {
+  function getBasePathname(): string {
+    const normalizedPathname = pathname.replace(/\/$/, "");
 
     if (!normalizedPathname.includes(anchor)) {
       return anchor;
@@ -24,10 +18,11 @@ export class PrimaryBaseUrlManager implements BaseUrlManager {
     return `${pre}${anchor}`;
   }
 
-  getBaseUrl(forcedUrl?: string): string {
-    const { anchor, origin } = this;
-    const basePathname = this.getBasePathname().replace(anchor, "");
+  function getBaseUrl(forcedUrl?: string): string {
+    const basePathname = getBasePathname().replace(anchor, "");
 
     return forcedUrl || `${origin}${basePathname}`;
   }
+
+  return { getBasePathname, getBaseUrl };
 }

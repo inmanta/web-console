@@ -40,7 +40,7 @@ type RequestWithExpectedResponseBody = <RequestBody, ResponseBody>(
  * @template ResponseBody - The type of the response data.
  */
 export const useGet = (env: string, options?: { message?: string }) => {
-  const baseUrlManager = new PrimaryBaseUrlManager(
+  const baseUrlManager = PrimaryBaseUrlManager(
     globalThis.location.origin,
     globalThis.location.pathname
   );
@@ -75,7 +75,7 @@ export const useGet = (env: string, options?: { message?: string }) => {
  * @template ResponseBody - The type of the response data.
  */
 export const useGetWithOptionalEnv = (env?: string, options?: { message?: string }) => {
-  const baseUrlManager = new PrimaryBaseUrlManager(
+  const baseUrlManager = PrimaryBaseUrlManager(
     globalThis.location.origin,
     globalThis.location.pathname
   );
@@ -112,7 +112,7 @@ export const useGetWithOptionalEnv = (env?: string, options?: { message?: string
  * @template ResponseBody - The type of the response data.
  */
 export const useGetWithoutEnv = (options?: { message?: string }) => {
-  const baseUrlManager = new PrimaryBaseUrlManager(
+  const baseUrlManager = PrimaryBaseUrlManager(
     globalThis.location.origin,
     globalThis.location.pathname
   );
@@ -146,7 +146,7 @@ export const useGetWithoutEnv = (options?: { message?: string }) => {
  * @returns {Function(path: string): Promise<Blob>} A function that performs a GET zip  request and returns the response blob.
  */
 export const useGetZipWithoutEnv = (options?: { message?: string }) => {
-  const baseUrlManager = new PrimaryBaseUrlManager(
+  const baseUrlManager = PrimaryBaseUrlManager(
     globalThis.location.origin,
     globalThis.location.pathname
   );
@@ -189,7 +189,7 @@ export function usePost(
   options?: RequestWithBodyOptions
 ): RequestWithOptionalResponseBody;
 export function usePost(env: string, options?: RequestWithBodyOptions) {
-  const baseUrlManager = new PrimaryBaseUrlManager(
+  const baseUrlManager = PrimaryBaseUrlManager(
     globalThis.location.origin,
     globalThis.location.pathname
   );
@@ -235,7 +235,7 @@ export function usePostWithoutEnv(
   options?: RequestWithBodyOptions
 ): RequestWithOptionalResponseBody;
 export function usePostWithoutEnv(options?: RequestWithBodyOptions) {
-  const baseUrlManager = new PrimaryBaseUrlManager(
+  const baseUrlManager = PrimaryBaseUrlManager(
     globalThis.location.origin,
     globalThis.location.pathname
   );
@@ -282,7 +282,7 @@ export function usePut(
   options?: RequestWithBodyOptions
 ): RequestWithOptionalResponseBody;
 export function usePut(env: string, options?: RequestWithBodyOptions) {
-  const baseUrlManager = new PrimaryBaseUrlManager(
+  const baseUrlManager = PrimaryBaseUrlManager(
     globalThis.location.origin,
     globalThis.location.pathname
   );
@@ -326,7 +326,7 @@ export function usePutWithoutEnv(
 ): RequestWithExpectedResponseBody;
 export function usePutWithoutEnv(options?: RequestWithBodyOptions): RequestWithOptionalResponseBody;
 export function usePutWithoutEnv(options?: RequestWithBodyOptions) {
-  const baseUrlManager = new PrimaryBaseUrlManager(
+  const baseUrlManager = PrimaryBaseUrlManager(
     globalThis.location.origin,
     globalThis.location.pathname
   );
@@ -366,7 +366,7 @@ export function usePutWithoutEnv(options?: RequestWithBodyOptions) {
  * @template ResponseBody - The type of the response data. Defaults to void for callers that don't read the response.
  */
 export const usePatch = (env: string, options?: { message?: string }) => {
-  const baseUrlManager = new PrimaryBaseUrlManager(
+  const baseUrlManager = PrimaryBaseUrlManager(
     globalThis.location.origin,
     globalThis.location.pathname
   );
@@ -405,7 +405,7 @@ export const usePatch = (env: string, options?: { message?: string }) => {
  * @template ResponseBody - The type of the response data. Defaults to void for callers that don't read the response.
  */
 export const usePatchWithoutEnv = (options?: { message?: string }) => {
-  const baseUrlManager = new PrimaryBaseUrlManager(
+  const baseUrlManager = PrimaryBaseUrlManager(
     globalThis.location.origin,
     globalThis.location.pathname
   );
@@ -442,7 +442,7 @@ export const usePatchWithoutEnv = (options?: { message?: string }) => {
  * @template ResponseBody - The type of the response data. Defaults to void for callers that don't read the response.
  */
 export const useDelete = (env: string, options?: { message?: string }) => {
-  const baseUrlManager = new PrimaryBaseUrlManager(
+  const baseUrlManager = PrimaryBaseUrlManager(
     globalThis.location.origin,
     globalThis.location.pathname
   );
@@ -483,7 +483,7 @@ export const useDelete = (env: string, options?: { message?: string }) => {
  * @template ResponseBody - The type of the response data. Defaults to void for callers that don't read the response.
  */
 export const useDeleteWithoutEnv = (options?: { message?: string }) => {
-  const baseUrlManager = new PrimaryBaseUrlManager(
+  const baseUrlManager = PrimaryBaseUrlManager(
     globalThis.location.origin,
     globalThis.location.pathname
   );

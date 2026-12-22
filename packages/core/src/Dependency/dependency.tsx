@@ -50,9 +50,9 @@ export interface Dependencies {
 }
 
 export const DependencyContext = createContext<Dependencies>({
-  urlManager: new DummyUrlManager(),
+  urlManager: DummyUrlManager(),
   orchestratorProvider: new DummyOrchestratorProvider(),
-  routeManager: new DummyRouteManager(),
+  routeManager: DummyRouteManager(),
   environmentHandler: DummyEnvironmentHandler(),
   archiveHelper: new DummyArchiveHelper(),
   authHelper: defaultAuthContext,
@@ -84,9 +84,9 @@ export const DependencyProvider: React.FC<{
 }) => (
   <DependencyContext.Provider
     value={{
-      urlManager: urlManager || new DummyUrlManager(),
+      urlManager: urlManager || DummyUrlManager(),
       orchestratorProvider: orchestratorProvider || new DummyOrchestratorProvider(),
-      routeManager: routeManager || new DummyRouteManager(),
+      routeManager: routeManager || DummyRouteManager(),
       environmentHandler: environmentHandler || DummyEnvironmentHandler(),
       archiveHelper: archiveHelper || new DummyArchiveHelper(),
       authHelper: authHelper || defaultAuthContext,

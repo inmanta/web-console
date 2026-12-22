@@ -113,7 +113,7 @@ export const AppProviders: React.FC<PropsWithChildren<AppProvidersProps>> = ({
   return (
     <DependencyProvider
       dependencies={{
-        urlManager: new UrlManagerImpl(orchestratorProvider, baseUrl),
+        urlManager: UrlManagerImpl(orchestratorProvider, baseUrl),
         orchestratorProvider,
         routeManager,
         environmentHandler: createEnvironmentHandler(routeManager),
