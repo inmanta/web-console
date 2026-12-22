@@ -16,7 +16,6 @@ export * from "./inventoryTable";
 export * from "./lifecycleState";
 export * from "./ProjectModel";
 export * from "./EnvironmentModel";
-export * from "./InstanceResourceModel";
 export * from "./ServiceInstanceModel";
 export * from "./serviceOrder";
 export * as ServiceInstanceParams from "./ServiceInstanceParams";

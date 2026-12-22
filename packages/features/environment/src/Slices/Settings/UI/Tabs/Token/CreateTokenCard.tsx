@@ -27,17 +27,26 @@ import {
   useGenerateToken,
 } from "@inmanta/web-console-core/Queries/Slices/Environment";
 import { DEFAULT_EXPIRY_SECONDS, ExpiryInput } from "./ExpiryInput";
+import { formatClientTypes } from "./helpers";
 
 const CLIENT_TYPES: ClientType[] = ["api", "compiler"];
+
+interface Props {
+  /** Called with the created token after each successful create. */
+  onTokenCreated: (token: string) => void;
+}
 
 /**
  * The Create a token card of the Tokens tab: the expiry, the client types in a section that is
  * collapsed by default, and a button that creates the token. The created token is shown with a
  * copy button, and the registry of tokens is refreshed.
  *
- * @returns {React.FC} The Create a token card.
+ * @props {Props} props - The props of the component.
+ *  @prop {(token: string) => void} onTokenCreated - Called with the created token after each
+ *   successful create.
+ * @returns {React.FC<Props>} The Create a token card.
  */
-export const CreateTokenCard: React.FC = () => {
+export const CreateTokenCard: React.FC<Props> = ({ onTokenCreated }) => {
   const client = useQueryClient();
   const { notifyError } = useAppAlert();
   const [clientTypes, setClientTypes] = useState<ClientType[]>(["api"]);
@@ -50,14 +59,13 @@ export const CreateTokenCard: React.FC = () => {
     onError: (error) => notifyError({ title: words("error"), message: error.message }),
     onSuccess: (response) => {
       setCreatedToken(response.data);
+      onTokenCreated(response.data);
       client.invalidateQueries({ queryKey: getTokensKey.root() });
     },
   });
 
   const isClientTypeMissing = clientTypes.length === 0;
-  const clientTypeLabels = CLIENT_TYPES.filter((clientType) =>
-    clientTypes.includes(clientType)
-  ).map((clientType) => words(`settings.tabs.token.clientTypes.${clientType}`));
+  const selectedClientTypes = CLIENT_TYPES.filter((clientType) => clientTypes.includes(clientType));
 
   const createToken = () => {
     setCreatedToken(undefined);
@@ -86,7 +94,9 @@ export const CreateTokenCard: React.FC = () => {
             isDisabled={generateToken.isPending}
           />
           <ExpandableSection
-            toggleText={words("settings.tabs.token.clientTypes.summary")(clientTypeLabels)}
+            toggleText={words("settings.tabs.token.clientTypes.summary")(
+              formatClientTypes(selectedClientTypes)
+            )}
             isExpanded={isClientTypesExpanded}
             onToggle={(_event, isExpanded) => setIsClientTypesExpanded(isExpanded)}
           >

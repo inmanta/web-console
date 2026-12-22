@@ -1748,18 +1748,18 @@ __metadata:
     "@inmanta/web-console-test-utils": "workspace:^"
     "@module-federation/vite": "npm:1.26.0"
     "@patternfly/react-core": "npm:^6.7.0"
-    "@tanstack/react-query": "npm:^5.108.7"
+    "@tanstack/react-query": "npm:^5.108.8"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     "@testing-library/user-event": "npm:^14.6.15"
     "@types/jest-axe": "npm:^3.5.9"
     "@vitejs/plugin-react": "npm:^6.3.1"
     jest-axe: "npm:^11.0.0"
-    msw: "npm:^3.0.9"
+    msw: "npm:^3.0.11"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.4"
-    vite: "npm:^8.4.3"
+    vite: "npm:^8.4.4"
     vite-plugin-mkcert: "npm:^2.1.0"
   languageName: unknown
   linkType: soft
@@ -1771,7 +1771,7 @@ __metadata:
     "@graphql-typed-document-node/core": "npm:^3.2.0"
     "@inmanta/web-console-test-utils": "workspace:^"
     "@patternfly/react-core": "npm:^6.7.0"
-    "@tanstack/react-query": "npm:^5.108.7"
+    "@tanstack/react-query": "npm:^5.108.8"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     "@types/file-saver": "npm:^2.0.7"
@@ -1782,13 +1782,13 @@ __metadata:
     graphql: "npm:^17.1.0"
     jsonpathly: "npm:^4.0.0"
     keycloak-js: "npm:^26.2.5"
-    msw: "npm:^3.0.9"
+    msw: "npm:^3.0.11"
     qs: "npm:^6.17.2"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.4"
     uuid: "npm:^14.0.3"
-    vite: "npm:^8.4.3"
+    vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
     xml-formatter: "npm:^3.7.1"
   languageName: unknown
@@ -1809,14 +1809,14 @@ __metadata:
     "@testing-library/react": "npm:^16.3.3"
     "@testing-library/user-event": "npm:^14.6.15"
     "@xyflow/react": "npm:^13.1.0"
-    msw: "npm:^3.0.9"
+    msw: "npm:^3.0.11"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.4"
     styled-components: "npm:^6.7.0"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     uuid: "npm:^14.0.3"
-    vite: "npm:^8.4.3"
+    vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -1833,19 +1833,19 @@ __metadata:
     "@patternfly/react-icons": "npm:^6.7.0"
     "@patternfly/react-table": "npm:^6.7.0"
     "@patternfly/react-tokens": "npm:^6.7.0"
-    "@tanstack/react-query": "npm:^5.108.7"
+    "@tanstack/react-query": "npm:^5.108.8"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     "@testing-library/user-event": "npm:^14.6.15"
     "@types/jest-axe": "npm:^3.5.9"
     jest-axe: "npm:^11.0.0"
-    msw: "npm:^3.0.9"
+    msw: "npm:^3.0.11"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.4"
     styled-components: "npm:^6.7.0"
-    victory: "npm:^38.1.1"
-    vite: "npm:^8.4.3"
+    victory: "npm:^38.2.0"
+    vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -1860,20 +1860,20 @@ __metadata:
     "@inmanta/web-console-test-utils": "workspace:^"
     "@inmanta/web-console-ui": "workspace:^"
     "@patternfly/react-icons": "npm:^6.7.0"
-    "@tanstack/react-query": "npm:^5.108.7"
+    "@tanstack/react-query": "npm:^5.108.8"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     graphiql: "npm:^6.1.0"
     graphql: "npm:^17.1.0"
     monaco-editor: "npm:^0.58.0"
     monaco-graphql: "npm:^2.0.1"
-    msw: "npm:^3.0.9"
+    msw: "npm:^3.0.11"
     prettier: "npm:^3.10.3"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.4"
     styled-components: "npm:^6.7.0"
-    vite: "npm:^8.4.3"
+    vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -1891,7 +1891,7 @@ __metadata:
     "@patternfly/react-icons": "npm:^6.7.0"
     "@patternfly/react-table": "npm:^6.7.0"
     "@patternfly/react-tokens": "npm:^6.7.0"
-    "@tanstack/react-query": "npm:^5.108.7"
+    "@tanstack/react-query": "npm:^5.108.8"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/jest-dom": "npm:^8.0.0"
     "@testing-library/react": "npm:^16.3.3"
@@ -1899,20 +1899,20 @@ __metadata:
     "@types/jest-axe": "npm:^3.5.9"
     "@types/markdown-it-emoji": "npm:^3.0.1"
     copy-to-clipboard: "npm:^4.0.2"
-    highlight.js: "npm:^11.12.0"
+    highlight.js: "npm:^11.13.0"
     jest-axe: "npm:^11.0.0"
-    markdown-it: "npm:^15.0.3"
+    markdown-it: "npm:^15.1.0"
     markdown-it-emoji: "npm:^3.1.0"
     mermaid: "npm:^12.4.1"
     monaco-editor: "npm:^0.58.0"
-    msw: "npm:^3.0.9"
+    msw: "npm:^3.0.11"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-icons: "npm:^5.7.0"
     react-router: "npm:^8.5.4"
     styled-components: "npm:^6.7.0"
     uuid: "npm:^14.0.3"
-    vite: "npm:^8.4.3"
+    vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -1930,7 +1930,7 @@ __metadata:
     "@patternfly/react-icons": "npm:^6.7.0"
     "@patternfly/react-log-viewer": "npm:^6.5.0"
     "@patternfly/react-table": "npm:^6.7.0"
-    "@tanstack/react-query": "npm:^5.108.7"
+    "@tanstack/react-query": "npm:^5.108.8"
     "@tanstack/react-virtual": "npm:^3.14.34"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
@@ -1938,7 +1938,7 @@ __metadata:
     "@types/jest-axe": "npm:^3.5.9"
     jest-axe: "npm:^11.0.0"
     monaco-editor: "npm:^0.58.0"
-    msw: "npm:^3.0.9"
+    msw: "npm:^3.0.11"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.4"
@@ -1958,13 +1958,13 @@ __metadata:
     "@patternfly/react-icons": "npm:^6.7.0"
     "@patternfly/react-table": "npm:^6.7.0"
     "@patternfly/react-tokens": "npm:^6.7.0"
-    "@tanstack/react-query": "npm:^5.108.7"
+    "@tanstack/react-query": "npm:^5.108.8"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     "@testing-library/user-event": "npm:^14.6.15"
     "@types/jest-axe": "npm:^3.5.9"
     jest-axe: "npm:^11.0.0"
-    msw: "npm:^3.0.9"
+    msw: "npm:^3.0.11"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.4"
@@ -1982,13 +1982,13 @@ __metadata:
     "@patternfly/react-core": "npm:^6.7.0"
     "@patternfly/react-icons": "npm:^6.7.0"
     "@patternfly/react-table": "npm:^6.7.0"
-    "@tanstack/react-query": "npm:^5.108.7"
+    "@tanstack/react-query": "npm:^5.108.8"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     "@testing-library/user-event": "npm:^14.6.15"
     "@types/jest-axe": "npm:^3.5.9"
     jest-axe: "npm:^11.0.0"
-    msw: "npm:^3.0.9"
+    msw: "npm:^3.0.11"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
   languageName: unknown
@@ -2007,11 +2007,11 @@ __metadata:
     "@inmanta/web-console-shell": "workspace:^"
     "@inmanta/web-console-test-utils": "workspace:^"
     "@types/node": "npm:^26.6.12"
-    "@types/react": "npm:^19.3.3"
+    "@types/react": "npm:^19.3.4"
     "@types/react-dom": "npm:^19.3.0"
     "@vitejs/plugin-react": "npm:^6.3.1"
     typescript-7: "npm:typescript@^7.0.2"
-    vite: "npm:^8.4.3"
+    vite: "npm:^8.4.4"
     vite-plugin-mkcert: "npm:^2.1.0"
     vitest: "npm:^5.1.2"
   languageName: unknown
@@ -2030,7 +2030,7 @@ __metadata:
     "@patternfly/react-tokens": "npm:^6.7.0"
     "@react-keycloak/web": "npm:^3.4.0"
     "@remix-run/router": "npm:^1.23.4"
-    "@tanstack/react-query": "npm:^5.108.7"
+    "@tanstack/react-query": "npm:^5.108.8"
     "@tanstack/react-query-devtools": "npm:^5.108.7"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
@@ -2039,7 +2039,7 @@ __metadata:
     jest-axe: "npm:^11.0.0"
     keycloak-js: "npm:^26.2.5"
     monaco-editor: "npm:^0.58.0"
-    msw: "npm:^3.0.9"
+    msw: "npm:^3.0.11"
     oidc-client-ts: "npm:^3.5.0"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
@@ -2047,7 +2047,7 @@ __metadata:
     react-router: "npm:^8.5.4"
     styled-components: "npm:^6.7.0"
     uuid: "npm:^14.0.3"
-    vite: "npm:^8.4.3"
+    vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -2062,7 +2062,7 @@ __metadata:
     "@patternfly/react-code-editor": "npm:^6.7.0"
     "@patternfly/react-core": "npm:^6.7.0"
     "@patternfly/react-log-viewer": "npm:^6.5.0"
-    "@tanstack/react-query": "npm:^5.108.7"
+    "@tanstack/react-query": "npm:^5.108.8"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/jest-dom": "npm:^8.0.0"
     "@testing-library/react": "npm:^16.3.3"
@@ -2072,11 +2072,11 @@ __metadata:
     jest-axe: "npm:^11.0.0"
     mermaid: "npm:^12.4.1"
     monaco-editor: "npm:^0.58.0"
-    msw: "npm:^3.0.9"
+    msw: "npm:^3.0.11"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-router: "npm:^8.5.4"
-    vite: "npm:^8.4.3"
+    vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -2093,23 +2093,23 @@ __metadata:
     "@patternfly/react-icons": "npm:^6.7.0"
     "@patternfly/react-table": "npm:^6.7.0"
     "@patternfly/react-tokens": "npm:^6.7.0"
-    "@tanstack/react-query": "npm:^5.108.7"
+    "@tanstack/react-query": "npm:^5.108.8"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     "@testing-library/user-event": "npm:^14.6.15"
     "@types/jest-axe": "npm:^3.5.9"
     copy-to-clipboard: "npm:^4.0.2"
-    highlight.js: "npm:^11.12.0"
+    highlight.js: "npm:^11.13.0"
     jest-axe: "npm:^11.0.0"
     monaco-editor: "npm:^0.58.0"
-    msw: "npm:^3.0.9"
+    msw: "npm:^3.0.11"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     react-icons: "npm:^5.7.0"
     react-router: "npm:^8.5.4"
     styled-components: "npm:^6.7.0"
     uuid: "npm:^14.0.3"
-    vite: "npm:^8.4.3"
+    vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -2129,12 +2129,12 @@ __metadata:
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/jest-dom": "npm:^8.0.0"
     "@types/node": "npm:^26.6.12"
-    "@types/react": "npm:^19.3.3"
+    "@types/react": "npm:^19.3.4"
     "@types/react-dom": "npm:^19.3.0"
     "@vitejs/plugin-react": "npm:^6.3.1"
     "@vitest/coverage-v8": "npm:^5.1.2"
     "@vitest/ui": "npm:^5.1.2"
-    cypress: "npm:^16.5.1"
+    cypress: "npm:^16.6.0"
     dependency-cruiser: "npm:^18.9.1"
     dotenv: "npm:^18.0.10"
     eslint: "npm:^10.2.1"
@@ -2152,7 +2152,7 @@ __metadata:
     typescript: "npm:@typescript/typescript6@^6.0.2"
     typescript-7: "npm:typescript@^7.0.2"
     typescript-eslint: "npm:^8.75.0"
-    vite: "npm:^8.4.3"
+    vite: "npm:^8.4.4"
     vite-plugin-mkcert: "npm:^2.1.0"
     vitest: "npm:^5.1.2"
   languageName: unknown
@@ -2804,10 +2804,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-project/types@npm:0.161.0, @oxc-project/types@npm:=0.161.0":
-  version: 0.161.0
-  resolution: "@oxc-project/types@npm:0.161.0"
-  checksum: 10/d43ae5912679f13ebdccc38c1737241a15b8c7d4d47744d6b918c5aabfb2f9da0a78760f83f5dbc658cd72a6b5eac0a7b491a44da1078a565529b69346d88991
+"@oxc-project/types@npm:0.163.0, @oxc-project/types@npm:=0.163.0":
+  version: 0.163.0
+  resolution: "@oxc-project/types@npm:0.163.0"
+  checksum: 10/f9580afccd38b049faa015023da0d9136e886e9883e5d3912fcd8189d92930df94e3bfece5eae4f48919f86b27f1740b09007f73fa12440ca136120e88013bc1
   languageName: node
   linkType: hard
 
@@ -3865,116 +3865,116 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rolldown/binding-android-arm-eabi@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@rolldown/binding-android-arm-eabi@npm:1.4.0"
+"@rolldown/binding-android-arm-eabi@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-android-arm-eabi@npm:1.5.1"
   conditions: os=android & cpu=arm
   languageName: node
   linkType: hard
 
-"@rolldown/binding-android-arm64@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@rolldown/binding-android-arm64@npm:1.4.0"
+"@rolldown/binding-android-arm64@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-android-arm64@npm:1.5.1"
   conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-darwin-arm64@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@rolldown/binding-darwin-arm64@npm:1.4.0"
+"@rolldown/binding-darwin-arm64@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-darwin-arm64@npm:1.5.1"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-darwin-x64@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@rolldown/binding-darwin-x64@npm:1.4.0"
+"@rolldown/binding-darwin-x64@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-darwin-x64@npm:1.5.1"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-freebsd-x64@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@rolldown/binding-freebsd-x64@npm:1.4.0"
+"@rolldown/binding-freebsd-x64@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-freebsd-x64@npm:1.5.1"
   conditions: os=freebsd & cpu=x64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-arm-gnueabihf@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@rolldown/binding-linux-arm-gnueabihf@npm:1.4.0"
+"@rolldown/binding-linux-arm-gnueabihf@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-linux-arm-gnueabihf@npm:1.5.1"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-arm64-gnu@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@rolldown/binding-linux-arm64-gnu@npm:1.4.0"
+"@rolldown/binding-linux-arm64-gnu@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-linux-arm64-gnu@npm:1.5.1"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-arm64-musl@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@rolldown/binding-linux-arm64-musl@npm:1.4.0"
+"@rolldown/binding-linux-arm64-musl@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-linux-arm64-musl@npm:1.5.1"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-ppc64-gnu@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@rolldown/binding-linux-ppc64-gnu@npm:1.4.0"
+"@rolldown/binding-linux-ppc64-gnu@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-linux-ppc64-gnu@npm:1.5.1"
   conditions: os=linux & cpu=ppc64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-s390x-gnu@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@rolldown/binding-linux-s390x-gnu@npm:1.4.0"
+"@rolldown/binding-linux-s390x-gnu@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-linux-s390x-gnu@npm:1.5.1"
   conditions: os=linux & cpu=s390x & libc=glibc
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-x64-gnu@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@rolldown/binding-linux-x64-gnu@npm:1.4.0"
+"@rolldown/binding-linux-x64-gnu@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-linux-x64-gnu@npm:1.5.1"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-x64-musl@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@rolldown/binding-linux-x64-musl@npm:1.4.0"
+"@rolldown/binding-linux-x64-musl@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-linux-x64-musl@npm:1.5.1"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@rolldown/binding-openharmony-arm64@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@rolldown/binding-openharmony-arm64@npm:1.4.0"
+"@rolldown/binding-openharmony-arm64@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-openharmony-arm64@npm:1.5.1"
   conditions: os=openharmony & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-wasm32-wasi@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@rolldown/binding-wasm32-wasi@npm:1.4.0"
+"@rolldown/binding-wasm32-wasi@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-wasm32-wasi@npm:1.5.1"
   dependencies:
-    "@oxc-project/types": "npm:0.161.0"
+    "@oxc-project/types": "npm:0.163.0"
   conditions: cpu=wasm32
   languageName: node
   linkType: hard
 
-"@rolldown/binding-win32-arm64-msvc@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@rolldown/binding-win32-arm64-msvc@npm:1.4.0"
+"@rolldown/binding-win32-arm64-msvc@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-win32-arm64-msvc@npm:1.5.1"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-win32-x64-msvc@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@rolldown/binding-win32-x64-msvc@npm:1.4.0"
+"@rolldown/binding-win32-x64-msvc@npm:1.5.1":
+  version: 1.5.1
+  resolution: "@rolldown/binding-win32-x64-msvc@npm:1.5.1"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -4188,6 +4188,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tanstack/query-core@npm:5.108.8":
+  version: 5.108.8
+  resolution: "@tanstack/query-core@npm:5.108.8"
+  checksum: 10/23fb3da642c70ce89c7476c386181cd80bae7632b1e07d7c25b4781d22fa2c2ac3a28c0cbdd7126e363066e31e0c0a3384396b5cac488d5bc5ef4241045852c5
+  languageName: node
+  linkType: hard
+
 "@tanstack/query-devtools@npm:5.108.7":
   version: 5.108.7
   resolution: "@tanstack/query-devtools@npm:5.108.7"
@@ -4222,18 +4229,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/react-query@npm:^5.108.7":
-  version: 5.108.7
-  resolution: "@tanstack/react-query@npm:5.108.7"
+"@tanstack/react-query@npm:^5.108.8":
+  version: 5.108.8
+  resolution: "@tanstack/react-query@npm:5.108.8"
   dependencies:
-    "@tanstack/query-core": "npm:5.108.7"
+    "@tanstack/query-core": "npm:5.108.8"
   peerDependencies:
     "@types/react": ^18 || ^19
     react: ^18 || ^19
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10/916ddcfd07a90f0471a8a5a455b8982f15e2a503d2889fa9b6d0e86aff2c2311a1038bfccc9507efd43b161e2a96afef31a5ec8b1db9332350c5f41fa55369ce
+  checksum: 10/6ffd575917f7063dc073abe8a9703418438568941b273a0bf05f61c3191d10c038dcb7f446c78a34e3f4714e6079bda5e3e30337654872f24e258e5126e6487d
   languageName: node
   linkType: hard
 
@@ -4863,12 +4870,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react@npm:^19.3.3":
-  version: 19.3.3
-  resolution: "@types/react@npm:19.3.3"
+"@types/react@npm:^19.3.4":
+  version: 19.3.4
+  resolution: "@types/react@npm:19.3.4"
   dependencies:
     csstype: "npm:^3.2.2"
-  checksum: 10/d892d32fa78dcc07f937640e32815e8f792d664b661f2cf960d4f84f4799a0b774fbd45ee0ed6490040635038f3cee3a6bea641743be39c6965e8f4575accbcb
+  checksum: 10/ca995f733ed8919b0f40f57342ebe324c3aeaf44b0fbe61b988ac8a2c0da61781bc9b69c73fdd16de814bba64734112656bc089738ce5066ccf2ddcdeee22c0e
   languageName: node
   linkType: hard
 
@@ -5884,6 +5891,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"argparse@npm:^3.0.4":
+  version: 3.0.4
+  resolution: "argparse@npm:3.0.4"
+  checksum: 10/682c0e8ff7a17b86bc48f46b83977f3207f70bef1e1bbe8653db92bf9860388536ff1728709b805f8df8ff4b561cfaec4bf912614b4c152acd05036fa22eb267
+  languageName: node
+  linkType: hard
+
 "aria-hidden@npm:^1.2.4":
   version: 1.2.6
   resolution: "aria-hidden@npm:1.2.6"
@@ -6677,9 +6691,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cypress@npm:^16.5.1":
-  version: 16.5.1
-  resolution: "cypress@npm:16.5.1"
+"cypress@npm:^16.6.0":
+  version: 16.6.0
+  resolution: "cypress@npm:16.6.0"
   dependencies:
     "@cypress/request": "npm:^4.0.0"
     "@cypress/xvfb": "npm:^1.2.4"
@@ -6721,7 +6735,7 @@ __metadata:
     yauzl: "npm:^3.3.1"
   bin:
     cypress: bin/cypress
-  checksum: 10/acc610f81e2eadfae5d80d6b2f38dd32d3e3905d140587b210e7322874dde2f6a951841b0084320cd16815e07013e98efb97a3292eb755813a10fb95f3198786
+  checksum: 10/3224002356c5143ced27ce801c97ccb6f25a39492e5899f2a00841be6b92550bfd17198792f51b8fffc77c0fd32b3102a40b8fcb6c4ee73d90f6904a268c1a9b
   languageName: node
   linkType: hard
 
@@ -8760,10 +8774,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"highlight.js@npm:^11.12.0":
-  version: 11.12.0
-  resolution: "highlight.js@npm:11.12.0"
-  checksum: 10/1aecfae8aaf230bc38daa81b91fdd3b3e2765b5d18fd1d83dbc85513552336028e71f0e827417ebec2b88ac2e6c903ac6ccfca0772a471768d9236a99f3f540d
+"highlight.js@npm:^11.13.0":
+  version: 11.13.0
+  resolution: "highlight.js@npm:11.13.0"
+  checksum: 10/70c538df080a973481776b217cf241d2e1d53858a636873ff2364c8cb762dfffbb0a0ee770ba1b72afc0c52b5479cfce2647665ce5b3c19b3758b0827441d60d
   languageName: node
   linkType: hard
 
@@ -9870,6 +9884,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"linkify-it@npm:^6.1.2":
+  version: 6.1.2
+  resolution: "linkify-it@npm:6.1.2"
+  dependencies:
+    uc.micro: "npm:^3.0.0"
+  checksum: 10/697b4f260063d73ecc5ee1c6644c4c9c29fee7e2e29446febfbe810192fef0b8997034168d0b1ea561deaa3e5742752b3cfdb415d146610a8730c7c6cd7f039f
+  languageName: node
+  linkType: hard
+
 "listr2@npm:^10.2.1":
   version: 10.2.2
   resolution: "listr2@npm:10.2.2"
@@ -9927,7 +9950,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash@npm:^4.17.19, lodash@npm:^4.17.21, lodash@npm:^4.17.23, lodash@npm:^4.18.1":
+"lodash@npm:^4.17.23, lodash@npm:^4.18.1":
   version: 4.18.1
   resolution: "lodash@npm:4.18.1"
   checksum: 10/306fea53dfd39dad1f03d45ba654a2405aebd35797b673077f401edb7df2543623dc44b9effbb98f69b32152295fff725a4cec99c684098947430600c6af0c3f
@@ -10043,6 +10066,22 @@ __metadata:
   bin:
     markdown-it: bin/markdown-it.mjs
   checksum: 10/a8a9d3305dfced367cffce7cdce25ab44cfe292a7496d7956681f91648e3affe736c36f52008c93cfa9bea9597cf2ffaddee37815390998d0b6b9262639cb0b3
+  languageName: node
+  linkType: hard
+
+"markdown-it@npm:^15.1.0":
+  version: 15.1.0
+  resolution: "markdown-it@npm:15.1.0"
+  dependencies:
+    argparse: "npm:^3.0.4"
+    entities: "npm:^8.1.0"
+    linkify-it: "npm:^6.1.2"
+    mdurl: "npm:^2.1.0"
+    punycode.js: "npm:^2.3.1"
+    uc.micro: "npm:^3.0.0"
+  bin:
+    markdown-it: bin/markdown-it.mjs
+  checksum: 10/273efc2cf87ec7f32b4c13ed433d5fff4a930295a92812f0c5b6ef07cfdcd9d4f3b191d7a6bbb3aae3b7a287d315ad3c0460f93e2bc17b92bdf4dbcfa703c03a
   languageName: node
   linkType: hard
 
@@ -10284,9 +10323,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"msw@npm:^3.0.9":
-  version: 3.0.10
-  resolution: "msw@npm:3.0.10"
+"msw@npm:^3.0.11":
+  version: 3.0.11
+  resolution: "msw@npm:3.0.11"
   dependencies:
     "@inquirer/confirm": "npm:^6.4.1"
     "@msw/url": "npm:^0.1.3"
@@ -10313,7 +10352,7 @@ __metadata:
       optional: true
   bin:
     msw: cli/index.js
-  checksum: 10/26604690c8404b5773a94939073836e64346dcda9b477b64c774844bb7dd60d67ebda18b2f6971e97997c78ac6282eda506973fcd8c9bfd35981200868044cac
+  checksum: 10/b611c3b203386bd1c07db16a8650a563b36d5796c1ca8ece23c919895f88ef9bd8f8136c27c3bfb4af66753bf3ad72fc7bbbf355aa60942fc85c4c581da7a122
   languageName: node
   linkType: hard
 
@@ -11424,27 +11463,27 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rolldown@npm:~1.4.0":
-  version: 1.4.0
-  resolution: "rolldown@npm:1.4.0"
+"rolldown@npm:~1.5.0":
+  version: 1.5.1
+  resolution: "rolldown@npm:1.5.1"
   dependencies:
-    "@oxc-project/types": "npm:=0.161.0"
-    "@rolldown/binding-android-arm-eabi": "npm:1.4.0"
-    "@rolldown/binding-android-arm64": "npm:1.4.0"
-    "@rolldown/binding-darwin-arm64": "npm:1.4.0"
-    "@rolldown/binding-darwin-x64": "npm:1.4.0"
-    "@rolldown/binding-freebsd-x64": "npm:1.4.0"
-    "@rolldown/binding-linux-arm-gnueabihf": "npm:1.4.0"
-    "@rolldown/binding-linux-arm64-gnu": "npm:1.4.0"
-    "@rolldown/binding-linux-arm64-musl": "npm:1.4.0"
-    "@rolldown/binding-linux-ppc64-gnu": "npm:1.4.0"
-    "@rolldown/binding-linux-s390x-gnu": "npm:1.4.0"
-    "@rolldown/binding-linux-x64-gnu": "npm:1.4.0"
-    "@rolldown/binding-linux-x64-musl": "npm:1.4.0"
-    "@rolldown/binding-openharmony-arm64": "npm:1.4.0"
-    "@rolldown/binding-wasm32-wasi": "npm:1.4.0"
-    "@rolldown/binding-win32-arm64-msvc": "npm:1.4.0"
-    "@rolldown/binding-win32-x64-msvc": "npm:1.4.0"
+    "@oxc-project/types": "npm:=0.163.0"
+    "@rolldown/binding-android-arm-eabi": "npm:1.5.1"
+    "@rolldown/binding-android-arm64": "npm:1.5.1"
+    "@rolldown/binding-darwin-arm64": "npm:1.5.1"
+    "@rolldown/binding-darwin-x64": "npm:1.5.1"
+    "@rolldown/binding-freebsd-x64": "npm:1.5.1"
+    "@rolldown/binding-linux-arm-gnueabihf": "npm:1.5.1"
+    "@rolldown/binding-linux-arm64-gnu": "npm:1.5.1"
+    "@rolldown/binding-linux-arm64-musl": "npm:1.5.1"
+    "@rolldown/binding-linux-ppc64-gnu": "npm:1.5.1"
+    "@rolldown/binding-linux-s390x-gnu": "npm:1.5.1"
+    "@rolldown/binding-linux-x64-gnu": "npm:1.5.1"
+    "@rolldown/binding-linux-x64-musl": "npm:1.5.1"
+    "@rolldown/binding-openharmony-arm64": "npm:1.5.1"
+    "@rolldown/binding-wasm32-wasi": "npm:1.5.1"
+    "@rolldown/binding-win32-arm64-msvc": "npm:1.5.1"
+    "@rolldown/binding-win32-x64-msvc": "npm:1.5.1"
     "@rolldown/pluginutils": "npm:^1.0.0"
   dependenciesMeta:
     "@rolldown/binding-android-arm-eabi":
@@ -11481,7 +11520,7 @@ __metadata:
       optional: true
   bin:
     rolldown: ./bin/cli.mjs
-  checksum: 10/dd69d0ad01b1ec21ae61bb091ef3d017fb77b1aa4055cc93e091b197fa6147fcd9a93bb3346ff3dbf82f87cb8a6b3b13c144aa07d9578d9f019f969fcb2010d0
+  checksum: 10/77a0f3187e4864620792a199054aa4aaf363b0868ab5ee42a7e571e81e03a4e529e25cb6f0849affbc768d83e9ca8a24479b1d735f608c90a706b5127aae8c82
   languageName: node
   linkType: hard
 
@@ -12915,321 +12954,321 @@ __metadata:
   languageName: node
   linkType: hard
 
-"victory-area@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-area@npm:38.1.1"
+"victory-area@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-area@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
-    victory-core: "npm:38.1.1"
-    victory-vendor: "npm:38.1.1"
+    lodash: "npm:^4.18.1"
+    victory-core: "npm:38.2.0"
+    victory-vendor: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/97710533750566f97a7e400b2dd119f275ff95c7696637b7bf31bab0efc318d75352aa48209d808249f6f84c842d01cf64b339f50539c357e0733ed8e2c70d17
+  checksum: 10/fbd37383b13effeefa9ebe234135318feeb386741282f8f3ad5505f94ff53029c5c7022e7799865cfc5823b886285551aac3db7ebcb6b106905b8d7ee451bef8
   languageName: node
   linkType: hard
 
-"victory-axis@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-axis@npm:38.1.1"
+"victory-axis@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-axis@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
-    victory-core: "npm:38.1.1"
+    lodash: "npm:^4.18.1"
+    victory-core: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/fc971ef7eb4aaf56c8da47d4cebff616e37a2e681adb83dc04ff4f7d843afe6bca4a2a9b2d11f29c4024e4f65023c5f881eeabbe2e0f23ce6b8a8a4ebc64c841
+  checksum: 10/7f0563d6315405e5fd39d8c24a31695c1499d73b224fe56a674a359b5710c8e5cc0cfcd07e484aa4b90a8d4b1646eb9a9ff235d90e81fc36a2849dfa7f716934
   languageName: node
   linkType: hard
 
-"victory-bar@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-bar@npm:38.1.1"
+"victory-bar@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-bar@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
-    victory-core: "npm:38.1.1"
-    victory-vendor: "npm:38.1.1"
+    lodash: "npm:^4.18.1"
+    victory-core: "npm:38.2.0"
+    victory-vendor: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/cdb041be9fb62fffe85e548ade06fd4a173e0f1cc49dbe07535037d1e0c55e14b39611b83ae9339e513fbd6fa1935ae4729a86c257be9d797d106ed62b5293d8
+  checksum: 10/417423ad96c7d566b277e87589710d22340116fa9576be150378c145af2f201f29ce639963b8d4ff9e56e6448b0a8d6f214f4794b67e1750f43e49002a445b7c
   languageName: node
   linkType: hard
 
-"victory-box-plot@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-box-plot@npm:38.1.1"
+"victory-box-plot@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-box-plot@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
-    victory-core: "npm:38.1.1"
-    victory-vendor: "npm:38.1.1"
+    lodash: "npm:^4.18.1"
+    victory-core: "npm:38.2.0"
+    victory-vendor: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/8bd5e6cf46b09642aa26942bfe4be86f6b2471b77fa8df887967e7499332071553a64524727fae9f0eef59385c0531137594b84a62b87de701420759a39ee1a6
+  checksum: 10/a3202596e654d640727dfe89ec40c90ac469fb968fae7dd566f2f2c20abbbd0ac6155fe5fbc17aff5ab7977b8e4c45323fd481423d7e0fd3cf665a0b683b591c
   languageName: node
   linkType: hard
 
-"victory-brush-container@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-brush-container@npm:38.1.1"
+"victory-brush-container@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-brush-container@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
+    lodash: "npm:^4.18.1"
     react-fast-compare: "npm:^3.2.0"
-    victory-core: "npm:38.1.1"
+    victory-core: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/e928598fa880ae976eb3d6350cdacb87c734614ba6bd451e8092500c1b6cfb67d8e2571e764da1369bf4e158d76a603b3cce6e575edf63f6777c8e2247beaf69
+  checksum: 10/92cdc9c5e7894c621e2af09976c017761ef7097c470a0ebf20418bb58378e9b39666de9fdb5cbb4430484d52bbd4f56e3c76c0fbec3dbc6de9cd8fefe85279f4
   languageName: node
   linkType: hard
 
-"victory-brush-line@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-brush-line@npm:38.1.1"
+"victory-brush-line@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-brush-line@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
+    lodash: "npm:^4.18.1"
     react-fast-compare: "npm:^3.2.0"
-    victory-core: "npm:38.1.1"
+    victory-core: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/ab6f56d8f49d9c611bc69e768b6729c4a3a36e1cb094320d5faa8e7bc406e7fea06f82382d35e05c1d9d3582d1e13c4daea0bd8d9235d9adf0e49f539ee795d7
+  checksum: 10/7d3eacbf80cc3f83b3fd3d149f2505b51df66bb660b9e740535080411e260ef462e9f217ecb93f163f89d11d00ec43302b53fd3e2208284b19264f4bff3008d6
   languageName: node
   linkType: hard
 
-"victory-candlestick@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-candlestick@npm:38.1.1"
+"victory-candlestick@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-candlestick@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
-    victory-core: "npm:38.1.1"
+    lodash: "npm:^4.18.1"
+    victory-core: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/97a3cf4c01846a257573e70558ea6988a9b17329acb2b003684b93eee6ffaff1d04cba93a59c39fce2f943087bf7f66af1a400ae29831782467101bf6d0505d5
+  checksum: 10/90906a766acdccf65b21ed1af2880833c9a75680305be69cffa529fdd0025567d234ddd4c2ee34af5a5b44edf3cd79e2ede8e337a143fe1185ea10862e64360e
   languageName: node
   linkType: hard
 
-"victory-canvas@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-canvas@npm:38.1.1"
+"victory-canvas@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-canvas@npm:38.2.0"
   dependencies:
-    victory-bar: "npm:38.1.1"
-    victory-core: "npm:38.1.1"
+    victory-bar: "npm:38.2.0"
+    victory-core: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/95971936c5fbd6470604e0ab61eb833e197864a093dcf6353c9565ae9c64030066f70ea2ed3e5669c5128dbd657d5c0be3eb0d7a3ef629d44dd756248a211495
+  checksum: 10/a17c6fff113b3fec4df324e85fed877b97c060785b68958801cf9a96c0f386ec88fc05746b4fe11cf1bce7c31e890b94b3d503a596b3e74558d05076f49d3f25
   languageName: node
   linkType: hard
 
-"victory-chart@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-chart@npm:38.1.1"
+"victory-chart@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-chart@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
+    lodash: "npm:^4.18.1"
     react-fast-compare: "npm:^3.2.0"
-    victory-axis: "npm:38.1.1"
-    victory-core: "npm:38.1.1"
-    victory-polar-axis: "npm:38.1.1"
-    victory-shared-events: "npm:38.1.1"
+    victory-axis: "npm:38.2.0"
+    victory-core: "npm:38.2.0"
+    victory-polar-axis: "npm:38.2.0"
+    victory-shared-events: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/8c77b17a1f9f6654e8a925954dbe16c92c3960e7914a570d062e845d0cec479736d1c590ad97a94d2717589777178a31d893655177d9d6c34f4214a06c4d7f74
+  checksum: 10/00671e872d6f68ac16be42538fa528ac27cb972263a68a1a00549f4f3f494e250b5b02134d73ad5996d0b7cc700b50d202488e6e220d2f088863ad162e4bfedd
   languageName: node
   linkType: hard
 
-"victory-core@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-core@npm:38.1.1"
+"victory-core@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-core@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.21"
+    lodash: "npm:^4.18.1"
     react-fast-compare: "npm:^3.2.0"
-    victory-vendor: "npm:38.1.1"
+    victory-vendor: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/d36400992d5f9caef5a6af0e09af831c8c6cbebbf8e9b430297af8493886c8a222bc6ac2553a08b59f750ecdccd1f9651ef5c487be2310fd005ce209e492b6ac
+  checksum: 10/12f30190aa6908471cec4a72e20e49bc125942325af2c7e74461815fe29aa478fe9ab823b63078311f32df3b8ca3d8fe64d0ba4eb756206515bfb8d3f69275fa
   languageName: node
   linkType: hard
 
-"victory-create-container@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-create-container@npm:38.1.1"
+"victory-create-container@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-create-container@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
-    victory-brush-container: "npm:38.1.1"
-    victory-core: "npm:38.1.1"
-    victory-cursor-container: "npm:38.1.1"
-    victory-selection-container: "npm:38.1.1"
-    victory-voronoi-container: "npm:38.1.1"
-    victory-zoom-container: "npm:38.1.1"
+    lodash: "npm:^4.18.1"
+    victory-brush-container: "npm:38.2.0"
+    victory-core: "npm:38.2.0"
+    victory-cursor-container: "npm:38.2.0"
+    victory-selection-container: "npm:38.2.0"
+    victory-voronoi-container: "npm:38.2.0"
+    victory-zoom-container: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/17ab0e36b8d55b3a9af6f9395c00c51e94efaa2940354a41743414429a8b18effd5ae0d45976f4a0486f788106d3f07d51dc430c643a7452a15fcd8f5b2577d0
+  checksum: 10/c717b4648fe94bd195c94191d4d2068fde7eae4a45e251dc80e3f88fad9f12e6c9774acf2f402741009b9117cc6b9d35bea85cf3f05c038a3ce222d5d0248af0
   languageName: node
   linkType: hard
 
-"victory-cursor-container@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-cursor-container@npm:38.1.1"
+"victory-cursor-container@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-cursor-container@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
-    victory-core: "npm:38.1.1"
+    lodash: "npm:^4.18.1"
+    victory-core: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/0ac778caac6b877d0254f4e0e7919e3d5abb063460cdec5853d99bccbdb8cf2d672cb8ea66d760de39f68e4c4fd2fb017dec05d7aa1961804bd6419fc5bf0b65
+  checksum: 10/810bd86aaf2904962ef963671a40970e7295e9bb2b456f47d2570c5f4fdd94995b204003466ce2e8d541f5c17bae483d440df6e907a7dc3895bfa8f5c323f26c
   languageName: node
   linkType: hard
 
-"victory-errorbar@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-errorbar@npm:38.1.1"
+"victory-errorbar@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-errorbar@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
-    victory-core: "npm:38.1.1"
+    lodash: "npm:^4.18.1"
+    victory-core: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/1e391640db14a47552e5deca869e8ee5b5254f8d659613ad05f1939ccfe23556db7567426ae0812308dc04c7241b07eb68b85fe70f9e4c44f10f044a2121e6b3
+  checksum: 10/dce1f0bc4142f76dd10691aaefe60d41fee40c4e3bd015018275565d919d8dcfe5f66dec1e481721cd9c5841566ead78ff6c5510d57d0266b7cdeb93d206af2a
   languageName: node
   linkType: hard
 
-"victory-group@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-group@npm:38.1.1"
+"victory-group@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-group@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
+    lodash: "npm:^4.18.1"
     react-fast-compare: "npm:^3.2.0"
-    victory-core: "npm:38.1.1"
-    victory-shared-events: "npm:38.1.1"
+    victory-core: "npm:38.2.0"
+    victory-shared-events: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/3862636fc62d6d6c2dedff1013ad6edaa4ec7a9a55f3cd73a92347342b5121889add3e5170c1036d3faa99b5a8d5af21938cd640e98f6532adc56d64e01141eb
+  checksum: 10/9b0f66c67942364b71cb8bdc17e6d6bd9a171cd8dfb6eae98bcf721bae916644bbdb66d827f852289beff3070cf7f6893898acb5c6f7b71e935980d50039c6b4
   languageName: node
   linkType: hard
 
-"victory-histogram@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-histogram@npm:38.1.1"
+"victory-histogram@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-histogram@npm:38.2.0"
   dependencies:
     react-fast-compare: "npm:^3.2.0"
-    victory-bar: "npm:38.1.1"
-    victory-core: "npm:38.1.1"
-    victory-vendor: "npm:38.1.1"
+    victory-bar: "npm:38.2.0"
+    victory-core: "npm:38.2.0"
+    victory-vendor: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/d5483d83e9afdf92aea3aac9d3d09e5af09439b242765bc240f9a2e88a7317436c759688c7b64bfe549ad6cf0c60bea6a61297da93ab8a04021190090fbb4736
+  checksum: 10/4a5c8452ca395596125a25b0af6db20146388b9eefabb6684079297196a6a6cb44daf5effb2d3b83b70ba1ae858bf8c827409a5752c3d176db30067c4ce188fd
   languageName: node
   linkType: hard
 
-"victory-legend@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-legend@npm:38.1.1"
+"victory-legend@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-legend@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
-    victory-core: "npm:38.1.1"
+    lodash: "npm:^4.18.1"
+    victory-core: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/581fdf7ee96f40f3ccc2485e304bfeb4245ff367ea52ec984912e60a28a23840319ed5819174cef957a7133ff7727355e2393e55f4ed45085c0b61ecec64fe61
+  checksum: 10/f4528bc5bb70acfb5f1e6abaf9aaa2715fbb96d584d2e56fa8937074283345cd2811c86df74a37c0ff3960073872a093301830241376dc48595a98580f0f4f1c
   languageName: node
   linkType: hard
 
-"victory-line@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-line@npm:38.1.1"
+"victory-line@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-line@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
-    victory-core: "npm:38.1.1"
-    victory-vendor: "npm:38.1.1"
+    lodash: "npm:^4.18.1"
+    victory-core: "npm:38.2.0"
+    victory-vendor: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/1263b86b5355afaafb29e42e0f40e97328e653e645977ba12d084a960ec5588d1e499e43fc39e5d8574136e95ae4d4fb0a13c05b518ecf65e93af0737972321f
+  checksum: 10/8483fbfa258598b0520118e2b31ecd05e3ab30ac5293d04ed6d989974c7349a0385e053de0e452cd3e0d549cf96cebeb8640479524e119d1be17f03564f9ac0a
   languageName: node
   linkType: hard
 
-"victory-pie@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-pie@npm:38.1.1"
+"victory-pie@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-pie@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
-    victory-core: "npm:38.1.1"
-    victory-vendor: "npm:38.1.1"
+    lodash: "npm:^4.18.1"
+    victory-core: "npm:38.2.0"
+    victory-vendor: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/0ff1839df05aaa3b3d2ca6a7f150a91ad3c2fb436ad4d1c300e03f08a280f7ee1de077bd3fb98d99f3f445a887dcf4f6548847a11ceaefe6f6b0417647ae1a51
+  checksum: 10/5346c70cb487bb7e3e5799f2524e7d15b5b7a12c036d912fa181f1a32b1d6f7565b95aa88f997cadc70b0d627a7ac1910386b6b09a78d2b73f9b4f515f25eb82
   languageName: node
   linkType: hard
 
-"victory-polar-axis@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-polar-axis@npm:38.1.1"
+"victory-polar-axis@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-polar-axis@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
-    victory-core: "npm:38.1.1"
+    lodash: "npm:^4.18.1"
+    victory-core: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/74081efc2ac6c1a8ffaab56a198217979a3031213f21cc3c75ed1da7b28521d56a4643c5db5b8c19dc4c8abaf92618496c4ea406521efa04d69f0bc92909731b
+  checksum: 10/16cee83983f0225529e294097aaecdaec4c6ceb5b98fbf1bd32c53c190087a632bcb1e113816d88d4a756962770cd99533f22039461e9243610c701f02584300
   languageName: node
   linkType: hard
 
-"victory-scatter@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-scatter@npm:38.1.1"
+"victory-scatter@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-scatter@npm:38.2.0"
   dependencies:
-    victory-core: "npm:38.1.1"
+    victory-core: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/ee496c86900cffff663521de4910164b8d2859d680517c0c91ece44f4d5c7e2fce0f48eb20117b0a93a2d4e940abd700afef3869dfb9bf190995bf135cdd863e
+  checksum: 10/7904e5b0a297f3ff6f16606870c77324ca620d49031ce09374696bc4ad73ae5f09ff1db4e341b500e985037f0dc9f8fdec43957d1f9ec246ef49f91bb8d73c25
   languageName: node
   linkType: hard
 
-"victory-selection-container@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-selection-container@npm:38.1.1"
+"victory-selection-container@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-selection-container@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
-    victory-core: "npm:38.1.1"
+    lodash: "npm:^4.18.1"
+    victory-core: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/df23dfb26c0353345570ecb43d71342ec5aeb87a687d66fda1e6a67bc791d3cdc919fd0e3e98a06e7eb54712202ae7ea20b437b78c9a3708bc72f6b10571e8e8
+  checksum: 10/505d9652f4cf04932a9bd20f131b9e9cecf0bf83b267b522ada18300231a13369c058de0d797393311a02453ba58058f0edc78c41c637e5aa4dbc97a8bb0895a
   languageName: node
   linkType: hard
 
-"victory-shared-events@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-shared-events@npm:38.1.1"
+"victory-shared-events@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-shared-events@npm:38.2.0"
   dependencies:
     json-stringify-safe: "npm:^5.0.1"
-    lodash: "npm:^4.17.19"
+    lodash: "npm:^4.18.1"
     react-fast-compare: "npm:^3.2.0"
-    victory-core: "npm:38.1.1"
+    victory-core: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/98fc9007c6c5abeeab4fca288d70d92f30feb84ada5f0f216c9fc5fe87ecc67fd42e51bace75b96ec4f8ad5b703b01b037994edb60709684b81c4082078e5cc0
+  checksum: 10/fb752228f37e59472677d8ce1735d24b6443dd53a86eba0097109d09f4fc5fea55c70d4ffafc5128f92a9793d656059265b7378b556cd581cdba5621d71f5576
   languageName: node
   linkType: hard
 
-"victory-stack@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-stack@npm:38.1.1"
+"victory-stack@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-stack@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
+    lodash: "npm:^4.18.1"
     react-fast-compare: "npm:^3.2.0"
-    victory-core: "npm:38.1.1"
-    victory-shared-events: "npm:38.1.1"
+    victory-core: "npm:38.2.0"
+    victory-shared-events: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/48752f73d1ff023bf862224b6b76efee89929169b320271004d13eae698fd43cf7e74fb17a08ddb703c94bffbec6e8a0cf9ed69c681355a622621e719db96047
+  checksum: 10/115d30cab700ee12f64c67b415c9feda7457412e41d6afc742d96433b1484a9f56f8b939661154d8bcc8aebe94fa9236283832cf3e3949dfaaefe54304457bf1
   languageName: node
   linkType: hard
 
-"victory-tooltip@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-tooltip@npm:38.1.1"
+"victory-tooltip@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-tooltip@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
-    victory-core: "npm:38.1.1"
+    lodash: "npm:^4.18.1"
+    victory-core: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/9d116e61650bf30d4eb72d2a0b7aca2c229f734b82fb4f5bc96d238adc4d6394a0a8968ee0c9500b2b39c3d976fcf91e2c116e558be4ce988a68f7cdd949f1f9
+  checksum: 10/98f03ba58d5abd4ddb7244157006985a904715e9bb70d11be90e48898a4abd34cfdc75a943ac5f251eab08db8818472b479d503afbb3f5b9b0b8a8259e82932c
   languageName: node
   linkType: hard
 
-"victory-vendor@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-vendor@npm:38.1.1"
+"victory-vendor@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-vendor@npm:38.2.0"
   dependencies:
     "@types/d3-array": "npm:^3.0.3"
     "@types/d3-ease": "npm:^3.0.0"
@@ -13245,84 +13284,84 @@ __metadata:
     d3-shape: "npm:^3.1.0"
     d3-time: "npm:^3.0.0"
     d3-timer: "npm:^3.0.1"
-  checksum: 10/880f98df9a4695a2852f4679373fafe5cb4ac5b72cf4bb3d19b7c15b5bc5f50810419e99be22e76d130d154f8e6ede34060931a9ec793925d3bcee144d42db31
+  checksum: 10/b14a8eacbaf889f19520453a18fb567a7e1946b91146721562f90e8e25db94a6e26dd90aa1dd4afad78251699fb07010516f1ab2eb7118ce94f18207ef74b18e
   languageName: node
   linkType: hard
 
-"victory-voronoi-container@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-voronoi-container@npm:38.1.1"
+"victory-voronoi-container@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-voronoi-container@npm:38.2.0"
   dependencies:
     delaunay-find: "npm:0.0.6"
-    lodash: "npm:^4.17.19"
+    lodash: "npm:^4.18.1"
     react-fast-compare: "npm:^3.2.0"
-    victory-core: "npm:38.1.1"
-    victory-tooltip: "npm:38.1.1"
+    victory-core: "npm:38.2.0"
+    victory-tooltip: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/5581fffb62c78ba7e6ba9a19f817f204c8f890c666c79760b16e20cc648471f8a1d56e004ad7012ee88a37a4c8d2de345a278710c297c4dac48e15e7e5089306
+  checksum: 10/1a93b95992ad446d651899d827b0c6378070c3daa821a7c966a09434ce8823629dc3eb5eb8d96ea3c9fa3652137f28c62c88066409dbef80426c710610b2e1e7
   languageName: node
   linkType: hard
 
-"victory-voronoi@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-voronoi@npm:38.1.1"
+"victory-voronoi@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-voronoi@npm:38.2.0"
   dependencies:
     d3-voronoi: "npm:^1.1.4"
-    lodash: "npm:^4.17.19"
-    victory-core: "npm:38.1.1"
+    lodash: "npm:^4.18.1"
+    victory-core: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/d6edf1a5b3eee9ff00ba79686d4a2d5165be6d98c48e701f800c3095f3c3de6e8d7890a53874528e7d88976378a1151a918d53bc71b92a17755266a72cd9aae7
+  checksum: 10/445e126cf13a4b693ea844bf1d5f152b22f91509c3b4e84d925d9a86d244fbf4bd11b2fa814d24036f1faa899c5c7e15b165382ec0db0bb978b4f4c0e5890fce
   languageName: node
   linkType: hard
 
-"victory-zoom-container@npm:38.1.1":
-  version: 38.1.1
-  resolution: "victory-zoom-container@npm:38.1.1"
+"victory-zoom-container@npm:38.2.0":
+  version: 38.2.0
+  resolution: "victory-zoom-container@npm:38.2.0"
   dependencies:
-    lodash: "npm:^4.17.19"
-    victory-core: "npm:38.1.1"
+    lodash: "npm:^4.18.1"
+    victory-core: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/06a92308df69d01beb5dbd79a11b785ccf16e2ba2e4563e8e7a7d3324be89be1118ea44c0136058a8b7866ecbd846fb76887fab8e68d3882788ea17b90e17388
+  checksum: 10/8b794953c4a4e24b41d1f7212c9e710ebafb394b8f4f820912c030cc2fc206b524d6a7dc2d71666633c34b908728f9daf7657ac702f00284a0abbf81ec4d387c
   languageName: node
   linkType: hard
 
-"victory@npm:^38.1.1":
-  version: 38.1.1
-  resolution: "victory@npm:38.1.1"
+"victory@npm:^38.2.0":
+  version: 38.2.0
+  resolution: "victory@npm:38.2.0"
   dependencies:
-    victory-area: "npm:38.1.1"
-    victory-axis: "npm:38.1.1"
-    victory-bar: "npm:38.1.1"
-    victory-box-plot: "npm:38.1.1"
-    victory-brush-container: "npm:38.1.1"
-    victory-brush-line: "npm:38.1.1"
-    victory-candlestick: "npm:38.1.1"
-    victory-canvas: "npm:38.1.1"
-    victory-chart: "npm:38.1.1"
-    victory-core: "npm:38.1.1"
-    victory-create-container: "npm:38.1.1"
-    victory-cursor-container: "npm:38.1.1"
-    victory-errorbar: "npm:38.1.1"
-    victory-group: "npm:38.1.1"
-    victory-histogram: "npm:38.1.1"
-    victory-legend: "npm:38.1.1"
-    victory-line: "npm:38.1.1"
-    victory-pie: "npm:38.1.1"
-    victory-polar-axis: "npm:38.1.1"
-    victory-scatter: "npm:38.1.1"
-    victory-selection-container: "npm:38.1.1"
-    victory-shared-events: "npm:38.1.1"
-    victory-stack: "npm:38.1.1"
-    victory-tooltip: "npm:38.1.1"
-    victory-voronoi: "npm:38.1.1"
-    victory-voronoi-container: "npm:38.1.1"
-    victory-zoom-container: "npm:38.1.1"
+    victory-area: "npm:38.2.0"
+    victory-axis: "npm:38.2.0"
+    victory-bar: "npm:38.2.0"
+    victory-box-plot: "npm:38.2.0"
+    victory-brush-container: "npm:38.2.0"
+    victory-brush-line: "npm:38.2.0"
+    victory-candlestick: "npm:38.2.0"
+    victory-canvas: "npm:38.2.0"
+    victory-chart: "npm:38.2.0"
+    victory-core: "npm:38.2.0"
+    victory-create-container: "npm:38.2.0"
+    victory-cursor-container: "npm:38.2.0"
+    victory-errorbar: "npm:38.2.0"
+    victory-group: "npm:38.2.0"
+    victory-histogram: "npm:38.2.0"
+    victory-legend: "npm:38.2.0"
+    victory-line: "npm:38.2.0"
+    victory-pie: "npm:38.2.0"
+    victory-polar-axis: "npm:38.2.0"
+    victory-scatter: "npm:38.2.0"
+    victory-selection-container: "npm:38.2.0"
+    victory-shared-events: "npm:38.2.0"
+    victory-stack: "npm:38.2.0"
+    victory-tooltip: "npm:38.2.0"
+    victory-voronoi: "npm:38.2.0"
+    victory-voronoi-container: "npm:38.2.0"
+    victory-zoom-container: "npm:38.2.0"
   peerDependencies:
     react: ">=18"
-  checksum: 10/6bcb5544f073b909e973863590c259cb3cd28dd2877971f7529d1a8090a369c785ef8054840ad7772b34fc1cc3608ed465c6d325d53a0eb69557f1fcfae44b87
+  checksum: 10/ad9a4170b5a204738e74560210a2d3c8a8ea8e4d32d2db22c1a4609f4dc1714efd3c18253e0b96a504193a38191c9374216279f34ef41a512e1411ca4be24cfb
   languageName: node
   linkType: hard
 
@@ -13339,16 +13378,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vite@npm:^8.4.3":
-  version: 8.4.3
-  resolution: "vite@npm:8.4.3"
+"vite@npm:^8.4.4":
+  version: 8.4.4
+  resolution: "vite@npm:8.4.4"
   dependencies:
     fsevents: "npm:~2.3.3"
     lightningcss: "npm:^1.33.0"
     napi-windows-process-start-time: "npm:^0.1.0"
     picomatch: "npm:^4.0.7"
     postcss: "npm:^8.5.35"
-    rolldown: "npm:~1.4.0"
+    rolldown: "npm:~1.5.0"
     tinyglobby: "npm:^0.2.17"
   peerDependencies:
     "@types/node": ^20.19.0 || >=22.12.0
@@ -13395,7 +13434,7 @@ __metadata:
       optional: true
   bin:
     vite: bin/vite.js
-  checksum: 10/b5dcbbc16e45c30d17ffe8f9af4d7b065ce83b399b92a9f218314323996b15f76cf36c8ae0f49561a06b603882697471d9e0b13b8bef1a414b263ce1f4d1910c
+  checksum: 10/b43a248adb283cbd0bf78fa0aa5b89916b3419c9372979d84ee7628c5160fa752f56565b1d258d7d0dfecc915348f248167ded1820afc2d5779ea758b43193ad
   languageName: node
   linkType: hard
 

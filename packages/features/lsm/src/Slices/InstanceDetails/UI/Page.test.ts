@@ -7,6 +7,7 @@ import { TransferModel, words } from "@inmanta/web-console-core";
 import { StateTarget } from "@inmanta/web-console-feature-lsm/Common/stateUtils";
 import { Service } from "@inmanta/web-console-test-utils";
 import { historyData } from "@inmanta/web-console-test-utils/Data/instanceHistory";
+import { response } from "@inmanta/web-console-test-utils/Data/resource";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
 import { serviceModel } from "../Test/mockData";
 import {
@@ -444,21 +445,23 @@ describe("ServiceInstanceDetailsPage", () => {
     expect(screen.getByText("1 / 1")).toBeVisible();
     expect(screen.getByLabelText("LegendItem-deployed")).toHaveTextContent("1");
 
-    expect(screen.getByText("Resource")).toBeVisible();
-    expect(screen.getByText("State")).toBeVisible();
+    expect(screen.getByRole("columnheader", { name: "Resource" })).toBeVisible();
+    expect(screen.getByRole("columnheader", { name: "Status" })).toBeVisible();
 
-    expect(screen.getByTestId("Status-deployed")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Show status details" })).toBeVisible();
 
-    expect(screen.getByText("hello[world,v=42]")).toBeVisible();
+    expect(screen.getByText(response.data.resources.edges[0].node.resourceId)).toBeVisible();
 
     await userEvent.click(screen.getAllByLabelText("History-Row")[1]);
 
     expect(screen.queryByText("Latest Version")).toBeNull();
     expect(screen.getByRole("tab", { name: "resources-content" })).toBeDisabled();
 
-    expect(screen.getByTestId("Status-deployed")).not.toBeVisible();
+    expect(
+      screen.getByRole("button", { name: "Show status details", hidden: true })
+    ).not.toBeVisible();
 
-    expect(screen.getByText("hello[world,v=42]")).not.toBeVisible();
+    expect(screen.getByText(response.data.resources.edges[0].node.resourceId)).not.toBeVisible();
 
     await userEvent.click(screen.getAllByLabelText("History-Row")[0]);
 

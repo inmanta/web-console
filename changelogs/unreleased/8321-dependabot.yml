@@ -1,0 +1,6 @@
+change-type: patch
+description: 'Build(deps-dev): bump @types/react from 19.3.3 to 19.3.4 in the react
+    group'
+destination-branches:
+- master
+sections: {}
