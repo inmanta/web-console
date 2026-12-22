@@ -1,8 +1,4 @@
-import { ArchiveHelper } from "@inmanta/web-console-core";
-
-interface FileManager {
-  download(blob: Blob, filename: string): void;
-}
+import { ArchiveHelper, FileManager } from "@inmanta/web-console-core";
 
 export class PrimaryArchiveHelper implements ArchiveHelper {
   constructor(private readonly fileManager: FileManager) {}
