@@ -224,6 +224,12 @@ export const lsmMessages = {
   "catalog.callbacks.minimalLogLevel": "Minimal Log Level",
   "catalog.callbacks.eventTypes": "Event Types",
   "catalog.callbacks.uuid.copy": "Copy full callback id to clipboard",
+  "catalog.attributes.empty": "No attributes found for the service",
+  "catalog.attributes.path": "Path to the listed attributes",
+  "catalog.attributes.backTo": (levelName: string) => `Back to ${levelName}`,
+  "catalog.attributes.description.empty": "No description in the model.",
+  "catalog.attributes.modifier": "Modifier",
+  "catalog.attributes.relatedService": "Related service",
 
   "resources.resourceActions.dryRun.tooltip.instance":
     "Preview what deploying the resources in the chosen scope of this service instance would change, against the version you select. Nothing is deployed.",

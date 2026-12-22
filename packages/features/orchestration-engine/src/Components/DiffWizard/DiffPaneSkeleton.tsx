@@ -1,16 +1,8 @@
 import React from "react";
-import {
-  Button,
-  Divider,
-  DrawerActions,
-  DrawerHead,
-  Flex,
-  FlexItem,
-  Skeleton,
-} from "@patternfly/react-core";
-import { AngleLeftIcon, AngleRightIcon } from "@patternfly/react-icons";
+import { Divider, DrawerHead, Flex, FlexItem, Skeleton } from "@patternfly/react-core";
 import { Table, Tbody, Td, Tr } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
+import { PreviousNextButtons } from "@inmanta/web-console-ui/Components/PreviousNextButtons";
 
 const ATTRIBUTE_ROW_COUNT = 4;
 
@@ -40,25 +32,12 @@ export const DiffPaneSkeleton: React.FC = () => (
           <FlexItem flex={{ default: "flex_1" }}>
             <Skeleton fontSize="lg" width="50%" />
           </FlexItem>
+          <FlexItem flex={{ default: "flexNone" }}>
+            <PreviousNextButtons onPrevious={null} onNext={null} />
+          </FlexItem>
         </Flex>
         <Skeleton height="20px" width="70%" />
       </Flex>
-      <DrawerActions>
-        <Flex gap={{ default: "gapMd" }} flexWrap={{ default: "nowrap" }}>
-          <Button variant="link" isInline icon={<AngleLeftIcon />} isAriaDisabled>
-            {words("previous")}
-          </Button>
-          <Button
-            variant="link"
-            isInline
-            icon={<AngleRightIcon />}
-            iconPosition="end"
-            isAriaDisabled
-          >
-            {words("next")}
-          </Button>
-        </Flex>
-      </DrawerActions>
     </DrawerHead>
     <Divider />
     {/* Hidden from screen readers, which hear the loading text of the header instead. */}

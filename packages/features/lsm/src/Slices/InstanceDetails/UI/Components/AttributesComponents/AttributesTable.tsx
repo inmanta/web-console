@@ -29,13 +29,13 @@ import styled from "styled-components";
 import { InstanceAttributeModel, ServiceModel, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { formatReadOnly, resolveUnitField } from "@inmanta/web-console-core/Domain/Unit";
-import { MultiLinkCell } from "@inmanta/web-console-feature-lsm/Components/TreeTable/TreeRow/CellWithCopy";
 import {
   AttributeSets,
   formatTreeRowData,
   sortTreeRows,
   TreeRowData,
 } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/UI/Utils";
+import { MultiLinkCell } from "./MultiLinkCell";
 
 interface Props {
   dropdownOptions: string[];
