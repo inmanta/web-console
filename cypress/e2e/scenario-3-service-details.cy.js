@@ -52,6 +52,21 @@ if (isIso) {
           .should("contain", attributeType);
       });
 
+      // Select an attribute and expect its validation as the API sends it
+      cy.get('[aria-label="Attributes"]')
+        .contains("td", /^vlan_id_r1$/)
+        .click();
+      cy.contains("dt", "Validation")
+        .siblings("dd")
+        .should("contain", "pydantic.conint")
+        .and("contain", "ge: 0")
+        .and("contain", "lt: 4096");
+
+      // Expect the Modifier term to open its explanation
+      cy.contains("dt", "Modifier").find('[role="button"]').click();
+      cy.get('[role="dialog"]').should("contain", "rw+").find('[aria-label="Close"]').click();
+      cy.get('[role="dialog"]').should("not.exist");
+
       // Go to Lifecycle states
       cy.get("button").contains("Lifecycle States").click();
 

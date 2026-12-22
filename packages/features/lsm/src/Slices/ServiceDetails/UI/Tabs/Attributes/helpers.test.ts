@@ -1,5 +1,5 @@
 import { Service } from "@inmanta/web-console-test-utils";
-import { createAttributeListItems, getPathSteps } from "./helpers";
+import { createAttributeListItems, formatArity, formatArityInWords, getPathSteps } from "./helpers";
 
 const service = Service.nestedEditable;
 const [embeddedEntity] = service.embedded_entities;
@@ -46,4 +46,21 @@ describe("getPathSteps", () => {
   it("gets only the path itself for a top-level path", () => {
     expect(getPathSteps(embeddedEntity.name)).toEqual([embeddedEntity.name]);
   });
+});
+
+describe("formatArity and formatArityInWords", () => {
+  it.each`
+    lower_limit | upper_limit  | arity      | arityInWords
+    ${1}        | ${1}         | ${"[1]"}   | ${"exactly 1"}
+    ${0}        | ${1}         | ${"[0:1]"} | ${"0 or 1"}
+    ${0}        | ${null}      | ${"[0:]"}  | ${"0 or more"}
+    ${1}        | ${undefined} | ${"[1:]"}  | ${"1 or more"}
+    ${1}        | ${4}         | ${"[1:4]"} | ${"1 to 4"}
+  `(
+    "formats $lower_limit to $upper_limit as $arity, $arityInWords",
+    ({ lower_limit, upper_limit, arity, arityInWords }) => {
+      expect(formatArity({ lower_limit, upper_limit })).toEqual(arity);
+      expect(formatArityInWords({ lower_limit, upper_limit })).toEqual(arityInWords);
+    }
+  );
 });
