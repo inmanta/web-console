@@ -32,10 +32,6 @@ export function PrimaryRouteManager(baseUrl: string, routes: RouteFactory[]): Ro
     routeDictionary[route.kind] = route;
   });
 
-  function isBaseUrlDefined(): boolean {
-    return baseUrl !== "";
-  }
-
   function has(kind: RouteKind): boolean {
     return routeDictionary[kind] !== undefined;
   }
@@ -192,7 +188,6 @@ export function PrimaryRouteManager(baseUrl: string, routes: RouteFactory[]): Ro
   }
 
   return {
-    isBaseUrlDefined,
     has,
     getRoutes,
     getRoute,

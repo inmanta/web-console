@@ -1,19 +1,14 @@
 import { UrlManager } from "@inmanta/web-console-core";
 
-export class DummyUrlManager implements UrlManager {
-  getApiUrl(): string {
+export function DummyUrlManager(): UrlManager {
+  const notImplemented = (): never => {
     throw new Error("Method not implemented.");
-  }
-  getDocumentationLink(): string {
-    throw new Error("Method not implemented.");
-  }
-  getLSMAPILink(): string {
-    throw new Error("Method not implemented.");
-  }
-  getGeneralAPILink(): string {
-    throw new Error("Method not implemented.");
-  }
-  setEnvironment(): void {
-    throw new Error("Method not implemented.");
-  }
+  };
+
+  return {
+    getApiUrl: notImplemented,
+    getDocumentationLink: notImplemented,
+    getLSMAPILink: notImplemented,
+    getGeneralAPILink: notImplemented,
+  };
 }

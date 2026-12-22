@@ -25,7 +25,7 @@ const RENEWAL_BUFFER_MS = 60 * 1000;
 export const DatabaseAuthProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
   const [user, setUser] = useState<string | null>(null);
   const navigate = useNavigate();
-  const baseUrlManager = new PrimaryBaseUrlManager(
+  const baseUrlManager = PrimaryBaseUrlManager(
     globalThis.location.origin,
     globalThis.location.pathname
   );
@@ -117,7 +117,7 @@ export const DatabaseAuthProvider: React.FC<React.PropsWithChildren> = ({ childr
     }
 
     try {
-      const baseUrl = new PrimaryBaseUrlManager(
+      const baseUrl = PrimaryBaseUrlManager(
         globalThis.location.origin,
         globalThis.location.pathname
       ).getBaseUrl();

@@ -76,7 +76,7 @@ export const MockedDependencyProvider: React.FC<
     features={features}
     routes={routes}
     orchestratorProvider={new MockOrchestratorProvider()}
-    fileManager={new MockFileManager()}
+    fileManager={MockFileManager()}
     authHelper={authHelper}
     createEnvironmentHandler={() => MockEnvironmentHandler(env, isCompiling, allEnvironments)}
     fileFetcher={fileFetcher}
