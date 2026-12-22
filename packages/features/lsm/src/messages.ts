@@ -228,8 +228,44 @@ export const lsmMessages = {
   "catalog.attributes.path": "Path to the listed attributes",
   "catalog.attributes.backTo": (levelName: string) => `Back to ${levelName}`,
   "catalog.attributes.description.empty": "No description in the model.",
+  "catalog.attributes.listSeparator": ", ",
+  "catalog.attributes.nameValueSeparator": ": ",
   "catalog.attributes.modifier": "Modifier",
+  "catalog.attributes.modifier.help.r":
+    "Can only be set by an allocator. The create and edit forms don't show it.",
+  "catalog.attributes.modifier.help.rw":
+    "Can be set when the instance is created. It can't be changed after that.",
+  "catalog.attributes.modifier.help.rw+": "Can be set freely during any phase of the lifecycle.",
+  "catalog.attributes.modifier.help.embeddedEntity": (isStrictModifierEnforcement: boolean) =>
+    `In an embedded entity, rw attributes can be set when an entry is added, also in the edit form. They can't be changed on an existing entry. The orchestrator ${
+      isStrictModifierEnforcement ? "enforces" : "doesn't enforce"
+    } modifiers here, because the service has strict_modifier_enforcement ${
+      isStrictModifierEnforcement ? "on" : "off"
+    }.`,
   "catalog.attributes.relatedService": "Related service",
+  "catalog.attributes.defaultValue": "Default value",
+  "catalog.attributes.arity": "Arity",
+  "catalog.attributes.arity.exactly": (limit: ParsedNumber) => `exactly ${limit}`,
+  "catalog.attributes.arity.orMore": (lowerLimit: ParsedNumber) => `${lowerLimit} or more`,
+  "catalog.attributes.arity.optional": "0 or 1",
+  "catalog.attributes.arity.between": (lowerLimit: ParsedNumber, upperLimit: ParsedNumber) =>
+    `${lowerLimit} to ${upperLimit}`,
+  "catalog.attributes.arity.help": (
+    arity: string,
+    arityInWords: string,
+    isInEmbeddedEntity: boolean
+  ) =>
+    `How many ${isInEmbeddedEntity ? "each parent entry" : "an instance"} can have. ${arity} means ${arityInWords}.`,
+  "catalog.attributes.arity.help.notation":
+    "The model's notation is [min:max]. An empty max means no limit, and a single number means exactly that many.",
+  "catalog.attributes.keyAttributes": "Key attributes",
+  "catalog.attributes.keyAttributes.help":
+    "Their values tell one entry from another, so the orchestrator can match entries when an instance is updated.",
+  "catalog.attributes.validation": "Validation",
+  "catalog.attributes.validation.help":
+    "The type and limits the value is checked against, as set in the model. [] checks each item of a list, ? also allows an empty value.",
+  "catalog.attributes.validation.oneOf": "One of",
+  "catalog.attributes.validation.anyOf": "Any of",
 
   "resources.resourceActions.dryRun.tooltip.instance":
     "Preview what deploying the resources in the chosen scope of this service instance would change, against the version you select. Nothing is deployed.",

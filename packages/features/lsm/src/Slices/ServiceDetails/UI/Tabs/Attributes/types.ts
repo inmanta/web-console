@@ -2,6 +2,7 @@ import type {
   AttributeModel,
   EmbeddedEntity,
   InterServiceRelation,
+  RelationAttribute,
 } from "@inmanta/web-console-core";
 
 /**
@@ -30,6 +31,23 @@ export type AttributeListItem = AttributeListItemPaths &
  * A row of the attribute list that shows an embedded entity, the only kind that opens a level.
  */
 export type EmbeddedEntityListItem = Extract<AttributeListItem, { kind: "EmbeddedEntity" }>;
+
+/**
+ * How many entries an embedded entity or inter-service relation can have.
+ */
+export type ArityLimits = Pick<RelationAttribute, "lower_limit" | "upper_limit">;
+
+type Modifier = "r" | "rw" | "rw+";
+
+/**
+ * Every modifier the model has, from the least to the most editable.
+ */
+export const MODIFIERS: Modifier[] = ["r", "rw", "rw+"];
+
+/**
+ * The longest default value, in characters, that shows on one line instead of in a code block.
+ */
+export const INLINE_DEFAULT_VALUE_MAX_LENGTH = 60;
 
 /**
  * The key of the selected list item's path in the URL state of the Service Details page.

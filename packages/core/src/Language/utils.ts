@@ -12,6 +12,10 @@
  */
 export type ParsedNumber = number | bigint;
 
+/** Any value JSON can hold. */
+export type JsonValue =
+  string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
+
 /** An array with at least one element, so its first index is always defined. */
 export type NonEmptyArray<T> = [T, ...T[]];
 
