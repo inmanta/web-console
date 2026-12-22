@@ -1,7 +1,6 @@
 import styled from "styled-components";
-import { HealthStatus } from "./EnvironmentHealth/StatusIndicator";
 
-export type IconTone = "success" | "danger" | "info" | "warning" | "brand";
+export type IconTone = "success" | "danger" | "info" | "warning" | "brand" | "neutral";
 
 export const TONE_COLOR: Record<IconTone, string> = {
   success: "var(--pf-t--global--icon--color--status--success--default)",
@@ -9,16 +8,7 @@ export const TONE_COLOR: Record<IconTone, string> = {
   info: "var(--pf-t--global--icon--color--status--info--default)",
   warning: "var(--pf-t--global--icon--color--status--warning--default)",
   brand: "var(--pf-t--global--icon--color--brand--default)",
-};
-
-/**
- * Maps EnvironmentHealthRow's healthy/attention/danger vocabulary onto IconTone, so cards that
- * derive a HealthStatus can color their title icon consistently with the top health row.
- */
-export const HEALTH_TONE: Record<HealthStatus, IconTone> = {
-  healthy: "success",
-  attention: "warning",
-  danger: "danger",
+  neutral: "var(--pf-t--global--icon--color--subtle)",
 };
 
 const BADGE_SIZE = { sm: "1.75rem", md: "2rem", lg: "2.5rem" };
@@ -26,8 +16,8 @@ const ICON_SIZE = { sm: "1rem", md: "1.125rem", lg: "1.375rem" };
 
 /**
  * A small circular badge: a low-opacity tinted background behind a muted-color icon. The
- * "lighter" icon treatment used across Dashboard V2 instead of PatternFly's bold solid status
- * icon colors. Defaults to "md" (the panel header icon); pass $size="sm" for the smaller
+ * "lighter" icon treatment of the environment pages' cards, instead of PatternFly's bold solid
+ * status icon colors. Defaults to "md" (the panel header icon); pass $size="sm" for the smaller
  * per-row icons, or $size="lg" for the larger card-level icon (e.g. the Orchestrator card's
  * operational verdict).
  */

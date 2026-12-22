@@ -16,9 +16,10 @@ import styled from "styled-components";
 import { isObject, Resource, words } from "@inmanta/web-console-core";
 import { useGetResources } from "@inmanta/web-console-core/Queries/Slices/Resource";
 import { SearchHelper, useUrlIfRegistered } from "@inmanta/web-console-core/Routing";
+import { IconBadge } from "@inmanta/web-console-feature-environment/Components/IconBadge";
 import { MINIMAL_PAGE } from "../../EnvironmentHealthRow";
 import { deriveResourcesHealth } from "../../ResourcesHealth";
-import { HEALTH_TONE, IconBadge } from "../IconBadge";
+import { HEALTH_TONE } from "../healthTone";
 import { ResourceStatusBar } from "./ResourceStatusBar";
 
 const searchHelper = new SearchHelper();

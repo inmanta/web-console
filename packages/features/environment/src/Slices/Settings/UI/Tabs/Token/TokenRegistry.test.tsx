@@ -4,10 +4,16 @@ import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { Token } from "@inmanta/web-console-core/Domain";
+import { PaginationPageSizes } from "@inmanta/web-console-core/Domain/PageSize";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { createRegisteredToken, getTimestampInDays } from "../../../Test/mockData";
+import {
+  createRegisteredToken,
+  createRegisteredTokens,
+  getTimestampInDays,
+} from "../../../Test/mockData";
 import { TokenRegistry } from "./TokenRegistry";
+import { TOKEN_TABLE_DEFAULT_PAGE_SIZE } from "./types";
 
 const activeToken = createRegisteredToken({ jti: "active" });
 const revokedToken = createRegisteredToken({ jti: "revoked", revoked_at: getTimestampInDays(-1) });
@@ -23,14 +29,48 @@ describe("TokenRegistry", () => {
   const serveTokens = (tokens: Token[]) =>
     server.use(http.get("/api/v2/environment_auth", () => HttpResponse.json({ data: tokens })));
 
-  test("GIVEN no registered tokens THEN both cards show their empty view", async () => {
+  test("GIVEN no registered tokens THEN both cards show their empty view, without a pagination", async () => {
     serveTokens([]);
 
     renderWithProviders(<TokenRegistry />);
 
     expect(await screen.findByLabelText("ActiveTokens-Empty")).toBeVisible();
     expect(screen.getByLabelText("InactiveTokens-Empty")).toBeVisible();
+    expect(screen.queryByLabelText("active-tokens-Pagination")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("inactive-tokens-Pagination")).not.toBeInTheDocument();
   });
+
+  test.each`
+    tableName            | overrides
+    ${"active-tokens"}   | ${{}}
+    ${"inactive-tokens"} | ${{ revoked_at: getTimestampInDays(-1) }}
+  `(
+    "GIVEN more tokens than the default page size THEN the $tableName pagination moves to the next page and changes the page size",
+    async ({ tableName, overrides }) => {
+      const pageSize = TOKEN_TABLE_DEFAULT_PAGE_SIZE;
+      const tokenCount = pageSize + 3;
+
+      serveTokens(createRegisteredTokens(tokenCount, overrides));
+
+      renderWithProviders(<TokenRegistry />);
+
+      const table = await screen.findByLabelText(`${tableName}-table`);
+      expect(within(table).getAllByLabelText(/^token-row-/)).toHaveLength(pageSize);
+
+      const pagination = screen.getByLabelText(`${tableName}-Pagination`);
+      await userEvent.click(within(pagination).getByRole("button", { name: "Go to next page" }));
+
+      expect(within(table).getAllByLabelText(/^token-row-/)).toHaveLength(3);
+      expect(within(table).getByLabelText(`token-row-token-${pageSize + 1}`)).toBeVisible();
+
+      await userEvent.click(screen.getByRole("button", { name: new RegExp(`of ${tokenCount}`) }));
+      await userEvent.click(
+        await screen.findByRole("menuitem", { name: `${PaginationPageSizes[1].value}` })
+      );
+
+      expect(within(table).getAllByLabelText(/^token-row-/)).toHaveLength(tokenCount);
+    }
+  );
 
   test("GIVEN active, revoked and expired tokens THEN each card shows its count and the active one is in the active table and the others in the inactive table", async () => {
     serveTokens([activeToken, revokedToken, expiredToken]);

@@ -13,10 +13,11 @@ import {
 import { CodeIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
+import { IconBadge } from "@inmanta/web-console-feature-environment/Components/IconBadge";
 import { Link } from "@inmanta/web-console-ui/Components/Link";
 import { deriveCompilesHealth } from "../../CompilesHealth";
 import { useLatestCompileReports } from "../../useLatestCompileReports";
-import { HEALTH_TONE, IconBadge } from "../IconBadge";
+import { HEALTH_TONE } from "../healthTone";
 import { LatestCompileReportRow } from "./LatestCompileReportRow";
 
 /**

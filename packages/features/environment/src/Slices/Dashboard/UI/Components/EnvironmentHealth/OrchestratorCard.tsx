@@ -2,7 +2,10 @@ import React from "react";
 import { Button, Card, CardBody, Content, Flex, FlexItem, Label } from "@patternfly/react-core";
 import { CheckIcon, ExclamationIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
-import { IconBadge, TONE_COLOR } from "../IconBadge";
+import {
+  IconBadge,
+  TONE_COLOR,
+} from "@inmanta/web-console-feature-environment/Components/IconBadge";
 import { Dot } from "./Dot";
 
 export interface ChecklistItem {
