@@ -1,0 +1,5 @@
+change-type: patch
+description: 'Build(deps): bump @tanstack/react-query-devtools from 5.108.7 to 5.108.8'
+destination-branches:
+- master
+sections: {}
