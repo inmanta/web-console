@@ -9,7 +9,7 @@ interface Props extends TokenTablePaging {
 }
 
 /**
- * The compact pagination under a token table, with the console's usual page-size picker.
+ * The compact pagination of a token table, with the console's usual page-size picker.
  *
  * @props {Props} props - The props of the component.
  *  @prop {number} tokenCount - The number of tokens in the table.
@@ -40,7 +40,6 @@ export const TokenTablePagination: React.FC<Props> = ({
     }}
     titles={{ perPageSuffix: "", paginationAriaLabel: `${tableName}-Pagination` }}
     widgetId={`${tableName}-pagination`}
-    variant="bottom"
     isCompact
   />
 );

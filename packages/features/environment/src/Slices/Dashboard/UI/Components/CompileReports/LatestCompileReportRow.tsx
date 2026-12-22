@@ -6,11 +6,11 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { CompileStatus } from "@inmanta/web-console-core/Domain";
 import { CompileReport } from "@inmanta/web-console-core/Domain/CompileReport";
 import { getStatusFromReport } from "@inmanta/web-console-core/Domain/CompileReport";
+import { IconBadge } from "@inmanta/web-console-feature-environment/Components/IconBadge";
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
 import { Link } from "@inmanta/web-console-ui/Components/Link";
 import { Spinner } from "@inmanta/web-console-ui/Components/Spinner";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
-import { IconBadge } from "../IconBadge";
 
 const datePresenter = new CustomDatePresenter();
 

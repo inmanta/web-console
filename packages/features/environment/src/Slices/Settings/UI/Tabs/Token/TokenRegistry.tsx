@@ -7,17 +7,19 @@ import {
   CardTitle,
   Flex,
   FlexItem,
-  Icon,
 } from "@patternfly/react-core";
-import { RhUiBanIcon, RhUiCheckCircleIcon } from "@patternfly/react-icons";
+import { BanIcon, CheckIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
 import { useGetTokens } from "@inmanta/web-console-core/Queries/Slices/Environment";
+import { IconBadge } from "@inmanta/web-console-feature-environment/Components/IconBadge";
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 import { LoadingView } from "@inmanta/web-console-ui/Components/LoadingView";
 import { ActiveTokenTable } from "./ActiveTokenTable";
 import { InactiveTokenTable } from "./InactiveTokenTable";
+import { TokenTablePagination } from "./TokenTablePagination";
 import { getTokensNewestFirst, getTokenStatus } from "./helpers";
+import { useTokenTablePage } from "./useTokenTablePage";
 
 interface Props {
   /** The jti of the token created on this tab, which the active tokens table labels as New. */
@@ -27,7 +29,8 @@ interface Props {
 /**
  * The token registry of the Tokens tab: an Active tokens card with the tokens that can be revoked,
  * and an Inactive tokens card with the revoked and expired tokens. Both tables list the most
- * recently issued tokens first. Both cards share the loading and error state of one request.
+ * recently issued tokens first, with their pagination in the card header. Both cards share the
+ * loading and error state of one request.
  *
  * @props {Props} props - The props of the component.
  *  @prop {string} [createdTokenJti] - The jti of the token created on this tab, which the active
@@ -41,6 +44,8 @@ export const TokenRegistry: React.FC<Props> = ({ createdTokenJti }) => {
   const tokens = getTokensNewestFirst(data ?? []);
   const activeTokens = tokens.filter((token) => getTokenStatus(token, nowMs) === "active");
   const inactiveTokens = tokens.filter((token) => getTokenStatus(token, nowMs) !== "active");
+  const activeTokenPage = useTokenTablePage(activeTokens);
+  const inactiveTokenPage = useTokenTablePage(inactiveTokens);
 
   const renderQueryState = (ariaLabelPrefix: string): React.ReactNode => {
     if (isError) {
@@ -76,12 +81,23 @@ export const TokenRegistry: React.FC<Props> = ({ createdTokenJti }) => {
         component="section"
         aria-labelledby="settings-active-tokens-title"
       >
-        <CardHeader>
+        <CardHeader
+          actions={
+            isSuccess && activeTokens.length > 0
+              ? {
+                  hasNoOffset: true,
+                  actions: (
+                    <TokenTablePagination {...activeTokenPage.paging} tableName="active-tokens" />
+                  ),
+                }
+              : undefined
+          }
+        >
           <CardTitle component="h2" subtitle={words("settings.tabs.token.active.description")}>
             {renderTitle(
-              <Icon status="success">
-                <RhUiCheckCircleIcon />
-              </Icon>,
+              <IconBadge as="span" $tone="success">
+                <CheckIcon />
+              </IconBadge>,
               words("settings.tabs.token.active.title"),
               activeTokens.length
             )}
@@ -96,7 +112,10 @@ export const TokenRegistry: React.FC<Props> = ({ createdTokenJti }) => {
         )}
         {isSuccess && activeTokens.length > 0 && (
           <CardBody>
-            <ActiveTokenTable tokens={activeTokens} createdTokenJti={createdTokenJti} />
+            <ActiveTokenTable
+              tokens={activeTokenPage.tokensOnPage}
+              createdTokenJti={createdTokenJti}
+            />
           </CardBody>
         )}
       </Card>
@@ -105,12 +124,26 @@ export const TokenRegistry: React.FC<Props> = ({ createdTokenJti }) => {
         component="section"
         aria-labelledby="settings-inactive-tokens-title"
       >
-        <CardHeader>
+        <CardHeader
+          actions={
+            isSuccess && inactiveTokens.length > 0
+              ? {
+                  hasNoOffset: true,
+                  actions: (
+                    <TokenTablePagination
+                      {...inactiveTokenPage.paging}
+                      tableName="inactive-tokens"
+                    />
+                  ),
+                }
+              : undefined
+          }
+        >
           <CardTitle component="h2" subtitle={words("settings.tabs.token.inactive.description")}>
             {renderTitle(
-              <Icon>
-                <RhUiBanIcon />
-              </Icon>,
+              <IconBadge as="span" $tone="neutral">
+                <BanIcon />
+              </IconBadge>,
               words("settings.tabs.token.inactive.title"),
               inactiveTokens.length
             )}
@@ -125,7 +158,7 @@ export const TokenRegistry: React.FC<Props> = ({ createdTokenJti }) => {
         )}
         {isSuccess && inactiveTokens.length > 0 && (
           <CardBody>
-            <InactiveTokenTable tokens={inactiveTokens} />
+            <InactiveTokenTable tokens={inactiveTokenPage.tokensOnPage} />
           </CardBody>
         )}
       </Card>

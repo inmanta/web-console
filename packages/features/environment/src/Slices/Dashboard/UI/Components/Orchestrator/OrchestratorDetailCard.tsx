@@ -15,10 +15,10 @@ import {
 import { CheckIcon, ExclamationCircleIcon, ExclamationTriangleIcon } from "@patternfly/react-icons";
 import { ServerStatus, StatusLicense, WordKey, words } from "@inmanta/web-console-core";
 import { useGetServerStatus } from "@inmanta/web-console-core/Queries/Slices/Server";
+import { IconBadge } from "@inmanta/web-console-feature-environment/Components/IconBadge";
 import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
 import { deriveOrchestratorHealth } from "../../OrchestratorHealth";
-import { IconBadge } from "../IconBadge";
 
 const datePresenter = new CustomDatePresenter();
 

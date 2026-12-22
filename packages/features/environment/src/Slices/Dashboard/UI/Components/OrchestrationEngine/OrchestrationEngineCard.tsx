@@ -33,6 +33,7 @@ import {
 import { useGetCompileReports } from "@inmanta/web-console-core/Queries/Slices/Compilation";
 import { useGetMetrics } from "@inmanta/web-console-core/Queries/Slices/Dashboard";
 import dayjs from "@inmanta/web-console-core/dayjs";
+import { IconBadge } from "@inmanta/web-console-feature-environment/Components/IconBadge";
 import {
   average,
   deriveNbDatapoints,
@@ -40,7 +41,7 @@ import {
   OrchestrationEngineTab,
 } from "../../orchestrationEngineMetrics";
 import { HealthStatus } from "../EnvironmentHealth/StatusIndicator";
-import { HEALTH_TONE, IconBadge } from "../IconBadge";
+import { HEALTH_TONE } from "../healthTone";
 import { TrendChart } from "./TrendChart";
 
 type RangeDays = 7 | 14 | 30;

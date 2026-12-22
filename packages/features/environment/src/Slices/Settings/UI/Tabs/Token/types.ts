@@ -46,7 +46,7 @@ export interface TokenTablePage {
   /** The tokens on the page the table shows. */
   tokensOnPage: Token[];
 
-  /** The page and page size, for the pagination under the table. */
+  /** The page and page size, for the pagination in the header of the card. */
   paging: TokenTablePaging;
 }
 
