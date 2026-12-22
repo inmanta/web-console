@@ -14,6 +14,7 @@ import {
 } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
 import { PreviousNextButtons } from "@inmanta/web-console-ui/Components/PreviousNextButtons";
+import { InlineCode } from "./InlineCode";
 import type { AttributeListItem } from "./types";
 
 interface Props {
@@ -115,7 +116,7 @@ const renderFields = (
 };
 
 const renderModifierField = (modifier: string): React.ReactNode =>
-  renderField(words("catalog.attributes.modifier"), <code>{modifier}</code>);
+  renderField(words("catalog.attributes.modifier"), <InlineCode>{modifier}</InlineCode>);
 
 const renderField = (term: string, description: React.ReactNode): React.ReactNode => (
   <DescriptionListGroup>
