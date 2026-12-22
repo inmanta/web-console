@@ -25,10 +25,10 @@ export function PrimaryBaseUrlManager(origin: string, pathname: string): BaseUrl
     return `${pre}${anchor}`;
   }
 
-  function getBaseUrl(forcedUrl?: string): string {
+  function getBaseUrl(): string {
     const basePathname = getBasePathname().replace(anchor, "");
 
-    return forcedUrl || `${origin}${basePathname}`;
+    return `${origin}${basePathname}`;
   }
 
   return { getBasePathname, getBaseUrl };

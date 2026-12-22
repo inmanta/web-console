@@ -11,7 +11,6 @@ export function DummyRouteManager(): RouteManager {
     getRoute: notImplemented,
     getUrlForApiUri: notImplemented,
     useUrl: notImplemented,
-    isBaseUrlDefined: notImplemented,
     getRouteMatchFromUrl: notImplemented,
     getLineageFromRoute: notImplemented,
     getRelatedUrlWithoutParams: notImplemented,
