@@ -1930,7 +1930,7 @@ __metadata:
     copy-to-clipboard: "npm:^4.0.2"
     highlight.js: "npm:^11.13.0"
     jest-axe: "npm:^11.0.0"
-    markdown-it: "npm:^15.1.0"
+    markdown-it: "npm:^15.1.1"
     markdown-it-emoji: "npm:^3.1.0"
     mermaid: "npm:^12.4.1"
     monaco-editor: "npm:^0.58.0"
@@ -10103,9 +10103,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"markdown-it@npm:^15.1.0":
-  version: 15.1.0
-  resolution: "markdown-it@npm:15.1.0"
+"markdown-it@npm:^15.1.1":
+  version: 15.1.1
+  resolution: "markdown-it@npm:15.1.1"
   dependencies:
     argparse: "npm:^3.0.4"
     entities: "npm:^8.1.0"
@@ -10115,7 +10115,7 @@ __metadata:
     uc.micro: "npm:^3.0.0"
   bin:
     markdown-it: bin/markdown-it.mjs
-  checksum: 10/273efc2cf87ec7f32b4c13ed433d5fff4a930295a92812f0c5b6ef07cfdcd9d4f3b191d7a6bbb3aae3b7a287d315ad3c0460f93e2bc17b92bdf4dbcfa703c03a
+  checksum: 10/e5de67d907018fd524fb4162d064e1b54fe2b6a5073159e83d568fdc0cc9425cdaa5ad812887c60ec88061ff7754734600db62c053224d59ddc9854c1f7eadc1
   languageName: node
   linkType: hard
 
