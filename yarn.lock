@@ -852,19 +852,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@graphiql/plugin-history@npm:^1.0.2":
-  version: 1.0.2
-  resolution: "@graphiql/plugin-history@npm:1.0.2"
+"@graphiql/plugin-history@npm:^1.0.3":
+  version: 1.0.3
+  resolution: "@graphiql/plugin-history@npm:1.0.3"
   dependencies:
-    "@graphiql/toolkit": "npm:^1.0.0"
+    "@graphiql/toolkit": "npm:^1.1.0"
     clsx: "npm:^2.1.1"
     react-compiler-runtime: "npm:^1.0.0"
     zustand: "npm:^5"
   peerDependencies:
-    "@graphiql/react": ^1.1.0
+    "@graphiql/react": ^1.2.0
     react: ^18 || ^19
     react-dom: ^18 || ^19
-  checksum: 10/0b7ad06f7160c198b1766c8a1726e1f20119757b9413a1be8cd3b127e278fe90909e6a2c7fe4ea2b6542d120a47110d880f1cd6db5480ae79b7202dcffc48e57
+  checksum: 10/e58c6ad2b09db4c4b8b38963070ccf3e93bcc31e1077ac45279d089e9c2566f2b2db57bfe296adec5abfd02a12b000534b72563b77561cf20117539010d33bb4
   languageName: node
   linkType: hard
 
@@ -911,19 +911,32 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@graphiql/toolkit@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "@graphiql/toolkit@npm:1.0.0"
+"@graphiql/react@npm:^1.2.0":
+  version: 1.2.0
+  resolution: "@graphiql/react@npm:1.2.0"
   dependencies:
-    "@n1ru4l/push-pull-async-iterable-iterator": "npm:^3.1.0"
-    meros: "npm:^1.1.4"
+    "@graphiql/toolkit": "npm:^1.1.0"
+    "@radix-ui/react-dialog": "npm:^1.1"
+    "@radix-ui/react-dropdown-menu": "npm:^2.1"
+    "@radix-ui/react-tooltip": "npm:^1.2"
+    "@radix-ui/react-visually-hidden": "npm:^1.2"
+    clsx: "npm:^2.1.1"
+    framer-motion: "npm:^14.14.0"
+    get-value: "npm:^4.1.0"
+    graphql-language-service: "npm:^6.0.2"
+    jsonc-parser: "npm:^3.3.1"
+    markdown-it: "npm:^15.0.3"
+    monaco-editor: "npm:>=0.56.0 <0.59.0"
+    monaco-graphql: "npm:^2.0.1"
+    prettier: "npm:^3.10.1"
+    react-compiler-runtime: "npm:^1.0.0"
+    set-value: "npm:^4.1.0"
+    zustand: "npm:^5"
   peerDependencies:
     graphql: ^16.11.0 || ^17.0.0
-    graphql-ws: ">= 4.5.0"
-  peerDependenciesMeta:
-    graphql-ws:
-      optional: true
-  checksum: 10/d41cf9a78805a6f7276d9fbd1b112157150ebf909ad19107378db3c0a415ba3e4af4c7eaa7bc6cef92d7a756f4241df154ff9f927d2694112b18bbdf20554fd7
+    react: ^18 || ^19
+    react-dom: ^18 || ^19
+  checksum: 10/0b01b96eea66a50f88e0bc1dc784aeb13559d0e54e2c327dbb134275cb42bd5a56ae76634f8fa99005f61762dfdd9a84534a6386583bcbec1fc33b5433210f2d
   languageName: node
   linkType: hard
 
@@ -940,6 +953,22 @@ __metadata:
     graphql-ws:
       optional: true
   checksum: 10/343933f5d42f2eeb21f1f80b1ae137b4a395bf1b9070fb3163534f697569c418f321f9d72b0b4f125d8b437677087eb7741651486fa02fe7139c4f14275f14ba
+  languageName: node
+  linkType: hard
+
+"@graphiql/toolkit@npm:^1.1.0":
+  version: 1.1.0
+  resolution: "@graphiql/toolkit@npm:1.1.0"
+  dependencies:
+    "@n1ru4l/push-pull-async-iterable-iterator": "npm:^3.1.0"
+    meros: "npm:^1.1.4"
+  peerDependencies:
+    graphql: ^16.11.0 || ^17.0.0
+    graphql-ws: ">= 4.5.0"
+  peerDependenciesMeta:
+    graphql-ws:
+      optional: true
+  checksum: 10/4719f905981d3af9a3d4374f4a2ed60fa103150b080695dd8d0bd3e271f8cd477231a60af994fe2e227278c7366efbe3212e1a880112affa58c5350639a58027
   languageName: node
   linkType: hard
 
@@ -1863,7 +1892,7 @@ __metadata:
     "@tanstack/react-query": "npm:^5.108.8"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
-    graphiql: "npm:^6.1.0"
+    graphiql: "npm:^6.1.1"
     graphql: "npm:^17.1.0"
     monaco-editor: "npm:^0.58.0"
     monaco-graphql: "npm:^2.0.1"
@@ -8563,22 +8592,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graphiql@npm:^6.1.0":
-  version: 6.1.0
-  resolution: "graphiql@npm:6.1.0"
+"graphiql@npm:^6.1.1":
+  version: 6.1.1
+  resolution: "graphiql@npm:6.1.1"
   dependencies:
     "@graphiql/plugin-collections": "npm:^1.0.2"
     "@graphiql/plugin-doc-explorer": "npm:^1.0.2"
-    "@graphiql/plugin-history": "npm:^1.0.2"
+    "@graphiql/plugin-history": "npm:^1.0.3"
     "@graphiql/plugin-query-builder": "npm:^1.0.2"
-    "@graphiql/react": "npm:^1.1.0"
+    "@graphiql/react": "npm:^1.2.0"
     clsx: "npm:^2.1.1"
     react-compiler-runtime: "npm:^1.0.0"
   peerDependencies:
     graphql: ^16.11.0 || ^17.0.0
     react: ^18 || ^19
     react-dom: ^18 || ^19
-  checksum: 10/b0632a8c6549a578cbb236a37c58d035925b62686fa8812a317ea2adfc513ade16004908c56c1de6209970e7eab0f1f22b2c012dfa5b594f5873335202b5fdfc
+  checksum: 10/7a3256c5bc2e650b23cd85ad2aaeb0a3490d7ece0bfa5defb7c9db5b1d1079d72d2649e9c44cb4ca2964b4951150428c616ddc3a7590ac38bd97ef0f7f7c21cf
   languageName: node
   linkType: hard
 
@@ -8616,6 +8645,18 @@ __metadata:
   peerDependencies:
     graphql: ^16.11.0 || ^17.0.0
   checksum: 10/9d82e6f24a88de6d8348946736fdc2b986addd99aceaaded0cbc724ad71c32d7ab53bb59805c2de0fc43f437a2eec9e9cd97365e08558faca71cf8ed706827ea
+  languageName: node
+  linkType: hard
+
+"graphql-language-service@npm:^6.0.2":
+  version: 6.0.2
+  resolution: "graphql-language-service@npm:6.0.2"
+  dependencies:
+    debounce-promise: "npm:^3.1.2"
+    vscode-languageserver-types: "npm:^3.18.6"
+  peerDependencies:
+    graphql: ^16.11.0 || ^17.0.0
+  checksum: 10/de258b9f80a7605ed8d8f43079f9aa12349b9cff5c3b589d6cfdd5035856813c4a4eba4e441211de87aea0098092e160fa6a543ef1d3ca0301bbbab98276917a
   languageName: node
   linkType: hard
 
@@ -13463,6 +13504,13 @@ __metadata:
   version: 3.18.5
   resolution: "vscode-languageserver-types@npm:3.18.5"
   checksum: 10/d2ffa55219ee0b51545e204f7e6653d0d7c88cf6e429a805d199f859e833804750376dbd698fd6d5546d3008115ce358698e1282e6ccb51cf88e3c4f5f8bc852
+  languageName: node
+  linkType: hard
+
+"vscode-languageserver-types@npm:^3.18.6":
+  version: 3.18.6
+  resolution: "vscode-languageserver-types@npm:3.18.6"
+  checksum: 10/9f9f287fa66d4de63e6f46eec6fd3ce61221977d563474499227d92ba71677dd116a4588cc13b1caf6a370735f77f040e3365c8325c598c08a0a447e251e8482
   languageName: node
   linkType: hard
 
