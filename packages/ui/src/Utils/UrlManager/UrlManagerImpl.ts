@@ -1,33 +1,31 @@
 import { OrchestratorProvider, UrlManager } from "@inmanta/web-console-core";
 
 /**
- * This class is used to manage the URLs of the application.
+ * Builds the links to the documentation and the API docs of the orchestrator.
  *
- * @returns <UrlManager> UrlManagerImpl
+ * @param orchestratorProvider gives the edition and version the documentation link points to
+ * @param baseUrl the url of the orchestrator API
  */
-export class UrlManagerImpl implements UrlManager {
-  constructor(
-    private readonly orchestratorProvider: OrchestratorProvider,
-    private readonly baseUrl: string
-  ) {}
+export function UrlManagerImpl(
+  orchestratorProvider: OrchestratorProvider,
+  baseUrl: string
+): UrlManager {
+  return {
+    getDocumentationLink() {
+      if (orchestratorProvider.getEdition().includes("Open Source")) {
+        return `https://docs.inmanta.com/community/${orchestratorProvider.getServerVersion()}`;
+      }
 
-  getDocumentationLink(): string {
-    if (this.orchestratorProvider.getEdition().includes("Open Source")) {
-      return `https://docs.inmanta.com/community/${this.orchestratorProvider.getServerVersion()}`;
-    }
-
-    return `https://docs.inmanta.com/inmanta-service-orchestrator/${this.orchestratorProvider.getServerMajorVersion()}/`;
-  }
-
-  getGeneralAPILink(): string {
-    return `${this.baseUrl}/api/v2/docs`;
-  }
-
-  getLSMAPILink(environment: string): string {
-    return `${this.baseUrl}/lsm/v1/service_catalog_docs?environment=${environment}`;
-  }
-
-  getApiUrl(): string {
-    return this.baseUrl;
-  }
+      return `https://docs.inmanta.com/inmanta-service-orchestrator/${orchestratorProvider.getServerMajorVersion()}/`;
+    },
+    getGeneralAPILink() {
+      return `${baseUrl}/api/v2/docs`;
+    },
+    getLSMAPILink(environment) {
+      return `${baseUrl}/lsm/v1/service_catalog_docs?environment=${environment}`;
+    },
+    getApiUrl() {
+      return baseUrl;
+    },
+  };
 }

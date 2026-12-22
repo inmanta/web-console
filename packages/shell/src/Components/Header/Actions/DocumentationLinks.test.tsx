@@ -7,22 +7,12 @@ import { DocumentationLinks } from "./DocumentationLinks";
 
 const DOC_LINK = "https://docs.example.com";
 
-class MockUrlManager implements UrlManager {
-  getDocumentationLink(): string {
-    return DOC_LINK;
-  }
-  getGeneralAPILink(): string {
-    return "";
-  }
-  getLSMAPILink(): string {
-    return "";
-  }
-  getApiUrl(): string {
-    return "";
-  }
-}
-
-const mockUrlManager = new MockUrlManager();
+const mockUrlManager: UrlManager = {
+  getDocumentationLink: () => DOC_LINK,
+  getGeneralAPILink: () => "",
+  getLSMAPILink: () => "",
+  getApiUrl: () => "",
+};
 
 describe("DocumentationLinks", () => {
   it("links to the documentation when no token is provided", () => {

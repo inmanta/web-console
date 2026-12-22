@@ -130,7 +130,7 @@ export const createApp = ({ features, runtimeFeatures = [], shell = {} }: AppOpt
                   </AuthProvider>
                 }
                 routes={createRootRoutes(
-                  new PrimaryBaseUrlManager(
+                  PrimaryBaseUrlManager(
                     globalThis.location.origin,
                     globalThis.location.pathname
                   ).getBasePathname(),

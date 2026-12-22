@@ -19,7 +19,7 @@ export const useGetHealth = (): GetHealth => {
   const { createHeaders, handleErrors } = useFetchHelpers();
 
   const getHealth = async (): Promise<boolean> => {
-    const baseUrlManager = new PrimaryBaseUrlManager(
+    const baseUrlManager = PrimaryBaseUrlManager(
       globalThis.location.origin,
       globalThis.location.pathname
     );

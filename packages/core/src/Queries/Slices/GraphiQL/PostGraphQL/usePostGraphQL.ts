@@ -38,10 +38,7 @@ export const usePostGraphQL = (
 
   const baseUrl = useMemo(
     () =>
-      new PrimaryBaseUrlManager(
-        globalThis.location.origin,
-        globalThis.location.pathname
-      ).getBaseUrl(),
+      PrimaryBaseUrlManager(globalThis.location.origin, globalThis.location.pathname).getBaseUrl(),
     []
   );
 

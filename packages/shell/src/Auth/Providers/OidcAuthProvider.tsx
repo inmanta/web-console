@@ -78,7 +78,7 @@ const OidcInnerProvider: React.FC<React.PropsWithChildren<InnerProps>> = ({
   const location = useLocation();
   const [localUser, setLocalUser] = useState<string | null>(getLocalUsername());
 
-  const baseUrlManager = new PrimaryBaseUrlManager(
+  const baseUrlManager = PrimaryBaseUrlManager(
     globalThis.location.origin,
     globalThis.location.pathname
   );
