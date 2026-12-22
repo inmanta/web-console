@@ -45,6 +45,24 @@ const instanceToRow = (instance: ServiceInstanceModel, service: ServiceModel): R
 };
 
 /**
+ * The name of the inventory's first column: the service identity's display name, else its key
+ * with the first letter capitalized, else "Id" for a service without a service identity.
+ */
+export const getIdColumnName = (
+  serviceIdentity?: string,
+  serviceIdentityDisplayName?: string | null
+): string => {
+  if (serviceIdentityDisplayName && serviceIdentity) {
+    return serviceIdentityDisplayName;
+  }
+  if (serviceIdentity) {
+    return serviceIdentity.charAt(0).toUpperCase() + serviceIdentity.slice(1);
+  }
+
+  return words("id");
+};
+
+/**
  * Table presenter for the Service Inventory. When a service identity is set, its
  * column replaces the default id column and becomes sortable.
  *
@@ -56,19 +74,11 @@ export const createInventoryTablePresenter = (
 ) => {
   const getIdColumnApiName = (): string => serviceIdentity ?? "id";
 
-  const getIdColumnName = (): string => {
-    if (serviceIdentityDisplayName && serviceIdentity) {
-      return serviceIdentityDisplayName;
-    }
-    if (serviceIdentity) {
-      return serviceIdentity;
-    }
-
-    return words("id");
-  };
-
   const columnHeads: ColumnHead[] = [
-    { displayName: getIdColumnName(), apiName: getIdColumnApiName() },
+    {
+      displayName: getIdColumnName(serviceIdentity, serviceIdentityDisplayName),
+      apiName: getIdColumnApiName(),
+    },
     { displayName: words("inventory.column.state"), apiName: "state" },
     {
       displayName: words("inventory.collumn.deploymentProgress"),
@@ -93,7 +103,6 @@ export const createInventoryTablePresenter = (
 
   return {
     ...base,
-    getIdColumnName,
     getIdColumnApiName,
     shouldUseServiceIdentity: (): boolean => !!serviceIdentity,
   };
