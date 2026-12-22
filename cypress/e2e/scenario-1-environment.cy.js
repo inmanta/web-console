@@ -281,7 +281,25 @@ describe("Environment", () => {
     openSettings(testName(6), testProjectName(6));
     cy.contains('[role="tab"]', "Configuration").click();
 
-    // With unsaved changes, leaving the page asks to discard them first.
+    cy.get('[aria-label="Search settings"]').type("action log");
+    getSettingRow("resource_action_logs_retention").should("be.visible");
+    getSettingRow("notification_retention").should("not.exist");
+    cy.get('[aria-label="Search settings"]').clear();
+    getSettingRow("notification_retention").should("be.visible");
+
+    cy.get('[aria-label="Setting categories"]').contains("button", "Compiler").click();
+    getSettingRow("server_compile").should("be.visible");
+    getSettingRow("notification_retention").should("not.exist");
+    cy.get('[aria-label="Setting categories"]').contains("button", "All categories").click();
+
+    // An invalid value can't be saved.
+    getSettingRow("notification_retention").find("input").type("{selectAll}1.5");
+    cy.contains("Fix invalid values to save").should("be.visible");
+    cy.contains("button", "Review & save").should("be.disabled");
+    cy.contains("button", "Discard").click();
+    getSettingRow("notification_retention").should("not.contain", "Unsaved");
+
+    // With unsaved changes, leaving the page or the tab asks to discard them first.
     clickSettingSwitch("auto_deploy");
     cy.window().then((win) => {
       cy.stub(win, "confirm").as("confirmLeave").returns(false);
@@ -289,6 +307,9 @@ describe("Environment", () => {
     cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Desired State").click();
     cy.get("@confirmLeave").should("have.been.calledOnce");
     cy.url().should("contain", "/console/settings?env=");
+    cy.contains('[role="tab"]', "Environment").click();
+    cy.get("@confirmLeave").should("have.been.calledTwice");
+    cy.contains('[role="tab"]', "Configuration").should("have.attr", "aria-selected", "true");
     getSettingRow("auto_deploy").should("contain", "Unsaved");
     cy.get("button").contains("Discard").click();
     getSettingRow("auto_deploy").should("not.contain", "Unsaved");
@@ -340,9 +361,7 @@ describe("Environment", () => {
     getSettingRow("notification_retention").should("contain", "Unsaved");
     saveSettingChanges(1);
     getSettingRow("notification_retention").should("not.contain", "Modified");
-    getSettingRow("notification_retention")
-      .find("input")
-      .should("not.have.value", typedValues.notification_retention);
+    getSettingRow("notification_retention").find("input").should("have.value", "365");
     const modifiedSettingCount = changedSettingCount - 1;
 
     // A protected environment can't be cleared or deleted.

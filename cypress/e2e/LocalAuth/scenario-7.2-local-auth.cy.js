@@ -26,6 +26,7 @@ if (localAuth) {
   });
 
   it("should create a token with a custom expiry and revoke it", () => {
+    // Under 3 days, so the token is labelled "Expires soon".
     const customExpiryDays = 2;
 
     cy.intercept("POST", "/api/v2/environment_auth").as("createToken");
