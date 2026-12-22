@@ -32,7 +32,7 @@ export interface GraphQLResponseBody<Result> {
  * // data.environments.edges[0].node.name is typed as a string
  */
 export const useGraphQLRequest = () => {
-  const baseUrl = new PrimaryBaseUrlManager(
+  const baseUrl = PrimaryBaseUrlManager(
     globalThis.location.origin,
     globalThis.location.pathname
   ).getBaseUrl();

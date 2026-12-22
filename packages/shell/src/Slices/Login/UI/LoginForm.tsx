@@ -23,7 +23,7 @@ interface Props {
 export const LoginPageComponent: React.FC<Props> = ({ submitButtonText }) => {
   const { authHelper } = useContext(DependencyContext);
   const navigate = useNavigate();
-  const baseUrlManager = new PrimaryBaseUrlManager(
+  const baseUrlManager = PrimaryBaseUrlManager(
     globalThis.location.origin,
     globalThis.location.pathname
   );

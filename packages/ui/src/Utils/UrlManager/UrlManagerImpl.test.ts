@@ -6,10 +6,10 @@ import { UrlManagerImpl } from "./index";
 
 test("GIVEN UrlManagerImpl WHEN based on internal variables THEN getDocumentationLink() return proper adequate link to docs", () => {
   const editableOrchestratorProvider = new MockEditableOrchestratorProvider();
-  const urlManagerOpenSource = new UrlManagerImpl(editableOrchestratorProvider, "");
+  const urlManagerOpenSource = UrlManagerImpl(editableOrchestratorProvider, "");
   const mockedOrchestratorProvider = new MockOrchestratorProvider();
 
-  const urlManagerStandard = new UrlManagerImpl(mockedOrchestratorProvider, "");
+  const urlManagerStandard = UrlManagerImpl(mockedOrchestratorProvider, "");
 
   expect(urlManagerOpenSource.getDocumentationLink()).not.toMatch(
     urlManagerStandard.getDocumentationLink()

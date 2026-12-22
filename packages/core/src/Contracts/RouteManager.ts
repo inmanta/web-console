@@ -8,7 +8,6 @@ import {
 } from "@inmanta/web-console-core/Domain";
 
 export interface RouteManager {
-  isBaseUrlDefined(): boolean;
   getRoutes(): Route[];
 
   /**
