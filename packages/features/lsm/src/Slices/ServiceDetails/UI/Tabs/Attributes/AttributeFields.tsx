@@ -2,13 +2,15 @@ import React, { Fragment } from "react";
 import { Button, DescriptionList, Stack, StackItem } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
 import type { AttributeModel } from "@inmanta/web-console-core";
-import { DefaultValue } from "./DefaultValue";
+import { resolveUnitField } from "@inmanta/web-console-core/Domain/Unit";
+import { UnitValue } from "@inmanta/web-console-feature-lsm/Components/UnitValue";
 import { DescriptionListField } from "./DescriptionListField";
 import { InlineCode } from "./InlineCode";
+import { JsonValueCode } from "./JsonValueCode";
 import { ModifierHelp } from "./ModifierHelp";
 import { ValidationDescription } from "./ValidationDescription";
 import { formatArity, formatArityInWords } from "./helpers";
-import { ATTRIBUTE_PATH_SEPARATOR } from "./types";
+import { ATTRIBUTE_PATH_SEPARATOR, DESCRIPTION_LIST_TERM_WIDTH } from "./types";
 import type { ArityLimits, AttributeListItem } from "./types";
 
 interface Props {
@@ -118,7 +120,11 @@ export const AttributeFields: React.FC<Props> = ({
   };
 
   return (
-    <DescriptionList isHorizontal isCompact>
+    <DescriptionList
+      isHorizontal
+      isCompact
+      horizontalTermWidthModifier={DESCRIPTION_LIST_TERM_WIDTH}
+    >
       {renderFields()}
     </DescriptionList>
   );
@@ -131,9 +137,16 @@ const renderDefaultValueField = (attribute: AttributeModel): React.ReactNode => 
     return null;
   }
 
+  const term = words("catalog.attributes.defaultValue");
+  const resolvedUnit = resolveUnitField(attribute);
+
   return (
-    <DescriptionListField term={words("catalog.attributes.defaultValue")}>
-      <DefaultValue value={default_value} />
+    <DescriptionListField term={term}>
+      {resolvedUnit?.ok && typeof default_value === "number" ? (
+        <UnitValue value={default_value} config={resolvedUnit.config} />
+      ) : (
+        <JsonValueCode name={term} value={default_value} />
+      )}
     </DescriptionListField>
   );
 };

@@ -267,6 +267,60 @@ export const lsmMessages = {
     "The type and limits the value is checked against, as set in the model. [] checks each item of a list, ? also allows an empty value.",
   "catalog.attributes.validation.oneOf": "One of",
   "catalog.attributes.validation.anyOf": "Any of",
+  "catalog.attributes.showMoreOf": (name: string) => `Show more of ${name}`,
+  "catalog.attributes.showLessOf": (name: string) => `Show less of ${name}`,
+  "catalog.attributes.annotations": "Annotations",
+  "catalog.attributes.annotations.helpButton": "Annotations help",
+  "catalog.attributes.annotations.help":
+    "Key-value pairs set in the model. Keys starting with web_ are for the web console, keys starting with inmanta_ for the orchestrator. Other keys are free to use.",
+  "catalog.attributes.annotations.help.terms":
+    "A key the web console uses opens an explanation of what it does.",
+  "catalog.attributes.annotations.help.notInForms":
+    "The create and edit forms don't show r fields, so this has no effect.",
+  "catalog.attributes.web_tab.noIcon": "No icon",
+  "catalog.attributes.web_tab.help.tab": ({
+    isEmbeddedEntity,
+    isInEditForm,
+  }: {
+    isEmbeddedEntity: boolean;
+    isInEditForm: boolean;
+  }) =>
+    `${isInEditForm ? "The create and edit forms show" : "The create form shows"} ${
+      isEmbeddedEntity ? "the whole sub-form" : "the field"
+    } on this tab.`,
+  "catalog.attributes.web_tab.help.embeddedEntity":
+    "Only top-level fields go on a tab, so this has no effect.",
+  "catalog.attributes.web_tab.help.noWebTabs":
+    "The service has no web_tabs, so the forms ignore this.",
+  "catalog.attributes.web_tab.help.invalidWebTabs":
+    "The service's web_tabs is not valid, so the create form shows an error.",
+  "catalog.attributes.web_tab.help.unknownKey":
+    "Not a key of the service's web_tabs, so the create form shows an error.",
+  "catalog.attributes.unit.offeredUnits": "Available units",
+  "catalog.attributes.unit.help.web_presentation":
+    "The form shows a unit picker. Instance pages show the value in a readable unit.",
+  "catalog.attributes.unit.help.web_presentation.notInForms":
+    "Instance pages show the value in a readable unit.",
+  "catalog.attributes.unit.help.web_unit": "The value is stored in this unit. The form offers:",
+  "catalog.attributes.unit.help.web_unit.notInForms":
+    "The value is stored in this unit. Instance pages show it in one of:",
+  "catalog.attributes.unit.help.web_unit_scales":
+    "Which units are available: metric (steps of 1000), iec (steps of 1024) or both.",
+  "catalog.attributes.unit.help.web_unit_scales.duration": "No effect on durations.",
+  "catalog.attributes.unit.help.web_unit_scales.notBaseUnit": (webUnit: string) =>
+    `No effect, because ${webUnit} is not a base unit.`,
+  "catalog.attributes.unit.help.web_unit_scales.unknown":
+    "Not metric, iec or both, so the units of both are available.",
+  "catalog.attributes.unit.help.web_unit_display": (displayUnit: string) =>
+    `An empty create form starts in ${displayUnit}.`,
+  "catalog.attributes.unit.help.web_unit_display.notOffered": (webUnit: string) =>
+    `Not a unit the form offers, so an empty create form starts in ${webUnit}.`,
+  "catalog.attributes.unit.help.notNumeric":
+    "Units only work on int and float attributes, so this has no effect.",
+  "catalog.attributes.unit.help.missingWebUnit":
+    "web_unit is missing or empty, so the value is treated as a plain number.",
+  "catalog.attributes.unit.help.unknownWebUnit":
+    "The web console doesn't know this web_unit, so the value is treated as a plain number.",
 
   "resources.resourceActions.dryRun.tooltip.instance":
     "Preview what deploying the resources in the chosen scope of this service instance would change, against the version you select. Nothing is deployed.",

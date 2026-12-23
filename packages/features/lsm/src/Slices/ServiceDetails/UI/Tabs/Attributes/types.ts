@@ -45,9 +45,25 @@ type Modifier = "r" | "rw" | "rw+";
 export const MODIFIERS: Modifier[] = ["r", "rw", "rw+"];
 
 /**
- * The longest default value, in characters, that shows on one line instead of in a code block.
+ * The width of the terms in the attribute details, so `web_suggested_values` fits on one line and the
+ * values of the fields and annotations line up.
  */
-export const INLINE_DEFAULT_VALUE_MAX_LENGTH = 60;
+export const DESCRIPTION_LIST_TERM_WIDTH = { default: "12rem" };
+
+/**
+ * The longest JSON value, in characters, that shows on one line instead of in a code block.
+ */
+export const INLINE_JSON_VALUE_MAX_LENGTH = 60;
+
+/**
+ * The most lines a collapsed code block shows.
+ */
+export const COLLAPSED_CODE_BLOCK_MAX_LINE_COUNT = 10;
+
+/**
+ * The most characters a collapsed code block shows, so a long line that wraps also collapses.
+ */
+export const COLLAPSED_CODE_BLOCK_MAX_LENGTH = 600;
 
 /**
  * The key of the selected list item's path in the URL state of the Service Details page.
