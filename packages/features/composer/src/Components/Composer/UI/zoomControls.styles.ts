@@ -25,6 +25,17 @@ export const ZoomControlsContainer = styled.div`
     --pf-v6-c-button--m-control--PaddingInlineEnd: 0;
   }
 
+  // Undo and Redo show a label next to their icon, so they get a text button's padding.
+  .pf-v6-c-button.toolbar-control.history-control {
+    --pf-v6-c-button--m-control--PaddingInlineStart: var(--pf-t--global--spacer--sm);
+    --pf-v6-c-button--m-control--PaddingInlineEnd: var(--pf-t--global--spacer--sm);
+  }
+
+  // Redo uses the Undo arrow, pointing the other way.
+  .mirrored-icon {
+    transform: scaleX(-1);
+  }
+
   .pf-v6-c-menu-toggle.toolbar-control {
     --pf-v6-c-menu-toggle--PaddingBlockStart: var(--toolbar-control--padding-block);
     --pf-v6-c-menu-toggle--PaddingBlockEnd: var(--toolbar-control--padding-block);
@@ -60,7 +71,7 @@ export const ZoomControlsContainer = styled.div`
 /**
  * The strip of the canvas the toolbar sits in: between the palette and the details panel, so the
  * toolbar never overlaps them. The toolbar fits its controls to the strip's width (a container
- * query), so a narrow canvas drops the slider first, then the dividers and the Arrange label,
+ * query), so a narrow canvas drops the slider first, then the dividers and the button labels,
  * then the zoom percentage, then the Undo and Redo buttons, which have their shortcuts. The strip
  * itself lets clicks through to the canvas.
  */
@@ -76,18 +87,24 @@ export const ZoomControlsStrip = styled.div`
   container: zoom-strip / inline-size;
   z-index: 10;
 
-  // Breakpoints sit just above the toolbar's width at each step plus the strip's padding (about 36,
-  // 29, 22 and 19rem).
-  @container zoom-strip (max-width: 37.5rem) {
+  // Breakpoints sit just above the toolbar's width at each step plus the strip's padding (about 41,
+  // 34, 22 and 19rem).
+  @container zoom-strip (max-width: 42.5rem) {
     .zoom-slider {
       display: none;
     }
   }
 
-  @container zoom-strip (max-width: 30rem) {
+  @container zoom-strip (max-width: 35rem) {
     .arrange-label,
+    .history-label,
     .toolbar-divider {
       display: none;
+    }
+
+    .pf-v6-c-button.toolbar-control.history-control {
+      --pf-v6-c-button--m-control--PaddingInlineStart: 0;
+      --pf-v6-c-button--m-control--PaddingInlineEnd: 0;
     }
 
     ${ZoomControlsContainer} {

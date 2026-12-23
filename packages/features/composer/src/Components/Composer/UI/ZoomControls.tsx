@@ -20,9 +20,8 @@ import { ExpandArrowsAltIcon } from "@patternfly/react-icons/dist/esm/icons/expa
 import { ExpandIcon } from "@patternfly/react-icons/dist/esm/icons/expand-icon";
 import { MinusIcon } from "@patternfly/react-icons/dist/esm/icons/minus-icon";
 import { PlusIcon } from "@patternfly/react-icons/dist/esm/icons/plus-icon";
-import { RedoIcon } from "@patternfly/react-icons/dist/esm/icons/redo-icon";
+import { ReplyIcon } from "@patternfly/react-icons/dist/esm/icons/reply-icon";
 import { SitemapIcon } from "@patternfly/react-icons/dist/esm/icons/sitemap-icon";
-import { UndoIcon } from "@patternfly/react-icons/dist/esm/icons/undo-icon";
 import { useReactFlow, useViewport } from "@xyflow/react";
 import { words } from "@inmanta/web-console-core";
 import { applyLayeredLayout, getShapeName, LayoutDirection } from "../Data/Helpers";
@@ -126,13 +125,16 @@ export const ZoomControls: React.FC = () => {
           <Button
             className="toolbar-control history-control"
             variant="control"
-            icon={<UndoIcon />}
+            icon={<ReplyIcon />}
             onClick={history.undo}
+            // Keeps the name when the label hides on a narrow canvas.
             aria-label={words("instanceComposer.history.undo")}
             aria-keyshortcuts={shortcuts.undo.aria}
             data-testid="undo"
             isAriaDisabled={!history.canUndo}
-          />
+          >
+            <span className="history-label">{words("instanceComposer.history.undo")}</span>
+          </Button>
         </Tooltip>
         <Tooltip
           content={words("instanceComposer.history.redo.tooltip")(shortcuts.redo.label)}
@@ -141,13 +143,15 @@ export const ZoomControls: React.FC = () => {
           <Button
             className="toolbar-control history-control"
             variant="control"
-            icon={<RedoIcon />}
+            icon={<ReplyIcon className="mirrored-icon" />}
             onClick={history.redo}
             aria-label={words("instanceComposer.history.redo")}
             aria-keyshortcuts={shortcuts.redo.aria}
             data-testid="redo"
             isAriaDisabled={!history.canRedo}
-          />
+          >
+            <span className="history-label">{words("instanceComposer.history.redo")}</span>
+          </Button>
         </Tooltip>
         <span className="toolbar-divider" aria-hidden />
         <Dropdown
