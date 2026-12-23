@@ -10,7 +10,10 @@ import { lsmFeature } from "@inmanta/web-console-feature-lsm";
 import { Service } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { AttributesTab } from "./AttributesTab";
-import { SELECTED_ATTRIBUTE_LIST_ITEM_URL_STATE_KEY } from "./types";
+import {
+  COLLAPSED_CODE_BLOCK_MAX_LENGTH,
+  SELECTED_ATTRIBUTE_LIST_ITEM_URL_STATE_KEY,
+} from "./types";
 
 const axe = configureAxe({
   rules: {
@@ -267,6 +270,37 @@ describe("AttributesTab", () => {
     await userEvent.click(screen.getByRole("button", { name: words("previous") }));
 
     expect(getPanelTitle()).toHaveTextContent(sortedTopLevelNames[0]);
+  });
+
+  it("collapses an expanded value again when another item is selected", async () => {
+    const [attribute] = service.attributes;
+    const longText = `${"x".repeat(COLLAPSED_CODE_BLOCK_MAX_LENGTH)} last-word`;
+    const longAttribute = { ...attribute, default_value: longText, default_value_set: true };
+    const defaultValueTerm = words("catalog.attributes.defaultValue");
+
+    setup({
+      ...service,
+      attributes: [
+        { ...longAttribute, name: "first" },
+        { ...longAttribute, name: "second" },
+      ],
+      embedded_entities: [],
+      inter_service_relations: [],
+    });
+
+    await userEvent.click(
+      screen.getByRole("button", { name: words("catalog.attributes.showMoreOf")(defaultValueTerm) })
+    );
+
+    expect(screen.getByText(/last-word/)).toBeVisible();
+
+    await userEvent.click(screen.getByRole("button", { name: words("next") }));
+
+    expect(getPanelTitle()).toHaveTextContent("second");
+    expect(
+      screen.getByRole("button", { name: words("catalog.attributes.showMoreOf")(defaultValueTerm) })
+    ).toBeVisible();
+    expect(screen.queryByText(/last-word/)).not.toBeInTheDocument();
   });
 
   it("scrolls the selected row into view, for a link and for Next", async () => {

@@ -55,7 +55,9 @@ export const AnnotationsSection: React.FC<Props> = ({ item, entityAnnotations })
           flexWrap={{ default: "nowrap" }}
         >
           <FlexItem>
-            <Content component="small">{words("catalog.attributes.annotations")}</Content>
+            <Content component="small" isEditorial role="heading" aria-level={3}>
+              {words("catalog.attributes.annotations")}
+            </Content>
           </FlexItem>
           <Popover
             headerContent={words("catalog.attributes.annotations")}

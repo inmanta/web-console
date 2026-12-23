@@ -72,6 +72,7 @@ export const AttributeDetails: React.FC<Props> = ({
       <Content component="p">
         {item.model.description || words("catalog.attributes.description.empty")}
       </Content>
+      {/* The key collapses expanded values again when another item is selected. */}
       <Stack key={item.path} hasGutter>
         <StackItem>
           <AttributeFields

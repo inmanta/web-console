@@ -58,6 +58,9 @@ describe("AnnotationsSection", () => {
   it("shows every key and value in the order sent, with help only on the keys the web console uses", async () => {
     setup({ zone: "eu", web_tab: extras.key, inmanta_flags: { hidden: true } }, entityAnnotations);
 
+    expect(
+      screen.getByRole("heading", { level: 3, name: words("catalog.attributes.annotations") })
+    ).toBeVisible();
     expect(screen.getAllByRole("term").map((term) => term.textContent)).toEqual([
       "zone",
       "web_tab",
