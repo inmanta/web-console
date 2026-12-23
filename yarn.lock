@@ -1893,7 +1893,7 @@ __metadata:
   resolution: "@inmanta/web-console-feature-graphiql@workspace:packages/features/graphiql"
   dependencies:
     "@graphiql/react": "npm:^1.1.0"
-    "@graphiql/toolkit": "npm:^1.0.1"
+    "@graphiql/toolkit": "npm:^1.1.0"
     "@inmanta/web-console-core": "workspace:^"
     "@inmanta/web-console-test-utils": "workspace:^"
     "@inmanta/web-console-ui": "workspace:^"
