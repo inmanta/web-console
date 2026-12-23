@@ -71,11 +71,11 @@ export interface CanvasActions {
 
   /**
    * Changes shapes in place, such as their positions or layers, as one step of the history, and
-   * re-renders the canvas.
+   * re-renders the canvas. A change that leaves the canvas as it was adds no step.
    *
-   * @returns The id of the step
+   * @returns The id of the step, or null if nothing changed
    */
-  applyChange: (change: () => void) => number;
+  applyChange: (change: () => void) => number | null;
 }
 
 /**
@@ -90,6 +90,14 @@ export interface CanvasHistory {
    * @returns The id of the step
    */
   record: (mergeKey?: string) => number;
+
+  /**
+   * Runs a change to the shapes and records the canvas from before it as a step, unless the
+   * change left the canvas as it was.
+   *
+   * @returns The id of the step, or null if nothing changed
+   */
+  track: (change: () => void) => number | null;
   undo: () => void;
   redo: () => void;
 
@@ -160,10 +168,11 @@ export const composerContext: ComposerContextInterface = {
     markShapeForDeletion: noop,
     connectShapes: noop,
     disconnectShapes: noop,
-    applyChange: () => 0,
+    applyChange: () => null,
   },
   history: {
     record: () => 0,
+    track: () => null,
     undo: noop,
     redo: noop,
     clear: noop,

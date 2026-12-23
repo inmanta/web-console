@@ -1,5 +1,5 @@
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CanvasSnapshot, restoreSnapshot, takeSnapshot } from "../Helpers";
+import { CanvasSnapshot, isSameSnapshot, restoreSnapshot, takeSnapshot } from "../Helpers";
 import { ServiceEntityShape } from "../ServiceEntityShape";
 import { CanvasHistory } from "../context";
 
@@ -32,10 +32,12 @@ export const useCanvasHistory = ({
   const redoSteps = useRef<Step[]>([]);
   const nextStepId = useRef(1);
   const currentCanvasState = useRef(canvasState);
-  const [status, setStatus] = useState({
+  const [status, setStatus] = useState<
+    Pick<CanvasHistory, "canUndo" | "canRedo" | "lastStepId" | "restoreCount">
+  >({
     canUndo: false,
     canRedo: false,
-    lastStepId: null as number | null,
+    lastStepId: null,
     restoreCount: 0,
   });
 
@@ -61,6 +63,17 @@ export const useCanvasHistory = ({
     []
   );
 
+  const addStep = useCallback(
+    (step: Step): number => {
+      undoSteps.current = [...undoSteps.current, step].slice(-MAX_HISTORY_STEPS);
+      redoSteps.current = [];
+      updateStatus();
+
+      return step.id;
+    },
+    [updateStatus]
+  );
+
   const record = useCallback(
     (mergeKey?: string): number => {
       const lastStep = undoSteps.current.at(-1);
@@ -69,15 +82,23 @@ export const useCanvasHistory = ({
       if (mergeKey && lastStep?.mergeKey === mergeKey && redoSteps.current.length === 0) {
         return lastStep.id;
       }
-      const step = newStep(mergeKey);
 
-      undoSteps.current = [...undoSteps.current, step].slice(-MAX_HISTORY_STEPS);
-      redoSteps.current = [];
-      updateStatus();
-
-      return step.id;
+      return addStep(newStep(mergeKey));
     },
-    [newStep, updateStatus]
+    [addStep, newStep]
+  );
+
+  const track = useCallback(
+    (change: () => void): number | null => {
+      const step = newStep();
+
+      change();
+
+      return isSameSnapshot(step.snapshot, takeSnapshot(currentCanvasState.current))
+        ? null
+        : addStep(step);
+    },
+    [addStep, newStep]
   );
 
   /**
@@ -113,7 +134,7 @@ export const useCanvasHistory = ({
   }, [updateStatus]);
 
   return useMemo(
-    () => ({ ...status, record, undo, redo, clear }),
-    [status, record, undo, redo, clear]
+    () => ({ ...status, record, track, undo, redo, clear }),
+    [status, record, track, undo, redo, clear]
   );
 };

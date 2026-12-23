@@ -16,7 +16,7 @@ import { ServiceEntityShape } from "../Data/ServiceEntityShape";
 import { ComposerContext } from "../Data/context";
 
 /** The kinds of fields that are typed in, so each change is a key press. */
-const TYPED_FIELD_KINDS = new Set<Field["kind"]>(["Text", "Textarea", "Unit"]);
+const TYPED_FIELD_KINDS = new Set<Field["kind"]>(["Text", "Textarea", "Unit", "Dict"]);
 
 interface Props {
   activeShape: ServiceEntityShape;

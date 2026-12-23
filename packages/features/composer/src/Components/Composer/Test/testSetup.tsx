@@ -70,6 +70,7 @@ export const ComposerTestProvider: React.FC<Props> = ({
     relationsDictionary,
     serviceCatalog,
     record: history.record,
+    track: history.track,
   });
   const activeShape = (activeShapeId && canvasState.get(activeShapeId)) || null;
   const setActiveShape = useCallback(

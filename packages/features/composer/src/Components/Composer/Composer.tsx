@@ -94,6 +94,7 @@ export const Composer: React.FC<Props> = ({
     relationsDictionary,
     serviceCatalog,
     record: history.record,
+    track: history.track,
   });
 
   const { serviceOrderItems, hasValidationErrors } = useServiceOrderItems({

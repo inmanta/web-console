@@ -1,7 +1,7 @@
 import { parentService } from "../../Test/serviceModels";
 import { newServiceShapes, toCanvasState } from "../../Test/shapes";
 import { defineCanvasTestObjects } from "../../Test/testSetup";
-import { restoreSnapshot, takeSnapshot } from "./canvasSnapshot";
+import { isSameSnapshot, restoreSnapshot, takeSnapshot } from "./canvasSnapshot";
 import { collapseLayers } from "./layerUtils";
 
 describe("canvasSnapshot", () => {
@@ -32,14 +32,14 @@ describe("canvasSnapshot", () => {
     expect(settings.isHidden).toBe(false);
   });
 
-  it("brings back shapes that left the canvas, and leaves out the ones added since", () => {
+  it("tells whether the canvas changed since a snapshot", () => {
     const [parent, settings] = newServiceShapes(parentService);
-    const [added] = newServiceShapes(parentService);
-    const snapshot = takeSnapshot(toCanvasState(parent, settings));
+    const canvasState = toCanvasState(parent, settings);
+    const snapshot = takeSnapshot(canvasState);
 
-    const restored = restoreSnapshot(snapshot);
+    expect(isSameSnapshot(snapshot, takeSnapshot(canvasState))).toBe(true);
 
-    expect(restored.has(settings.id)).toBe(true);
-    expect(restored.has(added.id)).toBe(false);
+    parent.updateAttributes({ ...parent.instanceAttributes, name: "changed" });
+    expect(isSameSnapshot(snapshot, takeSnapshot(canvasState))).toBe(false);
   });
 });

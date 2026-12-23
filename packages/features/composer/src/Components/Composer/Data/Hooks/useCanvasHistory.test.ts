@@ -46,6 +46,25 @@ describe("useCanvasHistory", () => {
     expect(result.current.history.restoreCount).toBe(4);
   });
 
+  it("tracks a change as a step, and adds none for a change that leaves the canvas as it was", () => {
+    const [parent] = newServiceShapes(parentService);
+    const { result } = renderHistory([parent]);
+
+    act(() => {
+      result.current.history.track(() => parent.setPosition(100, 0));
+    });
+    act(() => result.current.history.undo());
+
+    let stepId: number | null = 0;
+
+    act(() => {
+      stepId = result.current.history.track(() => parent.setPosition(0, 0));
+    });
+    expect(stepId).toBeNull();
+    expect(result.current.history.canUndo).toBe(false);
+    expect(result.current.history.canRedo).toBe(true);
+  });
+
   it("joins changes with the same key into one step", () => {
     const [parent] = newServiceShapes(parentService);
     const { result } = renderHistory([parent]);

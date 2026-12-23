@@ -72,6 +72,7 @@ const renderCanvasActions = (
         relationsDictionary: dictionary,
         serviceCatalog: [appModel, databaseModel],
         record: history.record,
+        track: history.track,
       }),
     };
   });

@@ -1,4 +1,5 @@
 import { InstanceAttributeModel } from "@inmanta/web-console-core";
+import { isEqual } from "@inmanta/web-console-core/Language/collection";
 import { Point, ServiceEntityShape } from "../ServiceEntityShape";
 
 /**
@@ -45,6 +46,28 @@ export const takeSnapshot = (canvasState: Map<string, ServiceEntityShape>): Canv
       position: shape.getPosition(),
     },
   ]);
+
+/** A shape's state with its map and set as arrays, which isEqual compares. */
+const comparableState = ({ connections, parentIds, ...state }: ShapeState) => ({
+  ...state,
+  connections: Array.from(connections),
+  parentIds: Array.from(parentIds),
+});
+
+/**
+ * Whether two snapshots hold the same shapes, in the same order, with the same state.
+ *
+ * @param first - A snapshot
+ * @param second - The snapshot to compare it with
+ * @returns true if the snapshots are the same
+ */
+export const isSameSnapshot = (first: CanvasSnapshot, second: CanvasSnapshot): boolean =>
+  first.length === second.length &&
+  first.every(
+    ([shape, state], index) =>
+      shape === second[index][0] &&
+      isEqual(comparableState(state), comparableState(second[index][1]))
+  );
 
 /**
  * Puts the canvas back as it was in a snapshot: writes the state back into the same shape objects,

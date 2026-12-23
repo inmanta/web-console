@@ -21,6 +21,9 @@ interface UseCanvasActionsParams {
 
   /** Records the canvas before each change, so it can be undone. */
   record: CanvasHistory["record"];
+
+  /** Runs a change in place and records it, if it changed the canvas. */
+  track: CanvasHistory["track"];
 }
 
 /**
@@ -34,6 +37,7 @@ export const useCanvasActions = ({
   relationsDictionary,
   serviceCatalog,
   record,
+  track,
 }: UseCanvasActionsParams): CanvasActions =>
   useMemo(() => {
     const refresh = () => setCanvasState((prev) => new Map(prev));
@@ -46,10 +50,11 @@ export const useCanvasActions = ({
       canvasState.forEach((shape) => shape.syncEmbeddedEntityModels(canvasState));
 
     const applyChange: CanvasActions["applyChange"] = (change) => {
-      const stepId = record();
+      const stepId = track(change);
 
-      change();
-      refresh();
+      if (stepId !== null) {
+        refresh();
+      }
 
       return stepId;
     };
@@ -164,4 +169,4 @@ export const useCanvasActions = ({
       disconnectShapes,
       applyChange,
     };
-  }, [canvasState, setCanvasState, relationsDictionary, serviceCatalog, record]);
+  }, [canvasState, setCanvasState, relationsDictionary, serviceCatalog, record, track]);

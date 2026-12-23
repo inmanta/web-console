@@ -38,14 +38,24 @@ import { ZoomControlsContainer, ZoomControlsStrip } from "./zoomControls.styles"
 
 const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent);
 
-/** The undo and redo shortcuts, as the tooltips show them and as `aria-keyshortcuts` names them. */
+/**
+ * The undo and redo shortcuts: the message of their label in the tooltips, and their
+ * `aria-keyshortcuts`.
+ */
 const shortcuts = {
-  undo: { label: isMac ? "⌘Z" : "Ctrl+Z", aria: "Control+Z Meta+Z" },
+  undo: {
+    label: isMac
+      ? "instanceComposer.history.undo.shortcut.mac"
+      : "instanceComposer.history.undo.shortcut",
+    aria: "Control+Z Meta+Z",
+  },
   redo: {
-    label: isMac ? "⇧⌘Z" : "Ctrl+Shift+Z",
+    label: isMac
+      ? "instanceComposer.history.redo.shortcut.mac"
+      : "instanceComposer.history.redo.shortcut",
     aria: "Control+Shift+Z Control+Y Meta+Shift+Z",
   },
-};
+} as const;
 
 /**
  * The toolbar under the canvas: undo and redo, arrange the layout, full screen, fit to screen, and
@@ -58,7 +68,7 @@ export const ZoomControls: React.FC = () => {
   const [isFullscreen, setIsFullscreen] = useState(!!document.fullscreenElement);
   const [isArrangeOpen, setIsArrangeOpen] = useState(false);
   const [direction, setDirection] = useState<LayoutDirection>("LR");
-  // The step of the last Arrange: its toast offers to undo it while it is the last step.
+  // The step of the last Arrange: its toast offers to undo it until another step follows.
   const [arrangeStepId, setArrangeStepId] = useState<number | null>(null);
 
   const zoomPercentage = Math.round(zoom * 100);
@@ -109,7 +119,9 @@ export const ZoomControls: React.FC = () => {
     [canvasState, canvasActions, direction, fitView]
   );
 
-  const isArrangeUndoable = arrangeStepId !== null && arrangeStepId === history.lastStepId;
+  if (arrangeStepId !== null && arrangeStepId !== history.lastStepId) {
+    setArrangeStepId(null);
+  }
 
   const fullscreenLabel = isFullscreen
     ? words("instanceComposer.zoomHandler.fullscreen.exit")
@@ -119,7 +131,7 @@ export const ZoomControls: React.FC = () => {
     <ZoomControlsStrip>
       <ZoomControlsContainer>
         <Tooltip
-          content={words("instanceComposer.history.undo.tooltip")(shortcuts.undo.label)}
+          content={words("instanceComposer.history.undo.tooltip")(words(shortcuts.undo.label))}
           aria="none"
         >
           <Button
@@ -137,7 +149,7 @@ export const ZoomControls: React.FC = () => {
           </Button>
         </Tooltip>
         <Tooltip
-          content={words("instanceComposer.history.redo.tooltip")(shortcuts.redo.label)}
+          content={words("instanceComposer.history.redo.tooltip")(words(shortcuts.redo.label))}
           aria="none"
         >
           <Button
@@ -274,7 +286,7 @@ export const ZoomControls: React.FC = () => {
             isDisabled={zoom >= MAX_ZOOM}
           />
         </Tooltip>
-        {isArrangeUndoable && (
+        {arrangeStepId !== null && arrangeStepId === history.lastStepId && (
           <AlertGroup isToast isLiveRegion>
             <Alert
               variant="success"
