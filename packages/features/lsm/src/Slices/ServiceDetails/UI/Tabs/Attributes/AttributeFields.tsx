@@ -1,19 +1,9 @@
 import React, { Fragment } from "react";
-import {
-  Button,
-  DescriptionList,
-  DescriptionListDescription,
-  DescriptionListGroup,
-  DescriptionListTerm,
-  DescriptionListTermHelpText,
-  DescriptionListTermHelpTextButton,
-  Popover,
-  Stack,
-  StackItem,
-} from "@patternfly/react-core";
+import { Button, DescriptionList, Stack, StackItem } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
 import type { AttributeModel } from "@inmanta/web-console-core";
 import { DefaultValue } from "./DefaultValue";
+import { DescriptionListField } from "./DescriptionListField";
 import { InlineCode } from "./InlineCode";
 import { ModifierHelp } from "./ModifierHelp";
 import { ValidationDescription } from "./ValidationDescription";
@@ -47,86 +37,110 @@ export const AttributeFields: React.FC<Props> = ({
   onOpenRelatedService,
 }) => {
   const isInEmbeddedEntity = item.parentPath !== "";
-  const modifierField = renderField(
-    words("catalog.attributes.modifier"),
-    <InlineCode>{item.model.modifier}</InlineCode>,
-    <ModifierHelp
-      isInEmbeddedEntity={isInEmbeddedEntity}
-      isStrictModifierEnforcement={isStrictModifierEnforcement}
-    />
+  const modifierField = (
+    <DescriptionListField
+      term={words("catalog.attributes.modifier")}
+      help={
+        <ModifierHelp
+          isInEmbeddedEntity={isInEmbeddedEntity}
+          isStrictModifierEnforcement={isStrictModifierEnforcement}
+        />
+      }
+    >
+      <InlineCode>{item.model.modifier}</InlineCode>
+    </DescriptionListField>
   );
 
-  switch (item.kind) {
-    case "Attribute": {
-      const { type, default_value, default_value_set } = item.model;
+  const renderFields = (): React.ReactNode => {
+    switch (item.kind) {
+      case "Attribute": {
+        const { type } = item.model;
 
-      return (
-        <DescriptionList isHorizontal isCompact>
-          {renderField(words("type"), type)}
-          {modifierField}
-          {default_value_set &&
-            renderField(
-              words("catalog.attributes.defaultValue"),
-              <DefaultValue value={default_value} />
+        return (
+          <>
+            <DescriptionListField term={words("type")}>{type}</DescriptionListField>
+            {modifierField}
+            {renderDefaultValueField(item.model)}
+            {renderValidationField(item.model)}
+          </>
+        );
+      }
+      case "EmbeddedEntity": {
+        const { type, key_attributes } = item.model;
+
+        return (
+          <>
+            {type && <DescriptionListField term={words("type")}>{type}</DescriptionListField>}
+            {renderArityField(item.model, isInEmbeddedEntity)}
+            {modifierField}
+            {key_attributes && key_attributes.length > 0 && (
+              <DescriptionListField
+                term={words("catalog.attributes.keyAttributes")}
+                help={words("catalog.attributes.keyAttributes.help")}
+              >
+                {key_attributes.map((name, position) => (
+                  <Fragment key={name}>
+                    {position > 0 && words("catalog.attributes.listSeparator")}
+                    <Button
+                      variant="link"
+                      isInline
+                      onClick={() => onSelect(`${item.path}${ATTRIBUTE_PATH_SEPARATOR}${name}`)}
+                    >
+                      {name}
+                    </Button>
+                  </Fragment>
+                ))}
+              </DescriptionListField>
             )}
-          {renderValidationField(item.model)}
-        </DescriptionList>
-      );
-    }
-    case "EmbeddedEntity": {
-      const { type, key_attributes } = item.model;
+          </>
+        );
+      }
+      case "InterServiceRelation": {
+        const relatedServiceName = item.model.entity_type;
 
-      return (
-        <DescriptionList isHorizontal isCompact>
-          {type && renderField(words("type"), type)}
-          {renderArityField(item.model, isInEmbeddedEntity)}
-          {modifierField}
-          {key_attributes &&
-            key_attributes.length > 0 &&
-            renderField(
-              words("catalog.attributes.keyAttributes"),
-              key_attributes.map((name, position) => (
-                <Fragment key={name}>
-                  {position > 0 && words("catalog.attributes.listSeparator")}
-                  <Button
-                    variant="link"
-                    isInline
-                    onClick={() => onSelect(`${item.path}${ATTRIBUTE_PATH_SEPARATOR}${name}`)}
-                  >
-                    {name}
-                  </Button>
-                </Fragment>
-              )),
-              words("catalog.attributes.keyAttributes.help")
-            )}
-        </DescriptionList>
-      );
+        return (
+          <>
+            <DescriptionListField term={words("catalog.attributes.relatedService")}>
+              <Button
+                variant="link"
+                isInline
+                onClick={() => onOpenRelatedService(relatedServiceName)}
+              >
+                {relatedServiceName}
+              </Button>
+            </DescriptionListField>
+            {renderArityField(item.model, isInEmbeddedEntity)}
+            {modifierField}
+          </>
+        );
+      }
     }
-    case "InterServiceRelation": {
-      const relatedServiceName = item.model.entity_type;
+  };
 
-      return (
-        <DescriptionList isHorizontal isCompact>
-          {renderField(
-            words("catalog.attributes.relatedService"),
-            <Button
-              variant="link"
-              isInline
-              onClick={() => onOpenRelatedService(relatedServiceName)}
-            >
-              {relatedServiceName}
-            </Button>
-          )}
-          {renderArityField(item.model, isInEmbeddedEntity)}
-          {modifierField}
-        </DescriptionList>
-      );
-    }
+  return (
+    <DescriptionList isHorizontal isCompact>
+      {renderFields()}
+    </DescriptionList>
+  );
+};
+
+const renderDefaultValueField = (attribute: AttributeModel): React.ReactNode => {
+  const { default_value, default_value_set } = attribute;
+
+  if (!default_value_set) {
+    return null;
   }
+
+  return (
+    <DescriptionListField term={words("catalog.attributes.defaultValue")}>
+      <DefaultValue value={default_value} />
+    </DescriptionListField>
+  );
 };
 
 const renderValidationField = (attribute: AttributeModel): React.ReactNode => {
   const term = words("catalog.attributes.validation");
+  const help = words("catalog.attributes.validation.help");
 
   switch (attribute.validation_type) {
     case undefined:
@@ -137,10 +151,16 @@ const renderValidationField = (attribute: AttributeModel): React.ReactNode => {
     case "enum[]":
     case "enum[]?": {
       const isList = attribute.validation_type.includes("[]");
+      const isEmptyValueAllowed = attribute.validation_type.endsWith("?");
 
-      return renderField(
-        term,
-        <>
+      return (
+        <DescriptionListField term={term} help={help}>
+          {isEmptyValueAllowed && (
+            <>
+              <InlineCode>{attribute.validation_type}</InlineCode>
+              {words("catalog.attributes.nameValueSeparator")}
+            </>
+          )}
           {words(
             isList ? "catalog.attributes.validation.anyOf" : "catalog.attributes.validation.oneOf"
           )}{" "}
@@ -150,17 +170,17 @@ const renderValidationField = (attribute: AttributeModel): React.ReactNode => {
               <InlineCode>{name}</InlineCode>
             </Fragment>
           ))}
-        </>
+        </DescriptionListField>
       );
     }
     default:
-      return renderField(
-        term,
-        <ValidationDescription
-          validationType={attribute.validation_type}
-          validationParameters={attribute.validation_parameters ?? {}}
-        />,
-        words("catalog.attributes.validation.help")
+      return (
+        <DescriptionListField term={term} help={help}>
+          <ValidationDescription
+            validationType={attribute.validation_type}
+            validationParameters={attribute.validation_parameters ?? {}}
+          />
+        </DescriptionListField>
       );
   }
 };
@@ -168,37 +188,23 @@ const renderValidationField = (attribute: AttributeModel): React.ReactNode => {
 const renderArityField = (limits: ArityLimits, isInEmbeddedEntity: boolean): React.ReactNode => {
   const arity = formatArity(limits);
 
-  return renderField(
-    words("catalog.attributes.arity"),
-    <InlineCode>{arity}</InlineCode>,
-    <Stack hasGutter>
-      <StackItem>
-        {words("catalog.attributes.arity.help")(
-          arity,
-          formatArityInWords(limits),
-          isInEmbeddedEntity
-        )}
-      </StackItem>
-      <StackItem>{words("catalog.attributes.arity.help.notation")}</StackItem>
-    </Stack>
+  return (
+    <DescriptionListField
+      term={words("catalog.attributes.arity")}
+      help={
+        <Stack hasGutter>
+          <StackItem>
+            {words("catalog.attributes.arity.help")(
+              arity,
+              formatArityInWords(limits),
+              isInEmbeddedEntity
+            )}
+          </StackItem>
+          <StackItem>{words("catalog.attributes.arity.help.notation")}</StackItem>
+        </Stack>
+      }
+    >
+      <InlineCode>{arity}</InlineCode>
+    </DescriptionListField>
   );
 };
-
-const renderField = (
-  term: string,
-  description: React.ReactNode,
-  help?: React.ReactNode
-): React.ReactNode => (
-  <DescriptionListGroup>
-    {help ? (
-      <DescriptionListTermHelpText>
-        <Popover headerContent={term} bodyContent={help}>
-          <DescriptionListTermHelpTextButton>{term}</DescriptionListTermHelpTextButton>
-        </Popover>
-      </DescriptionListTermHelpText>
-    ) : (
-      <DescriptionListTerm>{term}</DescriptionListTerm>
-    )}
-    <DescriptionListDescription>{description}</DescriptionListDescription>
-  </DescriptionListGroup>
-);
