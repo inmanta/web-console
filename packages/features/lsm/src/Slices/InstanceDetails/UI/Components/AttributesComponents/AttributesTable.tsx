@@ -10,7 +10,6 @@ import {
   Dropdown,
   DropdownList,
   DropdownItem,
-  Tooltip,
 } from "@patternfly/react-core";
 import { EllipsisVIcon } from "@patternfly/react-icons";
 import {
@@ -28,7 +27,8 @@ import {
 import styled from "styled-components";
 import { InstanceAttributeModel, ServiceModel, words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
-import { formatReadOnly, resolveUnitField } from "@inmanta/web-console-core/Domain/Unit";
+import { resolveUnitField } from "@inmanta/web-console-core/Domain/Unit";
+import { UnitValue } from "@inmanta/web-console-feature-lsm/Components/UnitValue";
 import {
   AttributeSets,
   formatTreeRowData,
@@ -140,12 +140,12 @@ export const AttributesTable: React.FC<Props> = ({ dropdownOptions, attributeSet
   };
 
   /**
-   * Formats a leaf's value with its unit (issue #7022/#7132) when its matched AttributeModel
-   * opts into `web_presentation: "unit"`. Returns `null` for anything else — no attribute match,
-   * not opted in, a bad annotation (logged and skipped, never breaking the table), or a value
-   * that isn't actually a number/bigint — so the caller falls back to the plain `printValue` text.
+   * Renders a leaf's value with its unit when its matched AttributeModel opts into
+   * `web_presentation: "unit"`. Returns `null` for anything else (no attribute match, not opted in,
+   * a bad annotation, which is logged, or a value that isn't a number), so the caller falls back to
+   * the plain `printValue` text.
    */
-  const formatUnitCell = (treeRowCell: TreeRowData): { text: string; tooltip: string } | null => {
+  const renderUnitValue = (treeRowCell: TreeRowData): React.ReactNode => {
     if (!treeRowCell.attribute) {
       return null;
     }
@@ -166,12 +166,7 @@ export const AttributesTable: React.FC<Props> = ({ dropdownOptions, attributeSet
       return null;
     }
 
-    const formatted = formatReadOnly(treeRowCell.value, resolved.config);
-
-    return {
-      text: `${formatted.value.toFixed()} ${formatted.unit}`,
-      tooltip: `${formatted.apiValue.toFixed()} ${formatted.apiUnit}`,
-    };
+    return <UnitValue value={treeRowCell.value} config={resolved.config} />;
   };
 
   /**
@@ -189,17 +184,7 @@ export const AttributesTable: React.FC<Props> = ({ dropdownOptions, attributeSet
       );
     }
 
-    const unitCell = formatUnitCell(treeRowCell);
-
-    if (unitCell) {
-      return (
-        <Tooltip content={unitCell.tooltip}>
-          <span>{unitCell.text}</span>
-        </Tooltip>
-      );
-    }
-
-    return printValue(treeRowCell);
+    return renderUnitValue(treeRowCell) ?? printValue(treeRowCell);
   };
 
   const onSelect = (
