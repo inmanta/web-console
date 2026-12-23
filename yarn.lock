@@ -882,35 +882,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@graphiql/react@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "@graphiql/react@npm:1.1.0"
-  dependencies:
-    "@graphiql/toolkit": "npm:^1.0.1"
-    "@radix-ui/react-dialog": "npm:^1.1"
-    "@radix-ui/react-dropdown-menu": "npm:^2.1"
-    "@radix-ui/react-tooltip": "npm:^1.2"
-    "@radix-ui/react-visually-hidden": "npm:^1.2"
-    clsx: "npm:^2.1.1"
-    framer-motion: "npm:^14.14.0"
-    get-value: "npm:^4.1.0"
-    graphql-language-service: "npm:^6.0.1"
-    jsonc-parser: "npm:^3.3.1"
-    markdown-it: "npm:^15.0.3"
-    monaco-editor: "npm:>=0.56.0 <0.59.0"
-    monaco-graphql: "npm:^2.0.1"
-    prettier: "npm:^3.10.1"
-    react-compiler-runtime: "npm:^1.0.0"
-    set-value: "npm:^4.1.0"
-    zustand: "npm:^5"
-  peerDependencies:
-    graphql: ^16.11.0 || ^17.0.0
-    react: ^18 || ^19
-    react-dom: ^18 || ^19
-  checksum: 10/89fdd686fdb3e571a46af7f0e332a1fbd01fe21349d54d65234d57943924c939d2f2da051c18810fa53dd967fd761612e83a1b103dc9bf7167fcb69d596db523
-  languageName: node
-  linkType: hard
-
 "@graphiql/react@npm:^1.2.0":
   version: 1.2.0
   resolution: "@graphiql/react@npm:1.2.0"
@@ -1892,7 +1863,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@inmanta/web-console-feature-graphiql@workspace:packages/features/graphiql"
   dependencies:
-    "@graphiql/react": "npm:^1.1.0"
+    "@graphiql/react": "npm:^1.2.0"
     "@graphiql/toolkit": "npm:^1.0.1"
     "@inmanta/web-console-core": "workspace:^"
     "@inmanta/web-console-test-utils": "workspace:^"
