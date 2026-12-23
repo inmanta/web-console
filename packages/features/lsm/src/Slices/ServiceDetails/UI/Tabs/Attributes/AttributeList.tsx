@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { Breadcrumb, BreadcrumbItem, Divider, DrawerHead, Flex } from "@patternfly/react-core";
+import { Breadcrumb, BreadcrumbItem, Button, Divider, DrawerHead } from "@patternfly/react-core";
 import { AngleLeftIcon } from "@patternfly/react-icons";
 import { InnerScrollContainer, Table, Tbody, Td, Tr } from "@patternfly/react-table";
 import styled from "styled-components";
@@ -157,11 +157,10 @@ export const AttributeList: React.FC<Props> = ({
                 tabIndex={isBackRowTabStop ? 0 : -1}
                 aria-label={words("catalog.attributes.backTo")(parentLevelName)}
               >
-                <Td colSpan={3}>
-                  <Flex gap={{ default: "gapSm" }} alignItems={{ default: "alignItemsCenter" }}>
-                    <AngleLeftIcon />
+                <Td colSpan={2}>
+                  <Button variant="link" isInline icon={<AngleLeftIcon />} tabIndex={-1}>
                     {parentLevelName}
-                  </Flex>
+                  </Button>
                 </Td>
               </Tr>
             )}

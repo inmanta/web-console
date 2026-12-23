@@ -62,7 +62,7 @@ export const AttributeDetails: React.FC<Props> = ({
         />
       </Flex>
     </DrawerHead>
-    <Divider />
+    <Divider inset={{ default: "insetMd" }} />
     <DrawerPanelBody>
       <Content component="p">
         {item.model.description || words("catalog.attributes.description.empty")}

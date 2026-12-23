@@ -1,7 +1,8 @@
 import React from "react";
-import { Truncate } from "@patternfly/react-core";
+import { Flex, Truncate } from "@patternfly/react-core";
 import { AngleRightIcon } from "@patternfly/react-icons";
 import { Td, Tr } from "@patternfly/react-table";
+import styled from "styled-components";
 import { getAttributeListItemType } from "./helpers";
 import type { AttributeListItem } from "./types";
 
@@ -37,13 +38,25 @@ export const AttributeListRow: React.FC<Props> = ({ ref, item, isSelected, onCli
     <Td width={60}>
       <Truncate content={item.model.name} tabIndex={-1} />
     </Td>
-    <Td colSpan={item.kind === "EmbeddedEntity" ? 1 : 2} style={{ textAlign: "end" }}>
-      <Truncate content={getAttributeListItemType(item)} tabIndex={-1} />
+    <Td>
+      <TypeFlex
+        justifyContent={{ default: "justifyContentFlexEnd" }}
+        alignItems={{ default: "alignItemsCenter" }}
+        flexWrap={{ default: "nowrap" }}
+        gap={{ default: "gapSm" }}
+      >
+        <Truncate content={getAttributeListItemType(item)} tabIndex={-1} />
+        {item.kind === "EmbeddedEntity" && <AngleRightIcon />}
+      </TypeFlex>
     </Td>
-    {item.kind === "EmbeddedEntity" && (
-      <Td modifier="fitContent">
-        <AngleRightIcon />
-      </Td>
-    )}
   </Tr>
 );
+
+/**
+ * Subtle text, aligned right. `Truncate` has a minimum width, so a short type also needs
+ * `text-align` to reach the right edge.
+ */
+const TypeFlex = styled(Flex)`
+  color: var(--pf-t--global--text--color--subtle);
+  text-align: end;
+`;
