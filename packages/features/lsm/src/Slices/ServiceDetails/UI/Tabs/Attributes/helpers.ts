@@ -80,7 +80,7 @@ export const getAttributeListItemType = (item: AttributeListItem): string => {
 
 /**
  * Formats how many entries an embedded entity or inter-service relation can have, in the model's
- * notation. Without an upper limit there is no maximum.
+ * notation. A missing `upper_limit` leaves the end open, e.g. `[0:]`.
  *
  * @example
  * formatArity({ lower_limit: 0, upper_limit: 1 }) // "[0:1]"

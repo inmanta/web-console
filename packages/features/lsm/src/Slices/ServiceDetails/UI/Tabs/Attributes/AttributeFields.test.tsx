@@ -86,10 +86,12 @@ describe("AttributeFields", () => {
   });
 
   describe("validation", () => {
-    it.each<["enum?" | "enum[]", string]>([
-      ["enum?", "One of on, off"],
+    it.each<["enum" | "enum?" | "enum[]" | "enum[]?", string]>([
+      ["enum", "One of on, off"],
+      ["enum?", "enum?: One of on, off"],
       ["enum[]", "Any of on, off"],
-    ])("shows the options of %s as '%s', without help", (validation_type, shownOptions) => {
+      ["enum[]?", "enum[]?: Any of on, off"],
+    ])("shows the options of %s as '%s', with help", async (validation_type, shownOptions) => {
       setupAttribute({
         ...attribute,
         validation_type,
@@ -99,9 +101,10 @@ describe("AttributeFields", () => {
       expect(getDescription(words("catalog.attributes.validation")).textContent).toEqual(
         shownOptions
       );
-      expect(
-        screen.queryByRole("button", { name: words("catalog.attributes.validation") })
-      ).not.toBeInTheDocument();
+
+      const help = await openHelp(words("catalog.attributes.validation"));
+
+      expect(within(help).getByText(words("catalog.attributes.validation.help"))).toBeVisible();
     });
 
     it.each`
