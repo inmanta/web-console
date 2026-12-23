@@ -81,8 +81,8 @@ export const useCanvasHistory = ({
   );
 
   /**
-   * Moves the last step of one list to the other: the canvas goes back to that step's snapshot,
-   * and the other list gets a snapshot of the canvas as it was.
+   * Takes the last step off one list and puts the canvas back to its snapshot. The other list gets
+   * a new step with a snapshot of the canvas from before the restore.
    */
   const restore = useCallback(
     (from: { current: Step[] }, to: { current: Step[] }) => {
@@ -116,61 +116,4 @@ export const useCanvasHistory = ({
     () => ({ ...status, record, undo, redo, clear }),
     [status, record, undo, redo, clear]
   );
-};
-
-/**
- * Whether the key press is undo: Ctrl+Z, or Cmd+Z on a Mac.
- */
-const isUndoKey = (event: KeyboardEvent) =>
-  (event.ctrlKey || event.metaKey) &&
-  !event.altKey &&
-  !event.shiftKey &&
-  event.key.toLowerCase() === "z";
-
-/**
- * Whether the key press is redo: Ctrl+Shift+Z or Ctrl+Y, or the same with Cmd on a Mac.
- */
-const isRedoKey = (event: KeyboardEvent) =>
-  (event.ctrlKey || event.metaKey) &&
-  !event.altKey &&
-  ((event.shiftKey && event.key.toLowerCase() === "z") ||
-    (!event.shiftKey && event.key.toLowerCase() === "y"));
-
-/**
- * Whether the key press belongs to the element it happened in: a text field undoes its own
- * typing, and an open menu or dialog keeps its keys.
- */
-const isHandledByTarget = (target: EventTarget | null) =>
-  target instanceof HTMLElement &&
-  (target instanceof HTMLInputElement ||
-    target instanceof HTMLTextAreaElement ||
-    target instanceof HTMLSelectElement ||
-    target.isContentEditable ||
-    !!target.closest("[role='menu'], [role='dialog']"));
-
-/**
- * Undoes and redoes the canvas changes with the keyboard anywhere on the page, except in a text
- * field, a menu or a dialog.
- *
- * @param history - The canvas history
- */
-export const useHistoryShortcuts = ({ undo, redo }: Pick<CanvasHistory, "undo" | "redo">) => {
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || isHandledByTarget(event.target)) {
-        return;
-      }
-      if (isUndoKey(event)) {
-        event.preventDefault();
-        undo();
-      } else if (isRedoKey(event)) {
-        event.preventDefault();
-        redo();
-      }
-    };
-
-    document.addEventListener("keydown", onKeyDown);
-
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [undo, redo]);
 };

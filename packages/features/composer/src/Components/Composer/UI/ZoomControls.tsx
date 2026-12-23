@@ -124,7 +124,7 @@ export const ZoomControls: React.FC = () => {
           aria="none"
         >
           <Button
-            className="toolbar-control"
+            className="toolbar-control history-control"
             variant="control"
             icon={<UndoIcon />}
             onClick={history.undo}
@@ -139,7 +139,7 @@ export const ZoomControls: React.FC = () => {
           aria="none"
         >
           <Button
-            className="toolbar-control"
+            className="toolbar-control history-control"
             variant="control"
             icon={<RedoIcon />}
             onClick={history.redo}
@@ -236,7 +236,7 @@ export const ZoomControls: React.FC = () => {
         <span className="toolbar-divider" aria-hidden />
         <Tooltip content={words("instanceComposer.zoomHandler.zoomOut")} aria="none">
           <Button
-            className="toolbar-control zoom-step"
+            className="toolbar-control"
             variant="control"
             icon={<MinusIcon />}
             onClick={() => handleZoom(-0.1)}
@@ -261,7 +261,7 @@ export const ZoomControls: React.FC = () => {
         </output>
         <Tooltip content={words("instanceComposer.zoomHandler.zoomIn")} aria="none">
           <Button
-            className="toolbar-control zoom-step"
+            className="toolbar-control"
             variant="control"
             icon={<PlusIcon />}
             onClick={() => handleZoom(0.1)}

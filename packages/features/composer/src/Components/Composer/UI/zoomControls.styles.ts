@@ -61,8 +61,8 @@ export const ZoomControlsContainer = styled.div`
  * The strip of the canvas the toolbar sits in: between the palette and the details panel, so the
  * toolbar never overlaps them. The toolbar fits its controls to the strip's width (a container
  * query), so a narrow canvas drops the slider first, then the dividers and the Arrange label,
- * then the zoom percentage, then the zoom buttons. The strip itself lets clicks through to the
- * canvas.
+ * then the zoom percentage, then the Undo and Redo buttons, which have their shortcuts. The strip
+ * itself lets clicks through to the canvas.
  */
 export const ZoomControlsStrip = styled.div`
   position: absolute;
@@ -102,7 +102,7 @@ export const ZoomControlsStrip = styled.div`
   }
 
   @container zoom-strip (max-width: 20.5rem) {
-    .zoom-step {
+    .history-control {
       display: none;
     }
   }

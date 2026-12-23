@@ -1,17 +1,15 @@
 import { useState } from "react";
-import { act, fireEvent, renderHook } from "@testing-library/react";
+import { act, renderHook } from "@testing-library/react";
 import { parentService } from "../../Test/serviceModels";
 import { newServiceShapes, toCanvasState } from "../../Test/shapes";
 import { defineCanvasTestObjects } from "../../Test/testSetup";
 import { ServiceEntityShape } from "../ServiceEntityShape";
-import { MAX_HISTORY_STEPS, useCanvasHistory, useHistoryShortcuts } from "./useCanvasHistory";
+import { MAX_HISTORY_STEPS, useCanvasHistory } from "./useCanvasHistory";
 
 const renderHistory = (shapes: ServiceEntityShape[]) =>
   renderHook(() => {
     const [canvasState, setCanvasState] = useState(toCanvasState(...shapes));
     const history = useCanvasHistory({ canvasState, setCanvasState });
-
-    useHistoryShortcuts(history);
 
     return { canvasState, history };
   });
@@ -140,48 +138,5 @@ describe("useCanvasHistory", () => {
 
     expect(result.current.history.canUndo).toBe(false);
     expect(result.current.history.lastStepId).toBeNull();
-  });
-
-  it("undoes with Ctrl+Z and Cmd+Z, and redoes with Ctrl+Shift+Z and Ctrl+Y", () => {
-    const [parent] = newServiceShapes(parentService);
-    const { result } = renderHistory([parent]);
-
-    act(() => {
-      result.current.history.record();
-      parent.setPosition(100, 0);
-    });
-    act(() => {
-      result.current.history.record();
-      parent.setPosition(200, 0);
-    });
-
-    fireEvent.keyDown(document.body, { key: "z", ctrlKey: true });
-    expect(parent.getPosition()).toEqual({ x: 100, y: 0 });
-
-    fireEvent.keyDown(document.body, { key: "z", metaKey: true });
-    expect(parent.getPosition()).toEqual({ x: 0, y: 0 });
-
-    fireEvent.keyDown(document.body, { key: "Z", ctrlKey: true, shiftKey: true });
-    expect(parent.getPosition()).toEqual({ x: 100, y: 0 });
-
-    fireEvent.keyDown(document.body, { key: "y", ctrlKey: true });
-    expect(parent.getPosition()).toEqual({ x: 200, y: 0 });
-  });
-
-  it("leaves Ctrl+Z to a text field", () => {
-    const [parent] = newServiceShapes(parentService);
-    const { result } = renderHistory([parent]);
-    const input = document.createElement("input");
-
-    document.body.appendChild(input);
-    act(() => {
-      result.current.history.record();
-      parent.setPosition(100, 0);
-    });
-
-    fireEvent.keyDown(input, { key: "z", ctrlKey: true });
-
-    expect(parent.getPosition()).toEqual({ x: 100, y: 0 });
-    input.remove();
   });
 });

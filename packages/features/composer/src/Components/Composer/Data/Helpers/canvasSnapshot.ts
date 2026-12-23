@@ -2,7 +2,7 @@ import { InstanceAttributeModel } from "@inmanta/web-console-core";
 import { Point, ServiceEntityShape } from "../ServiceEntityShape";
 
 /**
- * What a shape's canvas changes can change. The rest of a shape is set when it is created.
+ * The parts of a shape that canvas changes write. The rest is fixed when the shape is created.
  */
 interface ShapeState {
   serviceModel: ServiceEntityShape["serviceModel"];

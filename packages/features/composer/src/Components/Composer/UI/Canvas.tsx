@@ -77,7 +77,7 @@ export const Canvas: React.FC = () => {
   const {
     canvasState,
     canvasActions,
-    history: { record },
+    history: { record, restoreCount },
     editable,
     activeShape,
     setActiveShape,
@@ -91,7 +91,8 @@ export const Canvas: React.FC = () => {
   const addPaletteItem = useAddPaletteItem();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [nodes, setNodes] = useState<EntityNodeType[]>([]);
-  const isDragging = useRef(false);
+  // The drag being recorded, by the restoreCount it was recorded at
+  const recordedDrag = useRef<number | null>(null);
 
   const { layoutAxis, onCardDragged } = useLayoutAxis(canvasState);
   const [hoveredEdgeId, setHoveredEdgeId] = useState<string | null>(null);
@@ -175,17 +176,20 @@ export const Canvas: React.FC = () => {
 
   // Moving or measuring a card writes straight to its shape. Neither changes the order,
   // so the canvasState map stays the same and the order items aren't recomputed. A move is one
-  // step of the history: a whole drag, or one press of an arrow key.
+  // step of the history: a whole drag, or one press of an arrow key. An undo during a drag puts the
+  // card back, so the rest of the drag is a new step.
   const onNodesChange = useCallback(
     (changeset: NodeChangeset<EntityNodeType>) => {
       const changes = changeset.toArray();
       const moves = changes.filter((change) => change.type === "position" && change.position);
 
       if (moves.length > 0) {
-        if (!isDragging.current) {
+        if (recordedDrag.current !== restoreCount) {
           record();
         }
-        isDragging.current = moves.some((move) => move.type === "position" && move.dragging);
+        const isDragging = moves.some((move) => move.type === "position" && move.dragging);
+
+        recordedDrag.current = isDragging ? restoreCount : null;
       }
 
       changes.forEach((change) => {
@@ -220,7 +224,7 @@ export const Canvas: React.FC = () => {
 
       setNodes((current) => changesToApply.applyTo(current));
     },
-    [canvasState, activeShape, setActiveShape, onCardDragged, record]
+    [canvasState, activeShape, setActiveShape, onCardDragged, record, restoreCount]
   );
 
   const selectEdge = useCallback(

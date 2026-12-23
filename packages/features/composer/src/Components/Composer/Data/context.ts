@@ -102,8 +102,8 @@ export interface CanvasHistory {
   lastStepId: number | null;
 
   /**
-   * How many times undo or redo changed the canvas, so what holds a copy of a shape's state, like
-   * the attribute form, can load it again.
+   * Counts the undos and redos. What copies a shape's state, like the attribute form, loads that
+   * state again when it changes.
    */
   restoreCount: number;
 }

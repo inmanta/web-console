@@ -1,4 +1,4 @@
-import React, { useCallback, useContext, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AlertVariant, FlexItem, Form } from "@patternfly/react-core";
 import { v4 as uuidv4 } from "uuid";
 import { Field, InstanceAttributeModel, words } from "@inmanta/web-console-core";
@@ -14,6 +14,9 @@ import { AppAlert } from "@inmanta/web-console-ui/Components/AppAlert";
 import { FieldInput } from "@inmanta/web-console-ui/Components/FieldInputs";
 import { ServiceEntityShape } from "../Data/ServiceEntityShape";
 import { ComposerContext } from "../Data/context";
+
+/** The kinds of fields that are typed in, so each change is a key press. */
+const TYPED_FIELD_KINDS = new Set<Field["kind"]>(["Text", "Textarea", "Unit"]);
 
 interface Props {
   activeShape: ServiceEntityShape;
@@ -35,6 +38,7 @@ interface Props {
  */
 export const EntityForm: React.FC<Props> = ({ activeShape, isDisabled }) => {
   const { canvasState, setCanvasState, history } = useContext(ComposerContext);
+  const { record, restoreCount } = history;
   const [formState, setFormState] = useState<InstanceAttributeModel>({});
   const [fields, setFields] = useState<Field[] | null>(null);
   const [originalState, setOriginalState] = useState<InstanceAttributeModel>({});
@@ -64,8 +68,11 @@ export const EntityForm: React.FC<Props> = ({ activeShape, isDisabled }) => {
       setIsDirty(true);
     }
 
-    // Typing on in the same field joins the step of its first change.
-    history.record(`attributes:${activeShape.id}:${path}`);
+    // Merges further typing in the same text field into one undo step.
+    const field = fields.find((candidate) => candidate.name === path);
+    const isTyping = !!field && TYPED_FIELD_KINDS.has(field.kind);
+
+    record(isTyping ? `attributes:${activeShape.id}:${path}` : undefined);
 
     if (multi) {
       setFormState((prev) => {
@@ -147,6 +154,18 @@ export const EntityForm: React.FC<Props> = ({ activeShape, isDisabled }) => {
       createFieldsAndState();
     }
   }, [activeShape.id, currentShapeId, createFieldsAndState]);
+
+  // Loads the shape's attributes again after an undo or redo, keeping the fields as they are.
+  const loadedRestoreCount = useRef(restoreCount);
+
+  useEffect(() => {
+    if (loadedRestoreCount.current === restoreCount || !fields) {
+      return;
+    }
+    loadedRestoreCount.current = restoreCount;
+    setFormState({ ...createFormState(fields), ...activeShape.getSanitizedAttributes() });
+    setIsDirty(false);
+  }, [restoreCount, fields, activeShape]);
 
   // Auto-saves only while the active shape is the initialized one: onSave can already see the
   // new activeShape while formState and isDirty still hold the previous shape's values.

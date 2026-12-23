@@ -57,6 +57,30 @@ describe("Undo and redo on the canvas", () => {
     expect(redoButton()).not.toHaveAttribute("aria-disabled", "true");
   });
 
+  it("undoes a move with the arrow keys one press at a time", async () => {
+    const [parent, settings] = newServiceShapes(parentService);
+
+    setup([parent, settings], parent.id);
+    await focusCard("entity-parent-service");
+
+    const card = screen
+      .getByTestId("entity-parent-service")
+      .closest(".react-flow__node") as HTMLElement;
+    const start = card.style.transform;
+
+    await userEvent.keyboard("{ArrowRight}");
+    const moved = card.style.transform;
+
+    await userEvent.keyboard("{ArrowRight}");
+    expect(card.style.transform).not.toBe(moved);
+
+    await userEvent.click(undoButton());
+    expect(card.style.transform).toBe(moved);
+
+    await userEvent.click(undoButton());
+    expect(card.style.transform).toBe(start);
+  });
+
   it("undoes the typing in a field at once, and shows it in the form", async () => {
     const [parent, settings] = newServiceShapes(parentService);
 
