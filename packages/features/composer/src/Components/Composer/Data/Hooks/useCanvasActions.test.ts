@@ -5,6 +5,7 @@ import { defineCanvasTestObjects } from "../../Test/testSetup";
 import { createRelationsDictionary, RelationsDictionary } from "../Helpers";
 import { ServiceEntityShape } from "../ServiceEntityShape";
 import { useCanvasActions } from "./useCanvasActions";
+import { useCanvasHistory } from "./useCanvasHistory";
 
 const relation: InterServiceRelation = {
   name: "database",
@@ -60,14 +61,17 @@ const renderCanvasActions = (
     const [canvasState, setCanvasState] = useState(
       new Map(shapes.map((shape) => [shape.id, shape]))
     );
+    const history = useCanvasHistory({ canvasState, setCanvasState });
 
     return {
       canvasState,
+      history,
       actions: useCanvasActions({
         canvasState,
         setCanvasState,
         relationsDictionary: dictionary,
         serviceCatalog: [appModel, databaseModel],
+        record: history.record,
       }),
     };
   });
@@ -102,6 +106,25 @@ describe("useCanvasActions", () => {
 
       expect(app.connections.has("DatabaseService")).toBe(false);
       expect(app.getOrderItem(result.current.canvasState)?.attributes?.database).toBeUndefined();
+    });
+
+    it("puts the shape and its connections back on undo, and takes them off again on redo", () => {
+      const database = createShape("db-1", databaseModel, false);
+      const app = createShape("app-1", appModel, true);
+      const { result } = renderCanvasActions([app, database]);
+
+      act(() => result.current.actions.connectShapes(app, database));
+      act(() => result.current.actions.removeShape(database));
+      act(() => result.current.history.undo());
+
+      expect(result.current.canvasState.get("db-1")).toBe(database);
+      expect(app.connections.get("DatabaseService")).toEqual(["db-1"]);
+      expect(app.getOrderItem(result.current.canvasState)?.attributes?.database).toBe("db-1");
+
+      act(() => result.current.history.redo());
+
+      expect(result.current.canvasState.has("db-1")).toBe(false);
+      expect(app.connections.has("DatabaseService")).toBe(false);
     });
   });
 
@@ -168,6 +191,32 @@ describe("useCanvasActions", () => {
 
       expect(database.isMarkedForDeletion).toBe(true);
       expect(app.getOrderItem(result.current.canvasState)?.attributes?.database).toBe("db-2");
+    });
+
+    it("is undone step by step, and records nothing when it changes nothing", () => {
+      const database = createShape("db-1", databaseModel, false);
+      const otherDatabase = createShape("db-2", databaseModel, false);
+      const app = createShape("app-1", appModel, true);
+      const { result } = renderCanvasActions([app, database, otherDatabase]);
+
+      act(() => result.current.actions.connectShapes(app, database));
+      act(() => result.current.actions.markShapeForDeletion(database, true));
+      act(() => result.current.actions.connectShapes(app, otherDatabase));
+      const lastStepId = result.current.history.lastStepId;
+
+      act(() => result.current.actions.markShapeForDeletion(database, false));
+      expect(result.current.history.lastStepId).toBe(lastStepId);
+
+      act(() => result.current.history.undo());
+      expect(app.connections.get("DatabaseService")).toEqual(["db-1"]);
+      expect(database.isMarkedForDeletion).toBe(true);
+
+      act(() => result.current.history.undo());
+      expect(database.isMarkedForDeletion).toBe(false);
+
+      act(() => result.current.history.undo());
+      expect(app.connections.has("DatabaseService")).toBe(false);
+      expect(result.current.history.canUndo).toBe(false);
     });
   });
 });

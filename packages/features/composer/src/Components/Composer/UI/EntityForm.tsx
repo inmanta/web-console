@@ -34,7 +34,7 @@ interface Props {
  * @returns {React.FC<Props>} The EntityForm component.
  */
 export const EntityForm: React.FC<Props> = ({ activeShape, isDisabled }) => {
-  const { canvasState, setCanvasState } = useContext(ComposerContext);
+  const { canvasState, setCanvasState, history } = useContext(ComposerContext);
   const [formState, setFormState] = useState<InstanceAttributeModel>({});
   const [fields, setFields] = useState<Field[] | null>(null);
   const [originalState, setOriginalState] = useState<InstanceAttributeModel>({});
@@ -63,6 +63,9 @@ export const EntityForm: React.FC<Props> = ({ activeShape, isDisabled }) => {
     if (!isDirty) {
       setIsDirty(true);
     }
+
+    // Typing on in the same field joins the step of its first change.
+    history.record(`attributes:${activeShape.id}:${path}`);
 
     if (multi) {
       setFormState((prev) => {

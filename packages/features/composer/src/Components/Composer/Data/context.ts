@@ -35,11 +35,13 @@ export type PaletteItem =
  *
  * - React only sees a change when the map is replaced. A change to what the cards show or to the
  *   order (connections, attributes, layers, a layout) is followed by a new map: through one of these
- *   actions, `refresh()` after changing a shape in place, or `setCanvasState` (EntityForm). Each new
+ *   actions, `applyChange()` to change shapes in place, or `setCanvasState` (EntityForm). Each new
  *   map derives the cards again (Canvas) and recomputes the order items (useServiceOrderItems).
  * - Moving or measuring a card is written to its shape without a new map (Canvas' onNodesChange).
  *   React Flow already shows the change and the order doesn't depend on it, so a pointer move
  *   doesn't derive every card and order item again.
+ * - Every change can be undone: the actions record the canvas in the history before they change
+ *   it, and so do the moves and the attribute edits (CanvasHistory).
  *
  * Keep the shapes mutable as a whole: copying some of them on a change would leave the other
  * shapes and the cards holding the old objects.
@@ -67,8 +69,43 @@ export interface CanvasActions {
   /** Disconnects two shapes, if their relation allows it. */
   disconnectShapes: (source: ServiceEntityShape, target: ServiceEntityShape) => void;
 
-  /** Re-renders the canvas after shapes were changed in place (positions, layers). */
-  refresh: () => void;
+  /**
+   * Changes shapes in place, such as their positions or layers, as one step of the history, and
+   * re-renders the canvas.
+   *
+   * @returns The id of the step
+   */
+  applyChange: (change: () => void) => number;
+}
+
+/**
+ * The undo and redo history of the canvas changes (useCanvasHistory).
+ */
+export interface CanvasHistory {
+  /**
+   * Records the canvas as it is now, as the step undo goes back to: call it right before a change.
+   * A change with the same `mergeKey` as the step before it joins that step, so typing in one
+   * field is undone at once.
+   *
+   * @returns The id of the step
+   */
+  record: (mergeKey?: string) => number;
+  undo: () => void;
+  redo: () => void;
+
+  /** Forgets every step, for a canvas that starts over. */
+  clear: () => void;
+  canUndo: boolean;
+  canRedo: boolean;
+
+  /** The id of the step undo goes back to, if any. */
+  lastStepId: number | null;
+
+  /**
+   * How many times undo or redo changed the canvas, so what holds a copy of a shape's state, like
+   * the attribute form, can load it again.
+   */
+  restoreCount: number;
 }
 
 /**
@@ -79,6 +116,7 @@ interface ComposerContextInterface {
   canvasState: Map<string, ServiceEntityShape>;
   setCanvasState: Dispatch<SetStateAction<Map<string, ServiceEntityShape>>>;
   canvasActions: CanvasActions;
+  history: CanvasHistory;
   activeShape: ServiceEntityShape | null;
   setActiveShape: (shape: ServiceEntityShape | null) => void;
 
@@ -122,7 +160,17 @@ export const composerContext: ComposerContextInterface = {
     markShapeForDeletion: noop,
     connectShapes: noop,
     disconnectShapes: noop,
-    refresh: noop,
+    applyChange: () => 0,
+  },
+  history: {
+    record: () => 0,
+    undo: noop,
+    redo: noop,
+    clear: noop,
+    canUndo: false,
+    canRedo: false,
+    lastStepId: null,
+    restoreCount: 0,
   },
   activeShape: null,
   setActiveShape: noop,

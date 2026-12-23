@@ -37,7 +37,7 @@ import { entityColors } from "./entityColors";
  * only be viewed.
  */
 export const RightSidebar: React.FC = () => {
-  const { mainService, activeShape, editable } = useContext(ComposerContext);
+  const { mainService, activeShape, editable, history } = useContext(ComposerContext);
   // Stores the viewed set with the shape it belongs to, so a new selection starts on its editable
   // set (null) without first rendering the previous card's choice.
   const [viewedSetState, setViewedSetState] = useState<{
@@ -115,6 +115,8 @@ export const RightSidebar: React.FC = () => {
       )}
       {activeShape && editable && showsEditableSet && (
         <EntityForm
+          // Loads the attributes again after an undo or redo
+          key={history.restoreCount}
           activeShape={activeShape}
           isDisabled={isReadOnlyShape(activeShape) || activeShape.isMarkedForDeletion}
         />

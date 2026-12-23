@@ -1,0 +1,6 @@
+description: The Instance Composer can undo and redo canvas changes, such as removed cards, links, moves, layouts and attribute edits, with Ctrl+Z and Ctrl+Shift+Z or the toolbar's Undo and Redo buttons.
+issue-nr: 8039
+change-type: minor
+destination-branches: [master, iso9]
+sections:
+  feature: "{{description}}"

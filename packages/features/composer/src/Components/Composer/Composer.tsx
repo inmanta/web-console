@@ -6,7 +6,13 @@ import {
   useGetInventoryList,
 } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
 import { createRelationsDictionary, RelationsDictionary } from "./Data/Helpers";
-import { useCanvasActions, useComposerInitialization, useServiceOrderItems } from "./Data/Hooks";
+import {
+  useCanvasActions,
+  useCanvasHistory,
+  useComposerInitialization,
+  useHistoryShortcuts,
+  useServiceOrderItems,
+} from "./Data/Hooks";
 import { ServiceEntityShape } from "./Data/ServiceEntityShape";
 import { ComposerContext, composerContext, PaletteItem } from "./Data/context";
 import { ComposerContainer, Canvas, LeftSidebar, RightSidebar } from "./UI";
@@ -61,12 +67,25 @@ export const Composer: React.FC<Props> = ({
     }
   }, [isInventoryRequested, refetchInventoryQuery]);
 
+  const history = useCanvasHistory({ canvasState, setCanvasState });
+  const { clear: clearHistory } = history;
+
+  useHistoryShortcuts(history);
+
+  const initializeCanvasState = useCallback(
+    (initialState: Map<string, ServiceEntityShape>) => {
+      clearHistory();
+      setCanvasState(initialState);
+    },
+    [clearHistory]
+  );
+
   useComposerInitialization({
     serviceCatalog,
     mainService,
     relationsDictionary,
     instance,
-    onCanvasStateInitialized: setCanvasState,
+    onCanvasStateInitialized: initializeCanvasState,
   });
 
   const canvasActions = useCanvasActions({
@@ -74,6 +93,7 @@ export const Composer: React.FC<Props> = ({
     setCanvasState,
     relationsDictionary,
     serviceCatalog,
+    record: history.record,
   });
 
   const { serviceOrderItems, hasValidationErrors } = useServiceOrderItems({
@@ -101,6 +121,7 @@ export const Composer: React.FC<Props> = ({
       canvasState: canvasState,
       setCanvasState: setCanvasState,
       canvasActions: canvasActions,
+      history: history,
       activeShape: activeShape,
       setActiveShape: setActiveShape,
       draggedItemRef: draggedItemRef,
@@ -119,6 +140,7 @@ export const Composer: React.FC<Props> = ({
       editable,
       canvasState,
       canvasActions,
+      history,
       activeShape,
       setActiveShape,
       serviceOrderItems,

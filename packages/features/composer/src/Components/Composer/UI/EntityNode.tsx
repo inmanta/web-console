@@ -91,19 +91,16 @@ export const EntityNode: React.FC<NodeProps<EntityNodeType>> = ({ id, data, sele
     ? words("instanceComposer.card.toolbar.expandLayers")
     : words("instanceComposer.card.toolbar.collapseLayers");
 
-  const toggleLayers = () => {
-    if (shape.isLayersCollapsed) {
-      expandLayers(canvasState, shape);
-    } else {
-      collapseLayers(canvasState, shape);
-    }
-    canvasActions.refresh();
-  };
+  const toggleLayers = () =>
+    canvasActions.applyChange(() => {
+      if (shape.isLayersCollapsed) {
+        expandLayers(canvasState, shape);
+      } else {
+        collapseLayers(canvasState, shape);
+      }
+    });
 
-  const expandAll = () => {
-    expandAllLayers(canvasState, shape);
-    canvasActions.refresh();
-  };
+  const expandAll = () => canvasActions.applyChange(() => expandAllLayers(canvasState, shape));
 
   const messagesId = `entity-${id}-problems`;
   const showsProblems = validationMessages.length > 0 && !shape.isMarkedForDeletion;

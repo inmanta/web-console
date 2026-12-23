@@ -61,7 +61,8 @@ export const ZoomControlsContainer = styled.div`
  * The strip of the canvas the toolbar sits in: between the palette and the details panel, so the
  * toolbar never overlaps them. The toolbar fits its controls to the strip's width (a container
  * query), so a narrow canvas drops the slider first, then the dividers and the Arrange label,
- * then the zoom percentage. The strip itself lets clicks through to the canvas.
+ * then the zoom percentage, then the zoom buttons. The strip itself lets clicks through to the
+ * canvas.
  */
 export const ZoomControlsStrip = styled.div`
   position: absolute;
@@ -75,14 +76,15 @@ export const ZoomControlsStrip = styled.div`
   container: zoom-strip / inline-size;
   z-index: 10;
 
-  // Breakpoints sit just above the toolbar's width at each step (about 30.5, 23 and 17rem).
-  @container zoom-strip (max-width: 31rem) {
+  // Breakpoints sit just above the toolbar's width at each step plus the strip's padding (about 36,
+  // 29, 22 and 19rem).
+  @container zoom-strip (max-width: 37.5rem) {
     .zoom-slider {
       display: none;
     }
   }
 
-  @container zoom-strip (max-width: 23.5rem) {
+  @container zoom-strip (max-width: 30rem) {
     .arrange-label,
     .toolbar-divider {
       display: none;
@@ -93,8 +95,14 @@ export const ZoomControlsStrip = styled.div`
     }
   }
 
-  @container zoom-strip (max-width: 17.5rem) {
+  @container zoom-strip (max-width: 23.5rem) {
     .zoom-percentage {
+      display: none;
+    }
+  }
+
+  @container zoom-strip (max-width: 20.5rem) {
+    .zoom-step {
       display: none;
     }
   }

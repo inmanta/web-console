@@ -77,6 +77,7 @@ export const Canvas: React.FC = () => {
   const {
     canvasState,
     canvasActions,
+    history: { record },
     editable,
     activeShape,
     setActiveShape,
@@ -90,6 +91,7 @@ export const Canvas: React.FC = () => {
   const addPaletteItem = useAddPaletteItem();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [nodes, setNodes] = useState<EntityNodeType[]>([]);
+  const isDragging = useRef(false);
 
   const { layoutAxis, onCardDragged } = useLayoutAxis(canvasState);
   const [hoveredEdgeId, setHoveredEdgeId] = useState<string | null>(null);
@@ -172,10 +174,19 @@ export const Canvas: React.FC = () => {
   );
 
   // Moving or measuring a card writes straight to its shape. Neither changes the order,
-  // so the canvasState map stays the same and the order items aren't recomputed.
+  // so the canvasState map stays the same and the order items aren't recomputed. A move is one
+  // step of the history: a whole drag, or one press of an arrow key.
   const onNodesChange = useCallback(
     (changeset: NodeChangeset<EntityNodeType>) => {
       const changes = changeset.toArray();
+      const moves = changes.filter((change) => change.type === "position" && change.position);
+
+      if (moves.length > 0) {
+        if (!isDragging.current) {
+          record();
+        }
+        isDragging.current = moves.some((move) => move.type === "position" && move.dragging);
+      }
 
       changes.forEach((change) => {
         if (change.type === "position" && change.position) {
@@ -209,7 +220,7 @@ export const Canvas: React.FC = () => {
 
       setNodes((current) => changesToApply.applyTo(current));
     },
-    [canvasState, activeShape, setActiveShape, onCardDragged]
+    [canvasState, activeShape, setActiveShape, onCardDragged, record]
   );
 
   const selectEdge = useCallback(

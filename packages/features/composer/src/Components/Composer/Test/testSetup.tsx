@@ -8,7 +8,7 @@ import {
 } from "@inmanta/web-console-core";
 import { Inventories } from "@inmanta/web-console-core/Queries/Slices/ServiceInstance";
 import { createRelationsDictionary } from "../Data/Helpers";
-import { useCanvasActions } from "../Data/Hooks";
+import { useCanvasActions, useCanvasHistory, useHistoryShortcuts } from "../Data/Hooks";
 import { ServiceEntityShape } from "../Data/ServiceEntityShape";
 import { ComposerContext, composerContext, PaletteItem } from "../Data/context";
 import { serviceCatalog as defaultCatalog } from "./serviceModels";
@@ -38,7 +38,7 @@ interface Props {
 
 /**
  * The composer's context for its component tests, like the Composer provides it, without the
- * queries: the canvas state, the selection and the real canvas actions, and React Flow.
+ * queries: the canvas state, the selection, the real canvas actions and history, and React Flow.
  */
 export const ComposerTestProvider: React.FC<Props> = ({
   shapes = new Map(),
@@ -60,11 +60,16 @@ export const ComposerTestProvider: React.FC<Props> = ({
   const [canvasState, setCanvasState] = useState(shapes);
   const [activeShapeId, setActiveShapeId] = useState(initialActiveShapeId ?? null);
   const draggedItemRef = useRef<PaletteItem | null>(null);
+  const history = useCanvasHistory({ canvasState, setCanvasState });
+
+  useHistoryShortcuts(history);
+
   const canvasActions = useCanvasActions({
     canvasState,
     setCanvasState,
     relationsDictionary,
     serviceCatalog,
+    record: history.record,
   });
   const activeShape = (activeShapeId && canvasState.get(activeShapeId)) || null;
   const setActiveShape = useCallback(
@@ -84,6 +89,7 @@ export const ComposerTestProvider: React.FC<Props> = ({
     canvasState,
     setCanvasState,
     canvasActions,
+    history,
     activeShape,
     setActiveShape,
     draggedItemRef,
