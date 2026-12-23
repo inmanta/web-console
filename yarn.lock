@@ -1679,6 +1679,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@graphql-typed-document-node/core@npm:^3.3.0":
+  version: 3.3.0
+  resolution: "@graphql-typed-document-node/core@npm:3.3.0"
+  peerDependencies:
+    graphql: ^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
+  checksum: 10/2859b9523d16954a0bc6d6437a2984e3a4da3517ffb3322a6ce292bec1a8af31a88e184f0cad2efa76e6b025789768720bb6813db477080a425c293cf4221432
+  languageName: node
+  linkType: hard
+
 "@headlessui/react@npm:^2.2":
   version: 2.2.9
   resolution: "@headlessui/react@npm:2.2.9"
@@ -1797,7 +1806,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@inmanta/web-console-core@workspace:packages/core"
   dependencies:
-    "@graphql-typed-document-node/core": "npm:^3.2.0"
+    "@graphql-typed-document-node/core": "npm:^3.3.0"
     "@inmanta/web-console-test-utils": "workspace:^"
     "@patternfly/react-core": "npm:^6.7.0"
     "@tanstack/react-query": "npm:^5.108.8"
