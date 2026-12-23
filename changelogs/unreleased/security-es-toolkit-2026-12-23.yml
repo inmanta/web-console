@@ -1,0 +1,6 @@
+change-type: patch
+description: Patch security vulnerability in transitive dependency (es-toolkit 1.54.0, GHSA-mc5p-3gj7-h877)
+destination-branches:
+- master
+- iso9
+sections: {}
