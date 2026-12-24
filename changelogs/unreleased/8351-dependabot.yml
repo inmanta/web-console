@@ -1,0 +1,6 @@
+change-type: patch
+description: 'Build(deps): bump markdown-it from 15.1.1 to 15.2.0 in the markdown-it
+    group'
+destination-branches:
+- master
+sections: {}
