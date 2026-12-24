@@ -1,0 +1,5 @@
+change-type: patch
+description: 'Build(deps-dev): bump @module-federation/vite from 1.26.0 to 1.26.2'
+destination-branches:
+- master
+sections: {}
