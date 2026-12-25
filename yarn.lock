@@ -2103,7 +2103,7 @@ __metadata:
     eslint: "npm:^10.2.1"
     eslint-import-resolver-typescript: "npm:^4.4.6"
     eslint-plugin-import: "npm:^2.32.0"
-    eslint-plugin-jest-dom: "npm:^5.12.1"
+    eslint-plugin-jest-dom: "npm:^5.12.4"
     eslint-plugin-react: "npm:^7.37.5"
     eslint-plugin-react-hooks: "npm:^7.1.1"
     eslint-plugin-testing-library: "npm:^7.16.3"
@@ -7643,9 +7643,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-jest-dom@npm:^5.12.1":
-  version: 5.12.1
-  resolution: "eslint-plugin-jest-dom@npm:5.12.1"
+"eslint-plugin-jest-dom@npm:^5.12.4":
+  version: 5.12.4
+  resolution: "eslint-plugin-jest-dom@npm:5.12.4"
   dependencies:
     requireindex: "npm:^1.2.0"
   peerDependencies:
@@ -7654,7 +7654,7 @@ __metadata:
   peerDependenciesMeta:
     "@testing-library/dom":
       optional: true
-  checksum: 10/b3ed8b97317b341849b184ffcf275850e6b3c80f0ad5f61fd4e12c48c517bf646ffa4882993c1ce5e30d324b0fdb9f80991e8674adc7983f904d8ad32a87fc80
+  checksum: 10/bc49212f7582821591b45418e02ba6606b6e2a39b165affdf804dbc2f55be209a8cb4dd5ac58b9e1a8b73f565ac226a26d278f644544dbd71e0f4baba9456eb2
   languageName: node
   linkType: hard
 
