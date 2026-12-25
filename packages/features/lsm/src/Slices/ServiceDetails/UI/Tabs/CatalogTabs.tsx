@@ -1,9 +1,9 @@
 import React from "react";
-import { Tabs, Tab, TabContentBody } from "@patternfly/react-core";
+import { Tabs, Tab } from "@patternfly/react-core";
 import { ServiceModel } from "@inmanta/web-console-core";
 import { useUrlStateWithString } from "@inmanta/web-console-core/Common";
 import { stickyTabsStyle } from "@inmanta/web-console-ui/Components/IconTabs";
-import { AttributeTable } from "./AttributeTable";
+import { AttributesTab } from "./Attributes/AttributesTab";
 import { CallbacksView } from "./Callbacks";
 import { Config } from "./Config";
 import { Details } from "./Details";
@@ -35,14 +35,10 @@ export const CatalogTabs: React.FunctionComponent<Props> = ({ service }) => {
         <Details instanceSummary={service.instance_summary} states={service.lifecycle.states} />
       </Tab>
       <Tab eventKey="attributes" title="Attributes">
-        <TabContentBody hasPadding>
-          <AttributeTable service={service} />
-        </TabContentBody>
+        <AttributesTab key={service.name} service={service} />
       </Tab>
       <Tab eventKey="lifecycle_states" title="Lifecycle States">
-        <TabContentBody hasPadding>
-          <LifecycleTable lifecycle={service.lifecycle} />
-        </TabContentBody>
+        <LifecycleTable lifecycle={service.lifecycle} />
       </Tab>
       <Tab eventKey="config" title="Config">
         <Config serviceName={service.name} />

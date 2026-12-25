@@ -84,7 +84,6 @@ export const uiMessages = {
 
   "copy.feedback": "Copied to clipboard",
   "attributes.emptyString": "empty string",
-  "attribute.value.copy": "Copy full value to clipboard",
   "empty.title": "There is nothing here",
   "empty.filtered.title": "No results found",
   "empty.filtered.message":
@@ -167,7 +166,6 @@ export const uiMessages = {
   "catalog.update.tooltip": "Update project and export service definition",
   "catalog.API.tooltip": "Catalog API",
   "catalog.callbacks.add": "Add",
-  "catalog.table.modifier": "Modifier",
 
   "environment.halt.process": "Halting environment",
   "environment.halt.tooltip": "Operations in this environment are halted",

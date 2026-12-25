@@ -1,15 +1,10 @@
 import React, { useMemo } from "react";
-import {
-  Drawer,
-  DrawerContent,
-  DrawerContentBody,
-  DrawerPanelContent,
-  Panel,
-} from "@patternfly/react-core";
+import { DrawerContentBody } from "@patternfly/react-core";
 import styled from "styled-components";
 import { RouteKind, words } from "@inmanta/web-console-core";
 import { useUrlStateWithString } from "@inmanta/web-console-core/Common";
 import { EmptyView } from "@inmanta/web-console-ui/Components/EmptyView";
+import { ListDetailPanel } from "@inmanta/web-console-ui/Components/ListDetailPanel";
 import { DiffPane } from "./DiffPane";
 import { DiffPaneSkeleton } from "./DiffPaneSkeleton";
 import { ResourceList } from "./ResourceList";
@@ -74,60 +69,38 @@ export const ResourceListWithDiffPane: React.FC<Props> = ({
   );
 
   return (
-    <OutlinedPanel variant="bordered">
-      <Drawer isStatic isExpanded>
-        <DrawerContent
-          panelContent={
-            <DrawerPanelContent isResizable defaultSize="65%" minSize="400px">
-              {listedItems ? (
-                <DiffPane
-                  item={listedItems[selectedIndex]}
-                  previousResourceId={listedItems[selectedIndex - 1]?.id ?? null}
-                  nextResourceId={listedItems[selectedIndex + 1]?.id ?? null}
-                  onSelect={setSelectedResourceId}
-                  fromLabel={fromLabel}
-                  toLabel={toLabel}
-                />
-              ) : (
-                <DiffPaneSkeleton />
-              )}
-            </DrawerPanelContent>
-          }
-        >
-          <ResourceListDrawerContentBody>
-            {groups && listedItems ? (
-              <ResourceList
-                groups={groups}
-                listedItems={listedItems}
-                selectedIndex={selectedIndex}
-                onSelect={setSelectedResourceId}
-              />
-            ) : (
-              <ResourceListSkeleton />
-            )}
-          </ResourceListDrawerContentBody>
-        </DrawerContent>
-      </Drawer>
-    </OutlinedPanel>
+    <ListDetailPanel
+      list={
+        <ResourceListDrawerContentBody>
+          {groups && listedItems ? (
+            <ResourceList
+              groups={groups}
+              listedItems={listedItems}
+              selectedIndex={selectedIndex}
+              onSelect={setSelectedResourceId}
+            />
+          ) : (
+            <ResourceListSkeleton />
+          )}
+        </ResourceListDrawerContentBody>
+      }
+      details={
+        listedItems ? (
+          <DiffPane
+            item={listedItems[selectedIndex]}
+            previousResourceId={listedItems[selectedIndex - 1]?.id ?? null}
+            nextResourceId={listedItems[selectedIndex + 1]?.id ?? null}
+            onSelect={setSelectedResourceId}
+            fromLabel={fromLabel}
+            toLabel={toLabel}
+          />
+        ) : (
+          <DiffPaneSkeleton />
+        )
+      }
+    />
   );
 };
-
-/**
- * The bordered panel at the height its parent gives it, with its border drawn above the layers of
- * the drawer, whose backgrounds would hide it, and the corners of the list and pane clipped to its
- * rounded corners.
- *
- * @note This raises PatternFly's `.pf-v6-c-panel::before` border, so check it on a PatternFly
- * major upgrade.
- */
-const OutlinedPanel = styled(Panel)`
-  height: 100%;
-  overflow: hidden;
-
-  &::before {
-    z-index: var(--pf-t--global--z-index--md);
-  }
-`;
 
 /**
  * `min-height: 0` overrides the flex item's `min-height: auto`, so the body shrinks to the drawer
