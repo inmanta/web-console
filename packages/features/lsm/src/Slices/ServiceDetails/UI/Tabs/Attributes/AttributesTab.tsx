@@ -79,6 +79,7 @@ export const AttributesTab: React.FC<Props> = ({ service }) => {
           item={selectedItem}
           previousPath={listedItems[selectedIndex - 1]?.path ?? null}
           nextPath={listedItems[selectedIndex + 1]?.path ?? null}
+          isStrictModifierEnforcement={service.strict_modifier_enforcement ?? false}
           onSelect={setSelectedPath}
           onOpenRelatedService={(serviceName) =>
             navigateTo("ServiceDetails", { service: serviceName }, `?env=${service.environment}`)

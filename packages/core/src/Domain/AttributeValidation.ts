@@ -4,7 +4,7 @@ export type AttributeValidation =
   EnumValidation | NoValidation | StringValidation | IntValidation | IpValidation;
 
 interface EnumValidation {
-  validation_type: "enum" | "enum?";
+  validation_type: "enum" | "enum?" | "enum[]" | "enum[]?";
   validation_parameters: {
     names: Record<string, string | ParsedNumber>;
     value: string;

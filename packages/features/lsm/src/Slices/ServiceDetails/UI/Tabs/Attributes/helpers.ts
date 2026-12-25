@@ -1,6 +1,7 @@
+import { words } from "@inmanta/web-console-core";
 import type { EmbeddedEntity, ServiceModel } from "@inmanta/web-console-core";
 import { ATTRIBUTE_PATH_SEPARATOR } from "./types";
-import type { AttributeListItem } from "./types";
+import type { ArityLimits, AttributeListItem } from "./types";
 
 /**
  * Creates the items of the attribute list for an entity and, right after each embedded entity, the
@@ -75,4 +76,36 @@ export const getAttributeListItemType = (item: AttributeListItem): string => {
     case "InterServiceRelation":
       return item.model.entity_type;
   }
+};
+
+/**
+ * Formats how many entries an embedded entity or inter-service relation can have, in the model's
+ * notation. A missing `upper_limit` leaves the end open, e.g. `[0:]`.
+ *
+ * @example
+ * formatArity({ lower_limit: 0, upper_limit: 1 }) // "[0:1]"
+ */
+export const formatArity = ({ lower_limit, upper_limit }: ArityLimits): string =>
+  lower_limit === upper_limit ? `[${lower_limit}]` : `[${lower_limit}:${upper_limit ?? ""}]`;
+
+/**
+ * Formats how many entries an embedded entity or inter-service relation can have, in words.
+ *
+ * @example
+ * formatArityInWords({ lower_limit: 0, upper_limit: null }) // "0 or more"
+ */
+export const formatArityInWords = ({ lower_limit, upper_limit }: ArityLimits): string => {
+  if (upper_limit === null || upper_limit === undefined) {
+    return words("catalog.attributes.arity.orMore")(lower_limit);
+  }
+
+  if (lower_limit === upper_limit) {
+    return words("catalog.attributes.arity.exactly")(lower_limit);
+  }
+
+  if (lower_limit === 0 && upper_limit === 1) {
+    return words("catalog.attributes.arity.optional");
+  }
+
+  return words("catalog.attributes.arity.between")(lower_limit, upper_limit);
 };

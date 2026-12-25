@@ -94,7 +94,7 @@ describe("AttributesTab", () => {
     await expectNoAxeViolations();
   });
 
-  it("shows an attribute's description, type and modifier", async () => {
+  it("shows an attribute's description, type, modifier and default value", async () => {
     const [attribute] = service.attributes;
 
     setup();
@@ -106,11 +106,31 @@ describe("AttributesTab", () => {
     expect(screen.getAllByRole("term").map((term) => term.textContent)).toEqual([
       words("type"),
       words("catalog.attributes.modifier"),
+      words("catalog.attributes.defaultValue"),
     ]);
     expect(screen.getAllByRole("definition").map((definition) => definition.textContent)).toEqual([
       attribute.type,
       attribute.modifier,
+      JSON.stringify(attribute.default_value),
     ]);
+  });
+
+  it("opens a key attribute of an embedded entity in the list", async () => {
+    const [keyAttribute] = embeddedEntity.attributes;
+
+    setup(
+      {
+        ...service,
+        embedded_entities: [{ ...embeddedEntity, key_attributes: [keyAttribute.name] }],
+      },
+      embeddedEntity.name
+    );
+
+    await userEvent.click(screen.getByRole("button", { name: keyAttribute.name }));
+
+    expect(getListedNames()).toEqual(sortedEmbeddedEntityNames);
+    expect(getRow(keyAttribute.name)).toHaveAttribute("aria-selected", "true");
+    expect(getPanelTitle()).toHaveTextContent(keyAttribute.name);
   });
 
   it("says so when an item has no description in the model", () => {

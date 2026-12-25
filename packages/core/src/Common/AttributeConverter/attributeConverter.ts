@@ -5,6 +5,7 @@ import {
   InstanceAttributeModel,
   ServiceInstanceModel,
 } from "@inmanta/web-console-core";
+import { JsonValue } from "@inmanta/web-console-core/Language";
 
 export type InputType = TextInputTypes | "bool" | "dict";
 
@@ -20,15 +21,8 @@ export interface AttributeInputConverter {
   getFormDefaultValue(
     inputType: InputType,
     defaultValueSet: boolean,
-    defaultValue:
-      string | null | boolean | string[] | { [x: string]: string | null | boolean | string[] }
-  ):
-    | string
-    | null
-    | boolean
-    | string[]
-    | { [x: string]: string | null | boolean | string[] }
-    | undefined;
+    defaultValue: JsonValue
+  ): JsonValue;
 
   /**
    * Updates to an instance should be applied (compared) to the candidate attribute set, if it's not empty,
