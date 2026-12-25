@@ -1,5 +1,17 @@
 import { words } from "@inmanta/web-console-core";
-import type { EmbeddedEntity, ServiceModel } from "@inmanta/web-console-core";
+import type {
+  AttributeModel,
+  EmbeddedEntity,
+  EntityAnnotations,
+  FormTabDefinition,
+  ServiceModel,
+} from "@inmanta/web-console-core";
+import {
+  isBaseUnit,
+  isNumericAttributeType,
+  resolveUnitField,
+} from "@inmanta/web-console-core/Domain/Unit";
+import { resolveFormTabs } from "@inmanta/web-console-core/FormState";
 import { ATTRIBUTE_PATH_SEPARATOR } from "./types";
 import type { ArityLimits, AttributeListItem } from "./types";
 
@@ -108,4 +120,132 @@ export const formatArityInWords = ({ lower_limit, upper_limit }: ArityLimits): s
   }
 
   return words("catalog.attributes.arity.between")(lower_limit, upper_limit);
+};
+
+/**
+ * Gets the form tab that a list item's `web_tab` annotation puts it on. Only the top-level items of a
+ * service with valid `web_tabs` go on a tab; any other item gets undefined.
+ */
+export const getFormTab = (
+  item: AttributeListItem,
+  entityAnnotations: EntityAnnotations | undefined
+): FormTabDefinition | undefined => {
+  const formTabs = resolveFormTabs(entityAnnotations, []);
+
+  if (item.parentPath !== "" || formTabs.kind !== "tabs") {
+    return undefined;
+  }
+
+  return formTabs.groups.find(({ tab }) => tab.key === item.model.attribute_annotations?.web_tab)
+    ?.tab;
+};
+
+/**
+ * Gets the explanation of an annotation key on a list item: what the web console does with it, or
+ * why it has no effect. A key the web console doesn't use gets null.
+ */
+export const getAnnotationHelp = (
+  annotationKey: string,
+  item: AttributeListItem,
+  entityAnnotations: EntityAnnotations | undefined
+): string | null => {
+  switch (annotationKey) {
+    case "web_tab":
+      return getWebTabHelp(item, entityAnnotations);
+    case "web_presentation":
+    case "web_unit":
+    case "web_unit_scales":
+    case "web_unit_display":
+      return item.kind === "Attribute" ? getUnitHelp(annotationKey, item.model) : null;
+    default:
+      return null;
+  }
+};
+
+const getWebTabHelp = (
+  item: AttributeListItem,
+  entityAnnotations: EntityAnnotations | undefined
+): string => {
+  if (item.parentPath !== "") {
+    return words("catalog.attributes.web_tab.help.embeddedEntity");
+  }
+
+  if (item.model.modifier === "r") {
+    return words("catalog.attributes.annotations.help.notInForms");
+  }
+
+  const isEmbeddedEntity = item.kind === "EmbeddedEntity";
+
+  switch (resolveFormTabs(entityAnnotations, []).kind) {
+    case "untabbed":
+      return words("catalog.attributes.web_tab.help.noWebTabs");
+    case "error":
+      return words("catalog.attributes.web_tab.help.invalidWebTabs");
+    case "tabs":
+      return getFormTab(item, entityAnnotations) === undefined
+        ? words("catalog.attributes.web_tab.help.unknownKey")
+        : words("catalog.attributes.web_tab.help.tab")({
+            isEmbeddedEntity,
+            isInEditForm: isEmbeddedEntity || item.model.modifier === "rw+",
+          });
+  }
+};
+
+const getUnitHelp = (
+  annotationKey: "web_presentation" | "web_unit" | "web_unit_scales" | "web_unit_display",
+  attribute: AttributeModel
+): string | null => {
+  const resolvedUnit = resolveUnitField(attribute);
+
+  if (resolvedUnit === null) {
+    return null;
+  }
+
+  if (!resolvedUnit.ok) {
+    return getUnresolvedUnitHelp(attribute);
+  }
+
+  const { kind, apiUnit, scales, displayUnit } = resolvedUnit.config;
+  const isInForms = attribute.modifier !== "r";
+
+  switch (annotationKey) {
+    case "web_presentation":
+      return isInForms
+        ? words("catalog.attributes.unit.help.web_presentation")
+        : words("catalog.attributes.unit.help.web_presentation.notInForms");
+    case "web_unit":
+      return isInForms
+        ? words("catalog.attributes.unit.help.web_unit")
+        : words("catalog.attributes.unit.help.web_unit.notInForms");
+    case "web_unit_scales":
+      if (kind === "duration") {
+        return words("catalog.attributes.unit.help.web_unit_scales.duration");
+      }
+
+      if (!isBaseUnit(kind, apiUnit)) {
+        return words("catalog.attributes.unit.help.web_unit_scales.notBaseUnit")(apiUnit);
+      }
+
+      return scales === attribute.attribute_annotations?.web_unit_scales
+        ? words("catalog.attributes.unit.help.web_unit_scales")
+        : words("catalog.attributes.unit.help.web_unit_scales.unknown");
+    case "web_unit_display":
+      if (!isInForms) {
+        return words("catalog.attributes.annotations.help.notInForms");
+      }
+
+      return displayUnit === attribute.attribute_annotations?.web_unit_display
+        ? words("catalog.attributes.unit.help.web_unit_display")(displayUnit)
+        : words("catalog.attributes.unit.help.web_unit_display.notOffered")(apiUnit);
+  }
+};
+
+const getUnresolvedUnitHelp = (attribute: AttributeModel): string => {
+  if (!isNumericAttributeType(attribute.type)) {
+    return words("catalog.attributes.unit.help.notNumeric");
+  }
+
+  return attribute.attribute_annotations?.web_unit
+    ? words("catalog.attributes.unit.help.unknownWebUnit")
+    : words("catalog.attributes.unit.help.missingWebUnit");
 };

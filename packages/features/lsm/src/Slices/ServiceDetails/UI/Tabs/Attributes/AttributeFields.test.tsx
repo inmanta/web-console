@@ -78,6 +78,32 @@ describe("AttributeFields", () => {
       );
     });
 
+    it("shows the default value of a unit attribute in a readable unit, with the raw number in a tooltip", async () => {
+      setupAttribute({
+        ...attribute,
+        type: "int",
+        default_value: 2147483648,
+        default_value_set: true,
+        attribute_annotations: { web_presentation: "unit", web_unit: "B" },
+      });
+
+      await userEvent.hover(screen.getByText("2 GiB"));
+
+      expect(await screen.findByRole("tooltip")).toHaveTextContent("2147483648 B");
+    });
+
+    it("shows the default value of an attribute with an unknown unit as sent", () => {
+      setupAttribute({
+        ...attribute,
+        type: "int",
+        default_value: 100,
+        default_value_set: true,
+        attribute_annotations: { web_presentation: "unit", web_unit: "parsecs" },
+      });
+
+      expect(getDescription(words("catalog.attributes.defaultValue")).textContent).toEqual("100");
+    });
+
     it("is left out when the model sets none", () => {
       setupAttribute({ ...attribute, default_value: null, default_value_set: false });
 

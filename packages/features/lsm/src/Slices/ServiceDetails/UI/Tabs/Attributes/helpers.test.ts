@@ -1,5 +1,15 @@
+import { words } from "@inmanta/web-console-core";
+import type { AttributeAnnotations } from "@inmanta/web-console-core";
 import { Service } from "@inmanta/web-console-test-utils";
-import { createAttributeListItems, formatArity, formatArityInWords, getPathSteps } from "./helpers";
+import {
+  createAttributeListItems,
+  formatArity,
+  formatArityInWords,
+  getAnnotationHelp,
+  getFormTab,
+  getPathSteps,
+} from "./helpers";
+import type { AttributeListItem } from "./types";
 
 const service = Service.nestedEditable;
 const [embeddedEntity] = service.embedded_entities;
@@ -63,4 +73,105 @@ describe("formatArity and formatArityInWords", () => {
       expect(formatArityInWords({ lower_limit, upper_limit })).toEqual(arityInWords);
     }
   );
+});
+
+const createAnnotatedAttributeItem = (
+  annotations: AttributeAnnotations,
+  { type = "int", modifier = "rw+", parentPath = "" } = {}
+): AttributeListItem => ({
+  kind: "Attribute",
+  path: nestedAttribute.name,
+  parentPath,
+  model: {
+    ...nestedAttribute,
+    type,
+    modifier,
+    validation_type: null,
+    validation_parameters: null,
+    attribute_annotations: annotations,
+  },
+});
+
+describe("web_tab", () => {
+  const { entityAnnotations, general, network } = Service.FormTabs;
+  const embeddedEntityItem: AttributeListItem = {
+    kind: "EmbeddedEntity",
+    path: embeddedEntity.name,
+    parentPath: "",
+    model: {
+      ...embeddedEntity,
+      modifier: "rw",
+      attribute_annotations: { web_tab: network.key },
+    },
+  };
+  const topLevelItem = createAnnotatedAttributeItem({ web_tab: network.key });
+  const rwItem = createAnnotatedAttributeItem({ web_tab: network.key }, { modifier: "rw" });
+  const rItem = createAnnotatedAttributeItem({ web_tab: network.key }, { modifier: "r" });
+  const nestedItem = createAnnotatedAttributeItem(
+    { web_tab: network.key },
+    { parentPath: embeddedEntity.name }
+  );
+  const unknownTabItem = createAnnotatedAttributeItem({ web_tab: "unknown" });
+
+  it.each`
+    situation                          | item                  | serviceAnnotations                  | formTab      | help
+    ${"an rw+ attribute"}              | ${topLevelItem}       | ${entityAnnotations}                | ${network}   | ${words("catalog.attributes.web_tab.help.tab")({ isEmbeddedEntity: false, isInEditForm: true })}
+    ${"an rw attribute"}               | ${rwItem}             | ${entityAnnotations}                | ${network}   | ${words("catalog.attributes.web_tab.help.tab")({ isEmbeddedEntity: false, isInEditForm: false })}
+    ${"an r attribute"}                | ${rItem}              | ${entityAnnotations}                | ${network}   | ${words("catalog.attributes.annotations.help.notInForms")}
+    ${"an rw embedded entity"}         | ${embeddedEntityItem} | ${entityAnnotations}                | ${network}   | ${words("catalog.attributes.web_tab.help.tab")({ isEmbeddedEntity: true, isInEditForm: true })}
+    ${"an attribute of an entity"}     | ${nestedItem}         | ${entityAnnotations}                | ${undefined} | ${words("catalog.attributes.web_tab.help.embeddedEntity")}
+    ${"an unknown tab"}                | ${unknownTabItem}     | ${entityAnnotations}                | ${undefined} | ${words("catalog.attributes.web_tab.help.unknownKey")}
+    ${"a service without web_tabs"}    | ${topLevelItem}       | ${undefined}                        | ${undefined} | ${words("catalog.attributes.web_tab.help.noWebTabs")}
+    ${"web_tabs with a duplicate key"} | ${topLevelItem}       | ${{ web_tabs: [general, general] }} | ${undefined} | ${words("catalog.attributes.web_tab.help.invalidWebTabs")}
+  `("resolves and explains $situation", ({ item, serviceAnnotations, formTab, help }) => {
+    expect(getFormTab(item, serviceAnnotations)).toEqual(formTab);
+    expect(getAnnotationHelp("web_tab", item, serviceAnnotations)).toEqual(help);
+  });
+});
+
+describe("unit annotations", () => {
+  it.each`
+    annotationKey         | type        | unitAnnotations                                 | help
+    ${"web_presentation"} | ${"int"}    | ${{ web_unit: "B" }}                            | ${words("catalog.attributes.unit.help.web_presentation")}
+    ${"web_unit"}         | ${"float"}  | ${{ web_unit: "B" }}                            | ${words("catalog.attributes.unit.help.web_unit")}
+    ${"web_unit"}         | ${"int"}    | ${{ web_unit: "parsecs" }}                      | ${words("catalog.attributes.unit.help.unknownWebUnit")}
+    ${"web_presentation"} | ${"int"}    | ${{}}                                           | ${words("catalog.attributes.unit.help.missingWebUnit")}
+    ${"web_unit"}         | ${"string"} | ${{ web_unit: "B" }}                            | ${words("catalog.attributes.unit.help.notNumeric")}
+    ${"web_unit_scales"}  | ${"int"}    | ${{ web_unit: "B", web_unit_scales: "iec" }}    | ${words("catalog.attributes.unit.help.web_unit_scales")}
+    ${"web_unit_scales"}  | ${"int"}    | ${{ web_unit: "B", web_unit_scales: "binary" }} | ${words("catalog.attributes.unit.help.web_unit_scales.unknown")}
+    ${"web_unit_scales"}  | ${"int"}    | ${{ web_unit: "MiB", web_unit_scales: "iec" }}  | ${words("catalog.attributes.unit.help.web_unit_scales.notBaseUnit")("MiB")}
+    ${"web_unit_scales"}  | ${"int"}    | ${{ web_unit: "s", web_unit_scales: "metric" }} | ${words("catalog.attributes.unit.help.web_unit_scales.duration")}
+    ${"web_unit_display"} | ${"int"}    | ${{ web_unit: "B", web_unit_display: "GB" }}    | ${words("catalog.attributes.unit.help.web_unit_display")("GB")}
+    ${"web_unit_display"} | ${"int"}    | ${{ web_unit: "MiB", web_unit_display: "GB" }}  | ${words("catalog.attributes.unit.help.web_unit_display.notOffered")("MiB")}
+  `(
+    "explains $annotationKey of $unitAnnotations on type $type",
+    ({ annotationKey, type, unitAnnotations, help }) => {
+      const item = createAnnotatedAttributeItem(
+        { web_presentation: "unit", ...unitAnnotations },
+        { type }
+      );
+
+      expect(getAnnotationHelp(annotationKey, item, undefined)).toEqual(help);
+    }
+  );
+
+  it.each`
+    annotationKey         | help
+    ${"web_presentation"} | ${words("catalog.attributes.unit.help.web_presentation.notInForms")}
+    ${"web_unit"}         | ${words("catalog.attributes.unit.help.web_unit.notInForms")}
+    ${"web_unit_display"} | ${words("catalog.attributes.annotations.help.notInForms")}
+  `("explains $annotationKey of an r attribute without the forms", ({ annotationKey, help }) => {
+    const item = createAnnotatedAttributeItem(
+      { web_presentation: "unit", web_unit: "B", web_unit_display: "GB" },
+      { modifier: "r" }
+    );
+
+    expect(getAnnotationHelp(annotationKey, item, undefined)).toEqual(help);
+  });
+
+  it("doesn't explain the unit keys of an attribute without web_presentation", () => {
+    const item = createAnnotatedAttributeItem({ web_unit: "B" });
+
+    expect(getAnnotationHelp("web_unit", item, undefined)).toBeNull();
+  });
 });
