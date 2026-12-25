@@ -11,25 +11,33 @@ import {
   revealDirectChildren,
 } from "../Helpers";
 import { ServiceEntityShape } from "../ServiceEntityShape";
-import { CanvasActions } from "../context";
+import { CanvasActions, CanvasHistory } from "../context";
 
 interface UseCanvasActionsParams {
   canvasState: Map<string, ServiceEntityShape>;
   setCanvasState: Dispatch<SetStateAction<Map<string, ServiceEntityShape>>>;
   relationsDictionary: RelationsDictionary;
   serviceCatalog: ServiceModel[];
+
+  /** Records the canvas before each change, so it can be undone. */
+  record: CanvasHistory["record"];
+
+  /** Runs a change in place and records it, if it changed the canvas. */
+  track: CanvasHistory["track"];
 }
 
 /**
  * Hook for the changes to the shapes on the canvas.
  * The shapes are changed in place; a new canvasState map then re-renders the canvas and
- * recomputes the order items.
+ * recomputes the order items. Each change is recorded in the history first.
  */
 export const useCanvasActions = ({
   canvasState,
   setCanvasState,
   relationsDictionary,
   serviceCatalog,
+  record,
+  track,
 }: UseCanvasActionsParams): CanvasActions =>
   useMemo(() => {
     const refresh = () => setCanvasState((prev) => new Map(prev));
@@ -41,7 +49,18 @@ export const useCanvasActions = ({
     const syncEmbeddedEntityModels = () =>
       canvasState.forEach((shape) => shape.syncEmbeddedEntityModels(canvasState));
 
+    const applyChange: CanvasActions["applyChange"] = (change) => {
+      const stepId = track(change);
+
+      if (stepId !== null) {
+        refresh();
+      }
+
+      return stepId;
+    };
+
     const addShapes: CanvasActions["addShapes"] = (shapes) => {
+      record();
       setCanvasState((prev) => new Map([...prev, ...shapes]));
     };
 
@@ -79,6 +98,7 @@ export const useCanvasActions = ({
       const removedShapes = withEmbeddedEntities(shape);
       const removedIds = new Set(removedShapes.map((removed) => removed.id));
 
+      record();
       removedShapes.forEach((removed) => {
         revealDirectChildren(canvasState, removed);
       });
@@ -114,6 +134,7 @@ export const useCanvasActions = ({
       if (!marked && !canUndoDelete(shape, canvasState, relationsDictionary, serviceCatalog)) {
         return;
       }
+      record();
       withEmbeddedEntities(shape).forEach((markedShape) => {
         markedShape.isMarkedForDeletion = marked;
       });
@@ -125,6 +146,7 @@ export const useCanvasActions = ({
       if (!checkIfConnectionIsAllowed(source, target, relationsDictionary, canvasState)) {
         return;
       }
+      record();
       addConnectionsBetweenShapes(source, target);
       syncEmbeddedEntityModels();
       refresh();
@@ -134,6 +156,7 @@ export const useCanvasActions = ({
       if (!canRemoveConnection(source, target, canvasState, relationsDictionary, serviceCatalog)) {
         return;
       }
+      record();
       removeConnectionsBetweenShapes(source, target);
       refresh();
     };
@@ -144,6 +167,6 @@ export const useCanvasActions = ({
       markShapeForDeletion,
       connectShapes,
       disconnectShapes,
-      refresh,
+      applyChange,
     };
-  }, [canvasState, setCanvasState, relationsDictionary, serviceCatalog]);
+  }, [canvasState, setCanvasState, relationsDictionary, serviceCatalog, record, track]);

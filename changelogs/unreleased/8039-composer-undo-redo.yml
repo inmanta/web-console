@@ -1,0 +1,6 @@
+description: Changes on the Instance Composer canvas can be undone and redone, with Ctrl+Z and Ctrl+Shift+Z or from the toolbar.
+issue-nr: 8039
+change-type: minor
+destination-branches: [master, iso9]
+sections:
+  feature: "{{description}}"

@@ -14,3 +14,4 @@ export * from "./relationsHelpers";
 export * from "./PositionTracker";
 export * from "./findTopRootInstance";
 export * from "./validationMessages";
+export * from "./canvasSnapshot";
