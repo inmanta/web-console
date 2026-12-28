@@ -1,6 +1,7 @@
 import type {
   AttributeModel,
   EmbeddedEntity,
+  FormTabDefinition,
   InterServiceRelation,
   RelationAttribute,
 } from "@inmanta/web-console-core";
@@ -22,15 +23,26 @@ interface AttributeListItemPaths {
  */
 export type AttributeListItem = AttributeListItemPaths &
   (
-    | { kind: "Attribute"; model: AttributeModel }
+    | {
+        kind: "Attribute";
+        model: AttributeModel;
+
+        /** Whether the entity the attribute belongs to has it in its `key_attributes`. */
+        isKeyAttribute: boolean;
+      }
     | { kind: "EmbeddedEntity"; model: EmbeddedEntity }
     | { kind: "InterServiceRelation"; model: InterServiceRelation }
   );
 
 /**
- * A row of the attribute list that shows an embedded entity, the only kind that opens a level.
+ * Rows of the attribute list that show together.
  */
-export type EmbeddedEntityListItem = Extract<AttributeListItem, { kind: "EmbeddedEntity" }>;
+export interface AttributeListGroup {
+  /** The form tab that heads the group, null for a group without a header. */
+  formTab: FormTabDefinition | null;
+
+  items: AttributeListItem[];
+}
 
 /**
  * How many entries an embedded entity or inter-service relation can have.

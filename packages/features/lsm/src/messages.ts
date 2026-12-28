@@ -228,6 +228,11 @@ export const lsmMessages = {
   "catalog.attributes.empty": "No attributes found for the service",
   "catalog.attributes.path": "Path to the listed attributes",
   "catalog.attributes.backTo": (levelName: string) => `Back to ${levelName}`,
+  "catalog.attributes.filter.placeholder": "Filter by attribute",
+  "catalog.attributes.filter.parentPath": (embeddedEntityNames: string[]) =>
+    `in ${embeddedEntityNames.join(" › ")}`,
+  "catalog.attributes.view.label": "View of the attributes",
+  "catalog.attributes.keyAttribute": "Key attribute",
   "catalog.attributes.description.empty": "No description in the model.",
   "catalog.attributes.listSeparator": ", ",
   "catalog.attributes.nameValueSeparator": ": ",

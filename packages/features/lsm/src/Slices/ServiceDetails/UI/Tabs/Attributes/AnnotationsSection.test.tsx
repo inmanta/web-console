@@ -29,6 +29,7 @@ const setup = (
         kind: "Attribute",
         path: attribute.name,
         parentPath: "",
+        isKeyAttribute: false,
         model: {
           ...attribute,
           type: "int",
