@@ -827,35 +827,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@graphiql/react@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "@graphiql/react@npm:1.1.0"
-  dependencies:
-    "@graphiql/toolkit": "npm:^1.0.1"
-    "@radix-ui/react-dialog": "npm:^1.1"
-    "@radix-ui/react-dropdown-menu": "npm:^2.1"
-    "@radix-ui/react-tooltip": "npm:^1.2"
-    "@radix-ui/react-visually-hidden": "npm:^1.2"
-    clsx: "npm:^2.1.1"
-    framer-motion: "npm:^14.14.0"
-    get-value: "npm:^4.1.0"
-    graphql-language-service: "npm:^6.0.1"
-    jsonc-parser: "npm:^3.3.1"
-    markdown-it: "npm:^15.0.3"
-    monaco-editor: "npm:>=0.56.0 <0.59.0"
-    monaco-graphql: "npm:^2.0.1"
-    prettier: "npm:^3.10.1"
-    react-compiler-runtime: "npm:^1.0.0"
-    set-value: "npm:^4.1.0"
-    zustand: "npm:^5"
-  peerDependencies:
-    graphql: ^16.11.0 || ^17.0.0
-    react: ^18 || ^19
-    react-dom: ^18 || ^19
-  checksum: 10/89fdd686fdb3e571a46af7f0e332a1fbd01fe21349d54d65234d57943924c939d2f2da051c18810fa53dd967fd761612e83a1b103dc9bf7167fcb69d596db523
-  languageName: node
-  linkType: hard
-
 "@graphiql/react@npm:^1.3.0":
   version: 1.3.0
   resolution: "@graphiql/react@npm:1.3.0"
@@ -882,22 +853,6 @@ __metadata:
     react: ^18 || ^19
     react-dom: ^18 || ^19
   checksum: 10/daf9803807a89f973e275bc45ae0e40a377a3f846d8f67e55382a11691705d3125b00751303df200ade2b5a98174d87984438095385d166fd8313a63cc247ecb
-  languageName: node
-  linkType: hard
-
-"@graphiql/toolkit@npm:^1.0.1":
-  version: 1.0.1
-  resolution: "@graphiql/toolkit@npm:1.0.1"
-  dependencies:
-    "@n1ru4l/push-pull-async-iterable-iterator": "npm:^3.1.0"
-    meros: "npm:^1.1.4"
-  peerDependencies:
-    graphql: ^16.11.0 || ^17.0.0
-    graphql-ws: ">= 4.5.0"
-  peerDependenciesMeta:
-    graphql-ws:
-      optional: true
-  checksum: 10/343933f5d42f2eeb21f1f80b1ae137b4a395bf1b9070fb3163534f697569c418f321f9d72b0b4f125d8b437677087eb7741651486fa02fe7139c4f14275f14ba
   languageName: node
   linkType: hard
 
@@ -1835,7 +1790,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@inmanta/web-console-feature-graphiql@workspace:packages/features/graphiql"
   dependencies:
-    "@graphiql/react": "npm:^1.1.0"
+    "@graphiql/react": "npm:^1.3.0"
     "@graphiql/toolkit": "npm:^1.1.0"
     "@inmanta/web-console-core": "workspace:^"
     "@inmanta/web-console-test-utils": "workspace:^"
