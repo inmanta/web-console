@@ -53,8 +53,8 @@ if (isIso) {
       });
 
       // Select an attribute and expect its validation as the API sends it
-      cy.get('[aria-label="Attributes"]')
-        .contains("td", /^vlan_id_r1$/)
+      cy.get('table[aria-label="Attributes"]')
+        .contains('[data-testid="attribute-name"]', /^vlan_id_r1$/)
         .click();
       cy.contains("dt", "Validation")
         .siblings("dd")
