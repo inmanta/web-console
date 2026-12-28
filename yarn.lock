@@ -1726,7 +1726,7 @@ __metadata:
     uuid: "npm:^14.0.3"
     vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
-    xml-formatter: "npm:^3.7.1"
+    xml-formatter: "npm:^3.8.1"
   languageName: unknown
   linkType: soft
 
@@ -13314,19 +13314,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"xml-formatter@npm:^3.7.1":
-  version: 3.7.1
-  resolution: "xml-formatter@npm:3.7.1"
+"xml-formatter@npm:^3.8.1":
+  version: 3.8.1
+  resolution: "xml-formatter@npm:3.8.1"
   dependencies:
-    xml-parser-xo: "npm:^4.1.5"
-  checksum: 10/3c1680d4ba561dd0fa76c7f0ef89fce912786eddff0c2b64bc616ffde8590a209cc90540f8b4c307cf5f07fb428219acfd0e6f0214e97c318a3aa73e61f7c832
+    xml-parser-xo: "npm:4.1.8"
+  checksum: 10/a9fbbb3e89208a72aba6160ecddf419058d0243e73a3e593cf47f028e25db11df5d6e35e55de856029fb9bcff8ca796bd15ac5c86c98174b727f9024a6e445ec
   languageName: node
   linkType: hard
 
-"xml-parser-xo@npm:^4.1.5":
-  version: 4.1.5
-  resolution: "xml-parser-xo@npm:4.1.5"
-  checksum: 10/0a6d24a2deb757e6595314f500cadd7d1fb2b06b92798a5bf4bdff05fc3b50815c20ec5bd101293602ca5a65f95453ec4a7320e364e060bf33ad8f0520e027a9
+"xml-parser-xo@npm:4.1.8":
+  version: 4.1.8
+  resolution: "xml-parser-xo@npm:4.1.8"
+  checksum: 10/39e731fc64ccada9e229d3ed3a84612a3d2714e3c6fb12cc53b22bbd4d2b8165e97d499b9dac99f9fae02ef49acda9473de9cdd93023046826447fc7a9b5559b
   languageName: node
   linkType: hard
 
