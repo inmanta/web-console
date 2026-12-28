@@ -37,8 +37,3 @@ export type EmbeddedEntityListItem = Extract<AttributeListItem, { kind: "Embedde
 export const SELECTED_ATTRIBUTE_LIST_ITEM_URL_STATE_KEY = "attribute";
 
 export const ATTRIBUTE_PATH_SEPARATOR = ".";
-
-/**
- * The height of the window below the tabs, so the list and the details scroll and the page doesn't.
- */
-export const ATTRIBUTES_PANEL_HEIGHT = "max(400px, calc(100vh - 312px))";

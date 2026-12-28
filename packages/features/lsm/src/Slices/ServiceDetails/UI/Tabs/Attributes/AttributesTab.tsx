@@ -8,7 +8,7 @@ import { ListDetailPanel } from "@inmanta/web-console-ui/Components/ListDetailPa
 import { AttributeDetails } from "./AttributeDetails";
 import { AttributeList } from "./AttributeList";
 import { createAttributeListItems } from "./helpers";
-import { ATTRIBUTES_PANEL_HEIGHT, SELECTED_ATTRIBUTE_LIST_ITEM_URL_STATE_KEY } from "./types";
+import { SELECTED_ATTRIBUTE_LIST_ITEM_URL_STATE_KEY } from "./types";
 
 interface Props {
   service: ServiceModel;
@@ -62,7 +62,6 @@ export const AttributesTab: React.FC<Props> = ({ service }) => {
 
   return (
     <ListDetailPanel
-      height={ATTRIBUTES_PANEL_HEIGHT}
       list={
         <AttributeList
           serviceName={service.name}

@@ -46,9 +46,9 @@ if (isIso) {
         ["vlan_id_r1", "int"],
         ["vlan_id_r2", "int"],
       ].forEach(([attributeName, attributeType]) => {
-        cy.get('[aria-label="Attributes"]')
-          .contains("td", new RegExp(`^${attributeName}$`))
-          .parent("tr")
+        cy.get('table[aria-label="Attributes"]')
+          .contains('[data-testid="attribute-name"]', new RegExp(`^${attributeName}$`))
+          .parents("tr")
           .should("contain", attributeType);
       });
 

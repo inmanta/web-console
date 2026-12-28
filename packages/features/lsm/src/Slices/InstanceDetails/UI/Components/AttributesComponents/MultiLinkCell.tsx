@@ -52,9 +52,8 @@ export const MultiLinkCell: React.FC<LinkCellProps> = ({ value, serviceName, onC
 };
 
 /**
- * This component is used to display a link to a service instance.
- * If the value is a comma-separated list of IDs, it will display a list of links.
- * Otherwise, it will display a single link.
+ * One link to a service instance: an `InstanceCellButton` when there is a service name and a value,
+ * otherwise a plain link button with the value.
  * @prop value - The value to display. (this is usually a string, but can also be an empty string or null)
  * @prop serviceName - The name of the service.
  * @prop onClick - The function to call when the link is clicked.

@@ -71,9 +71,8 @@ const getList = () => screen.getByRole("grid", { name: words("attributes") });
 
 const getListedNames = () =>
   within(getList())
-    .getAllByRole("row")
-    .filter((row) => row.getAttribute("aria-selected") !== null)
-    .map((row) => within(row).getAllByRole("cell")[0].textContent);
+    .getAllByTestId("attribute-name")
+    .map((name) => name.textContent);
 
 const getRow = (name: string) =>
   within(getList()).getByRole("row", { name: new RegExp(`^${name} `) });
