@@ -83,7 +83,7 @@ Every package declares whether it is OSS or ISO in its `package.json` (`"inmanta
 | `codegen`                         | generates the types of the GraphQL queries from the schema (see "GraphQL queries" in `docs/notes.md`)                                                                                                                 |
 | `codegen:watch`                   | runs `codegen` again on every change                                                                                                                                                                                  |
 | `codegen:schema`                  | pulls the GraphQL schema from a running orchestrator (default `http://localhost:8888`)                                                                                                                                |
-| `codegen:check`                   | pulls the schema, then fails when the generated types are stale                                                                                                                                                       |
+| `codegen:check`                   | fails when the generated types are stale for the committed schema                                                                                                                                                     |
 
 ### ENV Tokens and PAT
 
