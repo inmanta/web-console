@@ -98,8 +98,8 @@ for name in os.listdir(CHANGE_ENTRIES_PATH):
                                 try {
                                     timeout(time: 20, unit: 'MINUTES') {
                                         dir('web-console') {
-                                            sh '''yarn build:ci;
-                                            sh ./shell-scripts/clear-server.sh;
+                                            // Installs dist/ from the Build & Unit Test stage, on the same agent and workspace.
+                                            sh '''sh ./shell-scripts/clear-server.sh;
                                             sh ./shell-scripts/report-orchestrator-conflicts.sh;
                                             yarn run install:orchestrator:ci;'''
                                             sh 'yarn run cypress-test:iso'
@@ -129,7 +129,7 @@ for name in os.listdir(CHANGE_ENTRIES_PATH):
                                 // Marks the build unstable, unless an earlier stage already failed it.
                                 unstable('No unit test coverage report at web-console/coverage/cobertura-coverage.xml')
                             }
-                            archiveArtifacts artifacts: 'web-console/cypress/reports/cypress-report.xml, web-console/cypress/screenshots/**, web-console/cypress/videos/**, web-console/coverage/**, test-results.txt', allowEmptyArchive: true, onlyIfSuccessful: false
+                            archiveArtifacts artifacts: 'web-console/cypress/screenshots/**, web-console/cypress/videos/**, web-console/coverage/**', allowEmptyArchive: true, onlyIfSuccessful: false
                         }
                     }
                 }
