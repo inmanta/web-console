@@ -144,6 +144,7 @@ export const TextFormInput: React.FC<Props> = ({
         <TextArea
           value={displayValue || ""}
           onChange={(_event, value) => handleType(value)}
+          onBlur={handleBlur}
           id={attributeName}
           name={attributeName}
           placeholder={placeholder}

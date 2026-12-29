@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { words } from "@inmanta/web-console-core";
 import { ServiceEntityShape } from "../Data/ServiceEntityShape";
@@ -135,11 +135,15 @@ describe("ZoomControls", () => {
       screen.getByRole("menuitem", { name: new RegExp(words("instanceComposer.arrange.all")) })
     );
 
-    expect(await screen.findByText(words("instanceComposer.arrange.done.title"))).toBeVisible();
+    const toastTitle = await screen.findByText(words("instanceComposer.arrange.done.title"));
+
+    expect(toastTitle).toBeVisible();
     expect(getCardPosition(settings)).not.toBe(before);
 
     await userEvent.click(
-      screen.getByRole("button", { name: words("instanceComposer.arrange.undo") })
+      within(toastTitle.closest(".pf-v6-c-alert") as HTMLElement).getByRole("button", {
+        name: words("instanceComposer.arrange.undo"),
+      })
     );
 
     expect(getCardPosition(settings)).toBe(before);
