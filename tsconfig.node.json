@@ -13,7 +13,6 @@
     "packages/features/*/vite.js",
     "packages/features/*/vite.test.ts",
     "packages/features/*/vite.config.ts",
-    "__mocks__/**/*.ts",
     "src",
     "cypress/support"
   ]
