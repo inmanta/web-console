@@ -14,18 +14,22 @@ import {
 } from "@patternfly/react-core";
 import { HelpIcon } from "@patternfly/react-icons";
 import { words } from "@inmanta/web-console-core";
-import type { EntityAnnotations } from "@inmanta/web-console-core";
+import type { EntityAnnotations, ServiceModel } from "@inmanta/web-console-core";
 import { resolveUnitField } from "@inmanta/web-console-core/Domain/Unit";
+import type { JsonValue } from "@inmanta/web-console-core/Language";
 import { DynamicFAIcon } from "@inmanta/web-console-ui/Components/FaIcon";
 import { DescriptionListField } from "./DescriptionListField";
 import { JsonValueCode } from "./JsonValueCode";
-import { getAnnotationHelp, getFormTab } from "./helpers";
-import { DESCRIPTION_LIST_TERM_WIDTH } from "./types";
+import { LabeledSuggestion } from "./LabeledSuggestion";
+import { SuggestedValuesHelp } from "./SuggestedValuesHelp";
+import { getAnnotationHelp, getFormTab, getLiteralSuggestions } from "./helpers";
+import { COLLAPSED_SUGGESTED_VALUES_MAX_COUNT, DESCRIPTION_LIST_TERM_WIDTH } from "./types";
 import type { AttributeListItem } from "./types";
 
 interface Props {
   item: AttributeListItem;
-  entityAnnotations?: EntityAnnotations;
+  service: ServiceModel;
+  onSelect: (path: string) => void;
 }
 
 /**
@@ -35,11 +39,12 @@ interface Props {
  *
  * @props {Props} props - The component props
  *  @prop {AttributeListItem} item - The item to show the annotations of
- *  @prop {EntityAnnotations} [entityAnnotations] - The annotations of the service, which hold its form tabs
+ *  @prop {ServiceModel} service - The service of the item, which decides what the annotations do
+ *  @prop {(path: string) => void} onSelect - Called with the path of an item that the help links to
  *
  * @returns {React.FC<Props>} The annotations section
  */
-export const AnnotationsSection: React.FC<Props> = ({ item, entityAnnotations }) => {
+export const AnnotationsSection: React.FC<Props> = ({ item, service, onSelect }) => {
   const annotations = Object.entries(item.model.attribute_annotations ?? {});
 
   if (annotations.length === 0) {
@@ -61,6 +66,7 @@ export const AnnotationsSection: React.FC<Props> = ({ item, entityAnnotations })
           </FlexItem>
           <Popover
             headerContent={words("catalog.attributes.annotations")}
+            headerComponent="h3"
             bodyContent={
               <Stack hasGutter>
                 <StackItem>{words("catalog.attributes.annotations.help")}</StackItem>
@@ -90,19 +96,9 @@ export const AnnotationsSection: React.FC<Props> = ({ item, entityAnnotations })
             <DescriptionListField
               key={key}
               term={key}
-              help={renderAnnotationHelp(key, item, entityAnnotations)}
+              help={renderAnnotationHelp(key, item, service, onSelect)}
             >
-              {key === "web_tab" ? (
-                <Flex
-                  alignItems={{ default: "alignItemsCenter" }}
-                  columnGap={{ default: "columnGapSm" }}
-                >
-                  <JsonValueCode name={key} value={value} />
-                  {renderFormTab(item, entityAnnotations)}
-                </Flex>
-              ) : (
-                <JsonValueCode name={key} value={value} />
-              )}
+              {renderAnnotationValue(key, value, item, service)}
             </DescriptionListField>
           ))}
         </DescriptionList>
@@ -111,12 +107,63 @@ export const AnnotationsSection: React.FC<Props> = ({ item, entityAnnotations })
   );
 };
 
+const renderAnnotationValue = (
+  annotationKey: string,
+  value: JsonValue,
+  item: AttributeListItem,
+  service: ServiceModel
+): React.ReactNode => {
+  const valueAsSent = <JsonValueCode name={annotationKey} value={value} />;
+
+  if (annotationKey === "web_tab") {
+    return (
+      <Flex alignItems={{ default: "alignItemsCenter" }} columnGap={{ default: "columnGapSm" }}>
+        {valueAsSent}
+        {renderFormTab(item, service.entity_annotations)}
+      </Flex>
+    );
+  }
+
+  const literalSuggestions =
+    annotationKey === "web_suggested_values" && item.kind === "Attribute"
+      ? getLiteralSuggestions(item.model)
+      : [];
+
+  if (literalSuggestions.length === 0) {
+    return valueAsSent;
+  }
+
+  return (
+    <LabelGroup
+      numLabels={COLLAPSED_SUGGESTED_VALUES_MAX_COUNT}
+      collapsedText={words("catalog.attributes.suggestedValues.more")}
+      expandedText={words("showLess")}
+      aria-label={words("catalog.attributes.suggestedValues")}
+    >
+      {literalSuggestions.map((suggestion, position) => (
+        <Label key={`${position}-${suggestion.value}`} isCompact variant="outline">
+          {suggestion.label === suggestion.value ? (
+            suggestion.label
+          ) : (
+            <LabeledSuggestion suggestion={suggestion} />
+          )}
+        </Label>
+      ))}
+    </LabelGroup>
+  );
+};
+
 const renderAnnotationHelp = (
   annotationKey: string,
   item: AttributeListItem,
-  entityAnnotations: EntityAnnotations | undefined
+  service: ServiceModel,
+  onSelect: (path: string) => void
 ): React.ReactNode => {
-  const help = getAnnotationHelp(annotationKey, item, entityAnnotations);
+  if (annotationKey === "web_suggested_values" && item.kind === "Attribute") {
+    return <SuggestedValuesHelp item={item} service={service} onSelect={onSelect} />;
+  }
+
+  const help = getAnnotationHelp(annotationKey, item, service.entity_annotations);
   const resolvedUnit =
     annotationKey === "web_unit" && item.kind === "Attribute" ? resolveUnitField(item.model) : null;
 

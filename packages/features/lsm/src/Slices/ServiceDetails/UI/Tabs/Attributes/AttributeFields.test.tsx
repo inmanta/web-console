@@ -104,6 +104,37 @@ describe("AttributeFields", () => {
       expect(getDescription(words("catalog.attributes.defaultValue")).textContent).toEqual("100");
     });
 
+    it.each`
+      situation                             | default_value | shownValue
+      ${"a labeled suggestion"}             | ${"1000"}     | ${"1 Gbps 1000"}
+      ${"a labeled suggestion as a number"} | ${1000}       | ${"1 Gbps 1000"}
+      ${"suggested first without a label"}  | ${"auto"}     | ${'"auto"'}
+      ${"a suggestion without a label"}     | ${"5000"}     | ${'"5000"'}
+      ${"no suggestion"}                    | ${"5"}        | ${'"5"'}
+      ${"a list with a suggested value"}    | ${["1000"]}   | ${'["1000"]'}
+    `("shows a default value that is $situation", ({ default_value, shownValue }) => {
+      setupAttribute({
+        ...attribute,
+        default_value,
+        default_value_set: true,
+        attribute_annotations: {
+          web_suggested_values: {
+            type: "literal",
+            values: [
+              "auto",
+              { label: "Automatic", value: "auto" },
+              { label: "1 Gbps", value: 1000 },
+              5000,
+            ],
+          },
+        },
+      });
+
+      expect(getDescription(words("catalog.attributes.defaultValue")).textContent).toEqual(
+        shownValue
+      );
+    });
+
     it("is left out when the model sets none", () => {
       setupAttribute({ ...attribute, default_value: null, default_value_set: false });
 

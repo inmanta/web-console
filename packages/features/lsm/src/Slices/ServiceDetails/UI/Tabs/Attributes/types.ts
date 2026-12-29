@@ -34,6 +34,25 @@ export type AttributeListItem = AttributeListItemPaths &
     | { kind: "InterServiceRelation"; model: InterServiceRelation }
   );
 
+export type AttributeItem = Extract<AttributeListItem, { kind: "Attribute" }>;
+
+/**
+ * A `${...}` placeholder in the `web_suggested_values` of an attribute, which the forms fill in.
+ */
+export interface SuggestionPlaceholder {
+  /** The placeholder as the model has it, e.g. `${form.site}`. */
+  text: string;
+
+  /** What the placeholder stands for. With a `sourceItem`, its name completes the sentence. */
+  help: string;
+
+  /**
+   * The field that fills in the placeholder, or the embedded entity that field is in. Null when it
+   * isn't filled in from a field.
+   */
+  sourceItem: AttributeListItem | null;
+}
+
 /**
  * Rows of the attribute list that show together.
  */
@@ -76,6 +95,11 @@ export const COLLAPSED_CODE_BLOCK_MAX_LINE_COUNT = 10;
  * The most characters a collapsed code block shows, so a long line that wraps also collapses.
  */
 export const COLLAPSED_CODE_BLOCK_MAX_LENGTH = 600;
+
+/**
+ * The most labels a collapsed list of suggested values shows.
+ */
+export const COLLAPSED_SUGGESTED_VALUES_MAX_COUNT = 10;
 
 /**
  * The key of the selected list item's path in the URL state of the Service Details page.
