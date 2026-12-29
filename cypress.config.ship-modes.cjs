@@ -7,7 +7,7 @@ const { createCypressConfig } = require("./cypress.config.shared.cjs");
  * They put the web console they run against in each mode with the `setComposerShipMode` task
  * (scripts/composer-ship-mode.js): the one the orchestrator's container serves
  * (`ORCHESTRATOR_CONTAINER`, by default inmanta_orchestrator, as set up by
- * `yarn install:orchestrator:iso`), or the folder in `WEB_CONSOLE_DIR`, e.g. one served by
+ * `yarn install:orchestrator`), or the folder in `WEB_CONSOLE_DIR`, e.g. one served by
  * `vite preview`.
  */
 module.exports = createCypressConfig({

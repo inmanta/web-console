@@ -9,9 +9,6 @@ updates:
     # Dependabot rebases its own PRs on package.json/yarn.lock conflicts.
     # A limit of 1 let a single open PR block all other updates.
     open-pull-requests-limit: 5
-    ignore:
-      - dependency-name: "madge"
-        update-types: ["version-update:semver-major"]
     groups:
       patternfly:
         patterns:
