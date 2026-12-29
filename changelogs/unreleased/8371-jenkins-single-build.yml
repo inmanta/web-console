@@ -1,0 +1,5 @@
+description: Jenkins builds the web console once per branch build instead of twice, the nightly authentication jobs build only the OSS app, and unused archive patterns and credentials are gone.
+issue-nr: 8371
+change-type: patch
+destination-branches: [master, iso9]
+sections: {}
