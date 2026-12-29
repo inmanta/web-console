@@ -1,0 +1,87 @@
+// The nightly check for drift between the orchestrator's GraphQL schema and our generated query
+// types: it pulls the schema from a fresh orchestrator (`yarn codegen:schema`), then runs
+// `yarn codegen:check`. Drift marks the build UNSTABLE, so it shows on the build monitor without
+// failing any branch. An orchestrator that doesn't come up fails the build.
+//
+// Its own job, the multibranch job `web-console-nightly-graphql-schema`, for master and the iso
+// branches; it needs the same credentials as the main job.
+pipeline {
+    agent any
+
+    options {
+        disableConcurrentBuilds()
+        checkoutToSubdirectory('web-console')
+        skipDefaultCheckout()
+        ansiColor('xterm')
+    }
+    triggers {
+        cron(BRANCH_NAME ==~ /master|iso[0-9]+/ ? 'H H(0-2) * * *' : '')
+    }
+    environment {
+        GITLAB_TOKEN = credentials('jenkins_on_gitlab')
+    }
+
+    stages {
+        stage('GraphQL schema: Checkout') {
+            steps {
+                deleteDir()
+                dir('web-console') {
+                    checkout scm
+                }
+            }
+        }
+        stage('GraphQL schema: Build') {
+            steps {
+                dir('web-console') {
+                    // The orchestrator setup installs dist/, so only the ISO app is built.
+                    sh '''
+                    yarn install --immutable
+                    yarn workspace @inmanta/web-console-app build:ci
+                    '''
+                }
+            }
+        }
+        stage('GraphQL schema: Pull from an orchestrator') {
+            steps {
+                script {
+                    // One orchestrator per agent: the main job's Cypress stage takes the same lock.
+                    lock(resource: "orchestrator-${env.NODE_NAME}") {
+                        dir('web-console') {
+                            // The cleanup is outside the timeout, so it also runs when the setup times out.
+                            try {
+                                timeout(time: 20, unit: 'MINUTES') {
+                                    sh '''
+                                    sh ./shell-scripts/clear-server.sh
+                                    sh ./shell-scripts/report-orchestrator-conflicts.sh
+                                    yarn run install:orchestrator:ci
+                                    yarn codegen:schema
+                                    git --no-pager diff -- packages/core/src/Domain/GraphQL/schema.graphql
+                                    '''
+                                }
+                            } finally {
+                                // shell-scripts/clear-server.sh needs only sh and docker, not yarn; a failure is reported, not hidden.
+                                catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE', message: "Couldn't remove the orchestrator: its containers may still be on the agent ${env.NODE_NAME}.") {
+                                    sh 'sh ./shell-scripts/clear-server.sh'
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        stage('GraphQL schema: Compare with the generated types') {
+            steps {
+                dir('web-console') {
+                    catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE', message: 'The generated GraphQL query types no longer match the orchestrator\'s schema: run `yarn codegen:schema` and `yarn codegen`.') {
+                        sh 'yarn codegen:check'
+                    }
+                }
+            }
+        }
+    }
+    post {
+        cleanup {
+            deleteDir()
+        }
+    }
+}

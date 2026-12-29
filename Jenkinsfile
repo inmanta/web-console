@@ -73,6 +73,7 @@ for name in os.listdir(CHANGE_ENTRIES_PATH):
                                 yarn install --immutable;
                                 yarn lint;
                                 yarn format:check;
+                                yarn codegen:check;
                                 yarn tsc;
                                 yarn check-circular-deps;
                                 yarn check-file-names;
@@ -101,11 +102,6 @@ for name in os.listdir(CHANGE_ENTRIES_PATH):
                                             sh ./shell-scripts/clear-server.sh;
                                             sh ./shell-scripts/report-orchestrator-conflicts.sh;
                                             yarn run install:orchestrator:ci;'''
-                                            // Fails the build when the orchestrator's schema no longer matches the
-                                            // generated query types, but still runs the e2e tests.
-                                            catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
-                                                sh 'yarn codegen:check'
-                                            }
                                             sh 'yarn run cypress-test:iso'
                                         }
                                     }
