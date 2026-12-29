@@ -33,6 +33,6 @@ describe("useGetGraphQLSchema", () => {
 
     await waitFor(() => expect(result.current.isError).toBe(true));
 
-    expect(result.current.data).toBeUndefined();
+    expect(result.current.error?.message).toMatch(/introspection result/);
   });
 });
