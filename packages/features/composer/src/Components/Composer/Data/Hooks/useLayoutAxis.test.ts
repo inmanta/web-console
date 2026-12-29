@@ -98,4 +98,20 @@ describe("useLayoutAxis", () => {
 
     expect(hook.result.current.layoutAxis).toBe("vertical");
   });
+
+  it("keeps the axis a layout had when an undo puts it back", () => {
+    const { parent, below, toCanvas, hook } = setup();
+
+    below.setPosition(0, 200);
+    hook.result.current.onCardDragged(below.id, { x: 0, y: 200 });
+
+    hook.result.current.rememberLayout(1);
+    parent.setPosition(10, 0);
+    hook.result.current.onCardDragged(parent.id, { x: 10, y: 0 });
+
+    parent.setPosition(0, 0);
+    hook.rerender({ canvasState: toCanvas() });
+
+    expect(hook.result.current.layoutAxis).toBe("horizontal");
+  });
 });
