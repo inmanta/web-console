@@ -93,7 +93,7 @@ You will need to create a file `env.sh` in `shell-scripts` folder containing the
 
 The app reads its auth settings at runtime from `config.js` (`window.auth`), which loads before the app. In production the orchestrator writes that file, so its configuration decides how users log in: Keycloak (`oidc`), generic OIDC (`oidc-generic`), local authentication (`database`) or JWT (`jwt`). Without `window.auth` the app has no login.
 
-The development server serves the app's own `apps/<app>/src/config.js`, which sets no `window.auth`. Set it there to log in locally; `AuthConfig` in `packages/shell/src/ShellOptions.ts` lists the settings.
+The development server serves the app's own `apps/<app>/src/config.js`, which sets no `window.auth`. Set it there to log in locally; `packages/core/src/Auth/types.ts` lists the settings of each method.
 
 The development server proxies `/api` and `/lsm` to the orchestrator at `VITE_API_BASEURL` or `PROXY_TARGET` (default `https://localhost:8888`), set in the shell or in a `.env` file at the root of the repository, e.g.:
 
