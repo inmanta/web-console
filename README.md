@@ -35,7 +35,6 @@ Every package declares whether it is OSS or ISO in its `package.json` (`"inmanta
 
 | Command                           | Description                                                                                                                                                                                                           |
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `prebuild`                        | runs `yarn clean`                                                                                                                                                                                                     |
 | `build`                           | builds the ISO app (`apps/web-console`, through its `build` script) with Vite in production mode, into `dist/`, with the composer's separate build next to it                                                         |
 | `build:oss`                       | builds the OSS app (`apps/oss`) with Vite in production mode, into `dist-oss/`                                                                                                                                        |
 | `build:ci`                        | the CI build: the ISO app and the composer (`build`), the OSS app and the SBOM, all with the version in `package.json`                                                                                                |
@@ -57,12 +56,11 @@ Every package declares whether it is OSS or ISO in its `package.json` (`"inmanta
 | `bundle-profile:analyze`          | runs `yarn build:bundle-profile` to generate a bundle profile                                                                                                                                                         |
 | `clean`                           | removes the builds (`dist`, `dist-oss`, `packages/features/composer/dist`) and the TypeScript build info (`.tsbuild`)                                                                                                 |
 | `delete:reports`                  | deletes the Cypress reports in `cypress/reports`                                                                                                                                                                      |
-| `precypress-test`                 | runs `yarn run delete:reports` before Cypress tests                                                                                                                                                                   |
 | `cypress-test:oss`                | runs the Cypress tests headless for OSS (requires `install:orchestrator:oss`)                                                                                                                                         |
-| `cypress-test:iso`                | runs the Cypress tests headless for ISO (requires `install:orchestrator:iso`)                                                                                                                                         |
+| `cypress-test:iso`                | runs the Cypress tests headless for ISO (requires `install:orchestrator`)                                                                                                                                         |
 | `cypress-test:keycloak`           | runs the Cypress tests headless for OSS + Keycloak (requires `install:orchestrator:keycloak`)                                                                                                                         |
 | `cypress-test:oidc`               | runs the Cypress tests headless for OSS + OIDC (requires `install:orchestrator:oidc`)                                                                                                                                 |
-| `cypress-test:ship-modes`         | runs the Cypress tests of the composer's ship modes headless for ISO (requires `install:orchestrator:iso`, see `cypress.config.ship-modes.cjs`)                                                                       |
+| `cypress-test:ship-modes`         | runs the Cypress tests of the composer's ship modes headless for ISO (requires `install:orchestrator`, see `cypress.config.ship-modes.cjs`)                                                                       |
 | `composer-ship-mode`              | puts a build in one of the composer's ship modes: `yarn composer-ship-mode <without\|combined\|mismatch> [--dir <folder>] [--container <name>]`                                                                       |
 | `cypress-test:local-auth`         | runs the Cypress tests headless for OSS with local authentication (requires `install:orchestrator:local-auth`)                                                                                                        |
 | `package-cleanup`                 | runs `node clean_up_packages`                                                                                                                                                                                         |
@@ -73,7 +71,6 @@ Every package declares whether it is OSS or ISO in its `package.json` (`"inmanta
 | `install:orchestrator:oidc`       | creates a Docker container with an OSS orchestrator configured with OIDC                                                                                                                                              |
 | `install:orchestrator:local-auth` | creates a Docker container with an OSS orchestrator configured with local authentication                                                                                                                              |
 | `install:orchestrator`            | base command to install more specific versions of the orchestrator. The different arguments are: `version` `release` `branch`. For more details, see (local-setup repo)[https://code.inmanta.com/inmanta/local-setup] |
-| `install:orchestrator:iso`        | creates a Docker container with the latest ISO orchestrator                                                                                                                                                           |
 | `install:orchestrator:pxsdc`      | creates a Docker container with an orchestrator for the `pxsdc` project                                                                                                                                               |
 | `install:orchestrator:oss`        | creates a Docker container with the latest dev OSS orchestrator                                                                                                                                                       |
 | `install:orchestrator:ci`         | CI command to setup the orchestrator on Jenkins. Requires different arguments depending on the needed test suite. See `install:orchestrator`                                                                          |
@@ -111,7 +108,7 @@ Cypress is configured per suite in the `cypress.config*.cjs` files, on top of th
 
 Build the ISO app and set up the containers for the latest version of ISO with it (`dist/`):
 
-`yarn build && yarn install:orchestrator:iso`
+`yarn build && yarn install:orchestrator`
 
 If you need to run the test-suit headless you can chain it with:
 
