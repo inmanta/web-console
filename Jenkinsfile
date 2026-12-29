@@ -73,8 +73,8 @@ for name in os.listdir(CHANGE_ENTRIES_PATH):
                                 yarn install --immutable;
                                 yarn lint;
                                 yarn format:check;
-                                yarn tsc;
                                 yarn codegen:check;
+                                yarn tsc;
                                 yarn check-circular-deps;
                                 yarn check-file-names;
                                 yarn build:ci;
