@@ -3,7 +3,8 @@
 // `yarn codegen:check`. Drift marks the build UNSTABLE, so it shows on the build monitor without
 // failing any branch. An orchestrator that doesn't come up fails the build.
 //
-// Its own job, for master and the iso branches; it needs the same credentials as the main job.
+// Its own job, the multibranch job `web-console-nightly-graphql-schema`, for master and the iso
+// branches; it needs the same credentials as the main job.
 pipeline {
     agent any
 
@@ -40,7 +41,7 @@ pipeline {
                 }
             }
         }
-        stage('GraphQL schema: Check for drift') {
+        stage('GraphQL schema: Pull from an orchestrator') {
             steps {
                 script {
                     // One orchestrator per agent: the main job's Cypress stage takes the same lock.
@@ -57,9 +58,6 @@ pipeline {
                                     git --no-pager diff -- packages/core/src/Domain/GraphQL/schema.graphql
                                     '''
                                 }
-                                catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE', message: 'The generated GraphQL query types no longer match the orchestrator\'s schema: run `yarn codegen:schema` and `yarn codegen`.') {
-                                    sh 'yarn codegen:check'
-                                }
                             } finally {
                                 // shell-scripts/clear-server.sh needs only sh and docker, not yarn; a failure is reported, not hidden.
                                 catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE', message: "Couldn't remove the orchestrator: its containers may still be on the agent ${env.NODE_NAME}.") {
@@ -67,6 +65,15 @@ pipeline {
                                 }
                             }
                         }
+                    }
+                }
+            }
+        }
+        stage('GraphQL schema: Compare with the generated types') {
+            steps {
+                dir('web-console') {
+                    catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE', message: 'The generated GraphQL query types no longer match the orchestrator\'s schema: run `yarn codegen:schema` and `yarn codegen`.') {
+                        sh 'yarn codegen:check'
                     }
                 }
             }
