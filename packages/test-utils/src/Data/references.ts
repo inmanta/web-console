@@ -147,7 +147,7 @@ export const environmentMutators: Reference.RawMutator[] = [
       {
         name: "resource",
         type: "resource",
-        id: "cloudsmith::resources::Entitlement[cloudsmith.io,uri=inmanta/proximus-iso9/proximus.be]",
+        id: "cloudsmith::resources::Entitlement[cloudsmith.io,uri=inmanta/example-iso9/example.com]",
       },
       { name: "value", type: "reference", id: "342e665e-1ff9-3037-adf1-9c1cbc154fed" },
       { name: "destination", type: "literal", value: "api.'api_token'" },
@@ -179,7 +179,7 @@ export const factReferences: Reference.RawReference[] = [
 export const referenceAttributes: Record<string, unknown> = {
   value: null,
   api: { base_url: "https://api.cloudsmith.io/", api_token: null },
-  url: "/v1/entitlements/inmanta/proximus-iso9/",
+  url: "/v1/entitlements/inmanta/example-iso9/",
   send_event: true,
   mutators: [...complianceMutators, ...environmentMutators],
   references: [...complianceReferences, ...environmentReferences],
