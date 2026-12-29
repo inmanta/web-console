@@ -1684,7 +1684,7 @@ __metadata:
     "@inmanta/web-console-test-utils": "workspace:^"
     "@module-federation/vite": "npm:1.26.2"
     "@patternfly/react-core": "npm:^6.7.0"
-    "@tanstack/react-query": "npm:^5.108.9"
+    "@tanstack/react-query": "npm:^5.108.10"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     "@testing-library/user-event": "npm:^14.6.15"
@@ -1707,7 +1707,7 @@ __metadata:
     "@graphql-typed-document-node/core": "npm:^3.3.0"
     "@inmanta/web-console-test-utils": "workspace:^"
     "@patternfly/react-core": "npm:^6.7.0"
-    "@tanstack/react-query": "npm:^5.108.9"
+    "@tanstack/react-query": "npm:^5.108.10"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     "@types/file-saver": "npm:^2.0.7"
@@ -1769,7 +1769,7 @@ __metadata:
     "@patternfly/react-icons": "npm:^6.7.0"
     "@patternfly/react-table": "npm:^6.7.0"
     "@patternfly/react-tokens": "npm:^6.7.0"
-    "@tanstack/react-query": "npm:^5.108.9"
+    "@tanstack/react-query": "npm:^5.108.10"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     "@testing-library/user-event": "npm:^14.6.15"
@@ -1796,7 +1796,7 @@ __metadata:
     "@inmanta/web-console-test-utils": "workspace:^"
     "@inmanta/web-console-ui": "workspace:^"
     "@patternfly/react-icons": "npm:^6.7.0"
-    "@tanstack/react-query": "npm:^5.108.9"
+    "@tanstack/react-query": "npm:^5.108.10"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     graphiql: "npm:^6.1.2"
@@ -1827,7 +1827,7 @@ __metadata:
     "@patternfly/react-icons": "npm:^6.7.0"
     "@patternfly/react-table": "npm:^6.7.0"
     "@patternfly/react-tokens": "npm:^6.7.0"
-    "@tanstack/react-query": "npm:^5.108.9"
+    "@tanstack/react-query": "npm:^5.108.10"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/jest-dom": "npm:^8.0.0"
     "@testing-library/react": "npm:^16.3.3"
@@ -1866,7 +1866,7 @@ __metadata:
     "@patternfly/react-icons": "npm:^6.7.0"
     "@patternfly/react-log-viewer": "npm:^6.5.0"
     "@patternfly/react-table": "npm:^6.7.0"
-    "@tanstack/react-query": "npm:^5.108.9"
+    "@tanstack/react-query": "npm:^5.108.10"
     "@tanstack/react-virtual": "npm:^3.15.4"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
@@ -1894,7 +1894,7 @@ __metadata:
     "@patternfly/react-icons": "npm:^6.7.0"
     "@patternfly/react-table": "npm:^6.7.0"
     "@patternfly/react-tokens": "npm:^6.7.0"
-    "@tanstack/react-query": "npm:^5.108.9"
+    "@tanstack/react-query": "npm:^5.108.10"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     "@testing-library/user-event": "npm:^14.6.15"
@@ -1918,7 +1918,7 @@ __metadata:
     "@patternfly/react-core": "npm:^6.7.0"
     "@patternfly/react-icons": "npm:^6.7.0"
     "@patternfly/react-table": "npm:^6.7.0"
-    "@tanstack/react-query": "npm:^5.108.9"
+    "@tanstack/react-query": "npm:^5.108.10"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     "@testing-library/user-event": "npm:^14.6.15"
@@ -1966,7 +1966,7 @@ __metadata:
     "@patternfly/react-tokens": "npm:^6.7.0"
     "@react-keycloak/web": "npm:^3.4.0"
     "@remix-run/router": "npm:^1.23.4"
-    "@tanstack/react-query": "npm:^5.108.9"
+    "@tanstack/react-query": "npm:^5.108.10"
     "@tanstack/react-query-devtools": "npm:^5.108.10"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
@@ -1998,7 +1998,7 @@ __metadata:
     "@patternfly/react-code-editor": "npm:^6.7.0"
     "@patternfly/react-core": "npm:^6.7.0"
     "@patternfly/react-log-viewer": "npm:^6.5.0"
-    "@tanstack/react-query": "npm:^5.108.9"
+    "@tanstack/react-query": "npm:^5.108.10"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/jest-dom": "npm:^8.0.0"
     "@testing-library/react": "npm:^16.3.3"
@@ -2029,7 +2029,7 @@ __metadata:
     "@patternfly/react-icons": "npm:^6.7.0"
     "@patternfly/react-table": "npm:^6.7.0"
     "@patternfly/react-tokens": "npm:^6.7.0"
-    "@tanstack/react-query": "npm:^5.108.9"
+    "@tanstack/react-query": "npm:^5.108.10"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     "@testing-library/user-event": "npm:^14.6.15"
@@ -4487,13 +4487,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/query-core@npm:5.108.9":
-  version: 5.108.9
-  resolution: "@tanstack/query-core@npm:5.108.9"
-  checksum: 10/e8d834f7d3be1fe611fee52507a72955da2f85e56ea4f1fce50805c1488b6a8b941bc8afb1763decc0760482a263ba8fead28d7c527f018082d87a250b8f6193
-  languageName: node
-  linkType: hard
-
 "@tanstack/query-devtools@npm:5.108.10":
   version: 5.108.10
   resolution: "@tanstack/query-devtools@npm:5.108.10"
@@ -4528,18 +4521,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/react-query@npm:^5.108.9":
-  version: 5.108.9
-  resolution: "@tanstack/react-query@npm:5.108.9"
+"@tanstack/react-query@npm:^5.108.10":
+  version: 5.108.10
+  resolution: "@tanstack/react-query@npm:5.108.10"
   dependencies:
-    "@tanstack/query-core": "npm:5.108.9"
+    "@tanstack/query-core": "npm:5.108.10"
   peerDependencies:
     "@types/react": ^18 || ^19
     react: ^18 || ^19
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10/584ff7720673cc45d3ce03905ea2c40e7327825ba5bff4120750ccbf48c8c919efb2f0d65ce6c66de477be387db0af2c4bc8b71776c0749bd5feb2bdfc334d94
+  checksum: 10/2d92625c39c403da65c3441a2e698bc5f24dd8dda9b845586a68b2bbc9a3088d4284e30eb1a942bfce6929eae1bd821ced2ca3f55c0467e42577add505b4e2cc
   languageName: node
   linkType: hard
 
