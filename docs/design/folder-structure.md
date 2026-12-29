@@ -49,7 +49,7 @@ packages/
       Slices/ - The GraphiQL page
     lsm/src/ - The Lifecycle Service Manager: catalog and service details, inventory and instance details, create/edit/duplicate, orders, events and diagnose
       index.ts - lsmFeature, its FeatureModule
-      Components/ - The components several lsm pages use, e.g. ServiceInstanceForm, TreeTable, StateLabel
+      Components/ - The components several lsm pages use, e.g. ServiceInstanceForm, StateLabel
       Common/ - The non-component code several lsm pages use, e.g. StateUtils
       Slices/ - The lsm pages
     orchestration-engine/src/ - The Orchestration Engine: compile reports, desired state, compliance check, parameters
