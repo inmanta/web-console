@@ -39,7 +39,6 @@ pipeline {
     }
     environment {
         GITLAB_TOKEN = credentials('jenkins_on_gitlab')
-        CLOUDSMITH_TOKEN = credentials('cloudsmith-token')
     }
 
     stages {
@@ -63,9 +62,10 @@ pipeline {
         stage('Auth: Build') {
             steps {
                 dir('web-console') {
+                    // The OSS orchestrator gets dist-oss/ (yarn update:dist:oss), so only the OSS app is built.
                     sh '''
                     yarn install --immutable
-                    yarn build:ci
+                    yarn workspace @inmanta/web-console-oss build:ci
                     '''
                 }
             }
