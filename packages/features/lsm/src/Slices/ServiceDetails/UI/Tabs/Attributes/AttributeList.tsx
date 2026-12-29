@@ -185,11 +185,11 @@ export const AttributeList: React.FC<Props> = ({
           {listedGroups.map(({ formTab, items }) => (
             <Tbody key={formTab?.key ?? ""}>
               {formTab && (
-                <Tr isStriped>
+                <Tr>
                   <Th scope="rowgroup" isSubheader>
                     <Flex gap={{ default: "gapSm" }} alignItems={{ default: "alignItemsCenter" }}>
                       {formTab.icon && <DynamicFAIcon icon={formTab.icon} isInline />}
-                      <FlexItem>{formTab.label}</FlexItem>
+                      <FormTabLabel>{formTab.label}</FormTabLabel>
                       <Badge isRead>{items.length}</Badge>
                     </Flex>
                   </Th>
@@ -216,5 +216,9 @@ export const AttributeList: React.FC<Props> = ({
 };
 
 const OpenLevelBreadcrumbItem = styled(BreadcrumbItem)`
+  font-weight: var(--pf-t--global--font--weight--body--bold);
+`;
+
+const FormTabLabel = styled(FlexItem)`
   font-weight: var(--pf-t--global--font--weight--body--bold);
 `;

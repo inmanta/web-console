@@ -39,7 +39,7 @@ export const AttributeListRow: React.FC<Props> = ({
   isParentPathVisible,
   onClick,
 }) => (
-  <SelectableTr
+  <Tr
     ref={ref}
     isClickable
     isRowSelected={isSelected}
@@ -86,20 +86,8 @@ export const AttributeListRow: React.FC<Props> = ({
         </TypeFlex>
       </Flex>
     </Td>
-  </SelectableTr>
+  </Tr>
 );
-
-/**
- * A row that is brand colored with an accent at its start while selected. PatternFly's own selected
- * row is gray, which is hard to tell from the gray form tab headers in the list.
- */
-const SelectableTr = styled(Tr)`
-  &&[aria-selected="true"] {
-    background-color: var(--pf-t--global--color--brand--subtle--default);
-    box-shadow: inset var(--pf-t--global--border--width--extra-strong) 0 0
-      var(--pf-t--global--border--color--brand--default);
-  }
-`;
 
 /**
  * Subtle text, aligned right, that shrinks to its minimum width before the name next to it does.
