@@ -1,0 +1,5 @@
+description: A nightly Jenkins job marks the build unstable when the orchestrator's GraphQL schema no longer matches the generated query types; branch builds only check the types against the committed schema.
+issue-nr: 7929
+change-type: patch
+destination-branches: [master, iso9]
+sections: {}
