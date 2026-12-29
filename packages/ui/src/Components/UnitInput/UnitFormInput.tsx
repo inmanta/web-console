@@ -131,7 +131,8 @@ export const UnitFormInput: React.FC<Props> = ({
   const [{ unit, typed }, setState] = useState(() => initialState(attributeValue, config));
   const editedRef = useRef(false);
 
-  // Re-derives the display from an external `attributeValue` change, never mid-edit.
+  // Re-derives the display from an external `attributeValue` change, never mid-edit: an edit lasts
+  // until the input or the unit select loses focus.
   useEffect(() => {
     if (!editedRef.current) {
       setState(initialState(attributeValue, config));
@@ -175,7 +176,11 @@ export const UnitFormInput: React.FC<Props> = ({
           </HelperText>
         </FormHelperText>
       )}
-      <InputGroup>
+      <InputGroup
+        onBlur={() => {
+          editedRef.current = false;
+        }}
+      >
         <InputGroupItem isFill>
           <TextInput
             type="number"

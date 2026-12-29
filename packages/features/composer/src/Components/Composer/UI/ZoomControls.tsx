@@ -20,11 +20,11 @@ import { ExpandArrowsAltIcon } from "@patternfly/react-icons/dist/esm/icons/expa
 import { ExpandIcon } from "@patternfly/react-icons/dist/esm/icons/expand-icon";
 import { MinusIcon } from "@patternfly/react-icons/dist/esm/icons/minus-icon";
 import { PlusIcon } from "@patternfly/react-icons/dist/esm/icons/plus-icon";
+import { ReplyIcon } from "@patternfly/react-icons/dist/esm/icons/reply-icon";
 import { SitemapIcon } from "@patternfly/react-icons/dist/esm/icons/sitemap-icon";
 import { useReactFlow, useViewport } from "@xyflow/react";
 import { words } from "@inmanta/web-console-core";
 import { applyLayeredLayout, getShapeName, LayoutDirection } from "../Data/Helpers";
-import { Point } from "../Data/ServiceEntityShape";
 import { ComposerContext } from "../Data/context";
 import {
   MIN_ZOOM,
@@ -36,17 +36,40 @@ import {
 } from "../config";
 import { ZoomControlsContainer, ZoomControlsStrip } from "./zoomControls.styles";
 
+const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent);
+
 /**
- * The toolbar under the canvas: arrange the layout, full screen, fit to screen, and zoom.
+ * The undo and redo shortcuts: the message of their label in the tooltips, and their
+ * `aria-keyshortcuts`.
+ */
+const shortcuts = {
+  undo: {
+    label: isMac
+      ? "instanceComposer.history.undo.shortcut.mac"
+      : "instanceComposer.history.undo.shortcut",
+    aria: "Control+Z Meta+Z",
+  },
+  redo: {
+    label: isMac
+      ? "instanceComposer.history.redo.shortcut.mac"
+      : "instanceComposer.history.redo.shortcut",
+    aria: "Control+Shift+Z Control+Y Meta+Shift+Z",
+  },
+} as const;
+
+/**
+ * The toolbar under the canvas: undo and redo, arrange the layout, full screen, fit to screen, and
+ * zoom.
  */
 export const ZoomControls: React.FC = () => {
-  const { canvasState, canvasActions, activeShape } = useContext(ComposerContext);
+  const { canvasState, canvasActions, history, activeShape } = useContext(ComposerContext);
   const { zoomTo, fitView } = useReactFlow();
   const { zoom } = useViewport();
   const [isFullscreen, setIsFullscreen] = useState(!!document.fullscreenElement);
   const [isArrangeOpen, setIsArrangeOpen] = useState(false);
   const [direction, setDirection] = useState<LayoutDirection>("LR");
-  const [previousPositions, setPreviousPositions] = useState<Map<string, Point> | null>(null);
+  // The step of the last Arrange: its toast offers to undo it until another step follows.
+  const [arrangeStepId, setArrangeStepId] = useState<number | null>(null);
 
   const zoomPercentage = Math.round(zoom * 100);
   const sliderValue = Math.max(SLIDER_MIN, Math.min(SLIDER_MAX, zoomPercentage));
@@ -81,13 +104,9 @@ export const ZoomControls: React.FC = () => {
 
   const arrange = useCallback(
     (rootId?: string) => {
-      const positions = new Map(
-        Array.from(canvasState.values()).map((shape) => [shape.id, shape.getPosition()])
+      setArrangeStepId(
+        canvasActions.applyChange(() => applyLayeredLayout(canvasState, direction, rootId))
       );
-
-      applyLayeredLayout(canvasState, direction, rootId);
-      canvasActions.refresh();
-      setPreviousPositions(positions);
       setIsArrangeOpen(false);
 
       if (!rootId) {
@@ -100,11 +119,9 @@ export const ZoomControls: React.FC = () => {
     [canvasState, canvasActions, direction, fitView]
   );
 
-  const undoArrange = () => {
-    previousPositions?.forEach(({ x, y }, id) => canvasState.get(id)?.setPosition(x, y));
-    canvasActions.refresh();
-    setPreviousPositions(null);
-  };
+  if (arrangeStepId !== null && arrangeStepId !== history.lastStepId) {
+    setArrangeStepId(null);
+  }
 
   const fullscreenLabel = isFullscreen
     ? words("instanceComposer.zoomHandler.fullscreen.exit")
@@ -113,6 +130,42 @@ export const ZoomControls: React.FC = () => {
   return (
     <ZoomControlsStrip>
       <ZoomControlsContainer>
+        <Tooltip
+          content={words("instanceComposer.history.undo.tooltip")(words(shortcuts.undo.label))}
+          aria="none"
+        >
+          <Button
+            className="toolbar-control history-control"
+            variant="control"
+            icon={<ReplyIcon />}
+            onClick={history.undo}
+            // Keeps the name when the label hides on a narrow canvas.
+            aria-label={words("instanceComposer.history.undo")}
+            aria-keyshortcuts={shortcuts.undo.aria}
+            data-testid="undo"
+            isAriaDisabled={!history.canUndo}
+          >
+            <span className="history-label">{words("instanceComposer.history.undo")}</span>
+          </Button>
+        </Tooltip>
+        <Tooltip
+          content={words("instanceComposer.history.redo.tooltip")(words(shortcuts.redo.label))}
+          aria="none"
+        >
+          <Button
+            className="toolbar-control history-control"
+            variant="control"
+            icon={<ReplyIcon className="mirrored-icon" />}
+            onClick={history.redo}
+            aria-label={words("instanceComposer.history.redo")}
+            aria-keyshortcuts={shortcuts.redo.aria}
+            data-testid="redo"
+            isAriaDisabled={!history.canRedo}
+          >
+            <span className="history-label">{words("instanceComposer.history.redo")}</span>
+          </Button>
+        </Tooltip>
+        <span className="toolbar-divider" aria-hidden />
         <Dropdown
           isOpen={isArrangeOpen}
           onOpenChange={setIsArrangeOpen}
@@ -233,16 +286,16 @@ export const ZoomControls: React.FC = () => {
             isDisabled={zoom >= MAX_ZOOM}
           />
         </Tooltip>
-        {previousPositions && (
+        {arrangeStepId !== null && arrangeStepId === history.lastStepId && (
           <AlertGroup isToast isLiveRegion>
             <Alert
               variant="success"
               title={words("instanceComposer.arrange.done.title")}
               timeout={8000}
-              onTimeout={() => setPreviousPositions(null)}
-              actionClose={<AlertActionCloseButton onClose={() => setPreviousPositions(null)} />}
+              onTimeout={() => setArrangeStepId(null)}
+              actionClose={<AlertActionCloseButton onClose={() => setArrangeStepId(null)} />}
               actionLinks={
-                <AlertActionLink onClick={undoArrange}>
+                <AlertActionLink onClick={history.undo}>
                   {words("instanceComposer.arrange.undo")}
                 </AlertActionLink>
               }
