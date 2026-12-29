@@ -1,0 +1,6 @@
+description: The catalog's Attributes tab lists one entity at a time and shows everything about the selected attribute in a panel next to it.
+issue-nr: 7885
+change-type: minor
+destination-branches: [master, iso9]
+sections:
+  minor-improvement: "{{description}}"

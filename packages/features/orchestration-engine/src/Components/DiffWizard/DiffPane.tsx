@@ -1,19 +1,17 @@
 import React, { useState } from "react";
 import {
-  Button,
   Content,
   Divider,
-  DrawerActions,
   DrawerHead,
   Flex,
   FlexItem,
   Title,
   Truncate,
 } from "@patternfly/react-core";
-import { AngleLeftIcon, AngleRightIcon } from "@patternfly/react-icons";
 import { InnerScrollContainer } from "@patternfly/react-table";
 import { words } from "@inmanta/web-console-core";
 import { ClipboardCopyButton } from "@inmanta/web-console-ui/Components/ClipboardCopyButton";
+import { PreviousNextButtons } from "@inmanta/web-console-ui/Components/PreviousNextButtons";
 import { ResourceLink } from "@inmanta/web-console-ui/Components/ResourceLink";
 import { DiffStatusLabel } from "./DiffStatusLabel";
 import { ResourceDiff } from "./ResourceDiff";
@@ -68,6 +66,12 @@ const DiffPaneView: React.FC<Props> = ({
             <Title headingLevel="h2" size="lg" style={{ minWidth: 0 }}>
               <Truncate content={idValue} />
             </Title>
+            <FlexItem flex={{ default: "flexNone" }} align={{ default: "alignRight" }}>
+              <PreviousNextButtons
+                onPrevious={previousResourceId === null ? null : () => onSelect(previousResourceId)}
+                onNext={nextResourceId === null ? null : () => onSelect(nextResourceId)}
+              />
+            </FlexItem>
           </Flex>
           <Flex
             gap={{ default: "gapSm" }}
@@ -91,37 +95,6 @@ const DiffPaneView: React.FC<Props> = ({
             </FlexItem>
           </Flex>
         </Flex>
-        <DrawerActions>
-          <Flex gap={{ default: "gapMd" }} flexWrap={{ default: "nowrap" }}>
-            <Button
-              variant="link"
-              isInline
-              icon={<AngleLeftIcon />}
-              isAriaDisabled={previousResourceId === null}
-              onClick={() => {
-                if (previousResourceId !== null) {
-                  onSelect(previousResourceId);
-                }
-              }}
-            >
-              {words("previous")}
-            </Button>
-            <Button
-              variant="link"
-              isInline
-              icon={<AngleRightIcon />}
-              iconPosition="end"
-              isAriaDisabled={nextResourceId === null}
-              onClick={() => {
-                if (nextResourceId !== null) {
-                  onSelect(nextResourceId);
-                }
-              }}
-            >
-              {words("next")}
-            </Button>
-          </Flex>
-        </DrawerActions>
       </DrawerHead>
       <Divider />
       <ScrollingResourceDiff key={item.id} item={item} fromLabel={fromLabel} toLabel={toLabel} />
