@@ -86,7 +86,6 @@ describe("Scenario 4 Desired State", () => {
 
     if (!isIso) {
       // Hit the compile button; OSS don't get compiled on initial state.
-      // TODO : Add cleanup of previous test runs. For now we need to manually delete the content of the desired state table to have a fresh start.
       cy.get("button", { timeout: 60000 }).contains("Recompile").click();
 
       cy.get('[aria-label="DesiredStatesView-Success"]', { timeout: 80000 })
