@@ -1,6 +1,7 @@
 import React, { Component, ErrorInfo, ReactNode } from "react";
 import { Button, ClipboardCopy, Content } from "@patternfly/react-core";
 import styled from "styled-components";
+import { words } from "@inmanta/web-console-core";
 import { ErrorView } from "@inmanta/web-console-ui/Components/ErrorView";
 
 interface Props {
@@ -35,7 +36,7 @@ class ErrorBoundary extends Component<Props, State> {
         <React.Fragment>
           <ErrorView
             ariaLabel="ErrorBoundary"
-            message={this.state.error?.message || "Something unexpected happened."}
+            message={this.state.error?.message || words("error.boundary.fallback")}
           ></ErrorView>
           <this.StyledClipboardContainer>
             <ClipboardCopy
@@ -43,18 +44,17 @@ class ErrorBoundary extends Component<Props, State> {
               isExpanded
               variant={"expansion"}
               isReadOnly
-              hoverTip="Copy"
-              clickTip="Copied"
+              hoverTip={words("copy")}
+              clickTip={words("copy.feedback")}
             >
-              {this.state.error?.stack || "We couldn't retrieve the error trace."}
+              {this.state.error?.stack || words("error.boundary.noTrace")}
             </ClipboardCopy>
             <this.StyledCenteredContainer>
               <Button variant="primary" onClick={() => location.reload()}>
-                Reload the page
+                {words("error.boundary.reload")}
               </Button>
               <Content component="p">
-                If this error keeps happening, please contact{" "}
-                <a href="mailto:support@inmanta.com">support@inmanta.com</a> for more assistance.
+                {words("error.boundary.support")("support@inmanta.com")}
               </Content>
             </this.StyledCenteredContainer>
           </this.StyledClipboardContainer>

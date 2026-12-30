@@ -77,6 +77,15 @@ export const uiMessages = {
     `File '${name}' is not allowed because of an incorrect file type (${type}). Only jpeg, png, webp and svg images are supported.`,
   "error.image.size": (name: string, size: string) =>
     `File '${name}' is not allowed because of an incorrect file size (${size}). The maximum file size supported is 64 KB.`,
+  "error.boundary.fallback": "Something unexpected happened.",
+  "error.boundary.noTrace": "We couldn't retrieve the error trace.",
+  "error.boundary.reload": "Reload the page",
+  "error.boundary.support": (email: string) => (
+    <>
+      If this error keeps happening, please contact <a href={`mailto:${email}`}>{email}</a> for more
+      assistance.
+    </>
+  ),
   "validation.title": (amount: number) => `Errors found: ${amount}`,
   "validation.invalidJson": "Invalid JSON",
   "validation.marker": (message: string, line: number, column: number) =>
@@ -106,6 +115,7 @@ export const uiMessages = {
   "inventory.form.validationErrors.messageSeparator": "; ",
   "inventory.editInstance.noAttributes":
     "There are no attributes to edit. Click confirm to move into the update state",
+  "inventory.form.suggestions.title": "Suggested values",
   "inventory.form.suggestions.waitingOnSource": (dependencies: string) =>
     `Waiting on ${dependencies} before suggestions become available.`,
   "inventory.form.suggestions.empty": (dependencies: string) =>

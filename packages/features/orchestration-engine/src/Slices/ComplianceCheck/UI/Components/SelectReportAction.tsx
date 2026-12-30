@@ -8,7 +8,7 @@ import {
   SelectOption,
   ToolbarGroup,
 } from "@patternfly/react-core";
-import { DryRun } from "@inmanta/web-console-core";
+import { DryRun, words } from "@inmanta/web-console-core";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
 import { DryRunProgressLabel } from "./DryRunProgressLabel";
 import { ScopeLabel } from "./ReportScope";
@@ -125,7 +125,7 @@ const Picker: React.FC<PickerProps> = ({
 
 const DisabledToggle = () => (
   <MenuToggle aria-label="ReportListSelect" isDisabled>
-    No Dry runs exists
+    {words("desiredState.complianceCheck.noDryRuns")}
   </MenuToggle>
 );
 

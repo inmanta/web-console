@@ -76,6 +76,7 @@ export const orchestrationEngineMessages = {
   },
   "desiredState.complianceCheck.title": "Compliance Check",
   "desiredState.complianceCheck.failed": "Getting list of dryruns failed",
+  "desiredState.complianceCheck.noDryRuns": "No dry runs exist",
   "desiredState.complianceCheck.action.dryRun": "Dry run",
   "desiredState.complianceCheck.action.dryRun.failed": "Triggering dryrun failed",
   "desiredState.complianceCheck.action.dryRun.toggle": "Dry run scopes",
