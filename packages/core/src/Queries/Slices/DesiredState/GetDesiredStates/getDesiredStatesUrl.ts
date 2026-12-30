@@ -1,20 +1,15 @@
 import qs from "qs";
-import { RangeOperator } from "@inmanta/web-console-core";
+import { DateRange, RangeOperator } from "@inmanta/web-console-core";
 import { urlEncodeParams } from "@inmanta/web-console-core/Queries/Helpers";
-import dayjs from "@inmanta/web-console-core/dayjs";
 import { GetDesiredStatesParams } from "./useGetDesiredStates";
 
 /**
  * Constructs the URL for fetching desired states based on the provided query parameters.
  *
  * @param params - The query parameters for fetching desired states.
- * @param timezone - The timezone to use for date conversions (default: guessed timezone).
  * @returns The constructed URL for fetching desired states.
  */
-export function getDesiredStatesUrl(
-  params: GetDesiredStatesParams,
-  timezone = dayjs.tz.guess()
-): string {
+export function getDesiredStatesUrl(params: GetDesiredStatesParams): string {
   const { filter, pageSize, currentPage } = urlEncodeParams<GetDesiredStatesParams>(params);
 
   const defaultFilter = {};
@@ -26,15 +21,7 @@ export function getDesiredStatesUrl(
           {
             filter: {
               status: filterWithDefaults.status,
-              date: filterWithDefaults.date?.map(
-                (timestampWithOperator) =>
-                  `${RangeOperator.serializeOperator(timestampWithOperator.operator)}:${dayjs(
-                    timestampWithOperator.date
-                  )
-                    .tz(timezone)
-                    .utc()
-                    .format("YYYY-MM-DD+HH:mm:ss")}`
-              ),
+              date: filterWithDefaults.date?.map(DateRange.serializeDateRangeForApi),
               version: filterWithDefaults.version?.map(
                 ({ value, operator }) => `${RangeOperator.serializeOperator(operator)}:${value}`
               ),
