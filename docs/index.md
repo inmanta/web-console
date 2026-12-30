@@ -6,5 +6,5 @@
 - [Development guide](./development-guide.md)
 - [Notes](./notes.md)
 - [Environment data](./environment-data.md)
-- [Desired State Diff](./desired-state-diff/index.md)
 - [BigInt](./big-int.md)
+- [Spinner CPU cost](./spinner-cpu/README.md)
