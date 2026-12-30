@@ -1,7 +1,7 @@
 import React from "react";
 import { Badge, Tooltip } from "@patternfly/react-core";
 import { Table, Tbody, Td, Th, Thead, Tr } from "@patternfly/react-table";
-import { findLifecycleState, LifecycleModel, StateModel } from "@inmanta/web-console-core";
+import { findLifecycleState, LifecycleModel, StateModel, words } from "@inmanta/web-console-core";
 import { InstanceStateLabel } from "@inmanta/web-console-ui/Components/InstanceState";
 
 /**
@@ -33,13 +33,13 @@ export const LifecycleTable: React.FunctionComponent<{
   lifecycle: LifecycleModel;
 }> = (props) => {
   const columns = [
-    "Source",
-    "Target",
-    "Error",
-    "Target Operation",
-    "Error Operation",
-    "Description",
-    "Event trigger",
+    words("catalog.lifecycle.column.source"),
+    words("catalog.lifecycle.column.target"),
+    words("catalog.lifecycle.column.error"),
+    words("catalog.lifecycle.column.targetOperation"),
+    words("catalog.lifecycle.column.errorOperation"),
+    words("catalog.lifecycle.column.description"),
+    words("catalog.lifecycle.column.eventTrigger"),
   ];
   const eventTriggerColumnNames = [
     "api_set_state",
@@ -51,12 +51,9 @@ export const LifecycleTable: React.FunctionComponent<{
 
   const rows = props.lifecycle.transfers.map((transferRow) => {
     const validate = transferRow.validate ? (
-      <Tooltip
-        key={"validate-tooltip"}
-        content="This transfer goes to error target when validation fails."
-      >
+      <Tooltip key={"validate-tooltip"} content={words("catalog.lifecycle.validate.tooltip")}>
         <Badge key={"validate"} isRead={!transferRow.validate}>
-          {"Validate"}
+          {words("catalog.lifecycle.validate")}
         </Badge>
       </Tooltip>
     ) : (
@@ -66,7 +63,7 @@ export const LifecycleTable: React.FunctionComponent<{
     const config = transferRow.config_name ? (
       <Tooltip
         key={"config-tooltip"}
-        content={"This transfer is enabled when " + transferRow.config_name + " is set to true"}
+        content={words("catalog.lifecycle.config.tooltip")(transferRow.config_name)}
       >
         <Badge key={"config_name"} isRead={!transferRow.config_name}>
           {transferRow.config_name}

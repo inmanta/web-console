@@ -2,6 +2,7 @@ import React, { useContext } from "react";
 import { NavLink } from "react-router";
 import { Label, NavItem, Tooltip } from "@patternfly/react-core";
 import { LockIcon } from "@patternfly/react-icons";
+import { words } from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { SearchHelper } from "@inmanta/web-console-core/Routing";
 import { BlinkingDot } from "@inmanta/web-console-ui/Components/BlinkingDot";
@@ -73,7 +74,7 @@ const LockedItem: React.FC<Label> = ({ label }) => (
     disabled
     preventDefault
     icon={
-      <Tooltip content={"Select an environment to enable this link"} position="right">
+      <Tooltip content={words("navigation.locked")} position="right">
         <LockIcon />
       </Tooltip>
     }
@@ -127,7 +128,7 @@ const CompileReportItem: React.FC<Label & Url & { isActive?: boolean }> = ({
       >
         {label}
         {isCompiling && (
-          <Tooltip key={"ongoing-compilation-tooltip"} content={"Compiling"}>
+          <Tooltip key={"ongoing-compilation-tooltip"} content={words("navigation.compiling")}>
             <BlinkingDot role="presentation" aria-label="CompileReportsIndication" />
           </Tooltip>
         )}
