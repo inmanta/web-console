@@ -14,7 +14,7 @@ const serialize = (range: DateRange): string => `${range.operator}__${range.date
 export const serializeList = (ranges: DateRange[]): string[] => ranges.map(serialize);
 
 /**
- * Formats a date range as a timestamp filter value of the API, in UTC, e.g. `ge:2021-04-28+10:30:00`.
+ * Formats a date range as an API timestamp filter in UTC, e.g. `ge:2021-04-28+10:30:00`.
  */
 export const toFilterParam = ({ operator, date }: DateRange): string =>
   `${serializeOperator(operator)}:${dayjs(date).utc().format("YYYY-MM-DD+HH:mm:ss")}`;
