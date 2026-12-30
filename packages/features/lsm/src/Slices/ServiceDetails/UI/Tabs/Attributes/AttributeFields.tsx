@@ -1,5 +1,5 @@
 import React, { Fragment } from "react";
-import { Button, DescriptionList, Stack, StackItem } from "@patternfly/react-core";
+import { Button, Content, DescriptionList, Flex, Stack, StackItem } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
 import type { AttributeModel } from "@inmanta/web-console-core";
 import { resolveUnitField } from "@inmanta/web-console-core/Domain/Unit";
@@ -7,7 +7,6 @@ import { UnitValue } from "@inmanta/web-console-feature-lsm/Components/UnitValue
 import { DescriptionListField } from "./DescriptionListField";
 import { InlineCode } from "./InlineCode";
 import { JsonValueCode } from "./JsonValueCode";
-import { LabeledSuggestion } from "./LabeledSuggestion";
 import { ModifierHelp } from "./ModifierHelp";
 import { ValidationDescription } from "./ValidationDescription";
 import { formatArity, formatArityInWords, getLabeledDefaultValueSuggestion } from "./helpers";
@@ -151,13 +150,20 @@ const renderDefaultValue = (attribute: AttributeModel): React.ReactNode => {
     return <UnitValue value={default_value} config={resolvedUnit.config} />;
   }
 
+  const valueAsSent = (
+    <JsonValueCode name={words("catalog.attributes.defaultValue")} value={default_value} />
+  );
   const labeledSuggestion = getLabeledDefaultValueSuggestion(attribute);
 
-  if (labeledSuggestion) {
-    return <LabeledSuggestion suggestion={labeledSuggestion} />;
+  if (labeledSuggestion === undefined) {
+    return valueAsSent;
   }
 
-  return <JsonValueCode name={words("catalog.attributes.defaultValue")} value={default_value} />;
+  return (
+    <Flex alignItems={{ default: "alignItemsCenter" }} columnGap={{ default: "columnGapSm" }}>
+      {valueAsSent} <Content component="small">{labeledSuggestion.label}</Content>
+    </Flex>
+  );
 };
 
 const renderValidationField = (attribute: AttributeModel): React.ReactNode => {

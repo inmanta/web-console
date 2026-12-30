@@ -34,6 +34,9 @@ export type AttributeListItem = AttributeListItemPaths &
     | { kind: "InterServiceRelation"; model: InterServiceRelation }
   );
 
+/**
+ * A row of the attribute list that shows an attribute.
+ */
 export type AttributeItem = Extract<AttributeListItem, { kind: "Attribute" }>;
 
 /**
@@ -43,7 +46,7 @@ export interface SuggestionPlaceholder {
   /** The placeholder as the model has it, e.g. `${form.site}`. */
   text: string;
 
-  /** What the placeholder stands for. With a `sourceItem`, its name completes the sentence. */
+  /** What the placeholder stands for. With a `sourceItem`, a link to that item follows it. */
   help: string;
 
   /**

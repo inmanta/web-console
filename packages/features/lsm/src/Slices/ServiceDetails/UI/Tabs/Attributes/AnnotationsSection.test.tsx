@@ -137,7 +137,7 @@ describe("AnnotationsSection", () => {
       within(suggestedValues)
         .getAllByRole("listitem")
         .map((suggestedValue) => suggestedValue.textContent)
-    ).toEqual(["auto", "1 Gbps 1000"]);
+    ).toEqual(["auto", "1 Gbps (1000)"]);
 
     await act(async () => {
       expect(await axe(document.body)).toHaveNoViolations();

@@ -39,7 +39,7 @@ interface Props {
  *
  * @props {Props} props - The component props
  *  @prop {AttributeListItem} item - The item to show the annotations of
- *  @prop {ServiceModel} service - The service of the item, which decides what the annotations do
+ *  @prop {ServiceModel} service - The service the item belongs to
  *  @prop {(path: string) => void} onSelect - Called with the path of an item that the help links to
  *
  * @returns {React.FC<Props>} The annotations section

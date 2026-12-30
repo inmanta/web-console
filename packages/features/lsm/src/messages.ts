@@ -342,6 +342,7 @@ export const lsmMessages = {
   "catalog.attributes.suggestedValues": "Suggested values",
   // A template PatternFly's LabelGroup fills in, not a JS template string.
   "catalog.attributes.suggestedValues.more": "${remaining} more",
+  "catalog.attributes.suggestedValues.storedValue": (value: string) => `(${value})`,
   "catalog.attributes.suggestedValues.help.literal": "The form suggests these values.",
   "catalog.attributes.suggestedValues.help.parameters":
     "The form suggests the values of this orchestrator parameter.",
@@ -359,10 +360,11 @@ export const lsmMessages = {
   "catalog.attributes.suggestedValues.placeholder.instance_id":
     "The id of the instance. A new instance doesn't have one yet.",
   "catalog.attributes.suggestedValues.placeholder.environment": "The id of the environment.",
-  "catalog.attributes.suggestedValues.placeholder.field": "The value of",
+  "catalog.attributes.suggestedValues.placeholder.field": "A top-level field fills this in:",
   "catalog.attributes.suggestedValues.placeholder.sameEntryField":
-    "In the same entry, the value of",
-  "catalog.attributes.suggestedValues.placeholder.fieldInEmbeddedEntity": "A value inside",
+    "A field in the same entry fills this in:",
+  "catalog.attributes.suggestedValues.placeholder.fieldInEmbeddedEntity":
+    "A field in this embedded entity fills this in:",
   "catalog.attributes.suggestedValues.placeholder.unknownField":
     "The create form has no field at this path.",
   "catalog.attributes.suggestedValues.placeholder.unsupportedPath":
@@ -380,7 +382,7 @@ export const lsmMessages = {
   "catalog.attributes.documentation.help.web_default_open":
     "Whether the section starts open. If this is true for none of the sections, the first one starts open.",
   "catalog.attributes.documentation.help.web_content_type":
-    "The web console doesn't use this. The value always shows as Markdown.",
+    "The content type of the value. For now, only Markdown is supported.",
   "catalog.attributes.documentation.help.missingWebTitle":
     "Needs a web_title to show on the Documentation tab.",
   "catalog.attributes.documentation.help.embeddedEntity":

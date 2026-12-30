@@ -1,5 +1,6 @@
 import React from "react";
 import { Content, Flex, FlexItem } from "@patternfly/react-core";
+import { words } from "@inmanta/web-console-core";
 import type { SuggestionValue } from "@inmanta/web-console-core";
 
 interface Props {
@@ -23,6 +24,8 @@ export const LabeledSuggestion: React.FC<Props> = ({ suggestion }) => (
     flexWrap={{ default: "nowrap" }}
   >
     <FlexItem component="span">{suggestion.label}</FlexItem>{" "}
-    <Content component="small">{suggestion.value}</Content>
+    <Content component="small">
+      {words("catalog.attributes.suggestedValues.storedValue")(suggestion.value)}
+    </Content>
   </Flex>
 );

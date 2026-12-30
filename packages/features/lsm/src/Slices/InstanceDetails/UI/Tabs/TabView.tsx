@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useMemo } from "react";
 import {
   Panel,
   PanelMain,
@@ -38,8 +38,9 @@ enum TabKeys {
 export const TabView: React.FC = () => {
   const { serviceModelQuery, instance } = useContext(InstanceDetailsContext);
 
-  const documentationAttributeDescriptors = getDocumentationAttributeDescriptors(
-    serviceModelQuery.data?.attributes ?? []
+  const documentationAttributeDescriptors = useMemo(
+    () => getDocumentationAttributeDescriptors(serviceModelQuery.data?.attributes ?? []),
+    [serviceModelQuery.data]
   );
   const docsAttributeLength = documentationAttributeDescriptors.length;
 

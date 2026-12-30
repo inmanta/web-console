@@ -361,8 +361,8 @@ export const getLiteralSuggestions = (attribute: AttributeModel): SuggestionValu
 };
 
 /**
- * Gets the first literal suggestion that matches the default value of an attribute, which is the one
- * the form shows, if it has a label that differs from the value.
+ * Gets the literal suggestion the form shows for the default value (the first match), or undefined
+ * when nothing matches or when its label equals its value.
  */
 export const getLabeledDefaultValueSuggestion = (
   attribute: AttributeModel
@@ -381,8 +381,8 @@ export const getLabeledDefaultValueSuggestion = (
 };
 
 /**
- * Whether the forms have a field for an attribute that can show suggestions. An enum, for example,
- * has its own options instead.
+ * Whether the forms render the attribute as a Text or TextList field, the only fields that show
+ * suggestions.
  */
 const isSuggestionField = (attribute: AttributeModel): boolean => {
   const [field] = new FieldCreator(new CreateModifierHandler()).attributesToFields([attribute]);
@@ -403,33 +403,38 @@ export const getSuggestedValuesHelp = (attribute: AttributeModel): string => {
     return words("catalog.attributes.suggestedValues.help.unsupportedField");
   }
 
-  return (
-    getValidSuggestionHelp(attribute) ?? words("catalog.attributes.suggestedValues.help.invalid")
-  );
+  const suggestion = attribute.attribute_annotations?.web_suggested_values;
+
+  if (suggestion === undefined || !hasValidSuggestion(attribute)) {
+    return words("catalog.attributes.suggestedValues.help.invalid");
+  }
+
+  switch (suggestion.type) {
+    case "literal":
+      return words("catalog.attributes.suggestedValues.help.literal");
+    case "parameters":
+      return words("catalog.attributes.suggestedValues.help.parameters");
+    case "graphql":
+      return words("catalog.attributes.suggestedValues.help.graphql")(suggestion.query?.root ?? "");
+  }
 };
 
 /**
- * Gets where the suggestions of an attribute come from, or null when its `web_suggested_values`
- * misses what its type needs.
+ * Whether the `web_suggested_values` of an attribute has what its type needs: values, a parameter
+ * name, or a query with a root and a value.
  */
-const getValidSuggestionHelp = (attribute: AttributeModel): string | null => {
+const hasValidSuggestion = (attribute: AttributeModel): boolean => {
   const suggestion = attribute.attribute_annotations?.web_suggested_values;
 
   switch (suggestion?.type) {
     case "literal":
-      return getLiteralSuggestions(attribute).length > 0
-        ? words("catalog.attributes.suggestedValues.help.literal")
-        : null;
+      return getLiteralSuggestions(attribute).length > 0;
     case "parameters":
-      return typeof suggestion.parameter_name === "string" && suggestion.parameter_name !== ""
-        ? words("catalog.attributes.suggestedValues.help.parameters")
-        : null;
+      return typeof suggestion.parameter_name === "string" && suggestion.parameter_name !== "";
     case "graphql":
-      return suggestion.query?.root && suggestion.query.value
-        ? words("catalog.attributes.suggestedValues.help.graphql")(suggestion.query.root)
-        : null;
+      return Boolean(suggestion.query?.root && suggestion.query.value);
     default:
-      return null;
+      return false;
   }
 };
 
@@ -440,13 +445,13 @@ const getValidSuggestionHelp = (attribute: AttributeModel): string | null => {
  *
  * @example
  * getSuggestionPlaceholders(uplinkItem, service)
- * // [{ text: "${form.site}", help: "The value of", sourceItem: { kind: "Attribute", path: "site", ... } }]
+ * // [{ text: "${form.site}", help: "A top-level field fills this in:", sourceItem: { kind: "Attribute", path: "site", ... } }]
  */
 export const getSuggestionPlaceholders = (
   item: AttributeItem,
   service: ServiceModel
 ): SuggestionPlaceholder[] => {
-  if (!isSuggestionField(item.model) || getValidSuggestionHelp(item.model) === null) {
+  if (!isSuggestionField(item.model) || !hasValidSuggestion(item.model)) {
     return [];
   }
 

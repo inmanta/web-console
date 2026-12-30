@@ -106,8 +106,8 @@ describe("AttributeFields", () => {
 
     it.each`
       situation                             | default_value | shownValue
-      ${"a labeled suggestion"}             | ${"1000"}     | ${"1 Gbps 1000"}
-      ${"a labeled suggestion as a number"} | ${1000}       | ${"1 Gbps 1000"}
+      ${"a labeled suggestion"}             | ${"1000"}     | ${'"1000" 1 Gbps'}
+      ${"a labeled suggestion as a number"} | ${1000}       | ${"1000 1 Gbps"}
       ${"suggested first without a label"}  | ${"auto"}     | ${'"auto"'}
       ${"a suggestion without a label"}     | ${"5000"}     | ${'"5000"'}
       ${"no suggestion"}                    | ${"5"}        | ${'"5"'}

@@ -17,11 +17,9 @@ export interface DocumentationAttributeDescriptor {
 }
 
 /**
- * Gets which of a service's own attributes, not those of its embedded entities, show on the
- * Documentation tab of its instances, in the order of their sections: by ascending `web_order`, then
- * the attributes without one, or with -1, in the order of the model. Only attributes with
- * `web_presentation: "documentation"` and a `web_title` count. Without any `web_default_open`, the
- * first section is the one that starts open.
+ * Gets the Documentation tab sections of a service's top-level attributes: those with
+ * `web_presentation: "documentation"` and a `web_title`, sorted by `web_order` (none or -1 last, in
+ * model order). Without any `web_default_open`, the first section starts open.
  */
 export const getDocumentationAttributeDescriptors = (
   attributes: AttributeModel[]
