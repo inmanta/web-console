@@ -5,6 +5,7 @@ import {
   InstanceAttributeModel,
   ServiceInstanceModel,
 } from "@inmanta/web-console-core";
+import { JsonValue } from "@inmanta/web-console-core/Language";
 import { cloneDeep, isEqual, merge } from "@inmanta/web-console-core/Language/collection";
 import { AttributeInputConverter, AttributeResultConverter, InputType } from "./attributeConverter";
 import { parseNumberWithType } from "./parseNumberWithType";
@@ -41,15 +42,8 @@ export class AttributeInputConverterImpl implements AttributeInputConverter {
   getFormDefaultValue(
     inputType: InputType,
     defaultValueSet: boolean,
-    defaultValue:
-      string | null | boolean | string[] | { [x: string]: string | null | boolean | string[] }
-  ):
-    | string
-    | null
-    | boolean
-    | string[]
-    | { [x: string]: string | null | boolean | string[] }
-    | undefined {
+    defaultValue: JsonValue
+  ): JsonValue {
     if (defaultValueSet && defaultValue !== null) {
       return defaultValue;
     } else if (inputType === "bool") {
