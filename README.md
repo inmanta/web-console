@@ -67,6 +67,7 @@ Every package declares whether it is OSS or ISO in its `package.json` (`"inmanta
 | `check-circular-deps`             | runs `depcruise src packages apps`, which fails on any circular dependency in `src/`, `packages/` and `apps/`, and on an import of a workspace package that doesn't resolve                                           |
 | `check-no-cdn`                    | fails when a build has a CDN URL in it; checks every build of `build:ci`, or the folders given, e.g. `yarn check-no-cdn dist-oss`                                                                                     |
 | `check-dist-versions`             | fails when a build of `build:ci` (ISO app, OSS app, composer) has another version than `package.json`                                                                                                                 |
+| `check-file-names`                | fails when a file breaks the file name rules of `docs/design/folder-structure.md`: a `*.spec.*` test, a `.tsx` file without JSX or a byte-order mark                                                                  |
 | `install:orchestrator:keycloak`   | creates a Docker container with an OSS orchestrator configured with Keycloak                                                                                                                                          |
 | `install:orchestrator:oidc`       | creates a Docker container with an OSS orchestrator configured with OIDC                                                                                                                                              |
 | `install:orchestrator:local-auth` | creates a Docker container with an OSS orchestrator configured with local authentication                                                                                                                              |
@@ -90,15 +91,15 @@ You will need to create a file `env.sh` in `shell-scripts` folder containing the
 
 ## Authentication
 
-To enable authentication with keycloak, you can use environment variables, e.g. add the following variable to a dotenv (`.env` in the root of the project) file (further information on <https://github.com/motdotla/dotenv>)
+The app reads its auth settings at runtime from `config.js` (`window.auth`), which loads before the app. In production the orchestrator writes that file, so its configuration decides how users log in: Keycloak (`oidc`), generic OIDC (`oidc-generic`), local authentication (`database`) or JWT (`jwt`). Without `window.auth` the app has no login.
 
-    VITE_SHOULD_USE_AUTH=true
+The development server serves the app's own `apps/<app>/src/config.js`, which sets no `window.auth`. Set it there to log in locally; `packages/core/src/Auth/types.ts` lists the settings of each method.
 
-The keycloak parameters need to be specified in an external file in the production environment, called config.js, following the example apps/web-console/src/config.js file.
-
-The base url of the backend services can also be specified here, e.g.:
+The development server proxies `/api` and `/lsm` to the orchestrator at `VITE_API_BASEURL` or `PROXY_TARGET` (default `https://localhost:8888`), set in the shell or in a `.env` file at the root of the repository, e.g.:
 
     VITE_API_BASEURL=http://localhost:8888
+
+The app's code reads no `VITE_*` variable.
 
 ### Testing the Web-console with Cypress
 
