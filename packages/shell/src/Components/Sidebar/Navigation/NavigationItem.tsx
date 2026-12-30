@@ -74,7 +74,7 @@ const LockedItem: React.FC<Label> = ({ label }) => (
     disabled
     preventDefault
     icon={
-      <Tooltip content={words("navigation.locked")} position="right">
+      <Tooltip content={words("navigation.locked.tooltip")} position="right">
         <LockIcon />
       </Tooltip>
     }
@@ -128,7 +128,10 @@ const CompileReportItem: React.FC<Label & Url & { isActive?: boolean }> = ({
       >
         {label}
         {isCompiling && (
-          <Tooltip key={"ongoing-compilation-tooltip"} content={words("navigation.compiling")}>
+          <Tooltip
+            key={"ongoing-compilation-tooltip"}
+            content={words("navigation.compiling.tooltip")}
+          >
             <BlinkingDot role="presentation" aria-label="CompileReportsIndication" />
           </Tooltip>
         )}

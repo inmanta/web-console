@@ -56,8 +56,8 @@ export const shellMessages = {
   "navigation.lifecycleServiceManager": "Lifecycle Service Manager",
   "navigation.resourceManager": "Resource Manager",
   "navigation.orchestrationEngine": "Orchestration Engine",
-  "navigation.locked": "Select an environment to enable this link",
-  "navigation.compiling": "Compiling",
+  "navigation.locked.tooltip": "Select an environment to enable this link",
+  "navigation.compiling.tooltip": "Compiling",
 
   "status.title": "Orchestrator Status",
   "status.route.label": "Status",

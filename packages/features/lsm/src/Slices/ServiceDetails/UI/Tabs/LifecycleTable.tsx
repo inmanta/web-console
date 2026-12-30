@@ -41,13 +41,13 @@ export const LifecycleTable: React.FunctionComponent<{
     words("catalog.lifecycle.column.description"),
     words("catalog.lifecycle.column.eventTrigger"),
   ];
-  const eventTriggerColumnNames = [
-    "api_set_state",
-    "resource_based",
-    "auto",
-    "on_update",
-    "on_delete",
-  ];
+  const eventTriggers = [
+    ["api_set_state", words("catalog.lifecycle.trigger.apiSetState")],
+    ["resource_based", words("catalog.lifecycle.trigger.resourceBased")],
+    ["auto", words("catalog.lifecycle.trigger.auto")],
+    ["on_update", words("catalog.lifecycle.trigger.onUpdate")],
+    ["on_delete", words("catalog.lifecycle.trigger.onDelete")],
+  ] as const;
 
   const rows = props.lifecycle.transfers.map((transferRow) => {
     const validate = transferRow.validate ? (
@@ -75,14 +75,7 @@ export const LifecycleTable: React.FunctionComponent<{
 
     const eventTrigger = (
       <Badge key={"trigger-label"}>
-        {eventTriggerColumnNames
-          .filter((name) => transferRow[name])
-          .map((trigger) =>
-            trigger
-              .split("_")
-              .map((word) => word.charAt(0).toUpperCase() + word.substring(1))
-              .join(" ")
-          )}
+        {eventTriggers.filter(([name]) => transferRow[name]).map(([, label]) => label)}
       </Badge>
     );
     const eventTriggerColumn = (

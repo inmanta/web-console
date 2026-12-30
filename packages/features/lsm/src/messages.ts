@@ -200,18 +200,6 @@ export const lsmMessages = {
   "catalog.serviceCount.filtered": (matchingServiceCount: number, serviceCount: number) =>
     `${matchingServiceCount} of ${serviceCount} ${serviceCount === 1 ? "service" : "services"}`,
   "catalog.section.ungrouped": "Other services",
-  "catalog.lifecycle.column.source": "Source",
-  "catalog.lifecycle.column.target": "Target",
-  "catalog.lifecycle.column.error": "Error",
-  "catalog.lifecycle.column.targetOperation": "Target Operation",
-  "catalog.lifecycle.column.errorOperation": "Error Operation",
-  "catalog.lifecycle.column.description": "Description",
-  "catalog.lifecycle.column.eventTrigger": "Event trigger",
-  "catalog.lifecycle.validate": "Validate",
-  "catalog.lifecycle.validate.tooltip":
-    "This transfer goes to the error target when validation fails.",
-  "catalog.lifecycle.config.tooltip": (configName: string) =>
-    `This transfer is enabled when ${configName} is set to true.`,
   "catalog.section.count": (serviceCount: number, instanceCount: number) =>
     `${serviceCount} ${serviceCount === 1 ? "service" : "services"} · ${instanceCount} ${instanceCount === 1 ? "instance" : "instances"}`,
   "catalog.ownedServices.count": (ownedServiceCount: number) =>
@@ -233,6 +221,23 @@ export const lsmMessages = {
   "catalog.callbacks.minimalLogLevel": "Minimal Log Level",
   "catalog.callbacks.eventTypes": "Event Types",
   "catalog.callbacks.uuid.copy": "Copy full callback id to clipboard",
+  "catalog.lifecycle.column.source": "Source",
+  "catalog.lifecycle.column.target": "Target",
+  "catalog.lifecycle.column.error": "Error",
+  "catalog.lifecycle.column.targetOperation": "Target Operation",
+  "catalog.lifecycle.column.errorOperation": "Error Operation",
+  "catalog.lifecycle.column.description": "Description",
+  "catalog.lifecycle.column.eventTrigger": "Event trigger",
+  "catalog.lifecycle.validate": "Validate",
+  "catalog.lifecycle.validate.tooltip":
+    "This transfer goes to the error target when validation fails.",
+  "catalog.lifecycle.config.tooltip": (configName: string) =>
+    `This transfer is enabled when ${configName} is set to true.`,
+  "catalog.lifecycle.trigger.apiSetState": "Api Set State",
+  "catalog.lifecycle.trigger.resourceBased": "Resource Based",
+  "catalog.lifecycle.trigger.auto": "Auto",
+  "catalog.lifecycle.trigger.onUpdate": "On Update",
+  "catalog.lifecycle.trigger.onDelete": "On Delete",
   "catalog.attributes.empty": "No attributes found for the service",
   "catalog.attributes.path": "Path to the listed attributes",
   "catalog.attributes.backTo": (levelName: string) => `Back to ${levelName}`,
