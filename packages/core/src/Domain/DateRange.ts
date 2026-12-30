@@ -1,5 +1,6 @@
 import { isNotUndefined } from "@inmanta/web-console-core/Language";
-import { isValidOperator, Operator } from "./rangeOperator";
+import dayjs from "@inmanta/web-console-core/dayjs";
+import { isValidOperator, Operator, serializeOperator } from "./rangeOperator";
 
 export interface DateRange {
   date: Date;
@@ -11,6 +12,12 @@ export type Type = DateRange;
 const serialize = (range: DateRange): string => `${range.operator}__${range.date.toISOString()}`;
 
 export const serializeList = (ranges: DateRange[]): string[] => ranges.map(serialize);
+
+/**
+ * Formats a date range as an API timestamp filter in UTC, e.g. `ge:2021-04-28+10:30:00`.
+ */
+export const serializeDateRangeForApi = ({ operator, date }: DateRange): string =>
+  `${serializeOperator(operator)}:${dayjs(date).utc().format("YYYY-MM-DD+HH:mm:ss")}`;
 
 const parse = (candidate: unknown): DateRange | undefined => {
   if (typeof candidate !== "string") {
