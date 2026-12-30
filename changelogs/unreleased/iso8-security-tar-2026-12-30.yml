@@ -1,5 +1,4 @@
 description: Updated tar to resolve a known security vulnerability (GHSA-4fq2-59rh-c7cw).
 change-type: patch
 destination-branches: [iso8]
-sections:
-  minor-improvement: "{{description}}"
+sections: {}
