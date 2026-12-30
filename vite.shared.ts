@@ -130,12 +130,6 @@ export const sharedConfig: UserConfig = {
     COMMITHASH: JSON.stringify(getGitCommitHash()),
     APP_VERSION: JSON.stringify(appVersion),
     global: "globalThis",
-    ...(process.env.VITEST || process.env.NODE_ENV === "production"
-      ? {
-          // Ensure API base URL is empty in tests and production builds
-          "import.meta.env.VITE_API_BASEURL": JSON.stringify(""),
-        }
-      : {}),
   },
   resolve: {
     alias: [
