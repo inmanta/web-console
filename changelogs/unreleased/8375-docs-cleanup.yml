@@ -1,0 +1,5 @@
+description: Fix the README's authentication and script sections and remove stale developer notes and docs.
+issue-nr: 8375
+change-type: patch
+destination-branches: [master, iso9]
+sections: {}

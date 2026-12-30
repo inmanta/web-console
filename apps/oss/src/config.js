@@ -1,5 +1,6 @@
 // Keycloak
 //   window.auth = {
+//   method: "oidc",
 //   realm: "inmanta",
 //   url: "http://localhost:8080",
 //   clientId: "inmantaso",

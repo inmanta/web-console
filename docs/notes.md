@@ -21,18 +21,6 @@ lcp --proxyUrl [API_BASE_URL]
 
 This is however only a temporary solution. You should fix the cors problem... I mean core problem.
 
-## Pruning unused code
-
-TypeScript by itself can detect unused code. But once you export it, TypeScript no longer cares about it.  
-The tool `ts-prune` looks for unused exports. Some of these exports can be removed.  
-Some can not be removed.
-
-You can list the unused exports by running:
-
-```bash
-yarn ts-prune
-```
-
 ## happy-dom & screen width
 
 Vitest runs the unit tests in happy-dom. `packages/test-utils/src/setup.ts` sets the window innerWidth and innerHeight to 1300 x 800.
@@ -161,12 +149,9 @@ The main reasons for this are:
 
 Since we only support these browser versions, the target of the typescript compiler is also set to ES2020.
 
-## ZIP Archive
+## Support archive
 
-library for archive handling: <https://stuk.github.io/jszip/>
-library for saving a file: <https://www.npmjs.com/package/file-saver>
-
-These are used for downloading the support archive.
+The orchestrator builds the support archive (`/api/v2/support`). The app saves the zip it returns with [file-saver](https://www.npmjs.com/package/file-saver) (`PrimaryFileManager`).
 
 ## Using a `<Link />` component vs `useNavigateTo()`
 
@@ -179,7 +164,7 @@ You should only use `useNavigateTo` when you need to programmatically change the
 
 We publish the packages of new development versions to the github package registry.
 The jenkins job to release a new dev version of the web-console also cleans up older dev versions, by calling the `clean_up_packages` script in this repository.
-This will remove dev versions that were published more than 30 days ago, by using the github GraphQL API.
+This will remove dev versions that were published more than 30 days ago, by using the GitHub REST API.
 
 ## Url state handling
 
@@ -189,7 +174,7 @@ The state of a page may be saved to the url query parameters by using the `useUr
 2. Context: when drilling down - navigating to pages that are under the same 'main' page with regards to breadcrumbs - the state of the parent pages, that has been saved to the url, is kept. This makes the navigation clearer - when going back the user can see exactly where they started, and continue from there.
    When going back to a parent page, the state of the child page is not kept. The url state is fully reset when navigating to another page via the sidebar.
 
-Under the hood, these hooks are built on the `useLocation` and `useHistory` hooks from [react-router](https://v5.reactrouter.com/), and use [qs](https://www.npmjs.com/package/qs) for the serialization and deserialization of the url parameters.
+Under the hood, these hooks are built on the `useLocation` and `useNavigate` hooks from [react-router](https://reactrouter.com/) (a state change replaces the url, so it adds no history entry), and use [qs](https://www.npmjs.com/package/qs) (`SearchHelper`) for the serialization and deserialization of the url parameters.
 
 Note that the values saved to the url are not checked against the contents of the state store (except for the environment id, which uses a different mechanism). This means that the url can contain items that are outdated (for example: row x is extended, the row is removed in the backend and thus not present after the next auto-update. The id of the row may still be saved to the url). These items are disregarded but not removed explicitly (until they are removed by the navigation).
 
@@ -241,58 +226,10 @@ As of this date, we decided to remove storybook and all related dependencies. Th
 - We tested to see for 1-2 months if it has any usecases, asside from maintaining it, we didn't use it either.
 - A lot of dependencies are being imported for no major interesting reasons.
 
-## React 18 update notes
+## Custom events
 
-**04-10-2022**
-As of this date, the project has been updated to the latest React version. React 18 brings a few breaking changes and improvements.
-You can find the release note [here](https://reactjs.org/blog/2022/03/29/react-v18.html)
+Custom DOM events have hyphen-separated names, e.g.:
 
-### List of changes concerning this project
-
-#### Styled Components compatibility
-
-- Some Styled components might give you typing errors, especially SVGIcons when trying to déclare them. If you encounter this issue, please remove your node_modules and reinstall the project. You might have some cached typings. The reason why this error occurs is because StyleComponents are using a wildcard in the dependency for React types. We use a resolution to stay compatible with the new typing of React 18 and the ones needed for the StyledComponents.
-
-- We needed to proxy the globalStyles, this solution is required because of the typing related compatibility. [You can find the Github issue here.](https://github.com/styled-components/styled-components/issues/3738)
-
-```Javascript
- const GlobalStyleProxy: any = GlobalStyles;
-```
-
-#### Children in Components
-
-- From now on, if a component has children props you will need to declare them explicitly. You have two options.
-  1. You define the children in the interface, this is handy when you already defined an interface for it.
-  2. You can type your component as follow : `React.FC<React.PropsWithChildren<unkown>>` or `React.FC<React.PropsWithChildren<Props>>` if you use an interface.
-
-#### Multiple Children error
-
-- If you encounter an error telling you the number of ReactNode is multiple instead of 1, this is again either a compatibility issue from Paternfly components OR you defined that the children of a component as follow : `children?: React.ReactNode;` instead of `children?: React.ReactNode | React.ReactNode[];`
-  There is a simple way to bypass this issue if it's coming from a third party component. You can wrap the innercontent of the component in a ReactFragment.
-
-```Javascript
-<ComponentWithChildren>
-    <>
-        // your content
-    </>
-</ComponentWithChildren>
-```
-
-#### Type ParsedNumber is not signable to ReactNode
-
-If you get a simmilar error, you will most likely need to cast the variable to a ReactNode element.
-Example:
-
-```Javascript
-{row.version as React.ReactNode}
-```
-
-### Naming conventions
-
-#### Events
-
-We agreed to use hyphen-sepraten name covention for custom Events i.e.
-
-```
-  document.dispatchEvent(new Event("settings-update"));
+```ts
+document.dispatchEvent(new CustomEvent("status-up"));
 ```
