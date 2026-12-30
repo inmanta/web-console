@@ -1,4 +1,4 @@
-import { ParsedNumber } from "@inmanta/web-console-core/Language";
+import { JsonValue, ParsedNumber } from "@inmanta/web-console-core/Language";
 import { AttributeValidation } from "./AttributeValidation";
 import { Config } from "./Config";
 import { FormSuggestion } from "./ServiceInstanceModel";
@@ -12,8 +12,7 @@ export type AttributeModel = AttributeValidation & {
   type: string;
   description?: string | null;
   modifier: string;
-  default_value:
-    string | null | boolean | string[] | { [x: string]: string | null | boolean | string[] };
+  default_value: JsonValue;
   default_value_set: boolean;
   attribute_annotations?: AttributeAnnotations;
 };
@@ -264,25 +263,3 @@ export interface EmbeddedEntity extends RelationAttribute {
   attribute_annotations?: AttributeAnnotations;
   entity_annotations?: Record<string, unknown>;
 }
-
-/**
- * Interface that represents a minimal embedded entity.
- */
-interface MinimalEmbeddedEntity {
-  name: string;
-  description?: string | null;
-  attributes: Pick<AttributeModel, "name" | "type" | "description">[];
-  inter_service_relations?: Pick<InterServiceRelation, "name" | "entity_type" | "description">[];
-  embedded_entities: MinimalEmbeddedEntity[];
-}
-
-/**
- * Interface that represents an entity-like object.
- */
-export type EntityLike = {
-  attributes: (Pick<AttributeModel, "name" | "type" | "description"> & {
-    modifier?: AttributeModel["modifier"];
-  })[];
-  embedded_entities: MinimalEmbeddedEntity[];
-  inter_service_relations?: Pick<InterServiceRelation, "name" | "entity_type" | "description">[];
-};

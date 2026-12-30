@@ -32,30 +32,40 @@ if (isIso) {
       // Go to Attributes tab
       cy.get("button").contains("Attributes").click();
 
-      // Expect table with data
-      cy.get('[aria-label="Row-address_r1"]')
-        .should("contain", "address_r1")
-        .and("contain", "string");
-      cy.get('[aria-label="Row-address_r2"]')
-        .should("contain", "address_r2")
-        .and("contain", "string");
-      cy.get('[aria-label="Row-interface_r1_name"]')
-        .should("contain", "interface_r1_name")
-        .and("contain", "string");
-      cy.get('[aria-label="Row-interface_r2_name"]')
-        .should("contain", "interface_r2_name")
-        .and("contain", "string");
-      cy.get('[aria-label="Row-ip_r1"]').should("contain", "ip_r1").and("contain", "string");
-      cy.get('[aria-label="Row-ip_r2"]').should("contain", "ip_r2").and("contain", "string");
-      cy.get('[aria-label="Row-name"]').should("contain", "name").and("contain", "string");
-      cy.get('[aria-label="Row-service_id"]')
-        .should("contain", "service_id")
-        .and("contain", "string");
-      cy.get('[aria-label="Row-should_deploy_fail"]')
-        .should("contain", "should_deploy_fail")
-        .and("contain", "bool");
-      cy.get('[aria-label="Row-vlan_id_r1"]').should("contain", "vlan_id_r1").and("contain", "int");
-      cy.get('[aria-label="Row-vlan_id_r2"]').should("contain", "vlan_id_r2").and("contain", "int");
+      // Expect the attribute list with each attribute's type
+      [
+        ["address_r1", "string"],
+        ["address_r2", "string"],
+        ["interface_r1_name", "string"],
+        ["interface_r2_name", "string"],
+        ["ip_r1", "string"],
+        ["ip_r2", "string"],
+        ["name", "string"],
+        ["service_id", "string"],
+        ["should_deploy_fail", "bool"],
+        ["vlan_id_r1", "int"],
+        ["vlan_id_r2", "int"],
+      ].forEach(([attributeName, attributeType]) => {
+        cy.get('table[aria-label="Attributes"]')
+          .contains('[data-testid="attribute-name"]', new RegExp(`^${attributeName}$`))
+          .parents("tr")
+          .should("contain", attributeType);
+      });
+
+      // Select an attribute and expect its validation as the API sends it
+      cy.get('table[aria-label="Attributes"]')
+        .contains('[data-testid="attribute-name"]', /^vlan_id_r1$/)
+        .click();
+      cy.contains("dt", "Validation")
+        .siblings("dd")
+        .should("contain", "pydantic.conint")
+        .and("contain", "ge: 0")
+        .and("contain", "lt: 4096");
+
+      // Expect the Modifier term to open its explanation
+      cy.contains("dt", "Modifier").find('[role="button"]').click();
+      cy.get('[role="dialog"]').should("contain", "rw+").find('[aria-label="Close"]').click();
+      cy.get('[role="dialog"]').should("not.exist");
 
       // Go to Lifecycle states
       cy.get("button").contains("Lifecycle States").click();
