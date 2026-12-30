@@ -264,25 +264,3 @@ export interface EmbeddedEntity extends RelationAttribute {
   attribute_annotations?: AttributeAnnotations;
   entity_annotations?: Record<string, unknown>;
 }
-
-/**
- * Interface that represents a minimal embedded entity.
- */
-interface MinimalEmbeddedEntity {
-  name: string;
-  description?: string | null;
-  attributes: Pick<AttributeModel, "name" | "type" | "description">[];
-  inter_service_relations?: Pick<InterServiceRelation, "name" | "entity_type" | "description">[];
-  embedded_entities: MinimalEmbeddedEntity[];
-}
-
-/**
- * Interface that represents an entity-like object.
- */
-export type EntityLike = {
-  attributes: (Pick<AttributeModel, "name" | "type" | "description"> & {
-    modifier?: AttributeModel["modifier"];
-  })[];
-  embedded_entities: MinimalEmbeddedEntity[];
-  inter_service_relations?: Pick<InterServiceRelation, "name" | "entity_type" | "description">[];
-};

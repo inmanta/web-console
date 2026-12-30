@@ -1,30 +1,10 @@
-import { Table, Tbody, Tr } from "@patternfly/react-table";
 import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { TreeTableCellContext } from "@inmanta/web-console-feature-lsm/Components/TreeTable/RowReferenceContext";
 import { ServiceInstance } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { CellWithCopy, MultiLinkCell } from "./CellWithCopy";
-
-function setup(props) {
-  const onClickFn = vi.fn();
-
-  renderWithProviders(
-    <TreeTableCellContext.Provider value={{ onClick: onClickFn }}>
-      <Table>
-        <Tbody>
-          <Tr>
-            <CellWithCopy {...props} />
-          </Tr>
-        </Tbody>
-      </Table>
-    </TreeTableCellContext.Provider>
-  );
-
-  return { onClickFn };
-}
+import { MultiLinkCell } from "./MultiLinkCell";
 
 function setupMultiLinkCell(props: { value: string; serviceName: string }) {
   const onClickFn = vi.fn();
@@ -33,28 +13,6 @@ function setupMultiLinkCell(props: { value: string; serviceName: string }) {
 
   return { onClickFn };
 }
-
-describe("CellWithCopy", () => {
-  test("Given CellWithCopy When a cell has a simple value only Then it is shown", async () => {
-    const props = { label: "attribute", value: "someValue" };
-    setup(props);
-
-    expect(await screen.findByText(props.value)).toBeVisible();
-  });
-
-  test("Given CellWithCopy When a cell has on click Then it is rendered as a link", async () => {
-    const props = { label: "attribute", value: "someValue", hasRelation: true };
-    const { onClickFn } = setup(props);
-
-    const cell = await screen.findByText(props.value);
-
-    expect(cell).toBeVisible();
-
-    await userEvent.click(cell);
-
-    expect(onClickFn).toHaveBeenCalledWith(props.value);
-  });
-});
 
 describe("MultiLinkCell", () => {
   const server = setupTestServer(
