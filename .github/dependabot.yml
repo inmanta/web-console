@@ -4,6 +4,9 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    # Matches Yarn's default npmMinimalAgeGate of 1 day, which blocks younger versions.
+    cooldown:
+      default-days: 1
     allow:
       - dependency-type: "direct"
     # Dependabot rebases its own PRs on package.json/yarn.lock conflicts.
