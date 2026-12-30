@@ -513,16 +513,6 @@ if (isIso) {
         "/lsm/v1/service_inventory/basic-service?include_deployment_progress=True&limit=20&&sort=created_at.desc"
       ).as("GetServiceInventory");
 
-      // START WORKAROUND
-
-      // TODO: Remove workaround for race condition.
-      // Must be done after https://github.com/inmanta/inmanta-lsm/issues/1249
-      // Linked to: https://github.com/orgs/inmanta/projects/1?pane=issue&itemId=25836961
-      cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Compile Reports").click();
-      cy.get("button", { timeout: 60000 }).contains("Recompile").click();
-
-      // END WORKAROUND.
-
       cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
       cy.get("#basic-service").contains("Inventory").click();
 
