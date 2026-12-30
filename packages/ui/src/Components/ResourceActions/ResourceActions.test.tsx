@@ -744,6 +744,23 @@ describe("ResourceActions", () => {
       );
     });
 
+    test("WHEN the version help is clicked THEN the dry run dialog stays open", async () => {
+      setup({ scopes: filteredScopes, tooltips });
+      const dialog = await openDryRun();
+      const help = within(dialog).getByLabelText(
+        words("resources.resourceActions.confirm.version.moreInfo")
+      );
+
+      await userEvent.click(help);
+
+      const hint = await screen.findByText(
+        words("resources.resourceActions.confirm.version.searchHint")
+      );
+      await userEvent.click(hint);
+
+      expect(dialog).toBeVisible();
+    });
+
     test("WHEN the version select is opened with the keyboard THEN the search box has focus and Down moves to the first version", async () => {
       setup({ scopes: filteredScopes, tooltips });
 

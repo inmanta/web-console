@@ -20,6 +20,7 @@ import {
 import { t_global_text_color_disabled, t_global_text_color_subtle } from "@patternfly/react-tokens";
 import styled from "styled-components";
 import { words } from "@inmanta/web-console-core";
+import { getModalPopperContainer } from "@inmanta/web-console-ui/Components/ModalProvider";
 import { Spinner } from "@inmanta/web-console-ui/Components/Spinner";
 import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
 
@@ -278,6 +279,7 @@ export const VersionSelect: React.FC<Props> = ({
     <>
       <Select
         isOpen={isOpen}
+        popperProps={{ appendTo: () => getModalPopperContainer(id) }}
         selected={shownOption === undefined ? undefined : String(shownOption.version)}
         onOpenChange={(open) => setIsOpen(open)}
         onSelect={(_event, value) => {

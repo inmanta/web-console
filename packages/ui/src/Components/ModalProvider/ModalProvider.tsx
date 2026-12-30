@@ -13,6 +13,14 @@ import {
 export const BACKDROP_CLASS = "global-modal-backdrop";
 
 /**
+ * Keep menus and popovers in the modal's focus trap, outside its scrolling box.
+ * PatternFly wraps the dialog in the trap. Fields outside the modal keep the default portal.
+ */
+export const getModalPopperContainer = (fieldId: string): HTMLElement =>
+  document.getElementById(fieldId)?.closest(`.${BACKDROP_CLASS} [role="dialog"]`)?.parentElement ??
+  document.body;
+
+/**
  * `ModalProvider` is a React functional component that provides the `ModalContext`.
  *
  * This component maintains its own state for the modal's properties and provides the `triggerModal` and `closeModal` functions through the `ModalContext`.
@@ -112,7 +120,7 @@ export const ModalProvider: React.FC<PropsWithChildren> = ({ children }) => {
       const target = e.target as HTMLElement;
       if (
         target.closest(`.${BACKDROP_CLASS}`) !== null &&
-        target.closest('[role="dialog"]') === null
+        target.closest('[role="dialog"], [data-popper-placement]') === null
       ) {
         closeModal();
       }
@@ -139,7 +147,8 @@ export const ModalProvider: React.FC<PropsWithChildren> = ({ children }) => {
         onClose={showClose ? closeModal : undefined}
         variant={variant}
         ouiaId="GlobalModal"
-        disableFocusTrap
+        // Blocking dialogs can contain only a spinner. The trap needs a tab stop.
+        tabIndex={showClose ? undefined : 0}
       >
         {title && (
           <ModalHeader title={title} description={description} titleIconVariant={iconVariant} />

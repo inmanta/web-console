@@ -134,6 +134,40 @@ describe("ModalProvider", () => {
     });
   });
 
+  describe("keyboard focus", () => {
+    it("keeps Tab inside the dialog and restores focus to the opener on close", async () => {
+      const user = userEvent.setup();
+      setup();
+      const opener = screen.getByRole("button", { name: "Click me" });
+
+      await user.click(opener);
+
+      const first = screen.getByRole("button", { name: "Close" });
+      const last = screen.getByRole("button", { name: "additionalCloseButton" });
+      await waitFor(() => expect(first).toHaveFocus());
+
+      await user.tab({ shift: true });
+      expect(last).toHaveFocus();
+      await user.tab();
+      expect(first).toHaveFocus();
+
+      await user.keyboard("{Escape}");
+      await waitFor(() => expect(opener).toHaveFocus());
+    });
+
+    it("keeps focus on a blocking dialog with no interactive content", async () => {
+      const user = userEvent.setup();
+      setup({ showClose: false, content: <p>Working…</p> });
+
+      await user.click(screen.getByText("Click me"));
+
+      const dialog = screen.getByRole("dialog");
+      await waitFor(() => expect(dialog).toHaveFocus());
+      await user.tab();
+      expect(dialog).toHaveFocus();
+    });
+  });
+
   describe("closeModal", () => {
     it("closes the modal and calls cancelCb via the built-in close button", async () => {
       const cancelCb = vi.fn();

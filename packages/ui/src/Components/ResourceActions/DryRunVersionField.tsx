@@ -12,6 +12,7 @@ import {
 import { words } from "@inmanta/web-console-core";
 import { DryRunVersion, DryRunVersionType } from "@inmanta/web-console-core/Common/DryRunVersion";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
+import { getModalPopperContainer } from "@inmanta/web-console-ui/Components/ModalProvider";
 import { InstanceVersionSelect } from "./InstanceVersionSelect";
 import { ModelVersionSelect } from "./ModelVersionSelect";
 import { ResourceActionInstance } from "./types";
@@ -65,6 +66,7 @@ export const DryRunVersionField: React.FC<Props> = ({ instance, onSelect, blocke
       fieldId={FIELD_ID}
       labelHelp={
         <Popover
+          appendTo={() => getModalPopperContainer(FIELD_ID)}
           bodyContent={
             <Content component="p">
               {words("resources.resourceActions.confirm.version.searchHint")}
