@@ -82,11 +82,6 @@ export function unitsOfKind(kind: UnitKind): string[] {
   return Array.from(new Set([...Object.keys(table.metric!), ...Object.keys(table.iec!)]));
 }
 
-/** The canonical unit a bare API value is expressed in when no annotation is present. */
-export function baseUnitOf(kind: UnitKind): string {
-  return CATALOGUE[kind].base;
-}
-
 /** The unit's magnitude, or `undefined` if `code` doesn't belong to `kind`. */
 export function factorOf(kind: UnitKind, code: string): number | undefined {
   const table = CATALOGUE[kind];

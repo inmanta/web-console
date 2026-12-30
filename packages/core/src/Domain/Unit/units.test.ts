@@ -1,12 +1,4 @@
-import {
-  baseUnitOf,
-  defaultScales,
-  factorOf,
-  familyOf,
-  findUnit,
-  isBaseUnit,
-  unitsOfKind,
-} from "./units";
+import { defaultScales, factorOf, familyOf, findUnit, isBaseUnit, unitsOfKind } from "./units";
 
 describe("units catalogue", () => {
   test("GIVEN unitsOfKind WHEN called for size THEN returns every metric and IEC size code once", () => {
@@ -117,13 +109,6 @@ describe("units catalogue", () => {
     expect(isBaseUnit("byterate", "B/s")).toBe(true);
     expect(isBaseUnit("duration", "s")).toBe(true);
     expect(isBaseUnit("duration", "min")).toBe(false);
-  });
-
-  test("GIVEN baseUnitOf WHEN called for each kind THEN returns the documented base unit", () => {
-    expect(baseUnitOf("size")).toBe("B");
-    expect(baseUnitOf("bitrate")).toBe("bit/s");
-    expect(baseUnitOf("byterate")).toBe("B/s");
-    expect(baseUnitOf("duration")).toBe("s");
   });
 
   describe("findUnit", () => {

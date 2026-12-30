@@ -2,10 +2,8 @@ import {
   toggleValueInList,
   invertFilter,
   removeInvertedSelection,
-  stringifyList,
   getKeysExcluding,
   keepKeys,
-  resolvePromiseRecord,
   hasAnySetValue,
 } from "./utils";
 
@@ -36,14 +34,6 @@ test("removeInvertedSelection returns the original list when no inverse is found
   const selected = ["deployed", "!failed"];
 
   expect(removeInvertedSelection("!skipped", selected)).toBe(selected);
-});
-
-test("stringifyList", () => {
-  expect(stringifyList(["a", "b"])).toEqual("a, b");
-});
-
-test("stringifyList empty", () => {
-  expect(stringifyList([])).toEqual("");
 });
 
 test("getKeysExcluding 0", () => {
@@ -89,17 +79,5 @@ describe("hasAnySetValue", () => {
     ["an object", { match: {} }],
   ])("returns true when a property holds %s", (_, sample) => {
     expect(hasAnySetValue(sample)).toBe(true);
-  });
-});
-
-test("resolvePromiseRecord", async () => {
-  const promiseRecord: Record<string, Promise<unknown>> = {
-    a: new Promise((resolve) => resolve(123)),
-    b: new Promise((resolve) => resolve("blabla")),
-  };
-
-  expect(await resolvePromiseRecord(promiseRecord)).toEqual({
-    a: 123,
-    b: "blabla",
   });
 });

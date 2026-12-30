@@ -24,8 +24,6 @@ export const lsmMessages = {
   "inventory.column.state": "State",
   "inventory.collumn.deploymentProgress": "Deployment Progress",
   "inventory.statustab.diagnose": "Diagnose",
-  "inventory.statustab.setInstanceState": "Set state to",
-  "inventory.statustab.confirmTitle": "Confirm set state transfer",
   "inventory.statustab.confirmMessage": (name: string, state: string) =>
     `Are you sure you want to set state of instance ${name} to ${state}?`,
   "inventory.resourcesTab.empty.title": "No resources found",
@@ -196,8 +194,6 @@ export const lsmMessages = {
   "catalog.empty.message": "No services found",
   "catalog.summary.empty": "No instance summary found",
   "catalog.button.inventory": "Inventory",
-  "catalog.column.service": "Service",
-  "catalog.column.instances": "Instances",
   "catalog.filter.placeholder": "Filter services",
   "catalog.serviceCount": (serviceCount: number) =>
     `${serviceCount} ${serviceCount === 1 ? "service" : "services"}`,
