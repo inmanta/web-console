@@ -1,4 +1,4 @@
-import { ParsedNumber } from "@inmanta/web-console-core/Language";
+import { JsonValue, ParsedNumber } from "@inmanta/web-console-core/Language";
 import { AttributeValidation } from "./AttributeValidation";
 import { Config } from "./Config";
 import { FormSuggestion } from "./ServiceInstanceModel";
@@ -12,8 +12,7 @@ export type AttributeModel = AttributeValidation & {
   type: string;
   description?: string | null;
   modifier: string;
-  default_value:
-    string | null | boolean | string[] | { [x: string]: string | null | boolean | string[] };
+  default_value: JsonValue;
   default_value_set: boolean;
   attribute_annotations?: AttributeAnnotations;
 };
