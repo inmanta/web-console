@@ -148,11 +148,13 @@ export const AttributeList: React.FC<Props> = ({
                 {step.name}
               </OpenLevelBreadcrumbItem>
             ) : (
-              <BreadcrumbItem key={step.path}>
-                <Button variant="link" isInline onClick={() => goUp(levelSteps[position + 1].path)}>
-                  {step.name}
-                </Button>
-              </BreadcrumbItem>
+              <ParentLevelBreadcrumbItem
+                key={step.path}
+                component="button"
+                onClick={() => goUp(levelSteps[position + 1].path)}
+              >
+                {step.name}
+              </ParentLevelBreadcrumbItem>
             )
           )}
         </Breadcrumb>
@@ -217,6 +219,16 @@ export const AttributeList: React.FC<Props> = ({
 
 const OpenLevelBreadcrumbItem = styled(BreadcrumbItem)`
   font-weight: var(--pf-t--global--font--weight--body--bold);
+`;
+
+/**
+ * A breadcrumb item with a button that takes the same space as plain text, like the open level. With
+ * padding, the breadcrumb would be higher inside an embedded entity and its dividers off-center.
+ */
+const ParentLevelBreadcrumbItem = styled(BreadcrumbItem)`
+  button {
+    padding: 0;
+  }
 `;
 
 const FormTabLabel = styled(FlexItem)`
