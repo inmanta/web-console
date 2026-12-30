@@ -1,17 +1,16 @@
 import qs from "qs";
-import { CompileStatus, RangeOperator } from "@inmanta/web-console-core";
+import { CompileStatus, DateRange } from "@inmanta/web-console-core";
 import { Filter } from "@inmanta/web-console-core/Domain/compileReportFilter";
 import { urlEncodeParams } from "@inmanta/web-console-core/Queries/Helpers";
-import dayjs from "@inmanta/web-console-core/dayjs";
 import { CompileReportsParams } from "./useGetCompileReports";
 
-export function getUrl(params: CompileReportsParams, timezone = dayjs.tz.guess()): string {
+export function getUrl(params: CompileReportsParams): string {
   const { pageSize, sort, filter, currentPage } = urlEncodeParams<CompileReportsParams>(params);
 
   const serializedFilters =
     filter && Object.keys(filter).length > 0
       ? `&${qs.stringify(
-          { filter: filterToParam(filter, timezone) },
+          { filter: filterToParam(filter) },
           { allowDots: true, arrayFormat: "repeat" }
         )}`
       : "";
@@ -23,27 +22,17 @@ export function getUrl(params: CompileReportsParams, timezone = dayjs.tz.guess()
   }`;
 }
 
-const filterToParam = (filter: Filter, timezone: string) => {
+const filterToParam = (filter: Filter) => {
   if (typeof filter === "undefined") {
     return {};
   }
 
   const { status, requested } = filter;
-  const serializedTimestampOperatorFilters = requested?.map(
-    (timestampWithOperator) =>
-      `${RangeOperator.serializeOperator(timestampWithOperator.operator)}:${dayjs(
-        timestampWithOperator.date
-      )
-        .tz(timezone)
-        .utc()
-        .format("YYYY-MM-DD+HH:mm:ss")}`
-  );
-
   const statusFilter = translateStatusFilter(status);
 
   return {
     ...statusFilter,
-    requested: serializedTimestampOperatorFilters,
+    requested: requested?.map(DateRange.toFilterParam),
   };
 };
 

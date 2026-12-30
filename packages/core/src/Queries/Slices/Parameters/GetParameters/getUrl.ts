@@ -1,6 +1,5 @@
 import qs from "qs";
-import { RangeOperator } from "@inmanta/web-console-core";
-import dayjs from "@inmanta/web-console-core/dayjs";
+import { DateRange } from "@inmanta/web-console-core";
 import { GetParametersParams } from "./useGetParameters";
 
 /**
@@ -12,13 +11,9 @@ import { GetParametersParams } from "./useGetParameters";
  *   @param {Sort.Sort} params.sort - Optional sorting criteria
  *   @param {CurrentPage} params.currentPage - The current page for pagination
  *
- * @param {string} timezone - The timezone to use for date conversions, defaults to the user's local timezone
  * @returns {string} The constructed URL string for the API request
  */
-export function getUrl(
-  { pageSize, filter, sort, currentPage }: GetParametersParams,
-  timezone = dayjs.tz.guess()
-): string {
+export function getUrl({ pageSize, filter, sort, currentPage }: GetParametersParams): string {
   const filterParam =
     filter && Object.keys(filter).length > 0
       ? `&${qs.stringify(
@@ -26,15 +21,7 @@ export function getUrl(
             filter: {
               name: filter.name,
               source: filter.source,
-              updated: filter.updated?.map(
-                (timestampWithOperator) =>
-                  `${RangeOperator.serializeOperator(timestampWithOperator.operator)}:${dayjs(
-                    timestampWithOperator.date
-                  )
-                    .tz(timezone)
-                    .utc()
-                    .format("YYYY-MM-DD+HH:mm:ss")}`
-              ),
+              updated: filter.updated?.map(DateRange.toFilterParam),
             },
           },
           { allowDots: true, arrayFormat: "repeat" }

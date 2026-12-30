@@ -1,7 +1,6 @@
 import qs from "qs";
-import { DateRange, RangeOperator } from "@inmanta/web-console-core";
+import { DateRange } from "@inmanta/web-console-core";
 import { urlEncodeParams } from "@inmanta/web-console-core/Queries/Helpers";
-import dayjs from "@inmanta/web-console-core/dayjs";
 import { GetResourceLogsParams } from "./useGetResourceLogs";
 
 /**
@@ -22,7 +21,7 @@ export function getUrl(params: GetResourceLogsParams): string {
               minimal_log_level: filter.minimal_log_level,
               action: filter.action,
               message: filter.message,
-              timestamp: serializeTimestampFilter(filter.timestamp),
+              timestamp: filter.timestamp?.map(DateRange.toFilterParam),
             },
           },
           { allowDots: true, arrayFormat: "repeat" }
@@ -34,19 +33,3 @@ export function getUrl(params: GetResourceLogsParams): string {
     currentPage.value ? `&${currentPage.value}` : ""
   }`;
 }
-
-const serializeTimestampFilter = (filter?: DateRange.Type[]): string[] | undefined => {
-  if (typeof filter === "undefined") {
-    return undefined;
-  }
-
-  return filter.map(
-    (timestampWithOperator) =>
-      `${RangeOperator.serializeOperator(timestampWithOperator.operator)}:${dayjs(
-        timestampWithOperator.date
-      )
-        .tz(dayjs.tz.guess())
-        .utc()
-        .format("YYYY-MM-DD+HH:mm:ss")}`
-  );
-};

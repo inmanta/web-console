@@ -20,6 +20,6 @@ it.each`
       currentPage: { kind: "CurrentPage", value: currentPage },
     };
 
-    expect(getUrl(query, "Europe/Brussels")).toEqual(url);
+    expect(getUrl(query)).toEqual(url);
   }
 );
