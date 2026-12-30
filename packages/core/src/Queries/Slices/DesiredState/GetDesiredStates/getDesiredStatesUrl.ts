@@ -21,7 +21,7 @@ export function getDesiredStatesUrl(params: GetDesiredStatesParams): string {
           {
             filter: {
               status: filterWithDefaults.status,
-              date: filterWithDefaults.date?.map(DateRange.toFilterParam),
+              date: filterWithDefaults.date?.map(DateRange.serializeDateRangeForApi),
               version: filterWithDefaults.version?.map(
                 ({ value, operator }) => `${RangeOperator.serializeOperator(operator)}:${value}`
               ),

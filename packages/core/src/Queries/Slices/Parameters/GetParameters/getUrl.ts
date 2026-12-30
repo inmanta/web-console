@@ -21,7 +21,7 @@ export function getUrl({ pageSize, filter, sort, currentPage }: GetParametersPar
             filter: {
               name: filter.name,
               source: filter.source,
-              updated: filter.updated?.map(DateRange.toFilterParam),
+              updated: filter.updated?.map(DateRange.serializeDateRangeForApi),
             },
           },
           { allowDots: true, arrayFormat: "repeat" }

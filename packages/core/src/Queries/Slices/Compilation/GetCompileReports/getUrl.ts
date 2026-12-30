@@ -32,7 +32,7 @@ const filterToParam = (filter: Filter) => {
 
   return {
     ...statusFilter,
-    requested: requested?.map(DateRange.toFilterParam),
+    requested: requested?.map(DateRange.serializeDateRangeForApi),
   };
 };
 

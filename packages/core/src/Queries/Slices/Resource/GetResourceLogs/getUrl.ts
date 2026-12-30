@@ -21,7 +21,7 @@ export function getUrl(params: GetResourceLogsParams): string {
               minimal_log_level: filter.minimal_log_level,
               action: filter.action,
               message: filter.message,
-              timestamp: filter.timestamp?.map(DateRange.toFilterParam),
+              timestamp: filter.timestamp?.map(DateRange.serializeDateRangeForApi),
             },
           },
           { allowDots: true, arrayFormat: "repeat" }

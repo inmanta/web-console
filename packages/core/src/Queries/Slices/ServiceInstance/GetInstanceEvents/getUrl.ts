@@ -45,6 +45,6 @@ const filterToParam = (filter: Filter) => {
     destination,
     version,
     event_type,
-    timestamp: timestamp?.map(DateRange.toFilterParam),
+    timestamp: timestamp?.map(DateRange.serializeDateRangeForApi),
   };
 };
