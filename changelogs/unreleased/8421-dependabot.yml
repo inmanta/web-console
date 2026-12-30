@@ -1,0 +1,5 @@
+change-type: patch
+description: 'Build(deps-dev): bump eslint-plugin-jest-dom from 5.12.5 to 5.12.6'
+destination-branches:
+- master
+sections: {}
