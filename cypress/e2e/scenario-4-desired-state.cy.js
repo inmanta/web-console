@@ -326,7 +326,7 @@ describe("Scenario 4 Desired State", () => {
     cy.get('[role="menuitem"]').contains("Compare with current state").click();
 
     cy.get("h1").should("have.text", "Compliance Check");
-    cy.get('[aria-label="ReportListSelect"]').contains("No Dry runs exist").should("be.visible");
+    cy.get('[aria-label="ReportListSelect"]').contains("No dry runs exist").should("be.visible");
     cy.contains("button", /^Dry run$/).click();
 
     // go back to desired state page
@@ -345,7 +345,7 @@ describe("Scenario 4 Desired State", () => {
     cy.get('[aria-label="Scope"]').should("not.exist");
     cy.get('[aria-label="Resources"]').should("not.exist");
 
-    cy.get('[aria-label="ReportListSelect"]').contains("No Dry runs exist").should("be.visible");
+    cy.get('[aria-label="ReportListSelect"]').contains("No dry runs exist").should("be.visible");
 
     // perform dry-run
     cy.contains("button", /^Dry run$/).click();

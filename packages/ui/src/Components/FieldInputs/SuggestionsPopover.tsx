@@ -157,7 +157,7 @@ export const SuggestionsPopover = forwardRef<NonNullable<HTMLInputElement>, Prop
         onBlur={onMenuBlur}
       >
         <MenuContent>
-          <MenuGroup label="Suggested values" labelHeadingLevel="h3">
+          <MenuGroup label={words("inventory.form.suggestions.title")} labelHeadingLevel="h3">
             <MenuList>
               {visibleOptions.map((suggestion) => (
                 <MenuItem
