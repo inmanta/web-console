@@ -1,14 +1,14 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
-  // The packages export "./*", which would otherwise make every file an entry.
+  // Checks the files behind the packages' "./*" exports instead of making each one an entry.
   "includeSubpathExports": true,
   "ignoreIssues": {
-    // Vite bundles the workers because of these exports (see the file).
+    // editorWorkerPath and jsonWorkerPath have no importers; exporting them makes Vite bundle the workers.
     "packages/shell/src/monaco-workers.ts": ["exports"],
   },
   "workspaces": {
     ".": {
-      // Exports the build in dist/.
+      // The root package exports the build (./dist/index.js), not source files.
       "includeSubpathExports": false,
     },
     "apps/*": {
@@ -18,7 +18,7 @@
         // vite.shared.ts at the root imports them for every app.
         "@vitejs/plugin-react",
         "vite-plugin-mkcert",
-        // The composer's module federation remote.
+        // "composer/feature" is the composer's module federation remote, not a package.
         "composer",
       ],
     },
@@ -28,7 +28,7 @@
     },
     "packages/test-utils": {
       "entry": ["src/linkedRoutes.ts"],
-      // setup.ts mocks them with vi.mock.
+      // Only setup.ts uses them, in vi.mock() calls, which knip doesn't count as imports.
       "ignoreDependencies": [
         "@patternfly/react-code-editor",
         "@patternfly/react-log-viewer",
@@ -40,12 +40,12 @@
     },
     "packages/features/environment": {
       "entry": ["src/linkedRoutes.ts"],
-      // Peer dependency of @patternfly/react-charts/victory.
+      // Installs the victory-* packages, optional peer dependencies of @patternfly/react-charts.
       "ignoreDependencies": ["victory"],
     },
     "packages/features/graphiql": {
       "entry": ["src/linkedRoutes.ts"],
-      // vite.js lists it for the dev server's dependency optimization.
+      // Only vite.js names it, for Vitest's dependency optimizer (test.deps.optimizer).
       "ignoreDependencies": ["@graphiql/react"],
     },
   },

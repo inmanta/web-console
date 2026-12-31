@@ -132,10 +132,10 @@ Each run calls `shell-scripts/clear-server.sh` (`yarn kill-server`, but without 
 
 `yarn knip` reports unused files, exports and dependencies. CI runs it with the other checks. Its config is `knip.jsonc`:
 
-- `includeSubpathExports` makes knip check the files behind the packages' `"./*"` exports. Without it, every file of a package is an entry and none of them is checked.
-- Files that only declare routes for the type check (`linkedRoutes.ts`, `testTypes.ts` and the app's `featureRoutes.ts`) are entries, since nothing imports them.
+- `includeSubpathExports` makes knip check the files behind the packages' `"./*"` exports. Without it, every file of a package is an entry, so knip never reports its files or exports as unused.
+- Files that only declare routes for the type check (`linkedRoutes.ts`, `testTypes.ts` and the app's `featureRoutes.ts`) are entries: the tsconfig includes them, but no file imports them.
 
-When it reports an export that only its own file uses, drop the `export`. When code uses something in a way knip doesn't see, such as a `vi.mock` or a package a config names as a string, add it to the ignores in `knip.jsonc` with the reason.
+When it reports an export that only its own file uses, drop the `export`; when nothing uses it, delete it. When code uses something in a way knip doesn't see, such as a package only a `vi.mock` uses or one a config names in a string, add it to the ignores in `knip.jsonc` with the reason.
 
 ## GraphQL queries
 
