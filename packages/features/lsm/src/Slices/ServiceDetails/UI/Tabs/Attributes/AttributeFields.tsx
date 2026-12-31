@@ -1,5 +1,5 @@
 import React, { Fragment } from "react";
-import { Button, DescriptionList, Stack, StackItem } from "@patternfly/react-core";
+import { Button, Content, DescriptionList, Flex, Stack, StackItem } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
 import type { AttributeModel } from "@inmanta/web-console-core";
 import { resolveUnitField } from "@inmanta/web-console-core/Domain/Unit";
@@ -9,7 +9,7 @@ import { InlineCode } from "./InlineCode";
 import { JsonValueCode } from "./JsonValueCode";
 import { ModifierHelp } from "./ModifierHelp";
 import { ValidationDescription } from "./ValidationDescription";
-import { formatArity, formatArityInWords } from "./helpers";
+import { formatArity, formatArityInWords, getLabeledDefaultValueSuggestion } from "./helpers";
 import { ATTRIBUTE_PATH_SEPARATOR, DESCRIPTION_LIST_TERM_WIDTH } from "./types";
 import type { ArityLimits, AttributeListItem } from "./types";
 
@@ -131,23 +131,38 @@ export const AttributeFields: React.FC<Props> = ({
 };
 
 const renderDefaultValueField = (attribute: AttributeModel): React.ReactNode => {
-  const { default_value, default_value_set } = attribute;
-
-  if (!default_value_set) {
+  if (!attribute.default_value_set) {
     return null;
   }
 
-  const term = words("catalog.attributes.defaultValue");
+  return (
+    <DescriptionListField term={words("catalog.attributes.defaultValue")}>
+      {renderDefaultValue(attribute)}
+    </DescriptionListField>
+  );
+};
+
+const renderDefaultValue = (attribute: AttributeModel): React.ReactNode => {
+  const { default_value } = attribute;
   const resolvedUnit = resolveUnitField(attribute);
 
+  if (resolvedUnit?.ok && typeof default_value === "number") {
+    return <UnitValue value={default_value} config={resolvedUnit.config} />;
+  }
+
+  const valueAsSent = (
+    <JsonValueCode name={words("catalog.attributes.defaultValue")} value={default_value} />
+  );
+  const labeledSuggestion = getLabeledDefaultValueSuggestion(attribute);
+
+  if (labeledSuggestion === undefined) {
+    return valueAsSent;
+  }
+
   return (
-    <DescriptionListField term={term}>
-      {resolvedUnit?.ok && typeof default_value === "number" ? (
-        <UnitValue value={default_value} config={resolvedUnit.config} />
-      ) : (
-        <JsonValueCode name={term} value={default_value} />
-      )}
-    </DescriptionListField>
+    <Flex alignItems={{ default: "alignItemsCenter" }} columnGap={{ default: "columnGapSm" }}>
+      {valueAsSent} <Content component="small">{labeledSuggestion.label}</Content>
+    </Flex>
   );
 };
 

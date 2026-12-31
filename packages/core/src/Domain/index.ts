@@ -6,6 +6,7 @@ import { Resource } from "./Resource";
 export { Pagination, Reference, Resource, Diff };
 
 export * from "./annotationWarnings";
+export * from "./documentationAttributes";
 export * from "./entityAnnotations";
 export * from "./Config";
 export * as EnvironmentSettings from "./EnvironmentSettings";
