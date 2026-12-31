@@ -123,11 +123,16 @@
     "minimatch@^10.2.4": "^11.0.10",
     "ws@8.21.3": "^8.23.1"
   },
+  "dependenciesMeta": {
+    "cypress": {
+      "built": true
+    }
+  },
   "browserslist": [
     "last 2 Chrome versions",
     "last 2 Firefox versions",
     "last 2 Edge versions",
     "last 2 Safari versions"
   ],
-  "packageManager": "yarn@4.1.0"
+  "packageManager": "yarn@4.19.0"
 }

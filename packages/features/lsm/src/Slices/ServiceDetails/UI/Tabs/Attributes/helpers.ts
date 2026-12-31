@@ -1,19 +1,36 @@
-import { words } from "@inmanta/web-console-core";
+import { getDocumentationAttributeDescriptors, JsonPath, words } from "@inmanta/web-console-core";
 import type {
   AttributeModel,
   EmbeddedEntity,
   EntityAnnotations,
   FormTabDefinition,
   ServiceModel,
+  SuggestionValue,
 } from "@inmanta/web-console-core";
 import {
   isBaseUnit,
   isNumericAttributeType,
   resolveUnitField,
 } from "@inmanta/web-console-core/Domain/Unit";
-import { resolveFormTabs } from "@inmanta/web-console-core/FormState";
+import {
+  CreateModifierHandler,
+  FieldCreator,
+  resolveFormTabs,
+} from "@inmanta/web-console-core/FormState";
+import {
+  collectSuggestionReferences,
+  isStringOrNumber,
+  normalizeSuggestions,
+} from "@inmanta/web-console-core/FormState/Suggestions";
+import type { FieldReference } from "@inmanta/web-console-core/FormState/Suggestions";
 import { ATTRIBUTE_PATH_SEPARATOR } from "./types";
-import type { ArityLimits, AttributeListItem } from "./types";
+import type {
+  ArityLimits,
+  AttributeItem,
+  AttributeListGroup,
+  AttributeListItem,
+  SuggestionPlaceholder,
+} from "./types";
 
 /**
  * Creates the items of the attribute list for an entity and, right after each embedded entity, the
@@ -23,7 +40,7 @@ import type { ArityLimits, AttributeListItem } from "./types";
  * @example
  * createAttributeListItems(service)
  * // [{ kind: "EmbeddedEntity", path: "circuits", parentPath: "", model: {...} },
- * //  { kind: "Attribute", path: "circuits.circuit_id", parentPath: "circuits", model: {...} }, ...]
+ * //  { kind: "Attribute", path: "circuits.circuit_id", parentPath: "circuits", model: {...}, isKeyAttribute: true }, ...]
  */
 export const createAttributeListItems = (
   entity: ServiceModel | EmbeddedEntity,
@@ -38,6 +55,7 @@ export const createAttributeListItems = (
       path: getPath(model.name),
       parentPath,
       model,
+      isKeyAttribute: entity.key_attributes?.includes(model.name) ?? false,
     })),
     ...entity.embedded_entities.map((model): AttributeListItem => ({
       kind: "EmbeddedEntity",
@@ -58,6 +76,49 @@ export const createAttributeListItems = (
       ? [item, ...createAttributeListItems(item.model, item.path)]
       : [item]
   );
+};
+
+/**
+ * Creates the groups that the top-level items of a service show in: one per form tab that has
+ * items, in the order of the forms. An item without a known `web_tab` goes in the group of the
+ * default tab. A service without valid `web_tabs` gets one group without a form tab.
+ */
+export const createAttributeListGroups = (
+  topLevelItems: AttributeListItem[],
+  entityAnnotations: EntityAnnotations | undefined
+): AttributeListGroup[] => {
+  const formTabs = resolveFormTabs(entityAnnotations, []);
+
+  if (formTabs.kind !== "tabs") {
+    return [{ formTab: null, items: topLevelItems }];
+  }
+
+  const formTabKeys = new Set<unknown>(formTabs.groups.map(({ tab }) => tab.key));
+  const getFormTabKey = (item: AttributeListItem) => {
+    const webTab = item.model.attribute_annotations?.web_tab;
+
+    return formTabKeys.has(webTab) ? webTab : formTabs.defaultKey;
+  };
+
+  return formTabs.groups
+    .map(({ tab }) => ({
+      formTab: tab,
+      items: topLevelItems.filter((item) => getFormTabKey(item) === tab.key),
+    }))
+    .filter((group) => group.items.length > 0);
+};
+
+/**
+ * Filters items on their own name, ignoring upper and lower case and spaces around the filter text.
+ * The path of an item doesn't count, so an embedded entity doesn't bring along the items inside it.
+ */
+export const filterAttributeListItems = (
+  items: AttributeListItem[],
+  filterText: string
+): AttributeListItem[] => {
+  const normalizedFilterText = filterText.trim().toLowerCase();
+
+  return items.filter((item) => item.model.name.toLowerCase().includes(normalizedFilterText));
 };
 
 /**
@@ -142,21 +203,35 @@ export const getFormTab = (
 
 /**
  * Gets the explanation of an annotation key on a list item: what the web console does with it, or
- * why it has no effect. A key the web console doesn't use gets null.
+ * why it has no effect. A key the web console doesn't use gets null, and so does
+ * `web_suggested_values`, which {@link getSuggestedValuesHelp} explains.
  */
 export const getAnnotationHelp = (
   annotationKey: string,
   item: AttributeListItem,
   entityAnnotations: EntityAnnotations | undefined
 ): string | null => {
+  if (annotationKey === "web_tab") {
+    return getWebTabHelp(item, entityAnnotations);
+  }
+
+  if (item.kind !== "Attribute") {
+    return null;
+  }
+
   switch (annotationKey) {
-    case "web_tab":
-      return getWebTabHelp(item, entityAnnotations);
     case "web_presentation":
+      return getUnitHelp(annotationKey, item.model) ?? getDocumentationHelp(annotationKey, item);
     case "web_unit":
     case "web_unit_scales":
     case "web_unit_display":
-      return item.kind === "Attribute" ? getUnitHelp(annotationKey, item.model) : null;
+      return getUnitHelp(annotationKey, item.model);
+    case "web_title":
+    case "web_icon":
+    case "web_order":
+    case "web_default_open":
+    case "web_content_type":
+      return getDocumentationHelp(annotationKey, item);
     default:
       return null;
   }
@@ -248,4 +323,202 @@ const getUnresolvedUnitHelp = (attribute: AttributeModel): string => {
   return attribute.attribute_annotations?.web_unit
     ? words("catalog.attributes.unit.help.unknownWebUnit")
     : words("catalog.attributes.unit.help.missingWebUnit");
+};
+
+const getDocumentationHelp = (
+  annotationKey:
+    | "web_presentation"
+    | "web_title"
+    | "web_icon"
+    | "web_order"
+    | "web_default_open"
+    | "web_content_type",
+  item: AttributeItem
+): string | null => {
+  if (item.model.attribute_annotations?.web_presentation !== "documentation") {
+    return null;
+  }
+
+  if (item.parentPath !== "") {
+    return words("catalog.attributes.documentation.help.embeddedEntity");
+  }
+
+  if (getDocumentationAttributeDescriptors([item.model]).length === 0) {
+    return words("catalog.attributes.documentation.help.missingWebTitle");
+  }
+
+  return words(`catalog.attributes.documentation.help.${annotationKey}`);
+};
+
+/**
+ * Gets the values that the `web_suggested_values` of an attribute lists in the model. An attribute
+ * whose suggestions come from a parameter or a query, or that has none, gets an empty list.
+ */
+export const getLiteralSuggestions = (attribute: AttributeModel): SuggestionValue[] => {
+  const suggestion = attribute.attribute_annotations?.web_suggested_values;
+
+  return suggestion?.type === "literal" ? (normalizeSuggestions(suggestion.values) ?? []) : [];
+};
+
+/**
+ * Gets the literal suggestion the form shows for the default value (the first match), or undefined
+ * when nothing matches or when its label equals its value.
+ */
+export const getLabeledDefaultValueSuggestion = (
+  attribute: AttributeModel
+): SuggestionValue | undefined => {
+  const { default_value } = attribute;
+
+  if (!isStringOrNumber(default_value)) {
+    return undefined;
+  }
+
+  const suggestion = getLiteralSuggestions(attribute).find(
+    ({ value }) => value === String(default_value)
+  );
+
+  return suggestion?.label === suggestion?.value ? undefined : suggestion;
+};
+
+/**
+ * Whether the forms render the attribute as a Text or TextList field, the only fields that show
+ * suggestions.
+ */
+const isSuggestionField = (attribute: AttributeModel): boolean => {
+  const [field] = new FieldCreator(new CreateModifierHandler()).attributesToFields([attribute]);
+
+  return field?.kind === "Text" || field?.kind === "TextList";
+};
+
+/**
+ * Gets the explanation of the `web_suggested_values` of an attribute: where the suggestions of the
+ * form come from, or why it has none.
+ */
+export const getSuggestedValuesHelp = (attribute: AttributeModel): string => {
+  if (attribute.modifier === "r") {
+    return words("catalog.attributes.annotations.help.notInForms");
+  }
+
+  if (!isSuggestionField(attribute)) {
+    return words("catalog.attributes.suggestedValues.help.unsupportedField");
+  }
+
+  const suggestion = attribute.attribute_annotations?.web_suggested_values;
+
+  if (suggestion === undefined || !hasValidSuggestion(attribute)) {
+    return words("catalog.attributes.suggestedValues.help.invalid");
+  }
+
+  switch (suggestion.type) {
+    case "literal":
+      return words("catalog.attributes.suggestedValues.help.literal");
+    case "parameters":
+      return words("catalog.attributes.suggestedValues.help.parameters");
+    case "graphql":
+      return words("catalog.attributes.suggestedValues.help.graphql")(suggestion.query?.root ?? "");
+  }
+};
+
+/**
+ * Whether the `web_suggested_values` of an attribute has what its type needs: values, a parameter
+ * name, or a query with a root and a value.
+ */
+const hasValidSuggestion = (attribute: AttributeModel): boolean => {
+  const suggestion = attribute.attribute_annotations?.web_suggested_values;
+
+  switch (suggestion?.type) {
+    case "literal":
+      return getLiteralSuggestions(attribute).length > 0;
+    case "parameters":
+      return typeof suggestion.parameter_name === "string" && suggestion.parameter_name !== "";
+    case "graphql":
+      return Boolean(suggestion.query?.root && suggestion.query.value);
+    default:
+      return false;
+  }
+};
+
+/**
+ * Gets the `${...}` placeholders in the `web_suggested_values` of an attribute, each with what it
+ * stands for. `${form.*}` reads a top-level field, and `${self.*}` a field next to the attribute. An
+ * attribute that shows no suggestions in the forms, or has an invalid one, gets an empty list.
+ *
+ * @example
+ * getSuggestionPlaceholders(uplinkItem, service)
+ * // [{ text: "${form.site}", help: "A top-level field fills this in:", sourceItem: { kind: "Attribute", path: "site", ... } }]
+ */
+export const getSuggestionPlaceholders = (
+  item: AttributeItem,
+  service: ServiceModel
+): SuggestionPlaceholder[] => {
+  if (!isSuggestionField(item.model) || !hasValidSuggestion(item.model)) {
+    return [];
+  }
+
+  const items = createAttributeListItems(service);
+
+  return collectSuggestionReferences(item.model.attribute_annotations?.web_suggested_values).map(
+    (reference) => {
+      const text = `\${${reference.raw}}`;
+
+      switch (reference.kind) {
+        case "Context":
+          return {
+            text,
+            help: words(`catalog.attributes.suggestedValues.placeholder.${reference.namespace}`),
+            sourceItem: null,
+          };
+        case "Unknown":
+          return {
+            text,
+            help: words("catalog.attributes.suggestedValues.placeholder.unknown"),
+            sourceItem: null,
+          };
+        case "Field":
+          return { text, ...getFieldPlaceholder(reference, item, items) };
+      }
+    }
+  );
+};
+
+const getFieldPlaceholder = (
+  reference: FieldReference,
+  item: AttributeItem,
+  items: AttributeListItem[]
+): Pick<SuggestionPlaceholder, "help" | "sourceItem"> => {
+  if (!JsonPath.isSupportedPath(reference.path)) {
+    return {
+      help: words("catalog.attributes.suggestedValues.placeholder.unsupportedPath"),
+      sourceItem: null,
+    };
+  }
+
+  const sourceParentPath = reference.scope === "self" ? item.parentPath : "";
+  const sourceName = JsonPath.rootMember(reference.path);
+  const sourceItem = items.find(
+    ({ parentPath, model }) =>
+      parentPath === sourceParentPath && model.name === sourceName && model.modifier !== "r"
+  );
+
+  if (sourceItem === undefined) {
+    return {
+      help: words("catalog.attributes.suggestedValues.placeholder.unknownField"),
+      sourceItem: null,
+    };
+  }
+
+  if (sourceItem.kind === "EmbeddedEntity") {
+    return {
+      help: words("catalog.attributes.suggestedValues.placeholder.fieldInEmbeddedEntity"),
+      sourceItem,
+    };
+  }
+
+  return {
+    help:
+      sourceParentPath === ""
+        ? words("catalog.attributes.suggestedValues.placeholder.field")
+        : words("catalog.attributes.suggestedValues.placeholder.sameEntryField"),
+    sourceItem,
+  };
 };

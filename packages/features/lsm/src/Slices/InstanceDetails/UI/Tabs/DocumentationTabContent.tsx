@@ -8,7 +8,12 @@ import {
   Flex,
   FlexItem,
 } from "@patternfly/react-core";
-import { InstanceAttributeModel, ServiceInstanceModel, words } from "@inmanta/web-console-core";
+import {
+  DocumentationAttributeDescriptor,
+  InstanceAttributeModel,
+  ServiceInstanceModel,
+  words,
+} from "@inmanta/web-console-core";
 import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { ModalContext } from "@inmanta/web-console-core/Dependency/ModalContext";
 import { InstanceLog } from "@inmanta/web-console-core/Domain/historyLog";
@@ -26,15 +31,6 @@ import { InstanceDetailsContext } from "../../Core/Context";
 import { StateTransferModalContent } from "../Components/InstanceActions/Actions/StateTransferModalContent";
 import { TabContentWrapper } from "./TabContentWrapper";
 
-/** The properties needed to display a documentation section. */
-export interface DocAttributeDescriptors {
-  title: string;
-  iconName: string;
-  attributeName: string;
-  webOrder?: number;
-  webDefaultOpen?: boolean;
-}
-
 interface MarkdownAttributes {
   title: string;
   value: unknown;
@@ -42,7 +38,7 @@ interface MarkdownAttributes {
 }
 
 interface Props {
-  docAttributeDescriptors: DocAttributeDescriptors[];
+  documentationAttributeDescriptors: DocumentationAttributeDescriptor[];
   selectedVersion: string;
 }
 
@@ -50,31 +46,26 @@ interface Props {
  * The DocumentationTabContent Component
  *
  * @props {Props} - The component props
- *  @prop {DocAttributeDescriptors} docAttributeDescriptors -  array of Objects containing the needed info for each sections
+ *  @prop {DocumentationAttributeDescriptor[]} documentationAttributeDescriptors - The attributes to show, in the order of their sections
  *  @prop {string} selectedVersion - The active version of the details page, which is found in the url of the page.
  *
  * @returns {React.FC} A React Component that displays the markdown documentations in collapsibles.
  */
 export const DocumentationTabContent: React.FC<Props> = ({
-  docAttributeDescriptors,
+  documentationAttributeDescriptors,
   selectedVersion,
 }) => {
   const { logsQuery, instance, serviceModelQuery } = useContext(InstanceDetailsContext);
   const { environmentHandler } = useContext(DependencyContext);
   const { triggerModal } = useContext(ModalContext);
   const [expandedSet, setExpandedSet] = useState<Set<number>>(() => {
-    const sorted = sortDocAttributeDescriptors(docAttributeDescriptors);
     const initial = new Set<number>();
 
-    sorted.forEach((d, i) => {
-      if (d.webDefaultOpen) {
-        initial.add(i);
+    documentationAttributeDescriptors.forEach(({ isInitiallyOpen }, index) => {
+      if (isInitiallyOpen) {
+        initial.add(index);
       }
     });
-
-    if (initial.size === 0 && sorted.length > 1) {
-      initial.add(0);
-    }
 
     return initial;
   });
@@ -120,14 +111,11 @@ export const DocumentationTabContent: React.FC<Props> = ({
     }
   }, [isLatest, logsQuery.data, logsQuery.isLoading, selectedVersion, instance]);
 
-  const sortedDescriptors = useMemo(
-    () => sortDocAttributeDescriptors(docAttributeDescriptors),
-    [docAttributeDescriptors]
-  );
-
   const sections = useMemo(() => {
-    return selectedSet ? getDocumentationSections(sortedDescriptors, selectedSet) : [];
-  }, [sortedDescriptors, selectedSet]);
+    return selectedSet
+      ? getDocumentationSections(documentationAttributeDescriptors, selectedSet)
+      : [];
+  }, [documentationAttributeDescriptors, selectedSet]);
 
   const handleStateTransferClick = useCallback(
     ({ targetState }: { content: string; targetState: string }) => {
@@ -291,45 +279,21 @@ export const resolveFirstStateTargetByTarget = (
 };
 
 /**
- * Sorts documentation attribute descriptors by webOrder ascending.
- * Descriptors without webOrder or with webOrder === -1 are placed after all
- * explicitly ordered items, preserving their original relative order.
- */
-export const sortDocAttributeDescriptors = (
-  descriptors: DocAttributeDescriptors[]
-): DocAttributeDescriptors[] => {
-  return descriptors.slice().sort((a, b) => {
-    const aOrdered = a.webOrder !== undefined && a.webOrder !== -1;
-    const bOrdered = b.webOrder !== undefined && b.webOrder !== -1;
-
-    if (aOrdered && bOrdered) {
-      return (a.webOrder as number) - (b.webOrder as number);
-    } else if (aOrdered) {
-      return -1;
-    } else if (bOrdered) {
-      return 1;
-    }
-
-    return 0;
-  });
-};
-
-/**
- * Method mapping the needed properties from the attributeSet and docAttributesDescriptors.
+ * Method mapping the needed properties from the attributeSet and documentationAttributeDescriptors.
  *
  * It could happen that for an older version, the attribute doesn't exist yet, but is present in the ServiceModel.
  * ServiceModels are versioned too, but this is not something we can/are handling at the moment.
  * We only rely on the InstanceVersion for now.
  *
- * @param docAttributeDescriptors
+ * @param documentationAttributeDescriptors
  * @param attributeSet
  * @returns MarkdownAttributes[] - An array of MarkdownAttributes required for the MarkdownCards
  */
 const getDocumentationSections = (
-  docAttributeDescriptors: DocAttributeDescriptors[],
+  documentationAttributeDescriptors: DocumentationAttributeDescriptor[],
   attributeSet: InstanceAttributeModel
 ): MarkdownAttributes[] => {
-  return docAttributeDescriptors.map(({ title, iconName, attributeName }) => {
+  return documentationAttributeDescriptors.map(({ title, iconName, attributeName }) => {
     return {
       title: title,
       iconName: iconName,

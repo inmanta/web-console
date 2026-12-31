@@ -1,6 +1,7 @@
 import type {
   AttributeModel,
   EmbeddedEntity,
+  FormTabDefinition,
   InterServiceRelation,
   RelationAttribute,
 } from "@inmanta/web-console-core";
@@ -22,15 +23,48 @@ interface AttributeListItemPaths {
  */
 export type AttributeListItem = AttributeListItemPaths &
   (
-    | { kind: "Attribute"; model: AttributeModel }
+    | {
+        kind: "Attribute";
+        model: AttributeModel;
+
+        /** Whether the entity the attribute belongs to has it in its `key_attributes`. */
+        isKeyAttribute: boolean;
+      }
     | { kind: "EmbeddedEntity"; model: EmbeddedEntity }
     | { kind: "InterServiceRelation"; model: InterServiceRelation }
   );
 
 /**
- * A row of the attribute list that shows an embedded entity, the only kind that opens a level.
+ * A row of the attribute list that shows an attribute.
  */
-export type EmbeddedEntityListItem = Extract<AttributeListItem, { kind: "EmbeddedEntity" }>;
+export type AttributeItem = Extract<AttributeListItem, { kind: "Attribute" }>;
+
+/**
+ * A `${...}` placeholder in the `web_suggested_values` of an attribute, which the forms fill in.
+ */
+export interface SuggestionPlaceholder {
+  /** The placeholder as the model has it, e.g. `${form.site}`. */
+  text: string;
+
+  /** What the placeholder stands for. With a `sourceItem`, a link to that item follows it. */
+  help: string;
+
+  /**
+   * The field that fills in the placeholder, or the embedded entity that field is in. Null when it
+   * isn't filled in from a field.
+   */
+  sourceItem: AttributeListItem | null;
+}
+
+/**
+ * Rows of the attribute list that show together.
+ */
+export interface AttributeListGroup {
+  /** The form tab that heads the group, null for a group without a header. */
+  formTab: FormTabDefinition | null;
+
+  items: AttributeListItem[];
+}
 
 /**
  * How many entries an embedded entity or inter-service relation can have.
@@ -64,6 +98,11 @@ export const COLLAPSED_CODE_BLOCK_MAX_LINE_COUNT = 10;
  * The most characters a collapsed code block shows, so a long line that wraps also collapses.
  */
 export const COLLAPSED_CODE_BLOCK_MAX_LENGTH = 600;
+
+/**
+ * The most labels a collapsed list of suggested values shows.
+ */
+export const COLLAPSED_SUGGESTED_VALUES_MAX_COUNT = 10;
 
 /**
  * The key of the selected list item's path in the URL state of the Service Details page.

@@ -8,7 +8,7 @@ import { Service } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { AttributeFields } from "./AttributeFields";
 import { formatArity, formatArityInWords } from "./helpers";
-import type { AttributeListItem, EmbeddedEntityListItem } from "./types";
+import type { AttributeListItem } from "./types";
 
 const axe = configureAxe({
   rules: {
@@ -21,7 +21,7 @@ const [attribute] = Service.nestedEditable.attributes;
 const [embeddedEntity] = Service.nestedEditable.embedded_entities;
 const [relation] = Service.nestedEditable.inter_service_relations;
 
-const embeddedEntityItem: EmbeddedEntityListItem = {
+const embeddedEntityItem: AttributeListItem = {
   kind: "EmbeddedEntity",
   path: embeddedEntity.name,
   parentPath: "",
@@ -44,7 +44,7 @@ const setup = (item: AttributeListItem, isStrictModifierEnforcement = false) => 
 };
 
 const setupAttribute = (model: AttributeModel) =>
-  setup({ kind: "Attribute", path: model.name, parentPath: "", model });
+  setup({ kind: "Attribute", path: model.name, parentPath: "", model, isKeyAttribute: false });
 
 const getTerms = () => screen.getAllByRole("term").map((term) => term.textContent);
 
@@ -102,6 +102,37 @@ describe("AttributeFields", () => {
       });
 
       expect(getDescription(words("catalog.attributes.defaultValue")).textContent).toEqual("100");
+    });
+
+    it.each`
+      situation                             | default_value | shownValue
+      ${"a labeled suggestion"}             | ${"1000"}     | ${'"1000" 1 Gbps'}
+      ${"a labeled suggestion as a number"} | ${1000}       | ${"1000 1 Gbps"}
+      ${"suggested first without a label"}  | ${"auto"}     | ${'"auto"'}
+      ${"a suggestion without a label"}     | ${"5000"}     | ${'"5000"'}
+      ${"no suggestion"}                    | ${"5"}        | ${'"5"'}
+      ${"a list with a suggested value"}    | ${["1000"]}   | ${'["1000"]'}
+    `("shows a default value that is $situation", ({ default_value, shownValue }) => {
+      setupAttribute({
+        ...attribute,
+        default_value,
+        default_value_set: true,
+        attribute_annotations: {
+          web_suggested_values: {
+            type: "literal",
+            values: [
+              "auto",
+              { label: "Automatic", value: "auto" },
+              { label: "1 Gbps", value: 1000 },
+              5000,
+            ],
+          },
+        },
+      });
+
+      expect(getDescription(words("catalog.attributes.defaultValue")).textContent).toEqual(
+        shownValue
+      );
     });
 
     it("is left out when the model sets none", () => {
@@ -197,6 +228,7 @@ describe("AttributeFields", () => {
             path: `${embeddedEntity.name}.${nestedAttribute.name}`,
             parentPath: embeddedEntity.name,
             model: nestedAttribute,
+            isKeyAttribute: false,
           },
           isStrictModifierEnforcement
         );
