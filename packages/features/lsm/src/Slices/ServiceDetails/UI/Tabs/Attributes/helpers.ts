@@ -13,7 +13,7 @@ import {
 } from "@inmanta/web-console-core/Domain/Unit";
 import { resolveFormTabs } from "@inmanta/web-console-core/FormState";
 import { ATTRIBUTE_PATH_SEPARATOR } from "./types";
-import type { ArityLimits, AttributeListItem } from "./types";
+import type { ArityLimits, AttributeListGroup, AttributeListItem } from "./types";
 
 /**
  * Creates the items of the attribute list for an entity and, right after each embedded entity, the
@@ -23,7 +23,7 @@ import type { ArityLimits, AttributeListItem } from "./types";
  * @example
  * createAttributeListItems(service)
  * // [{ kind: "EmbeddedEntity", path: "circuits", parentPath: "", model: {...} },
- * //  { kind: "Attribute", path: "circuits.circuit_id", parentPath: "circuits", model: {...} }, ...]
+ * //  { kind: "Attribute", path: "circuits.circuit_id", parentPath: "circuits", model: {...}, isKeyAttribute: true }, ...]
  */
 export const createAttributeListItems = (
   entity: ServiceModel | EmbeddedEntity,
@@ -38,6 +38,7 @@ export const createAttributeListItems = (
       path: getPath(model.name),
       parentPath,
       model,
+      isKeyAttribute: entity.key_attributes?.includes(model.name) ?? false,
     })),
     ...entity.embedded_entities.map((model): AttributeListItem => ({
       kind: "EmbeddedEntity",
@@ -58,6 +59,49 @@ export const createAttributeListItems = (
       ? [item, ...createAttributeListItems(item.model, item.path)]
       : [item]
   );
+};
+
+/**
+ * Creates the groups that the top-level items of a service show in: one per form tab that has
+ * items, in the order of the forms. An item without a known `web_tab` goes in the group of the
+ * default tab. A service without valid `web_tabs` gets one group without a form tab.
+ */
+export const createAttributeListGroups = (
+  topLevelItems: AttributeListItem[],
+  entityAnnotations: EntityAnnotations | undefined
+): AttributeListGroup[] => {
+  const formTabs = resolveFormTabs(entityAnnotations, []);
+
+  if (formTabs.kind !== "tabs") {
+    return [{ formTab: null, items: topLevelItems }];
+  }
+
+  const formTabKeys = new Set<unknown>(formTabs.groups.map(({ tab }) => tab.key));
+  const getFormTabKey = (item: AttributeListItem) => {
+    const webTab = item.model.attribute_annotations?.web_tab;
+
+    return formTabKeys.has(webTab) ? webTab : formTabs.defaultKey;
+  };
+
+  return formTabs.groups
+    .map(({ tab }) => ({
+      formTab: tab,
+      items: topLevelItems.filter((item) => getFormTabKey(item) === tab.key),
+    }))
+    .filter((group) => group.items.length > 0);
+};
+
+/**
+ * Filters items on their own name, ignoring upper and lower case and spaces around the filter text.
+ * The path of an item doesn't count, so an embedded entity doesn't bring along the items inside it.
+ */
+export const filterAttributeListItems = (
+  items: AttributeListItem[],
+  filterText: string
+): AttributeListItem[] => {
+  const normalizedFilterText = filterText.trim().toLowerCase();
+
+  return items.filter((item) => item.model.name.toLowerCase().includes(normalizedFilterText));
 };
 
 /**

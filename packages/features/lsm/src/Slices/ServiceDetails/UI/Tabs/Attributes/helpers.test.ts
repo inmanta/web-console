@@ -2,7 +2,9 @@ import { words } from "@inmanta/web-console-core";
 import type { AttributeAnnotations } from "@inmanta/web-console-core";
 import { Service } from "@inmanta/web-console-test-utils";
 import {
+  createAttributeListGroups,
   createAttributeListItems,
+  filterAttributeListItems,
   formatArity,
   formatArityInWords,
   getAnnotationHelp,
@@ -40,7 +42,93 @@ describe("createAttributeListItems", () => {
       path: nestedAttributePath,
       parentPath: nestedEntityPath,
       model: nestedAttribute,
+      isKeyAttribute: false,
     });
+  });
+
+  it("marks only the attributes in the key_attributes of their own entity", () => {
+    const [keyAttribute] = embeddedEntity.attributes;
+    const items = createAttributeListItems({
+      ...service,
+      embedded_entities: [{ ...embeddedEntity, key_attributes: [keyAttribute.name] }],
+    });
+
+    expect(
+      items
+        .filter((item) => item.kind === "Attribute" && item.isKeyAttribute)
+        .map(({ path }) => path)
+    ).toEqual([`${embeddedEntity.name}.${keyAttribute.name}`]);
+  });
+});
+
+const createAnnotatedAttributeItem = (
+  annotations: AttributeAnnotations,
+  { name = nestedAttribute.name, type = "int", modifier = "rw+", parentPath = "" } = {}
+): AttributeListItem => ({
+  kind: "Attribute",
+  path: name,
+  parentPath,
+  isKeyAttribute: false,
+  model: {
+    ...nestedAttribute,
+    name,
+    type,
+    modifier,
+    validation_type: null,
+    validation_parameters: null,
+    attribute_annotations: annotations,
+  },
+});
+
+describe("createAttributeListGroups", () => {
+  const { entityAnnotations, extras, general, network } = Service.FormTabs;
+  const extrasItem = createAnnotatedAttributeItem({ web_tab: extras.key }, { name: "a" });
+  const itemWithoutTab = createAnnotatedAttributeItem({}, { name: "b" });
+  const generalItem = createAnnotatedAttributeItem({ web_tab: general.key }, { name: "c" });
+  const unknownTabItem = createAnnotatedAttributeItem({ web_tab: "unknown" }, { name: "d" });
+  const networkItem = createAnnotatedAttributeItem({ web_tab: network.key }, { name: "e" });
+
+  it("groups the items per form tab in the order of the forms, with the rest on the default tab", () => {
+    const items = [extrasItem, itemWithoutTab, generalItem, unknownTabItem, networkItem];
+
+    expect(createAttributeListGroups(items, entityAnnotations)).toEqual([
+      { formTab: general, items: [itemWithoutTab, generalItem, unknownTabItem] },
+      { formTab: network, items: [networkItem] },
+      { formTab: extras, items: [extrasItem] },
+    ]);
+  });
+
+  it("leaves out a form tab without items", () => {
+    expect(createAttributeListGroups([extrasItem], entityAnnotations)).toEqual([
+      { formTab: extras, items: [extrasItem] },
+    ]);
+  });
+
+  it.each`
+    situation                          | annotations
+    ${"no web_tabs"}                   | ${undefined}
+    ${"web_tabs with a duplicate key"} | ${{ web_tabs: [general, general] }}
+  `("keeps the items in one group for a service with $situation", ({ annotations }) => {
+    const items = [extrasItem, itemWithoutTab];
+
+    expect(createAttributeListGroups(items, annotations)).toEqual([{ formTab: null, items }]);
+  });
+});
+
+describe("filterAttributeListItems", () => {
+  const items = ["uplink_port", "Uplink", "mtu"].map((name) =>
+    createAnnotatedAttributeItem({}, { name })
+  );
+
+  it.each`
+    filterText   | names
+    ${"UPLINK"}  | ${["uplink_port", "Uplink"]}
+    ${" port "}  | ${["uplink_port"]}
+    ${"unknown"} | ${[]}
+  `("finds $names with '$filterText'", ({ filterText, names }) => {
+    expect(filterAttributeListItems(items, filterText).map(({ model }) => model.name)).toEqual(
+      names
+    );
   });
 });
 
@@ -73,23 +161,6 @@ describe("formatArity and formatArityInWords", () => {
       expect(formatArityInWords({ lower_limit, upper_limit })).toEqual(arityInWords);
     }
   );
-});
-
-const createAnnotatedAttributeItem = (
-  annotations: AttributeAnnotations,
-  { type = "int", modifier = "rw+", parentPath = "" } = {}
-): AttributeListItem => ({
-  kind: "Attribute",
-  path: nestedAttribute.name,
-  parentPath,
-  model: {
-    ...nestedAttribute,
-    type,
-    modifier,
-    validation_type: null,
-    validation_parameters: null,
-    attribute_annotations: annotations,
-  },
 });
 
 describe("web_tab", () => {
