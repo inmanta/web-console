@@ -168,7 +168,7 @@ The app registers it and picks its language in `src/index.ts`, before `app.rende
 
 ## Before opening a PR
 
-Run the quick checks: `yarn format`, `yarn lint`, `yarn tsc`, `yarn check-circular-deps` and `yarn test`. The main CI job also builds (`yarn build:ci`) and checks the build (`yarn check-no-cdn`, `yarn check-dist-versions`). Add one change entry per PR in `changelogs/unreleased/<issue>-<topic>.yml`:
+Run the quick checks: `yarn format`, `yarn lint`, `yarn tsc`, `yarn check-circular-deps`, `yarn knip` and `yarn test`. The main CI job also builds (`yarn build:ci`) and checks the build (`yarn check-no-cdn`, `yarn check-dist-versions`). Add one change entry per PR in `changelogs/unreleased/<issue>-<topic>.yml`:
 
 ```yaml
 description: What changed, in one or two sentences.
