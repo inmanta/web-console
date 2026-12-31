@@ -10,7 +10,7 @@ import {
   Title,
 } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
-import type { EntityAnnotations } from "@inmanta/web-console-core";
+import type { ServiceModel } from "@inmanta/web-console-core";
 import { PreviousNextButtons } from "@inmanta/web-console-ui/Components/PreviousNextButtons";
 import { AnnotationsSection } from "./AnnotationsSection";
 import { AttributeFields } from "./AttributeFields";
@@ -20,8 +20,7 @@ interface Props {
   item: AttributeListItem;
   previousPath: string | null;
   nextPath: string | null;
-  isStrictModifierEnforcement: boolean;
-  entityAnnotations?: EntityAnnotations;
+  service: ServiceModel;
   onSelect: (path: string) => void;
   onOpenRelatedService: (serviceName: string) => void;
 }
@@ -35,8 +34,7 @@ interface Props {
  *  @prop {AttributeListItem} item - The selected item
  *  @prop {string | null} previousPath - The path of the item above it in the list, null for the first
  *  @prop {string | null} nextPath - The path of the item below it in the list, null for the last
- *  @prop {boolean} isStrictModifierEnforcement - Whether the service enforces modifiers in embedded entities
- *  @prop {EntityAnnotations} [entityAnnotations] - The annotations of the service, which hold its form tabs
+ *  @prop {ServiceModel} service - The service the item belongs to
  *  @prop {(path: string) => void} onSelect - Called with the path of the item to show
  *  @prop {(serviceName: string) => void} onOpenRelatedService - Called with the name of the service to go to
  *
@@ -46,8 +44,7 @@ export const AttributeDetails: React.FC<Props> = ({
   item,
   previousPath,
   nextPath,
-  isStrictModifierEnforcement,
-  entityAnnotations,
+  service,
   onSelect,
   onOpenRelatedService,
 }) => (
@@ -77,13 +74,13 @@ export const AttributeDetails: React.FC<Props> = ({
         <StackItem>
           <AttributeFields
             item={item}
-            isStrictModifierEnforcement={isStrictModifierEnforcement}
+            isStrictModifierEnforcement={service.strict_modifier_enforcement ?? false}
             onSelect={onSelect}
             onOpenRelatedService={onOpenRelatedService}
           />
         </StackItem>
         <StackItem>
-          <AnnotationsSection item={item} entityAnnotations={entityAnnotations} />
+          <AnnotationsSection item={item} service={service} onSelect={onSelect} />
         </StackItem>
       </Stack>
     </DrawerPanelBody>

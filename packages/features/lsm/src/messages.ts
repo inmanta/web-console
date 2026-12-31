@@ -343,6 +343,55 @@ export const lsmMessages = {
     "web_unit is missing or empty, so the value is treated as a plain number.",
   "catalog.attributes.unit.help.unknownWebUnit":
     "The web console doesn't know this web_unit, so the value is treated as a plain number.",
+  "catalog.attributes.suggestedValues": "Suggested values",
+  // A template PatternFly's LabelGroup fills in, not a JS template string.
+  "catalog.attributes.suggestedValues.more": "${remaining} more",
+  "catalog.attributes.suggestedValues.storedValues.help":
+    "Each of these labels stands for a stored value:",
+  "catalog.attributes.suggestedValues.help.literal": "The form suggests these values.",
+  "catalog.attributes.suggestedValues.help.parameters":
+    "The form suggests the values of this orchestrator parameter.",
+  "catalog.attributes.suggestedValues.help.graphql": (root: string) =>
+    `The form suggests the results of the ${root} query.`,
+  "catalog.attributes.suggestedValues.help.invalid":
+    "Not a valid literal, parameters or graphql suggestion, so the form suggests nothing.",
+  "catalog.attributes.suggestedValues.help.unsupportedField":
+    "The forms show no suggestions for this kind of field, so this has no effect.",
+  "catalog.attributes.suggestedValues.placeholders.help":
+    "The form suggests nothing while one of these has no value:",
+  "catalog.attributes.suggestedValues.placeholder.entity_type": "The name of the service.",
+  "catalog.attributes.suggestedValues.placeholder.identifying_attribute":
+    "The value of the instance's identifying attribute.",
+  "catalog.attributes.suggestedValues.placeholder.instance_id":
+    "The id of the instance. A new instance doesn't have one yet.",
+  "catalog.attributes.suggestedValues.placeholder.environment": "The id of the environment.",
+  "catalog.attributes.suggestedValues.placeholder.field": "A top-level field fills this in:",
+  "catalog.attributes.suggestedValues.placeholder.sameEntryField":
+    "A field in the same entry fills this in:",
+  "catalog.attributes.suggestedValues.placeholder.fieldInEmbeddedEntity":
+    "A field in this embedded entity fills this in:",
+  "catalog.attributes.suggestedValues.placeholder.unknownField":
+    "The create form has no field at this path.",
+  "catalog.attributes.suggestedValues.placeholder.unsupportedPath":
+    "The web console can't read this path.",
+  "catalog.attributes.suggestedValues.placeholder.unknown":
+    "The web console doesn't know this placeholder.",
+  "catalog.attributes.documentation.help.web_presentation":
+    "Each instance shows the value as a section of its Documentation tab.",
+  "catalog.attributes.documentation.help.web_title":
+    "The title of the section. It shows when the tab has more than one section.",
+  "catalog.attributes.documentation.help.web_icon":
+    "The icon in front of the section title. It shows when the tab has more than one section.",
+  "catalog.attributes.documentation.help.web_order":
+    "The position among the sections, lowest first. Sections without one, or with -1, come last.",
+  "catalog.attributes.documentation.help.web_default_open":
+    "Whether the section starts open. If this is true for none of the sections, the first one starts open.",
+  "catalog.attributes.documentation.help.web_content_type":
+    "The content type of the value. For now, only Markdown is supported.",
+  "catalog.attributes.documentation.help.missingWebTitle":
+    "Needs a web_title to show on the Documentation tab.",
+  "catalog.attributes.documentation.help.embeddedEntity":
+    "Only top-level attributes show on the Documentation tab, so this has no effect.",
 
   "resources.resourceActions.dryRun.tooltip.instance":
     "Preview what deploying the resources in the chosen scope of this service instance would change, against the version you select. Nothing is deployed.",

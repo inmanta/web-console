@@ -28,7 +28,7 @@ export const DescriptionListField: React.FC<Props> = ({ term, help, children }) 
   <DescriptionListGroup>
     {help ? (
       <DescriptionListTermHelpText>
-        <Popover headerContent={term} bodyContent={help}>
+        <Popover headerContent={term} headerComponent="h3" bodyContent={help}>
           <DescriptionListTermHelpTextButton>{term}</DescriptionListTermHelpTextButton>
         </Popover>
       </DescriptionListTermHelpText>

@@ -1,0 +1,5 @@
+description: The catalog's Attributes tab explains the suggested values and documentation annotations of an attribute.
+issue-nr: 8252
+change-type: patch
+destination-branches: [master, iso9]
+sections: {}
