@@ -7,10 +7,8 @@ import { environmentFeature } from "@inmanta/web-console-feature-environment";
 import { ServerStatus, stubRoute } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 import { OrchestratorDetailCard } from "./OrchestratorDetailCard";
-
-const datePresenter = new CustomDatePresenter();
 
 const server = setupTestServer();
 

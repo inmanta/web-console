@@ -17,10 +17,8 @@ import { ServerStatus, StatusLicense, WordKey, words } from "@inmanta/web-consol
 import { useGetServerStatus } from "@inmanta/web-console-core/Queries/Slices/Server";
 import { IconBadge } from "@inmanta/web-console-feature-environment/Components/IconBadge";
 import { RouteLink } from "@inmanta/web-console-ui/Components/Link";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 import { deriveOrchestratorHealth } from "../../OrchestratorHealth";
-
-const datePresenter = new CustomDatePresenter();
 
 interface LicenseValidity {
   expiry?: string;

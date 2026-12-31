@@ -3,7 +3,7 @@ import { DummyOrchestratorProvider } from "@inmanta/web-console-core/Dependency/
 import { RuntimeFeature } from "./RuntimeFeature";
 import { loadRuntimeFeatures } from "./loadRuntimeFeatures";
 
-const orchestratorProvider = new DummyOrchestratorProvider();
+const orchestratorProvider = DummyOrchestratorProvider();
 const singletons = { react: {}, dependencyContext: {} };
 const options: Parameters<typeof loadRuntimeFeatures>[2] = {
   version: "1.0.0",

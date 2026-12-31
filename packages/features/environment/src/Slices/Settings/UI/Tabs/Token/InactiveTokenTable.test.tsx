@@ -2,11 +2,9 @@ import React from "react";
 import { screen, within } from "@testing-library/react";
 import { words } from "@inmanta/web-console-core";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 import { createRegisteredToken, getTimestampInDays } from "../../../Test/mockData";
 import { InactiveTokenTable } from "./InactiveTokenTable";
-
-const datePresenter = new CustomDatePresenter();
 
 describe("InactiveTokenTable", () => {
   test("GIVEN a revoked token THEN its Expired column shows Revoked, without its expiry, revocation date or a revoke button", () => {

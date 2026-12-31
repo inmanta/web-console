@@ -20,7 +20,7 @@ import * as DesiredStateMock from "@inmanta/web-console-test-utils/Data/desiredS
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 import { countDiff, createReportScopeParts } from "./Components/ReportScope/helpers";
 import { View } from "./Page";
 
@@ -98,8 +98,6 @@ const getReportScopeItem = () =>
   });
 
 function setup(search = "", env = EnvironmentDetails.env, page = <View version="123" />) {
-  const datePresenter = new CustomDatePresenter();
-
   renderWithProviders(page, {
     initialEntries: [`/?env=${environment}${search}`],
     features: [orchestrationEngineFeature],

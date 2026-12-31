@@ -7,13 +7,11 @@ import {
 } from "@patternfly/react-core";
 import { words } from "@inmanta/web-console-core";
 import { Details } from "@inmanta/web-console-core/Domain/Resource/Resource";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 
 interface Props {
   details: Details;
 }
-
-const datePresenter = new CustomDatePresenter();
 
 export const ResourceTemporalData: React.FC<Props> = ({ details }) => (
   <DescriptionList isHorizontal aria-label="ResourceTemporalData-Success">

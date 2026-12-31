@@ -5,7 +5,6 @@ import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { delay, http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
-import { PrimaryArchiveHelper } from "@inmanta/web-console-core/Common/PrimaryArchiveHelper";
 import { MockOrchestratorProvider, ServerStatus } from "@inmanta/web-console-test-utils";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
@@ -93,10 +92,6 @@ describe("StatusPage", () => {
   });
 
   test("GIVEN StatusPage with support extension WHEN user click download THEN button goes through correct phases", async () => {
-    vi.spyOn(PrimaryArchiveHelper.prototype, "triggerDownload").mockImplementation(
-      () => new Blob(["testing"], { type: "application/octet-stream" })
-    );
-
     server.use(
       http.get("/api/v1/support", () => {
         return HttpResponse.json({ data: ServerStatus.withSupport });

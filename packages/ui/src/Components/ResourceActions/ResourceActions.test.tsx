@@ -22,7 +22,7 @@ import { historyData } from "@inmanta/web-console-test-utils/Data/instanceHistor
 import { testClient } from "@inmanta/web-console-test-utils/Utils/react-query-setup";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 import { ResourceActionScope } from "./ResourceActionConfirmModal";
 import { ResourceActions } from "./ResourceActions";
 import { ResourceActionInstance } from "./types";
@@ -977,7 +977,7 @@ describe("ResourceActions", () => {
         ).toBeVisible();
         expect(
           within(toggle).getByText(
-            new CustomDatePresenter().getFull(dateOfInstanceVersion(newestInstanceVersion))
+            datePresenter.getFull(dateOfInstanceVersion(newestInstanceVersion))
           )
         ).toBeVisible();
 

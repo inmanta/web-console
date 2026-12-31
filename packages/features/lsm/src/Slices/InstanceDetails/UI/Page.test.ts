@@ -8,7 +8,7 @@ import { StateTarget } from "@inmanta/web-console-feature-lsm/Common/stateUtils"
 import { Service } from "@inmanta/web-console-test-utils";
 import { historyData } from "@inmanta/web-console-test-utils/Data/instanceHistory";
 import { response } from "@inmanta/web-console-test-utils/Data/resource";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 import { serviceModel } from "../Test/mockData";
 import {
   defaultServer,
@@ -20,8 +20,6 @@ import {
 } from "../Test/mockServer";
 import { instanceName, setupServiceInstanceDetails } from "../Test/testSetup";
 import { resolveFirstStateTargetByTarget } from "./Tabs/DocumentationTabContent";
-
-const datePresenter = new CustomDatePresenter();
 
 describe("ServiceInstanceDetailsPage", () => {
   it("Should render the view in its loading states", async () => {

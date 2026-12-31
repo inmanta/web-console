@@ -117,7 +117,7 @@ export const AppProviders: React.FC<PropsWithChildren<AppProvidersProps>> = ({
         orchestratorProvider,
         routeManager,
         environmentHandler: createEnvironmentHandler(routeManager),
-        archiveHelper: new PrimaryArchiveHelper(fileManager),
+        archiveHelper: PrimaryArchiveHelper(fileManager),
         authHelper,
         fileFetcher,
         formFieldData,
