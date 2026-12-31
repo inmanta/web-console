@@ -1,0 +1,5 @@
+change-type: patch
+description: 'Build(deps): bump glob from 15.0.10 to 15.0.20'
+destination-branches:
+- master
+sections: {}
