@@ -2,10 +2,6 @@
   "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
   // Checks the files behind the packages' "./*" exports instead of making each one an entry.
   "includeSubpathExports": true,
-  "ignoreIssues": {
-    // editorWorkerPath and jsonWorkerPath have no importers; exporting them makes Vite bundle the workers.
-    "packages/shell/src/monaco-workers.ts": ["exports"],
-  },
   "workspaces": {
     ".": {
       // The root package exports the build (./dist/index.js), not source files.
@@ -18,11 +14,14 @@
         // vite.shared.ts at the root imports them for every app.
         "@vitejs/plugin-react",
         "vite-plugin-mkcert",
-        // "composer/feature" is the composer's module federation remote, not a package.
-        "composer",
       ],
+      // The composer's module federation remote, which the app imports as "composer/feature".
+      "paths": {
+        "composer/feature": ["../../packages/features/composer/src/entry.ts"],
+      },
     },
-    // linkedRoutes.ts and testTypes.ts only declare routes for the type check.
+    // linkedRoutes.ts and testTypes.ts only declare routes for the type check. A workspace's own
+    // block below replaces its glob block instead of adding to it, so it repeats these entries.
     "packages/*": {
       "entry": ["src/linkedRoutes.ts", "src/testTypes.ts"],
     },
@@ -36,7 +35,7 @@
       ],
     },
     "packages/features/*": {
-      "entry": ["src/linkedRoutes.ts", "src/entry.ts"],
+      "entry": ["src/linkedRoutes.ts"],
     },
     "packages/features/environment": {
       "entry": ["src/linkedRoutes.ts"],
