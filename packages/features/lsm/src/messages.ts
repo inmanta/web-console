@@ -342,7 +342,8 @@ export const lsmMessages = {
   "catalog.attributes.suggestedValues": "Suggested values",
   // A template PatternFly's LabelGroup fills in, not a JS template string.
   "catalog.attributes.suggestedValues.more": "${remaining} more",
-  "catalog.attributes.suggestedValues.storedValue": (value: string) => `(${value})`,
+  "catalog.attributes.suggestedValues.storedValues.help":
+    "Each of these labels stands for a stored value:",
   "catalog.attributes.suggestedValues.help.literal": "The form suggests these values.",
   "catalog.attributes.suggestedValues.help.parameters":
     "The form suggests the values of this orchestrator parameter.",

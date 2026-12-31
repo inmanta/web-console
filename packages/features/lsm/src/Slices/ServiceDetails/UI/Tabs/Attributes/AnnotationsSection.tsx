@@ -20,7 +20,6 @@ import type { JsonValue } from "@inmanta/web-console-core/Language";
 import { DynamicFAIcon } from "@inmanta/web-console-ui/Components/FaIcon";
 import { DescriptionListField } from "./DescriptionListField";
 import { JsonValueCode } from "./JsonValueCode";
-import { LabeledSuggestion } from "./LabeledSuggestion";
 import { SuggestedValuesHelp } from "./SuggestedValuesHelp";
 import { getAnnotationHelp, getFormTab, getLiteralSuggestions } from "./helpers";
 import { COLLAPSED_SUGGESTED_VALUES_MAX_COUNT, DESCRIPTION_LIST_TERM_WIDTH } from "./types";
@@ -140,13 +139,9 @@ const renderAnnotationValue = (
       expandedText={words("showLess")}
       aria-label={words("catalog.attributes.suggestedValues")}
     >
-      {literalSuggestions.map((suggestion, position) => (
-        <Label key={`${position}-${suggestion.value}`} isCompact variant="outline">
-          {suggestion.label === suggestion.value ? (
-            suggestion.label
-          ) : (
-            <LabeledSuggestion suggestion={suggestion} />
-          )}
+      {literalSuggestions.map(({ label, value: storedValue }, position) => (
+        <Label key={`${position}-${storedValue}`} isCompact variant="outline">
+          {label}
         </Label>
       ))}
     </LabelGroup>

@@ -121,12 +121,11 @@ describe("AnnotationsSection", () => {
     ).toEqual(["MiB", "GiB", "TiB", "PiB"]);
   });
 
-  it("shows literal suggestions as labels, with the stored value when it differs", async () => {
+  it("shows literal suggestions as labels, and the stored values that differ in the help", async () => {
+    const labeledSuggestion = { label: "1 Gbps", value: 1000 };
+
     setup({
-      web_suggested_values: {
-        type: "literal",
-        values: ["auto", { label: "1 Gbps", value: 1000 }],
-      },
+      web_suggested_values: { type: "literal", values: ["auto", labeledSuggestion] },
     });
 
     const suggestedValues = screen.getByRole("list", {
@@ -137,7 +136,18 @@ describe("AnnotationsSection", () => {
       within(suggestedValues)
         .getAllByRole("listitem")
         .map((suggestedValue) => suggestedValue.textContent)
-    ).toEqual(["auto", "1 Gbps (1000)"]);
+    ).toEqual(["auto", labeledSuggestion.label]);
+
+    const help = await openHelp("web_suggested_values");
+
+    expect(
+      within(help).getByText(words("catalog.attributes.suggestedValues.storedValues.help"))
+    ).toBeVisible();
+    expect(
+      within(help)
+        .getAllByRole("listitem")
+        .map((storedValue) => storedValue.textContent)
+    ).toEqual([`${labeledSuggestion.label}: ${labeledSuggestion.value}`]);
 
     await act(async () => {
       expect(await axe(document.body)).toHaveNoViolations();
