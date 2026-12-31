@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useMemo } from "react";
 import {
   Panel,
   PanelMain,
@@ -8,12 +8,12 @@ import {
   Tabs,
   Tooltip,
 } from "@patternfly/react-core";
-import { ServiceModel, words } from "@inmanta/web-console-core";
+import { getDocumentationAttributeDescriptors, words } from "@inmanta/web-console-core";
 import { useUrlStateWithString } from "@inmanta/web-console-core/Common";
 
 import { InstanceDetailsContext } from "../../Core/Context";
 import { AttributesTabContent } from "./AttributesTabContent";
-import { DocAttributeDescriptors, DocumentationTabContent } from "./DocumentationTabContent";
+import { DocumentationTabContent } from "./DocumentationTabContent";
 import { EventsTabContent } from "./EventTabContent";
 import { ResourcesTabContent } from "./ResourcesTabContent";
 
@@ -38,8 +38,11 @@ enum TabKeys {
 export const TabView: React.FC = () => {
   const { serviceModelQuery, instance } = useContext(InstanceDetailsContext);
 
-  const docAttributeDescriptors = getDocumentationAttributeDescriptors(serviceModelQuery.data);
-  const docsAttributeLength = docAttributeDescriptors.length;
+  const documentationAttributeDescriptors = useMemo(
+    () => getDocumentationAttributeDescriptors(serviceModelQuery.data?.attributes ?? []),
+    [serviceModelQuery.data]
+  );
+  const docsAttributeLength = documentationAttributeDescriptors.length;
 
   const [activeTab, setActiveTab] = useUrlStateWithString<TabKeys>({
     default: docsAttributeLength ? TabKeys.DOCUMENTATION : TabKeys.ATTRIBUTES,
@@ -88,7 +91,7 @@ export const TabView: React.FC = () => {
                 aria-label="documentation-content"
               >
                 <DocumentationTabContent
-                  docAttributeDescriptors={docAttributeDescriptors}
+                  documentationAttributeDescriptors={documentationAttributeDescriptors}
                   selectedVersion={selectedVersion}
                 />
               </Tab>
@@ -122,38 +125,4 @@ export const TabView: React.FC = () => {
       </PanelMain>
     </Panel>
   );
-};
-
-/**
- * If there are attributes with the documentation tag in the serviceModel,
- * returns an array containing the needed information
- * to construct the sections in the documentation tab.
- *
- * @param serviceModel - The serviceModel if available.
- * @returns DocAttributeDescriptors[]
- */
-const getDocumentationAttributeDescriptors = (
-  serviceModel?: ServiceModel
-): DocAttributeDescriptors[] => {
-  const docAttributeDescriptors: DocAttributeDescriptors[] = [];
-
-  if (serviceModel && serviceModel.attributes) {
-    for (const attribute of serviceModel.attributes) {
-      if (
-        attribute.attribute_annotations &&
-        attribute.attribute_annotations.web_title &&
-        attribute.attribute_annotations.web_presentation === "documentation"
-      ) {
-        docAttributeDescriptors.push({
-          title: attribute.attribute_annotations.web_title,
-          iconName: attribute.attribute_annotations.web_icon || "FaBook",
-          attributeName: attribute.name,
-          webOrder: attribute.attribute_annotations.web_order,
-          webDefaultOpen: attribute.attribute_annotations.web_default_open,
-        });
-      }
-    }
-  }
-
-  return docAttributeDescriptors;
 };

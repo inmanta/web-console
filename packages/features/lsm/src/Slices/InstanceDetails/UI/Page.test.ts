@@ -19,11 +19,7 @@ import {
   serverWithMultipleDocumentation,
 } from "../Test/mockServer";
 import { instanceName, setupServiceInstanceDetails } from "../Test/testSetup";
-import {
-  DocAttributeDescriptors,
-  resolveFirstStateTargetByTarget,
-  sortDocAttributeDescriptors,
-} from "./Tabs/DocumentationTabContent";
+import { resolveFirstStateTargetByTarget } from "./Tabs/DocumentationTabContent";
 
 const datePresenter = new CustomDatePresenter();
 
@@ -615,62 +611,7 @@ describe("resolveFirstStateTargetByTarget", () => {
   });
 });
 
-describe("sortDocAttributeDescriptors", () => {
-  const makeDescriptor = (title: string, webOrder?: number): DocAttributeDescriptors => ({
-    title,
-    iconName: "FaBook",
-    attributeName: title.toLowerCase(),
-    webOrder,
-  });
-
-  it("should sort items by webOrder ascending", () => {
-    const input = [makeDescriptor("C", 3), makeDescriptor("A", 1), makeDescriptor("B", 2)];
-    const result = sortDocAttributeDescriptors(input);
-
-    expect(result.map((d) => d.title)).toEqual(["A", "B", "C"]);
-  });
-
-  it("should place items with webOrder === -1 after explicitly ordered items", () => {
-    const input = [makeDescriptor("Unordered", -1), makeDescriptor("First", 1)];
-    const result = sortDocAttributeDescriptors(input);
-
-    expect(result[0].title).toBe("First");
-    expect(result[1].title).toBe("Unordered");
-  });
-
-  it("should place items without webOrder after explicitly ordered items", () => {
-    const input = [
-      makeDescriptor("NoOrder"),
-      makeDescriptor("Second", 2),
-      makeDescriptor("First", 1),
-    ];
-    const result = sortDocAttributeDescriptors(input);
-
-    expect(result.map((d) => d.title)).toEqual(["First", "Second", "NoOrder"]);
-  });
-
-  it("should preserve the relative order of multiple unordered items", () => {
-    const input = [makeDescriptor("X"), makeDescriptor("Y"), makeDescriptor("A", 1)];
-    const result = sortDocAttributeDescriptors(input);
-
-    expect(result.map((d) => d.title)).toEqual(["A", "X", "Y"]);
-  });
-
-  it("should return original order when all items lack webOrder", () => {
-    const input = [makeDescriptor("X"), makeDescriptor("Y"), makeDescriptor("Z")];
-    const result = sortDocAttributeDescriptors(input);
-
-    expect(result.map((d) => d.title)).toEqual(["X", "Y", "Z"]);
-  });
-
-  it("should not mutate the input array", () => {
-    const input = [makeDescriptor("B", 2), makeDescriptor("A", 1)];
-    const snapshot = input.map((d) => d.title);
-
-    sortDocAttributeDescriptors(input);
-
-    expect(input.map((d) => d.title)).toEqual(snapshot);
-  });
+describe("Markdown Previewer button", () => {
   it("Should hide the Markdown Previewer button on older versions when expert mode is enabled", async () => {
     const server = serverWithDocumentation;
 
