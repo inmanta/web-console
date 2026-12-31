@@ -354,16 +354,20 @@ if (isIso) {
       cy.get('[role="menuitem"]').contains("Show Details").click();
       cy.get('[role="tab"]').contains("Attributes").click();
 
-      // bandwidth is grouped under its form tab "Network"; its default and suggested values show
-      // both label and stored value.
+      // bandwidth is grouped under its form tab "Network". Its default value shows both label and
+      // stored value; its suggested values show their labels, and the stored values in the help.
       getAttributeListRow("bandwidth").closest("tbody").find("th").should("contain", "Network");
       getAttributeListRow("bandwidth").click();
       cy.contains("h2", "bandwidth").should("be.visible");
       getAttributeDetail("Default value").should("contain", "1 Gbps").and("contain", "1000");
       getAttributeDetail("web_tab").should("contain", "network").and("contain", "Network");
-      getAttributeDetail("web_suggested_values")
-        .should("contain", "10 Gbps")
-        .and("contain", "10000");
+      getAttributeDetail("web_suggested_values").should("contain", "10 Gbps");
+      cy.contains("dt", "web_suggested_values").find('[role="button"]').click();
+      cy.get('[role="dialog"]')
+        .should("contain", "10 Gbps: 10000")
+        .find('[aria-label="Close"]')
+        .click();
+      cy.get('[role="dialog"]').should("not.exist");
 
       // Clicking an embedded entity lists its attributes and shows its arity and key attributes in
       // the panel.
@@ -385,13 +389,13 @@ if (isIso) {
       cy.contains("h2", "endpoints").should("be.visible");
 
       // The name filter also matches attributes inside embedded entities, marked "in endpoints".
-      cy.get('input[aria-label="Filter by name"]').type("region");
+      cy.get('input[aria-label="Filter by attribute name"]').type("region");
       cy.get('table[aria-label="Attributes"] tr:contains("in endpoints")')
         .should("have.length", 1)
         .click();
       cy.contains("h2", "region").should("be.visible");
       getAttributeDetail("web_suggested_values").should("contain", "test3");
-      cy.get('input[aria-label="Filter by name"]').clear();
+      cy.get('input[aria-label="Filter by attribute name"]').clear();
 
       // A reload keeps the last attribute of the list selected and scrolls the list to it, while
       // the filter above the list stays in view.
@@ -403,7 +407,7 @@ if (isIso) {
       getAttributeListRow("err_unsupported_path")
         .should("have.attr", "aria-selected", "true")
         .and(expectInView);
-      cy.get('input[aria-label="Filter by name"]').should(expectInView);
+      cy.get('input[aria-label="Filter by attribute name"]').should(expectInView);
 
       // The JSON view replaces the list with the JSON schema of the service.
       cy.get('[aria-label="View of the attributes"]').contains("button", "JSON").click();
