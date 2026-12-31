@@ -149,6 +149,12 @@ The main reasons for this are:
 
 Since we only support these browser versions, the target of the typescript compiler is also set to ES2020.
 
+## Accepted peer dependency warnings
+
+`yarn install` warns about these on purpose:
+
+- `monaco-editor` 0.58 for `monaco-graphql` 2.0.1, which asks for `<0.58.0`. GraphiQL already widened that range to `<0.59.0` on `main` (graphql/graphiql#4802) but hasn't released it, and `@graphiql/react` 1.3.0 already allows 0.58. The only breaking change in 0.58 is that hovers and suggestion details no longer load remote images. Drop this entry once a `monaco-graphql` release has the wider range (#8403). This covers 0.58 only: `@graphiql/react` depends on `monaco-editor` `<0.59.0` itself, so a 0.59 bump would install a second Monaco until GraphiQL allows it.
+
 ## Support archive
 
 The orchestrator builds the support archive (`/api/v2/support`). The app saves the zip it returns with [file-saver](https://www.npmjs.com/package/file-saver) (`PrimaryFileManager`).
