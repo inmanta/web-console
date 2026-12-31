@@ -13,8 +13,8 @@ import { ClassifiedAttribute } from "./ClassifiedAttribute";
  *   to `false`, which ignores the `version` and `requires` keys.
  */
 export class AttributeClassifier {
-  private readonly jsonFormatter = new JsonFormatter();
-  private readonly xmlFormatter = new XmlFormatter();
+  private readonly jsonFormatter = JsonFormatter();
+  private readonly xmlFormatter = XmlFormatter();
   private readonly includeAllKeys: boolean;
 
   constructor({ includeAllKeys = false }: { includeAllKeys?: boolean } = {}) {

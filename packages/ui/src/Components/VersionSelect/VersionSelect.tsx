@@ -21,9 +21,7 @@ import { t_global_text_color_disabled, t_global_text_color_subtle } from "@patte
 import styled from "styled-components";
 import { words } from "@inmanta/web-console-core";
 import { Spinner } from "@inmanta/web-console-ui/Components/Spinner";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
-
-const datePresenter = new CustomDatePresenter();
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 
 /**
  * The colour for the muted parts of a version (the arrow, the detail, the date): subtle, or the

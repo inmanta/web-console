@@ -10,9 +10,7 @@ import { IconBadge } from "@inmanta/web-console-feature-environment/Components/I
 import { DateWithTooltip } from "@inmanta/web-console-ui/Components/DateWithTooltip";
 import { Link } from "@inmanta/web-console-ui/Components/Link";
 import { Spinner } from "@inmanta/web-console-ui/Components/Spinner";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
-
-const datePresenter = new CustomDatePresenter();
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 
 const STATUS_ICON: Record<CompileStatus, React.ReactNode> = {
   [CompileStatus.success]: (

@@ -1,8 +1,6 @@
 import React from "react";
 import { Tooltip } from "@patternfly/react-core";
-import { CustomDatePresenter, useTickerWithUnixMs } from "@inmanta/web-console-ui/Utils";
-
-const datePresenter = new CustomDatePresenter();
+import { datePresenter, useTickerWithUnixMs } from "@inmanta/web-console-ui/Utils";
 
 interface Props {
   timestamp: string;

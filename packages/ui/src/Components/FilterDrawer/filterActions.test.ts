@@ -1,5 +1,5 @@
 import { RangeOperator, type DateRange, type IntRange } from "@inmanta/web-console-core";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 import { getFilterActions } from "./filterActions";
 
 interface TestFilter {
@@ -82,7 +82,6 @@ describe("getFilterActions - string chip fields", () => {
 });
 
 describe("getFilterActions - date range fields", () => {
-  const presenter = new CustomDatePresenter();
   const fromEntry: DateRange.Type = {
     date: new Date("2026-07-16T10:00:00.000Z"),
     operator: RangeOperator.Operator.From,
@@ -92,12 +91,15 @@ describe("getFilterActions - date range fields", () => {
     operator: RangeOperator.Operator.To,
   };
   const labelOf = (entry: DateRange.Type) =>
-    `${entry.operator} | ${presenter.getFull(entry.date.toISOString())}`;
+    `${entry.operator} | ${datePresenter.getFull(entry.date.toISOString())}`;
 
   it("dateChips formats each entry as 'operator | fullDate'", () => {
     const { actions } = setup({ updated: [fromEntry, toEntry] });
 
-    expect(actions.dateChips("updated", presenter)).toEqual([labelOf(fromEntry), labelOf(toEntry)]);
+    expect(actions.dateChips("updated", datePresenter)).toEqual([
+      labelOf(fromEntry),
+      labelOf(toEntry),
+    ]);
   });
 
   it("removeDateChip removes the entry matching the label's operator", () => {

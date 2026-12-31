@@ -1,6 +1,6 @@
 import React from "react";
 import dayjs from "@inmanta/web-console-core/dayjs";
-import { CustomDatePresenter, useTickerWithInterval } from "@inmanta/web-console-ui/Utils";
+import { datePresenter, useTickerWithInterval } from "@inmanta/web-console-ui/Utils";
 import { TimelineView } from "./TimelineView";
 
 interface Props {
@@ -9,8 +9,6 @@ interface Props {
   completed?: string | null;
   success?: boolean | null;
 }
-
-const datePresenter = new CustomDatePresenter();
 
 /**
  * The timeline of a compile: when it was requested, started and completed, and how long each step

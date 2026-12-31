@@ -2,9 +2,7 @@ import { words } from "@inmanta/web-console-core";
 import { CompileReport, getStatusFromReport } from "@inmanta/web-console-core/Domain/CompileReport";
 import { CompileReportRow } from "@inmanta/web-console-feature-orchestration-engine/Slices/CompileReports/Core/types";
 import { createTablePresenter } from "@inmanta/web-console-ui/Presenters";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
-
-const defaultDatePresenter = new CustomDatePresenter();
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 
 /**
  * Table presenter for the compile reports view. Derives wait and compile times
@@ -12,9 +10,7 @@ const defaultDatePresenter = new CustomDatePresenter();
  *
  * @example createCompileReportsTablePresenter().getNumberOfColumns() // 5
  */
-export const createCompileReportsTablePresenter = (
-  datePresenter: CustomDatePresenter = defaultDatePresenter
-) =>
+export const createCompileReportsTablePresenter = () =>
   createTablePresenter<CompileReport, CompileReportRow>({
     columnHeads: [
       { displayName: words("compileReports.columns.requested"), apiName: "requested" },

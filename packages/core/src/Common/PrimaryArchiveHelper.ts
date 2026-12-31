@@ -1,9 +1,12 @@
 import { ArchiveHelper, FileManager } from "@inmanta/web-console-core";
 
-export class PrimaryArchiveHelper implements ArchiveHelper {
-  constructor(private readonly fileManager: FileManager) {}
-
-  triggerDownload(blob: Blob): void {
-    this.fileManager.download(blob, "support-archive.zip");
-  }
+/**
+ * Saves the support archive as `support-archive.zip`.
+ *
+ * @param fileManager downloads the file
+ */
+export function PrimaryArchiveHelper(fileManager: FileManager): ArchiveHelper {
+  return {
+    triggerDownload: (blob) => fileManager.download(blob, "support-archive.zip"),
+  };
 }

@@ -5,9 +5,7 @@ import {
   ChartAxis,
   ChartVoronoiContainer,
 } from "@patternfly/react-charts/victory";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
-
-const datePresenter = new CustomDatePresenter();
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 
 const HEIGHT = 160;
 

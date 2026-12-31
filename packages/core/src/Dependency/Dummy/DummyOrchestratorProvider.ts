@@ -1,42 +1,26 @@
-import { OrchestratorProvider, ServerStatus, StatusLicense } from "@inmanta/web-console-core";
+import { OrchestratorProvider } from "@inmanta/web-console-core";
 
-export class DummyOrchestratorProvider implements OrchestratorProvider {
-  getCommitHash(): string {
-    throw new Error("Method not implemented.");
-  }
-  getServerVersion(): string {
-    throw new Error("Method not implemented.");
-  }
-  isComposerEnabled(): boolean {
-    throw new Error("Method not implemented.");
-  }
-  isOrderViewEnabled(): boolean {
-    throw new Error("Method not implemented.");
-  }
-  isLicencedFeatureEnabled(): boolean {
-    throw new Error("Method not implemented.");
-  }
-  isResourceDiscoveryEnabled(): boolean {
-    throw new Error("Method not implemented.");
-  }
-  getEdition(): string {
-    throw new Error("Method not implemented.");
-  }
-  isSupportEnabled(): boolean {
-    throw new Error("Method not implemented.");
-  }
-  isLsmEnabled(): boolean {
-    throw new Error("Method not implemented.");
-  }
-  getServerMajorVersion(): string {
-    throw new Error("Method not implemented.");
-  }
-  getLicenseInformation(): StatusLicense {
-    throw new Error("Method not implemented.");
-  }
-  setAllFeatures(
-    _features: Pick<ServerStatus, "features" | "extensions" | "version" | "edition" | "slices">
-  ): void {
-    throw new Error("Method not implemented.");
-  }
+const notImplemented = (): never => {
+  throw new Error("Method not implemented.");
+};
+
+/**
+ * The placeholder orchestrator provider of the default dependency context and of `DependencyProvider`
+ * when the app passes none. Every method throws.
+ */
+export function DummyOrchestratorProvider(): OrchestratorProvider {
+  return {
+    getCommitHash: notImplemented,
+    getServerVersion: notImplemented,
+    isComposerEnabled: notImplemented,
+    isOrderViewEnabled: notImplemented,
+    isLicencedFeatureEnabled: notImplemented,
+    isResourceDiscoveryEnabled: notImplemented,
+    getEdition: notImplemented,
+    isSupportEnabled: notImplemented,
+    isLsmEnabled: notImplemented,
+    getServerMajorVersion: notImplemented,
+    getLicenseInformation: notImplemented,
+    setAllFeatures: notImplemented,
+  };
 }

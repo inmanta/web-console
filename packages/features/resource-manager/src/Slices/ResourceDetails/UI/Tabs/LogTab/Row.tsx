@@ -3,7 +3,7 @@ import { Tbody, Td, Tr, ExpandableRowContent } from "@patternfly/react-table";
 import { LogLevelString } from "@inmanta/web-console-core";
 import { ResourceLog } from "@inmanta/web-console-core/Domain/ResourceLog";
 import { CodeText } from "@inmanta/web-console-feature-resource-manager/Slices/ResourceDetails/UI/Components/CodeText";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 import { Details } from "./Details";
 import { RowOptions, ToggleActionType } from "./RowOptions";
 
@@ -15,8 +15,6 @@ interface Props {
   index: number;
   toggleActionType: ToggleActionType;
 }
-
-const datePresenter = new CustomDatePresenter();
 
 export const Row: React.FC<Props> = ({
   log,
