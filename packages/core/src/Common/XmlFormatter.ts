@@ -2,7 +2,7 @@ import formatXml from "xml-formatter";
 import { Formatter } from "@inmanta/web-console-core";
 
 /**
- * Formats XML with two-space indentation. Returns the source as it is when it isn't valid XML.
+ * Formats XML with two-space indentation. Returns the source unchanged when xml-formatter can't parse it.
  */
 export function XmlFormatter(): Formatter {
   return {

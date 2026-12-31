@@ -1,7 +1,7 @@
 import { Formatter } from "@inmanta/web-console-core";
 
 /**
- * Formats a value as indented JSON.
+ * Formats a value as JSON with two-space indentation.
  */
 export function JsonFormatter(): Formatter<unknown> {
   return {

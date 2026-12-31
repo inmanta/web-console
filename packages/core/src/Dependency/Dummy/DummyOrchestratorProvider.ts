@@ -5,8 +5,8 @@ const notImplemented = (): never => {
 };
 
 /**
- * The orchestrator provider of the default dependency context: every method throws until the app
- * provides its own.
+ * The placeholder orchestrator provider of the default dependency context and of `DependencyProvider`
+ * when the app passes none. Every method throws.
  */
 export function DummyOrchestratorProvider(): OrchestratorProvider {
   return {
