@@ -1,6 +1,5 @@
 import { fixupPluginRules } from "@eslint/compat";
 import stylisticTs from "@stylistic/eslint-plugin-ts";
-import tsParser from "@typescript-eslint/parser";
 import _import from "eslint-plugin-import";
 import jestDom from "eslint-plugin-jest-dom";
 import eslintPluginReact from "eslint-plugin-react";
@@ -93,7 +92,7 @@ export default [
     },
 
     languageOptions: {
-      parser: tsParser,
+      parser: tseslint.parser,
       ecmaVersion: 2020,
       sourceType: "module",
 

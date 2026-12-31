@@ -128,6 +128,15 @@ These Jenkins jobs run from this repository:
 Every run that starts an orchestrator (the main job's Cypress stage and each run of the nightly jobs) takes the lock `orchestrator-<agent>` (Lockable Resources), since they all use the same container names on the agent.
 Each run calls `shell-scripts/clear-server.sh` (`yarn kill-server`, but without yarn, so it also works when yarn doesn't) before its setup and again when it ends, also when it fails or times out; a failing cleanup marks the build unstable. It removes the Compose project `local-setup` (containers, network and volumes) and `temp/`, so it only removes what our setups created, never other containers on the agent. Then `shell-scripts/report-orchestrator-conflicts.sh` lists, in the log, whatever else on the agent still holds a container name, port or the network range the setup needs, with its status, Compose project and folder, so a setup that fails on a conflict shows who holds it. It removes nothing.
 
+## Unused code
+
+`yarn knip` reports unused files, exports and dependencies. CI runs it with the other checks. Its config is `knip.jsonc`:
+
+- `includeSubpathExports` makes knip check the files behind the packages' `"./*"` exports. Without it, every file of a package is an entry, so knip never reports its files or exports as unused.
+- Files that only declare routes for the type check (`linkedRoutes.ts`, `testTypes.ts` and the app's `featureRoutes.ts`) are entries: the tsconfig includes them, but no file imports them.
+
+When it reports an export that only its own file uses, drop the `export`; when nothing uses it, delete it. When code uses something in a way knip doesn't see, such as a package only a `vi.mock` uses or one a config names in a string, add it to the ignores in `knip.jsonc` with the reason. For a single export that is used that way, tag it `/** @public */` instead, next to a comment that says what uses it (as in `packages/shell/src/monaco-workers.ts`).
+
 ## GraphQL queries
 
 Every GraphQL query in `packages/core` (web-console-core) is written with `graphql()` from `@inmanta/web-console-core/Domain/GraphQL/generated`, and `useGraphQLRequest` runs it. Codegen generates the types of its variables and result from the orchestrator's schema in `packages/core/src/Domain/GraphQL/schema.graphql`. `graphql.config.ts` configures it. For autocomplete, validation and the schema's descriptions on hover inside `graphql()`, install the "GraphQL: Language Feature Support" extension in VS Code or the GraphQL plugin in JetBrains editors; both read the same file.

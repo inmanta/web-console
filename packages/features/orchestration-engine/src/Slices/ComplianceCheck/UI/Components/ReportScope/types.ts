@@ -5,7 +5,7 @@ import type { StrFilter } from "@inmanta/web-console-core/Domain/GraphQL/generat
  * The filter fields that get a row of their own in the applied filter, under the same name. The
  * instance row also holds the instances' lifecycle state and owned services.
  */
-export type FilterRowKey = Extract<
+type FilterRowKey = Extract<
   keyof ResourceActionFilter,
   "serviceEntity" | "serviceInstance" | "agent" | "resourceType" | "resourceIdValue" | "purged"
 >;
@@ -13,7 +13,7 @@ export type FilterRowKey = Extract<
 /**
  * The operators a filter value can carry besides equality: those of a string match.
  */
-export type FilterOperator = Exclude<keyof StrFilter, "eq">;
+type FilterOperator = Exclude<keyof StrFilter, "eq">;
 
 /**
  * One value in the applied filter, with the filter field it comes from when it is shown

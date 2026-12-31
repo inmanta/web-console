@@ -1,0 +1,51 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  // Checks the files behind the packages' "./*" exports instead of making each one an entry.
+  "includeSubpathExports": true,
+  "workspaces": {
+    ".": {
+      // The root package exports the build (./dist/index.js), not source files.
+      "includeSubpathExports": false,
+    },
+    "apps/*": {
+      // featureRoutes.ts only declares routes for the type check.
+      "entry": ["src/index.ts", "src/featureRoutes.ts"],
+      "ignoreDependencies": [
+        // vite.shared.ts at the root imports them for every app.
+        "@vitejs/plugin-react",
+        "vite-plugin-mkcert",
+      ],
+      // The composer's module federation remote, which the app imports as "composer/feature".
+      "paths": {
+        "composer/feature": ["../../packages/features/composer/src/entry.ts"],
+      },
+    },
+    // linkedRoutes.ts and testTypes.ts only declare routes for the type check. A workspace's own
+    // block below replaces its glob block instead of adding to it, so it repeats these entries.
+    "packages/*": {
+      "entry": ["src/linkedRoutes.ts", "src/testTypes.ts"],
+    },
+    "packages/test-utils": {
+      "entry": ["src/linkedRoutes.ts"],
+      // Only setup.ts uses them, in vi.mock() calls, which knip doesn't count as imports.
+      "ignoreDependencies": [
+        "@patternfly/react-code-editor",
+        "@patternfly/react-log-viewer",
+        "mermaid",
+      ],
+    },
+    "packages/features/*": {
+      "entry": ["src/linkedRoutes.ts"],
+    },
+    "packages/features/environment": {
+      "entry": ["src/linkedRoutes.ts"],
+      // Installs the victory-* packages, optional peer dependencies of @patternfly/react-charts.
+      "ignoreDependencies": ["victory"],
+    },
+    "packages/features/graphiql": {
+      "entry": ["src/linkedRoutes.ts"],
+      // Only vite.js names it, for Vitest's dependency optimizer (test.deps.optimizer).
+      "ignoreDependencies": ["@graphiql/react"],
+    },
+  },
+}

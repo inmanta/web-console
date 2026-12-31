@@ -45,7 +45,7 @@ const service = (name: string, overrides: Partial<ServiceModel> = {}): ServiceMo
   ...overrides,
 });
 
-export const settings: EmbeddedEntity = {
+const settings: EmbeddedEntity = {
   name: "settings",
   type: null,
   description: "",

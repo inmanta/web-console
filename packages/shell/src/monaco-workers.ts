@@ -6,7 +6,10 @@ import JsonWorkerUrl from "monaco-editor/languages/features/json/json.worker.js?
 // Named exports make Vite add each worker to the bundle.
 // The GraphQL worker isn't here: the GraphiQL feature registers it (graphqlWorker.ts), so an app
 // without GraphiQL doesn't bundle it.
+/** @public */
 export const editorWorkerPath = EditorWorkerUrl;
+
+/** @public */
 export const jsonWorkerPath = JsonWorkerUrl;
 
 export const createMonacoWorker = (label: string) => {

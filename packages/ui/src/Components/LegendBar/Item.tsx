@@ -3,7 +3,7 @@ import { Tooltip } from "@patternfly/react-core";
 import styled from "styled-components";
 
 /** Segment height for bars that do not set their own. */
-export const DEFAULT_ITEM_HEIGHT = "28px";
+const DEFAULT_ITEM_HEIGHT = "28px";
 
 /**
  * @param id must be unique

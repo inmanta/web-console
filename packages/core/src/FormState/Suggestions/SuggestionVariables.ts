@@ -44,9 +44,7 @@ export type SuggestionVariables = Partial<Record<SuggestionNamespace, string>>;
  * @example
  * "${self.region}" // -> scope "self"
  */
-export const FIELD_SCOPES = ["form", "self"] as const;
-
-export type FieldScope = (typeof FIELD_SCOPES)[number];
+type FieldScope = "form" | "self";
 
 /**
  * A parsed `${form.<path>}` / `${self.<path>}` reference: `path` is a jsonpath evaluated
