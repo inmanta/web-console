@@ -1,0 +1,52 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  // The packages export "./*", which would otherwise make every file an entry.
+  "includeSubpathExports": true,
+  "ignoreIssues": {
+    // Vite bundles the workers because of these exports (see the file).
+    "packages/shell/src/monaco-workers.ts": ["exports"],
+  },
+  "workspaces": {
+    ".": {
+      // Exports the build in dist/.
+      "includeSubpathExports": false,
+    },
+    "apps/*": {
+      // featureRoutes.ts only declares routes for the type check.
+      "entry": ["src/index.ts", "src/featureRoutes.ts"],
+      "ignoreDependencies": [
+        // vite.shared.ts at the root imports them for every app.
+        "@vitejs/plugin-react",
+        "vite-plugin-mkcert",
+        // The composer's module federation remote.
+        "composer",
+      ],
+    },
+    // linkedRoutes.ts and testTypes.ts only declare routes for the type check.
+    "packages/*": {
+      "entry": ["src/linkedRoutes.ts", "src/testTypes.ts"],
+    },
+    "packages/test-utils": {
+      "entry": ["src/linkedRoutes.ts"],
+      // setup.ts mocks them with vi.mock.
+      "ignoreDependencies": [
+        "@patternfly/react-code-editor",
+        "@patternfly/react-log-viewer",
+        "mermaid",
+      ],
+    },
+    "packages/features/*": {
+      "entry": ["src/linkedRoutes.ts", "src/entry.ts"],
+    },
+    "packages/features/environment": {
+      "entry": ["src/linkedRoutes.ts"],
+      // Peer dependency of @patternfly/react-charts/victory.
+      "ignoreDependencies": ["victory"],
+    },
+    "packages/features/graphiql": {
+      "entry": ["src/linkedRoutes.ts"],
+      // vite.js lists it for the dev server's dependency optimization.
+      "ignoreDependencies": ["@graphiql/react"],
+    },
+  },
+}

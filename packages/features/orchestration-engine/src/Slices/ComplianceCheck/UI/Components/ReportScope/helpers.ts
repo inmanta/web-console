@@ -99,10 +99,8 @@ const createFilterValues = (
  *
  * @example getInstanceLabel("abc", { abc: "cpe-1" }) // "cpe-1"
  */
-export const getInstanceLabel = (
-  instanceId: string,
-  instanceLabels: Record<string, string>
-): string => instanceLabels[instanceId] ?? instanceId;
+const getInstanceLabel = (instanceId: string, instanceLabels: Record<string, string>): string =>
+  instanceLabels[instanceId] ?? instanceId;
 
 /**
  * Formats a status enum value the way it reads in a sentence.

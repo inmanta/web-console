@@ -9,7 +9,7 @@ import { patternFlyHueCss, patternFlyThemeVariables } from "./mermaidTheme";
  *
  * @param block - The rendered mermaid `<pre>` element containing the SVG.
  */
-export function downloadAsSvg(block: HTMLElement): void {
+function downloadAsSvg(block: HTMLElement): void {
   const svg = block.querySelector("svg");
 
   if (!svg) {
@@ -37,7 +37,7 @@ export function downloadAsSvg(block: HTMLElement): void {
  *
  * @param block - The rendered mermaid `<pre>` element containing the SVG.
  */
-export function downloadAsPng(block: HTMLElement): void {
+function downloadAsPng(block: HTMLElement): void {
   const svg = block.querySelector("svg");
 
   if (!svg) {
@@ -84,7 +84,7 @@ export function downloadAsPng(block: HTMLElement): void {
  *
  * @param block - The rendered mermaid `<pre>` element to attach the toolbar to.
  */
-export function addDownloadToolbar(block: HTMLElement): void {
+function addDownloadToolbar(block: HTMLElement): void {
   if (block.querySelector(".mermaid-toolbar")) {
     return;
   }

@@ -32,7 +32,7 @@ import {
 /**
  * Base configuration for a service entity rendered on the composer canvas.
  */
-export interface ServiceEntityBase {
+interface ServiceEntityBase {
   entityType: EntityShapeType;
   serviceModel: ServiceModel | EmbeddedEntity;
   instanceAttributes: InstanceAttributeModel;
@@ -107,7 +107,7 @@ export interface Size {
  * @param attributes - The attributes it has
  * @returns The attributes, with the defaults of the ones it doesn't have
  */
-export const withDefaultValues = (
+const withDefaultValues = (
   serviceModel: ServiceModel | EmbeddedEntity,
   attributes: InstanceAttributeModel
 ): InstanceAttributeModel => {

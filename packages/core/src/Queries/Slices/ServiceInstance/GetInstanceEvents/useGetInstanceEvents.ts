@@ -98,7 +98,4 @@ export const useGetInstanceEvents = (params: GetInstanceEventParams): GetInstanc
   };
 };
 
-export const getInstanceEventsKey = new KeyFactory(
-  SliceKeys.serviceInstance,
-  "get_instance_events"
-);
+const getInstanceEventsKey = new KeyFactory(SliceKeys.serviceInstance, "get_instance_events");

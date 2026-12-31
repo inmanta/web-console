@@ -263,7 +263,4 @@ export const useSuggestedValues = (
   };
 };
 
-export const getGraphQLSuggestionsKey = new KeyFactory(
-  SliceKeys.serviceInstance,
-  "graphql_suggestions"
-);
+const getGraphQLSuggestionsKey = new KeyFactory(SliceKeys.serviceInstance, "graphql_suggestions");
