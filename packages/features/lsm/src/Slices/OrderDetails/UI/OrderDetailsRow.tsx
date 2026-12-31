@@ -19,7 +19,7 @@ import { OrderDependencies } from "./OrderDependencies";
 import { OrderInstanceLink } from "./OrderInstanceLink";
 import { OrderStateDetails } from "./OrderStateDetails";
 
-const jsonFormatter = new JsonFormatter();
+const jsonFormatter = JsonFormatter();
 
 interface Props {
   row: ServiceOrderItem;

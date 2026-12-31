@@ -1,9 +1,7 @@
 import { words } from "@inmanta/web-console-core";
 import { isClientType, Token } from "@inmanta/web-console-core/Domain";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 import { EXPIRING_SOON_PERIOD_MS, SHORT_JTI_LENGTH, TokenStatus } from "./types";
-
-const datePresenter = new CustomDatePresenter();
 
 /**
  * Gets the status of a registered token at the given moment: revoked when it has a revocation

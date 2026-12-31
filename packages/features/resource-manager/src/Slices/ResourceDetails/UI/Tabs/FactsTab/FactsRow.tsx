@@ -8,9 +8,7 @@ import {
   AttributeValueCell,
   useAttributeExpansion,
 } from "@inmanta/web-console-ui/Components/AttributeList";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
-
-const datePresenter = new CustomDatePresenter();
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 
 interface Props {
   row: Pick<Fact, "id" | "name" | "updated" | "value">;

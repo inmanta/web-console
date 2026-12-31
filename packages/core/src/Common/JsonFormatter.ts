@@ -1,7 +1,10 @@
 import { Formatter } from "@inmanta/web-console-core";
 
-export class JsonFormatter implements Formatter<unknown> {
-  format(source: unknown): string {
-    return JSON.stringify(source, null, 2);
-  }
+/**
+ * Formats a value as indented JSON.
+ */
+export function JsonFormatter(): Formatter<unknown> {
+  return {
+    format: (source) => JSON.stringify(source, null, 2),
+  };
 }

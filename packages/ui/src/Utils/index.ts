@@ -1,5 +1,5 @@
 export * from "./Delayed";
-export * from "./CustomDatePresenter";
+export * from "./datePresenter";
 export * from "./UrlManager";
 export * from "./scrollRowIntoView";
 export * from "./resourceId";

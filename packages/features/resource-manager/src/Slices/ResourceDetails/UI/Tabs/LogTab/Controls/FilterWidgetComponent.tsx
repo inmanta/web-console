@@ -12,9 +12,7 @@ import {
 import { TimestampRangeFilter } from "@inmanta/web-console-ui/Components/Filters";
 import { MultiTextSelect } from "@inmanta/web-console-ui/Components/MultiTextSelect";
 import { SingleTextSelect } from "@inmanta/web-console-ui/Components/SingleTextSelect";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
-
-const datePresenter = new CustomDatePresenter();
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 
 interface Props {
   filter: ResourceLogFilter;

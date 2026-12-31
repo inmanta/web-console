@@ -2,8 +2,8 @@ import type { ClassifiedAttribute } from "@inmanta/web-console-core/Common/Attri
 import { JsonFormatter } from "@inmanta/web-console-core/Common/JsonFormatter";
 import { XmlFormatter } from "@inmanta/web-console-core/Common/XmlFormatter";
 
-const json = new JsonFormatter();
-const xml = new XmlFormatter();
+const json = JsonFormatter();
+const xml = XmlFormatter();
 
 export const rawAttributes = {
   a: 123,

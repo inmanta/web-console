@@ -9,7 +9,7 @@ import {
   ToolbarGroup,
 } from "@patternfly/react-core";
 import { DryRun, words } from "@inmanta/web-console-core";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 import { DryRunProgressLabel } from "./DryRunProgressLabel";
 import { ScopeLabel } from "./ReportScope";
 
@@ -18,8 +18,6 @@ interface Props {
   selectedReport: DryRun | null;
   reportsData?: DryRun[];
 }
-
-const datePresenter = new CustomDatePresenter();
 
 /**
  * The width of a report's line in the picker, so the toggle keeps one size and its scope label

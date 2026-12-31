@@ -16,14 +16,12 @@ import {
   getAvailableAttributesSets,
 } from "@inmanta/web-console-feature-lsm/Slices/InstanceDetails/UI/Utils";
 import { DiffEditor } from "@inmanta/web-console-ui/Components/DiffEditor";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 
 interface Props {
   instanceLogs: InstanceLog[];
   selectedVersion: string;
 }
-
-const datePresenter = new CustomDatePresenter();
 
 /**
  * The AttributesCompare Component.

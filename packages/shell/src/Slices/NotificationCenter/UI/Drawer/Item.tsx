@@ -15,7 +15,7 @@ import { DependencyContext } from "@inmanta/web-console-core/Dependency";
 import { Notification, Body } from "@inmanta/web-console-core/Domain/Notification";
 import { useNavigateTo } from "@inmanta/web-console-core/Routing";
 import { getSeverityForNotification } from "@inmanta/web-console-shell/Slices/NotificationCenter/UI/utils";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 
 export type OnUpdate = (body: Body) => void;
 
@@ -54,9 +54,7 @@ export const Item: React.FC<Props> = ({ notification, onUpdate }) => {
       >
         <ActionList {...{ notification, onUpdate }} />
       </NotificationDrawerListItemHeader>
-      <NotificationDrawerListItemBody
-        timestamp={new CustomDatePresenter().get(notification.created).relative}
-      >
+      <NotificationDrawerListItemBody timestamp={datePresenter.get(notification.created).relative}>
         {notification.message}
       </NotificationDrawerListItemBody>
     </NotificationDrawerListItem>

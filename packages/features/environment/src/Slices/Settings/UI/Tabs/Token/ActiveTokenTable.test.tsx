@@ -5,13 +5,11 @@ import { http, HttpResponse } from "msw";
 import { words } from "@inmanta/web-console-core";
 import { renderWithProviders } from "@inmanta/web-console-test-utils/Utils/renderWithProviders";
 import { setupTestServer } from "@inmanta/web-console-test-utils/Utils/setupTestServer";
-import { CustomDatePresenter } from "@inmanta/web-console-ui/Utils";
+import { datePresenter } from "@inmanta/web-console-ui/Utils";
 import { createRegisteredToken, getTimestampInDays } from "../../../Test/mockData";
 import { ActiveTokenTable } from "./ActiveTokenTable";
 // formatClientTypes and getShortJti are tested on fixed values in helpers.test.ts.
 import { formatClientTypes, getShortJti } from "./helpers";
-
-const datePresenter = new CustomDatePresenter();
 
 describe("ActiveTokenTable", () => {
   const server = setupTestServer();
