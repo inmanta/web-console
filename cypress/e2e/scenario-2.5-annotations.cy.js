@@ -15,6 +15,7 @@ const { clearEnvironment, forceUpdateEnvironment, selectEnvironment } = environm
  *   §6 unit input fields ......... memory_limit / disk_quota / bandwidth_limit / transfer_rate /
  *                                  session_timeout / average_throughput (issue #7022)
  *   §7 model-error examples ...... the "Errors" tab (broken annotations, one error each)
+ * 2.5.8 shows the same service in the Attributes tab of the Service Details.
  *
  * The exact suggestion values (e.g. "10 Gbps" -> "10000") and field-to-tab assignments come
  * straight from the model, so they are asserted literally here.
@@ -82,6 +83,41 @@ const openSuggestions = (selector) => {
  */
 const unitSelect = (name) =>
   cy.get(`#${name}`).closest(".pf-v6-c-input-group").find('[aria-label="Unit"]');
+
+/**
+ * The row of an attribute or embedded entity in the list of the Attributes tab.
+ *
+ * @param {string} name - the exact name of the attribute or embedded entity (e.g. "bandwidth")
+ */
+const getAttributeListRow = (name) =>
+  cy
+    .get('table[aria-label="Attributes"]')
+    .contains('[data-testid="attribute-name"]', new RegExp(`^${name}$`))
+    .closest("tr");
+
+/**
+ * The value next to a term in the detail panel of the Attributes tab.
+ *
+ * @param {string} term - the term (e.g. "Default value" or "web_tab")
+ */
+const getAttributeDetail = (term) => cy.contains("dt", term).siblings("dd");
+
+/**
+ * Expects the element's center point to be in the viewport and not covered by another element.
+ * Cypress's `be.visible` also passes for a table row that is scrolled out of its list.
+ *
+ * @param {JQuery<HTMLElement>} $element - the element that `should` yields
+ */
+const expectInView = ($element) => {
+  const [element] = $element;
+  const { left, top, width, height } = element.getBoundingClientRect();
+  const elementAtCenter = element.ownerDocument.elementFromPoint(
+    left + width / 2,
+    top + height / 2
+  );
+
+  expect(element.contains(elementAtCenter), "element is in view").to.equal(true);
+};
 
 if (isIso) {
   describe("Scenario 2.5 Service Catalog - annotation-driven form (suggestions-showcase-service)", () => {
@@ -308,6 +344,76 @@ if (isIso) {
       unitSelect("average_throughput").find('option[value="MB"]').should("not.exist");
 
       cy.get("button").contains("Cancel").click();
+    });
+
+    it("2.5.8 - the Attributes tab shows the attributes, embedded entities, annotations and JSON schema", () => {
+      cy.visit("/console/");
+      selectEnvironment();
+      cy.get('[aria-label="Sidebar-Navigation-Item"]').contains("Service Catalog").click();
+      cy.get(`#${SERVICE}`, { timeout: 60000 }).find('[aria-label="Actions-dropdown"]').click();
+      cy.get('[role="menuitem"]').contains("Show Details").click();
+      cy.get('[role="tab"]').contains("Attributes").click();
+
+      // bandwidth is grouped under its form tab "Network". Its default value shows both label and
+      // stored value; its suggested values show their labels, and the stored values in the help.
+      getAttributeListRow("bandwidth").closest("tbody").find("th").should("contain", "Network");
+      getAttributeListRow("bandwidth").click();
+      cy.contains("h2", "bandwidth").should("be.visible");
+      getAttributeDetail("Default value").should("contain", "1 Gbps").and("contain", "1000");
+      getAttributeDetail("web_tab").should("contain", "network").and("contain", "Network");
+      getAttributeDetail("web_suggested_values").should("contain", "10 Gbps");
+      cy.contains("dt", "web_suggested_values").find('[role="button"]').click();
+      cy.get('[role="dialog"]')
+        .should("contain", "10 Gbps: 10000")
+        .find('[aria-label="Close"]')
+        .click();
+      cy.get('[role="dialog"]').should("not.exist");
+
+      // Clicking an embedded entity lists its attributes and shows its arity and key attributes in
+      // the panel.
+      getAttributeListRow("endpoints").click();
+      cy.contains("h2", "endpoints").should("be.visible");
+      getAttributeDetail("Arity").should("contain", "[0:]");
+      getAttributeDetail("Key attributes").should("contain", "name");
+
+      // Next and Previous step through the attributes of the opened embedded entity, A to Z.
+      getAttributeListRow("interface").click();
+      cy.contains("button", "Next").click();
+      cy.contains("h2", /^name$/).should("be.visible");
+      cy.contains("button", "Previous").click();
+      cy.contains("h2", "interface").should("be.visible");
+
+      // The breadcrumb returns to the attributes of the service and keeps endpoints open in the panel.
+      cy.get('[aria-label="Path to the listed attributes"]').contains("button", SERVICE).click();
+      getAttributeListRow("bandwidth").should("exist");
+      cy.contains("h2", "endpoints").should("be.visible");
+
+      // The name filter also matches attributes inside embedded entities, marked "in endpoints".
+      cy.get('input[aria-label="Filter by attribute name"]').type("region");
+      cy.get('table[aria-label="Attributes"] tr:contains("in endpoints")')
+        .should("have.length", 1)
+        .click();
+      cy.contains("h2", "region").should("be.visible");
+      getAttributeDetail("web_suggested_values").should("contain", "test3");
+      cy.get('input[aria-label="Filter by attribute name"]').clear();
+
+      // A reload keeps the last attribute of the list selected and scrolls the list to it, while
+      // the filter above the list stays in view.
+      cy.get('[aria-label="Path to the listed attributes"]').contains("button", SERVICE).click();
+      getAttributeListRow("err_unsupported_path").click();
+      cy.location("search").should("contain", "err_unsupported_path");
+      cy.reload();
+      cy.contains("h2", "err_unsupported_path", { timeout: 20000 }).should("be.visible");
+      getAttributeListRow("err_unsupported_path")
+        .should("have.attr", "aria-selected", "true")
+        .and(expectInView);
+      cy.get('input[aria-label="Filter by attribute name"]').should(expectInView);
+
+      // The JSON view replaces the list with the JSON schema of the service.
+      cy.get('[aria-label="View of the attributes"]').contains("button", "JSON").click();
+      cy.get(".monaco-editor", { timeout: 15000 }).should("be.visible");
+      cy.get(".view-lines").should("contain.text", "endpoints");
+      cy.get('table[aria-label="Attributes"]').should("not.exist");
     });
   });
 }
