@@ -15,7 +15,7 @@ const { clearEnvironment, forceUpdateEnvironment, selectEnvironment } = environm
  *   §6 unit input fields ......... memory_limit / disk_quota / bandwidth_limit / transfer_rate /
  *                                  session_timeout / average_throughput (issue #7022)
  *   §7 model-error examples ...... the "Errors" tab (broken annotations, one error each)
- * The last test shows the same service in the Attributes tab of the Service Details.
+ * 2.5.8 shows the same service in the Attributes tab of the Service Details.
  *
  * The exact suggestion values (e.g. "10 Gbps" -> "10000") and field-to-tab assignments come
  * straight from the model, so they are asserted literally here.
@@ -103,8 +103,8 @@ const getAttributeListRow = (name) =>
 const getAttributeDetail = (term) => cy.contains("dt", term).siblings("dd");
 
 /**
- * Expects an element to be on screen at its center. Cypress's `be.visible` also passes for a table
- * row that is scrolled out of its list.
+ * Expects the element's center point to be in the viewport and not covered by another element.
+ * Cypress's `be.visible` also passes for a table row that is scrolled out of its list.
  *
  * @param {JQuery<HTMLElement>} $element - the element that `should` yields
  */
@@ -354,7 +354,8 @@ if (isIso) {
       cy.get('[role="menuitem"]').contains("Show Details").click();
       cy.get('[role="tab"]').contains("Attributes").click();
 
-      // bandwidth is listed under its form tab, and its values show their label and stored value.
+      // bandwidth is grouped under its form tab "Network"; its default and suggested values show
+      // both label and stored value.
       getAttributeListRow("bandwidth").closest("tbody").find("th").should("contain", "Network");
       getAttributeListRow("bandwidth").click();
       cy.contains("h2", "bandwidth").should("be.visible");
@@ -364,7 +365,8 @@ if (isIso) {
         .should("contain", "10 Gbps")
         .and("contain", "10000");
 
-      // An embedded entity opens in the list and shows its own fields in the panel.
+      // Clicking an embedded entity lists its attributes and shows its arity and key attributes in
+      // the panel.
       getAttributeListRow("endpoints").click();
       cy.contains("h2", "endpoints").should("be.visible");
       getAttributeDetail("Arity").should("contain", "[0:]");
@@ -373,19 +375,20 @@ if (isIso) {
       // Next and Previous step through the attributes of the opened embedded entity, A to Z.
       getAttributeListRow("interface").click();
       cy.contains("button", "Next").click();
-      cy.contains("h2", "name").should("be.visible");
+      cy.contains("h2", /^name$/).should("be.visible");
       cy.contains("button", "Previous").click();
       cy.contains("h2", "interface").should("be.visible");
 
-      // The breadcrumb goes back to the attributes of the service.
+      // The breadcrumb returns to the attributes of the service and keeps endpoints open in the panel.
       cy.get('[aria-label="Path to the listed attributes"]').contains("button", SERVICE).click();
       getAttributeListRow("bandwidth").should("exist");
       cy.contains("h2", "endpoints").should("be.visible");
 
-      // The filter also finds the region inside the embedded entity.
+      // The name filter also matches attributes inside embedded entities, marked "in endpoints".
       cy.get('input[aria-label="Filter by name"]').type("region");
-      cy.get('table[aria-label="Attributes"] tr').should("have.length", 2);
-      cy.contains('table[aria-label="Attributes"] tr', "in endpoints").click();
+      cy.get('table[aria-label="Attributes"] tr:contains("in endpoints")')
+        .should("have.length", 1)
+        .click();
       cy.contains("h2", "region").should("be.visible");
       getAttributeDetail("web_suggested_values").should("contain", "test3");
       cy.get('input[aria-label="Filter by name"]').clear();
