@@ -153,7 +153,7 @@ Since we only support these browser versions, the target of the typescript compi
 
 `yarn install` warns about these on purpose:
 
-- `monaco-editor` 0.58 for `monaco-graphql` 2.0.1, which asks for `<0.58.0`. The only breaking change in 0.58 is that hovers and suggestion details no longer load remote images, and none of the Monaco APIs `monaco-graphql` uses changed. GraphiQL's own repository already runs on 0.58. Drop this entry when a `monaco-graphql` release widens its range (#8403).
+- `monaco-editor` 0.58 for `monaco-graphql` 2.0.1, which asks for `<0.58.0`. GraphiQL already widened that range to `<0.59.0` on `main` (graphql/graphiql#4802) but hasn't released it, and `@graphiql/react` 1.3.0 already allows 0.58. The only breaking change in 0.58 is that hovers and suggestion details no longer load remote images. Drop this entry once a `monaco-graphql` release has the wider range (#8403). This covers 0.58 only: `@graphiql/react` depends on `monaco-editor` `<0.59.0` itself, so a 0.59 bump would install a second Monaco until GraphiQL allows it.
 
 ## Support archive
 
