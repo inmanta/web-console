@@ -1743,7 +1743,7 @@ __metadata:
     bignumber.js: "npm:^11.1.5"
     dayjs: "npm:^1.11.23"
     file-saver: "npm:^2.0.5"
-    graphql: "npm:^17.1.0"
+    graphql: "npm:^17.2.0"
     jsonpathly: "npm:^4.0.0"
     keycloak-js: "npm:^26.2.5"
     msw: "npm:^3.0.13"
@@ -1827,7 +1827,7 @@ __metadata:
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     graphiql: "npm:^6.1.2"
-    graphql: "npm:^17.1.0"
+    graphql: "npm:^17.2.0"
     monaco-editor: "npm:^0.58.0"
     monaco-graphql: "npm:^2.0.1"
     msw: "npm:^3.0.13"
@@ -2105,7 +2105,7 @@ __metadata:
     eslint-plugin-react: "npm:^7.37.5"
     eslint-plugin-react-hooks: "npm:^7.1.1"
     eslint-plugin-testing-library: "npm:^7.16.3"
-    graphql: "npm:^17.1.0"
+    graphql: "npm:^17.2.0"
     happy-dom: "npm:^21.0.4"
     knip: "npm:^6.59.0"
     prettier: "npm:^3.10.3"
@@ -8798,10 +8798,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graphql@npm:^17.1.0":
-  version: 17.1.0
-  resolution: "graphql@npm:17.1.0"
-  checksum: 10/8b64da761e4ac5bc671c8f40badea6e6c266665e2ac06d9f77804196b578ea3a60118469b1b86999d5a791f87b288f55f7c9cb7e35e869e2fb0aa4d7057c76de
+"graphql@npm:^17.2.0":
+  version: 17.2.0
+  resolution: "graphql@npm:17.2.0"
+  checksum: 10/6cedfb86bdf99be6a3df79167691ab3428a324832448df676c96bed53648ae93879282b806872cdb8335a0d4d0d3629bbcde61dec15a5d6a429952dc65e19159
   languageName: node
   linkType: hard
 
